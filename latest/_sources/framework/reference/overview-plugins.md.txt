@@ -1,8 +1,8 @@
 # Overview plugins
 
-An overview page's numbers, lists and cards are worked out by a plugin registered as the first tab of the record. Reach for this page to find which plugin computes what, the attribute that tunes it and the method that returns it.
+An overview page's numbers, lists and cards are worked out by a plugin registered as the first tab of the record.
 
-Every overview is a plugin, so registration, addresses and access are on [Plugins](plugins.md), and the template blocks that draw the context are on [Overview page blocks](overview-page-blocks.md). The [overview pages guide](../guides/overview-pages.md#blocks-and-a-plugin) teaches how a portal extends one, and [ADR 0023](../../adr/0023-an-overview-page-is-extended-through-blocks-plugin-methods-and-type-templates.md) records the design.
+The entries below give which plugin computes what, the attribute that tunes it and the method that returns it. Every overview is a plugin, so its registration, address and access follow the rules in [Plugins](plugins.md), and the template blocks that draw its context are in [Overview page blocks](overview-page-blocks.md).
 
 ## Classes
 
@@ -30,7 +30,7 @@ Pages in each overview's `extra_views`:
 
 `SamplePoints` answers the samples the page's map draws as GeoJSON, from the overview's `get_map_samples()` through `get_sample_points()`, and answers "not found" wherever the overview does. `OverviewRedirect` sends a sample's `overview/` address to the record's own with a permanent redirect. `RecordOverviewPlugin` sets `extra_views` to `[CitationFile]`, the sample overview to `[OverviewRedirect, CitationFile]` and the project and dataset overviews add `SamplePoints` in `get_extra_views()`. A subclass that sets its own `extra_views` keeps the addresses only by listing these pages again.
 
-`RecordOverviewPlugin` and the contributor overview mix in `FormatRedirectMixin` from `fairdm.contrib.formats.negotiation`. A request with `?format=<key>`, or an `Accept` header that names a format's media type and not HTML, is answered 303 to the format's address. Any other request gets the page, with every format in its `Link` header and in `format_links`.
+`RecordOverviewPlugin` and the contributor overview mix in `FormatRedirectMixin`. A request with `?format=<key>`, or an `Accept` header that names a format's media type and not HTML, is answered 303 to the format's address. Any other request gets the page, with every format in its `Link` header and in `format_links`.
 
 ## `RecordOverviewPlugin`
 
@@ -41,7 +41,7 @@ What every record overview works out the same way. The tables give each entry's 
 | `people_named` | `int` | `6` | Credits the People panel names, with their roles |
 | `people_faces` | `int` | `10` | Faces drawn after them before the rest are counted |
 | `map_counts_datasets` | `bool` | `False` | Whether the samples map counts the datasets its samples come from. The project overview sets `True` |
-| `resolvable_identifier_types` | tuple of addresses | DOI and IGSN from `fairdm.core.vocabularies` | The identifier types that link to doi.org. A value links only when it starts with `10.` |
+| `resolvable_identifier_types` | tuple of addresses | DOI and IGSN | The identifier types that link to doi.org. A value links only when it starts with `10.` |
 
 ```pycon
 >>> from fairdm.core.sample.plugins import Overview
@@ -85,7 +85,7 @@ reverse(
 )
 ```
 
-`CitationFile` answers it. It asks the record's overview who may open the page, so a private record answers a stranger with 404, and so does an unknown format. The body is `written(citation, key)` from `fairdm.contrib.formats.writers.citation`, sent as an attachment named after the record's title.
+`CitationFile` answers it. It asks the record's overview who may open the page, so a private record answers a stranger with 404, and so does an unknown format. The body is `written(citation, key)`, sent as an attachment named after the record's title.
 
 | Format | `key` | Content type | Extension |
 |---|---|---|---|

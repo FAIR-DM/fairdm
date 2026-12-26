@@ -1,8 +1,8 @@
 # Records import
 
-A file of one registered sample or measurement type is imported into a dataset by a job that is read, checked and written in the background, and can be undone. Reach for this page to find what the job stores, each limit on a file, how a row finds its record, what each outcome means and the pages and tasks that run it.
+A file of one registered sample or measurement type is imported into a dataset by a job that is read, checked and written in the background, and can be undone.
 
-The columns of a file come from the type's [table schema](table-schema.md), and its location columns are on [Location](location.md#columns-in-a-file). [Import and export](../guides/import-and-export.md) teaches how a file reaches a record, and [ADR 0046](../../adr/0046-an-import-keeps-one-row-per-file-row-with-its-outcome.md) and [ADR 0047](../../adr/0047-undo-compares-a-digest-of-each-touched-record.md) record why a job keeps a row for each row of the file and why undo compares digests.
+The entries below give what the job stores, each limit on a file, how a row finds its record, what each outcome means and the pages and tasks that run it. The columns of a file come from the type's [table schema](table-schema.md), and its location columns are defined in [Location](location.md#columns-in-a-file). A job keeps a row for each row of the file, and undo compares a digest of each touched record.
 
 ```pycon
 >>> from fairdm.contrib.import_export.reader import FileReader

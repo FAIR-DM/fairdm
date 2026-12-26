@@ -1,8 +1,8 @@
 # Restrict API tokens to some people
 
-Every signed-in person may create API tokens unless the portal says otherwise. This how-to names a function that decides who may. Do it when scripts should run only for staff, or for a group the portal manages.
+Every signed-in person may create API tokens unless the portal says otherwise. A portal whose scripts should run only for staff, or for a group it manages, names a function that decides who may.
 
-It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which describes how a token is made and sent. The setting is `MVP_ACCOUNTS_API_TOKEN_ACCESS`, described in the [settings reference](../../portal-developers/reference/settings.md#mvp_accounts_api_token_access).
+You write that function and name it in the settings. It builds on [The REST API](../guides/the-rest-api.md#tokens-and-limits), which describes how a token is made and sent. The setting is `MVP_ACCOUNTS_API_TOKEN_ACCESS`, described in the [settings reference](../../portal-developers/reference/settings.md#mvp_accounts_api_token_access).
 
 ## Name the function
 
@@ -30,5 +30,4 @@ A person the function refuses sees no link to the token pages, and is answered `
 - **A token already held keeps working.** The function decides who reaches the pages and is not asked when a token is used, so delete the tokens of someone you remove from the group.
 - **A path that can't be imported** raises `ImportError` when a page that calls the function is opened, so check the path.
 - **To lift the restriction**, delete the setting.
-
-[ADR 0028](../../adr/0028-api-tokens-are-created-on-the-account-pages.md) records why tokens are created on the account pages.
+- **The function guards the account pages and not the API**, because [tokens are created on the account pages](../../adr/0028-api-tokens-are-created-on-the-account-pages.md).

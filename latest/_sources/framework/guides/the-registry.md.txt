@@ -106,7 +106,7 @@ Build a type's form, table or filters from `registry.get_for_model(model)` and n
 
 A registration is read in four places that you can read or extend. The admin class is registered with Django's admin site as the type registers, and a model the site already holds is left alone, so an admin class a portal registered itself is the one used. The API router builds one viewset for each type from `get_serializer_class()` and `get_filterset_class()`, which is why `/api/v1/samples/sediment-samples/` exists without a line written for it. The collections app adds a menu entry and a listing for each type, narrowed to published records outside private projects. And `PortalRoles.permissions_of` reads the registry, so a Data Curator holds the default permissions of every registered type, whatever the portal adds ([Permissions](permissions.md#portal-roles)).
 
-Import and export read the registry too, to build the columns of a type's file from `get_table_schema()`. The [import and export guide](import-and-export.md) describes it.
+Import and export read the registry too, to [build the columns of a type's file](import-and-export.md) from `get_table_schema()`.
 
 ## Queries on a type
 

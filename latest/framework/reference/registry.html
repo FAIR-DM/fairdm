@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/registry.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The registry holds every registered sample and measurement type, each with its configuration. Reach for this page to find the decorator that registers a type, the lookups that read the registry and..." />
-<meta name="description" content="The registry holds every registered sample and measurement type, each with its configuration. Reach for this page to find the decorator that registers a type, the lookups that read the registry and..." />
+<meta property="og:description" content="The registry holds every registered sample and measurement type, each with its configuration. The entries below give the decorator that registers a type, the lookups that read the registry and the ..." />
+<meta name="description" content="The registry holds every registered sample and measurement type, each with its configuration. The entries below give the decorator that registers a type, the lookups that read the registry and the ..." />
 
     <title>The registry &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="REST API" href="rest-api.html" />
-    <link rel="prev" title="Records import" href="records-import.html" /> 
+    <link rel="next" title="Project" href="project.html" />
+    <link rel="prev" title="Sync a profile from ORCID or ROR without Celery" href="../how-to/sync-a-profile-from-orcid-or-ror-without-celery.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -212,37 +212,50 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliating.html">Affiliating</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliation.html">Affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="base-views.html">Base views</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="components.html">Components</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contribution.html">Contribution</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributor.html">Contributor</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributor-identifier.html">ContributorIdentifier</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="crediting.html">Crediting</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="dashboard-page.html">Dashboard page</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="project.html">Project</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="dataset.html">Dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="identifying.html">Identifying</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="jsonld.html">JSON-LD writer</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="location.html">Location</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="managing.html">Managing</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="onboarding-steps.html">Onboarding steps</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organization.html">Organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organization-request.html">OrganizationRequest</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-page-blocks.html">Overview page blocks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-fields.html">Record fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="permalinks.html">Permalinks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="recent-activity.html">Recent activity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributor.html">Contributor</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="person.html">Person</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="plugins.html">Plugins</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organization.html">Organization</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contributor-identifier.html">ContributorIdentifier</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliation.html">Affiliation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contribution.html">Contribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="withheld-profile.html">WithheldProfile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organization-request.html">OrganizationRequest</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliating.html">Affiliating</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="identifying.html">Identifying</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="profile-claiming.html">Profile claiming</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="review-requests.html">Review requests</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="profile-forms.html">Profile forms</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="profile-helpers.html">Profile helpers</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="project.html">Project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="onboarding-steps.html">Onboarding steps</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="base-views.html">Base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-editing-pages.html">Record editing pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="dashboard-page.html">Dashboard page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="overview-page-blocks.html">Overview page blocks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="components.html">Components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="template-tags.html">Template tags</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="records-import.html">Records import</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="records-export.html">Records export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="table-schema.html">Table schema</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="transforms.html">Transforms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="jsonld.html">JSON-LD writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="site-search.html">Site search</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
@@ -271,19 +284,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="recent-activity.html">Recent activity</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-editing-pages.html">Record editing pages</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-fields.html">Record fields</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="records-export.html">Records export</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="records-import.html">Records import</a></li>
-<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">The registry</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="rest-api.html">REST API</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="review-requests.html">Review requests</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="site-search.html">Site search</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="table-schema.html">Table schema</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="template-tags.html">Template tags</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="transforms.html">Transforms</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="withheld-profile.html">WithheldProfile</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul class="daisy-nav-list">
@@ -419,11 +419,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="the-registry">
 <h1>The registry<a class="headerlink" aria-label="Link to this heading: The registry" href="#the-registry" title="Link to this heading">¶</a></h1>
-<p>The registry holds every registered sample and measurement type, each with its configuration. Reach for this page to find the decorator that registers a type, the lookups that read the registry and the errors they raise.</p>
+<p>The registry holds every registered sample and measurement type, each with its configuration.</p>
+<p>The entries below give the decorator that registers a type, the lookups that read the registry and the errors they raise.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMRegistry</span><span class="p">,</span> <span class="n">register</span><span class="p">,</span> <span class="n">registry</span>
 </pre></div>
 </div>
-<p>After <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">fairdm</span></code>, <code class="docutils literal notranslate"><span class="pre">fairdm.register</span></code> is the same decorator and <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code> the same registry. <code class="docutils literal notranslate"><span class="pre">registry</span></code> is the one <a class="reference internal" href="api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry" title="fairdm.registry.registry.FairDMRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMRegistry</span></code></a> of the process and holds one configuration for each registered model. The <a class="reference internal" href="../guides/the-registry.html#reading-the-registry"><span class="std std-ref">registry guide</span></a> teaches how to read it, the options of a configuration are on <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a>, and <a class="reference internal" href="../../portal-developers/guides/registering-a-type.html"><span class="std std-doc">Registering a type</span></a> shows how a portal registers one. <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code> also exports <code class="docutils literal notranslate"><span class="pre">Authority</span></code>, <code class="docutils literal notranslate"><span class="pre">Citation</span></code>, <code class="docutils literal notranslate"><span class="pre">MeasurementConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code>, <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> and <code class="docutils literal notranslate"><span class="pre">SampleConfig</span></code>, which Model configuration describes.</p>
+<p>After <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">fairdm</span></code>, <code class="docutils literal notranslate"><span class="pre">fairdm.register</span></code> is the same decorator and <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code> the same registry. <code class="docutils literal notranslate"><span class="pre">registry</span></code> is the one <a class="reference internal" href="api/fairdm/fairdm.registry.registry.html#fairdm.registry.registry.FairDMRegistry" title="fairdm.registry.registry.FairDMRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMRegistry</span></code></a> of the process and holds one configuration for each registered model. A portal registers one as <a class="reference internal" href="../../portal-developers/guides/registering-a-type.html"><span class="std std-doc">Registering a type</span></a> shows. <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code> also exports <code class="docutils literal notranslate"><span class="pre">Authority</span></code>, <code class="docutils literal notranslate"><span class="pre">Citation</span></code>, <code class="docutils literal notranslate"><span class="pre">MeasurementConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code>, <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> and <code class="docutils literal notranslate"><span class="pre">SampleConfig</span></code>, whose options are in <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a>.</p>
 <section id="discovery">
 <h2>Discovery<a class="headerlink" aria-label="Link to this heading: Discovery" href="#discovery" title="Link to this heading">¶</a></h2>
 <p>When the portal starts, FairDM imports the module named <code class="docutils literal notranslate"><span class="pre">config</span></code> in every installed app, and then the module named <code class="docutils literal notranslate"><span class="pre">plugins</span></code>. A registration in a module named <code class="docutils literal notranslate"><span class="pre">config</span></code> needs no other import, and a registration anywhere else takes effect only when something imports its module. Registration happens as the module is imported, so a refused registration stops the process on every start, under a development server and a production one alike. Types are held in the order they were registered. Apps that <code class="docutils literal notranslate"><span class="pre">fairdm.setup(apps=[...])</span></code> lists come ahead of FairDM’s own, in the order listed, as <a class="reference internal" href="../../adr/0004-portal-apps-precede-framework-apps.html"><span class="std std-doc">ADR 0004</span></a> records.</p>
@@ -446,7 +447,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">config_cls</span></code> has no <code class="docutils literal notranslate"><span class="pre">model</span></code> attribute, or it is empty</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></p></td>
-<td><p>The model is abstract, is <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> itself, or is not a subclass of either, or the configuration is refused. See <a class="reference internal" href="../../portal-developers/reference/model-configuration.html#refused-configurations"><span class="std std-ref">Refused configurations</span></a></p></td>
+<td><p>The model is abstract, is <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> itself, or is not a subclass of either, or the configuration is refused, as in <a class="reference internal" href="../../portal-developers/reference/model-configuration.html#refused-configurations"><span class="std std-ref">Refused configurations</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DuplicateRegistrationError</span></code></p></td>
 <td><p>The model is already registered</p></td>
@@ -599,12 +600,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="records-import.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="../how-to/sync-a-profile-from-orcid-or-ror-without-celery.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Records import</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Sync a profile from ORCID or ROR without Celery</span></span>
               </a>
-              <a href="rest-api.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">REST API</span></span>
+              <a href="project.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Project</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>

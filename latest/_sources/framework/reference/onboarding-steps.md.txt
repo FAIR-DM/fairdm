@@ -1,6 +1,8 @@
 # Onboarding steps
 
-A new account goes through the steps in `fairdm.contrib.onboarding.steps.STEPS`, and everything that draws, counts or guards the flow reads that tuple. This page lists the step objects, the record that remembers where a person is, each step's view and form, the middleware that holds an account at the first step, and the picker the where-you-work step draws.
+A new account goes through the steps in `fairdm.contrib.onboarding.steps.STEPS`, and everything that draws, counts or guards the flow reads that tuple.
+
+The step objects, the record that remembers where a person is, each step's view and form, the middleware that holds an account at the first step and the picker the where-you-work step draws follow. A portal adds a step by [extending the flow](../guides/accounts-and-profiles.md#onboarding-steps).
 
 ```python
 from fairdm.contrib.onboarding.steps import STEPS
@@ -9,11 +11,9 @@ from fairdm.contrib.onboarding.steps import STEPS
 # ['name', 'affiliations', 'identifiers', 'profiles', 'about', 'confirm']
 ```
 
-The [accounts guide](../guides/accounts-and-profiles.md#onboarding-steps) teaches how the flow holds an account and how to add a step.
+## {py:class}`~fairdm.contrib.onboarding.steps.Step`
 
-## Step
-
-`Step` is a frozen dataclass. See {py:class}`~fairdm.contrib.onboarding.steps.Step`.
+`Step` is a frozen dataclass.
 
 | Field | Type | Default | What it holds |
 |---|---|---|---|
@@ -70,9 +70,9 @@ from django.urls import reverse
 reverse("onboarding:name")  # "/welcome/name/"
 ```
 
-## Onboarding
+## {py:class}`~fairdm.contrib.onboarding.models.Onboarding`
 
-`Onboarding` holds one record per person who has started, reached as `person.onboarding`. See {py:class}`~fairdm.contrib.onboarding.models.Onboarding`.
+`Onboarding` holds one record per person who has started, reached as `person.onboarding`.
 
 | Field | Type | Default | What it holds |
 |---|---|---|---|
@@ -110,9 +110,9 @@ record.mark("identifiers", skipped=True)
 
 Each step is a view extending `StepView`, which requires sign-in.
 
-### StepView
+### {py:class}`~fairdm.contrib.onboarding.views.StepView`
 
-`StepView` starts the person's record and gives the frame the run of steps. See {py:class}`~fairdm.contrib.onboarding.views.StepView`.
+`StepView` starts the person's record and gives the frame the run of steps.
 
 | Attribute | Default | What it does |
 |---|---|---|
@@ -259,9 +259,9 @@ form.is_valid()
 form.cleaned_data["value"]  # "A-1234-2008"
 ```
 
-## OnboardingMiddleware
+## {py:class}`~fairdm.contrib.onboarding.middleware.OnboardingMiddleware`
 
-`OnboardingMiddleware` redirects a page load from a held account to `onboarding:name`, after starting the account's record. It belongs in `MIDDLEWARE` after `allauth.account.middleware.AccountMiddleware`. See {py:class}`~fairdm.contrib.onboarding.middleware.OnboardingMiddleware`.
+`OnboardingMiddleware` redirects a page load from a held account to `onboarding:name`, after starting the account's record. It belongs in `MIDDLEWARE` after `allauth.account.middleware.AccountMiddleware`.
 
 A page load is a `GET` whose `Accept` header includes `text/html` and that has no `HX-Request` header, read from `request.headers` because the htmx middleware runs later. A post, an htmx request and a request that does not accept HTML are never redirected. Which addresses stay open is decided from the route the address resolves to, never from a prefix, and an address that resolves to nothing stays open.
 
@@ -291,7 +291,7 @@ MIDDLEWARE = [
 
 ## The organization picker
 
-`AffiliationPicker(person, query, here)` builds what the picker on the where-you-work step lists, and `context()` returns it. `here` is the step's address with a query in it, which each row's address extends. `affiliation_results(person, query, here)` returns the same dictionary. See {py:class}`~fairdm.contrib.onboarding.picker.AffiliationPicker`.
+{py:class}`AffiliationPicker(person, query, here) <fairdm.contrib.onboarding.picker.AffiliationPicker>` builds what the picker on the where-you-work step lists, and `context()` returns it. `here` is the step's address with a query in it, which each row's address extends. `affiliation_results(person, query, here)` returns the same dictionary.
 
 | Key | What it holds |
 |---|---|

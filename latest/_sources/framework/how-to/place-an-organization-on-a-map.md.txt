@@ -1,8 +1,8 @@
 # Place an organization on a map
 
-This how-to gives an organization a point in a form of your own, so that its page shows a map. Do it when a portal edits organizations through a form other than the ones FairDM provides.
+An organization's page shows a map once the organization has a point. A portal that edits organizations through a form of its own has to ask for that point itself.
 
-It builds on [Locations](../guides/locations.md#organizations-on-a-map), which explains how an organization holds its point and how the form field reads it. The example is the sediment cores portal, which keeps a form for the repositories that store its cores.
+You add a location field to such a form and place one organization from code. It builds on [Locations](../guides/locations.md#organizations-on-a-map), which explains how an organization holds its point and how the form field reads it. The example is the sediment cores portal, which keeps a form for the repositories that store its cores.
 
 ## Add the form
 
@@ -33,4 +33,4 @@ The form asks for a latitude and a longitude in signed decimal degrees, WGS 84. 
 
 Two organizations at the same coordinates each hold their own point, so moving one leaves the other where it was. FairDM's own organization profile form already asks for **Coordinates** this way. An organization created or updated from ROR takes the coordinates ROR publishes, and one for which ROR gives none keeps the point it had.
 
-The [location fields reference](../reference/location.md) gives the input's rules, and [Locations](../guides/locations.md#finding-records-by-place) searches organizations by place.
+Organizations can be [searched by place](../guides/locations.md#finding-records-by-place), and the input follows the rules of the [location field](../reference/location.md).

@@ -262,13 +262,25 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="registering-a-type">
 <h1>Registering a type<a class="headerlink" aria-label="Link to this heading: Registering a type" href="#registering-a-type" title="Link to this heading">¶</a></h1>
 <p>A registration is a short class that names a model and the fields that matter for it. From it, FairDM builds the type’s form, table, filters, API and admin page, and adds the type to the portal’s menus and listings.</p>
-<p>The <a class="reference internal" href="sample-types.html"><span class="std std-doc">sample types</span></a> and <a class="reference internal" href="measurement-types.html"><span class="std std-doc">measurement types</span></a> guides register the sediment sample and the grain size measurement with a list of fields and nothing else. This guide explains what that registration produces, and adds the options a portal reaches for next: a table with its own columns, a wider search and a description of the type.</p>
+<p>This guide builds on the <a class="reference internal" href="sample-types.html"><span class="std std-doc">sample types</span></a> and <a class="reference internal" href="measurement-types.html"><span class="std std-doc">measurement types</span></a> guides, which register the sediment sample and the grain size measurement with a list of fields and nothing else. It explains what that registration produces, and adds the options a portal reaches for next: a table with its own columns, a wider search and a description of the type.</p>
 <section id="a-registration">
 <h2>A registration<a class="headerlink" aria-label="Link to this heading: A registration" href="#a-registration" title="Link to this heading">¶</a></h2>
 <p>A registration lives in a module named <code class="docutils literal notranslate"><span class="pre">config.py</span></code> in the app. FairDM imports the module of that name from every installed app when the portal starts, so the name is what makes it found:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -332,7 +344,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A listing shows only records in published datasets, to everyone alike. A portal with a registered type and no published dataset has an empty listing, and signing in changes nothing. Records arrive through the administration pages, the API or a file imported into a dataset, because the portal has no page that creates one sample at a time.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>The plural name is an address</p>
-<p>The API address is built from <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, and nothing redirects from an old address. Renaming the plural breaks every script that reads the type’s API. The <a class="reference internal" href="the-api.html#the-types-address"><span class="std std-ref">API guide</span></a> shows how to change the address on purpose.</p>
+<p>The API address is built from <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, and nothing redirects from an old address. Renaming the plural breaks every script that reads the type’s API, unless you <a class="reference internal" href="the-api.html#the-types-address"><span class="std std-ref">change the address on purpose</span></a>.</p>
 </div>
 <section id="how-each-part-is-chosen">
 <h3>How each part is chosen<a class="headerlink" aria-label="Link to this heading: How each part is chosen" href="#how-each-part-is-chosen" title="Link to this heading">¶</a></h3>
@@ -363,8 +375,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">search_fields</span></code> adds to the default paths and never replaces them. Each entry is a path to a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> or a <code class="docutils literal notranslate"><span class="pre">TextField</span></code>, and a path across a relation, such as <code class="docutils literal notranslate"><span class="pre">&quot;dataset__name&quot;</span></code>, works too. A path that ends anywhere else stops the portal at start-up with a <code class="docutils literal notranslate"><span class="pre">FieldValidationError</span></code>. A search keeps every record in which any word of the term appears in any of the paths, ignoring case, so <code class="docutils literal notranslate"><span class="pre">C-14</span></code> finds the samples cut from core C-14.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>An index is yours to add</p>
-<p>FairDM indexes the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>. A plain <code class="docutils literal notranslate"><span class="pre">db_index=True</span></code> does not help, because a search for part of a word cannot use it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db.indexes</span><span class="w"> </span><span class="kn">import</span> <span class="n">trigram_index</span>
+<p>FairDM <a class="reference internal" href="../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html"><span class="std std-doc">indexes</span></a> the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>. A plain <code class="docutils literal notranslate"><span class="pre">db_index=True</span></code> does not help, because a search for part of a word cannot use it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db.indexes</span><span class="w"> </span><span class="kn">import</span> <span class="n">trigram_index</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SedimentSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
@@ -374,7 +388,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="n">indexes</span> <span class="o">=</span> <span class="p">[</span><span class="n">trigram_index</span><span class="p">(</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"sediment_core_trgm_idx"</span><span class="p">)]</span>
 </pre></div>
 </div>
-<p>The index needs PostgreSQL’s <code class="docutils literal notranslate"><span class="pre">pg_trgm</span></code> extension, which FairDM’s own migrations install. The migration <code class="docutils literal notranslate"><span class="pre">makemigrations</span></code> writes for your model depends on FairDM’s latest sample or measurement migration, which runs after the one that installs the extension; a migration you write by hand must list a dependency on one of those too. <a class="reference internal" href="../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.html"><span class="std std-doc">ADR 0016</span></a> records which fields FairDM indexes and why.</p>
+<p>The index needs PostgreSQL’s <code class="docutils literal notranslate"><span class="pre">pg_trgm</span></code> extension, which FairDM’s own migrations install. The migration <code class="docutils literal notranslate"><span class="pre">makemigrations</span></code> writes for your model depends on FairDM’s latest sample or measurement migration, which runs after the one that installs the extension. A migration you write by hand must list a dependency on one of those too.</p>
 </div>
 </section>
 <section id="describing-the-type">
@@ -382,28 +396,54 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A type can say what it is, who maintains it and how to cite its protocol. The portal shows this on each record’s page and in the API documentation:</p>
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id4" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
-    <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
-    <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
-<span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="s2">"depth"</span><span class="p">,</span>
+        <span class="s2">"collected_on"</span><span class="p">,</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> and <code class="docutils literal notranslate"><span class="pre">Authority</span></code> come from <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code>, as does <code class="docutils literal notranslate"><span class="pre">Citation</span></code>, which takes a <code class="docutils literal notranslate"><span class="pre">text</span></code> and a <code class="docutils literal notranslate"><span class="pre">doi</span></code>. Every attribute is optional. <code class="docutils literal notranslate"><span class="pre">display_name</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code> on the configuration are shorter alternatives when there is no more to say. The <a class="reference internal" href="../reference/model-configuration.html#modelmetadata"><span class="std std-ref">model configuration reference</span></a> lists each attribute and where it is shown.</p>
+<p>Every attribute is optional. <code class="docutils literal notranslate"><span class="pre">display_name</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code> on the configuration are shorter alternatives when there is no more to say. Each of the <a class="reference internal" href="../reference/model-configuration.html#modelmetadata"><span class="std std-ref">attributes</span></a> is shown in a place of its own, and a protocol’s citation is one of them.</p>
 </section>
 <section id="taking-over-a-part">
 <h2>Taking over a part<a class="headerlink" aria-label="Link to this heading: Taking over a part" href="#taking-over-a-part" title="Link to this heading">¶</a></h2>
 <p>Registration is where a portal starts, not a limit. When a field list can’t say what you need, a part can be replaced with a class of your own in <code class="docutils literal notranslate"><span class="pre">form_class</span></code>, <code class="docutils literal notranslate"><span class="pre">table_class</span></code>, <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code>, <code class="docutils literal notranslate"><span class="pre">serializer_class</span></code> or <code class="docutils literal notranslate"><span class="pre">admin_class</span></code>, and the other parts stay generated. The <a class="reference internal" href="forms-tables-filters-and-the-admin.html"><span class="std std-doc">forms, tables, filters and admin guide</span></a> writes a form, a filter set and an admin class for the example app.</p>
 <p>Each part is reached through an accessor, such as <code class="docutils literal notranslate"><span class="pre">get_form_class()</span></code>, which every page and endpoint calls. An accessor builds the class again on each call and nothing is cached, so overriding one changes what the whole portal receives:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">get_for_model</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">)</span>
 <span class="n">config</span><span class="o">.</span><span class="n">get_table_class</span><span class="p">()</span>  <span class="c1"># the table the listing draws</span>
 <span class="n">config</span><span class="o">.</span><span class="n">resolve_fields</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)</span>  <span class="c1"># ["name", "core_number", "depth", "texture", "dataset"]</span>
 </pre></div>
 </div>
-<p>A part can’t have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up. Every option, accessor and refused configuration is in the <a class="reference internal" href="../reference/model-configuration.html"><span class="std std-doc">model configuration reference</span></a>.</p>
+<p>A part can’t have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up, as it refuses every <a class="reference internal" href="../reference/model-configuration.html"><span class="std std-doc">configuration it cannot build</span></a>.</p>
 </section>
 </section>
 

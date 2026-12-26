@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/back-up-a-portal.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal backs up its database and its uploaded files every week with no configuration. This page changes the schedule, runs a backup at once and encrypts the backups to a key you hold. Backups are..." />
-<meta name="description" content="A portal backs up its database and its uploaded files every week with no configuration. This page changes the schedule, runs a backup at once and encrypts the backups to a key you hold. Backups are..." />
+<meta property="og:description" content="A portal backs up its database and its uploaded files every week with no configuration, and a backup only helps if you can choose when it runs and who can read it. This guide changes the schedule, ..." />
+<meta name="description" content="A portal backs up its database and its uploaded files every week with no configuration, and a backup only helps if you can choose when it runs and who can read it. This guide changes the schedule, ..." />
 
     <title>Back up a portal &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -251,14 +251,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#run-a-backup-now">Run a backup now</a></li>
 <li><a class="daisy-toc-link reference internal" href="#encrypt-the-backups">Encrypt the backups</a></li>
 <li><a class="daisy-toc-link reference internal" href="#backups-on-your-own-disk">Backups on your own disk</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="back-up-a-portal">
 <h1>Back up a portal<a class="headerlink" aria-label="Link to this heading: Back up a portal" href="#back-up-a-portal" title="Link to this heading">¶</a></h1>
-<p>A portal backs up its database and its uploaded files every week with no configuration. This page changes the schedule, runs a backup at once and encrypts the backups to a key you hold.</p>
-<p>Backups are Celery tasks, so they need the worker and the single <code class="docutils literal notranslate"><span class="pre">beat</span></code> service that the <a class="reference internal" href="../guides/deployment.html#the-worker-and-the-scheduler"><span class="std std-ref">deployment guide</span></a> runs beside the portal. The commands below run on the server, in the folder of the sediment portal’s production stack and its <code class="docutils literal notranslate"><span class="pre">.env</span></code>.</p>
+<p>A portal backs up its database and its uploaded files every week with no configuration, and a backup only helps if you can choose when it runs and who can read it.</p>
+<p>This guide changes the schedule, runs a backup at once and encrypts the backups to a key you hold. It builds on the <a class="reference internal" href="../guides/deployment.html#the-worker-and-the-scheduler"><span class="std std-ref">deployment guide</span></a>, whose worker and single <code class="docutils literal notranslate"><span class="pre">beat</span></code> service run the backups as Celery tasks beside the portal. The commands run on the server, in the folder of the sediment portal’s production stack and its <code class="docutils literal notranslate"><span class="pre">.env</span></code>.</p>
 <section id="what-runs-by-default">
 <h2>What runs by default<a class="headerlink" aria-label="Link to this heading: What runs by default" href="#what-runs-by-default" title="Link to this heading">¶</a></h2>
 <p>Migrating the portal creates two periodic tasks, listed in the administration pages under <strong>Periodic tasks</strong>:</p>
@@ -295,7 +296,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>backup
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">--database-only</span></code> or <code class="docutils literal notranslate"><span class="pre">--media-only</span></code> writes one of the two. The <a class="reference internal" href="../reference/management-commands.html#backup"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">backup</span></code> command</span></a> lists its options. From your own code, <code class="docutils literal notranslate"><span class="pre">run_backup(&quot;database&quot;)</span></code> or <code class="docutils literal notranslate"><span class="pre">run_backup(&quot;media&quot;)</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.backups.run</span></code> writes the same backup, and its errors are in the <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.backups.run.html#fairdm.backups.run.run_backup" title="fairdm.backups.run.run_backup"><code class="xref py py-func docutils literal notranslate"><span class="pre">generated</span> <span class="pre">API</span> <span class="pre">reference</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--database-only</span></code> or <code class="docutils literal notranslate"><span class="pre">--media-only</span></code> writes one of the two, and the <a class="reference internal" href="../reference/management-commands.html#backup"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">backup</span></code> command</span></a> then removes the oldest backups the way the scheduled tasks do. Code of your own writes the same backup with <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.backups.run.html#fairdm.backups.run.run_backup" title="fairdm.backups.run.run_backup"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_backup()</span></code></a>, which takes <code class="docutils literal notranslate"><span class="pre">&quot;database&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;media&quot;</span></code> and lets any failure propagate:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.backups.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_backup</span>
+
+<span class="n">run_backup</span><span class="p">(</span><span class="s2">"database"</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="encrypt-the-backups">
 <h2>Encrypt the backups<a class="headerlink" aria-label="Link to this heading: Encrypt the backups" href="#encrypt-the-backups" title="Link to this heading">¶</a></h2>
@@ -332,6 +338,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>A production portal that keeps them on its own disk reports <a class="reference internal" href="../../administrators/reference/configuration-checks.html#fairdm-w700-backups-are-kept-on-the-local-disk"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></span></a>, because backups kept there are lost with the server. django-dbbackup 5 refuses the two storage settings of its 4.x series, so <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> is the only way to choose.</p>
 </section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The portal writes a database backup and a file backup on the schedule you chose, keeps the number you set of each kind, and encrypts each to your public key, so the file names end in <code class="docutils literal notranslate"><span class="pre">.gpg</span></code>. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">listbackups</span></code> shows the newest ones, and <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> reports neither <code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code> nor <code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code>. A copy of the private key sits somewhere the server can’t reach.</p>
+</section>
 </section>
 
         </article>
@@ -359,6 +369,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#run-a-backup-now">Run a backup now</a></li>
 <li><a class="daisy-toc-link reference internal" href="#encrypt-the-backups">Encrypt the backups</a></li>
 <li><a class="daisy-toc-link reference internal" href="#backups-on-your-own-disk">Backups on your own disk</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

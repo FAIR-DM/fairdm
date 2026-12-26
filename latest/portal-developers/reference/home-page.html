@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/home-page.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The landing page at/ is a stack of sections, each in a template block of its own and fed by one method of the home view. This page lists the sections, the blocks and the view’s attributes and metho..." />
-<meta name="description" content="The landing page at/ is a stack of sections, each in a template block of its own and fed by one method of the home view. This page lists the sections, the blocks and the view’s attributes and metho..." />
+<meta property="og:description" content="The landing page at/ is a stack of sections, each in a template block of its own and fed by one method of the home view. The address/ shows two pages. A signed-in user gets a dashboard ( fairdm/das..." />
+<meta name="description" content="The landing page at/ is a stack of sections, each in a template block of its own and fed by one method of the home view. The address/ shows two pages. A signed-in user gets a dashboard ( fairdm/das..." />
 
     <title>Home page &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -259,8 +259,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="home-page">
 <h1>Home page<a class="headerlink" aria-label="Link to this heading: Home page" href="#home-page" title="Link to this heading">¶</a></h1>
-<p>The landing page at <code class="docutils literal notranslate"><span class="pre">/</span></code> is a stack of sections, each in a template block of its own and fed by one method of the home view. This page lists the sections, the blocks and the view’s attributes and methods.</p>
-<p>The address <code class="docutils literal notranslate"><span class="pre">/</span></code> shows two pages. A signed-in user gets a dashboard (<code class="docutils literal notranslate"><span class="pre">fairdm/dashboard.html</span></code>). Everyone else gets the landing page (<code class="docutils literal notranslate"><span class="pre">fairdm/landing.html</span></code>), which this page describes: its sections, the template blocks that hold them and the view that feeds them. The dashboard’s places, panels and context are described in <a class="reference internal" href="../../framework/reference/dashboard-page.html"><span class="std std-doc">Dashboard page</span></a>. What a visitor sees on the screen is described in <a class="reference internal" href="../../users/home.html"><span class="std std-doc">the home screen</span></a>. The settings that change the page are described in <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a>: <code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> and <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code>.</p>
+<p>The landing page at <code class="docutils literal notranslate"><span class="pre">/</span></code> is a stack of sections, each in a template block of its own and fed by one method of the home view.</p>
+<p>The address <code class="docutils literal notranslate"><span class="pre">/</span></code> shows two pages. A signed-in user gets a dashboard (<code class="docutils literal notranslate"><span class="pre">fairdm/dashboard.html</span></code>), whose places, panels and context are in <a class="reference internal" href="../../framework/reference/dashboard-page.html"><span class="std std-doc">Dashboard page</span></a>. Everyone else gets the landing page (<code class="docutils literal notranslate"><span class="pre">fairdm/landing.html</span></code>), the page visitors see on <a class="reference internal" href="../../users/home.html"><span class="std std-doc">the home screen</span></a>. The sections below give its sections, the template blocks that hold them and the view that feeds them. <code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> and <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code> change the page, and <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a> lists them.</p>
 <p>The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is <code class="docutils literal notranslate"><span class="pre">fairdm.views.generic.FairDMHomeView</span></code>, routed at <code class="docutils literal notranslate"><span class="pre">/</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.conf.urls</span></code>.</p>
 <section id="sections">
 <h2>Sections<a class="headerlink" aria-label="Link to this heading: Sections" href="#sections" title="Link to this heading">¶</a></h2>
@@ -394,6 +394,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="fairdmhomeview">
 <h2><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMHomeView" href="#fairdmhomeview" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code> is the view at <code class="docutils literal notranslate"><span class="pre">/</span></code>. Its attributes set how much each section shows, and its methods build what the sections draw.</p>
 <section id="attributes">
 <h3>Attributes<a class="headerlink" aria-label="Link to this heading: Attributes" href="#attributes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -437,7 +438,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">sediments/views.py</span><a class="headerlink" aria-label="Link to this code: sediments/views.py" href="#id3" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">HomeView</span><span class="p">(</span><span class="n">FairDMHomeView</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.generic</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMHomeView</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HomeView</span><span class="p">(</span><span class="n">FairDMHomeView</span><span class="p">):</span>
     <span class="n">latest_limit</span> <span class="o">=</span> <span class="mi">6</span>
     <span class="n">people_limit</span> <span class="o">=</span> <span class="mi">12</span>
 

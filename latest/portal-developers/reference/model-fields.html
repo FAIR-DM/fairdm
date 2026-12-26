@@ -246,7 +246,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#import">Import</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declaring-a-field">Declaring a field</a></li>
 <li><a class="daisy-toc-link reference internal" href="#quantity-fields">Quantity fields</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#quantityfield">QuantityField</a></li>
 <li><a class="daisy-toc-link reference internal" href="#decimalquantityfield">DecimalQuantityField</a></li>
@@ -265,9 +265,9 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="model-fields">
 <h1>Model fields<a class="headerlink" aria-label="Link to this heading: Model fields" href="#model-fields" title="Link to this heading">¶</a></h1>
 <p>FairDM and the vocabulary package it installs add fields to Django’s own for quantities with units, dates known only in part and terms from a controlled vocabulary. A sample or measurement type declares them like any other model field, and the portal’s forms, tables, filters and API know how to handle each one.</p>
-<section id="import">
-<h2>Import<a class="headerlink" aria-label="Link to this heading: Import" href="#import" title="Link to this heading">¶</a></h2>
-<p>Import the quantity and partial-date fields from <code class="docutils literal notranslate"><span class="pre">fairdm.db.models</span></code>, which also exports every field and class that <code class="docutils literal notranslate"><span class="pre">django.db.models</span></code> does:</p>
+<section id="declaring-a-field">
+<h2>Declaring a field<a class="headerlink" aria-label="Link to this heading: Declaring a field" href="#declaring-a-field" title="Link to this heading">¶</a></h2>
+<p>The quantity and partial-date fields sit beside Django’s own in one <code class="docutils literal notranslate"><span class="pre">models</span></code> namespace, so a single import serves every field of a type:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
 
@@ -276,7 +276,10 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="n">depth</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QuantityField</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ConceptField</span></code> and <code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code> are not part of FairDM. Import them from <code class="docutils literal notranslate"><span class="pre">controlled_vocabularies.fields</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ConceptField</span></code> and <code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code> are not part of FairDM. They come with the vocabulary package it installs:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">controlled_vocabularies.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConceptField</span><span class="p">,</span> <span class="n">MultiConceptField</span>
+</pre></div>
+</div>
 </section>
 <section id="quantity-fields">
 <h2>Quantity fields<a class="headerlink" aria-label="Link to this heading: Quantity fields" href="#quantity-fields" title="Link to this heading">¶</a></h2>
@@ -289,7 +292,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>A value read from the database is a quantity in the base units. A value you have only assigned to an unsaved instance stays as you assigned it until the record is read back.</p></li>
 <li><p>Validators run against the number, not the quantity. <code class="docutils literal notranslate"><span class="pre">MinValueValidator(0)</span></code> works.</p></li>
 <li><p>The form field is a number box with a unit list beside it. A value entered in any listed unit is converted to the base units.</p></li>
-<li><p>The REST API returns a quantity as <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">…,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">…}</span></code> in the base units and accepts it in any listed unit, as <a class="reference internal" href="../../framework/reference/rest-api.html#quantities"><span class="std std-ref">its quantities section</span></a> describes.</p></li>
+<li><p>The REST API returns a quantity as <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">…,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">…}</span></code> in the base units and accepts it in any listed unit, with the request and response shapes given under <a class="reference internal" href="../../framework/reference/rest-api.html#quantities"><span class="std std-ref">Quantities</span></a> in the REST API reference.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quantityfield.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 
@@ -565,7 +568,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">vocabulary</span></code> is the address of a concept scheme, several addresses, or a <code class="docutils literal notranslate"><span class="pre">Vocabulary(uri)</span></code> from the same module. A slug raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when the field is declared. <code class="docutils literal notranslate"><span class="pre">collection</span></code> is the address of one of the vocabulary’s collections and limits the field to its members, and <code class="docutils literal notranslate"><span class="pre">branch</span></code> is the address of a concept and limits the field to it and every concept below it. Each needs exactly one vocabulary.</p>
-<p>The field adds <code class="docutils literal notranslate"><span class="pre">get_&lt;field</span> <span class="pre">name&gt;_label()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_&lt;field</span> <span class="pre">name&gt;_uri()</span></code> to the model. Its migration records the addresses only. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">sync_vocabularies</span></code> loads the vocabulary. The vocabularies FairDM uses are described in <a class="reference internal" href="../../about/standards.html"><span class="std std-doc">Controlled vocabularies</span></a>.</p>
+<p>The field adds <code class="docutils literal notranslate"><span class="pre">get_&lt;field</span> <span class="pre">name&gt;_label()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_&lt;field</span> <span class="pre">name&gt;_uri()</span></code> to the model. Its migration records the addresses only. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">sync_vocabularies</span></code> loads the vocabulary. <a class="reference internal" href="../../about/standards.html"><span class="std std-doc">Controlled vocabularies</span></a> lists the vocabularies FairDM uses.</p>
 </section>
 <section id="multiconceptfield">
 <h2>MultiConceptField<a class="headerlink" aria-label="Link to this heading: MultiConceptField" href="#multiconceptfield" title="Link to this heading">¶</a></h2>
@@ -629,7 +632,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#import">Import</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declaring-a-field">Declaring a field</a></li>
 <li><a class="daisy-toc-link reference internal" href="#quantity-fields">Quantity fields</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#quantityfield">QuantityField</a></li>
 <li><a class="daisy-toc-link reference internal" href="#decimalquantityfield">DecimalQuantityField</a></li>

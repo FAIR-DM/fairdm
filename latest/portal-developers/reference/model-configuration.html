@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/model-configuration.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A registration is a ModelConfiguration subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses. This p..." />
-<meta name="description" content="A registration is a ModelConfiguration subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses. This p..." />
+<meta property="og:description" content="A registration is a ModelConfiguration subclass that names a model and how its parts are built. ModelConfiguration is the class a portal writes to register a sample or measurement type. The section..." />
+<meta name="description" content="A registration is a ModelConfiguration subclass that names a model and how its parts are built. ModelConfiguration is the class a portal writes to register a sample or measurement type. The section..." />
 
     <title>Model configuration &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -272,8 +272,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="model-configuration">
 <h1>Model configuration<a class="headerlink" aria-label="Link to this heading: Model configuration" href="#model-configuration" title="Link to this heading">¶</a></h1>
-<p>A registration is a <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses.</p>
-<p>This page describes <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code>, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type’s metadata. It does not show how to register a type, which is in <a class="reference internal" href="../guides/registering-a-type.html"><span class="std std-doc">Registering a type</span></a>, or describe the registry that stores configurations, which is in <a class="reference internal" href="../../framework/reference/registry.html"><span class="std std-doc">The registry</span></a>.</p>
+<p>A registration is a <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> subclass that names a model and how its parts are built.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> is the class a portal writes to register a sample or measurement type. The sections below give every option it takes, its methods, the classes that hold a type’s metadata and what the registry refuses. <a class="reference internal" href="../guides/registering-a-type.html"><span class="std std-doc">Registering a type</span></a> registers the sediment types, and <a class="reference internal" href="../../framework/reference/registry.html"><span class="std std-doc">The registry</span></a> stores the configurations.</p>
 <section id="import">
 <h2>Import<a class="headerlink" aria-label="Link to this heading: Import" href="#import" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -295,7 +295,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A configuration is a subclass that sets class attributes, the way <code class="docutils literal notranslate"><span class="pre">Meta</span></code> and <code class="docutils literal notranslate"><span class="pre">ModelAdmin</span></code> are written. The <code class="docutils literal notranslate"><span class="pre">register</span></code> decorator builds one instance of it.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -305,10 +317,38 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="s2">"collected_on"</span><span class="p">,</span>
         <span class="s2">"texture"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
+
+
+<span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"method"</span><span class="p">,</span>
+        <span class="s2">"value"</span><span class="p">,</span>
+        <span class="s2">"uncertainty"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
+    <span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
+    <span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
 </pre></div>
 </div>
 </div>
-<p>The examples on this page are the registrations of the sediment portal’s types, from the <a class="reference internal" href="../guides/registering-a-type.html"><span class="std std-doc">registering guide</span></a>. Every method is also in the <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration" title="fairdm.registry.config.ModelConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">generated</span> <span class="pre">API</span> <span class="pre">reference</span></code></a>.</p>
+<p>The examples on this page are the registrations of the sediment portal’s types. Every method is also in the <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration" title="fairdm.registry.config.ModelConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">generated</span> <span class="pre">API</span> <span class="pre">reference</span></code></a>.</p>
 <p>An instance is built from this signature, which the decorator calls without arguments. Building one by hand gives a configuration that is not registered, such as one a test compares:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ModelConfiguration</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">overrides</span><span class="p">)</span>
 
@@ -320,11 +360,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" aria-label="Link to this heading: Options" href="#options" title="Link to this heading">¶</a></h2>
+<p>Each option is a class attribute of a configuration, and each can also be passed as a keyword of <code class="docutils literal notranslate"><span class="pre">overrides</span></code>.</p>
 <section id="model">
 <h3><code class="docutils literal notranslate"><span class="pre">model</span></code><a class="headerlink" aria-label="Link to this heading: model" href="#model" title="Link to this heading">¶</a></h3>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">type[Model]</span></code>. Default: none, the option is required.</p>
 <p>The model the configuration describes.</p>
-<p>Accepts a concrete subclass of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or of <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>. A configuration built without a model raises <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>. The registry refuses any other model when it registers the configuration, as <a class="reference internal" href="#refused-configurations">refused configurations</a> lists.</p>
+<p>Accepts a concrete subclass of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or of <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>. A configuration built without a model raises <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>. The registry refuses any other model when it registers the configuration, and <a class="reference internal" href="#refused-configurations">refused configurations</a> lists what it refuses.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
 </pre></div>
 </div>
@@ -332,7 +373,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="metadata">
 <h3><code class="docutils literal notranslate"><span class="pre">metadata</span></code><a class="headerlink" aria-label="Link to this heading: metadata" href="#metadata" title="Link to this heading">¶</a></h3>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span> <span class="pre">|</span> <span class="pre">None</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which becomes an empty <code class="docutils literal notranslate"><span class="pre">ModelMetadata()</span></code> when the instance is built.</p>
-<p>Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. <a class="reference internal" href="#modelmetadata"><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code></a> lists what it holds.</p>
+<p>Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. What it holds is listed under <a class="reference internal" href="#modelmetadata"><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code></a>.</p>
 <p>Accepts a <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> instance.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
     <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
@@ -465,7 +506,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. The <a class="reference internal" href="../../framework/guides/templates-and-components.html#replace-a-generated-part"><span class="std std-ref">Templates and components guide</span></a> shows each way to take one over.</p>
+<p>A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. A portal takes a generated part over in the ways the <a class="reference internal" href="../../framework/guides/templates-and-components.html#replace-a-generated-part"><span class="std std-ref">Templates and components guide</span></a> gives.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
@@ -568,7 +609,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The flat list of field names for a component. <code class="docutils literal notranslate"><span class="pre">component</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;form&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;filterset&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;serializer&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;admin&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code></p></td>
-<td><p>The paths every record of the kind is searched by (<code class="docutils literal notranslate"><span class="pre">[&quot;name&quot;,</span> <span class="pre">&quot;local_id&quot;,</span> <span class="pre">&quot;uuid&quot;]</span></code> for a sample and for a measurement, from <code class="docutils literal notranslate"><span class="pre">fairdm.core.searching.SearchFields</span></code>), then those of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> that are not among them.</p></td>
+<td><p>The paths every record of the kind is searched by (<code class="docutils literal notranslate"><span class="pre">[&quot;name&quot;,</span> <span class="pre">&quot;local_id&quot;,</span> <span class="pre">&quot;uuid&quot;]</span></code> for a sample and for a measurement), then those of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> that are not among them.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_default_fields(model)</span></code></p></td>
 <td><p>The framework’s own choice of field names for a model. A class method.</p></td>

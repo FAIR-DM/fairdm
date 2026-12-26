@@ -1,8 +1,8 @@
 # Move a portal's files and backups to S3
 
-A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one. This page moves a portal that kept them on volumes, as portals did until production storage moved to S3.
+A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one.
 
-The [deployment guide](../guides/deployment.md#files-and-backups) explains how the portal uses the bucket. Here the sediment portal's files are on a volume named `sediment-portal-media`, mounted at `/app/media`, and its backups on `sediment-portal-backups`, mounted at `/var/lib/fairdm/backups`. You need a private bucket, `sediment-portal`, and an access key that can list, read and write it.
+This guide moves a portal that kept them on volumes, as portals did until production storage moved to S3. It builds on the [deployment guide](../guides/deployment.md#files-and-backups), where the portal keeps its files and backups in the bucket. Here the sediment portal's files are on a volume named `sediment-portal-media`, mounted at `/app/media`, and its backups on `sediment-portal-backups`, mounted at `/var/lib/fairdm/backups`. You need a private bucket, `sediment-portal`, and an access key that can list, read and write it.
 
 The database stores each upload as its path within the file storage, such as `projects/images/survey.jpg`, so only the files move and the database doesn't change.
 
@@ -53,10 +53,14 @@ The database stores each upload as its path within the file storage, such as `pr
 
    They report neither [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket) nor [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk).
 
-A record's image now opens from the bucket, and thumbnails are made again there the first time a page asks for each. `python manage.py listbackups` lists the copied backups beside the new ones, and [restoring a portal](restore-a-portal-from-a-backup.md) restores any of them.
+A record's image now opens from the bucket, and thumbnails are made again there the first time a page asks for each. `docker compose exec django python manage.py listbackups` lists the copied backups beside the new ones, and [restoring a portal](restore-a-portal-from-a-backup.md) restores any of them.
 
 :::{admonition} Keep the volumes for a while
 :class: note
 
 Remove the old volumes with `docker volume rm` only once you have opened a few records and a new backup has been written to the bucket.
 :::
+
+## The result
+
+The portal reads and writes its files in the bucket `sediment-portal`, and `check --deploy` reports neither `fairdm.E702` nor `fairdm.W700`. A record's image opens from the bucket, `listbackups` shows the copied backups beside new ones, and new backups land under `backups/`. The old volumes stay until you remove them.

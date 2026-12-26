@@ -2,7 +2,7 @@
 
 The dashboard is the page a signed-in person gets at `/`: their work in a wide column and the community in a side column, every place on it a template block a portal can fill.
 
-Visitors get the landing page at the same address, from the same view. {py:class}`~fairdm.views.generic.FairDMHomeView` is routed at `/` as `home` and renders `fairdm/dashboard.html` for a signed-in person. [Home page](../../portal-developers/reference/home-page.md) describes the landing page, and [Templates and components](../guides/templates-and-components.md#placing-it-on-the-dashboard) teaches how to fill the dashboard's blocks.
+Visitors get the landing page at the same address, from the same view. {py:class}`~fairdm.views.generic.FairDMHomeView` is routed at `/` as `home` and renders `fairdm/dashboard.html` for a signed-in person. A visitor's landing page is drawn by the same view from the template in the [home page reference](../../portal-developers/reference/home-page.md), and a portal fills the dashboard's blocks in its own templates, with the examples in [Templates and components](../guides/templates-and-components.md#placing-it-on-the-dashboard).
 
 ## Template blocks
 

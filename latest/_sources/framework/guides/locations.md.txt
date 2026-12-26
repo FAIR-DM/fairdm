@@ -2,7 +2,7 @@
 
 A sample, a measurement and an organization hold their place as a value of their own, and FairDM's forms, lookups, files and API all read it from there. No record points to a shared place, so correcting one sample's coordinates moves that sample alone.
 
-Where a core was cut matters to everyone who later uses it, and a portal's records are only as findable by place as their coordinates are trustworthy. This guide builds on [records](records.md) and on [the fields guide](../../portal-developers/guides/fields.md#a-place-on-the-map), which sets a place from a form. It places two sediment cores, finds them by area and distance, and follows the place into a file and the API. [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md) records why the place is a value and not a row of its own.
+Where a core was cut matters to everyone who later uses it, and a portal's records are only as findable by place as their coordinates are trustworthy. This guide builds on [records](records.md) and on [the fields guide](../../portal-developers/guides/fields.md#a-place-on-the-map), which sets a place from a form. It places two sediment cores, finds them by area and distance, and follows the place into a file and the API. A place is [a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md) and not a row of its own.
 
 ```python
 from django.contrib.gis.geos import Point
@@ -63,7 +63,7 @@ The first line prints `C-14` and a distance of about 635 m, the second `C-15` an
 
 ## Where a measurement is
 
-A measurement may have a place of its own, such as a probe moved along a transect, and otherwise it is where its sample is. The sample's place counts only for a viewer who may open the sample, so a measurement can't give away the place of a sample that is private. [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records the rule. A measurement is therefore found by its effective location for a viewer, and its lookups take that viewer:
+A measurement may have a place of its own, such as a probe moved along a transect, and otherwise it is where its sample is. The sample's place [counts only for a viewer who may open the sample](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md), so a measurement can't give away the place of a sample that is private. A measurement is therefore found by its effective location for a viewer, and its lookups take that viewer:
 
 ```python
 from fairdm.core.measurement.models import Measurement
@@ -124,4 +124,4 @@ The API returns a sample's and a measurement's place as `location`, a GeoJSON `P
 
 ## Organizations on a map
 
-An organization's point is a plain `location`, so `Organization.objects.inside(box)` finds it like a sample, and `lat` and `lon` read it. It has no elevation or uncertainty. A form of your own sets it with [a `LocationField` of one point](../how-to/place-an-organization-on-a-map.md). The [import and export guide](import-and-export.md) follows the same columns into a file.
+An organization's point is a plain `location`, so `Organization.objects.inside(box)` finds it like a sample, and `lat` and `lon` read it. It has no elevation or uncertainty. A form of your own sets it with [a `LocationField` of one point](../how-to/place-an-organization-on-a-map.md). The same columns [go into a file](import-and-export.md#one-description-of-the-columns).

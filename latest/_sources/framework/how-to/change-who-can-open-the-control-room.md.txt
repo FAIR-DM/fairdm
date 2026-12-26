@@ -1,10 +1,10 @@
 # Change who can open the control room
 
-Every portal has the Django Control Room dashboard in its administration interface, with panels for Redis, the cache and Celery. This how-to lets a portal role open one panel, turns on Redis editing and removes the dashboard. Do it when the people who run the portal are not all superusers, or when a deployment shouldn't offer the dashboard at all.
+Every portal has the Django Control Room dashboard in its administration interface, with panels for Redis, the cache and Celery, and only superusers open it until the portal says otherwise. A portal changes that when the people who run it are not all superusers, or when a deployment shouldn't offer the dashboard at all.
 
-It builds on [Permissions](../guides/permissions.md#portal-roles), because a group that opens a panel is usually a [portal role](../reference/portal-roles.md). [Check the portal's services in the control room](../../administrators/how-to/check-the-portals-services-in-the-control-room.md) describes what the panels show. [ADR 0043](../../adr/0043-the-operations-dashboard-is-for-superusers-only.md) records why only superusers open them by default.
+You let a portal role open one panel, turn on Redis editing, remove the dashboard and add the development panels, where FairDM [keeps the operations dashboard for superusers](../../adr/0043-the-operations-dashboard-is-for-superusers-only.md) by default. It builds on [Permissions](../guides/permissions.md#portal-roles), because a group that opens a panel is usually a [portal role](../reference/portal-roles.md). Administrators [check the portal's services in the control room](../../administrators/how-to/check-the-portals-services-in-the-control-room.md), and these steps decide who gets there.
 
-Each package reads its own settings dictionary, and the names are in the [settings reference](../../portal-developers/reference/settings.md#operations-dashboard). Assign a dictionary in the settings module after `fairdm.setup()`, as [Changing a setting](../../portal-developers/guides/settings.md#changing-a-setting) describes. A dictionary you assign replaces FairDM's whole dictionary, so repeat `REQUIRE_SUPERUSER` and, for Redis, `INSTANCES`.
+Each package reads its own settings dictionary, and the names are in the [settings reference](../../portal-developers/reference/settings.md#operations-dashboard). Assign a dictionary in the settings module after `fairdm.setup()`, the usual way to [change a setting](../../portal-developers/guides/settings.md#changing-a-setting). A dictionary you assign replaces FairDM's whole dictionary, so repeat `REQUIRE_SUPERUSER` and, for Redis, `INSTANCES`.
 
 ## Give a group one panel
 

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/count-api-callers-behind-a-proxy.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Behind a reverse proxy or a load balancer, the portal can only find a caller’s address when it knows how many proxies stand in front of it. This page sets that number, which a production portal nee..." />
-<meta name="description" content="Behind a reverse proxy or a load balancer, the portal can only find a caller’s address when it knows how many proxies stand in front of it. This page sets that number, which a production portal nee..." />
+<meta property="og:description" content="Behind a reverse proxy or a load balancer, the portal finds a caller’s address only when it knows how many proxies stand in front of it. This guide sets that number, which a production portal needs..." />
+<meta name="description" content="Behind a reverse proxy or a load balancer, the portal finds a caller’s address only when it knows how many proxies stand in front of it. This guide sets that number, which a production portal needs..." />
 
     <title>Count API callers behind a proxy &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -247,14 +247,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#set-the-number-of-proxies">Set the number of proxies</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="count-api-callers-behind-a-proxy">
 <h1>Count API callers behind a proxy<a class="headerlink" aria-label="Link to this heading: Count API callers behind a proxy" href="#count-api-callers-behind-a-proxy" title="Link to this heading">¶</a></h1>
-<p>Behind a reverse proxy or a load balancer, the portal can only find a caller’s address when it knows how many proxies stand in front of it. This page sets that number, which a production portal needs before it will start.</p>
-<p>The <a class="reference internal" href="../guides/the-api.html#how-callers-are-limited"><span class="std std-ref">API guide</span></a> explains why an anonymous caller is counted by its address. The sediment portal sits behind one reverse proxy that ends TLS, as the <a class="reference internal" href="../guides/deployment.html#putting-it-on-a-server"><span class="std std-ref">deployment guide</span></a> sets up.</p>
+<p>Behind a reverse proxy or a load balancer, the portal finds a caller’s address only when it knows how many proxies stand in front of it.</p>
+<p>This guide sets that number, which a production portal needs before it will start. It builds on the <a class="reference internal" href="../guides/the-api.html#how-callers-are-limited"><span class="std std-ref">API guide</span></a>, where an anonymous caller is counted by its address, so the address has to be the caller’s own and not the proxy’s. The sediment portal sits behind one reverse proxy that ends TLS, as the <a class="reference internal" href="../guides/deployment.html#putting-it-on-a-server"><span class="std std-ref">deployment guide</span></a> sets up.</p>
 <section id="set-the-number-of-proxies">
 <h2>Set the number of proxies<a class="headerlink" aria-label="Link to this heading: Set the number of proxies" href="#set-the-number-of-proxies" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
@@ -279,6 +280,10 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <p>A number larger than the real count reaches an entry further left, which the caller wrote and can change, so a script that writes a new address on every request is never stopped. A smaller number counts every visitor as a proxy, so one busy visitor uses up everyone’s allowance. Change the number whenever you add or remove a proxy.</p>
 </div>
 </section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The portal starts, and <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> no longer reports <code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code>. Each anonymous caller is counted by the address your own proxy recorded, so two callers behind the same proxy have separate allowances, and the search boxes in forms limit callers the same way.</p>
+</section>
 </section>
 
         </article>
@@ -302,6 +307,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#set-the-number-of-proxies">Set the number of proxies</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

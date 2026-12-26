@@ -258,13 +258,55 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="measurement-types">
 <h1>Measurement types<a class="headerlink" aria-label="Link to this heading: Measurement types" href="#measurement-types" title="Link to this heading">¶</a></h1>
 <p>A measurement type is a Django model with the fields of one kind of analysis on a sample. Name its result <code class="docutils literal notranslate"><span class="pre">value</span></code>, and the portal shows the result the same way on every page.</p>
-<p>A portal records what was measured as well as what was collected. A sediment core portal records the grain size of each sample, and might add a type for each other method its community reports, such as an XRF run or a radiocarbon date. This guide builds that portal’s grain size measurement, in the same <code class="docutils literal notranslate"><span class="pre">sediments</span></code> app as the <a class="reference internal" href="sample-types.html"><span class="std std-doc">sediment sample type</span></a>.</p>
+<p>A portal records what was measured as well as what was collected. A sediment core portal records the grain size of each sample, and might add a type for each other method its community reports, such as an XRF run or a radiocarbon date. This guide builds on the <a class="reference internal" href="sample-types.html"><span class="std std-doc">sample types guide</span></a>, and adds that portal’s grain size measurement to the same <code class="docutils literal notranslate"><span class="pre">sediments</span></code> app.</p>
 <section id="a-measurement-type">
 <h2>A measurement type<a class="headerlink" aria-label="Link to this heading: A measurement type" href="#a-measurement-type" title="Link to this heading">¶</a></h2>
-<p>A measurement type subclasses <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> and adds the fields of its analysis:</p>
+<p>A measurement type subclasses <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> and adds the fields of its analysis. The file holds the sediment sample from the sample types guide, with the grain size measurement after it:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/models.py</span><a class="headerlink" aria-label="Link to this code: sediments/models.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurement</span><span class="p">(</span><span class="n">Measurement</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">controlled_vocabularies.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConceptField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.validators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MinValueValidator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+
+<span class="n">SEDIMENT_TEXTURE</span> <span class="o">=</span> <span class="s2">"https://vocab.example.org/sediment-texture"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSample</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A sediment sample cut from a core."""</span>
+
+    <span class="n">core_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+        <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The number printed on the core tube."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">QuantityField</span><span class="p">(</span>
+        <span class="s2">"meter"</span><span class="p">,</span>
+        <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"Depth in the core at which the sample was cut."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">collected_on</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PartialDateField</span><span class="p">(</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"A year, a year and month, or a full date."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">texture</span> <span class="o">=</span> <span class="n">ConceptField</span><span class="p">(</span>
+        <span class="n">vocabulary</span><span class="o">=</span><span class="n">SEDIMENT_TEXTURE</span><span class="p">,</span>
+        <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">related_name</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"The dominant texture class."</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s2">"sediment sample"</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s2">"sediment samples"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurement</span><span class="p">(</span><span class="n">Measurement</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The median grain size of a sediment sample."""</span>
 
     <span class="n">method</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
@@ -294,16 +336,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> comes from <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.models</span></code>, and the fields from <code class="docutils literal notranslate"><span class="pre">fairdm.db.models</span></code>, which adds <a class="reference internal" href="../reference/model-fields.html#quantity-fields"><span class="std std-ref">quantity fields</span></a> to Django’s own. Create the migration as for any model:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
-python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+<p><code class="docutils literal notranslate"><span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code> are <a class="reference internal" href="../reference/model-fields.html#quantity-fields"><span class="std std-ref">quantity fields</span></a>, which FairDM adds to Django’s own. Create the migration as for any model:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 </pre></div>
 </div>
 </section>
 <section id="what-every-measurement-has">
 <h2>What every measurement has<a class="headerlink" aria-label="Link to this heading: What every measurement has" href="#what-every-measurement-has" title="Link to this heading">¶</a></h2>
 <p>Every measurement already has a <code class="docutils literal notranslate"><span class="pre">sample</span></code>, the sample it was made on, and a <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, the dataset it is published in. The two can differ. A grain size run published in this year’s dataset can be made on a sample collected for an older one. A measurement’s <code class="docutils literal notranslate"><span class="pre">sample</span></code> can be a sample of any type, so a grain size measurement made on a water sample is as valid as one made on a sediment sample.</p>
-<p>A measurement also has a name, an image, a <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, a location and the descriptions, dates, identifiers and contributors every record has. The <a class="reference internal" href="../reference/measurement.html"><span class="std std-doc">measurement model reference</span></a> lists each one with its options. As with samples, a type can’t declare a field with the name of one it inherits.</p>
+<p>A measurement also has a name, an image, a <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, a location and the descriptions, dates, identifiers and contributors every record has. Each has <a class="reference internal" href="../reference/measurement.html"><span class="std std-doc">its own options</span></a>. As with samples, a type can’t declare a field with the name of one it inherits.</p>
 </section>
 <section id="how-a-result-is-shown">
 <h2>How a result is shown<a class="headerlink" aria-label="Link to this heading: How a result is shown" href="#how-a-result-is-shown" title="Link to this heading">¶</a></h2>
@@ -321,15 +363,48 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 </ul>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>One headline result</p>
-<p><code class="docutils literal notranslate"><span class="pre">value</span></code> holds one figure. A type with several results, such as a spectrum with several peak heights, records them as ordinary fields and names the headline one <code class="docutils literal notranslate"><span class="pre">value</span></code>, or none at all. Its page can then show the others, as <a class="reference internal" href="#a-page-of-its-own">a page of its own</a> describes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">value</span></code> holds one figure. A type with several results, such as a spectrum with several peak heights, records them as ordinary fields and names the headline one <code class="docutils literal notranslate"><span class="pre">value</span></code>, or none at all. Its page can then show the others, in <a class="reference internal" href="#a-page-of-its-own">a template of its own</a>.</p>
 </div>
 </section>
 <section id="registering-the-type">
 <h2>Registering the type<a class="headerlink" aria-label="Link to this heading: Registering the type" href="#registering-the-type" title="Link to this heading">¶</a></h2>
-<p>A measurement type is registered in the app’s <code class="docutils literal notranslate"><span class="pre">config.py</span></code>, beside the app’s sample types:</p>
+<p>A measurement type is registered in the app’s <code class="docutils literal notranslate"><span class="pre">config.py</span></code>, beside the app’s sample types. The grain size measurement’s registration is the second class in the file:</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="s2">"depth"</span><span class="p">,</span>
+        <span class="s2">"collected_on"</span><span class="p">,</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
+
+
+<span class="nd">@register</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -338,15 +413,23 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
         <span class="s2">"value"</span><span class="p">,</span>
         <span class="s2">"uncertainty"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
+    <span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
+    <span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code> comes from <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.config</span></code>. Starting from its <code class="docutils literal notranslate"><span class="pre">fields</span></code> keeps the name, sample and dataset that every measurement form, table and API response needs. The <a class="reference internal" href="registering-a-type.html"><span class="std std-doc">registering guide</span></a> has the other options. The portal checks the registration when it starts, and <code class="docutils literal notranslate"><span class="pre">registry.is_registered('sediments.grainsizemeasurement')</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code> once it is read.</p>
-<p>Measurements are stored as samples are, in a table for each type joined to one base table, as the <a class="reference internal" href="sample-types.html#how-types-are-stored"><span class="std std-ref">sample types guide explains</span></a>. <code class="docutils literal notranslate"><span class="pre">Measurement.objects.all()</span></code> returns every measurement, each as its own type, and <code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurement.objects.all()</span></code> only grain size measurements.</p>
+<p>Starting from the <code class="docutils literal notranslate"><span class="pre">fields</span></code> of <code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code> keeps the name, sample and dataset that every measurement form, table and API response needs, and a configuration takes <a class="reference internal" href="registering-a-type.html"><span class="std std-doc">other options</span></a> to shape each part. The portal checks the registration when it starts, and <code class="docutils literal notranslate"><span class="pre">registry.is_registered('sediments.grainsizemeasurement')</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code> once it is read.</p>
+<p>Measurements are stored <a class="reference internal" href="sample-types.html#how-types-are-stored"><span class="std std-ref">as samples are</span></a>, in a table for each type joined to one base table. <code class="docutils literal notranslate"><span class="pre">Measurement.objects.all()</span></code> returns every measurement, each as its own type, and <code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurement.objects.all()</span></code> only grain size measurements.</p>
 </section>
 <section id="a-page-of-its-own">
 <h2>A page of its own<a class="headerlink" aria-label="Link to this heading: A page of its own" href="#a-page-of-its-own" title="Link to this heading">¶</a></h2>
-<p>Every measurement opens on a shared overview page. A type with a <code class="docutils literal notranslate"><span class="pre">value</span></code> has its result shown along the foot of the page’s header with no template at all. To show more, add a template named <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_overview.html</span></code> that extends <code class="docutils literal notranslate"><span class="pre">measurement/measurement_overview.html</span></code>, as a <a class="reference internal" href="sample-types.html#a-page-of-its-own"><span class="std std-ref">sample type’s page</span></a> does. In it, <code class="docutils literal notranslate"><span class="pre">measurement</span></code> is the record as its own type.</p>
+<p>Every measurement opens on a shared overview page. A type with a <code class="docutils literal notranslate"><span class="pre">value</span></code> has its result shown along the foot of the page’s header with no template at all. To show more, add a template named <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_overview.html</span></code> that extends <code class="docutils literal notranslate"><span class="pre">measurement/measurement_overview.html</span></code>, whose <a class="reference internal" href="../../framework/reference/overview-page-blocks.html"><span class="std std-doc">blocks</span></a> each hold one part of the page, as a <a class="reference internal" href="sample-types.html#a-page-of-its-own"><span class="std std-ref">sample type’s page</span></a> does. In it, <code class="docutils literal notranslate"><span class="pre">measurement</span></code> is the record as its own type.</p>
 <p>A type that records its result another way fills the <code class="docutils literal notranslate"><span class="pre">overview.result</span></code> block with <a class="reference internal" href="../../framework/reference/components.html#c-overview-result"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.result</span></code></span></a>:</p>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"measurement/measurement_overview.html"</span> <span class="cp">%}</span>
 
@@ -355,7 +438,6 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">overview.result</span> <span class="cp">%}</span>
 </pre></div>
 </div>
-<p>The other blocks are listed in the <a class="reference internal" href="../../framework/reference/overview-page-blocks.html"><span class="std std-doc">overview page blocks reference</span></a>, with what each one shows.</p>
 </section>
 </section>
 

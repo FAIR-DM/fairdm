@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/update-a-portal-to-a-newer-fairdm.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This page updates the sediment..." />
-<meta name="description" content="A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This page updates the sediment..." />
+<meta property="og:description" content="A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This guide updates the sedimen..." />
+<meta name="description" content="A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This guide updates the sedimen..." />
 
     <title>Update a portal to a newer FairDM &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,14 +248,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#update-the-repository">Update the repository</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deploy-it">Deploy it</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="update-a-portal-to-a-newer-fairdm">
 <h1>Update a portal to a newer FairDM<a class="headerlink" aria-label="Link to this heading: Update a portal to a newer FairDM" href="#update-a-portal-to-a-newer-fairdm" title="Link to this heading">¶</a></h1>
-<p>A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change. This page updates the sediment portal, resolves conflicts with its own changes and deploys the result.</p>
-<p>The sediment portal was generated from the template, as <a class="reference internal" href="../tutorial/1-create-your-portal.html"><span class="std std-doc">creating a portal</span></a> describes, and runs on a server with the production stack from the <a class="reference internal" href="../guides/deployment.html"><span class="std std-doc">deployment guide</span></a>. The steps take it from its current release to <code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code>. Read the release’s changelog first, which says whether an existing portal needs to do anything.</p>
+<p>A portal moves to a newer FairDM together with the portal template of the same release, which brings the FairDM pin, the base image and the PostGIS tag in one change.</p>
+<p>This guide updates the sediment portal, resolves conflicts with its own changes and deploys the result. It builds on the portal made in <a class="reference internal" href="../tutorial/1-create-your-portal.html"><span class="std std-doc">Create your portal</span></a> and on its production stack from the <a class="reference internal" href="../guides/deployment.html"><span class="std std-doc">deployment guide</span></a>. The steps take the portal from its current release to <code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code>. Read the release’s changelog first, which says whether an existing portal needs to do anything.</p>
 <section id="update-the-repository">
 <h2>Update the repository<a class="headerlink" aria-label="Link to this heading: Update the repository" href="#update-the-repository" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
@@ -307,6 +308,10 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <p>Dependabot opens a pull request when FairDM publishes a release. Run <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> on that branch, as above, rather than merging the bump alone, which would move FairDM without its image and database.</p>
 </div>
 </section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The sediment portal runs FairDM <code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code> on the new image. <code class="docutils literal notranslate"><span class="pre">.copier-answers.yml</span></code> records that release, the tests pass, and the portal serves its records as before, with any new migration applied. Your own changes are still in the files, and the next update starts from this release.</p>
+</section>
 </section>
 
         </article>
@@ -331,6 +336,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#update-the-repository">Update the repository</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deploy-it">Deploy it</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

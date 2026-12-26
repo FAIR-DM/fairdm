@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/restore-a-portal-from-a-backup.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal is restored from its encrypted backups with django-dbbackup’s listbackups, dbrestore and mediarestore commands, run in a one-off container of the portal’s production stack. A trial restore..." />
-<meta name="description" content="A portal is restored from its encrypted backups with django-dbbackup’s listbackups, dbrestore and mediarestore commands, run in a one-off container of the portal’s production stack. A trial restore..." />
+<meta property="og:description" content="A backup is worth keeping only if it restores, so restore one before the day you need it. This guide restores the backups that backing up a portal writes. It builds on that guide, so it needs the p..." />
+<meta name="description" content="A backup is worth keeping only if it restores, so restore one before the day you need it. This guide restores the backups that backing up a portal writes. It builds on that guide, so it needs the p..." />
 
     <title>Restore a portal from a backup &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -250,18 +250,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#restore">Restore</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-trial-restore">A trial restore</a></li>
 <li><a class="daisy-toc-link reference internal" href="#if-a-restore-fails">If a restore fails</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="restore-a-portal-from-a-backup">
 <h1>Restore a portal from a backup<a class="headerlink" aria-label="Link to this heading: Restore a portal from a backup" href="#restore-a-portal-from-a-backup" title="Link to this heading">¶</a></h1>
-<p>A portal is restored from its encrypted backups with django-dbbackup’s <code class="docutils literal notranslate"><span class="pre">listbackups</span></code>, <code class="docutils literal notranslate"><span class="pre">dbrestore</span></code> and <code class="docutils literal notranslate"><span class="pre">mediarestore</span></code> commands, run in a one-off container of the portal’s production stack. A trial restore into a second deployment checks that a backup works.</p>
-<p>This page restores the backups that <a class="reference internal" href="back-up-a-portal.html"><span class="std std-doc">backing up a portal</span></a> writes, so it needs the private key that page has you keep, and its passphrase. The commands run on the server, in the folder of the sediment portal’s <a class="reference internal" href="../guides/deployment.html#putting-it-on-a-server"><span class="std std-ref">production stack</span></a>, whose <code class="docutils literal notranslate"><span class="pre">.env</span></code> names the bucket the backups are in.</p>
+<p>A backup is worth keeping only if it restores, so restore one before the day you need it.</p>
+<p>This guide restores the backups that <a class="reference internal" href="back-up-a-portal.html"><span class="std std-doc">backing up a portal</span></a> writes. It builds on that guide, so it needs the private key you kept and its passphrase. django-dbbackup’s <code class="docutils literal notranslate"><span class="pre">listbackups</span></code>, <code class="docutils literal notranslate"><span class="pre">dbrestore</span></code> and <code class="docutils literal notranslate"><span class="pre">mediarestore</span></code> commands do the work, in a one-off container of the portal’s production stack, and a trial restore into a second deployment checks that a backup works. The commands run on the server, in the folder of the sediment portal’s <a class="reference internal" href="../guides/deployment.html#putting-it-on-a-server"><span class="std std-ref">production stack</span></a>, whose <code class="docutils literal notranslate"><span class="pre">.env</span></code> names the bucket the backups are in.</p>
 <section id="list-the-backups">
 <h2>List the backups<a class="headerlink" aria-label="Link to this heading: List the backups" href="#list-the-backups" title="Link to this heading">¶</a></h2>
 <p>Listing needs neither the private key nor a running scheduler, so it is also the way to check that backups are being written at all:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>listbackups
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>listbackups
 </pre></div>
 </div>
 <p>Each line is a file name and its date. Database backups end in <code class="docutils literal notranslate"><span class="pre">.psql.bin.gpg</span></code> and file backups in <code class="docutils literal notranslate"><span class="pre">.tar.gz.gpg</span></code>, and <code class="docutils literal notranslate"><span class="pre">--content-type</span> <span class="pre">db</span></code> or <code class="docutils literal notranslate"><span class="pre">--content-type</span> <span class="pre">media</span></code> lists one kind. If the newest is older than the schedule allows, check that the worker and <code class="docutils literal notranslate"><span class="pre">beat</span></code> are running.</p>
@@ -319,6 +320,10 @@ gpg<span class="w"> </span>--import<span class="w"> </span>/tmp/backups-private.
 <li><p><code class="docutils literal notranslate"><span class="pre">There's</span> <span class="pre">no</span> <span class="pre">backup</span> <span class="pre">file</span> <span class="pre">available</span></code> means the location holds no backup of that kind. Check the list against the same bucket.</p></li>
 </ul>
 </section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The portal is back at the state of the backup. You can sign in, open the records the backup held with their files, and <code class="docutils literal notranslate"><span class="pre">listbackups</span></code> still lists every backup. A trial restore leaves the live portal as it was, and its deployment is removed.</p>
+</section>
 </section>
 
         </article>
@@ -345,6 +350,7 @@ gpg<span class="w"> </span>--import<span class="w"> </span>/tmp/backups-private.
 <li><a class="daisy-toc-link reference internal" href="#restore">Restore</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-trial-restore">A trial restore</a></li>
 <li><a class="daisy-toc-link reference internal" href="#if-a-restore-fails">If a restore fails</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

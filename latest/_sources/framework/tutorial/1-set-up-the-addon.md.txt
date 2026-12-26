@@ -1,6 +1,8 @@
 # 1. Set up the addon
 
-An addon is a Python package with a short setup module, and a portal turns it on by naming it. This part writes the three files of an empty `loans` addon and installs it. It ends with the portal reporting the settings the addon contributed.
+An addon is a Python package with a short setup module, and a portal turns it on by naming it.
+
+This part writes the three files of an empty `loans` addon and installs it. It ends with the portal reporting the settings the addon contributed. It builds on the sediment cores portal that the [portal tutorial](../../portal-developers/tutorial/1-create-your-portal.md) creates.
 
 ## Name the setup module
 
@@ -73,4 +75,4 @@ docker compose exec django python manage.py show_config INSTALLED_APPS
 
 The line that comes back starts `INSTALLED_APPS = ['` and ends `'loans'] (addons)`. The addon's app comes last, and the layer in brackets is the one that last changed the setting.
 
-The addon is installed and does nothing yet. [Add a loan model](2-add-a-loan-model.md) gives it something to store.
+The addon is installed and does nothing yet. It has no model, and the next part writes the one that stores a loan.

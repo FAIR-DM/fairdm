@@ -290,7 +290,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="n">sample</span><span class="o">.</span><span class="n">depth</span>  <span class="c1"># 1.2 meter</span>
 </pre></div>
 </div>
-<p>Validators such as <code class="docutils literal notranslate"><span class="pre">MinValueValidator(0)</span></code> compare the number in the base units. The API returns <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">1.2,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;meter&quot;}</span></code>. The <a class="reference internal" href="../reference/model-fields.html#quantity-fields"><span class="std std-ref">model fields reference</span></a> describes all five quantity fields, for floats, decimals and integers.</p>
+<p>Validators such as <code class="docutils literal notranslate"><span class="pre">MinValueValidator(0)</span></code> compare the number in the base units. The API returns <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">1.2,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;meter&quot;}</span></code>. The grain size measurement uses a decimal quantity field, and FairDM has <a class="reference internal" href="../reference/model-fields.html#quantity-fields"><span class="std std-ref">five quantity fields</span></a> in all, for floats, decimals and integers.</p>
 </section>
 <section id="dates-known-in-part">
 <h2>Dates known in part<a class="headerlink" aria-label="Link to this heading: Dates known in part" href="#dates-known-in-part" title="Link to this heading">¶</a></h2>
@@ -318,7 +318,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ConceptField</span></code> comes from <code class="docutils literal notranslate"><span class="pre">controlled_vocabularies.fields</span></code>, the vocabulary package FairDM installs. <code class="docutils literal notranslate"><span class="pre">vocabulary</span></code> is the address of the concept scheme, defined once at the top of the module:</p>
+<p><code class="docutils literal notranslate"><span class="pre">vocabulary</span></code> is the address of the concept scheme, defined once at the top of the module:</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">sediments/models.py</span><a class="headerlink" aria-label="Link to this code: sediments/models.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SEDIMENT_TEXTURE</span> <span class="o">=</span> <span class="s2">"https://vocab.example.org/sediment-texture"</span>
@@ -374,9 +374,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <p>Then create the migration and load the terms:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
-python<span class="w"> </span>manage.py<span class="w"> </span>migrate
-python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 </pre></div>
 </div>
 <p>The migration records the vocabulary’s address and nothing about where it is read from, so moving the file needs no migration. A vocabulary that no setting declares is fetched from its address. To take up a new release, replace the file and run <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> again.</p>
@@ -384,7 +384,10 @@ python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 <section id="reading-a-term">
 <h3>Reading a term<a class="headerlink" aria-label="Link to this heading: Reading a term" href="#reading-a-term" title="Link to this heading">¶</a></h3>
 <p>The form shows a search box that offers the terms by name, and <code class="docutils literal notranslate"><span class="pre">full_clean()</span></code> refuses a term from any other vocabulary. In code, set a term by its address, and read its address or its label back:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sample</span><span class="o">.</span><span class="n">texture_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEDIMENT_TEXTURE</span><span class="p">,</span> <span class="n">SedimentSample</span>
+
+<span class="n">sample</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<span class="n">sample</span><span class="o">.</span><span class="n">texture_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span>
 <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
 <span class="n">sample</span><span class="o">.</span><span class="n">get_texture_uri</span><span class="p">()</span>    <span class="c1"># "https://vocab.example.org/sediment-texture/clay"</span>
@@ -393,7 +396,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">texture</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>To offer only some of the terms, pass <code class="docutils literal notranslate"><span class="pre">collection</span></code> with the address of one of the vocabulary’s collections, or <code class="docutils literal notranslate"><span class="pre">branch</span></code> with the address of a term to offer it and every term below it. A field that holds several terms is a <code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code>. The <a class="reference internal" href="../reference/model-fields.html#conceptfield"><span class="std std-ref">model fields reference</span></a> has both.</p>
+<p>To offer only some of the terms, pass <code class="docutils literal notranslate"><span class="pre">collection</span></code> with the address of one of the vocabulary’s collections, or <code class="docutils literal notranslate"><span class="pre">branch</span></code> with the address of a term to offer it and every term below it. A field that holds several terms is a <a class="reference internal" href="../reference/model-fields.html#multiconceptfield"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code></span></a>.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>A vocabulary needs an address you control</p>
 <p>Use a vocabulary your community already publishes where one exists. If you write one yourself, give it an address you control. Every sample stores its term by that address, so it has to stay the same for as long as the data does.</p>
@@ -411,12 +414,14 @@ python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. <code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration.fields</span></code> includes <code class="docutils literal notranslate"><span class="pre">location</span></code>, so the sediment sample’s form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. It reads signed decimal degrees and refuses anything else with a message. The <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">location reference</span></a> describes the fields and the input.</p>
-<p>Each record keeps its own copy of where it is. Two samples taken at the same coordinates hold a point each, so correcting one never moves the other. A borehole or a station that is a thing in its own right is a sample of its own, with the samples cut from it as its children. <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">The project decided against shared location rows</span></a> because they would group records by matching numbers rather than by site.</p>
+<p>All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. <code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration.fields</span></code> includes <code class="docutils literal notranslate"><span class="pre">location</span></code>, so the sediment sample’s form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. The input is FairDM’s <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">location input</span></a>, which reads signed decimal degrees and refuses anything else with a message.</p>
+<p>Each record keeps its own copy of where it is. Two samples taken at the same coordinates hold a point each, so correcting one never moves the other. A borehole or a station that is a thing in its own right is a sample of its own, with the samples cut from it as its children. FairDM keeps <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">a location as a value on each record</span></a> and has no shared location rows, which would group records by matching numbers rather than by site.</p>
 <section id="where-a-measurement-is">
 <h3>Where a measurement is<a class="headerlink" aria-label="Link to this heading: Where a measurement is" href="#where-a-measurement-is" title="Link to this heading">¶</a></h3>
 <p>Most measurements are made where their sample was taken. A measurement with no location of its own takes its sample’s on its page, in the lookups and in a dataset’s coverage. To let a measurement type record its own, such as a reading taken in the field some way from the core, add <code class="docutils literal notranslate"><span class="pre">location</span></code> to its configuration’s <code class="docutils literal notranslate"><span class="pre">fields</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+
+<span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
 </pre></div>
 </div>
 <div class="warning admonition">
@@ -427,7 +432,9 @@ python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 <section id="finding-records-by-place">
 <h3>Finding records by place<a class="headerlink" aria-label="Link to this heading: Finding records by place" href="#finding-records-by-place" title="Link to this heading">¶</a></h3>
 <p>Samples and measurements can be found inside a box, within a distance or nearest a point. Distances are measured on the ground, and each lookup uses a spatial index:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">D</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
 
 <span class="n">site</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
 <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
@@ -435,7 +442,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. The <a class="reference internal" href="../../framework/guides/locations.html#finding-records-by-place"><span class="std std-ref">Locations guide</span></a> covers each lookup and boxes that cross the 180th meridian.</p>
+<p>A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. To search a box that <a class="reference internal" href="../../framework/guides/locations.html#finding-records-by-place"><span class="std std-ref">crosses the 180th meridian</span></a>, give <code class="docutils literal notranslate"><span class="pre">inside</span></code> a <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than its <code class="docutils literal notranslate"><span class="pre">east</span></code>.</p>
 </section>
 </section>
 </section>

@@ -2,9 +2,9 @@
 
 Four portal roles are declared once in `fairdm.portal_roles`, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend.
 
-What each role may do is in [Portal roles](../../administrators/reference/portal-roles.md), and why portal-wide rights belong to a role is in [ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md).
+Portal-wide rights belong to a role for [a recorded reason](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md), and what each role may do is written for [administrators](../../administrators/reference/portal-roles.md).
 
-[Permissions](../guides/permissions.md#portal-roles) teaches how roles fit the rest of access, and [Development accounts](../../portal-developers/reference/development-accounts.md) lists a sign-in for each role.
+Roles sit beside [record-level access](../guides/permissions.md#portal-roles), and a development portal has a [sign-in for each role](../../portal-developers/reference/development-accounts.md).
 
 ## `PortalRole`
 
@@ -60,7 +60,7 @@ False
 
 ## Installation
 
-`FairDMConfig.ready()` connects `PortalRoles.reconcile` to Django's `post_migrate` signal with `dispatch_uid="fairdm.reconcile_portal_roles"`. It is connected with no sender, so it runs after the migration of every app, and a run that comes before a later app's permissions exist is followed by one that finds them. `manage.py migrate` therefore installs the roles, and the deploy check `fairdm.E500` reports a portal where one is missing, as [Configuration checks](../../administrators/reference/configuration-checks.md) lists.
+`FairDMConfig.ready()` connects `PortalRoles.reconcile` to Django's `post_migrate` signal with `dispatch_uid="fairdm.reconcile_portal_roles"`. It is connected with no sender, so it runs after the migration of every app, and a run that comes before a later app's permissions exist is followed by one that finds them. `manage.py migrate` therefore installs the roles, and the deploy check `fairdm.E500` reports a portal where one is missing, one of the [configuration checks](../../administrators/reference/configuration-checks.md).
 
 ## Protecting the role groups
 
@@ -125,4 +125,4 @@ class PortalTeamView(TeamView):
     grid_config = {"cols": 1, "md": 3, "lg": 3, "gap": 6}
 ```
 
-[Define a portal role of your own](../how-to/define-a-portal-role-of-your-own.md) covers a role that this page does not list.
+A portal can [define a portal role of its own](../how-to/define-a-portal-role-of-your-own.md) beyond the four above.

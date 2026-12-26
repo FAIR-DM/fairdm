@@ -1,8 +1,8 @@
 # Measurement
 
-`Measurement` is the base every measurement type extends, and holds what all measurements share. This page lists its fields, methods, queryset and base configuration.
+`Measurement` is the base every measurement type extends, and holds what all measurements share.
 
-`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored).
+`Measurement` is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored). The sections below give its fields, methods, queryset and base configuration.
 
 ## Base model
 
@@ -33,7 +33,7 @@ A measurement has the fields of [every record](../../framework/guides/records.md
 | `location_uncertainty` | `FloatField` | `None` | The distance in metres from the location within which the true place lies. | A number of zero or more. Needs a location. |
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The measurement's credits. | |
 
-The location fields are described on [Location fields](../../framework/reference/location.md). A measurement with no location of its own takes its sample's, for a viewer who may open the sample. [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records why.
+A measurement with no location of its own takes its sample's, for a viewer who may open the sample, as [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records. `location`, `location_elevation` and `location_uncertainty` are the three location fields that [Location fields](../../framework/reference/location.md) documents.
 
 ```python
 from sediments.models import GrainSizeMeasurement
@@ -57,7 +57,7 @@ sample.measurements.all()  # every measurement made on the sample, each as its o
 | `value` | The measurement type | The result. A quantity field, or a plain number. |
 | `uncertainty` | The measurement type | The uncertainty of `value`. Optional. |
 
-The rules are described in [How a result is shown](../guides/measurement-types.md#how-a-result-is-shown).
+`get_value()` and `print_value()` follow the rules in [How a result is shown](../guides/measurement-types.md#how-a-result-is-shown).
 
 ```{literalinclude} ../example/sediments/models.py
 :language: python
@@ -86,6 +86,8 @@ As with samples, Django refuses a type that reuses one of them when the portal s
 | `type_of` | `Measurement`. A class property that polymorphic queries use. |
 
 ```python
+from sediments.models import GrainSizeMeasurement
+
 GrainSizeMeasurement.DATE_TYPES  # "https://w3id.org/fairdm/vocabularies/date-types/measurement"
 ```
 
@@ -165,7 +167,7 @@ GrainSizeMeasurement.objects.within_distance(site, 5_000, user=request.user)
 GrainSizeMeasurement.objects.with_related().published()
 ```
 
-A measurement follows its own dataset for access, not its sample's. The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
+A measurement follows its own dataset for access, not its sample's. The visibility and level methods that apply this are in [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
 
 ## Meta
 
@@ -193,8 +195,6 @@ For the form, table and filter set, the component's own list above comes first a
 ```{literalinclude} ../example/sediments/config.py
 :language: python
 :caption: sediments/config.py
-:pyobject: GrainSizeMeasurementConfig
-:end-before: form_fields
 ```
 
 ## Admin, form and filter bases

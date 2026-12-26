@@ -1,8 +1,8 @@
 # Sample
 
-`Sample` is the base every sample type extends, and holds what all samples share. This page lists its fields, methods, queryset and base configuration.
+`Sample` is the base every sample type extends, and holds what all samples share.
 
-`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored).
+`Sample` is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a [table of its own](../guides/sample-types.md#how-types-are-stored). The sections below give its fields, methods, queryset and base configuration.
 
 ## Base model
 
@@ -34,7 +34,7 @@ A sample has the fields of [every record](../../framework/guides/records.md#what
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The sample's credits. | |
 | `related` | `ManyToManyField` to `Sample` through `SampleRelation` | Empty | The samples this one is related to. Not symmetrical. Related name `related_from`. | Samples. Optional. |
 
-Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on [Location fields](../../framework/reference/location.md). The reasoning for keeping a location on each record is in [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md).
+Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. `location`, `location_elevation` and `location_uncertainty` are the three location fields that [Location fields](../../framework/reference/location.md) documents, and each record keeps its own location, as [ADR 0032](../../adr/0032-a-location-is-a-value-on-each-record.md) records.
 
 ```python
 from django.contrib.gis.geos import Point
@@ -97,6 +97,8 @@ sample.get_status_label()  # "Stored"
 | `type_of` | `Sample`. A class property that polymorphic queries use. |
 
 ```python
+from sediments.models import SedimentSample
+
 SedimentSample.DESCRIPTION_TYPES  # "https://w3id.org/fairdm/vocabularies/description-types/sample"
 ```
 
@@ -196,12 +198,13 @@ slice_.get_ancestors()  # the core, and any sample it came from
 
 ```python
 from fairdm.core.sample.models import Sample
+from sediments.models import SedimentSample
 
 Sample.objects.instance_of(SedimentSample).visible_to(request.user).with_related()
 SedimentSample.objects.published().outside_private_projects()
 ```
 
-`inside`, `within_distance` and `nearest` are described on [Location fields](../../framework/reference/location.md). The visibility and level methods are described on [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
+`inside`, `within_distance` and `nearest` filter by place, and [Location fields](../../framework/reference/location.md) gives their arguments. `visible_to()` and the level methods are in [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
 
 ## Meta
 
@@ -219,11 +222,9 @@ SedimentSample.objects.published().outside_private_projects()
 |---|---|
 | `fields` | `name`, `dataset`, `local_id`, `status`, `location`, `image` |
 
-It sets no per-component field list, so a subclass that sets `fields` changes every component at once. The [model configuration reference](model-configuration.md) lists every other option.
+It sets no per-component field list, so a subclass that sets `fields` changes every component at once. Every other option is one of those in the [model configuration reference](model-configuration.md).
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python
 :caption: sediments/config.py
-:pyobject: SedimentSampleConfig
-:end-before: search_fields
 ```

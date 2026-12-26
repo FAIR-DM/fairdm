@@ -326,7 +326,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The dependencies, with FairDM pinned to the release the template came from</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config/</span></code></p></td>
-<td><p>The settings, built on <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>, the URLs, the WSGI application and the Celery application, as the <a class="reference internal" href="settings.html"><span class="std std-doc">settings guide</span></a> describes</p></td>
+<td><p>The portal’s <a class="reference internal" href="settings.html"><span class="std std-doc">settings</span></a>, built on <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>, and its URLs, WSGI application and Celery application</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sediments/</span></code></p></td>
 <td><p>The portal’s own app: <code class="docutils literal notranslate"><span class="pre">models.py</span></code>, <code class="docutils literal notranslate"><span class="pre">config.py</span></code> and the first migration</p></td>
@@ -388,7 +388,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks the roles exist for. <a class="reference internal" href="../../administrators/reference/portal-roles.html"><span class="std std-doc">Portal roles</span></a> lists what each role may do.</p>
+<p>Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks that each of the <a class="reference internal" href="../../administrators/reference/portal-roles.html"><span class="std std-doc">portal roles</span></a> exists for.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>The accounts refuse to leave development</p>
 <p>The password is published here, so the command runs only when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. A portal anywhere else that holds one of the addresses refuses to start with <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code>, which catches a development database copied to a server.</p>
@@ -410,7 +410,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>generate_fake_data<span class="w"> </span>--projects<span class="w"> </span><span class="m">3</span><span class="w"> </span>--max-samples<span class="w"> </span><span class="m">10</span>
 </pre></div>
 </div>
-<p>Like the accounts, the command runs only in development. The projects and datasets it makes are private. The <a class="reference internal" href="../reference/management-commands.html#generate-fake-data"><span class="std std-ref">management commands reference</span></a> lists every option. The FairDM repository’s own demo has seeds that reach each state of the record pages, such as a private project or a sample with no measurements. They are listed under <a class="reference internal" href="../reference/development-accounts.html"><span class="std std-doc">development accounts</span></a>, and <code class="docutils literal notranslate"><span class="pre">demo/seed/</span></code> is a pattern for seeds of your own.</p>
+<p>Like the accounts, the command runs only in development, and the projects and datasets it makes are private. Its <a class="reference internal" href="../reference/management-commands.html#generate-fake-data"><span class="std std-ref">options</span></a> set how many people, organizations, projects, datasets, samples and measurements it makes. The FairDM repository’s own demo has <a class="reference internal" href="../reference/development-accounts.html"><span class="std std-doc">seeds</span></a> that reach each state of the record pages, such as a private project or a sample with no measurements, and <code class="docutils literal notranslate"><span class="pre">demo/seed/</span></code> is a pattern for seeds of your own.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>–clear deletes every record</p>
 <p><code class="docutils literal notranslate"><span class="pre">generate_fake_data</span> <span class="pre">--clear</span></code> deletes every measurement, sample, dataset, project, person and organization in the database first, real ones and your own account included. Never run it on a copy of a portal that holds real data.</p>
@@ -421,7 +421,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A factory builds a valid record in one call, for tests and development data alike. FairDM’s <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> are abstract, because <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> can’t be saved, so each type gets a factory of its own:</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">sediments/factories.py</span><a class="headerlink" aria-label="Link to this code: sediments/factories.py" href="#id3" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleFactory</span><span class="p">(</span><span class="n">SampleFactory</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">factory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementFactory</span><span class="p">,</span> <span class="n">SampleFactory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleFactory</span><span class="p">(</span><span class="n">SampleFactory</span><span class="p">):</span>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
 
@@ -431,14 +440,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Params</span><span class="p">:</span>
         <span class="n">undated</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Trait</span><span class="p">(</span><span class="n">collected_on</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<p>The factories are <a class="reference external" href="https://factoryboy.readthedocs.io/">factory_boy</a> factories, imported from <code class="docutils literal notranslate"><span class="pre">fairdm.factories</span></code>. <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> already fills in <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code> and a new private <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, so a type’s factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in <code class="docutils literal notranslate"><span class="pre">Params</span></code>, such as <code class="docutils literal notranslate"><span class="pre">undated</span></code>, switches a scenario on with a keyword, as in <code class="docutils literal notranslate"><span class="pre">SedimentSampleFactory(undated=True)</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> gives <code class="docutils literal notranslate"><span class="pre">sample</span></code> no default, so a measurement type declares one, in the measurement’s own dataset:</p>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">sediments/factories.py</span><a class="headerlink" aria-label="Link to this code: sediments/factories.py" href="#id4" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFactory</span><span class="p">(</span><span class="n">MeasurementFactory</span><span class="p">):</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFactory</span><span class="p">(</span><span class="n">MeasurementFactory</span><span class="p">):</span>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
 
@@ -450,14 +454,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">SelfAttribute(&quot;..dataset&quot;)</span></code> reads <code class="docutils literal notranslate"><span class="pre">dataset</span></code> from the measurement being built. A test that passes its own <code class="docutils literal notranslate"><span class="pre">dataset</span></code> or <code class="docutils literal notranslate"><span class="pre">sample</span></code> replaces the default. Keep the factories in the app, outside <code class="docutils literal notranslate"><span class="pre">tests/</span></code>, so <code class="docutils literal notranslate"><span class="pre">generate_fake_data</span></code> can import them.</p>
+<p>The factories are <a class="reference external" href="https://factoryboy.readthedocs.io/">factory_boy</a> factories. <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> already fills in <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code> and a new private <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, so a type’s factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in <code class="docutils literal notranslate"><span class="pre">Params</span></code>, such as <code class="docutils literal notranslate"><span class="pre">undated</span></code>, switches a scenario on with a keyword, as in <code class="docutils literal notranslate"><span class="pre">SedimentSampleFactory(undated=True)</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> gives <code class="docutils literal notranslate"><span class="pre">sample</span></code> no default, so <code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurementFactory</span></code> declares one, in the measurement’s own dataset. <code class="docutils literal notranslate"><span class="pre">SelfAttribute(&quot;..dataset&quot;)</span></code> reads <code class="docutils literal notranslate"><span class="pre">dataset</span></code> from the measurement being built, and a test that passes its own <code class="docutils literal notranslate"><span class="pre">dataset</span></code> or <code class="docutils literal notranslate"><span class="pre">sample</span></code> replaces the default.</p>
+<p>A factory fills fields with invented values. Keep the factories in the app, outside <code class="docutils literal notranslate"><span class="pre">tests/</span></code>, so <code class="docutils literal notranslate"><span class="pre">generate_fake_data</span></code> can import them, and call them only from tests and development commands, never from a view or any other code the portal runs for its users.</p>
 </section>
 <section id="tests">
 <h2>Tests<a class="headerlink" aria-label="Link to this heading: Tests" href="#tests" title="Link to this heading">¶</a></h2>
-<p>FairDM ships factories for every core record, so a test builds only the records it needs, and a change to a FairDM model reaches the tests through the factory. The sediment app’s tests check that a measurement is made on a sample of its own dataset, and that the API lists only the samples of a published dataset:</p>
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">tests/test_sediments.py</span><a class="headerlink" aria-label="Link to this code: tests/test_sediments.py" href="#id5" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">django_db</span>
+<p>FairDM ships factories for every core record, so a test builds only the records it needs, and a change to a FairDM model reaches the tests through the factory. The sediment app’s tests check that a measurement is made on a sample of its own dataset, that an undated sample has no collection date, and that the API lists only the samples of a published dataset:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">tests/test_sediments.py</span><a class="headerlink" aria-label="Link to this code: tests/test_sediments.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFactory</span><span class="p">,</span> <span class="n">SedimentSampleFactory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetFactory</span><span class="p">,</span> <span class="n">ProjectFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visibility</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">django_db</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_a_measurement_is_made_on_a_sample_of_its_own_dataset</span><span class="p">():</span>
     <span class="n">measurement</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFactory</span><span class="p">()</span>
 
@@ -485,9 +498,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <p>The tests run with <a class="reference external" href="https://pytest-django.readthedocs.io/">pytest-django</a>, as <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">pytest</span></code>. Every sample refers to terms in FairDM’s vocabularies, such as its status, so the test database needs the vocabularies before the first sample is saved. A <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code> loads them once for the whole run:</p>
-<div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-text">tests/conftest.py</span><a class="headerlink" aria-label="Link to this code: tests/conftest.py" href="#id6" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"session"</span><span class="p">)</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">tests/conftest.py</span><a class="headerlink" aria-label="Link to this code: tests/conftest.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.management</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_command</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"session"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">django_db_setup</span><span class="p">(</span><span class="n">django_db_setup</span><span class="p">,</span> <span class="n">django_db_blocker</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Load the vocabularies every sample refers to into the test database."""</span>
     <span class="k">with</span> <span class="n">django_db_blocker</span><span class="o">.</span><span class="n">unblock</span><span class="p">():</span>
@@ -501,6 +518,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Metadata when asked<a class="headerlink" aria-label="Link to this heading: Metadata when asked" href="#metadata-when-asked" title="Link to this heading">¶</a></h3>
 <p>A factory makes the record and its parents and stops. It creates descriptions and dates only when the test asks, with <code class="docutils literal notranslate"><span class="pre">descriptions=2</span></code> or <code class="docutils literal notranslate"><span class="pre">dates=1</span></code>, and <code class="docutils literal notranslate"><span class="pre">descriptions__types</span></code> chooses their types by their addresses:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABSTRACT</span><span class="p">,</span> <span class="n">DESCRIPTION_TYPES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectFactory</span>
 
 <span class="n">project</span> <span class="o">=</span> <span class="n">ProjectFactory</span><span class="p">(</span>
     <span class="n">descriptions</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
@@ -509,11 +527,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn’t in the record’s vocabulary raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with <code class="docutils literal notranslate"><span class="pre">with_image=True</span></code>. The <a class="reference internal" href="../reference/factories.html"><span class="std std-doc">factories reference</span></a> lists every factory and argument.</p>
-<div class="note admonition">
-<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Factories are for tests</p>
-<p>A factory fills fields with invented values. Call one from tests and development commands, never from a view or any other code the portal runs for its users.</p>
-</div>
+<p>A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn’t in the record’s vocabulary raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with <code class="docutils literal notranslate"><span class="pre">with_image=True</span></code>. A type’s own factory takes the <a class="reference internal" href="../reference/factories.html#arguments-every-record-factory-takes"><span class="std std-ref">arguments every record factory takes</span></a>, because it extends <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code>.</p>
 </section>
 </section>
 </section>

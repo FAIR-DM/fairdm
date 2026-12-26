@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/container-images.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="FairDM publishes a runtime image and a development image that every portal builds on. This page lists what each holds, the variables and commands the containers read, and the start sequence. This p..." />
-<meta name="description" content="FairDM publishes a runtime image and a development image that every portal builds on. This page lists what each holds, the variables and commands the containers read, and the start sequence. This p..." />
+<meta property="og:description" content="FairDM publishes a runtime image and a development image, and every portal builds on them. The two base images carry the tags below, the system packages and settings each holds, the variables and c..." />
+<meta name="description" content="FairDM publishes a runtime image and a development image, and every portal builds on them. The two base images carry the tags below, the system packages and settings each holds, the variables and c..." />
 
     <title>Container images &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -262,8 +262,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="container-images">
 <h1>Container images<a class="headerlink" aria-label="Link to this heading: Container images" href="#container-images" title="Link to this heading">¶</a></h1>
-<p>FairDM publishes a runtime image and a development image that every portal builds on. This page lists what each holds, the variables and commands the containers read, and the start sequence.</p>
-<p>This page describes the two base images FairDM publishes for portals, the tags they are published under, what the images contain, the variables and commands they understand, the start sequence, and the record of the image and database versions that FairDM declares. It does not give the steps to build or run a portal, which are in <a class="reference internal" href="../guides/deployment.html"><span class="std std-doc">Deployment</span></a>, or the reasons behind the versioning, which are in <a class="reference internal" href="../guides/deployment.html#which-version-to-use"><span class="std std-ref">Which image version to use</span></a>.</p>
+<p>FairDM publishes a runtime image and a development image, and every portal builds on them.</p>
+<p>The two base images carry the tags below, the system packages and settings each holds, the variables and commands the containers read, the start sequence, and the record of the image and database versions that FairDM declares.</p>
 <section id="the-images">
 <h2>The images<a class="headerlink" aria-label="Link to this heading: The images" href="#the-images" title="Link to this heading">¶</a></h2>
 <p>Both images are built from <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> in the FairDM repository. Neither contains FairDM or any portal code. A portal installs its own locked dependencies, FairDM among them.</p>
@@ -358,7 +358,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">production</span></code> in the runtime image, <code class="docutils literal notranslate"><span class="pre">development</span></code> in the development image</p></td>
-<td><p>Picks the settings, as <a class="reference internal" href="settings.html#django-env"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></span></a> describes</p></td>
+<td><p>Picks the settings, through the <a class="reference internal" href="settings.html#django-env"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></span></a> setting</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DJANGO_SETTINGS_MODULE</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">config.settings</span></code></p></td>
@@ -432,7 +432,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="variables-a-production-portal-needs">
 <h2>Variables a production portal needs<a class="headerlink" aria-label="Link to this heading: Variables a production portal needs" href="#variables-a-production-portal-needs" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">web</span></code> command starts the portal on the production baseline, so <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">the production checks</span></a> apply. These variables are the ones the checks require. Each is described in <a class="reference internal" href="settings.html#environment-variables"><span class="std std-ref">Settings</span></a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">web</span></code> command starts the portal on the production baseline, so <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">the production checks</span></a> apply. These variables are the ones the checks require.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Variable</p></th>
@@ -594,7 +594,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">beat</span></code> and any other command run no start steps. <a class="reference internal" href="../how-to/add-a-start-step-to-a-container.html"><span class="std std-doc">Add a start step to a container</span></a> shows how to add one.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">beat</span></code> and any other command run no start steps. A portal adds a step by following <a class="reference internal" href="../how-to/add-a-start-step-to-a-container.html"><span class="std std-doc">Add a start step to a container</span></a>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--publish<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>--env-file<span class="w"> </span>/etc/sediment-portal/portal.env<span class="w"> </span>sediment-portal
 </pre></div>
 </div>

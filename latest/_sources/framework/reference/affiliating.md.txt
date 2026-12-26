@@ -16,29 +16,29 @@ except AffiliationRefused as refused:
     message = str(refused)
 ```
 
-The [contributors guide](../guides/contributors-and-credit.md#affiliations) teaches when to use it. The fields of the model are in [Affiliation](affiliation.md), and the screens that call it are in [Onboarding steps](onboarding-steps.md#affiliationsstepview).
+It changes [the affiliations of a contributor](../guides/contributors-and-credit.md#affiliations), which the [`Affiliation`](affiliation.md) model stores, and the [affiliations step](onboarding-steps.md#affiliationsstepview) calls it from its screens.
 
 ## The Affiliating class
 
-`Affiliating(person)` takes the person whose affiliations it changes, and holds them as `person`. See {py:class}`~fairdm.contrib.contributors.services.affiliating.Affiliating`.
+{py:class}`Affiliating(person) <fairdm.contrib.contributors.services.affiliating.Affiliating>` takes the person whose affiliations it changes, and holds them as `person`.
 
-### has_confirmed_email_at
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at`
 
-`has_confirmed_email_at(organization)` returns `True` when `confirmed_email_at` finds an address. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at`.
+`has_confirmed_email_at(organization)` returns `True` when `confirmed_email_at` finds an address.
 
 ```python
 Affiliating(ada).has_confirmed_email_at(survey)
 ```
 
-### confirmed_email_at
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at`
 
-`confirmed_email_at(organization)` returns the first verified address of the person, in the order they were added, that is at one of `organization.domains()`, or `None`. An unverified address never counts. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at`.
+`confirmed_email_at(organization)` returns the first verified address of the person, in the order they were added, that is at one of `organization.domains()`, or `None`. An unverified address never counts.
 
 ```python
 Affiliating(ada).confirmed_email_at(survey)  # "ada@survey.example"
 ```
 
-### create_organization
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization`
 
 `create_organization(name, kind, city, *, parent=None, website="", profile="", department="", start="", end="", primary=False)` makes an organization the portal does not hold, and the person's affiliation to it as its owner, together or not at all. It returns the `Organization`.
 
@@ -51,55 +51,55 @@ Affiliating(ada).confirmed_email_at(survey)  # "ada@survey.example"
 | `department`, `start`, `primary` | As for `affiliate` |
 | `end` | Has to be empty |
 
-Raises `AffiliationRefused` and makes nothing when `end` is given. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization`.
+Raises `AffiliationRefused` and makes nothing when `end` is given.
 
 ```python
 Affiliating(ada).create_organization("Geological Survey", "other", "Bern")
 ```
 
-### affiliate
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate`
 
-`affiliate(organization, *, department, start, end, primary)` returns the new `Affiliation`. `start` and `end` are partial dates (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), empty for unknown or still working there. Its type is member when the person has a verified address at the organization or nobody else manages it, and pending otherwise. It is the person's primary affiliation when they have no current one or `primary` is set, and never when it has ended. Raises `AffiliationRefused` and changes nothing when the person already has an affiliation to the organization, of any type. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate`.
+`affiliate(organization, *, department, start, end, primary)` returns the new `Affiliation`. `start` and `end` are partial dates (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), empty for unknown or still working there. Its type is member when the person has a verified address at the organization or nobody else manages it, and pending otherwise. It is the person's primary affiliation when they have no current one or `primary` is set, and never when it has ended. Raises `AffiliationRefused` and changes nothing when the person already has an affiliation to the organization, of any type.
 
 ```python
 Affiliating(grace).affiliate(survey, department="", start="", end="", primary=False)
 ```
 
-### end
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.end`
 
-`end(affiliation)` sets Until to the current year and clears primary. No other affiliation becomes primary. Returns `None`. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.end`.
+`end(affiliation)` sets Until to the current year and clears primary. No other affiliation becomes primary. Returns `None`.
 
 ```python
 Affiliating(ada).end(affiliation)
 ```
 
-### remove
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.remove`
 
-`remove(affiliation)` deletes the affiliation and returns `None`. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.remove`.
+`remove(affiliation)` deletes the affiliation and returns `None`.
 
 ```python
 Affiliating(ada).remove(affiliation)
 ```
 
-### make_primary
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary`
 
-`make_primary(affiliation)` makes a current affiliation the person's only primary one and returns `None`. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary`.
+`make_primary(affiliation)` makes a current affiliation the person's only primary one and returns `None`.
 
 ```python
 Affiliating(ada).make_primary(affiliation)
 ```
 
-### require_theirs
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs`
 
-`require_theirs(affiliation)` returns nothing, or raises when the affiliation is not the person's. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs`.
+`require_theirs(affiliation)` returns nothing, or raises when the affiliation is not the person's.
 
-### require_changeable
+### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable`
 
-`require_changeable(affiliation, action)` returns nothing, or raises when the affiliation is not the person's or is an owner's. `action` is the word for what is refused, `end` or `remove`, in the person's language. See {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable`.
+`require_changeable(affiliation, action)` returns nothing, or raises when the affiliation is not the person's or is an owner's. `action` is the word for what is refused, `end` or `remove`, in the person's language.
 
-## AffiliationRefused
+## {py:class}`~fairdm.contrib.contributors.services.affiliating.AffiliationRefused`
 
-`AffiliationRefused` is an `Exception` whose message is the sentence the person reads. It has no code. See {py:class}`~fairdm.contrib.contributors.services.affiliating.AffiliationRefused`.
+`AffiliationRefused` is an `Exception` whose message is the sentence the person reads. It has no code.
 
 | Method | Refused with | When |
 |---|---|---|

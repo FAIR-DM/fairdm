@@ -1,8 +1,8 @@
 # Define a portal role of your own
 
-A portal role is a group whose permissions FairDM keeps exactly as declared. This how-to adds a fifth role, installed on every `migrate`, for a community whose split of rights differs from the four FairDM ships.
+A portal role is a group whose permissions FairDM keeps exactly as declared, and a community whose split of rights differs from the four FairDM ships can declare a fifth.
 
-It builds on [Permissions](../guides/permissions.md#portal-roles), which explains what a role adds to a person's level on a record. The example is the sediment cores portal, which wants a **Core Librarian** who may see and change loans in the loans addon without being credited on any sample.
+You add a role that is installed on every `migrate`, and you give it to a person. It builds on [Permissions](../guides/permissions.md#portal-roles), which explains what a role adds to a person's level on a record. The example is the sediment cores portal, which wants a **Core Librarian** who may see and change loans in the loans addon without being credited on any sample.
 
 Never edit the permissions of a shipped role. `PortalRoles.reconcile()` puts them back on the next `migrate`, because the rights of those roles belong to FairDM's definition of them.
 
@@ -27,7 +27,7 @@ Never edit the permissions of a shipped role. `PortalRoles.reconcile()` puts the
 3. Run the migrations:
 
    ```bash
-   uv run python manage.py migrate
+   docker compose exec django python manage.py migrate
    ```
 
 ## Assign the role
@@ -52,12 +52,12 @@ Never edit the permissions of a shipped role. `PortalRoles.reconcile()` puts the
 
    To ask what a person may do, ask `person.has_perm("loans.change_loan")` and never branch on a role name.
 
-## What the role gets
+## The result
 
-The person holds the permissions of the group wherever Django asks a model-wide question, so `person.has_perm("loans.change_loan")` is `True`. A group of your own does not get what the shipped roles get:
+The **Core Librarian** group exists after every `migrate`, with exactly the permissions you declared. A person who holds it has the permissions of the group wherever Django asks a model-wide question, so `person.has_perm("loans.change_loan")` is `True`. A group of your own does not get what the shipped roles get:
 
 - **No right on individual records.** `PortalRoles.reaches_every_record(person, "loans.change_loan")` is `False`, because the backend that carries a permission to every record answers only for the four shipped roles. To give a person rights on one record, [credit them on it at a level](../guides/contributors-and-credit.md).
 - **No administration interface.** Only the roles in `PortalRoles.rights_carrying()` open it, and the Core Librarian is not one.
 - **No place on the Team page**, which lists the shipped roles.
 
-[ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md) records why the role is the unit of portal-wide rights. The classes and functions are in the [portal roles reference](../reference/portal-roles.md).
+The role is the unit of portal-wide rights, [a decision recorded in ADR 0019](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md), and the [portal roles reference](../reference/portal-roles.md) holds the classes and functions that read it.

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/development-accounts.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="FairDM’s development commands create accounts with a published password, one for each portal role. This page lists the accounts, the rule that keeps them to development and the check that catches t..." />
-<meta name="description" content="FairDM’s development commands create accounts with a published password, one for each portal role. This page lists the accounts, the rule that keeps them to development and the check that catches t..." />
+<meta property="og:description" content="FairDM’s development commands create accounts with a published password, one for each portal role. The sections below give each command’s accounts with their addresses and roles, the environment ru..." />
+<meta name="description" content="FairDM’s development commands create accounts with a published password, one for each portal role. The sections below give each command’s accounts with their addresses and roles, the environment ru..." />
 
     <title>Development accounts &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -259,8 +259,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="development-accounts">
 <h1>Development accounts<a class="headerlink" aria-label="Link to this heading: Development accounts" href="#development-accounts" title="Link to this heading">¶</a></h1>
-<p>FairDM’s development commands create accounts with a published password, one for each portal role. This page lists the accounts, the rule that keeps them to development and the check that catches them anywhere else.</p>
-<p>This page lists the accounts that FairDM’s development commands create, their addresses, passwords and roles, the environment rule that restricts them, and the check that reports them outside development. It does not give the steps to use them, which are in <a class="reference internal" href="../guides/developing-and-testing.html#signing-in-as-each-role"><span class="std std-ref">Signing in as each role</span></a>, or the reasons for the design, which are in <a class="reference internal" href="../../adr/0022-development-accounts-are-a-command-that-refuses.html"><span class="std std-doc">ADR 0022</span></a>.</p>
+<p>FairDM’s development commands create accounts with a published password, one for each portal role.</p>
+<p>The sections below give each command’s accounts with their addresses and roles, the environment rule that limits the commands to development, and the check that reports the accounts anywhere else. Each command refuses to run outside development because every account has the same published password, a choice that <a class="reference internal" href="../../adr/0022-development-accounts-are-a-command-that-refuses.html"><span class="std std-doc">ADR 0022</span></a> records. To sign in as each role, follow <a class="reference internal" href="../guides/developing-and-testing.html#signing-in-as-each-role"><span class="std std-ref">Signing in as each role</span></a>.</p>
 <p>Every account below uses the password <code class="docutils literal notranslate"><span class="pre">password</span></code>. Sign in at <code class="docutils literal notranslate"><span class="pre">/account-center/login/</span></code> with the address.</p>
 <section id="the-commands">
 <h2>The commands<a class="headerlink" aria-label="Link to this heading: The commands" href="#the-commands" title="Link to this heading">¶</a></h2>
@@ -296,12 +296,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code> also needs the development environment, but it creates records and no accounts. All four seed commands are listed on <a class="reference internal" href="management-commands.html"><span class="std std-doc">Management commands</span></a> as demo-only.</p>
-<p>Run a command with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">&lt;command&gt;</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code> also needs the development environment, but it creates records and no accounts. All four seed commands ship with the demo application only, as <a class="reference internal" href="management-commands.html#demo-project-commands"><span class="std std-ref">Management commands</span></a> shows.</p>
+<p>Run a command with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">-e</span> <span class="pre">DJANGO_ENV=development</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">&lt;command&gt;</span></code>.</p>
 </section>
 <section id="create-dev-accounts">
 <span id="create_dev_accounts"></span><h2>create_dev_accounts<a class="headerlink" aria-label="Link to this heading: create_dev_accounts" href="#create-dev-accounts" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>create_dev_accounts
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>create_dev_accounts
 </pre></div>
 </div>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -352,7 +352,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="seed-overviews">
 <span id="seed_overviews"></span><h2>seed_overviews<a class="headerlink" aria-label="Link to this heading: seed_overviews" href="#seed-overviews" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_overviews
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_overviews
 </pre></div>
 </div>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -378,7 +378,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="seed-profiles">
 <span id="seed_profiles"></span><h2>seed_profiles<a class="headerlink" aria-label="Link to this heading: seed_profiles" href="#seed-profiles" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_profiles
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_profiles
 </pre></div>
 </div>
 <p>The command adds five accounts, each with the password <code class="docutils literal notranslate"><span class="pre">password</span></code>, around the organization <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> owns:</p>
@@ -411,7 +411,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="seed-contributors">
 <span id="seed_contributors"></span><h2>seed_contributors<a class="headerlink" aria-label="Link to this heading: seed_contributors" href="#seed-contributors" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_contributors<span class="w"> </span>--keep-records
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_contributors<span class="w"> </span>--keep-records
 </pre></div>
 </div>
 <p>The command loads a project, datasets, a sample and a measurement that reach every state a record’s Contributors tab answers for. It signs them in through the three accounts of <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code>. It prints the address of each record’s tab.</p>

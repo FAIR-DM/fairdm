@@ -2,7 +2,7 @@
 
 Record fields are form fields that choose a project, dataset, sample, measurement, person or organization by searching, and that offer a person only the records they may reach. Three more fields in the same module choose a publication, tags or a ROR entry.
 
-All of them are in {py:mod}`fairdm.contrib.autocomplete.fields`, and each sends its searches to an address FairDM provides. [Record fields](../guides/record-fields.md) teaches how to put one on a form and why a field offers what it does.
+All of them are in {py:mod}`fairdm.contrib.autocomplete.fields`, and each sends its searches to an address FairDM provides. A field offers only what the person may reach, for the reasons the [record fields guide](../guides/record-fields.md) gives.
 
 ## The fields
 
@@ -94,7 +94,7 @@ With `prefer`, the records of the other field's value are listed first under a h
 | `edit` | Only the records the person may edit. A person who is not signed in is offered nothing. |
 | `profile` | The records one person, named by `owner`, is credited on. Set by giving `owner`, never by `scope`. |
 
-A record is public when a project's visibility is public, a dataset's visibility is public and so is its project's, or it has no project, or a sample's or measurement's dataset is public and published and not in a private project. A person may view or edit a record when they hold that level on it, on the project above a dataset, or on the dataset or project above a sample or measurement, and a right the portal gives on every record, as the superuser and Data Curator roles have, offers all of them. [Contribution levels and record access](contribution-levels-and-record-access.md) lists the levels.
+A record is public when a project's visibility is public, a dataset's visibility is public and so is its project's, or it has no project, or a sample's or measurement's dataset is public and published and not in a private project. A person may view or edit a record when they hold that level on it, on the project above a dataset, or on the dataset or project above a sample or measurement, and a right the portal gives on every record, as the superuser and Data Curator roles have, offers all of them. The levels are defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ## Validation
 

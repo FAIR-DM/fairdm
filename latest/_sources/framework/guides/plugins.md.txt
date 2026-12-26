@@ -2,7 +2,7 @@
 
 A plugin is a Django view that FairDM hangs from a record. It gets an address under the record, a tab in the record's navigation and the record itself, and it decides who may open it.
 
-Every page a project, dataset, sample or measurement shows is a plugin, FairDM's own included. A sample's Overview, Contributors and Measurements tabs are plugins, and so are the pages that edit it. Adding a page to a record is therefore the same job FairDM does for itself, with no view of FairDM's to subclass and no URL configuration to change. This guide builds the **Loans** tab of the loans addon, the example the framework guides share. The sample's team sees who has asked to borrow a sample, anyone signed in can ask, and the people who may edit the sample decide. Each request is a `Loan`, a model of the addon's own in `loans/models.py`:
+Every page a project, dataset, sample or measurement shows is a plugin, FairDM's own included. A sample's Overview, Contributors and Measurements tabs are plugins, and so are the pages that edit it. Adding a page to a record is therefore the same job FairDM does for itself, with no view of FairDM's to subclass and no URL configuration to change. This guide builds on the [tutorial](../tutorial/3-add-a-loans-tab.md) and takes the **Loans** tab of the loans addon, the example the framework guides share, further. The sample's team sees who has asked to borrow a sample, anyone signed in can ask, and the people who may edit the sample decide. Each request is a `Loan`, a model of the addon's own in `loans/models.py`:
 
 ```{literalinclude} ../example/loans/models.py
 :language: python
@@ -20,7 +20,7 @@ The tab is a view combined with `Plugin`, and registered against the record type
 :caption: loans/plugins.py
 ```
 
-List `Plugin` first, so its permission check runs before the view's own `dispatch`. After it stands one of FairDM's base views, configured as it would be anywhere else. `Loans` is a `FairDMListView`, so it already draws the page's title, the list, its pager and the message for an empty list. The tab sets the model, the title and that message, and writes no page template of its own. The [base views reference](../reference/base-views.md#fairdmlistview) gives everything a list view can be configured with, such as a search, a sort and filters.
+List `Plugin` first, so its permission check runs before the view's own `dispatch`. After it stands one of FairDM's base views, configured as it would be anywhere else. `Loans` is a [`FairDMListView`](../reference/base-views.md#fairdmlistview), so it already draws the page's title, the list, its pager and the message for an empty list. The tab sets the model, the title and that message, and writes no page template of its own. A list view can also be configured with a search, a sort and filters.
 
 FairDM imports the `plugins` module of every installed app when the portal starts, so `loans/plugins.py` is all the registration there is. Registering against `Sample` puts the tab on every sample of every type, the sediment samples of the sediment cores portal included. FairDM mounts the plugins of five record types:
 
@@ -141,4 +141,4 @@ A registration that can't work is refused when its module is imported, with a `P
 fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: another plugin already uses the name 'measurements'
 ```
 
-`PluginRegistrationError` subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own. The [plugin reference](../reference/plugins.md#pluginregistrationerror) gives every refusal.
+[`PluginRegistrationError`](../reference/plugins.md#pluginregistrationerror) subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own.

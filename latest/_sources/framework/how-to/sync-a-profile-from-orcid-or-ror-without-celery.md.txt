@@ -1,8 +1,8 @@
 # Sync a profile from ORCID or ROR without Celery
 
-A sync copies a person's ORCID record or an organization's ROR record onto the profile, and a Celery worker normally does it in the background. This how-to runs one in a shell. Do it when a portal has no worker, or when you want one profile refreshed at once.
+A sync copies a person's ORCID record or an organization's ROR record onto the profile, and a Celery worker normally does it in the background. A portal with no worker, or a profile that needs refreshing at once, runs the sync by hand.
 
-It builds on [Accounts and profiles](../guides/accounts-and-profiles.md), which explains what a profile keeps of a registry's record and when a sync is queued. [How the ORCID and ROR lookup works](../../administrators/explanation/how-the-orcid-and-ror-lookup-works.md) describes the registries the portal asks when a manager adds a contributor.
+You run one in a shell. It builds on [Accounts and profiles](../guides/accounts-and-profiles.md), which explains what a profile keeps of a registry's record and when a sync is queued. The registries are the ones the portal asks when a manager adds a contributor, in [the lookup](../../administrators/explanation/how-the-orcid-and-ror-lookup-works.md) administrators know.
 
 ## Before you start
 
@@ -16,7 +16,7 @@ A development portal with `REDIS_URL` unset runs tasks in the web process alread
 1. Open a Django shell:
 
    ```bash
-   uv run python manage.py shell
+   docker compose exec django python manage.py shell
    ```
 
 2. Find the identifier and call the sync task as an ordinary function:

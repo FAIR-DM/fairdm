@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/factories.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. This page lists each factory, what it fills in and the arguments it takes..." />
-<meta name="description" content="FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. This page lists each factory, what it fills in and the arguments it takes..." />
+<meta property="og:description" content="FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. The factories are factory_boy factories, so a portal’s tests do not have ..." />
+<meta name="description" content="FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. The factories are factory_boy factories, so a portal’s tests do not have ..." />
 
     <title>Test factories &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -258,9 +258,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="test-factories">
 <h1>Test factories<a class="headerlink" aria-label="Link to this heading: Test factories" href="#test-factories" title="Link to this heading">¶</a></h1>
-<p>FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data. This page lists each factory, what it fills in and the arguments it takes.</p>
-<p>FairDM ships <a class="reference external" href="https://factoryboy.readthedocs.io/">factory_boy</a> factories for its models, so a portal’s tests do not have to build projects, datasets, people and credits by hand. This page lists each factory, what it fills in for you, and the arguments it takes. It does not show how to use them in a test, which <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">Developing and testing</span></a> does, and it does not explain why metadata is opt-in, which <a class="reference internal" href="../guides/developing-and-testing.html#metadata-when-asked"><span class="std std-ref">Metadata when asked</span></a> does.</p>
-<p>Import every factory from <code class="docutils literal notranslate"><span class="pre">fairdm.factories</span></code>:</p>
+<p>FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data.</p>
+<p>The factories are <a class="reference external" href="https://factoryboy.readthedocs.io/">factory_boy</a> factories, so a portal’s tests do not have to build projects, datasets, people and credits by hand. The sections below give each factory with what it fills in and the arguments it takes. <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">Developing and testing</span></a> uses them in a test, and <a class="reference internal" href="../guides/developing-and-testing.html#metadata-when-asked"><span class="std std-ref">Metadata when asked</span></a> explains why metadata is opt-in.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetFactory</span><span class="p">,</span> <span class="n">PersonFactory</span><span class="p">,</span> <span class="n">ProjectFactory</span>
 </pre></div>
 </div>
@@ -331,8 +330,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>A type’s address is its vocabulary’s address, a slash and the identifier, as in <code class="docutils literal notranslate"><span class="pre">f&quot;{DESCRIPTION_TYPES}/introduction&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.core.vocabularies</span></code>. <code class="docutils literal notranslate"><span class="pre">ProjectDescription.get_type_concepts()</span></code> and the same method on the other description and date models give the concepts in code. Every factory that makes a row with a <code class="docutils literal notranslate"><span class="pre">type</span></code>, and <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> for <code class="docutils literal notranslate"><span class="pre">status</span></code>, takes the concept’s address as well as the concept.</p>
+<p>A type’s address is its vocabulary’s address, a slash and the identifier, as in <code class="docutils literal notranslate"><span class="pre">f&quot;{DESCRIPTION_TYPES}/introduction&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">ProjectDescription.get_type_concepts()</span></code> and the same method on the other description and date models give the concepts in code. Every factory that makes a row with a <code class="docutils literal notranslate"><span class="pre">type</span></code>, and <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> for <code class="docutils literal notranslate"><span class="pre">status</span></code>, takes the concept’s address as well as the concept.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABSTRACT</span><span class="p">,</span> <span class="n">DESCRIPTION_TYPES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleFactory</span>
 
 <span class="n">ProjectFactory</span><span class="p">(</span><span class="n">descriptions</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">descriptions__types</span><span class="o">=</span><span class="p">[</span><span class="n">ABSTRACT</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DESCRIPTION_TYPES</span><span class="si">}</span><span class="s2">/objectives"</span><span class="p">])</span>
 <span class="n">SedimentSampleFactory</span><span class="p">(</span><span class="n">dates</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># one date, of the first sample date type</span>
@@ -358,7 +359,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ProjectFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonFactory</span><span class="p">,</span> <span class="n">ProjectFactory</span>
+
+<span class="n">ProjectFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">PersonFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 400 by 400 pixels</span>
 </pre></div>
 </div>
@@ -396,7 +399,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> gives <code class="docutils literal notranslate"><span class="pre">sample</span></code> no default. Pass a concrete sample, or declare a <code class="docutils literal notranslate"><span class="pre">sample</span></code> in your subclass, as the sediment portal’s factories do:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/factories.py</span><a class="headerlink" aria-label="Link to this code: sediments/factories.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleFactory</span><span class="p">(</span><span class="n">SampleFactory</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">factory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementFactory</span><span class="p">,</span> <span class="n">SampleFactory</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleFactory</span><span class="p">(</span><span class="n">SampleFactory</span><span class="p">):</span>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
 
@@ -420,7 +432,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code> is described in <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a>.</p>
+<p>The licence a dataset gets is the one named by the <code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code> setting, whose default is in <a class="reference internal" href="settings.html#fairdm-default-license"><span class="std std-ref">Settings</span></a>.</p>
 </section>
 <section id="contributors-and-credits">
 <h2>Contributors and credits<a class="headerlink" aria-label="Link to this heading: Contributors and credits" href="#contributors-and-credits" title="Link to this heading">¶</a></h2>
@@ -496,9 +508,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><code class="docutils literal notranslate"><span class="pre">PersonFactory</span></code> builds a new person on each call because the email is a sequence. Passing an <code class="docutils literal notranslate"><span class="pre">email</span></code> that already exists returns that person instead of creating a second one.</p></li>
 <li><p>The unusable password of a <code class="docutils literal notranslate"><span class="pre">PersonFactory</span></code> person suits a contributor added for attribution. Use <code class="docutils literal notranslate"><span class="pre">force_login</span></code> or <code class="docutils literal notranslate"><span class="pre">force_authenticate</span></code> in a test, or pass a password.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ContributorIdentifierFactory</span></code> generates a unique <code class="docutils literal notranslate"><span class="pre">value</span></code> because an identifier’s value is unique across every record that carries one, not only across contributors.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ContributionFactory</span></code> sets no <code class="docutils literal notranslate"><span class="pre">level</span></code>. Pass one when a test depends on what the person may do. The levels are <code class="docutils literal notranslate"><span class="pre">ContributionLevel.VIEW</span></code>, <code class="docutils literal notranslate"><span class="pre">EDIT</span></code> and <code class="docutils literal notranslate"><span class="pre">MANAGE</span></code>, from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.choices</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ContributionFactory</span></code> sets no <code class="docutils literal notranslate"><span class="pre">level</span></code>. Pass one when a test depends on what the person may do. The levels are <code class="docutils literal notranslate"><span class="pre">ContributionLevel.VIEW</span></code>, <code class="docutils literal notranslate"><span class="pre">EDIT</span></code> and <code class="docutils literal notranslate"><span class="pre">MANAGE</span></code>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionFactory</span><span class="p">,</span> <span class="n">PersonFactory</span>
 
 <span class="n">person</span> <span class="o">=</span> <span class="n">PersonFactory</span><span class="p">(</span><span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">is_claimed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">ContributionFactory</span><span class="p">(</span><span class="n">content_object</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">contributor</span><span class="o">=</span><span class="n">person</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>

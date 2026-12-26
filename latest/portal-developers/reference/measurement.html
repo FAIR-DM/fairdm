@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/measurement.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Measurement is the base every measurement type extends, and holds what all measurements share. This page lists its fields, methods, queryset and base configuration. Measurement is a polymorphic bas..." />
-<meta name="description" content="Measurement is the base every measurement type extends, and holds what all measurements share. This page lists its fields, methods, queryset and base configuration. Measurement is a polymorphic bas..." />
+<meta property="og:description" content="Measurement is the base every measurement type extends, and holds what all measurements share. Measurement is a polymorphic base. A measurement type is a subclass that adds its own fields, and each..." />
+<meta name="description" content="Measurement is the base every measurement type extends, and holds what all measurements share. Measurement is a polymorphic base. A measurement type is a subclass that adds its own fields, and each..." />
 
     <title>Measurement &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -268,8 +268,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="measurement">
 <h1>Measurement<a class="headerlink" aria-label="Link to this heading: Measurement" href="#measurement" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is the base every measurement type extends, and holds what all measurements share. This page lists its fields, methods, queryset and base configuration.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a <a class="reference internal" href="../guides/sample-types.html#how-types-are-stored"><span class="std std-ref">table of its own</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is the base every measurement type extends, and holds what all measurements share.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is a polymorphic base. A measurement type is a subclass that adds its own fields, and each type has a <a class="reference internal" href="../guides/sample-types.html#how-types-are-stored"><span class="std std-ref">table of its own</span></a>. The sections below give its fields, methods, queryset and base configuration.</p>
 <section id="base-model">
 <h2>Base model<a class="headerlink" aria-label="Link to this heading: Base model" href="#base-model" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
@@ -345,7 +345,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The location fields are described on <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a>. A measurement with no location of its own takes its sample’s, for a viewer who may open the sample. <a class="reference internal" href="../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.html"><span class="std std-doc">ADR 0033</span></a> records why.</p>
+<p>A measurement with no location of its own takes its sample’s, for a viewer who may open the sample, as <a class="reference internal" href="../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.html"><span class="std std-doc">ADR 0033</span></a> records. <code class="docutils literal notranslate"><span class="pre">location</span></code>, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code> are the three location fields that <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a> documents.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
 
 <span class="n">measurement</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
@@ -380,7 +380,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The rules are described in <a class="reference internal" href="../guides/measurement-types.html#how-a-result-is-shown"><span class="std std-ref">How a result is shown</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_value()</span></code> and <code class="docutils literal notranslate"><span class="pre">print_value()</span></code> follow the rules in <a class="reference internal" href="../guides/measurement-types.html#how-a-result-is-shown"><span class="std std-ref">How a result is shown</span></a>.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/models.py</span><a class="headerlink" aria-label="Link to this code: sediments/models.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">value</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DecimalQuantityField</span><span class="p">(</span>
@@ -438,7 +438,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">DATE_TYPES</span>  <span class="c1"># "https://w3id.org/fairdm/vocabularies/date-types/measurement"</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
+
+<span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">DATE_TYPES</span>  <span class="c1"># "https://w3id.org/fairdm/vocabularies/date-types/measurement"</span>
 </pre></div>
 </div>
 </section>
@@ -598,7 +600,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">with_related</span><span class="p">()</span><span class="o">.</span><span class="n">published</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>A measurement follows its own dataset for access, not its sample’s. The visibility and level methods are described on <a class="reference internal" href="../../framework/reference/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
+<p>A measurement follows its own dataset for access, not its sample’s. The visibility and level methods that apply this are in <a class="reference internal" href="../../framework/reference/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 </section>
 <section id="meta">
 <h2>Meta<a class="headerlink" aria-label="Link to this heading: Meta" href="#meta" title="Link to this heading">¶</a></h2>
@@ -656,7 +658,40 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>For the form, table and filter set, the component’s own list above comes first and the type’s <code class="docutils literal notranslate"><span class="pre">fields</span></code> follow, minus anything in <code class="docutils literal notranslate"><span class="pre">exclude</span></code>. The serializer, resource and admin read only the type’s <code class="docutils literal notranslate"><span class="pre">fields</span></code>, so a type lists <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">dataset</span></code> there too. Because the base sets <code class="docutils literal notranslate"><span class="pre">form_fields</span></code>, <code class="docutils literal notranslate"><span class="pre">table_fields</span></code> and <code class="docutils literal notranslate"><span class="pre">filterset_fields</span></code>, a type that supplies <code class="docutils literal notranslate"><span class="pre">form_class</span></code>, <code class="docutils literal notranslate"><span class="pre">table_class</span></code> or <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> sets the matching field list to <code class="docutils literal notranslate"><span class="pre">None</span></code>. Without it, the registry refuses <a class="reference internal" href="model-configuration.html#refused-configurations"><span class="std std-ref">a field list beside a class</span></a>.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="s2">"depth"</span><span class="p">,</span>
+        <span class="s2">"collected_on"</span><span class="p">,</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
+
+
+<span class="nd">@register</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -665,6 +700,14 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="s2">"value"</span><span class="p">,</span>
         <span class="s2">"uncertainty"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
+    <span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
+    <span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
 </pre></div>
 </div>
 </div>

@@ -1,8 +1,8 @@
 # Configuration
 
-`fairdm.setup()` builds a portal's settings in five layers from one call in its settings module. This page lists its arguments, the layers, the environment files it reads and the command that shows what it did.
+`fairdm.setup()` builds a portal's settings in five layers from one call in its settings module.
 
-This page describes `fairdm.setup()`: its arguments, the environment it resolves, the five layers it applies, the environment files it reads and the command that shows what it did. It does not list the settings, which are in [Settings](settings.md), or explain why the layers are ordered as they are, which is in [Settings](../guides/settings.md). The checks that stop a production portal from starting are in [Configuration checks](../../administrators/reference/configuration-checks.md).
+`fairdm.setup()` takes four arguments, resolves the environment, applies the layers in order and reads the environment files. The `show_config` command reports what it did. The settings it produces, with their defaults, are in [Settings](settings.md). A production portal then runs the checks in [Configuration checks](../../administrators/reference/configuration-checks.md) as it starts, and stops if one fails.
 
 ## `fairdm.setup()`
 
@@ -31,7 +31,7 @@ A portal's settings module calls it once. It fills the calling module with a com
 | `base_dir` | `Path` | The directory above the one holding the calling settings module | The directory FairDM looks in for the environment files, `templates/`, `assets/`, `fixtures/` and `project/locale/`, and where it puts `static/` and `media/`. It becomes the `BASE_DIR` setting. | A `Path` to a directory |
 | `env_file` | `str` | `None` | An environment file read last, which overwrites variables already set. A path that does not exist is ignored. | A file path |
 
-`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, as [Changing a setting](../guides/settings.md#changing-a-setting) shows.
+`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, which [Changing a setting](../guides/settings.md#changing-a-setting) walks through.
 
 `setup()` raises `ImproperlyConfigured` when an addon's setup module cannot be found or fails while `DJANGO_ENV` is anything but `development`. It raises `SystemCheckError` when `PARLER_LANGUAGES` names a language that `LANGUAGES` does not include.
 
@@ -71,7 +71,7 @@ A layer chosen by existence is skipped without error when its file is missing. I
 :end-before: PARLER_LANGUAGES
 ```
 
-If FairDM and the portal both have a module for the environment, both apply, FairDM's first. [A setting for one environment](../guides/settings.md#a-setting-for-one-environment) shows how to add one.
+If FairDM and the portal both have a module for the environment, both apply, FairDM's first. A portal adds its own module by following [A setting for one environment](../guides/settings.md#a-setting-for-one-environment).
 
 ### Baseline modules
 
@@ -106,7 +106,7 @@ An addon is a package that contributes settings. FairDM imports each package nam
 
 `setup()` applies an addon's settings and nothing else. An addon adds its apps and middleware by assigning `INSTALLED_APPS` and `MIDDLEWARE` in its setup module, and FairDM includes a `urls` module in the addon's package at the site root in `fairdm.conf.urls`.
 
-The [Addons guide](../../framework/guides/addons.md) shows how to write one.
+A portal writes its own addon by following the [Addons guide](../../framework/guides/addons.md).
 
 ## Environment files
 
@@ -128,7 +128,7 @@ REDIS_URL=redis://localhost:6379/0
 ## `show_config`
 
 ```bash
-python manage.py show_config [SETTING]
+docker compose exec django python manage.py show_config [SETTING]
 ```
 
 | Form | What it prints |
@@ -139,15 +139,15 @@ python manage.py show_config [SETTING]
 The command reports layers 1 to 4. An assignment in the portal's settings module after the `setup()` call is not a layer it records, so for a setting you assign there it names the layer that set the value before your assignment, or `unattributed`.
 
 ```console
-$ DJANGO_ENV=production python manage.py show_config
+$ docker compose exec -e DJANGO_ENV=production django python manage.py show_config
 baseline: found
 fairdm override: absent
 addons: absent
 portal override: found
-$ DJANGO_ENV=production python manage.py show_config PARLER_DEFAULT_LANGUAGE_CODE
+$ docker compose exec -e DJANGO_ENV=production django python manage.py show_config PARLER_DEFAULT_LANGUAGE_CODE
 PARLER_DEFAULT_LANGUAGE_CODE = en (baseline)
 ```
 
 ## Boot checks
 
-When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. `python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).
+When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. `docker compose exec django python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).

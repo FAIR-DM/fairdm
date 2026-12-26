@@ -2,7 +2,7 @@
 
 FairDM registers seven kinds of result with django-mvp's search, so the header field, the dialog and the search page at `/search/` find projects, datasets, samples, measurements, people, organizations and literature. A kind finds records by running the list page's own `q` filter over the records the person may open.
 
-django-mvp draws the screens. FairDM mounts them under `search/` with django-mvp's URL names, `mvp-search` for the page and `mvp-search-panel` for the dialog's panel, in views that limit visitors (see [Limits](#limits)). FairDM supplies what they find, in {py:mod}`fairdm.search`. A kind's list page and the pickers that choose a record of that kind search the same fields, from {py:class}`~fairdm.core.searching.SearchFields`.
+django-mvp draws the screens. FairDM mounts them under `search/` with django-mvp's URL names, `mvp-search` for the page and `mvp-search-panel` for the dialog's panel, in views that [limit visitors](#limits). FairDM supplies what they find, in {py:mod}`fairdm.search`. A kind's list page and the pickers that choose a record of that kind search the same fields, from {py:class}`~fairdm.core.searching.SearchFields`.
 
 ## `RecordKind`
 

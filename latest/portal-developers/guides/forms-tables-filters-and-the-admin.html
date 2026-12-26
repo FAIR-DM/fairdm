@@ -262,12 +262,24 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="forms-tables-filters-and-the-admin">
 <h1>Forms, tables, filters and the admin<a class="headerlink" aria-label="Link to this heading: Forms, tables, filters and the admin" href="#forms-tables-filters-and-the-admin" title="Link to this heading">¶</a></h1>
 <p>A registered type gets a generated form, table, filter set and admin page. When one of them needs something a field list can’t say, you write that part as a class of your own and the others stay generated.</p>
-<p>This guide builds on <a class="reference internal" href="registering-a-type.html"><span class="std std-doc">registering a type</span></a>, which describes the five parts and the field lists that shape them. It replaces four of them in the sediment portal: a form for the sediment sample with its own layout and validation, and a form, table, filter set and admin page for the grain size measurement. Each class builds on a base that FairDM provides, so it keeps what every sample or measurement form, table or filter set needs.</p>
+<p>This guide builds on <a class="reference internal" href="registering-a-type.html"><span class="std std-doc">registering a type</span></a>, which describes the five parts and the field lists that shape them. It replaces four of them in the sediment portal: a form for the sediment sample with its own layout and validation, and a form, table, filter set and admin page for the grain size measurement. Each class builds on a <a class="reference internal" href="../reference/form-and-filter-mixins.html"><span class="std std-doc">base that FairDM provides</span></a>, so it keeps what every sample or measurement form, table or filter set needs.</p>
 <section id="naming-the-classes">
 <h2>Naming the classes<a class="headerlink" aria-label="Link to this heading: Naming the classes" href="#naming-the-classes" title="Link to this heading">¶</a></h2>
-<p>A class takes over a part once the type’s configuration names it. The grain size measurement names four:</p>
+<p>A class takes over a part once the type’s configuration names it. The configuration imports the classes and names them:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+</pre></div>
+</div>
+</div>
+<p>The grain size measurement names four:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
 <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
@@ -283,10 +295,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="a-form">
 <h2>A form<a class="headerlink" aria-label="Link to this heading: A form" href="#a-form" title="Link to this heading">¶</a></h2>
-<p>A sample form combines <code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code> with Django’s <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code>:</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">sediments/forms.py</span><a class="headerlink" aria-label="Link to this code: sediments/forms.py" href="#id2" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleForm</span><span class="p">(</span><span class="n">SampleFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
+<p>A sample form combines <code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code> with Django’s <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code>. The file holds the sample’s form and the measurement’s:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">sediments/forms.py</span><a class="headerlink" aria-label="Link to this code: sediments/forms.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">crispy_forms.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fieldset</span><span class="p">,</span> <span class="n">Layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementFormMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleFormMixin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleForm</span><span class="p">(</span><span class="n">SampleFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
         <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -315,26 +336,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 
     <span class="k">def</span><span class="w"> </span><span class="nf">clean_core_number</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code> comes from <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.forms</span></code>, and <code class="docutils literal notranslate"><span class="pre">MeasurementFormMixin</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.forms</span></code>. The mixin sets up each of its fields only when the form has it, which is why <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">location</span></code> are in <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code> becomes a search box over the datasets the person may edit, and is left out for someone who can’t manage a sample that already exists.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> becomes a drop-down of the few custody states, starting at “Unknown”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">location</span></code> becomes the location input from the <a class="reference internal" href="fields.html#a-place-on-the-map"><span class="std std-ref">fields guide</span></a>.</p></li>
-</ul>
-<p>The form draws its fields in the order of <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code>. <code class="docutils literal notranslate"><span class="pre">clean_core_number()</span></code> stores every core number in capitals, so “c-14” and “C-14” are one core. A form is a Django <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> in every other way, with <code class="docutils literal notranslate"><span class="pre">Meta.widgets</span></code>, <code class="docutils literal notranslate"><span class="pre">clean()</span></code> and the rest.</p>
-<section id="a-layout">
-<h3>A layout<a class="headerlink" aria-label="Link to this heading: A layout" href="#a-layout" title="Link to this heading">¶</a></h3>
-<p>The mixin gives the form a crispy-forms helper with <code class="docutils literal notranslate"><span class="pre">form_tag</span> <span class="pre">=</span> <span class="pre">False</span></code>, so the page supplies the <code class="docutils literal notranslate"><span class="pre">&lt;form&gt;</span></code> tag. Setting <code class="docutils literal notranslate"><span class="pre">self.helper.layout</span></code> after <code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> groups the fields under legends, as <code class="docutils literal notranslate"><span class="pre">SedimentSampleForm</span></code> does with <code class="docutils literal notranslate"><span class="pre">Fieldset</span></code> and <code class="docutils literal notranslate"><span class="pre">Layout</span></code> from <code class="docutils literal notranslate"><span class="pre">crispy_forms.layout</span></code>. A layout draws only the fields it names, so name every one.</p>
-</section>
-<section id="validation-across-fields">
-<h3>Validation across fields<a class="headerlink" aria-label="Link to this heading: Validation across fields" href="#validation-across-fields" title="Link to this heading">¶</a></h3>
-<p>A measurement form is built the same way on <code class="docutils literal notranslate"><span class="pre">MeasurementFormMixin</span></code>. Validation that compares fields goes in <code class="docutils literal notranslate"><span class="pre">clean()</span></code>:</p>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">sediments/forms.py</span><a class="headerlink" aria-label="Link to this code: sediments/forms.py" href="#id3" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementForm</span><span class="p">(</span><span class="n">MeasurementFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementForm</span><span class="p">(</span><span class="n">MeasurementFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
         <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"uncertainty"</span><span class="p">]</span>
@@ -351,7 +355,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>Both values are quantities, so the comparison respects their units. Besides the dataset, the measurement mixin turns <code class="docutils literal notranslate"><span class="pre">sample</span></code> into a search box that lists the chosen dataset’s samples first.</p>
+<p>The mixin sets up each of its fields only when the form has it, which is why <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">location</span></code> are in <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code> becomes a search box over the datasets the person may edit, and is left out for someone who can’t manage a sample that already exists.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> becomes a drop-down of the few custody states, starting at “Unknown”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">location</span></code> becomes the location input from the <a class="reference internal" href="fields.html#a-place-on-the-map"><span class="std std-ref">fields guide</span></a>.</p></li>
+</ul>
+<p>The form draws its fields in the order of <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code>. <code class="docutils literal notranslate"><span class="pre">clean_core_number()</span></code> stores every core number in capitals, so “c-14” and “C-14” are one core. A form is a Django <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> in every other way, with <code class="docutils literal notranslate"><span class="pre">Meta.widgets</span></code>, <code class="docutils literal notranslate"><span class="pre">clean()</span></code> and the rest.</p>
+<section id="a-layout">
+<h3>A layout<a class="headerlink" aria-label="Link to this heading: A layout" href="#a-layout" title="Link to this heading">¶</a></h3>
+<p>The mixin gives the form a crispy-forms helper with <code class="docutils literal notranslate"><span class="pre">form_tag</span> <span class="pre">=</span> <span class="pre">False</span></code>, so the page supplies the <code class="docutils literal notranslate"><span class="pre">&lt;form&gt;</span></code> tag. Setting <code class="docutils literal notranslate"><span class="pre">self.helper.layout</span></code> after <code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> groups the fields under legends, as <code class="docutils literal notranslate"><span class="pre">SedimentSampleForm</span></code> does with <code class="docutils literal notranslate"><span class="pre">Fieldset</span></code> and <code class="docutils literal notranslate"><span class="pre">Layout</span></code> from <code class="docutils literal notranslate"><span class="pre">crispy_forms.layout</span></code>. A layout draws only the fields it names, so name every one.</p>
+</section>
+<section id="validation-across-fields">
+<h3>Validation across fields<a class="headerlink" aria-label="Link to this heading: Validation across fields" href="#validation-across-fields" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurementForm</span></code> is built the same way on <code class="docutils literal notranslate"><span class="pre">MeasurementFormMixin</span></code>. Validation that compares fields goes in <code class="docutils literal notranslate"><span class="pre">clean()</span></code>, which here refuses an uncertainty larger than the value. Both values are quantities, so the comparison respects their units. Besides the dataset, the measurement mixin turns <code class="docutils literal notranslate"><span class="pre">sample</span></code> into a search box that lists the chosen dataset’s samples first.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A form needs the request</p>
 <p>The dataset field offers only what the person may edit, so it needs to know who they are. The portal’s own pages pass the request. A view of your own must pass it too, as in <code class="docutils literal notranslate"><span class="pre">SedimentSampleForm(request.POST,</span> <span class="pre">request=request)</span></code>. A form built without one offers no dataset and logs a warning.</p>
@@ -360,10 +377,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="a-table">
 <h2>A table<a class="headerlink" aria-label="Link to this heading: A table" href="#a-table" title="Link to this heading">¶</a></h2>
-<p>A listing’s table extends <code class="docutils literal notranslate"><span class="pre">SampleTable</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementTable</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.collections.tables</span></code>. Extend the base’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code> too, so the table keeps its styling, its column order and its default sorting:</p>
+<p>A listing’s table extends <code class="docutils literal notranslate"><span class="pre">SampleTable</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementTable</span></code>. Extend the base’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code> too, so the table keeps its styling, its column order and its default sorting:</p>
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">sediments/tables.py</span><a class="headerlink" aria-label="Link to this code: sediments/tables.py" href="#id4" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementTable</span><span class="p">(</span><span class="n">MeasurementTable</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">django_tables2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tables</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.collections.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementTable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementTable</span><span class="p">(</span><span class="n">MeasurementTable</span><span class="p">):</span>
     <span class="n">value</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">Column</span><span class="p">(</span><span class="n">verbose_name</span><span class="o">=</span><span class="s2">"Median grain size"</span><span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">(</span><span class="n">MeasurementTable</span><span class="o">.</span><span class="n">Meta</span><span class="p">):</span>
@@ -375,14 +399,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>The table is a <a class="reference external" href="https://django-tables2.readthedocs.io/">django-tables2</a> table. <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code> lists its columns. Keep <code class="docutils literal notranslate"><span class="pre">id</span></code> among them. It is a hidden column that the base sorts by when two rows tie, so that pages never overlap. <code class="docutils literal notranslate"><span class="pre">render_value()</span></code> shows each result as the measurement writes it, such as <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">±</span> <span class="pre">0.50</span> <span class="pre">μm</span></code>, as the <a class="reference internal" href="measurement-types.html#how-a-result-is-shown"><span class="std std-ref">measurement types guide</span></a> describes. The latitude and longitude columns come from the base.</p>
+<p>The table is a <a class="reference external" href="https://django-tables2.readthedocs.io/">django-tables2</a> table. <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code> lists its columns. Keep <code class="docutils literal notranslate"><span class="pre">id</span></code> among them. It is a hidden column that the base sorts by when two rows tie, so that pages never overlap. <code class="docutils literal notranslate"><span class="pre">render_value()</span></code> shows each result as the measurement writes it, such as <code class="docutils literal notranslate"><span class="pre">48.25</span> <span class="pre">±</span> <span class="pre">0.50</span> <span class="pre">μm</span></code>, in <a class="reference internal" href="measurement-types.html#how-a-result-is-shown"><span class="std std-ref">the way the measurement writes it</span></a>. The latitude and longitude columns come from the base.</p>
 </section>
 <section id="a-filter-set">
 <h2>A filter set<a class="headerlink" aria-label="Link to this heading: A filter set" href="#a-filter-set" title="Link to this heading">¶</a></h2>
 <p>The filters above a listing are a <a class="reference external" href="https://django-filter.readthedocs.io/">django-filter</a> filter set. This one adds a filter by method and a range of grain sizes:</p>
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">sediments/filters.py</span><a class="headerlink" aria-label="Link to this code: sediments/filters.py" href="#id5" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFilter</span><span class="p">(</span><span class="n">MeasurementFilterMixin</span><span class="p">,</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">FilterSet</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">django_filters</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementFilterMixin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFilter</span><span class="p">(</span><span class="n">MeasurementFilterMixin</span><span class="p">,</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">FilterSet</span><span class="p">):</span>
     <span class="n">method</span> <span class="o">=</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">CharFilter</span><span class="p">(</span><span class="n">lookup_expr</span><span class="o">=</span><span class="s2">"iexact"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Method"</span><span class="p">)</span>
     <span class="n">finer_than</span> <span class="o">=</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">NumberFilter</span><span class="p">(</span>
         <span class="n">field_name</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">lookup_expr</span><span class="o">=</span><span class="s2">"lt"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Finer than (μm)"</span>
@@ -396,20 +427,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">MeasurementFilterMixin</span></code> comes from <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.filters</span></code>, and <code class="docutils literal notranslate"><span class="pre">SampleFilterMixin</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.filters</span></code>. Extend the mixin’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>, or the filter set loses the mixin’s field list. The measurement mixin brings filters by dataset, sample and measurement type, a search box over the name, local ID and UUID, a filter on description text and a date range that takes partial dates. The dataset, description and date filters come from <code class="docutils literal notranslate"><span class="pre">DatasetRecordFilterSet</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.core.filters</span></code>, which both mixins extend. The sample mixin brings those filters and the same search over the name, local ID and UUID, with status and sample type in place of the measurement ones.</p>
+<p>Extend the mixin’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>, or the filter set loses the mixin’s field list. The measurement mixin brings filters by dataset, sample and measurement type, a search box over the name, local ID and UUID, a filter on description text and a date range that takes partial dates. The dataset, description and date filters come from <code class="docutils literal notranslate"><span class="pre">DatasetRecordFilterSet</span></code>, which both mixins extend. The sample mixin brings those filters and the same search over the name, local ID and UUID, with status and sample type in place of the measurement ones.</p>
 <p><code class="docutils literal notranslate"><span class="pre">finer_than</span></code> and <code class="docutils literal notranslate"><span class="pre">coarser_than</span></code> compare the stored number, which is in micrometres, the field’s base unit. Filters combine, so each one a visitor sets narrows the list further. A filter that no field holds takes a <code class="docutils literal notranslate"><span class="pre">method</span></code>, which names a method of the filter set that receives the queryset, the filter’s name and the value.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Search lives in the filter set</p>
-<p>The listing’s search box is a filter named <code class="docutils literal notranslate"><span class="pre">q</span></code>. A generated filter set builds it from the type’s <a class="reference internal" href="registering-a-type.html#searching-more-fields"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></span></a>, and so do the mixins, from the default paths. A filter set of your own ignores <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>. To search more paths, declare <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">SearchFilter(fields=[...])</span></code>, with <code class="docutils literal notranslate"><span class="pre">SearchFilter</span></code> from <code class="docutils literal notranslate"><span class="pre">mvp.filters</span></code>.</p>
+<p>The listing’s search box is a filter named <code class="docutils literal notranslate"><span class="pre">q</span></code>. A generated filter set builds it from the type’s <a class="reference internal" href="registering-a-type.html#searching-more-fields"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></span></a>, and so do the mixins, from the default paths. A filter set of your own ignores <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>. To search more paths, declare <code class="docutils literal notranslate"><span class="pre">q</span></code> in the filter set:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mvp.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchFilter</span>
+
+<span class="n">q</span> <span class="o">=</span> <span class="n">SearchFilter</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">])</span>
+</pre></div>
+</div>
 </div>
 <p>Outside the listing, pass the request as with a form, as in <code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurementFilter(request.GET,</span> <span class="pre">queryset=queryset,</span> <span class="pre">request=request)</span></code>, so filters over records offer only what the viewer may see.</p>
 </section>
 <section id="the-admin-page">
 <h2>The admin page<a class="headerlink" aria-label="Link to this heading: The admin page" href="#the-admin-page" title="Link to this heading">¶</a></h2>
-<p>The admin page for a type extends <code class="docutils literal notranslate"><span class="pre">SampleChildAdmin</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.admin</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.admin</span></code>:</p>
+<p>The admin page for a type extends <code class="docutils literal notranslate"><span class="pre">SampleChildAdmin</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code>:</p>
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">sediments/admin.py</span><a class="headerlink" aria-label="Link to this code: sediments/admin.py" href="#id6" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementAdmin</span><span class="p">(</span><span class="n">MeasurementChildAdmin</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementChildAdmin</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementAdmin</span><span class="p">(</span><span class="n">MeasurementChildAdmin</span><span class="p">):</span>
     <span class="n">list_display</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">MeasurementChildAdmin</span><span class="o">.</span><span class="n">list_display</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
     <span class="n">list_filter</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">MeasurementChildAdmin</span><span class="o">.</span><span class="n">list_filter</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">]</span>
     <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">MeasurementChildAdmin</span><span class="o">.</span><span class="n">search_fields</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">]</span>
@@ -427,9 +466,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>Start each list from the base’s, so the columns, filters and search every measurement has stay in place. The base’s dataset filter offers private datasets as well, so keep it rather than writing <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code> yourself. The base also adds inlines for descriptions, dates, identifiers and credits. <code class="docutils literal notranslate"><span class="pre">fieldsets</span></code> lays out the add and change form, and a field it leaves out is not shown. Without <code class="docutils literal notranslate"><span class="pre">fieldsets</span></code>, the form shows the shared fields first, then the type’s own.</p>
+<p>Start each list from the <a class="reference internal" href="../reference/measurement.html#admin-form-and-filter-bases"><span class="std std-ref">base’s</span></a>, so the columns, filters and search every measurement has stay in place. The base’s dataset filter offers private datasets as well, so keep it rather than writing <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code> yourself. The base also adds inlines for descriptions, dates, identifiers and credits. <code class="docutils literal notranslate"><span class="pre">fieldsets</span></code> lays out the add and change form, and a field it leaves out is not shown. Without <code class="docutils literal notranslate"><span class="pre">fieldsets</span></code>, the form shows the shared fields first, then the type’s own.</p>
 <p>An <code class="docutils literal notranslate"><span class="pre">admin_class</span></code> must extend the child admin for its kind, or the portal refuses to start with a <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>. The registry registers the class with Django’s admin. A model already registered with <code class="docutils literal notranslate"><span class="pre">&#64;admin.register</span></code> is left alone, but naming the class in <code class="docutils literal notranslate"><span class="pre">admin_class</span></code> keeps every choice about the type in its configuration.</p>
-<p>The bases of each part, with every attribute they set, are listed in the <a class="reference internal" href="../reference/form-and-filter-mixins.html"><span class="std std-doc">form and filter mixins reference</span></a> and the <a class="reference internal" href="../reference/measurement.html#admin-form-and-filter-bases"><span class="std std-ref">measurement model reference</span></a>.</p>
 </section>
 </section>
 

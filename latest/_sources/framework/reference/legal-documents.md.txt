@@ -9,7 +9,7 @@ terms = Document.objects.create(name="Terms of use", slug="terms-of-use")
 terms.versions.create(markdown="# Terms of use\n\nLoans are returned within 30 days.").publish()
 ```
 
-The [accounts guide](../guides/accounts-and-profiles.md#legal-documents) teaches how the check holds a person and how an addon extends the exempt addresses. [Legal agreements](../../administrators/explanation/legal-agreements.md) explains who is asked, and [Settings](../../portal-developers/reference/settings.md) lists every `MVP_COMPLIANCE_*` setting.
+Every `MVP_COMPLIANCE_*` setting is in the [settings reference](../../portal-developers/reference/settings.md), and an addon extends the exempt addresses as the [accounts guide](../guides/accounts-and-profiles.md#legal-documents) shows.
 
 ## What FairDM wires
 

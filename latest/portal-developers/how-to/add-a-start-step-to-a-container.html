@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/add-a-start-step-to-a-container.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A start step is a script the portal’s container runs every time it starts, after it migrates the database and collects the static files, and before it serves the portal. This page adds one that loa..." />
-<meta name="description" content="A start step is a script the portal’s container runs every time it starts, after it migrates the database and collects the static files, and before it serves the portal. This page adds one that loa..." />
+<meta property="og:description" content="A start step is a piece of setup the portal’s container does on every start, before it serves the portal. This guide adds a start step that loads the sediment portal’s vocabularies. It builds on th..." />
+<meta name="description" content="A start step is a piece of setup the portal’s container does on every start, before it serves the portal. This guide adds a start step that loads the sediment portal’s vocabularies. It builds on th..." />
 
     <title>Add a start step to a container &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,14 +248,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#write-the-step">Write the step</a></li>
 <li><a class="daisy-toc-link reference internal" href="#try-a-step-without-rebuilding">Try a step without rebuilding</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="add-a-start-step-to-a-container">
 <h1>Add a start step to a container<a class="headerlink" aria-label="Link to this heading: Add a start step to a container" href="#add-a-start-step-to-a-container" title="Link to this heading">¶</a></h1>
-<p>A start step is a script the portal’s container runs every time it starts, after it migrates the database and collects the static files, and before it serves the portal. This page adds one that loads the portal’s vocabularies.</p>
-<p>The <a class="reference internal" href="../reference/container-images.html#start-sequence"><span class="std std-ref">container images reference</span></a> lists what the portal’s container does on start. The sediment portal’s texture field takes its terms from a vocabulary file in the repository, as the <a class="reference internal" href="../guides/fields.html#loading-the-vocabulary"><span class="std std-ref">fields guide</span></a> sets up, so loading it on every start means a new release of the file reaches the portal with the next deploy.</p>
+<p>A start step is a piece of setup the portal’s container does on every start, before it serves the portal.</p>
+<p>This guide adds a start step that loads the sediment portal’s vocabularies. It builds on the <a class="reference internal" href="../guides/fields.html#loading-the-vocabulary"><span class="std std-ref">fields guide</span></a>, which gives the texture field its terms from a vocabulary file in the repository, so loading the file on every start means a new release of it reaches the portal with the next deploy. A start step is a script that the container runs after it migrates the database and collects the static files, one at a time in the <a class="reference internal" href="../reference/container-images.html#start-sequence"><span class="std std-ref">start sequence</span></a>.</p>
 <section id="write-the-step">
 <h2>Write the step<a class="headerlink" aria-label="Link to this heading: Write the step" href="#write-the-step" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
@@ -295,7 +296,11 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--volume<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/docker-entrypoint.d:/docker-entrypoint.d:ro"</span><span class="w"> </span>django
 </pre></div>
 </div>
-<p>The container runs as user id 1000, which must be able to read the folder and its files, or the folder counts as empty and no step runs. <code class="docutils literal notranslate"><span class="pre">FAIRDM_START_DIR</span></code> names another folder to read the steps from. The <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">beat</span></code> and any other command run no start steps. The <a class="reference internal" href="../reference/container-images.html#start-steps"><span class="std std-ref">container images reference</span></a> lists every rule.</p>
+<p>The container runs as user id 1000, which must be able to read the folder and its files, or the folder counts as empty and no step runs. <code class="docutils literal notranslate"><span class="pre">FAIRDM_START_DIR</span></code> names another folder to read the steps from. The <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">beat</span></code> and any other command run no start steps. The container runs every regular file in the <a class="reference internal" href="../reference/container-images.html#start-steps"><span class="std std-ref">start folder</span></a> in the order of the file names, and skips a file that isn’t executable.</p>
+</section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>Every start of the container runs <code class="docutils literal notranslate"><span class="pre">10-sync-vocabularies</span></code> after the migration, and the log shows it before gunicorn starts. The texture field’s terms match the vocabulary file in the image, and the portal keeps serving when the step has nothing new to load. A step that fails stops the start, so the failure shows in <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">django</span></code>.</p>
 </section>
 </section>
 
@@ -321,6 +326,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#write-the-step">Write the step</a></li>
 <li><a class="daisy-toc-link reference internal" href="#try-a-step-without-rebuilding">Try a step without rebuilding</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

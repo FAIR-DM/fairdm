@@ -23,7 +23,7 @@ flowchart TD
 
 ## The registry
 
-A portal registers a sample or measurement type once, and the registry hands every other part of FairDM that type's configuration. The form, table, filter set, serializer and admin page are built from it, so framework code never names a type and a type needs no code to appear everywhere. The [registry guide](../guides/the-registry.md) shows what framework code asks it.
+A portal registers a sample or measurement type once, and the registry hands every other part of FairDM that type's configuration. The form, table, filter set, serializer and admin page are built from it, so framework code never names a type and a type needs no code to appear everywhere. Framework code asks the registry for a part with the calls in [the registry guide](../guides/the-registry.md#reading-the-registry).
 
 Generating the parts has a cost: a generated form must behave like a hand-written one. [The generated form and filter set carry the framework's mixins](../../adr/0006-generated-components-carry-the-framework-mixins.md), and a portal's own class inherits the same ones, so the two routes converge. The registry accepts only samples and measurements. Projects and datasets are the same in every portal, so nothing is registered for them.
 
@@ -37,19 +37,19 @@ The views plugins are built from are seven configured base views stacked on djan
 
 ## Addons as settings layers
 
-An addon is a package that a portal names, and what it adds arrives as a layer of settings. FairDM's baseline applies first, then the addons in the order listed, then the portal's own override and the portal's own assignments. A later layer wins, so an addon can replace what FairDM set and a portal can always replace what an addon set. [The addons guide](../guides/addons.md) shows the layers.
+An addon is a package that a portal names, and what it adds arrives as a layer of settings. FairDM's baseline applies first, then the addons in the order listed, then the portal's own override and the portal's own assignments. A later layer wins, so an addon can replace what FairDM set and a portal can always replace what an addon set. An addon lays its layer down in [its setup module](../guides/addons.md#the-setup-module).
 
 Settings are what Django already reads, so an addon needs no registration step beyond its name, and `show_config` can say which layer set a value. The same order applies to templates, since [a portal's apps come ahead of FairDM's](../../adr/0004-portal-apps-precede-framework-apps.md), so a portal that ships a file at a FairDM path has its own file served. The limit is that a layer only sets values. Two addons that set the same one are resolved by the order they are listed in, and the second sees what the first wrote.
 
 ## Who may do what
 
-Access is decided in two layers, and both answer the same `has_perm` question. The first is a level stored on a person's credit for a record: view, edit or manage, each including the one before. A level on a project applies to its datasets, and a level on a dataset applies to its samples and measurements. The second is a portal role, which reaches every record. FairDM ships four, and a right granted any other way gives a right on no individual record. [A level on the contribution decides rights over a core record](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md), and [a portal role is the unit of portal-wide rights](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md). The [permissions guide](../guides/permissions.md) shows both.
+Access is decided in two layers, and both answer the same `has_perm` question. The first is a [level stored on a person's credit](../guides/permissions.md#a-level-on-a-credit) for a record: view, edit or manage, each including the one before. A level on a project applies to its datasets, and a level on a dataset applies to its samples and measurements. The second is a [portal role](../guides/permissions.md#portal-roles), which reaches every record. FairDM ships four, and a right granted any other way gives a right on no individual record. FairDM [lets a level on the contribution decide rights over a core record](../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.md) and takes [the portal role as the unit of portal-wide rights](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md).
 
 A level is one stored number rather than several permission rows, so one place knows the whole rule and a level on a project reaches everything beneath it. Visibility is a separate question again. [No page opens a record its reader may not see](../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.md), so a plugin applies the record's visibility before its own check and a page can only narrow who gets in. The cost is that a permission your own record type adds is refused until you map it to a level.
 
 ## Services own the changes
 
-A change to who is credited, where a person works, which identifiers a person holds, who manages an organization and which details of a person are withheld each has one class that makes it: `Crediting`, `Affiliating`, `Identifying`, `Managing` and `Withholding` in `fairdm.contrib.contributors.services`. Keeping each change in one class means the rules it enforces, such as a record always having someone who can manage it, are written once and hold wherever the change comes from. The [contributors and credit guide](../guides/contributors-and-credit.md) covers using them.
+A change to who is credited, where a person works, which identifiers a person holds, who manages an organization and which details of a person are withheld each has one class that makes it: `Crediting`, `Affiliating`, `Identifying`, `Managing` and `Withholding` in `fairdm.contrib.contributors.services`. Keeping each change in one class means the rules it enforces, such as a record always having someone who can manage it, are written once and hold wherever the change comes from, and a developer [calls each service](../guides/contributors-and-credit.md) to make that change.
 
 A service protects only the callers that use it. A page that wrote a credit row itself would skip the rule, so a change to who is credited goes through `Crediting` in a review as it does in the code.
 

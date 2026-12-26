@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/how-to/sync-a-profile-from-orcid-or-ror-without-celery.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A sync copies a person’s ORCID record or an organization’s ROR record onto the profile, and a Celery worker normally does it in the background. This how-to runs one in a shell. Do it when a portal ..." />
-<meta name="description" content="A sync copies a person’s ORCID record or an organization’s ROR record onto the profile, and a Celery worker normally does it in the background. This how-to runs one in a shell. Do it when a portal ..." />
+<meta property="og:description" content="A sync copies a person’s ORCID record or an organization’s ROR record onto the profile, and a Celery worker normally does it in the background. A portal with no worker, or a profile that needs refr..." />
+<meta name="description" content="A sync copies a person’s ORCID record or an organization’s ROR record onto the profile, and a Celery worker normally does it in the background. A portal with no worker, or a profile that needs refr..." />
 
     <title>Sync a profile from ORCID or ROR without Celery &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Affiliating" href="../reference/affiliating.html" />
+    <link rel="next" title="The registry" href="../reference/registry.html" />
     <link rel="prev" title="Restrict API tokens to some people" href="restrict-api-tokens-to-some-people.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -212,37 +212,50 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliating.html">Affiliating</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliation.html">Affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/base-views.html">Base views</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/components.html">Components</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution.html">Contribution</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor.html">Contributor</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-identifier.html">ContributorIdentifier</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/crediting.html">Crediting</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/dashboard-page.html">Dashboard page</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/registry.html">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/project.html">Project</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/dataset.html">Dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/identifying.html">Identifying</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/jsonld.html">JSON-LD writer</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/location.html">Location</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/managing.html">Managing</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/onboarding-steps.html">Onboarding steps</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization.html">Organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization-request.html">OrganizationRequest</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-page-blocks.html">Overview page blocks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-fields.html">Record fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/permalinks.html">Permalinks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/recent-activity.html">Recent activity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor.html">Contributor</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/person.html">Person</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/plugins.html">Plugins</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization.html">Organization</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-identifier.html">ContributorIdentifier</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliation.html">Affiliation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution.html">Contribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/withheld-profile.html">WithheldProfile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization-request.html">OrganizationRequest</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliating.html">Affiliating</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/identifying.html">Identifying</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/profile-claiming.html">Profile claiming</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/review-requests.html">Review requests</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/profile-forms.html">Profile forms</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/profile-helpers.html">Profile helpers</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/project.html">Project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/onboarding-steps.html">Onboarding steps</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/base-views.html">Base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-editing-pages.html">Record editing pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/dashboard-page.html">Dashboard page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-page-blocks.html">Overview page blocks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/components.html">Components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/template-tags.html">Template tags</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-import.html">Records import</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-export.html">Records export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/table-schema.html">Table schema</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/transforms.html">Transforms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/jsonld.html">JSON-LD writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-search.html">Site search</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
@@ -271,19 +284,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/recent-activity.html">Recent activity</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-editing-pages.html">Record editing pages</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-fields.html">Record fields</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-export.html">Records export</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-import.html">Records import</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/registry.html">The registry</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/rest-api.html">REST API</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/review-requests.html">Review requests</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-search.html">Site search</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/table-schema.html">Table schema</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/template-tags.html">Template tags</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/transforms.html">Transforms</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/withheld-profile.html">WithheldProfile</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul class="daisy-nav-list">
@@ -407,8 +407,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="sync-a-profile-from-orcid-or-ror-without-celery">
 <h1>Sync a profile from ORCID or ROR without Celery<a class="headerlink" aria-label="Link to this heading: Sync a profile from ORCID or ROR without Celery" href="#sync-a-profile-from-orcid-or-ror-without-celery" title="Link to this heading">¶</a></h1>
-<p>A sync copies a person’s ORCID record or an organization’s ROR record onto the profile, and a Celery worker normally does it in the background. This how-to runs one in a shell. Do it when a portal has no worker, or when you want one profile refreshed at once.</p>
-<p>It builds on <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">Accounts and profiles</span></a>, which explains what a profile keeps of a registry’s record and when a sync is queued. <a class="reference internal" href="../../administrators/explanation/how-the-orcid-and-ror-lookup-works.html"><span class="std std-doc">How the ORCID and ROR lookup works</span></a> describes the registries the portal asks when a manager adds a contributor.</p>
+<p>A sync copies a person’s ORCID record or an organization’s ROR record onto the profile, and a Celery worker normally does it in the background. A portal with no worker, or a profile that needs refreshing at once, runs the sync by hand.</p>
+<p>You run one in a shell. It builds on <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">Accounts and profiles</span></a>, which explains what a profile keeps of a registry’s record and when a sync is queued. The registries are the ones the portal asks when a manager adds a contributor, in <a class="reference internal" href="../../administrators/explanation/how-the-orcid-and-ror-lookup-works.html"><span class="std std-doc">the lookup</span></a> administrators know.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -421,7 +421,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Run the sync<a class="headerlink" aria-label="Link to this heading: Run the sync" href="#run-the-sync" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>Open a Django shell:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>shell
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>shell
 </pre></div>
 </div>
 </li>
@@ -504,8 +504,8 @@ commentsRunWhenDOMLoaded(addUtterances);
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Restrict API tokens to some people</span></span>
               </a>
-              <a href="../reference/affiliating.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Affiliating</span></span>
+              <a href="../reference/registry.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">The registry</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>

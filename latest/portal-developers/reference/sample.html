@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/sample.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Sample is the base every sample type extends, and holds what all samples share. This page lists its fields, methods, queryset and base configuration. Sample is a polymorphic base. A sample type is ..." />
-<meta name="description" content="Sample is the base every sample type extends, and holds what all samples share. This page lists its fields, methods, queryset and base configuration. Sample is a polymorphic base. A sample type is ..." />
+<meta property="og:description" content="Sample is the base every sample type extends, and holds what all samples share. Sample is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a table of its ..." />
+<meta name="description" content="Sample is the base every sample type extends, and holds what all samples share. Sample is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a table of its ..." />
 
     <title>Sample &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -265,8 +265,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="sample">
 <h1>Sample<a class="headerlink" aria-label="Link to this heading: Sample" href="#sample" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> is the base every sample type extends, and holds what all samples share. This page lists its fields, methods, queryset and base configuration.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a <a class="reference internal" href="../guides/sample-types.html#how-types-are-stored"><span class="std std-ref">table of its own</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> is the base every sample type extends, and holds what all samples share.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> is a polymorphic base. A sample type is a subclass that adds its own fields, and each type has a <a class="reference internal" href="../guides/sample-types.html#how-types-are-stored"><span class="std std-ref">table of its own</span></a>. The sections below give its fields, methods, queryset and base configuration.</p>
 <section id="base-model">
 <h2>Base model<a class="headerlink" aria-label="Link to this heading: Base model" href="#base-model" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
@@ -348,7 +348,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. The location fields are described on <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a>. The reasoning for keeping a location on each record is in <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">ADR 0032</span></a>.</p>
+<p>Two check constraints keep the location fields consistent: an uncertainty is empty or zero or more, and an elevation or uncertainty needs a location. <code class="docutils literal notranslate"><span class="pre">location</span></code>, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code> are the three location fields that <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a> documents, and each record keeps its own location, as <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">ADR 0032</span></a> records.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
@@ -445,7 +445,9 @@ of the same name from base class 'Sample'.
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SedimentSample</span><span class="o">.</span><span class="n">DESCRIPTION_TYPES</span>  <span class="c1"># "https://w3id.org/fairdm/vocabularies/description-types/sample"</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="n">SedimentSample</span><span class="o">.</span><span class="n">DESCRIPTION_TYPES</span>  <span class="c1"># "https://w3id.org/fairdm/vocabularies/description-types/sample"</span>
 </pre></div>
 </div>
 </section>
@@ -635,12 +637,13 @@ of the same name from base class 'Sample'.
 </table>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
 <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">instance_of</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">)</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">with_related</span><span class="p">()</span>
 <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">published</span><span class="p">()</span><span class="o">.</span><span class="n">outside_private_projects</span><span class="p">()</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">inside</span></code>, <code class="docutils literal notranslate"><span class="pre">within_distance</span></code> and <code class="docutils literal notranslate"><span class="pre">nearest</span></code> are described on <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a>. The visibility and level methods are described on <a class="reference internal" href="../../framework/reference/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">inside</span></code>, <code class="docutils literal notranslate"><span class="pre">within_distance</span></code> and <code class="docutils literal notranslate"><span class="pre">nearest</span></code> filter by place, and <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a> gives their arguments. <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> and the level methods are in <a class="reference internal" href="../../framework/reference/contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 </section>
 <section id="meta">
 <h2>Meta<a class="headerlink" aria-label="Link to this heading: Meta" href="#meta" title="Link to this heading">¶</a></h2>
@@ -680,10 +683,22 @@ of the same name from base class 'Sample'.
 </tbody>
 </table>
 </div>
-<p>It sets no per-component field list, so a subclass that sets <code class="docutils literal notranslate"><span class="pre">fields</span></code> changes every component at once. The <a class="reference internal" href="model-configuration.html"><span class="std std-doc">model configuration reference</span></a> lists every other option.</p>
+<p>It sets no per-component field list, so a subclass that sets <code class="docutils literal notranslate"><span class="pre">fields</span></code> changes every component at once. Every other option is one of those in the <a class="reference internal" href="model-configuration.html"><span class="std std-doc">model configuration reference</span></a>.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -693,6 +708,34 @@ of the same name from base class 'Sample'.
         <span class="s2">"collected_on"</span><span class="p">,</span>
         <span class="s2">"texture"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
+
+
+<span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"method"</span><span class="p">,</span>
+        <span class="s2">"value"</span><span class="p">,</span>
+        <span class="s2">"uncertainty"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
+    <span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
+    <span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
 </pre></div>
 </div>
 </div>

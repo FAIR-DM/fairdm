@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/run-a-background-worker-in-a-container.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal’s own image. This page writes a task of the portal’s own and runs it on the worker. T..." />
-<meta name="description" content="Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal’s own image. This page writes a task of the portal’s own and runs it on the worker. T..." />
+<meta property="og:description" content="Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal’s own image. This guide writes a task of the portal’s own and runs it on the worker. ..." />
+<meta name="description" content="Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal’s own image. This guide writes a task of the portal’s own and runs it on the worker. ..." />
 
     <title>Run a background worker in a container &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,20 +248,26 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#write-a-task">Write a task</a></li>
 <li><a class="daisy-toc-link reference internal" href="#run-it-on-the-worker">Run it on the worker</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="run-a-background-worker-in-a-container">
 <h1>Run a background worker in a container<a class="headerlink" aria-label="Link to this heading: Run a background worker in a container" href="#run-a-background-worker-in-a-container" title="Link to this heading">¶</a></h1>
-<p>Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal’s own image. This page writes a task of the portal’s own and runs it on the worker.</p>
-<p>The <a class="reference internal" href="../guides/deployment.html#the-worker-and-the-scheduler"><span class="std std-ref">deployment guide</span></a> starts the worker, with the scheduler, beside the portal, and explains how it finds the Celery app in the portal’s <code class="docutils literal notranslate"><span class="pre">config</span></code> package. FairDM’s own tasks, such as the backups, run on the same worker.</p>
+<p>Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal’s own image.</p>
+<p>This guide writes a task of the portal’s own and runs it on the worker. It builds on the <a class="reference internal" href="../guides/deployment.html#the-worker-and-the-scheduler"><span class="std std-ref">deployment guide</span></a>, which starts the worker with the scheduler beside the portal and finds the Celery app in the portal’s <code class="docutils literal notranslate"><span class="pre">config</span></code> package. FairDM’s own tasks, such as the backups, run on the same worker.</p>
 <section id="write-a-task">
 <h2>Write a task<a class="headerlink" aria-label="Link to this heading: Write a task" href="#write-a-task" title="Link to this heading">¶</a></h2>
-<p>A task is a function in a module named <code class="docutils literal notranslate"><span class="pre">tasks.py</span></code> in the app, decorated with Celery’s <code class="docutils literal notranslate"><span class="pre">shared_task</span></code>:</p>
+<p>A task is a function in a module named <code class="docutils literal notranslate"><span class="pre">tasks.py</span></code> in the app, decorated with Celery’s <code class="docutils literal notranslate"><span class="pre">shared_task</span></code>. The module imports the model the task counts:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/tasks.py</span><a class="headerlink" aria-label="Link to this code: sediments/tasks.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@shared_task</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">shared_task</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+
+<span class="nd">@shared_task</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">count_undated_samples</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Count the sediment samples with no collection date."""</span>
     <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
@@ -300,6 +306,10 @@ docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"
 </div>
 <p>A development portal started without <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>, outside the development stack, runs every task straight away in the process that calls it, so tasks work without a worker. The settings that shape the worker, such as its time limits, are in the <a class="reference internal" href="../reference/settings.html#background-tasks"><span class="std std-ref">background tasks settings</span></a>.</p>
 </section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The worker’s log shows <code class="docutils literal notranslate"><span class="pre">sediments.tasks.count_undated_samples</span></code> received and succeeded, with the number of sediment samples that have no collection date. The portal didn’t wait for it, and the production worker runs the task after the next deploy.</p>
+</section>
 </section>
 
         </article>
@@ -324,6 +334,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#write-a-task">Write a task</a></li>
 <li><a class="daisy-toc-link reference internal" href="#run-it-on-the-worker">Run it on the worker</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

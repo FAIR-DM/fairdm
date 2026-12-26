@@ -1,6 +1,8 @@
 # 3. Add a Loans tab
 
-A plugin is a Django view that FairDM hangs from a record, and it gives the record a tab. This part adds the **Loans** tab to every sample, for the sample's team. It ends with the tab open on a sample's page.
+A plugin is a Django view that FairDM hangs from a record, and it gives the record a tab.
+
+This part adds the **Loans** tab to every sample, for the sample's team. It ends with the tab open on a sample's page. It builds on the `Loan` model [written in part 2](2-add-a-loan-model.md).
 
 ## Who counts as the team
 
@@ -11,7 +13,7 @@ The tab is for the people on the sample's team, so the addon needs a rule that s
 :caption: loans/access.py
 ```
 
-`on_the_team` passes anyone who holds the view level on the sample, or on the dataset or project above it. The other two rules are for the next parts, and the [Permissions guide](../guides/permissions.md) describes how FairDM decides who holds a level.
+`on_the_team` passes anyone who holds the view level on the sample, or on the dataset or project above it. The other two rules are for the next parts, and a person holds a level on a record through the credits that [decide who may do what](../guides/permissions.md).
 
 ## Write the tab
 
@@ -44,4 +46,4 @@ The template is built from components FairDM's own pages use: a card, the borrow
 
 The sample's page has a **Loans** tab, after **Contributors** and **Measurements**. Select it. The page is headed **Loans** and says **Nobody has asked to borrow this sample**. Its address is `/samples/<uuid>/loans/`, with the sample's own identifier.
 
-Someone who is not on the team, such as `regular.user@example.com`, sees no tab. [Let people ask for a loan](4-let-people-ask-for-a-loan.md) gives everyone signed in a way to fill the list.
+Someone who is not on the team, such as `regular.user@example.com`, sees no tab. The list stays empty until the next part lets everyone signed in [ask for a loan](4-let-people-ask-for-a-loan.md).

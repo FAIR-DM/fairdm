@@ -1,8 +1,8 @@
 # Build your first addon
 
-You can add a whole feature to a FairDM portal from a package of your own, and the portal needs one line of settings to take it. This tutorial builds that package.
+A whole feature can be added to a FairDM portal from a package of your own, and the portal needs one line of settings to take it.
 
-The addon lets a portal lend its physical samples. A researcher asks to borrow a sample, the sample's team approves or declines, and the sample's page lists its loans. You build it in the sediment cores portal of the portal developer guides, and it is the example the framework guides share. Every file is given in full, and each part ends with something you can see.
+This tutorial builds that package, an addon that lets a portal lend its physical samples. A researcher asks to borrow a sample, the sample's team approves or declines, and the sample's page lists its loans. You build it in the sediment cores portal of the portal developer guides, and it is the example the framework guides share. Every file is given in full, and each part ends with something you can see.
 
 ## What you will build
 

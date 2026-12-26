@@ -137,12 +137,12 @@ A project, a dataset, a sample and a measurement are edited through the same six
 
 Every page asks one question, in one order, on a view and again on a save. Someone who may neither see the record nor hold the permission is told it doesn't exist, with a 404. A visitor who may see the record is sent to sign in. A signed-in person who may see it and may not use the page is refused with a 403. The permission is the one the portal already checks, held on the record, on a record above it or through a portal role, so the pages grant nobody anything new. A person on a sample with the edit level opens the first five, and only the manage level opens **Delete**.
 
-There is no editing menu. Each page is reached from the Edit control on the panel that shows what it changes, and the overview page draws a control only for a page its viewer may open. `edit_links` returns those addresses, keyed by the part of the record each page changes: `details`, `descriptions`, `keywords`, `dates`, `identifiers` and `delete`. The [overview pages guide](overview-pages.md) shows where each one is drawn.
+There is no editing menu. Each page is reached from the Edit control on the panel that shows what it changes, and the [overview page](overview-pages.md) draws a control only for a page its viewer may open. `edit_links` returns those addresses, keyed by the part of the record each page changes: `details`, `descriptions`, `keywords`, `dates`, `identifiers` and `delete`.
 
 The details page edits the record with the form its type's configuration returns. The sediment sample's configuration sets `form_class`, so the page offers `SedimentSampleForm`'s fields, less `dataset`, because no editing page can move a record. A type that sets `form_fields` instead offers those fields alone. The deletion page asks for the record's name before it deletes anything, and shows what goes with it.
 
 :::{admonition} A page of FairDM's can't be replaced
 :class: note
 
-An addon can add pages to a record but can't remove or replace one of the six, and the plugin names `edit`, `descriptions`, `keywords`, `key-dates`, `identifiers` and `delete` are taken on every record type. The [record editing pages reference](../reference/record-editing-pages.md) lists the row sets behind dates and identifiers.
+An addon can add pages to a record but can't remove or replace one of the six, and the plugin names `edit`, `descriptions`, `keywords`, `key-dates`, `identifiers` and `delete` are taken on every record type. The pages for dates and identifiers edit [row sets](../reference/record-editing-pages.md).
 :::

@@ -1,8 +1,8 @@
 # Add a transform for another format
 
-A transform converts a contributor to and from an external format. FairDM ships transforms for DataCite, Schema.org, CSL-JSON, ORCID and ROR. This how-to adds one of your own. Do it when the portal exchanges people and organizations with a system that uses another format.
+A transform converts a contributor to and from an external format, and FairDM ships transforms for DataCite, Schema.org, CSL-JSON, ORCID and ROR. A portal that exchanges people and organizations with a system that uses another format adds a transform of its own.
 
-It builds on [Import and export](../guides/import-and-export.md#formats-for-a-record), which covers how a record is written for programs, and on [Contributors and credit](../guides/contributors-and-credit.md), which explains the people and organizations a transform converts. The example is the staff directory of the institute that runs the sediment cores portal, which lists a title and a list of websites for each entry, and an ORCID iD for the people who have one.
+You write one here, import a person with it and test the round trip. It builds on [Import and export](../guides/import-and-export.md#formats-for-a-record), which covers how a record is written for programs, and on [Contributors and credit](../guides/contributors-and-credit.md), which explains the people and organizations a transform converts. The example is the staff directory of the institute that runs the sediment cores portal, which lists a title and a list of websites for each entry, and an ORCID iD for the people who have one.
 
 ## Write the transform
 
@@ -45,7 +45,7 @@ It builds on [Import and export](../guides/import-and-export.md#formats-for-a-re
 3. Run it:
 
    ```bash
-   uv run pytest tests/test_directory_transform.py
+   docker compose exec django pytest tests/test_directory_transform.py
    ```
 
 ## The result

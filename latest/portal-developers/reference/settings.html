@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/settings.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal’s settings are the ones fairdm.setup() builds, changed by assignments after it and by environment variables. This page lists every setting FairDM defines or reads, with its type, default a..." />
-<meta name="description" content="A portal’s settings are the ones fairdm.setup() builds, changed by assignments after it and by environment variables. This page lists every setting FairDM defines or reads, with its type, default a..." />
+<meta property="og:description" content="A portal’s settings are the ones fairdm.setup() builds, changed by assignments after it and by environment variables. The entries below cover every setting that FairDM defines or reads, and the thi..." />
+<meta name="description" content="A portal’s settings are the ones fairdm.setup() builds, changed by assignments after it and by environment variables. The entries below cover every setting that FairDM defines or reads, and the thi..." />
 
     <title>Settings &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -548,8 +548,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="settings">
 <h1>Settings<a class="headerlink" aria-label="Link to this heading: Settings" href="#settings" title="Link to this heading">¶</a></h1>
-<p>A portal’s settings are the ones <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> builds, changed by assignments after it and by environment variables. This page lists every setting FairDM defines or reads, with its type, default and what it accepts.</p>
-<p>This page lists every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. It does not explain how to change a setting, which is in <a class="reference internal" href="../guides/settings.html#changing-a-setting"><span class="std std-ref">Changing a setting</span></a>, or how FairDM builds the settings from layers, which is in <a class="reference internal" href="configuration.html"><span class="std std-doc">Configuration</span></a>.</p>
+<p>A portal’s settings are the ones <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> builds, changed by assignments after it and by environment variables.</p>
+<p>The entries below cover every setting that FairDM defines or reads, and the third-party settings that FairDM gives a value and that a portal is expected to change. Each entry gives the name, the type, the default, what the setting does and what it accepts. The settings are grouped by subject, and each group is in alphabetical order. A portal changes one by following <a class="reference internal" href="../guides/settings.html#changing-a-setting"><span class="std std-ref">Changing a setting</span></a>, and <a class="reference internal" href="configuration.html"><span class="std std-doc">Configuration</span></a> gives the layers FairDM builds the settings from.</p>
 <p>Where a default differs between environments, the entry gives one default for production and one for development. Production is the baseline <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> builds. Development is the baseline with FairDM’s <code class="docutils literal notranslate"><span class="pre">development</span></code> override applied, which happens when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>.</p>
 <p>Environment variables are listed in their own group at the end. A setting that reads an environment variable names it in its default, and the variable has an entry of its own.</p>
 <p>The groups are:</p>
@@ -577,6 +577,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <section id="site-and-environment">
 <h2>Site and environment<a class="headerlink" aria-label="Link to this heading: Site and environment" href="#site-and-environment" title="Link to this heading">¶</a></h2>
+<p>These settings name the environment, the site and the address of the administration interface. A portal sets two of them through environment variables:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DJANGO_ENV=production
 DJANGO_ADMIN_URL=staff/
 </pre></div>
@@ -756,6 +757,7 @@ DJANGO_ADMIN_URL=staff/
 </section>
 <section id="page-shell-and-branding">
 <h2>Page shell and branding<a class="headerlink" aria-label="Link to this heading: Page shell and branding" href="#page-shell-and-branding" title="Link to this heading">¶</a></h2>
+<p>These settings shape the page every screen shares and the portal’s branding. The sediment portal sets them in its settings module:</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># `fairdm.setup()` defines BASE_DIR, MVP_CONFIG and every other setting it starts from.</span>
@@ -836,6 +838,7 @@ DJANGO_ADMIN_URL=staff/
 </section>
 <section id="home-page">
 <h2>Home page<a class="headerlink" aria-label="Link to this heading: Home page" href="#home-page" title="Link to this heading">¶</a></h2>
+<p>These settings change the landing page. The sediment portal sets them in its settings module:</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PORTAL_DESCRIPTION</span> <span class="o">=</span> <span class="p">(</span>
@@ -903,6 +906,7 @@ DJANGO_ADMIN_URL=staff/
 </section>
 <section id="language-and-time">
 <h2>Language and time<a class="headerlink" aria-label="Link to this heading: Language and time" href="#language-and-time" title="Link to this heading">¶</a></h2>
+<p>These settings choose the languages, the time zone and where fixtures are found. The sediment portal’s production module sets the languages:</p>
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">config/production.py</span><a class="headerlink" aria-label="Link to this code: config/production.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LANGUAGES</span> <span class="o">=</span> <span class="p">[</span>
@@ -1016,6 +1020,7 @@ DJANGO_ADMIN_URL=staff/
 </section>
 <section id="security-and-hosts">
 <h2>Security and hosts<a class="headerlink" aria-label="Link to this heading: Security and hosts" href="#security-and-hosts" title="Link to this heading">¶</a></h2>
+<p>These settings decide the secret key, the host names the portal answers to and its HTTPS and cookie behaviour. A portal sets the host names through two environment variables:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DJANGO_SITE_DOMAIN=cores.example.org
 DJANGO_ALLOWED_HOSTS=www.cores.example.org
 </pre></div>
@@ -1185,6 +1190,7 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 </section>
 <section id="database">
 <h2>Database<a class="headerlink" aria-label="Link to this heading: Database" href="#database" title="Link to this heading">¶</a></h2>
+<p>These settings connect the portal to its database and set up its backups. A portal sets the connection through one environment variable:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DATABASE_URL=postgis://portal:secret@db:5432/sediments
 </pre></div>
 </div>
@@ -1294,6 +1300,7 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 </section>
 <section id="cache">
 <h2>Cache<a class="headerlink" aria-label="Link to this heading: Cache" href="#cache" title="Link to this heading">¶</a></h2>
+<p>These settings configure the caches, which a production portal keeps in Redis. A portal sets the address through one environment variable:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>REDIS_URL=redis://redis:6379/0
 </pre></div>
 </div>
@@ -1327,6 +1334,7 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 </section>
 <section id="static-and-media-files">
 <h2>Static and media files<a class="headerlink" aria-label="Link to this heading: Static and media files" href="#static-and-media-files" title="Link to this heading">¶</a></h2>
+<p>These settings decide where static files, uploaded files and thumbnails are stored. A portal moves them to S3 through four environment variables:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>S3_BUCKET_NAME=sediment-portal
 S3_ACCESS_KEY_ID=...
 S3_SECRET_ACCESS_KEY=...
@@ -1392,7 +1400,7 @@ S3_ENDPOINT_URL=https://s3.example.org
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">str(BASE_DIR</span> <span class="pre">/</span> <span class="pre">&quot;media&quot;)</span></code></p></li>
-<li><p><strong>What it does</strong>: The directory uploaded files are written to in development. A production portal keeps them in S3, as <a class="reference internal" href="#storages"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></a> describes.</p></li>
+<li><p><strong>What it does</strong>: The directory uploaded files are written to in development. A production portal keeps them in S3, which <a class="reference internal" href="#storages"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></a> configures.</p></li>
 <li><p><strong>Accepts</strong>: An absolute directory path.</p></li>
 </ul>
 </section>
@@ -1735,6 +1743,7 @@ S3_ENDPOINT_URL=https://s3.example.org
 </section>
 <section id="email">
 <h2>Email<a class="headerlink" aria-label="Link to this heading: Email" href="#email" title="Link to this heading">¶</a></h2>
+<p>These settings choose the email backend and the addresses mail comes from. A portal sets the server and the sender through environment variables:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>EMAIL_HOST=smtp.example.org
 EMAIL_HOST_USER=portal
 EMAIL_HOST_PASSWORD=...
@@ -1834,6 +1843,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 </section>
 <section id="authentication-and-sign-in">
 <h2>Authentication and sign-in<a class="headerlink" aria-label="Link to this heading: Authentication and sign-in" href="#authentication-and-sign-in" title="Link to this heading">¶</a></h2>
+<p>These settings configure sign-in, sign-up and the allauth adapters. A portal changes one by assigning it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS</span> <span class="o">=</span> <span class="mi">7</span>
 </pre></div>
 </div>
@@ -2083,6 +2093,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 </section>
 <section id="profiles-and-claiming">
 <h2>Profiles and claiming<a class="headerlink" aria-label="Link to this heading: Profiles and claiming" href="#profiles-and-claiming" title="Link to this heading">¶</a></h2>
+<p>These settings control how a person claims a profile. A portal changes one by assigning it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">CLAIM_TOKEN_MAX_AGE</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">14</span>  <span class="c1"># fourteen days</span>
 </pre></div>
 </div>
@@ -2116,6 +2127,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 </section>
 <section id="records-and-content">
 <h2>Records and content<a class="headerlink" aria-label="Link to this heading: Records and content" href="#records-and-content" title="Link to this heading">¶</a></h2>
+<p>These settings control the content that records hold, such as the markup rendered text may carry and the default licence. A portal widens what markdown may show by assigning the allowed tags and attributes:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Let rendered markdown show images, from https addresses only.</span>
 <span class="n">ALLOWED_HTML_TAGS</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">ALLOWED_HTML_TAGS</span><span class="p">,</span> <span class="s2">"img"</span><span class="p">]</span>
 <span class="n">ALLOWED_HTML_ATTRIBUTES</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">ALLOWED_HTML_ATTRIBUTES</span><span class="p">,</span> <span class="s2">"img"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"src"</span><span class="p">,</span> <span class="s2">"alt"</span><span class="p">]}</span>
@@ -2181,7 +2193,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;CC</span> <span class="pre">BY</span> <span class="pre">4.0&quot;</span></code></p></li>
 <li><p><strong>What it does</strong>: The name of the licence a new dataset starts with, and the licence FairDM’s dataset factory uses. FairDM reads it when a form or factory needs it, so a change applies at once.</p></li>
-<li><p><strong>Accepts</strong>: The <code class="docutils literal notranslate"><span class="pre">name</span></code> of a <code class="docutils literal notranslate"><span class="pre">License</span></code> row. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">seed_licenses</span></code> creates <code class="docutils literal notranslate"><span class="pre">CC0</span> <span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY</span> <span class="pre">4.0</span></code> and <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY-SA</span> <span class="pre">4.0</span></code>. If no licence has the name, a new dataset starts with none.</p></li>
+<li><p><strong>Accepts</strong>: The <code class="docutils literal notranslate"><span class="pre">name</span></code> of a <code class="docutils literal notranslate"><span class="pre">License</span></code> row. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">seed_licenses</span></code> creates <code class="docutils literal notranslate"><span class="pre">CC0</span> <span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY</span> <span class="pre">4.0</span></code> and <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY-SA</span> <span class="pre">4.0</span></code>. If no licence has the name, a new dataset starts with none.</p></li>
 </ul>
 </section>
 <section id="fairdm-factories">
@@ -2189,7 +2201,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">str]</span></code></p></li>
 <li><p><strong>Default</strong>: Not set. The demo portal sets <code class="docutils literal notranslate"><span class="pre">{}</span></code>. Read as <code class="docutils literal notranslate"><span class="pre">{}</span></code> when absent.</p></li>
-<li><p><strong>What it does</strong>: The factories that <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">generate_fake_data</span></code> uses to create samples and measurements of your own types. Without entries the command skips samples and measurements.</p></li>
+<li><p><strong>What it does</strong>: The factories that <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">generate_fake_data</span></code> uses to create samples and measurements of your own types. Without entries the command skips samples and measurements.</p></li>
 <li><p><strong>Accepts</strong>: A dictionary of the model label to the dotted path of its factory, such as <code class="docutils literal notranslate"><span class="pre">{&quot;myapp.RockSample&quot;:</span> <span class="pre">&quot;myapp.factories.RockSampleFactory&quot;}</span></code>. <a class="reference internal" href="management-commands.html#generate-fake-data"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">generate_fake_data</span></code></span></a> picks one of them for each sample or measurement it makes.</p></li>
 </ul>
 </section>
@@ -2232,6 +2244,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 </section>
 <section id="rest-api">
 <h2>REST API<a class="headerlink" aria-label="Link to this heading: REST API" href="#rest-api" title="Link to this heading">¶</a></h2>
+<p>These settings configure the REST framework, the API documentation and CORS. A portal changes a rate by assigning one item:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">REST_FRAMEWORK</span><span class="p">[</span><span class="s2">"DEFAULT_THROTTLE_RATES"</span><span class="p">][</span><span class="s2">"user_day"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"50000/day"</span>
 </pre></div>
 </div>
@@ -2461,6 +2474,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 </section>
 <section id="logging-and-monitoring">
 <h2>Logging and monitoring<a class="headerlink" aria-label="Link to this heading: Logging and monitoring" href="#logging-and-monitoring" title="Link to this heading">¶</a></h2>
+<p>These settings configure logging and error monitoring. The sediment portal assigns one of them in its settings module:</p>
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LOGGING</span><span class="p">[</span><span class="s2">"loggers"</span><span class="p">][</span><span class="s2">"sediments"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"handlers"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"console"</span><span class="p">],</span> <span class="s2">"level"</span><span class="p">:</span> <span class="s2">"INFO"</span><span class="p">}</span>

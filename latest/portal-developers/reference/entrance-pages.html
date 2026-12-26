@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/entrance-pages.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. This page describes the layout, the pane and the tem..." />
-<meta name="description" content="The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. This page describes the layout, the pane and the tem..." />
+<meta property="og:description" content="The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. The entrance pages are the pages a visitor sees befo..." />
+<meta name="description" content="The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. The entrance pages are the pages a visitor sees befo..." />
 
     <title>Entrance pages &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -255,8 +255,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="entrance-pages">
 <h1>Entrance pages<a class="headerlink" aria-label="Link to this heading: Entrance pages" href="#entrance-pages" title="Link to this heading">¶</a></h1>
-<p>The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other. This page describes the layout, the pane and the templates a portal replaces.</p>
-<p>The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. This page describes the layout they share, where the pane’s words come from and the templates a portal replaces to change them. It does not describe the forms, which django-mvp-accounts draws, or how to change the layout, which <a class="reference internal" href="../guides/home-page-and-look.html#the-sign-in-pages"><span class="std std-ref">The sign-in pages</span></a> covers.</p>
+<p>The sign-in, sign-up and password pages share one layout, with the form in one half of the window and a pane that names the portal in the other.</p>
+<p>The entrance pages are the pages a visitor sees before signing in: sign in, create an account, reset a password, confirm an email address and the second step of a two-factor sign-in. The sections below give the layout they share, where the pane’s words come from and the templates a portal replaces to change them. A portal changes the layout by following <a class="reference internal" href="../guides/home-page-and-look.html#the-sign-in-pages"><span class="std std-ref">The sign-in pages</span></a>.</p>
 <section id="the-layout">
 <h2>The layout<a class="headerlink" aria-label="Link to this heading: The layout" href="#the-layout" title="Link to this heading">¶</a></h2>
 <p>Every entrance page uses one template, <code class="docutils literal notranslate"><span class="pre">mvp_accounts/entrance/base.html</span></code>, which FairDM ships. It places the form in one half of the window with the portal’s logo above it, and a pane in the other half. The pane’s background is <code class="docutils literal notranslate"><span class="pre">c-background.aurora</span></code> over <code class="docutils literal notranslate"><span class="pre">c-background.grid</span></code>, drawn in the theme’s colours. Below the <code class="docutils literal notranslate"><span class="pre">lg</span></code> breakpoint the pane is left out and the form has the page.</p>
@@ -287,7 +287,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The identity and the authority are edited in the administration interface. The settings are described in <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a>.</p>
+<p>The identity and the authority are edited in the administration interface. The fallbacks are the <code class="docutils literal notranslate"><span class="pre">PAGE_CONFIG</span></code> and <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> settings, and a portal sets them as <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a> shows.</p>
 <p>Nothing in the pane is needed to sign in. A portal’s own pane, from the <a class="reference internal" href="../guides/home-page-and-look.html#the-sign-in-pages"><span class="std std-ref">home page guide</span></a>:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/templates/cotton/entrance/aside.html</span><a class="headerlink" aria-label="Link to this code: sediments/templates/cotton/entrance/aside.html" href="#id1" title="Link to this code">¶</a></div>

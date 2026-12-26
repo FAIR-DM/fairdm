@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/reference/form-and-filter-mixins.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal’s own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. This page lists what each mixin provides. FairDM ships a form mixin and a filter s..." />
-<meta name="description" content="A portal’s own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. This page lists what each mixin provides. FairDM ships a form mixin and a filter s..." />
+<meta property="og:description" content="A portal’s own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. FairDM ships a form mixin and a filter set for each of the two record kinds a port..." />
+<meta name="description" content="A portal’s own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. FairDM ships a form mixin and a filter set for each of the two record kinds a port..." />
 
     <title>Form and filter mixins &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -272,11 +272,70 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="form-and-filter-mixins">
 <h1>Form and filter mixins<a class="headerlink" aria-label="Link to this heading: Form and filter mixins" href="#form-and-filter-mixins" title="Link to this heading">¶</a></h1>
-<p>A portal’s own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements. This page lists what each mixin provides.</p>
-<p>FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal’s own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes (see <a class="reference internal" href="../../adr/0006-generated-components-carry-the-framework-mixins.html"><span class="std std-doc">ADR 0006</span></a>). This page lists what each provides. For the tasks, see <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-form"><span class="std std-ref">Forms, tables, filters and the admin</span></a>, <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html#a-filter-set"><span class="std std-ref">Forms, tables, filters and the admin</span></a> and <a class="reference internal" href="../../framework/guides/views.html#forms-and-deletion"><span class="std std-ref">using one in a view of your own</span></a>.</p>
+<p>A portal’s own form or filter set for a type builds on a mixin that FairDM ships for samples and for measurements.</p>
+<p>FairDM ships a form mixin and a filter set for each of the two record kinds a portal adds types of: samples and measurements. A portal’s own form or filter set for a type inherits from them, and the registry builds the form and filter set of a type that supplies neither on the same classes, as <a class="reference internal" href="../../adr/0006-generated-components-carry-the-framework-mixins.html"><span class="std std-doc">ADR 0006</span></a> records. The sections below give what each provides. <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html"><span class="std std-doc">Forms, tables, filters and the admin</span></a> builds a form and a filter set for the sediment types, and <a class="reference internal" href="../../framework/guides/views.html#forms-and-deletion"><span class="std std-ref">Views</span></a> uses one in a view of a portal’s own.</p>
 <section id="form-mixins">
 <h2>Form mixins<a class="headerlink" aria-label="Link to this heading: Form mixins" href="#form-mixins" title="Link to this heading">¶</a></h2>
-<p>A form mixin is a plain class combined with <code class="docutils literal notranslate"><span class="pre">forms.ModelForm</span></code> in the form of a concrete type. It is not a <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> itself. The examples on this page are the sediment portal’s, from the <a class="reference internal" href="../guides/forms-tables-filters-and-the-admin.html"><span class="std std-doc">forms, tables, filters and the admin guide</span></a>.</p>
+<p>A form mixin is a plain class combined with <code class="docutils literal notranslate"><span class="pre">forms.ModelForm</span></code> in the form of a concrete type. It is not a <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> itself. The examples on this page are the sediment portal’s, and its forms for both record kinds are in one file:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">sediments/forms.py</span><a class="headerlink" aria-label="Link to this code: sediments/forms.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">crispy_forms.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fieldset</span><span class="p">,</span> <span class="n">Layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementFormMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleFormMixin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleForm</span><span class="p">(</span><span class="n">SampleFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">"name"</span><span class="p">,</span>
+            <span class="s2">"dataset"</span><span class="p">,</span>
+            <span class="s2">"local_id"</span><span class="p">,</span>
+            <span class="s2">"core_number"</span><span class="p">,</span>
+            <span class="s2">"depth"</span><span class="p">,</span>
+            <span class="s2">"collected_on"</span><span class="p">,</span>
+            <span class="s2">"texture"</span><span class="p">,</span>
+            <span class="s2">"status"</span><span class="p">,</span>
+            <span class="s2">"location"</span><span class="p">,</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="c1"># The mixin withholds `dataset` from someone who can't manage a saved sample.</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"local_id"</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">fields</span>
+        <span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">helper</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">Layout</span><span class="p">(</span>
+            <span class="o">*</span><span class="n">first</span><span class="p">,</span>
+            <span class="n">Fieldset</span><span class="p">(</span><span class="s2">"Core"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">),</span>
+            <span class="n">Fieldset</span><span class="p">(</span><span class="s2">"Where and in what state"</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean_core_number</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementForm</span><span class="p">(</span><span class="n">MeasurementFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"uncertainty"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">cleaned_data</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">cleaned_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"value"</span><span class="p">)</span>
+        <span class="n">uncertainty</span> <span class="o">=</span> <span class="n">cleaned_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"uncertainty"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uncertainty</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uncertainty</span> <span class="o">&gt;</span> <span class="n">value</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_error</span><span class="p">(</span>
+                <span class="s2">"uncertainty"</span><span class="p">,</span> <span class="s2">"The uncertainty can't be larger than the value."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">cleaned_data</span>
+</pre></div>
+</div>
+</div>
 <section id="sampleformmixin">
 <h3><code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code><a class="headerlink" aria-label="Link to this heading: SampleFormMixin" href="#sampleformmixin" title="Link to this heading">¶</a></h3>
 <p>Module: <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.forms</span></code>. Bases: <code class="docutils literal notranslate"><span class="pre">LocationFormMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">ManagerOnlyFieldsMixin</span></code>.</p>
@@ -331,26 +390,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">manager_only_fields</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;dataset&quot;,)</span></code>.</p>
-<div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-text">sediments/forms.py</span><a class="headerlink" aria-label="Link to this code: sediments/forms.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleForm</span><span class="p">(</span><span class="n">SampleFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
-    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
-        <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
-        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">"name"</span><span class="p">,</span>
-            <span class="s2">"dataset"</span><span class="p">,</span>
-            <span class="s2">"local_id"</span><span class="p">,</span>
-            <span class="s2">"core_number"</span><span class="p">,</span>
-            <span class="s2">"depth"</span><span class="p">,</span>
-            <span class="s2">"collected_on"</span><span class="p">,</span>
-            <span class="s2">"texture"</span><span class="p">,</span>
-            <span class="s2">"status"</span><span class="p">,</span>
-            <span class="s2">"location"</span><span class="p">,</span>
-        <span class="p">]</span>
-
-</pre></div>
-</div>
-</div>
 </section>
 <section id="measurementformmixin">
 <h3><code class="docutils literal notranslate"><span class="pre">MeasurementFormMixin</span></code><a class="headerlink" aria-label="Link to this heading: MeasurementFormMixin" href="#measurementformmixin" title="Link to this heading">¶</a></h3>
@@ -381,16 +420,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">manager_only_fields</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;dataset&quot;,)</span></code>.</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">sediments/forms.py</span><a class="headerlink" aria-label="Link to this code: sediments/forms.py" href="#id2" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementForm</span><span class="p">(</span><span class="n">MeasurementFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
-    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
-        <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
-        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"uncertainty"</span><span class="p">]</span>
-
-</pre></div>
-</div>
-</div>
 </section>
 <section id="manageronlyfieldsmixin">
 <h3><code class="docutils literal notranslate"><span class="pre">ManagerOnlyFieldsMixin</span></code><a class="headerlink" aria-label="Link to this heading: ManagerOnlyFieldsMixin" href="#manageronlyfieldsmixin" title="Link to this heading">¶</a></h3>
@@ -417,15 +446,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">form</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span><span class="p">(</span><span class="n">instance</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleForm</span>
+
+<span class="n">form</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span><span class="p">(</span><span class="n">instance</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
 <span class="s2">"dataset"</span> <span class="ow">in</span> <span class="n">form</span><span class="o">.</span><span class="n">fields</span>  <span class="c1"># False for someone who can't manage the sample</span>
 </pre></div>
 </div>
 </section>
 <section id="locationformmixin">
 <h3><code class="docutils literal notranslate"><span class="pre">LocationFormMixin</span></code><a class="headerlink" aria-label="Link to this heading: LocationFormMixin" href="#locationformmixin" title="Link to this heading">¶</a></h3>
-<p>Module: <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location.forms</span></code>. It gives a form the location input, which the <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">location reference</span></a> describes. Both mixins above include it. A <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> of any other model with the three location fields uses it directly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationFormMixin</span>
+<p>Module: <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location.forms</span></code>. It gives a form the location input, the field that <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a> documents. Both mixins above include it. A <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> of any other model with the three location fields uses it directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationFormMixin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Site</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SiteForm</span><span class="p">(</span><span class="n">LocationFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>
@@ -439,9 +474,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="filter-sets">
 <h2>Filter sets<a class="headerlink" aria-label="Link to this heading: Filter sets" href="#filter-sets" title="Link to this heading">¶</a></h2>
 <p>A filter set mixin is a <code class="docutils literal notranslate"><span class="pre">django_filters.FilterSet</span></code> subclass, because django-filter collects declared filters only from a class body or from a base that carries them. Its <code class="docutils literal notranslate"><span class="pre">Meta</span></code> names no <code class="docutils literal notranslate"><span class="pre">model</span></code>, so it can stand as a base for any concrete type. A subclass names its own <code class="docutils literal notranslate"><span class="pre">model</span></code> and must extend the mixin’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>, or it loses the mixin’s <code class="docutils literal notranslate"><span class="pre">fields</span></code> list.</p>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">sediments/filters.py</span><a class="headerlink" aria-label="Link to this code: sediments/filters.py" href="#id3" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFilter</span><span class="p">(</span><span class="n">MeasurementFilterMixin</span><span class="p">,</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">FilterSet</span><span class="p">):</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">sediments/filters.py</span><a class="headerlink" aria-label="Link to this code: sediments/filters.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">django_filters</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementFilterMixin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementFilter</span><span class="p">(</span><span class="n">MeasurementFilterMixin</span><span class="p">,</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">FilterSet</span><span class="p">):</span>
     <span class="n">method</span> <span class="o">=</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">CharFilter</span><span class="p">(</span><span class="n">lookup_expr</span><span class="o">=</span><span class="s2">"iexact"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Method"</span><span class="p">)</span>
     <span class="n">finer_than</span> <span class="o">=</span> <span class="n">django_filters</span><span class="o">.</span><span class="n">NumberFilter</span><span class="p">(</span>
         <span class="n">field_name</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">lookup_expr</span><span class="o">=</span><span class="s2">"lt"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Finer than (μm)"</span>
@@ -538,7 +580,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">GrainSizeMeasurementFilter</span><span class="p">({</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"Run"</span><span class="p">,</span> <span class="s2">"date_after"</span><span class="p">:</span> <span class="s2">"2025"</span><span class="p">},</span> <span class="n">queryset</span><span class="o">=</span><span class="n">queryset</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="n">qs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+
+<span class="n">GrainSizeMeasurementFilter</span><span class="p">({</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"Run"</span><span class="p">,</span> <span class="s2">"date_after"</span><span class="p">:</span> <span class="s2">"2025"</span><span class="p">},</span> <span class="n">queryset</span><span class="o">=</span><span class="n">queryset</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="n">qs</span>
 </pre></div>
 </div>
 </section>

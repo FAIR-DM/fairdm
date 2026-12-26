@@ -47,7 +47,7 @@ EMAIL_HOST_USER=<mail server user>
 EMAIL_HOST_PASSWORD=<mail server password>
 ```
 
-`openssl rand -hex 32` gives a secret key or a password of letters and digits. `COMPOSE_FILE` names the stack, so the commands on the server need no `-f`. `NUM_PROXIES` is `1` because Traefik is the one proxy in front of the portal, which is how the API counts callers by an address they can't fake, as [the API guide explains](the-api.md#how-callers-are-limited). Set `SENTRY_DSN` to send errors to Sentry. The [settings reference](../reference/settings.md#environment-variables) describes every variable.
+`openssl rand -hex 32` gives a secret key or a password of letters and digits. `COMPOSE_FILE` names the stack, so the commands on the server need no `-f`. `NUM_PROXIES` is `1` because Traefik is the one proxy in front of the portal, which is how the API [counts callers by an address they can't fake](the-api.md#how-callers-are-limited). Set `SENTRY_DSN` to send errors to Sentry. Every other variable the portal reads is [an environment variable in the settings reference](../reference/settings.md#environment-variables), with its default.
 
 If the repository is private, so is its image, and the server signs in to the registry with a [personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) that can read packages. The first start of the stack waits for `django` to be healthy before the worker and the scheduler start, because `django` migrates the database.
 
@@ -126,7 +126,7 @@ docker compose pull
 docker compose up --detach
 ```
 
-To run a fixed release, push a tag `v<version>` in the repository and set `PORTAL_IMAGE_TAG=<version>` in `.env`. When the new version moves FairDM, run `sync_vocabularies` and `seed_licenses` again once it starts. [Updating a portal to a newer FairDM](../how-to/update-a-portal-to-a-newer-fairdm.md) covers the whole update.
+To run a fixed release, push a tag `v<version>` in the repository and set `PORTAL_IMAGE_TAG=<version>` in `.env`. When the new version moves FairDM, run `sync_vocabularies` and `seed_licenses` again once it starts, the last steps of [updating a portal to a newer FairDM](../how-to/update-a-portal-to-a-newer-fairdm.md).
 
 Each service keeps its own log, as in `docker compose logs --tail 200 django`, `worker` or `beat`, with `--follow` to watch new lines. `docker compose logs traefik` shows why a certificate wasn't issued, most often a DNS record that doesn't yet point at the server.
 
@@ -175,7 +175,7 @@ The image version is not FairDM's version. The FairDM a portal installs names th
 :end-at: postgis =
 ```
 
-The template writes both into the portal: the image version as the Dockerfile's default `FAIRDM_IMAGE_VERSION` and into the development stack, and the PostGIS tag into both stacks. `copier update` moves them with FairDM, so the image and the database always change in the same commit as the FairDM they were tested with. [ADR 0036](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md) records why FairDM names them.
+The template writes both into the portal: the image version as the Dockerfile's default `FAIRDM_IMAGE_VERSION` and into the development stack, and the PostGIS tag into both stacks. `copier update` moves them with FairDM, so the image and the database always change in the same commit as the FairDM they were tested with, which is [why FairDM names them at all](../../adr/0036-fairdm-declares-the-image-and-database-a-portal-runs-on.md).
 
 The images change far less often than FairDM does, when Python, a system library or the start sequence changes. A new major version changes something a portal may have to adapt to, such as the Python version or the start command. A minor version adds something, such as a system library. A patch release changes nothing a portal relies on, and every Monday a scheduled run makes one, rebuilding both images from the newest base images so that the base system's security fixes reach portals without waiting for a change to FairDM. No image is published while a scan finds a critical or high vulnerability that has a fixed package. There is no `latest` tag, and a published tag is never replaced.
 
@@ -204,7 +204,7 @@ Then name both files in `.env`, as `COMPOSE_FILE=compose.production.yaml:compose
 :::{admonition} Any other proxy must say the request was secure
 :class: warning
 
-The portal can also run from its image without the stack, as `docker run --publish 8000:8000 --env-file portal.env sediment-portal`, behind a proxy of your own. That proxy must end TLS and set the `X-Forwarded-Proto` header, which the portal trusts for the scheme the visitor used, or every request is redirected and no page is served. `NUM_PROXIES` is then the number of proxies in front of it, as [counting API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md) explains.
+The portal can also run from its image without the stack, as `docker run --publish 8000:8000 --env-file portal.env sediment-portal`, behind a proxy of your own. That proxy must end TLS and set the `X-Forwarded-Proto` header, which the portal trusts for the scheme the visitor used, or every request is redirected and no page is served. `NUM_PROXIES` is then [the number of proxies in front of it](../how-to/count-api-callers-behind-a-proxy.md).
 :::
 
-The [container images reference](../reference/container-images.md) lists the commands, the start sequence and every variable the entrypoint reads.
+The image's entrypoint takes [commands of its own, starts in a fixed sequence and reads its own variables](../reference/container-images.md).

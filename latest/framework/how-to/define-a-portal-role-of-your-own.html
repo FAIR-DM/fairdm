@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/how-to/define-a-portal-role-of-your-own.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A portal role is a group whose permissions FairDM keeps exactly as declared. This how-to adds a fifth role, installed on every migrate, for a community whose split of rights differs from the four F..." />
-<meta name="description" content="A portal role is a group whose permissions FairDM keeps exactly as declared. This how-to adds a fifth role, installed on every migrate, for a community whose split of rights differs from the four F..." />
+<meta property="og:description" content="A portal role is a group whose permissions FairDM keeps exactly as declared, and a community whose split of rights differs from the four FairDM ships can declare a fifth. You add a role that is ins..." />
+<meta name="description" content="A portal role is a group whose permissions FairDM keeps exactly as declared, and a community whose split of rights differs from the four FairDM ships can declare a fifth. You add a role that is ins..." />
 
     <title>Define a portal role of your own &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -212,37 +212,50 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliating.html">Affiliating</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliation.html">Affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/base-views.html">Base views</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/components.html">Components</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution.html">Contribution</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor.html">Contributor</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-identifier.html">ContributorIdentifier</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/crediting.html">Crediting</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/dashboard-page.html">Dashboard page</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/registry.html">The registry</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/project.html">Project</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/dataset.html">Dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/identifying.html">Identifying</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/jsonld.html">JSON-LD writer</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/legal-documents.html">Legal documents</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/location.html">Location</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/managing.html">Managing</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/onboarding-steps.html">Onboarding steps</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization.html">Organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization-request.html">OrganizationRequest</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-page-blocks.html">Overview page blocks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-fields.html">Record fields</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/permalinks.html">Permalinks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/recent-activity.html">Recent activity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor.html">Contributor</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/person.html">Person</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/plugins.html">Plugins</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization.html">Organization</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contributor-identifier.html">ContributorIdentifier</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliation.html">Affiliation</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution.html">Contribution</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/withheld-profile.html">WithheldProfile</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organization-request.html">OrganizationRequest</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/crediting.html">Crediting</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliating.html">Affiliating</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/identifying.html">Identifying</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/managing.html">Managing</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/profile-claiming.html">Profile claiming</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/review-requests.html">Review requests</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/profile-forms.html">Profile forms</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/profile-helpers.html">Profile helpers</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/project.html">Project</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/onboarding-steps.html">Onboarding steps</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/orcid-and-ror-lookups.html">ORCID and ROR lookups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/base-views.html">Base views</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-editing-pages.html">Record editing pages</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/dashboard-page.html">Dashboard page</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/plugins.html">Plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-plugins.html">Overview plugins</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/overview-page-blocks.html">Overview page blocks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/components.html">Components</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/template-tags.html">Template tags</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/contribution-levels-and-record-access.html">Contribution levels and record access</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/portal-roles.html">Portal roles in code</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-import.html">Records import</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-export.html">Records export</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/table-schema.html">Table schema</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/transforms.html">Transforms</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/datacite.html">DataCite writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/jsonld.html">JSON-LD writer</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/rest-api.html">REST API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-search.html">Site search</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
@@ -271,19 +284,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/recent-activity.html">Recent activity</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-editing-pages.html">Record editing pages</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/record-fields.html">Record fields</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-export.html">Records export</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/records-import.html">Records import</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/registry.html">The registry</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/rest-api.html">REST API</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/review-requests.html">Review requests</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/site-search.html">Site search</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/table-schema.html">Table schema</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/template-tags.html">Template tags</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/transforms.html">Transforms</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/withheld-profile.html">WithheldProfile</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul class="daisy-nav-list">
@@ -398,15 +398,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#declare-the-role">Declare the role</a></li>
 <li><a class="daisy-toc-link reference internal" href="#assign-the-role">Assign the role</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-the-role-gets">What the role gets</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="define-a-portal-role-of-your-own">
 <h1>Define a portal role of your own<a class="headerlink" aria-label="Link to this heading: Define a portal role of your own" href="#define-a-portal-role-of-your-own" title="Link to this heading">¶</a></h1>
-<p>A portal role is a group whose permissions FairDM keeps exactly as declared. This how-to adds a fifth role, installed on every <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, for a community whose split of rights differs from the four FairDM ships.</p>
-<p>It builds on <a class="reference internal" href="../guides/permissions.html#portal-roles"><span class="std std-ref">Permissions</span></a>, which explains what a role adds to a person’s level on a record. The example is the sediment cores portal, which wants a <strong>Core Librarian</strong> who may see and change loans in the loans addon without being credited on any sample.</p>
+<p>A portal role is a group whose permissions FairDM keeps exactly as declared, and a community whose split of rights differs from the four FairDM ships can declare a fifth.</p>
+<p>You add a role that is installed on every <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, and you give it to a person. It builds on <a class="reference internal" href="../guides/permissions.html#portal-roles"><span class="std std-ref">Permissions</span></a>, which explains what a role adds to a person’s level on a record. The example is the sediment cores portal, which wants a <strong>Core Librarian</strong> who may see and change loans in the loans addon without being credited on any sample.</p>
 <p>Never edit the permissions of a shipped role. <code class="docutils literal notranslate"><span class="pre">PortalRoles.reconcile()</span></code> puts them back on the next <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, because the rights of those roles belong to FairDM’s definition of them.</p>
 <section id="declare-the-role">
 <h2>Declare the role<a class="headerlink" aria-label="Link to this heading: Declare the role" href="#declare-the-role" title="Link to this heading">¶</a></h2>
@@ -465,7 +465,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </li>
 <li><p>Run the migrations:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 </pre></div>
 </div>
 </li>
@@ -492,15 +492,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ol>
 </section>
-<section id="what-the-role-gets">
-<h2>What the role gets<a class="headerlink" aria-label="Link to this heading: What the role gets" href="#what-the-role-gets" title="Link to this heading">¶</a></h2>
-<p>The person holds the permissions of the group wherever Django asks a model-wide question, so <code class="docutils literal notranslate"><span class="pre">person.has_perm(&quot;loans.change_loan&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>. A group of your own does not get what the shipped roles get:</p>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The <strong>Core Librarian</strong> group exists after every <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, with exactly the permissions you declared. A person who holds it has the permissions of the group wherever Django asks a model-wide question, so <code class="docutils literal notranslate"><span class="pre">person.has_perm(&quot;loans.change_loan&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>. A group of your own does not get what the shipped roles get:</p>
 <ul class="simple">
 <li><p><strong>No right on individual records.</strong> <code class="docutils literal notranslate"><span class="pre">PortalRoles.reaches_every_record(person,</span> <span class="pre">&quot;loans.change_loan&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, because the backend that carries a permission to every record answers only for the four shipped roles. To give a person rights on one record, <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">credit them on it at a level</span></a>.</p></li>
 <li><p><strong>No administration interface.</strong> Only the roles in <code class="docutils literal notranslate"><span class="pre">PortalRoles.rights_carrying()</span></code> open it, and the Core Librarian is not one.</p></li>
 <li><p><strong>No place on the Team page</strong>, which lists the shipped roles.</p></li>
 </ul>
-<p><a class="reference internal" href="../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.html"><span class="std std-doc">ADR 0019</span></a> records why the role is the unit of portal-wide rights. The classes and functions are in the <a class="reference internal" href="../reference/portal-roles.html"><span class="std std-doc">portal roles reference</span></a>.</p>
+<p>The role is the unit of portal-wide rights, <a class="reference internal" href="../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.html"><span class="std std-doc">a decision recorded in ADR 0019</span></a>, and the <a class="reference internal" href="../reference/portal-roles.html"><span class="std std-doc">portal roles reference</span></a> holds the classes and functions that read it.</p>
 </section>
 </section>
 
@@ -526,7 +526,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#declare-the-role">Declare the role</a></li>
 <li><a class="daisy-toc-link reference internal" href="#assign-the-role">Assign the role</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-the-role-gets">What the role gets</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>

@@ -617,7 +617,7 @@ window.runMermaid = runMermaid;</script>
           <section id="sample-types">
 <h1>Sample types<a class="headerlink" aria-label="Link to this heading: Sample types" href="#sample-types" title="Link to this heading">¶</a></h1>
 <p>A sample type is a Django model with the fields your community records about a sample. Once it is registered, the portal builds its forms, tables, filters, API and pages from it.</p>
-<p>Every FairDM portal has the same projects and datasets, so a dataset means the same thing from one portal to the next. What differs is what a community collects. A portal for sediment cores records which core a sample was cut from, at what depth and when. This guide builds that portal’s sediment sample, in an app called <code class="docutils literal notranslate"><span class="pre">sediments</span></code> that the portal lists in <code class="docutils literal notranslate"><span class="pre">fairdm.setup(apps=[&quot;sediments&quot;])</span></code>.</p>
+<p>Every FairDM portal has the same projects and datasets, so a dataset means the same thing from one portal to the next. What differs is what a community collects. A portal for sediment cores records which core a sample was cut from, at what depth and when. This guide builds on the portal that the <a class="reference internal" href="../tutorial/1-create-your-portal.html"><span class="std std-doc">tutorial</span></a> generates, and adds that portal’s sediment sample in an app called <code class="docutils literal notranslate"><span class="pre">sediments</span></code> that the portal lists in <code class="docutils literal notranslate"><span class="pre">fairdm.setup(apps=[&quot;sediments&quot;])</span></code>.</p>
 <section id="a-sample-type">
 <h2>A sample type<a class="headerlink" aria-label="Link to this heading: A sample type" href="#a-sample-type" title="Link to this heading">¶</a></h2>
 <p>A sample type subclasses <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and adds the fields your samples carry:</p>
@@ -668,10 +668,10 @@ window.runMermaid = runMermaid;</script>
 </pre></div>
 </div>
 </div>
-<p>Import fields from <code class="docutils literal notranslate"><span class="pre">fairdm.db.models</span></code> instead of <code class="docutils literal notranslate"><span class="pre">django.db.models</span></code>. It holds every field Django has, and adds <a class="reference internal" href="../reference/model-fields.html"><span class="std std-doc">fields for quantities with units and for dates known only in part</span></a>. <code class="docutils literal notranslate"><span class="pre">depth</span></code> is stored in metres and comes back as a quantity, so the portal always shows it with its unit. <code class="docutils literal notranslate"><span class="pre">collected_on</span></code> takes a year, a year and month, or a full date, so a sample collected some time in 1987 is recorded as exactly that. <code class="docutils literal notranslate"><span class="pre">texture</span></code> takes one term from a published list, which the <a class="reference internal" href="fields.html#terms-from-a-vocabulary"><span class="std std-ref">fields guide</span></a> sets up.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">models</span></code> the file imports is FairDM’s own, in place of Django’s. It holds every field Django has, and adds <a class="reference internal" href="../reference/model-fields.html"><span class="std std-doc">fields for quantities with units and for dates known only in part</span></a>. <code class="docutils literal notranslate"><span class="pre">depth</span></code> is stored in metres and comes back as a quantity, so the portal always shows it with its unit. <code class="docutils literal notranslate"><span class="pre">collected_on</span></code> takes a year, a year and month, or a full date, so a sample collected some time in 1987 is recorded as exactly that. <code class="docutils literal notranslate"><span class="pre">texture</span></code> takes one term from a published list, which the <a class="reference internal" href="fields.html#terms-from-a-vocabulary"><span class="std std-ref">fields guide</span></a> sets up.</p>
 <p>A sample type is an ordinary Django model, so it gets a migration like any other:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
-python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>sediments
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 </pre></div>
 </div>
 </section>
@@ -686,7 +686,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 <li><p><code class="docutils literal notranslate"><span class="pre">location</span></code>, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code></p></li>
 <li><p>descriptions, dates, identifiers, contributors and links to related samples</p></li>
 </ul>
-<p>The <a class="reference internal" href="../reference/sample.html"><span class="std std-doc">sample model reference</span></a> lists each one with its options.</p>
+<p>Each of them has <a class="reference internal" href="../reference/sample.html"><span class="std std-doc">options of its own</span></a>.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Names a type can’t reuse</p>
 <p>A type can’t declare a field with the name of one it inherits. Django refuses the model when the portal starts, with an error that names the field that clashes.</p>
@@ -694,10 +694,22 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 </section>
 <section id="registering-the-type">
 <h2>Registering the type<a class="headerlink" aria-label="Link to this heading: Registering the type" href="#registering-the-type" title="Link to this heading">¶</a></h2>
-<p>The portal builds nothing for a type until it is registered. Registration goes in the app’s <code class="docutils literal notranslate"><span class="pre">config.py</span></code>, which FairDM reads when the portal starts:</p>
+<p>The portal builds nothing for a type until it is registered. Registration goes in the app’s <code class="docutils literal notranslate"><span class="pre">config.py</span></code>, which FairDM reads when the portal starts. The file registers the sediment sample first, and the grain size measurement after it:</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementAdmin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span><span class="p">,</span> <span class="n">SedimentSampleForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tables</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementTable</span>
+
+
+<span class="nd">@register</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
     <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
@@ -707,12 +719,40 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
         <span class="s2">"collected_on"</span><span class="p">,</span>
         <span class="s2">"texture"</span><span class="p">,</span>
     <span class="p">]</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">SedimentSampleForm</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
+
+
+<span class="nd">@register</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"method"</span><span class="p">,</span>
+        <span class="s2">"value"</span><span class="p">,</span>
+        <span class="s2">"uncertainty"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
+    <span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
+    <span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">register</span></code> comes from <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code>, and <code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.config</span></code>. <code class="docutils literal notranslate"><span class="pre">fields</span></code> names the fields the type’s form, table, filters, API and admin page use. Starting from <code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration.fields</span></code> keeps the fields every sample shares. The <a class="reference internal" href="registering-a-type.html"><span class="std std-doc">registering guide</span></a> explains what a registration produces and the options it takes. A mistake in a registration, such as registering <code class="docutils literal notranslate"><span class="pre">Sample</span></code> itself, stops the portal at start-up with an error that says what is wrong.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fields</span></code> names the fields the type’s form, table, filters, API and admin page use. Starting from <code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration.fields</span></code> keeps the fields every sample shares. A registration <a class="reference internal" href="registering-a-type.html"><span class="std std-doc">produces a form, table, filter set, API and admin page</span></a>, and takes options to shape each. A mistake in a registration, such as registering <code class="docutils literal notranslate"><span class="pre">Sample</span></code> itself, stops the portal at start-up with an error that says what is wrong.</p>
 <p>To check that the portal knows the type, ask the registry:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>shell<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from fairdm.registry import registry; print(registry.is_registered('sediments.sedimentsample'))"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>shell<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from fairdm.registry import registry; print(registry.is_registered('sediments.sedimentsample'))"</span>
 </pre></div>
 </div>
 <p>The command prints <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
@@ -772,7 +812,7 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 </pre></div>
 </div>
 </div>
-<p>The template’s name is <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_overview.html</span></code>, in lowercase, and there is nothing to register. It extends <code class="docutils literal notranslate"><span class="pre">sample/sample_overview.html</span></code>, and in it <code class="docutils literal notranslate"><span class="pre">sample</span></code> is the record as its own type, so its fields are there to show. Every block you leave alone keeps the shared content, such as the history, the measurements, the side column and the citation. The <a class="reference internal" href="../../framework/reference/overview-page-blocks.html"><span class="std std-doc">overview page blocks</span></a> are listed with what each one shows.</p>
+<p>The template’s name is <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_overview.html</span></code>, in lowercase, and there is nothing to register. It extends <code class="docutils literal notranslate"><span class="pre">sample/sample_overview.html</span></code>, and in it <code class="docutils literal notranslate"><span class="pre">sample</span></code> is the record as its own type, so its fields are there to show. Every block you leave alone keeps the shared content, such as the history, the measurements, the side column and the citation, and each of those is one of the page’s <a class="reference internal" href="../../framework/reference/overview-page-blocks.html"><span class="std std-doc">blocks</span></a>.</p>
 <p>A type that subclasses another type uses its parent’s page until it has a template of its own. A type with no template anywhere in its line uses the shared page.</p>
 </section>
 </section>

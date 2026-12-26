@@ -1,8 +1,8 @@
 # Model configuration
 
-A registration is a `ModelConfiguration` subclass that names a model and how its parts are built. This page lists every option, the methods, the metadata classes and what the registry refuses.
+A registration is a `ModelConfiguration` subclass that names a model and how its parts are built.
 
-This page describes `ModelConfiguration`, the class a portal writes to register a sample or measurement type, and every option it takes. It also lists what the registry refuses and the classes that hold a type's metadata. It does not show how to register a type, which is in [Registering a type](../guides/registering-a-type.md), or describe the registry that stores configurations, which is in [The registry](../../framework/reference/registry.md).
+`ModelConfiguration` is the class a portal writes to register a sample or measurement type. The sections below give every option it takes, its methods, the classes that hold a type's metadata and what the registry refuses. [Registering a type](../guides/registering-a-type.md) registers the sediment types, and [The registry](../../framework/reference/registry.md) stores the configurations.
 
 ## Import
 
@@ -27,11 +27,9 @@ A configuration is a subclass that sets class attributes, the way `Meta` and `Mo
 ```{literalinclude} ../example/sediments/config.py
 :language: python
 :caption: sediments/config.py
-:pyobject: SedimentSampleConfig
-:end-before: search_fields
 ```
 
-The examples on this page are the registrations of the sediment portal's types, from the [registering guide](../guides/registering-a-type.md). Every method is also in the {py:class}`generated API reference <fairdm.registry.config.ModelConfiguration>`.
+The examples on this page are the registrations of the sediment portal's types. Every method is also in the {py:class}`generated API reference <fairdm.registry.config.ModelConfiguration>`.
 
 An instance is built from this signature, which the decorator calls without arguments. Building one by hand gives a configuration that is not registered, such as one a test compares:
 
@@ -46,13 +44,15 @@ config.resolve_fields("table")  # ["name", "depth"]
 
 ## Options
 
+Each option is a class attribute of a configuration, and each can also be passed as a keyword of `overrides`.
+
 ### `model`
 
 Type: `type[Model]`. Default: none, the option is required.
 
 The model the configuration describes.
 
-Accepts a concrete subclass of `Sample` or of `Measurement`. A configuration built without a model raises `ConfigurationError`. The registry refuses any other model when it registers the configuration, as [refused configurations](#refused-configurations) lists.
+Accepts a concrete subclass of `Sample` or of `Measurement`. A configuration built without a model raises `ConfigurationError`. The registry refuses any other model when it registers the configuration, and [refused configurations](#refused-configurations) lists what it refuses.
 
 ```python
 model = SedimentSample
@@ -62,7 +62,7 @@ model = SedimentSample
 
 Type: `ModelMetadata | None`. Default: `None`, which becomes an empty `ModelMetadata()` when the instance is built.
 
-Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. [`ModelMetadata`](#modelmetadata) lists what it holds.
+Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. What it holds is listed under [`ModelMetadata`](#modelmetadata).
 
 Accepts a `ModelMetadata` instance.
 
@@ -170,13 +170,12 @@ Each of these replaces one generated component. Each has the type `type | str | 
 | `serializer_class` | serializer | `rest_framework.serializers.BaseSerializer`, and the base serializer of the type's kind when the API loads: `BaseSampleSerializer` or `BaseMeasurementSerializer` |
 | `admin_class` | admin | `django.contrib.admin.ModelAdmin`, and `SampleChildAdmin` or `MeasurementChildAdmin` for the type's kind |
 
-A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. The [Templates and components guide](../../framework/guides/templates-and-components.md#replace-a-generated-part) shows each way to take one over.
+A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. A portal takes a generated part over in the ways the [Templates and components guide](../../framework/guides/templates-and-components.md#replace-a-generated-part) gives.
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python
 :caption: sediments/config.py
-:pyobject: GrainSizeMeasurementConfig
-:start-at: form_fields
+:start-at: form_fields = None
 :dedent: 4
 ```
 
@@ -218,7 +217,7 @@ The measurement base configuration changes the rule for three components. The [m
 | `get_serializer_class()` | The serializer class. |
 | `get_admin_class()` | The admin class. |
 | `resolve_fields(component)` | The flat list of field names for a component. `component` is `"form"`, `"table"`, `"filterset"`, `"serializer"` or `"admin"`. |
-| `get_search_fields()` | The paths every record of the kind is searched by (`["name", "local_id", "uuid"]` for a sample and for a measurement, from `fairdm.core.searching.SearchFields`), then those of `search_fields` that are not among them. |
+| `get_search_fields()` | The paths every record of the kind is searched by (`["name", "local_id", "uuid"]` for a sample and for a measurement), then those of `search_fields` that are not among them. |
 | `get_default_fields(model)` | The framework's own choice of field names for a model. A class method. |
 | `get_display_name()` | `display_name`, or the model's `verbose_name` in title case. |
 | `get_description()` | The description, as `description` explains. |

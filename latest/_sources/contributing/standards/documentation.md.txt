@@ -112,8 +112,8 @@ A tutorial takes someone new from nothing to a working result, by building the r
 - **Numbered parts.** A tutorial is a `tutorial/` directory with an `index.md` and one page for
   each part. Each part's title starts with its number, so the order shows in the sidebar:
   "1. Create your portal".
-- **Each part starts with what it builds** and ends with something the reader can see: a page
-  that loads, a command's output, a test that passes.
+- **Each part's opening paragraph says what it builds**, and the part ends with something the
+  reader can see: a page that loads, a command's output, a test that passes.
 - **One path.** No options, no alternatives and no "you could also". Choices belong in guides.
 - **The code is complete** and comes from the running example, so each block can be copied as it
   stands, with its imports. A name the reader must change is called out the first time it
@@ -149,8 +149,9 @@ guide covers: restoring from a backup, running behind a proxy, moving files to a
 
 - **Title**: the task, starting with its verb, without "How to": "Back up a portal",
   "Restore a portal from a backup".
-- **Opening**: what the task achieves and when someone would do it, and what it builds on, with a
-  link to the guide.
+- **Opening**: the opening says what the task achieves and when someone would do it, and what it
+  builds on, with a link to the guide. The lead states the point of the page, as
+  [`writing-style.md`](writing-style.md) describes.
 - **Steps**: numbered, one action to a step. A guide with variants of the task, such as changing
   a schedule and running a backup at once, gives each variant a heading and its own steps.
 - **It uses the running example**, so the reader recognises the files it changes.
@@ -206,8 +207,9 @@ A section whose readers write code has one example that every page builds: a sma
 project in `example/`.
 
 - **Pages include it rather than copy it.** Code a reader would write is taken from the example's
-  files with `literalinclude`, using `:pyobject:` or `:start-at:` and `:end-before:` to show the
-  part that matters. Short fragments that are not part of the project, such as a shell command,
+  files with `literalinclude`, using `:start-at:` and `:end-before:` ranges that begin at the imports, or the whole file.
+  `:pyobject:` is not used, because it drops the imports. Where no contiguous range shows the
+  imports a block needs, split the example file or move the class so one does. Short fragments that are not part of the project, such as a shell command,
   may be written inline.
 - **It is tested.** A test in the repository's suite loads the example with the current code,
   checks that it does what the pages say, and checks every value a page quotes from it. A change
@@ -263,6 +265,13 @@ reference and the reference for FairDM's internals.
 **`framework/` includes the contributor guides** in `contributing/`, listed in its contents under
 a caption of their own. They stay in `contributing/` so that `contributing/standards/` keeps the
 same path in every repository.
+
+### Commands
+
+A page for a portal generated from the template runs management commands with
+`docker compose exec django python manage.py …`, and with `docker compose run --rm django python
+manage.py …` only before the stack is up. `uv run` is used only for a checkout of FairDM itself,
+in `docs/contributing/`.
 
 ### The About section
 

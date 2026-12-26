@@ -138,4 +138,4 @@ MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [
 ]
 ```
 
-`MVP_COMPLIANCE_AGREEMENT_EXEMPT_USERS` lists usernames to let through, and an account that holds the `mvp_compliance.skip_agreement` permission is let through too. A list setting given as a string is reported by `manage.py check` as `mvp_compliance.E003`, and an interval that isn't a number as `mvp_compliance.E004`. The [legal documents reference](../reference/legal-documents.md) lists the pages and permissions.
+`MVP_COMPLIANCE_AGREEMENT_EXEMPT_USERS` lists usernames to let through, and an account that holds the [`mvp_compliance.skip_agreement` permission](../reference/legal-documents.md#permissions) is let through too. A list setting given as a string is reported by `manage.py check` as `mvp_compliance.E003`, and an interval that isn't a number as `mvp_compliance.E004`.

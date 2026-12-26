@@ -1,12 +1,14 @@
 # The registry
 
-The registry holds every registered sample and measurement type, each with its configuration. Reach for this page to find the decorator that registers a type, the lookups that read the registry and the errors they raise.
+The registry holds every registered sample and measurement type, each with its configuration.
+
+The entries below give the decorator that registers a type, the lookups that read the registry and the errors they raise.
 
 ```python
 from fairdm.registry import FairDMRegistry, register, registry
 ```
 
-After `import fairdm`, `fairdm.register` is the same decorator and `fairdm.registry` the same registry. `registry` is the one {py:class}`~fairdm.registry.registry.FairDMRegistry` of the process and holds one configuration for each registered model. The [registry guide](../guides/the-registry.md#reading-the-registry) teaches how to read it, the options of a configuration are on [Model configuration](../../portal-developers/reference/model-configuration.md), and [Registering a type](../../portal-developers/guides/registering-a-type.md) shows how a portal registers one. `fairdm.registry` also exports `Authority`, `Citation`, `MeasurementConfig`, `ModelConfiguration`, `ModelMetadata` and `SampleConfig`, which Model configuration describes.
+After `import fairdm`, `fairdm.register` is the same decorator and `fairdm.registry` the same registry. `registry` is the one {py:class}`~fairdm.registry.registry.FairDMRegistry` of the process and holds one configuration for each registered model. A portal registers one as [Registering a type](../../portal-developers/guides/registering-a-type.md) shows. `fairdm.registry` also exports `Authority`, `Citation`, `MeasurementConfig`, `ModelConfiguration`, `ModelMetadata` and `SampleConfig`, whose options are in [Model configuration](../../portal-developers/reference/model-configuration.md).
 
 ## Discovery
 
@@ -25,7 +27,7 @@ A class decorator. It builds one instance of `config_cls` with no arguments, reg
 | Raises | When |
 |---|---|
 | `ValueError` | `config_cls` has no `model` attribute, or it is empty |
-| `ConfigurationError` | The model is abstract, is `Sample` or `Measurement` itself, or is not a subclass of either, or the configuration is refused. See [Refused configurations](../../portal-developers/reference/model-configuration.md#refused-configurations) |
+| `ConfigurationError` | The model is abstract, is `Sample` or `Measurement` itself, or is not a subclass of either, or the configuration is refused, as in [Refused configurations](../../portal-developers/reference/model-configuration.md#refused-configurations) |
 | `DuplicateRegistrationError` | The model is already registered |
 
 ```python

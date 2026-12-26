@@ -1,6 +1,8 @@
 # 4. Let people ask for a loan
 
-A tab can lead to more pages, and each is a plugin of its own. This part adds the page where anyone signed in asks to borrow a sample. It ends with a request in the Loans tab.
+A tab can lead to more pages, and each is a plugin of its own.
+
+This part adds the page where anyone signed in asks to borrow a sample. It ends with a request in the Loans tab. It builds on the tab [added in part 3](3-add-a-loans-tab.md).
 
 ## Write the request page
 
@@ -35,4 +37,4 @@ The page takes its address from the tab's, with its own segment added: `/samples
 
 FairDM sends you back to the sample's page. Open its **Loans** tab. The list holds one card. It names you, shows the purpose under your name and carries the badge **Requested**.
 
-Anyone signed in can open that address, so a researcher from another institution can ask for a sample. They don't see the tab and can't read the list. [Let the team decide](5-let-the-team-decide.md) gives the team a way to answer.
+Anyone signed in can open that address, so a researcher from another institution can ask for a sample. They don't see the tab and can't read the list. The next part lets the team [decide on the request](5-let-the-team-decide.md).

@@ -13,7 +13,7 @@ A search box is a way to read records. Someone who types "granite" and is shown 
 
 ## Adding one to a form
 
-FairDM has a single and a multiple field for each kind of record, such as `DatasetChoiceField` and `ProjectMultipleChoiceField`, and they take Django's `ModelChoiceField` arguments, except the `queryset`. The field decides what it offers, so you never pass one. The [record fields reference](../reference/record-fields.md) lists every field and argument.
+FairDM has a [single and a multiple field](../reference/record-fields.md) for each kind of record, such as `DatasetChoiceField` and `ProjectMultipleChoiceField`, and they take Django's `ModelChoiceField` arguments, except the `queryset`. The field decides what it offers, so you never pass one.
 
 The field finds the person through the form's `request` attribute, as FairDM's own record forms have one, so `BorrowForm` takes the request and keeps it. A view builds the form inside the request, and the cleaned values are records:
 

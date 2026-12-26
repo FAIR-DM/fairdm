@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="portal-developers/how-to/move-a-portals-files-and-backups-to-s3.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one. This page moves a portal that kept them on volumes, as portals did until production s..." />
-<meta name="description" content="A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one. This page moves a portal that kept them on volumes, as portals did until production s..." />
+<meta property="og:description" content="A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one. This guide moves a portal that kept them on volumes, as portals did until production ..." />
+<meta name="description" content="A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one. This guide moves a portal that kept them on volumes, as portals did until production ..." />
 
     <title>Move a portal’s files and backups to S3 &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,14 +248,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#copy-the-files">Copy the files</a></li>
 <li><a class="daisy-toc-link reference internal" href="#switch-to-the-bucket">Switch to the bucket</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="move-a-portals-files-and-backups-to-s3">
 <h1>Move a portal’s files and backups to S3<a class="headerlink" aria-label="Link to this heading: Move a portal’s files and backups to S3" href="#move-a-portals-files-and-backups-to-s3" title="Link to this heading">¶</a></h1>
-<p>A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one. This page moves a portal that kept them on volumes, as portals did until production storage moved to S3.</p>
-<p>The <a class="reference internal" href="../guides/deployment.html#files-and-backups"><span class="std std-ref">deployment guide</span></a> explains how the portal uses the bucket. Here the sediment portal’s files are on a volume named <code class="docutils literal notranslate"><span class="pre">sediment-portal-media</span></code>, mounted at <code class="docutils literal notranslate"><span class="pre">/app/media</span></code>, and its backups on <code class="docutils literal notranslate"><span class="pre">sediment-portal-backups</span></code>, mounted at <code class="docutils literal notranslate"><span class="pre">/var/lib/fairdm/backups</span></code>. You need a private bucket, <code class="docutils literal notranslate"><span class="pre">sediment-portal</span></code>, and an access key that can list, read and write it.</p>
+<p>A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one.</p>
+<p>This guide moves a portal that kept them on volumes, as portals did until production storage moved to S3. It builds on the <a class="reference internal" href="../guides/deployment.html#files-and-backups"><span class="std std-ref">deployment guide</span></a>, where the portal keeps its files and backups in the bucket. Here the sediment portal’s files are on a volume named <code class="docutils literal notranslate"><span class="pre">sediment-portal-media</span></code>, mounted at <code class="docutils literal notranslate"><span class="pre">/app/media</span></code>, and its backups on <code class="docutils literal notranslate"><span class="pre">sediment-portal-backups</span></code>, mounted at <code class="docutils literal notranslate"><span class="pre">/var/lib/fairdm/backups</span></code>. You need a private bucket, <code class="docutils literal notranslate"><span class="pre">sediment-portal</span></code>, and an access key that can list, read and write it.</p>
 <p>The database stores each upload as its path within the file storage, such as <code class="docutils literal notranslate"><span class="pre">projects/images/survey.jpg</span></code>, so only the files move and the database doesn’t change.</p>
 <section id="copy-the-files">
 <h2>Copy the files<a class="headerlink" aria-label="Link to this heading: Copy the files" href="#copy-the-files" title="Link to this heading">¶</a></h2>
@@ -301,11 +302,15 @@ S3_ENDPOINT_URL=&lt;the provider's S3 address&gt;
 <p>They report neither <a class="reference internal" href="../../administrators/reference/configuration-checks.html#fairdm-e702-a-file-storage-on-s3-names-no-bucket"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></span></a> nor <a class="reference internal" href="../../administrators/reference/configuration-checks.html#fairdm-w700-backups-are-kept-on-the-local-disk"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></span></a>.</p>
 </li>
 </ol>
-<p>A record’s image now opens from the bucket, and thumbnails are made again there the first time a page asks for each. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">listbackups</span></code> lists the copied backups beside the new ones, and <a class="reference internal" href="restore-a-portal-from-a-backup.html"><span class="std std-doc">restoring a portal</span></a> restores any of them.</p>
+<p>A record’s image now opens from the bucket, and thumbnails are made again there the first time a page asks for each. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">listbackups</span></code> lists the copied backups beside the new ones, and <a class="reference internal" href="restore-a-portal-from-a-backup.html"><span class="std std-doc">restoring a portal</span></a> restores any of them.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Keep the volumes for a while</p>
 <p>Remove the old volumes with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">volume</span> <span class="pre">rm</span></code> only once you have opened a few records and a new backup has been written to the bucket.</p>
 </div>
+</section>
+<section id="the-result">
+<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
+<p>The portal reads and writes its files in the bucket <code class="docutils literal notranslate"><span class="pre">sediment-portal</span></code>, and <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> reports neither <code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code> nor <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code>. A record’s image opens from the bucket, <code class="docutils literal notranslate"><span class="pre">listbackups</span></code> shows the copied backups beside new ones, and new backups land under <code class="docutils literal notranslate"><span class="pre">backups/</span></code>. The old volumes stay until you remove them.</p>
 </section>
 </section>
 
@@ -331,6 +336,7 @@ S3_ENDPOINT_URL=&lt;the provider's S3 address&gt;
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#copy-the-files">Copy the files</a></li>
 <li><a class="daisy-toc-link reference internal" href="#switch-to-the-bucket">Switch to the bucket</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 
 </nav></div>
