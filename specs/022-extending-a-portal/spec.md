@@ -193,7 +193,9 @@ A portal or an addon defines its own record type, such as a station, and registe
 2. **Given** a portal starting, **When** its plugins are registered, **Then** a report lists every registered plugin and where it attached.
 3. **Given** a plugin registered against a model with no attachment point, such as a sample type, which is served beneath `Sample`'s address, **When** the portal starts, **Then** the report names the model and the plugin and says where to register it instead.
 
-### US-13 — A developer installs a schema package and the portal picks it up
+### US-13 — A developer installs a schema package and the portal picks it up — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1031
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/888
 
