@@ -16,8 +16,6 @@ import pytest
 import rdflib
 import yaml
 from django.template import engines
-from sphinx.config import Config
-from sphinx.directives.code import LiteralIncludeReader
 
 GUIDES = Path(__file__).resolve().parents[2] / "guides"
 EXAMPLE = Path(__file__).resolve().parents[1]
@@ -45,19 +43,45 @@ def includes():
     return found
 
 
+def selected_lines(spec, count):
+    """The 0-based indexes a ``lines`` option such as ``1-3,7`` names."""
+    picked = []
+    for part in spec.split(","):
+        bounds = part.strip().split("-", 1)
+        low = int(bounds[0]) if bounds[0] else 1
+        if len(bounds) == 1:
+            high = low
+        else:
+            high = int(bounds[1]) if bounds[1] else count
+        picked.extend(range(low - 1, min(high, count)))
+    return picked
+
+
 def shown(path, options):
-    """The text a page shows of a file, read the way Sphinx reads it."""
-    reader_options = {
-        key: value
-        for key, value in options.items()
-        if key in {"lines", "start-at", "start-after", "end-at", "end-before"}
-    }
+    """The text a page shows of a file, cut the way Sphinx's literalinclude cuts it.
+
+    ``lines`` is applied first, then the start and end markers, then ``dedent``.
+    A marker the file does not hold fails, as it fails the docs build.
+    """
+    lines = path.read_text(encoding="utf-8-sig").splitlines(keepends=True)
+    if "lines" in options:
+        lines = [lines[index] for index in selected_lines(options["lines"], len(lines))]
+    for key in ("start-at", "start-after"):
+        if key in options:
+            marker = options[key]
+            index = next(i for i, line in enumerate(lines) if marker in line)
+            lines = lines[index if key == "start-at" else index + 1 :]
+    for key in ("end-at", "end-before"):
+        if key in options:
+            marker = options[key]
+            index = next(i for i, line in enumerate(lines) if marker in line)
+            lines = lines[: index + 1 if key == "end-at" else index]
     if "dedent" in options:
-        reader_options["dedent"] = int(options["dedent"])
-    config = Config()
-    config.source_encoding = "utf-8-sig"
-    text, _ = LiteralIncludeReader(str(path), reader_options, config).read()
-    return text
+        width = int(options["dedent"])
+        lines = [
+            line[width:] or ("\n" if line.endswith("\n") else "") for line in lines
+        ]
+    return "".join(lines)
 
 
 def load(path):
