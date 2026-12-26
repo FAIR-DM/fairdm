@@ -78,15 +78,15 @@ class RankedSearchFilter(SearchFilter):
     """Match each typed word to the words of the searched fields, closest first.
 
     A record matches when any typed word appears inside a field, or is close to a
-    word of one: the start of the word, or the word with a letter wrong. Fields of the record's
-    own table are matched with the trigram operators ``pg_trgm`` indexes
-    (``fairdm.db.indexes.trigram_index``) and ranked by how close the best word comes.
-    A field reached through a relation matches as a plain substring and ranks below a
-    close match, so a record is never repeated for each row it matches.
+    word of one: the start of the word, or the word with a letter wrong. Fields of
+    the record's own table are matched with the trigram operators ``pg_trgm`` indexes
+    (``fairdm.db.indexes.trigram_index``) and ranked by how close the best word
+    comes. A field reached through a relation matches as a plain substring and ranks
+    below a close match, so a record is never repeated for each row it matches.
 
     The result is ordered closest first, then by ``ordering``, which ends with the
-    primary key so that a page of results is stable. A sort the person chooses is applied after
-    the search and replaces this order.
+    primary key so that a page of results is stable. A sort the person chooses is
+    applied after the search and replaces this order.
 
     Args:
         *args: Passed to ``SearchFilter``.
