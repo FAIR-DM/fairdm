@@ -25,7 +25,7 @@ The header carries the record's badges, its name, the people behind it, a line o
 
 The side column draws, in order: the readiness checklist, how to cite the record, one fact sheet (details, identifiers, funding and how a machine reaches it), the key dates where a record shows them there, the people credited, then what is particular to the record.
 
-Each part of the record is edited from the panel that shows it, through the `edit` links on [Record editing pages](record-editing-pages.md#the-edit-links), and a control is drawn only for someone who may use its page.
+Each part of the record is edited from the panel that shows it, through the `edit` links on [Record editing pages](record-editing-pages.md#edit-links), and a control is drawn only for someone who may use its page.
 
 ## Blocks of `overview/page.html`
 

@@ -70,7 +70,7 @@ What every record overview works out the same way. Each entry gives its default 
 ### `get_context_data`
 
 - **Signature**: `get_context_data(**kwargs)`
-- **Returns**: The context with `people_url` (the Contributors tab), `edit` (the [edit links](record-editing-pages.md#the-edit-links)), `record_kind` and `cover_image` (the record's image, or `None`) added
+- **Returns**: The context with `people_url` (the Contributors tab), `edit` (the [edit links](record-editing-pages.md#edit-links)), `record_kind` and `cover_image` (the record's image, or `None`) added
 
 ### `get_contributions`
 
