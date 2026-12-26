@@ -8,12 +8,43 @@ import importlib.util
 import logging
 import os
 from importlib import import_module
+from importlib.metadata import entry_points
 
 from django.core.exceptions import ImproperlyConfigured
 
 logger = logging.getLogger(__name__)
 
+SCHEMA_ENTRY_POINT_GROUP = "fairdm.schemas"
+"""The entry point group an installed schema package joins to be found at start-up."""
+
 addon_urls: list[str] = []
+
+loaded_addons: list[str] = []
+"""The packages the last call to ``load_addons`` set out to load, named first and discovered after."""
+
+
+def discover_schema_packages() -> list[str]:
+    """Find the installed packages that declare themselves a schema package.
+
+    A package declares itself by an entry point in the ``fairdm.schemas`` group whose value
+    is the name of its addon package, such as ``fairdm_example_schema``. Only the declaration
+    is read: no package is imported here.
+
+    Returns:
+        The package names, in the order of the entry points' names, each once.
+    """
+    found = sorted(
+        entry_points(group=SCHEMA_ENTRY_POINT_GROUP), key=lambda point: point.name
+    )
+    names: list[str] = []
+    for point in found:
+        package = point.value.partition(":")[0].strip()
+        if package and package not in names:
+            names.append(package)
+            dist = getattr(point, "dist", None)
+            origin = f"{dist.name} {dist.version}" if dist else "an installed package"
+            logger.info(f"✓ Found schema package '{package}' from {origin}")
+    return names
 
 
 def get_module_path(module_name: str) -> str:
@@ -121,26 +152,36 @@ def discover_addon_urls(addons: list[str]) -> list[str]:
     return addon_urls
 
 
-def load_addons(addons: list[str], env_profile: str) -> list[tuple[str, str]]:
+def load_addons(
+    addons: list[str], env_profile: str, discover_schemas: bool = True
+) -> list[tuple[str, str]]:
     """Load addon configurations and discover their URLs.
 
     This is the main entry point for addon integration. It discovers addon setup
-    modules (for settings) and addon URL configurations.
+    modules (for settings) and addon URL configurations. The packages a portal names come
+    first, in the order it names them. The installed schema packages follow, and one that
+    the portal also names is loaded once, in the place the portal gave it.
 
     Args:
         addons: List of addon package names.
         env_profile: The resolved environment name (e.g. "production", "development").
+        discover_schemas: Whether to add the installed schema packages to ``addons``.
 
     Returns:
         ``(addon_name, absolute path to its setup module file)`` pairs, as returned by
         ``discover_addon_setup_modules``.
     """
+    named = list(dict.fromkeys(addons))
+    if discover_schemas:
+        named += [name for name in discover_schema_packages() if name not in named]
+
     logger.info(
-        f"Loading {len(addons)} addon(s): {', '.join(addons) if addons else '(none)'}"
+        f"Loading {len(named)} addon(s): {', '.join(named) if named else '(none)'}"
     )
 
-    setup_modules = discover_addon_setup_modules(addons, env_profile)
+    loaded_addons[:] = named
+    setup_modules = discover_addon_setup_modules(named, env_profile)
 
-    discover_addon_urls(addons)
+    discover_addon_urls(named)
 
     return setup_modules

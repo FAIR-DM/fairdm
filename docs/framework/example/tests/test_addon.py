@@ -83,7 +83,8 @@ def test_the_addon_adds_its_app_after_the_apps_fairdm_installs():
     assert "'sediments'" in line
     # The portal's apps and FairDM's come before the addon's.
     assert line.index("'sediments'") < line.index("'fairdm'") < line.index("'loans'")
-    assert line.endswith("'loans'] (addons)")
+    # The reference schema package installed in the test environment is found after it.
+    assert line.endswith("'loans', 'fairdm_example_schema'] (addons)")
 
 
 @pytest.mark.slow
@@ -518,7 +519,8 @@ def test_a_setup_module_that_assigns_a_list_replaces_it(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr[-2000:]
-    assert result.stdout.strip() == "['loans']"
+    # The installed reference schema package extends the replaced list, as it is loaded last.
+    assert result.stdout.strip() == "['loans', 'fairdm_example_schema']"
 
 
 @pytest.mark.slow

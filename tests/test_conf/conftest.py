@@ -90,3 +90,12 @@ def production_env(tmp_path):
 
     os.environ.clear()
     os.environ.update(original_env)
+
+
+@pytest.fixture(autouse=True)
+def isolate_from_schema_packages(monkeypatch):
+    """Keep the schema packages installed in the test environment out of every portal a test starts.
+
+    A test that exercises discovery overrides this fixture with one of its own.
+    """
+    monkeypatch.setattr("fairdm.conf.addons.discover_schema_packages", lambda: [])

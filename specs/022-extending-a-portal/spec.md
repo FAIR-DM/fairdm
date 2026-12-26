@@ -254,9 +254,13 @@ A community packages its domain schema. Another portal installs the package and 
 - `RelatedObjectMixin` (`fairdm/views/mixins.py`) fetches the record from the address's `uuid` for a view behind a record's page that is not a plugin, and adds it as `base_object`. A view reached through a registered address is better written as a plugin.
 - A portal's views extend the FairDM classes, never the django-mvp or Django views beneath them, so a change FairDM makes in its layer reaches them all.
 
-### Not built yet (R27)
+### Schema packages and the addon contract
 
-- Addons are named by hand in `fairdm.setup(addons=[...])`. Discovering an installed schema package, a stated contract for what an addon may rely on with a start-up check, a reference schema package kept working by FairDM's tests, and documentation for authoring, publishing and installing one are to be built (US-13).
+- A package that holds a community's schema joins the `fairdm.schemas` entry point group in its `pyproject.toml`, the entry's value naming its addon package. `fairdm.setup()` reads the group without importing anything and loads each package it finds as an addon, after the addons named in `addons=`, in the order of the entry points' names. A package that is named and also announces itself is loaded once, where the portal named it. `fairdm.setup(discover_schemas=False)` loads only the named addons. A discovered package is held to the rules for any addon, so one that fails is skipped in `development` and stops every other environment (FS-001).
+- What an addon may rely on is `ADDON_CONTRACT` in `fairdm/conf/contract.py`: the public modules and the names each offers, a module that lists `*` offering every name. A listed submodule is a name of its parent. Anything else may change in a release.
+- The `fairdm.W900` system check reads the files of every addon `fairdm.setup()` loaded, found or named, without running them, and leaves out `migrations` and `tests` folders. It warns once for each import of a FairDM name outside the contract, naming the addon, the module, the name, the file and the line. It never stops the portal.
+- The reference schema package is `examples/fairdm-example-schema/`: a snow sample type, a density measurement type and a page, with its own `pyproject.toml`, installed in the development environment. FairDM's own tests start with it loaded through the entry point, check that its types are registered and its page opens, and run the contract check over it. It is not published to PyPI.
+- The developer documentation's guide to schema packages covers writing, publishing and installing one.
 
 ## Decisions
 
@@ -273,7 +277,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Every record has a page of its own, measurements included** (ADR 0007), so measurements take plugins. There is no location record to attach to (ADR 0032).
 - **Permission questions go to Django's one permission call**, answered from the person's level on the record and from the shipped portal roles.
 - **Each part of a record is acted on from the panel that shows it** (ADR 0044), and an overview page is extended through blocks, plugin methods and type templates (ADR 0023). Addons do not register actions or cards, and do not remove or replace FairDM's pages.
-- **Addons keep a thin slice in portal setup** (FS-001): their place in the order and what a broken one does. What an addon may rely on, how it is found and how it is packaged belong here, with schema packages (R27). An addon's settings are applied to a private copy, so a failing one leaves nothing behind.
+- **Addons keep a thin slice in portal setup** (FS-001): their place in the order and what a broken one does. What an addon may rely on, how an installed schema package is found and how it is packaged belong here (ADR 0056). An addon's settings are applied to a private copy, so a failing one leaves nothing behind.
 - **Portal views extend FairDM's base views**, a thin layer over django-mvp's, so every page gets the shell and its metadata from one place.
 
 ## Out of scope

@@ -2194,6 +2194,7 @@ dev = [
     { name = "dj-urls-panel" },
     { name = "django" },
     { name = "fairdm-discussions" },
+    { name = "fairdm-example-schema" },
     { name = "frictionless" },
     { name = "jsonschema" },
     { name = "mvp-shared", extra = ["dev", "test"] },
@@ -2293,6 +2294,7 @@ dev = [
     { name = "dj-urls-panel", specifier = ">=0.5,<1" },
     { name = "django", specifier = ">=6.0.11,<7.0" },
     { name = "fairdm-discussions", git = "https://github.com/FAIR-DM/fairdm-discussions" },
+    { name = "fairdm-example-schema", editable = "examples/fairdm-example-schema" },
     { name = "frictionless", specifier = ">=5,<6" },
     { name = "jsonschema", specifier = ">=4,<5" },
     { name = "mvp-shared", extras = ["dev", "test"], git = "https://github.com/django-mvp/shared.git?tag=v0.8.0" },
@@ -2333,6 +2335,17 @@ dependencies = [
     { name = "sphinxext-opengraph" },
     { name = "typer" },
 ]
+
+[[package]]
+name = "fairdm-example-schema"
+version = "0.1.0"
+source = { editable = "examples/fairdm-example-schema" }
+dependencies = [
+    { name = "fairdm" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "fairdm" }]
 
 [[package]]
 name = "faker"

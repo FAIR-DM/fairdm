@@ -21,7 +21,8 @@ setting in an earlier one:
 1. The production baseline — every module under ``fairdm/conf/settings/``.
 2. FairDM's own override module for the resolved environment, if it ships
    one. Only ``development.py`` today.
-3. Settings contributed by addons named in the ``addons=`` argument.
+3. Settings contributed by addons named in the ``addons=`` argument, then by the installed
+   schema packages.
 4. The portal's own override module for the resolved environment, resolved
    beside its settings module regardless of directory name.
 5. Assignments the portal's settings module makes after ``setup()`` returns —
@@ -174,6 +175,7 @@ def setup(
     addons: list[str] | None = None,
     base_dir: Path | None = None,
     env_file: str | None = None,
+    discover_schemas: bool = True,
 ) -> None:
     """Initialize FairDM configuration with environment-specific settings.
 
@@ -186,6 +188,9 @@ def setup(
         addons: List of FairDM addon packages to enable.
         base_dir: Project base directory (auto-detected if not provided).
         env_file: Optional path to .env file to load.
+        discover_schemas: Whether to load the installed schema packages, those that join
+            the ``fairdm.schemas`` entry point group, after the addons named in
+            ``addons``. Pass ``False`` for a portal that loads only what it names.
 
     Raises:
         ImproperlyConfigured: An addon's setup module fails while applying in production.
@@ -312,22 +317,21 @@ def setup(
     # found.
     applied_addon_modules: list[str] = []
     before = _snapshot_scope(caller_globals)
-    if addons:
-        for addon_name, module_path in load_addons(addons, env_profile):
-            scratch = _scratch_scope(caller_globals)
-            try:
-                include(module_path, scope=scratch)
-            except Exception as exc:
-                message = (
-                    f"Addon '{addon_name}' setup module raised while applying "
-                    f"its settings: {exc}"
-                )
-                if env_profile not in NON_PRODUCTION_ENVIRONMENTS:
-                    raise ImproperlyConfigured(message) from exc
-                logger.warning(message)
-                continue
-            caller_globals.update(scratch)
-            applied_addon_modules.append(module_path)
+    for addon_name, module_path in load_addons(addons, env_profile, discover_schemas):
+        scratch = _scratch_scope(caller_globals)
+        try:
+            include(module_path, scope=scratch)
+        except Exception as exc:
+            message = (
+                f"Addon '{addon_name}' setup module raised while applying "
+                f"its settings: {exc}"
+            )
+            if env_profile not in NON_PRODUCTION_ENVIRONMENTS:
+                raise ImproperlyConfigured(message) from exc
+            logger.warning(message)
+            continue
+        caller_globals.update(scratch)
+        applied_addon_modules.append(module_path)
     after = _uppercase_scope(caller_globals)
     record.add_layer(
         "addons",
