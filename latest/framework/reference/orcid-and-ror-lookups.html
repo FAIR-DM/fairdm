@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/orcid-and-ror-lookups.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Orcid and Ror find people in ORCID and organizations in ROR. Every request to either registry goes through the same module, so all of them share its timeouts, its cache and its search limit. The lo..." />
-<meta name="description" content="Orcid and Ror find people in ORCID and organizations in ROR. Every request to either registry goes through the same module, so all of them share its timeouts, its cache and its search limit. The lo..." />
+<meta property="og:description" content="Every request to ORCID or ROR goes through one module, so all of them share its timeouts, its cache and its search limit. Orcid finds people in ORCID and Ror finds organizations in ROR. The lookups..." />
+<meta name="description" content="Every request to ORCID or ROR goes through one module, so all of them share its timeouts, its cache and its search limit. Orcid finds people in ORCID and Ror finds organizations in ROR. The lookups..." />
 
     <title>ORCID and ROR lookups &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,228 +401,389 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#exceptions">Exceptions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#orcid-identifier-in"><code class="docutils literal notranslate"><span class="pre">Orcid.identifier_in</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-search"><code class="docutils literal notranslate"><span class="pre">Orcid.search</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-fetch"><code class="docutils literal notranslate"><span class="pre">Orcid.fetch</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-known"><code class="docutils literal notranslate"><span class="pre">Orcid.known</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-profile"><code class="docutils literal notranslate"><span class="pre">Orcid.profile</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-affiliations"><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-queries-for"><code class="docutils literal notranslate"><span class="pre">Orcid.queries_for</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#ror-identifier-in"><code class="docutils literal notranslate"><span class="pre">Ror.identifier_in</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-search"><code class="docutils literal notranslate"><span class="pre">Ror.search</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-fetch"><code class="docutils literal notranslate"><span class="pre">Ror.fetch</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-data"><code class="docutils literal notranslate"><span class="pre">Ror.data</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-known"><code class="docutils literal notranslate"><span class="pre">Ror.known</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-profile"><code class="docutils literal notranslate"><span class="pre">Ror.profile</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-resolve"><code class="docutils literal notranslate"><span class="pre">Ror.resolve</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#results-shown"><code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#timeout"><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fetch-timeout"><code class="docutils literal notranslate"><span class="pre">FETCH_TIMEOUT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#searches-per-minute"><code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#kept"><code class="docutils literal notranslate"><span class="pre">KEPT</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#count-search"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_search()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ask"><code class="xref py py-func docutils literal notranslate"><span class="pre">ask()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fetch-record"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seconds-to-wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#exceptions">Exceptions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#registryunavailable"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#searchlimitreached"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchLimitReached</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#registryratelimited"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="orcid-and-ror-lookups">
 <h1>ORCID and ROR lookups<a class="headerlink" aria-label="Link to this heading: ORCID and ROR lookups" href="#orcid-and-ror-lookups" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">Orcid</span></code> and <code class="docutils literal notranslate"><span class="pre">Ror</span></code> find people in ORCID and organizations in ROR. Every request to either registry goes through the same module, so all of them share its timeouts, its cache and its search limit.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span><span class="p">,</span> <span class="n">Ror</span>
+<p>Every request to ORCID or ROR goes through one module, so all of them share its timeouts, its cache and its search limit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Orcid</span></code> finds people in ORCID and <code class="docutils literal notranslate"><span class="pre">Ror</span></code> finds organizations in ROR. The lookups <a class="reference internal" href="../guides/accounts-and-profiles.html#orcid-identity"><span class="std std-ref">feed a profile</span></a>, and the how-to guide to <a class="reference internal" href="../how-to/import-people-from-orcid.html"><span class="std std-doc">import people from ORCID</span></a> uses them in bulk. All names on this page are in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.registries</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">find_and_make_profiles</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span><span class="p">,</span> <span class="n">Ror</span>
 
-<span class="n">found</span> <span class="o">=</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"Byron"</span><span class="p">,</span> <span class="n">affiliation</span><span class="o">=</span><span class="s2">"Geological Survey"</span><span class="p">)</span>
-<span class="n">person</span> <span class="o">=</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">found</span><span class="p">[</span><span class="s2">"results"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
-<span class="n">organization</span> <span class="o">=</span> <span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"02mhbdp94"</span><span class="p">))</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"Byron"</span><span class="p">,</span> <span class="n">affiliation</span><span class="o">=</span><span class="s2">"Geological Survey"</span><span class="p">)</span>
+    <span class="n">person</span> <span class="o">=</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">found</span><span class="p">[</span><span class="s2">"results"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">organization</span> <span class="o">=</span> <span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"02mhbdp94"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">person</span><span class="p">,</span> <span class="n">organization</span>
+
+
 </pre></div>
 </div>
-<p>The lookups <a class="reference internal" href="../guides/accounts-and-profiles.html#orcid-identity"><span class="std std-ref">feed a profile</span></a>, and the how-to guide to <a class="reference internal" href="../how-to/import-people-from-orcid.html"><span class="std std-doc">import people from ORCID</span></a> uses them in bulk. All names on this page are in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.registries</span></code>.</p>
+</div>
 <section id="orcid">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.Orcid" title="fairdm.contrib.contributors.services.registries.Orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a><a class="headerlink" aria-label="Link to this heading: Orcid" href="#orcid" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Orcid</span></code> has no base class and no constructor arguments. A record is a dictionary of <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">shown_id</span></code> (the ORCID iD), <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">given</span></code>, <code class="docutils literal notranslate"><span class="pre">family</span></code>, <code class="docutils literal notranslate"><span class="pre">employer</span></code> (the first current employer, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">detail</span></code> (what tells namesakes apart). A person is never matched by name, only by iD.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identifier_in(text)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The bare iD when <code class="docutils literal notranslate"><span class="pre">text</span></code> is one or the address of one</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">search(term,</span> <span class="pre">affiliation=&quot;&quot;)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;results&quot;,</span> <span class="pre">&quot;more&quot;}</span></code></p></td>
-<td><p>A name search, or an iD lookup when <code class="docutils literal notranslate"><span class="pre">term</span></code> is one. At most <code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code> records of people with a public name, and whether the registry holds more. <code class="docutils literal notranslate"><span class="pre">affiliation</span></code> is part of the name of an organization on the person’s record. Raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fetch(identifier)</span></code></p></td>
-<td><p>record or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>One person’s public record from the iD or its address. <code class="docutils literal notranslate"><span class="pre">None</span></code> for a malformed identifier, which is refused before any request, for no such record and for a record with no public name. Raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">known(record)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The person the portal already holds under the record’s iD</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile(record)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code></p></td>
-<td><p>The person the portal holds under the iD, or a new one with the name and the iD, no email address, an unusable password and no account</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">affiliations(orcid_id)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
-<td><p>Every organization on the person’s public record, current ones first and then the most recently ended</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">queries_for(term,</span> <span class="pre">affiliation=&quot;&quot;)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
-<td><p>The fielded name queries a search tries in turn, the strictest first, none when the term has no words</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Each row of <code class="docutils literal notranslate"><span class="pre">affiliations</span></code> is a dictionary of <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code> (the ROR ID, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when none could be found), <code class="docutils literal notranslate"><span class="pre">current</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> (partial dates <code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when ORCID gives none) and <code class="docutils literal notranslate"><span class="pre">department</span></code>. The list is empty when ORCID could not be reached. ORCID names an organization by its ROR ID or by a Funder Registry, Ringgold or GRID ID, and the last three are resolved through <code class="docutils literal notranslate"><span class="pre">Ror().resolve</span></code>. Saving an identifier queues the sync every <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code> queues, so a worker fills in the rest of the profile later.</p>
+<section id="orcid-identifier-in">
+<span id="orcididentifier_in"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.identifier_in</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.identifier_in" href="#orcid-identifier-in" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">identifier_in(text)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the bare iD out of <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: An iD or the address of one.</p></li>
+<li><p><strong>Returns</strong>: The iD as a <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="orcid-search">
+<span id="orcidsearch"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.search</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.search" href="#orcid-search" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">search(term,</span> <span class="pre">affiliation=&quot;&quot;)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">affiliation</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Searches by name, or looks an iD up when <code class="docutils literal notranslate"><span class="pre">term</span></code> is one. It returns at most <code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code> records of people with a public name.</p></li>
+<li><p><strong>Accepts</strong>: A name, an iD or the address of one. <code class="docutils literal notranslate"><span class="pre">affiliation</span></code> is part of the name of an organization on the person’s record.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">{&quot;results&quot;,</span> <span class="pre">&quot;more&quot;}</span></code>, where <code class="docutils literal notranslate"><span class="pre">more</span></code> says whether the registry holds more.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
+</ul>
+</section>
+<section id="orcid-fetch">
+<span id="orcidfetch"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.fetch</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.fetch" href="#orcid-fetch" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fetch(identifier)</span></code></p></li>
+<li><p><strong>What it does</strong>: Fetches one person’s public record.</p></li>
+<li><p><strong>Accepts</strong>: An iD or its address.</p></li>
+<li><p><strong>Returns</strong>: The record, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a malformed identifier (refused before any request), for no such record and for a record with no public name.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
+</ul>
+</section>
+<section id="orcid-known">
+<span id="orcidknown"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.known</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.known" href="#orcid-known" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">known(record)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the person the portal already holds under the record’s iD.</p></li>
+<li><p><strong>Accepts</strong>: A record from <code class="docutils literal notranslate"><span class="pre">search</span></code> or <code class="docutils literal notranslate"><span class="pre">fetch</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="orcid-profile">
+<span id="orcidprofile"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.profile</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.profile" href="#orcid-profile" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">profile(record)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the person the portal holds under the iD, or makes one with the name and the iD, no email address, an unusable password and no account. Saving an identifier queues the sync every <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code> queues, so a worker fills in the rest of the profile later.</p></li>
+<li><p><strong>Accepts</strong>: A record from <code class="docutils literal notranslate"><span class="pre">search</span></code> or <code class="docutils literal notranslate"><span class="pre">fetch</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+</ul>
+</section>
+<section id="orcid-affiliations">
+<span id="orcidaffiliations"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.affiliations" href="#orcid-affiliations" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">affiliations(orcid_id)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists every organization on the person’s public record, current ones first and then the most recently ended. ORCID names an organization by its ROR ID or by a Funder Registry, Ringgold or GRID ID, and the last three are resolved through <code class="docutils literal notranslate"><span class="pre">Ror().resolve</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: A bare iD.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of dictionaries of <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code> (the ROR ID, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when none could be found), <code class="docutils literal notranslate"><span class="pre">current</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> (partial dates <code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when ORCID gives none) and <code class="docutils literal notranslate"><span class="pre">department</span></code>. The list is empty when ORCID could not be reached.</p></li>
+</ul>
+</section>
+<section id="orcid-queries-for">
+<span id="orcidqueries_for"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.queries_for</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.queries_for" href="#orcid-queries-for" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">queries_for(term,</span> <span class="pre">affiliation=&quot;&quot;)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">affiliation</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Builds the fielded name queries a search tries in turn, the strictest first.</p></li>
+<li><p><strong>Accepts</strong>: A name and, optionally, an organization’s name.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of queries, empty when the term has no words.</p></li>
+</ul>
 <p>The helpers <code class="docutils literal notranslate"><span class="pre">words_of(text)</span></code>, <code class="docutils literal notranslate"><span class="pre">all_words(field,</span> <span class="pre">words)</span></code>, <code class="docutils literal notranslate"><span class="pre">results_from(body)</span></code>, <code class="docutils literal notranslate"><span class="pre">found_in(entry)</span></code>, <code class="docutils literal notranslate"><span class="pre">record_of(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">read_record(orcid_id,</span> <span class="pre">body)</span></code>, <code class="docutils literal notranslate"><span class="pre">date_of(date)</span></code>, <code class="docutils literal notranslate"><span class="pre">ror_for(source,</span> <span class="pre">value)</span></code> and <code class="docutils literal notranslate"><span class="pre">affiliations_from(body)</span></code> shape ORCID’s answers for the methods above.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">identifier_in</span><span class="p">(</span><span class="s2">"https://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>  <span class="c1"># "0000-0002-1825-0097"</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">orcid_id_in_address</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span>
+
+    <span class="k">return</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">identifier_in</span><span class="p">(</span><span class="s2">"https://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="ror">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.Ror" title="fairdm.contrib.contributors.services.registries.Ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a><a class="headerlink" aria-label="Link to this heading: Ror" href="#ror" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Ror</span></code> has the same four methods and the same shape of result. A record is a dictionary of <code class="docutils literal notranslate"><span class="pre">id</span></code> (the ROR address), <code class="docutils literal notranslate"><span class="pre">shown_id</span></code> (the address without its scheme), <code class="docutils literal notranslate"><span class="pre">name</span></code> (ROR’s display name), <code class="docutils literal notranslate"><span class="pre">detail</span></code> (its kind and where it is), <code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code>, <code class="docutils literal notranslate"><span class="pre">parent</span></code> (the name of the organization it is part of, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">others</span></code> (aliases and acronyms) and <code class="docutils literal notranslate"><span class="pre">domains</span></code> (lower case).</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identifier_in(text)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The bare ROR ID when <code class="docutils literal notranslate"><span class="pre">text</span></code> is one or the address of one</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">search(term)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;results&quot;,</span> <span class="pre">&quot;more&quot;}</span></code></p></td>
-<td><p>A name search, or an ID lookup when <code class="docutils literal notranslate"><span class="pre">term</span></code> is one. At most <code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code> active organizations. Raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fetch(identifier)</span></code></p></td>
-<td><p>record or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>One organization’s record. <code class="docutils literal notranslate"><span class="pre">None</span></code> for a malformed identifier, which is refused before any request, for no such record and for an organization that is not active. Raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data(identifier)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The record as ROR gives it, whatever its status. <code class="docutils literal notranslate"><span class="pre">fetch</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span></code> for one ID ask ROR once</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">known(record)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Organization</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The organization the portal already holds under the record’s ROR ID</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile(record)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-<td><p>The organization the portal holds under the ID, or a new one made from ROR’s whole record, with its display name, other names and acronyms, place, links, ROR ID and the record itself. Raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code> when it is not held and ROR cannot be asked</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolve(source,</span> <span class="pre">value)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The bare ROR ID of an organization another registry identifies. <code class="docutils literal notranslate"><span class="pre">source</span></code> is <code class="docutils literal notranslate"><span class="pre">FUNDREF</span></code>, <code class="docutils literal notranslate"><span class="pre">GRID</span></code> or <code class="docutils literal notranslate"><span class="pre">RINGGOLD</span></code>. An identifier that no organization holds, or that several do, finds nothing. Raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p><code class="docutils literal notranslate"><span class="pre">Ror</span></code> has the same methods as <code class="docutils literal notranslate"><span class="pre">Orcid</span></code>, apart from <code class="docutils literal notranslate"><span class="pre">affiliations</span></code> and <code class="docutils literal notranslate"><span class="pre">queries_for</span></code>, and the same shape of result. A record is a dictionary of <code class="docutils literal notranslate"><span class="pre">id</span></code> (the ROR address), <code class="docutils literal notranslate"><span class="pre">shown_id</span></code> (the address without its scheme), <code class="docutils literal notranslate"><span class="pre">name</span></code> (ROR’s display name), <code class="docutils literal notranslate"><span class="pre">detail</span></code> (its kind and where it is), <code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code>, <code class="docutils literal notranslate"><span class="pre">parent</span></code> (the name of the organization it is part of, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">others</span></code> (aliases and acronyms) and <code class="docutils literal notranslate"><span class="pre">domains</span></code> (lower case).</p>
+<section id="ror-identifier-in">
+<span id="roridentifier_in"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.identifier_in</span></code><a class="headerlink" aria-label="Link to this heading: Ror.identifier_in" href="#ror-identifier-in" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">identifier_in(text)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the bare ROR ID out of <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: An ID or the address of one.</p></li>
+<li><p><strong>Returns</strong>: The ID as a <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="ror-search">
+<span id="rorsearch"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.search</span></code><a class="headerlink" aria-label="Link to this heading: Ror.search" href="#ror-search" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">search(term)</span></code></p></li>
+<li><p><strong>What it does</strong>: Searches by name, or looks an ID up when <code class="docutils literal notranslate"><span class="pre">term</span></code> is one. It returns at most <code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code> active organizations.</p></li>
+<li><p><strong>Accepts</strong>: A name, a ROR ID or the address of one.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">{&quot;results&quot;,</span> <span class="pre">&quot;more&quot;}</span></code>, where <code class="docutils literal notranslate"><span class="pre">more</span></code> says whether the registry holds more.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
+</ul>
+</section>
+<section id="ror-fetch">
+<span id="rorfetch"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.fetch</span></code><a class="headerlink" aria-label="Link to this heading: Ror.fetch" href="#ror-fetch" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fetch(identifier)</span></code></p></li>
+<li><p><strong>What it does</strong>: Fetches one organization’s record.</p></li>
+<li><p><strong>Accepts</strong>: A ROR ID or its address.</p></li>
+<li><p><strong>Returns</strong>: The record, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a malformed identifier (refused before any request), for no such record and for an organization that is not active.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
+</ul>
+</section>
+<section id="ror-data">
+<span id="rordata"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.data</span></code><a class="headerlink" aria-label="Link to this heading: Ror.data" href="#ror-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">data(identifier)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the record as ROR gives it, whatever its status. <code class="docutils literal notranslate"><span class="pre">fetch</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span></code> for one ID ask ROR once.</p></li>
+<li><p><strong>Accepts</strong>: A ROR ID or its address.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="ror-known">
+<span id="rorknown"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.known</span></code><a class="headerlink" aria-label="Link to this heading: Ror.known" href="#ror-known" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">known(record)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the organization the portal already holds under the record’s ROR ID.</p></li>
+<li><p><strong>Accepts</strong>: A record from <code class="docutils literal notranslate"><span class="pre">search</span></code> or <code class="docutils literal notranslate"><span class="pre">fetch</span></code>.</p></li>
+<li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">Organization</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="ror-profile">
+<span id="rorprofile"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.profile</span></code><a class="headerlink" aria-label="Link to this heading: Ror.profile" href="#ror-profile" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">profile(record)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the organization the portal holds under the ID, or makes one from ROR’s whole record, with its display name, other names and acronyms, place, links, ROR ID and the record itself.</p></li>
+<li><p><strong>Accepts</strong>: A record from <code class="docutils literal notranslate"><span class="pre">search</span></code> or <code class="docutils literal notranslate"><span class="pre">fetch</span></code>.</p></li>
+<li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code> when the organization is not held and ROR cannot be asked.</p></li>
+</ul>
+</section>
+<section id="ror-resolve">
+<span id="rorresolve"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.resolve</span></code><a class="headerlink" aria-label="Link to this heading: Ror.resolve" href="#ror-resolve" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">resolve(source,</span> <span class="pre">value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the ROR ID of an organization another registry identifies. An identifier that no organization holds, or that several do, finds nothing.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">source</span></code>, which is <code class="docutils literal notranslate"><span class="pre">FUNDREF</span></code>, <code class="docutils literal notranslate"><span class="pre">GRID</span></code> or <code class="docutils literal notranslate"><span class="pre">RINGGOLD</span></code>, and the identifier.</p></li>
+<li><p><strong>Returns</strong>: The bare ROR ID as a <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
+</ul>
 <p>The helpers <code class="docutils literal notranslate"><span class="pre">results_from(body)</span></code>, <code class="docutils literal notranslate"><span class="pre">record_of(item)</span></code>, <code class="docutils literal notranslate"><span class="pre">whole_record(body)</span></code> and <code class="docutils literal notranslate"><span class="pre">sole_id_from(body)</span></code> shape ROR’s answers.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="s2">"GRID"</span><span class="p">,</span> <span class="s2">"grid.10894.34"</span><span class="p">)</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resolve_grid_id</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ror</span>
+
+    <span class="k">return</span> <span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="s2">"GRID"</span><span class="p">,</span> <span class="s2">"grid.10894.34"</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="limits">
 <h2>Limits<a class="headerlink" aria-label="Link to this heading: Limits" href="#limits" title="Link to this heading">¶</a></h2>
 <p>Search terms go in a request’s parameters and never into its address. No identifier reaches an address unless it matches <code class="docutils literal notranslate"><span class="pre">ORCID_PATTERN</span></code> or <code class="docutils literal notranslate"><span class="pre">ROR_PATTERN</span></code> of <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.models</span></code>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>What it sets</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
-<td><p>The most matches a search returns</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
-<td><p>Seconds a registry has to answer a search or lookup made through <code class="docutils literal notranslate"><span class="pre">ask</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FETCH_TIMEOUT</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
-<td><p>Seconds a registry has to answer <code class="docutils literal notranslate"><span class="pre">fetch_record</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">60</span></code></p></td>
-<td><p>The most registry searches one person may make in a minute</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">KEPT</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
-<td><p>Seconds an answer is kept in the default cache</p></td>
-</tr>
-</tbody>
-</table>
+<section id="results-shown">
+<span id="results_shown"></span><h3><code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code><a class="headerlink" aria-label="Link to this heading: RESULTS_SHOWN" href="#results-shown" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sets the most matches a search returns.</p></li>
+</ul>
+</section>
+<section id="timeout">
+<h3><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code><a class="headerlink" aria-label="Link to this heading: TIMEOUT" href="#timeout" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sets the seconds a registry has to answer a search or lookup made through <code class="docutils literal notranslate"><span class="pre">ask</span></code>.</p></li>
+</ul>
+</section>
+<section id="fetch-timeout">
+<span id="fetch_timeout"></span><h3><code class="docutils literal notranslate"><span class="pre">FETCH_TIMEOUT</span></code><a class="headerlink" aria-label="Link to this heading: FETCH_TIMEOUT" href="#fetch-timeout" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sets the seconds a registry has to answer <code class="docutils literal notranslate"><span class="pre">fetch_record</span></code>.</p></li>
+</ul>
+</section>
+<section id="searches-per-minute">
+<span id="searches_per_minute"></span><h3><code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code><a class="headerlink" aria-label="Link to this heading: SEARCHES_PER_MINUTE" href="#searches-per-minute" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">60</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sets the most registry searches one person may make in a minute.</p></li>
+</ul>
+</section>
+<section id="kept">
+<h3><code class="docutils literal notranslate"><span class="pre">KEPT</span></code><a class="headerlink" aria-label="Link to this heading: KEPT" href="#kept" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">300</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sets the seconds an answer is kept in the default cache.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">limits</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">RESULTS_SHOWN</span><span class="p">,</span>
+        <span class="n">SEARCHES_PER_MINUTE</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">RESULTS_SHOWN</span><span class="p">,</span> <span class="n">SEARCHES_PER_MINUTE</span>  <span class="c1"># (10, 60)</span>
+
+
+</pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.count_search" title="fairdm.contrib.contributors.services.registries.count_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_search()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(user)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Counts one search against the person in the default cache for the minute it began in. Raises <code class="docutils literal notranslate"><span class="pre">SearchLimitReached</span></code> past <code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code>. A cache that keeps nothing cannot count and never refuses</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.ask" title="fairdm.contrib.contributors.services.registries.ask"><code class="xref py py-func docutils literal notranslate"><span class="pre">ask()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(address,</span> <span class="pre">parse,</span> <span class="pre">*,</span> <span class="pre">params=None,</span> <span class="pre">headers=None,</span> <span class="pre">missing_ok=False)</span></code></p></td>
-<td><p>what <code class="docutils literal notranslate"><span class="pre">parse</span></code> returns</p></td>
-<td><p>Requests an address and reads its answer with <code class="docutils literal notranslate"><span class="pre">parse</span></code>, unless it is kept. The answer is kept under the address, the parameters and the active language. A 404 is an answer when <code class="docutils literal notranslate"><span class="pre">missing_ok</span></code> is true, and <code class="docutils literal notranslate"><span class="pre">None</span></code>. A failed request, a status other than 200 or a <code class="docutils literal notranslate"><span class="pre">parse</span></code> that cannot read the answer raises <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>, and a failure is not kept</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.fetch_record" title="fairdm.contrib.contributors.services.registries.fetch_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_record()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(address,</span> <span class="pre">headers=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Fetches one record for a profile, uncached, as the sync and the transforms do. <code class="docutils literal notranslate"><span class="pre">None</span></code> on a 404. Raises <code class="docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code> on a 429, <code class="docutils literal notranslate"><span class="pre">requests.RequestException</span></code> for another failure and <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for an answer that is not JSON. Retrying is the caller’s</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.seconds_to_wait" title="fairdm.contrib.contributors.services.registries.seconds_to_wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(retry_after)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Reads a <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> header, a number of seconds or an HTTP date, as whole seconds that are never negative. <code class="docutils literal notranslate"><span class="pre">None</span></code> when it says nothing</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">count_search</span>
+<p>These four sit beside the two classes in the same module.</p>
+<section id="count-search">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.count_search" title="fairdm.contrib.contributors.services.registries.count_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_search()</span></code></a><a class="headerlink" aria-label="Link to this heading: count_search()" href="#count-search" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">count_search(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Counts one search against the person in the default cache for the minute it began in. A cache that keeps nothing cannot count and never refuses.</p></li>
+<li><p><strong>Accepts</strong>: The person who searches.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">SearchLimitReached</span></code> past <code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code>.</p></li>
+</ul>
+</section>
+<section id="ask">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.ask" title="fairdm.contrib.contributors.services.registries.ask"><code class="xref py py-func docutils literal notranslate"><span class="pre">ask()</span></code></a><a class="headerlink" aria-label="Link to this heading: ask()" href="#ask" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ask(address,</span> <span class="pre">parse,</span> <span class="pre">*,</span> <span class="pre">params=None,</span> <span class="pre">headers=None,</span> <span class="pre">missing_ok=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">params</span></code> and <code class="docutils literal notranslate"><span class="pre">headers</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code>, and <code class="docutils literal notranslate"><span class="pre">missing_ok</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Requests an address and reads its answer with <code class="docutils literal notranslate"><span class="pre">parse</span></code>, unless it is kept. The answer is kept under the address, the parameters and the active language. A failure is not kept.</p></li>
+<li><p><strong>Accepts</strong>: An address and a function that reads the decoded answer. A 404 is an answer when <code class="docutils literal notranslate"><span class="pre">missing_ok</span></code> is true, and gives <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Returns</strong>: What <code class="docutils literal notranslate"><span class="pre">parse</span></code> returns.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code> for a failed request, a status other than 200 or a <code class="docutils literal notranslate"><span class="pre">parse</span></code> that cannot read the answer.</p></li>
+</ul>
+</section>
+<section id="fetch-record">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.fetch_record" title="fairdm.contrib.contributors.services.registries.fetch_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_record()</span></code></a><a class="headerlink" aria-label="Link to this heading: fetch_record()" href="#fetch-record" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fetch_record(address,</span> <span class="pre">headers=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">headers</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Fetches one record for a profile, uncached, as the sync and the transforms do. Retrying is the caller’s.</p></li>
+<li><p><strong>Accepts</strong>: An address.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> on a 404.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code> on a 429, <code class="docutils literal notranslate"><span class="pre">requests.RequestException</span></code> for another failure and <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for an answer that is not JSON.</p></li>
+</ul>
+</section>
+<section id="seconds-to-wait">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.seconds_to_wait" title="fairdm.contrib.contributors.services.registries.seconds_to_wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a><a class="headerlink" aria-label="Link to this heading: seconds_to_wait()" href="#seconds-to-wait" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seconds_to_wait(retry_after)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads a <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> header as whole seconds that are never negative.</p></li>
+<li><p><strong>Accepts</strong>: A number of seconds or an HTTP date.</p></li>
+<li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">int</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it says nothing.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_a_search</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">count_search</span>
 
-<span class="n">count_search</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+    <span class="n">count_search</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="exceptions">
 <h2>Exceptions<a class="headerlink" aria-label="Link to this heading: Exceptions" href="#exceptions" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Exception</p></th>
-<th class="head"><p>Base</p></th>
-<th class="head"><p>Raised when</p></th>
-<th class="head"><p>Attributes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.RegistryUnavailable" title="fairdm.contrib.contributors.services.registries.RegistryUnavailable"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Exception</span></code></p></td>
-<td><p>A registry could not be asked, answered with a status other than success or answered in a form it does not document</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.SearchLimitReached" title="fairdm.contrib.contributors.services.registries.SearchLimitReached"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchLimitReached</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></p></td>
-<td><p>A person searched more than <code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code> times in a minute</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.RegistryRateLimited" title="fairdm.contrib.contributors.services.registries.RegistryRateLimited"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">requests.RequestException</span></code></p></td>
-<td><p>A registry answered 429</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">retry_after</span></code>, the seconds it asked to wait or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegistryUnavailable</span>
+<p>Each is in the same module.</p>
+<section id="registryunavailable">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.RegistryUnavailable" title="fairdm.contrib.contributors.services.registries.RegistryUnavailable"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></a><a class="headerlink" aria-label="Link to this heading: RegistryUnavailable" href="#registryunavailable" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>, an <code class="docutils literal notranslate"><span class="pre">Exception</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Is raised when a registry could not be asked, answered with a status other than success or answered in a form it does not document.</p></li>
+</ul>
+</section>
+<section id="searchlimitreached">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.SearchLimitReached" title="fairdm.contrib.contributors.services.registries.SearchLimitReached"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchLimitReached</span></code></a><a class="headerlink" aria-label="Link to this heading: SearchLimitReached" href="#searchlimitreached" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">SearchLimitReached</span></code>, a <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Is raised when a person searched more than <code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code> times in a minute.</p></li>
+</ul>
+</section>
+<section id="registryratelimited">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.RegistryRateLimited" title="fairdm.contrib.contributors.services.registries.RegistryRateLimited"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code></a><a class="headerlink" aria-label="Link to this heading: RegistryRateLimited" href="#registryratelimited" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code>, a <code class="docutils literal notranslate"><span class="pre">requests.RequestException</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Is raised when a registry answered 429.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">retry_after</span></code>, the seconds it asked to wait, or <code class="docutils literal notranslate"><span class="pre">None</span></code>, kept as an attribute.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fetch_or_none</span><span class="p">(</span><span class="n">identifier</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">RegistryUnavailable</span><span class="p">,</span>
+        <span class="n">Ror</span><span class="p">,</span>
+    <span class="p">)</span>
 
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"02mhbdp94"</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">RegistryUnavailable</span><span class="p">:</span>
-    <span class="o">...</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">identifier</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">RegistryUnavailable</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 </section>
 
@@ -646,11 +807,47 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#exceptions">Exceptions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#orcid-identifier-in"><code class="docutils literal notranslate"><span class="pre">Orcid.identifier_in</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-search"><code class="docutils literal notranslate"><span class="pre">Orcid.search</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-fetch"><code class="docutils literal notranslate"><span class="pre">Orcid.fetch</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-known"><code class="docutils literal notranslate"><span class="pre">Orcid.known</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-profile"><code class="docutils literal notranslate"><span class="pre">Orcid.profile</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-affiliations"><code class="docutils literal notranslate"><span class="pre">Orcid.affiliations</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#orcid-queries-for"><code class="docutils literal notranslate"><span class="pre">Orcid.queries_for</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#ror-identifier-in"><code class="docutils literal notranslate"><span class="pre">Ror.identifier_in</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-search"><code class="docutils literal notranslate"><span class="pre">Ror.search</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-fetch"><code class="docutils literal notranslate"><span class="pre">Ror.fetch</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-data"><code class="docutils literal notranslate"><span class="pre">Ror.data</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-known"><code class="docutils literal notranslate"><span class="pre">Ror.known</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-profile"><code class="docutils literal notranslate"><span class="pre">Ror.profile</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ror-resolve"><code class="docutils literal notranslate"><span class="pre">Ror.resolve</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#results-shown"><code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#timeout"><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fetch-timeout"><code class="docutils literal notranslate"><span class="pre">FETCH_TIMEOUT</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#searches-per-minute"><code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#kept"><code class="docutils literal notranslate"><span class="pre">KEPT</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#count-search"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_search()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ask"><code class="xref py py-func docutils literal notranslate"><span class="pre">ask()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fetch-record"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seconds-to-wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#exceptions">Exceptions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#registryunavailable"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#searchlimitreached"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchLimitReached</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#registryratelimited"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

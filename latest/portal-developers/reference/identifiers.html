@@ -250,7 +250,13 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-forms">The forms</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#normalise-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalise_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#validate-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#resolver-link"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolver_link()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#does-not-resolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">does_not_resolve()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#where-each-runs">Where each runs</a></li>
 </ul>
 </nav>
@@ -258,15 +264,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="identifiers">
 <h1>Identifiers<a class="headerlink" aria-label="Link to this heading: Identifiers" href="#identifiers" title="Link to this heading">¶</a></h1>
-<p>A project, dataset, sample or measurement carries identifiers such as a DOI. FairDM checks the form of a DOI and of an IGSN, and asks doi.org whether a well-formed one is known. The checks live in <code class="docutils literal notranslate"><span class="pre">fairdm.core.identifiers</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.identifiers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">does_not_resolve</span><span class="p">,</span>
-    <span class="n">normalise_identifier</span><span class="p">,</span>
-    <span class="n">resolver_link</span><span class="p">,</span>
-    <span class="n">validate_identifier</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
+<p>A project, dataset, sample or measurement carries identifiers such as a DOI. FairDM checks the form of a DOI and of an IGSN, and asks doi.org whether a well-formed one is known. The checks live in <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#module-fairdm.core.identifiers" title="fairdm.core.identifiers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.identifiers</span></code></a>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">AbstractIdentifier.clean()</span></code> calls <code class="docutils literal notranslate"><span class="pre">normalise_identifier()</span></code> and then <code class="docutils literal notranslate"><span class="pre">validate_identifier()</span></code>, so <code class="docutils literal notranslate"><span class="pre">full_clean()</span></code>, a model form and the record’s identifiers page all refuse a value in the wrong form. Code that stores an identifier without <code class="docutils literal notranslate"><span class="pre">full_clean()</span></code> calls them itself.</p>
 <section id="the-forms">
 <h2>The forms<a class="headerlink" aria-label="Link to this heading: The forms" href="#the-forms" title="Link to this heading">¶</a></h2>
@@ -293,34 +291,82 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>Arguments</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">normalise_identifier(type_id,</span> <span class="pre">value)</span></code></p></td>
-<td><p>The address of the identifier’s type, and the value</p></td>
-<td><p>The value without <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">http://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://dx.doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://igsn.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">hdl.handle.net/</span></code>, <code class="docutils literal notranslate"><span class="pre">doi:</span></code> or <code class="docutils literal notranslate"><span class="pre">igsn:</span></code>, for a DOI and an IGSN. Any other value as it was.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">validate_identifier(type_id,</span> <span class="pre">value)</span></code></p></td>
-<td><p>The same</p></td>
-<td><p>Nothing. Raises <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with a message that names the form expected.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolver_link(type_id,</span> <span class="pre">value)</span></code></p></td>
-<td><p>The same</p></td>
-<td><p>The address at <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> with the value encoded, for a DOI and an IGSN in its DOI form. <code class="docutils literal notranslate"><span class="pre">None</span></code> for any other.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">does_not_resolve(type_id,</span> <span class="pre">value)</span></code></p></td>
-<td><p>The same</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> only when <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> answers that it has no such identifier.</p></td>
-</tr>
-</tbody>
-</table>
+<p>Each function takes the address of the identifier’s type and the value, and acts only on a DOI and an IGSN.</p>
+<section id="normalise-identifier">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.normalise_identifier" title="fairdm.core.identifiers.normalise_identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalise_identifier()</span></code></a><a class="headerlink" aria-label="Link to this heading: normalise_identifier()" href="#normalise-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">normalise_identifier(type_id,</span> <span class="pre">value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Removes the prefix a DOI or an IGSN is commonly pasted with: <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">http://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://dx.doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">http://dx.doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://igsn.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">hdl.handle.net/</span></code>, <code class="docutils literal notranslate"><span class="pre">doi:</span></code> or <code class="docutils literal notranslate"><span class="pre">igsn:</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: The address of the identifier’s type, and the value.</p></li>
+<li><p><strong>Returns</strong>: The bare value for a DOI and an IGSN. Any other value as it was.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.identifiers</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalise_identifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">DOI</span>
+
+<span class="n">doi</span> <span class="o">=</span> <span class="n">normalise_identifier</span><span class="p">(</span><span class="n">DOI</span><span class="p">,</span> <span class="s2">"https://doi.org/10.1000/xyz123"</span><span class="p">)</span>  <span class="c1"># "10.1000/xyz123"</span>
+
+</pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">does_not_resolve()</span></code> makes one <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> request to <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> with a three-second timeout and does not follow a redirect. A network failure, a timeout and any answer other than “not found” return <code class="docutils literal notranslate"><span class="pre">False</span></code>: the lookup warns about a mistake and never reports that it could not check.</p>
+</section>
+<section id="validate-identifier">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.validate_identifier" title="fairdm.core.identifiers.validate_identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_identifier()</span></code></a><a class="headerlink" aria-label="Link to this heading: validate_identifier()" href="#validate-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">validate_identifier(type_id,</span> <span class="pre">value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses a value that does not have the form its type defines, as <a class="reference internal" href="#the-forms">the forms</a> list. Every other type accepts any value.</p></li>
+<li><p><strong>Accepts</strong>: The same, with the value already normalised.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with a message that names the form expected.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.identifiers</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_identifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">IGSN</span>
+
+<span class="n">validate_identifier</span><span class="p">(</span><span class="n">IGSN</span><span class="p">,</span> <span class="s2">"10273/BGRB5054RX05201"</span><span class="p">)</span>  <span class="c1"># a legacy handle passes</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">validate_identifier</span><span class="p">(</span><span class="n">DOI</span><span class="p">,</span> <span class="s2">"xyz123"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="n">refusal</span> <span class="o">=</span> <span class="n">error</span><span class="o">.</span><span class="n">messages</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># "'xyz123' is not a valid DOI. Expected the form ..."</span>
+
+</pre></div>
+</div>
+</section>
+<section id="resolver-link">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.resolver_link" title="fairdm.core.identifiers.resolver_link"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolver_link()</span></code></a><a class="headerlink" aria-label="Link to this heading: resolver_link()" href="#resolver-link" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">resolver_link(type_id,</span> <span class="pre">value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the address a DOI, or an IGSN in its DOI form, resolves at.</p></li>
+<li><p><strong>Accepts</strong>: The same.</p></li>
+<li><p><strong>Returns</strong>: The address at <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> with the value encoded. <code class="docutils literal notranslate"><span class="pre">None</span></code> for any other type and for a legacy IGSN handle.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.identifiers</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolver_link</span>
+
+<span class="n">link</span> <span class="o">=</span> <span class="n">resolver_link</span><span class="p">(</span><span class="n">DOI</span><span class="p">,</span> <span class="s2">"10.1000/xyz123"</span><span class="p">)</span>  <span class="c1"># "https://doi.org/10.1000/xyz123"</span>
+<span class="n">no_link</span> <span class="o">=</span> <span class="n">resolver_link</span><span class="p">(</span><span class="n">IGSN</span><span class="p">,</span> <span class="s2">"10273/BGRB5054RX05201"</span><span class="p">)</span>  <span class="c1"># None</span>
+
+</pre></div>
+</div>
+</section>
+<section id="does-not-resolve">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.does_not_resolve" title="fairdm.core.identifiers.does_not_resolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">does_not_resolve()</span></code></a><a class="headerlink" aria-label="Link to this heading: does_not_resolve()" href="#does-not-resolve" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">does_not_resolve(type_id,</span> <span class="pre">value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Makes one <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> request to <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> with a three-second timeout and does not follow a redirect. A network failure, a timeout and any answer other than “not found” return <code class="docutils literal notranslate"><span class="pre">False</span></code>: the lookup warns about a mistake and never reports that it could not check.</p></li>
+<li><p><strong>Accepts</strong>: The same.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> only when <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code> answers that it has no such identifier.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.identifiers</span><span class="w"> </span><span class="kn">import</span> <span class="n">does_not_resolve</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">warn_if_unknown</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">does_not_resolve</span><span class="p">(</span><span class="n">DOI</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 </section>
 <section id="where-each-runs">
 <h2>Where each runs<a class="headerlink" aria-label="Link to this heading: Where each runs" href="#where-each-runs" title="Link to this heading">¶</a></h2>
@@ -353,7 +399,13 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-forms">The forms</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#normalise-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalise_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#validate-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#resolver-link"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolver_link()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#does-not-resolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">does_not_resolve()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#where-each-runs">Where each runs</a></li>
 </ul>
 

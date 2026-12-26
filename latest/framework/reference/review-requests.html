@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/review-requests.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The Requests to review page is where a community manager decides the three things people ask a portal for: joining a profile that matches only by name, managing an organization nobody manages, and ..." />
-<meta name="description" content="The Requests to review page is where a community manager decides the three things people ask a portal for: joining a profile that matches only by name, managing an organization nobody manages, and ..." />
+<meta property="og:description" content="A community manager decides the three things people ask a portal for in one place: joining a profile that matches only by name, managing an organization nobody manages, and not being listed. Review..." />
+<meta name="description" content="A community manager decides the three things people ask a portal for in one place: joining a profile that matches only by name, managing an organization nobody manages, and not being listed. Review..." />
 
     <title>Review requests &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,12 +402,30 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#reviewrequestsview"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRequestsView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#declineform">DeclineForm</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declineform"><code class="docutils literal notranslate"><span class="pre">DeclineForm</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reviewing"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reviewing</span></code></a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#refusals">Refusals</a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-approve-claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.approve_claim</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-decline-claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.decline_claim</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-decide-request"><code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-withhold"><code class="docutils literal notranslate"><span class="pre">Reviewing.withhold</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-keep"><code class="docutils literal notranslate"><span class="pre">Reviewing.keep</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-deal-with"><code class="docutils literal notranslate"><span class="pre">Reviewing.deal_with</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-claim-sides"><code class="docutils literal notranslate"><span class="pre">Reviewing.claim_sides</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-side"><code class="docutils literal notranslate"><span class="pre">Reviewing.side</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-evidence"><code class="docutils literal notranslate"><span class="pre">Reviewing.evidence</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-lock"><code class="docutils literal notranslate"><span class="pre">Reviewing.lock</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-lock-answer"><code class="docutils literal notranslate"><span class="pre">Reviewing.lock_answer</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-record-review"><code class="docutils literal notranslate"><span class="pre">Reviewing.record_review</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-notify"><code class="docutils literal notranslate"><span class="pre">Reviewing.notify</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#withholding">Withholding</a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewrefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRefused</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholding"><code class="docutils literal notranslate"><span class="pre">Withholding</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#withholding-withhold"><code class="docutils literal notranslate"><span class="pre">Withholding.withhold</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholding-restore"><code class="docutils literal notranslate"><span class="pre">Withholding.restore</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#withholdingrefused"><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#administration">Administration</a></li>
 <li><a class="daisy-toc-link reference internal" href="#development-data">Development data</a></li>
 </ul>
@@ -416,22 +434,32 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="review-requests">
 <h1>Review requests<a class="headerlink" aria-label="Link to this heading: Review requests" href="#review-requests" title="Link to this heading">¶</a></h1>
-<p>The Requests to review page is where a community manager decides the three things people ask a portal for: joining a profile that matches only by name, managing an organization nobody manages, and not being listed. <code class="docutils literal notranslate"><span class="pre">Reviewing</span></code> carries the decisions, and the page is a thin layer over it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProfileClaim</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.reviewing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reviewing</span><span class="p">,</span> <span class="n">ReviewRefused</span>
+<p>A community manager decides the three things people ask a portal for in one place: joining a profile that matches only by name, managing an organization nobody manages, and not being listed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Reviewing</span></code> carries the decisions, and the page is a thin layer over it. The page draws <a class="reference internal" href="../guides/accounts-and-profiles.html#the-review-page"><span class="std std-ref">the decisions</span></a>, and the claims, requests and invitations they answer are made through <a class="reference internal" href="profile-claiming.html"><span class="std std-doc">profile claiming</span></a> and <a class="reference internal" href="managing.html"><span class="std std-doc">managing</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/review_requests.py</span><a class="headerlink" aria-label="Link to this code: reference/review_requests.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decide_waiting_claim</span><span class="p">(</span><span class="n">manager</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProfileClaim</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.reviewing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reviewing</span><span class="p">,</span> <span class="n">ReviewRefused</span>
 
-<span class="p">[</span><span class="n">claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">ProfileClaim</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">waiting</span><span class="p">()</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">approve_claim</span><span class="p">(</span><span class="n">claim</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ReviewRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="p">[</span><span class="n">claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">ProfileClaim</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">waiting</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">approve_claim</span><span class="p">(</span><span class="n">claim</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ReviewRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
 </pre></div>
 </div>
-<p>The page draws <a class="reference internal" href="../guides/accounts-and-profiles.html#the-review-page"><span class="std std-ref">the decisions</span></a>, and the claims, requests and invitations they answer are made through <a class="reference internal" href="profile-claiming.html"><span class="std std-doc">profile claiming</span></a> and <a class="reference internal" href="managing.html"><span class="std std-doc">managing</span></a>.</p>
+</div>
 <section id="reviewrequestsview">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.review_views.html#fairdm.contrib.onboarding.review_views.ReviewRequestsView" title="fairdm.contrib.onboarding.review_views.ReviewRequestsView"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRequestsView</span></code></a><a class="headerlink" aria-label="Link to this heading: ReviewRequestsView" href="#reviewrequestsview" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">ReviewRequestsView</span></code> is at <code class="docutils literal notranslate"><span class="pre">review/requests/</span></code>, named <code class="docutils literal notranslate"><span class="pre">onboarding:review-requests</span></code>. It requires sign-in, and then <code class="docutils literal notranslate"><span class="pre">PortalRoles.is_held_by(user,</span> <span class="pre">PortalRoles.COMMUNITY_MANAGER)</span></code>: a visitor is sent to sign in and everyone else, a superuser in no group included, gets 403 on GET and POST. The Community menu offers the entry through <code class="docutils literal notranslate"><span class="pre">fairdm.menus.reviews_requests</span></code>, to the same people.</p>
-<p>A POST carries <code class="docutils literal notranslate"><span class="pre">action</span></code> and <code class="docutils literal notranslate"><span class="pre">pk</span></code>. A <code class="docutils literal notranslate"><span class="pre">pk</span></code> that is not a number or an <code class="docutils literal notranslate"><span class="pre">action</span></code> that is not a key of <code class="docutils literal notranslate"><span class="pre">handlers</span></code> is a 404. Otherwise the view runs the method <code class="docutils literal notranslate"><span class="pre">handlers</span></code> names, then redirects to the page.</p>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Draws the Requests to review page at <code class="docutils literal notranslate"><span class="pre">review/requests/</span></code>, named <code class="docutils literal notranslate"><span class="pre">onboarding:review-requests</span></code>, and runs each decision. It requires sign-in, and then <code class="docutils literal notranslate"><span class="pre">PortalRoles.is_held_by(user,</span> <span class="pre">PortalRoles.COMMUNITY_MANAGER)</span></code>. The Community menu offers the entry through <code class="docutils literal notranslate"><span class="pre">fairdm.menus.reviews_requests</span></code>, to the same people.</p></li>
+<li><p><strong>Accepts</strong>: A POST of <code class="docutils literal notranslate"><span class="pre">action</span></code> and <code class="docutils literal notranslate"><span class="pre">pk</span></code>. The view runs the method that <code class="docutils literal notranslate"><span class="pre">handlers</span></code> names for the <code class="docutils literal notranslate"><span class="pre">action</span></code>, then redirects to the page.</p></li>
+<li><p><strong>Raises</strong>: A visitor is sent to sign in, and everyone else gets 403 on GET and POST, a superuser in no group included. A <code class="docutils literal notranslate"><span class="pre">pk</span></code> that is not a number or an <code class="docutils literal notranslate"><span class="pre">action</span></code> that is not a key of <code class="docutils literal notranslate"><span class="pre">handlers</span></code> is a 404.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">action</span></code></p></th>
@@ -500,88 +528,182 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>Claim sides are drawn by <code class="docutils literal notranslate"><span class="pre">c-onboarding.claim-side</span></code>, credits by <code class="docutils literal notranslate"><span class="pre">c-onboarding.credit-list</span></code> and each pair in <code class="docutils literal notranslate"><span class="pre">sides[&quot;evidence&quot;]</span></code> by <code class="docutils literal notranslate"><span class="pre">c-onboarding.evidence-alert</span></code>. Requests and answers are drawn by <code class="docutils literal notranslate"><span class="pre">c-onboarding.person-row</span></code>. A request row carries <code class="docutils literal notranslate"><span class="pre">data-evidence=&quot;none&quot;</span></code>, because a request that goes to the community never has an address at the organization’s domains. An answer row shows the objection as “Didn’t take part” (<code class="docutils literal notranslate"><span class="pre">wrong-credit</span></code>), “Took part, wants no name shown” (<code class="docutils literal notranslate"><span class="pre">no-name</span></code>) or “Something else” (<code class="docutils literal notranslate"><span class="pre">other</span></code>). A “this isn’t me” answer offers only <strong>Dealt with</strong>, and an objection offers <strong>Withhold their name</strong> and <strong>Keep as it is</strong>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/review_requests.py</span><a class="headerlink" aria-label="Link to this code: reference/review_requests.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">review_address</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
 
-<span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:review-requests"</span><span class="p">)</span>  <span class="c1"># "/review/requests/"</span>
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:review-requests"</span><span class="p">)</span>  <span class="c1"># "/review/requests/"</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="declineform">
-<h2>DeclineForm<a class="headerlink" aria-label="Link to this heading: DeclineForm" href="#declineform" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">DeclineForm</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.review_forms</span></code> has a hidden <code class="docutils literal notranslate"><span class="pre">pk</span></code> and an optional <code class="docutils literal notranslate"><span class="pre">reason</span></code> (a textarea of two rows, “Why you decline”). The reason is emailed to the claimant, and an empty one sends none. It draws no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag.</p>
+<h2><code class="docutils literal notranslate"><span class="pre">DeclineForm</span></code><a class="headerlink" aria-label="Link to this heading: DeclineForm" href="#declineform" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">DeclineForm</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.review_forms</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Carries a claim’s decline. It draws no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag.</p></li>
+<li><p><strong>Accepts</strong>: A hidden <code class="docutils literal notranslate"><span class="pre">pk</span></code>, and an optional <code class="docutils literal notranslate"><span class="pre">reason</span></code>, a textarea of two rows labelled “Why you decline”. The reason is emailed to the claimant, and an empty one sends none.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/review_requests.py</span><a class="headerlink" aria-label="Link to this code: reference/review_requests.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decline_reason</span><span class="p">(</span><span class="n">claim</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.review_forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclineForm</span>
+
+    <span class="n">form</span> <span class="o">=</span> <span class="n">DeclineForm</span><span class="p">({</span><span class="s2">"pk"</span><span class="p">:</span> <span class="n">claim</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"Different person"</span><span class="p">})</span>
+    <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"reason"</span><span class="p">]</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="reviewing">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.reviewing.html#fairdm.contrib.onboarding.reviewing.Reviewing" title="fairdm.contrib.onboarding.reviewing.Reviewing"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reviewing</span></code></a><a class="headerlink" aria-label="Link to this heading: Reviewing" href="#reviewing" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Reviewing(by)</span></code> takes the community manager who decides and holds them as <code class="docutils literal notranslate"><span class="pre">by</span></code>. Each decision runs in one transaction on a locked row, re-reads its status inside the lock and saves only the decision fields, so two managers deciding at once get one answer. A refusal is raised after the transaction is left, so what a join wrote to the claiming log is kept.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">approve_claim(claim)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Joins the claimed profile to the claimant’s account with <code class="docutils literal notranslate"><span class="pre">join_profile</span></code> and <code class="docutils literal notranslate"><span class="pre">ClaimMethod.ADMIN_MERGE</span></code>, marks the claim approved with who decided and when, and emails the claimant after the commit</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decline_claim(claim,</span> <span class="pre">reason=&quot;&quot;)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Marks the claim declined with who decided, when and the note <code class="docutils literal notranslate"><span class="pre">reason</span></code>, and emails the claimant after the commit with the reason when there is one</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decide_request(request,</span> <span class="pre">approve)</span></code></p></td>
-<td><p>The request</p></td>
-<td><p>Calls <code class="docutils literal notranslate"><span class="pre">Managing(request.organization,</span> <span class="pre">by).approve_request</span></code> or <code class="docutils literal notranslate"><span class="pre">decline_request</span></code> with <code class="docutils literal notranslate"><span class="pre">decider=OrganizationRequest.GoesTo.COMMUNITY</span></code>, so the standing rules of <a class="reference internal" href="managing.html#changing-people"><span class="std std-ref">Managing</span></a> apply</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">withhold(invitation)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>For an <code class="docutils literal notranslate"><span class="pre">OBJECTED</span></code> answer. Withholds the profile’s name with <code class="docutils literal notranslate"><span class="pre">Withholding(profile).withhold(by)</span></code> and records the review, in one transaction</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">keep(invitation)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>For an <code class="docutils literal notranslate"><span class="pre">OBJECTED</span></code> answer. Records the review and changes nothing else</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deal_with(invitation)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>For a <code class="docutils literal notranslate"><span class="pre">NOT_ME</span></code> answer. Records the review and changes nothing else. A wrong credit is removed or moved by the people who manage the record</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">claim_sides(claim)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">claimant</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code>, each from <code class="docutils literal notranslate"><span class="pre">side</span></code>, <code class="docutils literal notranslate"><span class="pre">credits</span></code> from <code class="docutils literal notranslate"><span class="pre">credits_of(profile)</span></code> and <code class="docutils literal notranslate"><span class="pre">evidence</span></code> from <code class="docutils literal notranslate"><span class="pre">evidence</span></code>. A claim whose profile is gone has an empty profile side</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">side(person)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">orcid</span></code> (the iD proved by signing in, or <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">organizations</span></code> (affiliation names, alphabetical) and <code class="docutils literal notranslate"><span class="pre">emails</span></code> (verified addresses, sorted by character)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">evidence(claimant,</span> <span class="pre">profile)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">(email,</span> <span class="pre">organization)</span></code> for each organization the profile is affiliated with or credited at where the claimant has a verified address at its domains, ordered by name</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lock(claim)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code></p></td>
-<td><p>Re-reads the claim under <code class="docutils literal notranslate"><span class="pre">select_for_update</span></code>. Call it inside a transaction</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lock_answer(invitation,</span> <span class="pre">answers)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Invitation</span></code></p></td>
-<td><p>Re-reads the invitation under a lock and refuses it when reviewed or not one of the <code class="docutils literal notranslate"><span class="pre">answers</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">record_review(invitation)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Sets <code class="docutils literal notranslate"><span class="pre">reviewed</span></code> and <code class="docutils literal notranslate"><span class="pre">reviewed_by</span></code>, saving only those</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notify(claim,</span> <span class="pre">reason)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Emails the claimant the outcome. A mail failure in <code class="docutils literal notranslate"><span class="pre">approve_claim</span></code> and <code class="docutils literal notranslate"><span class="pre">decline_claim</span></code> is logged and never undoes the decision</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">decide_request</span><span class="p">(</span><span class="n">organization_request</span><span class="p">,</span> <span class="n">approve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<section id="reviewing-approve-claim">
+<span id="reviewingapprove_claim"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.approve_claim</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.approve_claim" href="#reviewing-approve-claim" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">approve_claim(claim)</span></code></p></li>
+<li><p><strong>What it does</strong>: Joins the claimed profile to the claimant’s account with <code class="docutils literal notranslate"><span class="pre">join_profile</span></code> and <code class="docutils literal notranslate"><span class="pre">ClaimMethod.ADMIN_MERGE</span></code>, marks the claim approved with who decided and when, and emails the claimant after the commit.</p></li>
+<li><p><strong>Accepts</strong>: A pending <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>, as the table below says.</p></li>
+</ul>
+</section>
+<section id="reviewing-decline-claim">
+<span id="reviewingdecline_claim"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.decline_claim</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.decline_claim" href="#reviewing-decline-claim" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">decline_claim(claim,</span> <span class="pre">reason=&quot;&quot;)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">reason</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Marks the claim declined with who decided, when and the note <code class="docutils literal notranslate"><span class="pre">reason</span></code>, and emails the claimant after the commit with the reason when there is one.</p></li>
+<li><p><strong>Accepts</strong>: A pending <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> and the reason to give.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-decide-request">
+<span id="reviewingdecide_request"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.decide_request" href="#reviewing-decide-request" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">decide_request(request,</span> <span class="pre">approve)</span></code></p></li>
+<li><p><strong>What it does</strong>: Calls <code class="docutils literal notranslate"><span class="pre">Managing(request.organization,</span> <span class="pre">by).approve_request</span></code> or <code class="docutils literal notranslate"><span class="pre">decline_request</span></code> with <code class="docutils literal notranslate"><span class="pre">decider=OrganizationRequest.GoesTo.COMMUNITY</span></code>, so the standing rules of <a class="reference internal" href="managing.html#changing-people"><span class="std std-ref">Managing</span></a> apply.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> and <code class="docutils literal notranslate"><span class="pre">True</span></code> to approve or <code class="docutils literal notranslate"><span class="pre">False</span></code> to decline.</p></li>
+<li><p><strong>Returns</strong>: The request.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-withhold">
+<span id="reviewingwithhold"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.withhold</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.withhold" href="#reviewing-withhold" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">withhold(invitation)</span></code></p></li>
+<li><p><strong>What it does</strong>: For an <code class="docutils literal notranslate"><span class="pre">OBJECTED</span></code> answer, withholds the profile’s name with <code class="docutils literal notranslate"><span class="pre">Withholding(profile).withhold(by)</span></code> and records the review, in one transaction.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> answered <code class="docutils literal notranslate"><span class="pre">OBJECTED</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-keep">
+<span id="reviewingkeep"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.keep</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.keep" href="#reviewing-keep" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">keep(invitation)</span></code></p></li>
+<li><p><strong>What it does</strong>: For an <code class="docutils literal notranslate"><span class="pre">OBJECTED</span></code> answer, records the review and changes nothing else.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> answered <code class="docutils literal notranslate"><span class="pre">OBJECTED</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-deal-with">
+<span id="reviewingdeal_with"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.deal_with</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.deal_with" href="#reviewing-deal-with" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">deal_with(invitation)</span></code></p></li>
+<li><p><strong>What it does</strong>: For a <code class="docutils literal notranslate"><span class="pre">NOT_ME</span></code> answer, records the review and changes nothing else. A wrong credit is removed or moved by the people who manage the record.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> answered <code class="docutils literal notranslate"><span class="pre">NOT_ME</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-claim-sides">
+<span id="reviewingclaim_sides"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.claim_sides</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.claim_sides" href="#reviewing-claim-sides" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">claim_sides(claim)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gathers what the page draws for a claim. A claim whose profile is gone has an empty profile side.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code> of <code class="docutils literal notranslate"><span class="pre">claimant</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code>, each from <code class="docutils literal notranslate"><span class="pre">side</span></code>, <code class="docutils literal notranslate"><span class="pre">credits</span></code> from <code class="docutils literal notranslate"><span class="pre">credits_of(profile)</span></code> and <code class="docutils literal notranslate"><span class="pre">evidence</span></code> from <code class="docutils literal notranslate"><span class="pre">evidence</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-side">
+<span id="reviewingside"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.side</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.side" href="#reviewing-side" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">side(person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gathers what is known of one side of a claim.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code> of <code class="docutils literal notranslate"><span class="pre">orcid</span></code> (the iD proved by signing in, or <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">organizations</span></code> (affiliation names, alphabetical) and <code class="docutils literal notranslate"><span class="pre">emails</span></code> (verified addresses, sorted by character).</p></li>
+</ul>
+</section>
+<section id="reviewing-evidence">
+<span id="reviewingevidence"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.evidence</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.evidence" href="#reviewing-evidence" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">evidence(claimant,</span> <span class="pre">profile)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds each organization the profile is affiliated with or credited at where the claimant has a verified address at its domains.</p></li>
+<li><p><strong>Accepts</strong>: The claimant and the claimed profile.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">(email,</span> <span class="pre">organization)</span></code>, ordered by name.</p></li>
+</ul>
+</section>
+<section id="reviewing-lock">
+<span id="reviewinglock"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.lock</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.lock" href="#reviewing-lock" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">lock(claim)</span></code></p></li>
+<li><p><strong>What it does</strong>: Re-reads the claim under <code class="docutils literal notranslate"><span class="pre">select_for_update</span></code>. Call it inside a transaction.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The locked <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-lock-answer">
+<span id="reviewinglock_answer"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.lock_answer</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.lock_answer" href="#reviewing-lock-answer" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">lock_answer(invitation,</span> <span class="pre">answers)</span></code></p></li>
+<li><p><strong>What it does</strong>: Re-reads the invitation under a lock and refuses it when it is reviewed or is not one of the <code class="docutils literal notranslate"><span class="pre">answers</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> and the answers the decision applies to.</p></li>
+<li><p><strong>Returns</strong>: The locked <code class="docutils literal notranslate"><span class="pre">Invitation</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-record-review">
+<span id="reviewingrecord_review"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.record_review</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.record_review" href="#reviewing-record-review" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record_review(invitation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets <code class="docutils literal notranslate"><span class="pre">reviewed</span></code> and <code class="docutils literal notranslate"><span class="pre">reviewed_by</span></code>, saving only those.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">Invitation</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="reviewing-notify">
+<span id="reviewingnotify"></span><h3><code class="docutils literal notranslate"><span class="pre">Reviewing.notify</span></code><a class="headerlink" aria-label="Link to this heading: Reviewing.notify" href="#reviewing-notify" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">notify(claim,</span> <span class="pre">reason)</span></code></p></li>
+<li><p><strong>What it does</strong>: Emails the claimant the outcome. A mail failure in <code class="docutils literal notranslate"><span class="pre">approve_claim</span></code> and <code class="docutils literal notranslate"><span class="pre">decline_claim</span></code> is logged and never undoes the decision.</p></li>
+<li><p><strong>Accepts</strong>: A decided <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> and the reason, which may be empty.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/review_requests.py</span><a class="headerlink" aria-label="Link to this code: reference/review_requests.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decide_request</span><span class="p">(</span><span class="n">manager</span><span class="p">,</span> <span class="n">organization_request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.reviewing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reviewing</span>
+
+    <span class="k">return</span> <span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">decide_request</span><span class="p">(</span><span class="n">organization_request</span><span class="p">,</span> <span class="n">approve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
-<section id="refusals">
-<h3>Refusals<a class="headerlink" aria-label="Link to this heading: Refusals" href="#refusals" title="Link to this heading">¶</a></h3>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.reviewing.html#fairdm.contrib.onboarding.reviewing.ReviewRefused" title="fairdm.contrib.onboarding.reviewing.ReviewRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRefused</span></code></a> is a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> whose message is the sentence the person reads.</p>
+</div>
+</section>
+</section>
+<section id="reviewrefused">
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.reviewing.html#fairdm.contrib.onboarding.reviewing.ReviewRefused" title="fairdm.contrib.onboarding.reviewing.ReviewRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRefused</span></code></a><a class="headerlink" aria-label="Link to this heading: ReviewRefused" href="#reviewrefused" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ReviewRefused</span></code> is a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> whose message is the sentence the person reads.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Method</p></th>
@@ -625,31 +747,61 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-</section>
+<p>The example returns the refusal’s sentence, so a manager who decides their own claim reads the second message.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/review_requests.py</span><a class="headerlink" aria-label="Link to this code: reference/review_requests.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decide_waiting_claim</span><span class="p">(</span><span class="n">manager</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProfileClaim</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.reviewing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reviewing</span><span class="p">,</span> <span class="n">ReviewRefused</span>
+
+    <span class="p">[</span><span class="n">claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">ProfileClaim</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">waiting</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">approve_claim</span><span class="p">(</span><span class="n">claim</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ReviewRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="withholding">
-<h2>Withholding<a class="headerlink" aria-label="Link to this heading: Withholding" href="#withholding" title="Link to this heading">¶</a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">Withholding</span></code><a class="headerlink" aria-label="Link to this heading: Withholding" href="#withholding" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Withholding(person)</span></code> moves a profile’s name and personal details into a <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code> and leaves the profile with the placeholder name <code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code>, “Name withheld”. The profile keeps its row, credits, email and affiliations. Every reader of the name gives the placeholder, because the name is gone from the row. <code class="docutils literal notranslate"><span class="pre">join_profile</span></code> and <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> refuse a withheld profile, and <code class="docutils literal notranslate"><span class="pre">find_duplicate_candidates</span></code> leaves it out. The model is in <a class="reference internal" href="withheld-profile.html"><span class="std std-doc">WithheldProfile</span></a>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">withhold(by)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code></p></td>
-<td><p>In one transaction on the locked person, stores <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code>, <code class="docutils literal notranslate"><span class="pre">links</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code> (the file name, the file stays on disk), <code class="docutils literal notranslate"><span class="pre">synced_data</span></code> and the identifiers as <code class="docutils literal notranslate"><span class="pre">details</span></code>, deletes the identifiers and clears the fields on the person. <code class="docutils literal notranslate"><span class="pre">by</span></code> is the person who decides</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code></p></td>
-<td><p>Gives the details back and deletes the <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>. No review page offers it</p></td>
-</tr>
-</tbody>
-</table>
+<section id="withholding-withhold">
+<span id="withholdingwithhold"></span><h3><code class="docutils literal notranslate"><span class="pre">Withholding.withhold</span></code><a class="headerlink" aria-label="Link to this heading: Withholding.withhold" href="#withholding-withhold" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">withhold(by)</span></code></p></li>
+<li><p><strong>What it does</strong>: In one transaction on the locked person, stores <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code>, <code class="docutils literal notranslate"><span class="pre">links</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code> (the file name, the file stays on disk), <code class="docutils literal notranslate"><span class="pre">synced_data</span></code> and the identifiers as <code class="docutils literal notranslate"><span class="pre">details</span></code>, deletes the identifiers and clears the fields on the person.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">by</span></code>, the person who decides.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code>.</p></li>
+</ul>
+</section>
+<section id="withholding-restore">
+<span id="withholdingrestore"></span><h3><code class="docutils literal notranslate"><span class="pre">Withholding.restore</span></code><a class="headerlink" aria-label="Link to this heading: Withholding.restore" href="#withholding-restore" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the details back and deletes the <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>. No review page offers it.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/review_requests.py</span><a class="headerlink" aria-label="Link to this code: reference/review_requests.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">withhold_and_restore</span><span class="p">(</span><span class="n">ghost</span><span class="p">,</span> <span class="n">manager</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">Withholding</span>
+
+    <span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
+</pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code> is an <code class="docutils literal notranslate"><span class="pre">Exception</span></code> whose message is the sentence the person reads:</p>
+</div>
+</section>
+</section>
+<section id="withholdingrefused">
+<h2><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code><a class="headerlink" aria-label="Link to this heading: WithholdingRefused" href="#withholdingrefused" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code> is an <code class="docutils literal notranslate"><span class="pre">Exception</span></code> whose message is the sentence the person reads.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Method</p></th>
@@ -677,12 +829,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">Withholding</span>
-
-<span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span>
-<span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
-</pre></div>
-</div>
 </section>
 <section id="administration">
 <h2>Administration<a class="headerlink" aria-label="Link to this heading: Administration" href="#administration" title="Link to this heading">¶</a></h2>
@@ -690,7 +836,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="development-data">
 <h2>Development data<a class="headerlink" aria-label="Link to this heading: Development data" href="#development-data" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">seed_review_requests</span></code> fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development with a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code> fills the page with one claim that shows evidence, one that does not, a request to manage an organization nobody manages and two answers to an invitation, one of each kind. It refuses outside development with a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker compose exec django python manage.py seed_review_requests</span>
+</pre></div>
+</div>
 </section>
 </section>
 
@@ -715,12 +864,30 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#reviewrequestsview"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRequestsView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#declineform">DeclineForm</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declineform"><code class="docutils literal notranslate"><span class="pre">DeclineForm</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reviewing"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reviewing</span></code></a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#refusals">Refusals</a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-approve-claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.approve_claim</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-decline-claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.decline_claim</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-decide-request"><code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-withhold"><code class="docutils literal notranslate"><span class="pre">Reviewing.withhold</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-keep"><code class="docutils literal notranslate"><span class="pre">Reviewing.keep</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-deal-with"><code class="docutils literal notranslate"><span class="pre">Reviewing.deal_with</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-claim-sides"><code class="docutils literal notranslate"><span class="pre">Reviewing.claim_sides</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-side"><code class="docutils literal notranslate"><span class="pre">Reviewing.side</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-evidence"><code class="docutils literal notranslate"><span class="pre">Reviewing.evidence</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-lock"><code class="docutils literal notranslate"><span class="pre">Reviewing.lock</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-lock-answer"><code class="docutils literal notranslate"><span class="pre">Reviewing.lock_answer</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-record-review"><code class="docutils literal notranslate"><span class="pre">Reviewing.record_review</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewing-notify"><code class="docutils literal notranslate"><span class="pre">Reviewing.notify</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#withholding">Withholding</a></li>
+<li><a class="daisy-toc-link reference internal" href="#reviewrefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReviewRefused</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholding"><code class="docutils literal notranslate"><span class="pre">Withholding</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#withholding-withhold"><code class="docutils literal notranslate"><span class="pre">Withholding.withhold</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholding-restore"><code class="docutils literal notranslate"><span class="pre">Withholding.restore</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#withholdingrefused"><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#administration">Administration</a></li>
 <li><a class="daisy-toc-link reference internal" href="#development-data">Development data</a></li>
 </ul>

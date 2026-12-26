@@ -403,8 +403,22 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
 <li><a class="daisy-toc-link reference internal" href="#membership-types">Membership types</a></li>
-<li><a class="daisy-toc-link reference internal" href="#members">Members</a></li>
-<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a></li>
+<li><a class="daisy-toc-link reference internal" href="#members">Members</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#start-display"><code class="docutils literal notranslate"><span class="pre">start_display</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#end-display"><code class="docutils literal notranslate"><span class="pre">end_display</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#save"><code class="docutils literal notranslate"><span class="pre">save()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#str"><code class="docutils literal notranslate"><span class="pre">__str__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#primary"><code class="docutils literal notranslate"><span class="pre">primary()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#current"><code class="docutils literal notranslate"><span class="pre">current()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#past"><code class="docutils literal notranslate"><span class="pre">past()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#owners"><code class="docutils literal notranslate"><span class="pre">owners()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#managers"><code class="docutils literal notranslate"><span class="pre">managers()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
@@ -412,17 +426,23 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="affiliation">
 <h1>Affiliation<a class="headerlink" aria-label="Link to this heading: Affiliation" href="#affiliation" title="Link to this heading">¶</a></h1>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation" title="fairdm.contrib.contributors.models.Affiliation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Affiliation</span></code></a> joins one person to one organization. Its type says how far the organization has verified the person and what the person may do there, and its dates say when.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span><span class="p">,</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
+<p>The rows are what <code class="docutils literal notranslate"><span class="pre">Organization.members</span></code>, <code class="docutils literal notranslate"><span class="pre">Person.primary_organization</span></code> and the <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> permission read. Joining and leaving are done by the <a class="reference internal" href="affiliating.html"><span class="std std-doc">affiliating service</span></a>, and the guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches when each state applies. <code class="docutils literal notranslate"><span class="pre">OrganizationMember</span></code> is another name for the same class.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
-<span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">person</span><span class="o">=</span><span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">),</span>
-    <span class="n">organization</span><span class="o">=</span><span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">),</span>
-    <span class="nb">type</span><span class="o">=</span><span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">MEMBER</span><span class="p">,</span>
-    <span class="n">is_primary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
+    <span class="k">return</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span>
+        <span class="n">organization</span><span class="o">=</span><span class="n">survey</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">MEMBER</span><span class="p">,</span>
+        <span class="n">is_primary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
-<p>The rows are what <code class="docutils literal notranslate"><span class="pre">Organization.members</span></code>, <code class="docutils literal notranslate"><span class="pre">Person.primary_organization</span></code> and the <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> permission read. Joining and leaving are done by the <a class="reference internal" href="affiliating.html"><span class="std std-doc">affiliating service</span></a>, and the guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches when each state applies. <code class="docutils literal notranslate"><span class="pre">OrganizationMember</span></code> is another name for the same class.</p>
+</div>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -510,12 +530,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The model also carries <code class="docutils literal notranslate"><span class="pre">tracker</span></code>, a <code class="docutils literal notranslate"><span class="pre">FieldTracker</span></code> that records which fields changed since the row was loaded.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fields</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
-<span class="n">affiliation</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">person__name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">affiliation</span><span class="o">.</span><span class="n">type</span>  <span class="c1"># 1</span>
-<span class="n">affiliation</span><span class="o">.</span><span class="n">is_primary</span>  <span class="c1"># True</span>
+    <span class="n">affiliation</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">affiliation</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">affiliation</span><span class="o">.</span><span class="n">is_primary</span>  <span class="c1"># 1, True</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="membership-types">
@@ -553,97 +578,192 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+<p>The rights each type confers are in <a class="reference internal" href="organization.html#management-of-an-organization"><span class="std std-ref">Organization</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">membership_types</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
-<span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">type__gte</span><span class="o">=</span><span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">MEMBER</span><span class="p">)</span>  <span class="c1"># verified</span>
-<span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">OWNER</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># "Owner"</span>
+    <span class="n">verified</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">type__gte</span><span class="o">=</span><span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">MEMBER</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">verified</span><span class="p">,</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">OWNER</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># "Owner"</span>
+
+
 </pre></div>
 </div>
-<p>The rights each type confers are in <a class="reference internal" href="organization.html#management-of-an-organization"><span class="std std-ref">Organization</span></a>.</p>
+</div>
 </section>
 <section id="members">
 <h2>Members<a class="headerlink" aria-label="Link to this heading: Members" href="#members" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_display</span></code></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The start as precisely as it was recorded, such as <code class="docutils literal notranslate"><span class="pre">2015</span></code>, or an empty string</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">end_display</span></code></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The end in the same way, such as <code class="docutils literal notranslate"><span class="pre">May</span> <span class="pre">2019</span></code>, or an empty string</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Refuses a second affiliation of the same person and organization with the message <em>person</em> is already a member of <em>organization</em>., keyed to <code class="docutils literal notranslate"><span class="pre">organization</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">save()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>When <code class="docutils literal notranslate"><span class="pre">is_primary</span></code> is set, demotes the person’s other primary affiliation and saves in one transaction</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__str__()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The person and the organization joined by <code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+<p>The model has two date properties and three methods.</p>
+<section id="start-display">
+<span id="start_display"></span><h3><code class="docutils literal notranslate"><span class="pre">start_display</span></code><a class="headerlink" aria-label="Link to this heading: start_display" href="#start-display" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A property, <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Writes the start as precisely as it was recorded, such as <code class="docutils literal notranslate"><span class="pre">2015</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The text, or an empty string.</p></li>
+</ul>
+</section>
+<section id="end-display">
+<span id="end_display"></span><h3><code class="docutils literal notranslate"><span class="pre">end_display</span></code><a class="headerlink" aria-label="Link to this heading: end_display" href="#end-display" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A property, <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Writes the end in the same way, such as <code class="docutils literal notranslate"><span class="pre">May</span> <span class="pre">2019</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The text, or an empty string.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">display_dates</span><span class="p">(</span><span class="n">grace</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
-<span class="n">past</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">person__name</span><span class="o">=</span><span class="s2">"Grace Hopper"</span><span class="p">,</span> <span class="n">end_date__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">past</span><span class="o">.</span><span class="n">start_display</span>  <span class="c1"># "2015"</span>
-<span class="n">past</span><span class="o">.</span><span class="n">end_display</span>  <span class="c1"># "May 2019"</span>
+    <span class="n">past</span> <span class="o">=</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">grace</span><span class="p">,</span> <span class="n">end_date__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">past</span><span class="o">.</span><span class="n">start_display</span><span class="p">,</span> <span class="n">past</span><span class="o">.</span><span class="n">end_display</span>  <span class="c1"># "2015", "May 2019"</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
+<section id="clean">
+<h3><code class="docutils literal notranslate"><span class="pre">clean()</span></code><a class="headerlink" aria-label="Link to this heading: clean()" href="#clean" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses a second affiliation of the same person and organization with the message <em>person</em> is already a member of <em>organization</em>., keyed to <code class="docutils literal notranslate"><span class="pre">organization</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="n">affiliation</span><span class="p">):</span>
+    <span class="n">affiliation</span><span class="o">.</span><span class="n">full_clean</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="save">
+<h3><code class="docutils literal notranslate"><span class="pre">save()</span></code><a class="headerlink" aria-label="Link to this heading: save()" href="#save" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">save()</span></code></p></li>
+<li><p><strong>What it does</strong>: When <code class="docutils literal notranslate"><span class="pre">is_primary</span></code> is set, demotes the person’s other primary affiliation and saves in one transaction.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">affiliation</span><span class="p">):</span>
+    <span class="n">affiliation</span><span class="o">.</span><span class="n">is_primary</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">affiliation</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="str">
+<span id="__str__"></span><h3><code class="docutils literal notranslate"><span class="pre">__str__()</span></code><a class="headerlink" aria-label="Link to this heading: __str__()" href="#str" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">__str__()</span></code></p></li>
+<li><p><strong>What it does</strong>: Joins the person and the organization with <code class="docutils literal notranslate"><span class="pre">-</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="n">affiliation</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>  <span class="c1"># "Ada Byron - Geological Survey"</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="manager-and-queryset">
 <h2>Manager and queryset<a class="headerlink" aria-label="Link to this heading: Manager and queryset" href="#manager-and-queryset" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Affiliation.objects</span></code> is an <code class="docutils literal notranslate"><span class="pre">AffiliationManager</span></code> built from <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.managers.html#fairdm.contrib.contributors.managers.AffiliationQuerySet" title="fairdm.contrib.contributors.managers.AffiliationQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationQuerySet</span></code></a>, so every method is available on the manager and on any queryset.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">primary()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Affiliation</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The affiliation marked primary. It returns one row, so it cannot be chained</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">current()</span></code></p></td>
-<td><p>Queryset</p></td>
-<td><p>Affiliations with no <code class="docutils literal notranslate"><span class="pre">end_date</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">past()</span></code></p></td>
-<td><p>Queryset</p></td>
-<td><p>Affiliations with an <code class="docutils literal notranslate"><span class="pre">end_date</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">owners()</span></code></p></td>
-<td><p>Queryset</p></td>
-<td><p>Current affiliations of type <code class="docutils literal notranslate"><span class="pre">OWNER</span></code>. An ended owner affiliation confers no ownership</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">managers()</span></code></p></td>
-<td><p>Queryset</p></td>
-<td><p>Current affiliations of type <code class="docutils literal notranslate"><span class="pre">OWNER</span></code> or <code class="docutils literal notranslate"><span class="pre">ADMIN</span></code>. A caller that asks who could vouch for a person leaves that person out</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span><span class="p">,</span> <span class="n">Organization</span>
+<section id="primary">
+<h3><code class="docutils literal notranslate"><span class="pre">primary()</span></code><a class="headerlink" aria-label="Link to this heading: primary()" href="#primary" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">primary()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the affiliation marked primary. It returns one row, so it cannot be chained.</p></li>
+<li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">primary</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">owners</span><span class="p">()</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">managers</span><span class="p">()</span>
-<span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">person__name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span><span class="o">.</span><span class="n">primary</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">primary</span><span class="p">()</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
+<section id="current">
+<h3><code class="docutils literal notranslate"><span class="pre">current()</span></code><a class="headerlink" aria-label="Link to this heading: current()" href="#current" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">current()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps the affiliations with no <code class="docutils literal notranslate"><span class="pre">end_date</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">current</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">survey</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="past">
+<h3><code class="docutils literal notranslate"><span class="pre">past()</span></code><a class="headerlink" aria-label="Link to this heading: past()" href="#past" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">past()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps the affiliations with an <code class="docutils literal notranslate"><span class="pre">end_date</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">past</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">survey</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">past</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="owners">
+<h3><code class="docutils literal notranslate"><span class="pre">owners()</span></code><a class="headerlink" aria-label="Link to this heading: owners()" href="#owners" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">owners()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps the current affiliations of type <code class="docutils literal notranslate"><span class="pre">OWNER</span></code>. An ended owner affiliation confers no ownership.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">owners</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">survey</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">owners</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="managers">
+<h3><code class="docutils literal notranslate"><span class="pre">managers()</span></code><a class="headerlink" aria-label="Link to this heading: managers()" href="#managers" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">managers()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps the current affiliations of type <code class="docutils literal notranslate"><span class="pre">OWNER</span></code> or <code class="docutils literal notranslate"><span class="pre">ADMIN</span></code>. A caller that asks who could vouch for a person leaves that person out.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">reference/affiliation.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliation.py" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">managers</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">survey</span><span class="o">.</span><span class="n">affiliations</span><span class="o">.</span><span class="n">managers</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 </section>
 
@@ -669,8 +789,22 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
 <li><a class="daisy-toc-link reference internal" href="#membership-types">Membership types</a></li>
-<li><a class="daisy-toc-link reference internal" href="#members">Members</a></li>
-<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a></li>
+<li><a class="daisy-toc-link reference internal" href="#members">Members</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#start-display"><code class="docutils literal notranslate"><span class="pre">start_display</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#end-display"><code class="docutils literal notranslate"><span class="pre">end_display</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#save"><code class="docutils literal notranslate"><span class="pre">save()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#str"><code class="docutils literal notranslate"><span class="pre">__str__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#primary"><code class="docutils literal notranslate"><span class="pre">primary()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#current"><code class="docutils literal notranslate"><span class="pre">current()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#past"><code class="docutils literal notranslate"><span class="pre">past()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#owners"><code class="docutils literal notranslate"><span class="pre">owners()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#managers"><code class="docutils literal notranslate"><span class="pre">managers()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

@@ -274,9 +274,13 @@ python<span class="w"> </span>manage.py<span class="w"> </span>sync_vocabularies
 </div>
 <p>Steps run in the order of their file names, so a number at the front of each name sets the order.</p>
 </li>
-<li><p>Copy the folder into the image. Add this line to the portal’s Dockerfile, after the <code class="docutils literal notranslate"><span class="pre">COPY</span></code> that puts the code in <code class="docutils literal notranslate"><span class="pre">/app</span></code>:</p>
-<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">COPY</span><span class="w"> </span>--chmod<span class="o">=</span><span class="m">755</span><span class="w"> </span>docker-entrypoint.d/<span class="w"> </span>/docker-entrypoint.d/
-</pre></div>
+<li><p>Copy the folder into the image. Add the last of these lines to the portal’s Dockerfile, after the <code class="docutils literal notranslate"><span class="pre">COPY</span></code> that puts the code in <code class="docutils literal notranslate"><span class="pre">/app</span></code>:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Dockerfile</span><a class="headerlink" aria-label="Link to this code: Dockerfile" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>fairdm:fairdm<span class="w"> </span>.<span class="w"> </span>/app
+<span class="hll"><span class="k">COPY</span><span class="w"> </span>--chmod<span class="o">=</span><span class="m">755</span><span class="w"> </span>docker-entrypoint.d/<span class="w"> </span>/docker-entrypoint.d/
+</span></pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">--chmod=755</span></code> makes each file executable.</p>
 </li>

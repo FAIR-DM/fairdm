@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/records-export.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Every table that lists the samples or measurements of one registered type answers?export=&lt;format&gt; with its rows as a file, and draws an Export menu that links to it. The entries below give th..." />
-<meta name="description" content="Every table that lists the samples or measurements of one registered type answers?export=&lt;format&gt; with its rows as a file, and draws an Export menu that links to it. The entries below give th..." />
+<meta property="og:description" content="A table of the samples or measurements of one registered type answers?export=&lt;format&gt; with its rows as a file, and draws an Export menu that links to it. The columns of a file come from the t..." />
+<meta name="description" content="A table of the samples or measurements of one registered type answers?export=&lt;format&gt; with its rows as a file, and draws an Export menu that links to it. The columns of a file come from the t..." />
 
     <title>Records export &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,10 +401,27 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a></li>
-<li><a class="daisy-toc-link reference internal" href="#tableexport">TableExport</a></li>
+<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#format-for"><code class="xref py py-func docutils literal notranslate"><span class="pre">format_for()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#tableexport"><code class="xref py py-class docutils literal notranslate"><span class="pre">TableExport</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#rows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#response"><code class="xref py py-meth docutils literal notranslate"><span class="pre">response()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#workbook"><code class="xref py py-meth docutils literal notranslate"><span class="pre">workbook()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#sheet-title"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sheet_title()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-file-holds">What a file holds</a></li>
-<li><a class="daisy-toc-link reference internal" href="#recordexportmixin">RecordExportMixin</a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordexportmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordExportMixin</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_definition()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-queryset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-stem"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_stem()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-menu"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_menu()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-context-data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#the-menu">The menu</a></li>
 </ul>
 </nav>
@@ -412,17 +429,31 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="records-export">
 <h1>Records export<a class="headerlink" aria-label="Link to this heading: Records export" href="#records-export" title="Link to this heading">¶</a></h1>
-<p>Every table that lists the samples or measurements of one registered type answers <code class="docutils literal notranslate"><span class="pre">?export=&lt;format&gt;</span></code> with its rows as a file, and draws an Export menu that links to it.</p>
-<p>The entries below give the formats, what a file holds, which rows it carries and how a portal’s own table gets the menu. The columns of a file come from the type’s <a class="reference internal" href="table-schema.html"><span class="std std-doc">table schema</span></a>, and an exported file imports back into the same records.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.import_export.exports</span><span class="w"> </span><span class="kn">import</span> <span class="n">TableExport</span><span class="p">,</span> <span class="n">format_for</span>
+<p>A table of the samples or measurements of one registered type answers <code class="docutils literal notranslate"><span class="pre">?export=&lt;format&gt;</span></code> with its rows as a file, and draws an Export menu that links to it.</p>
+<p>The columns of a file come from the type’s <a class="reference internal" href="table-schema.html"><span class="std std-doc">table schema</span></a>, and an exported file imports back into the same records. A portal’s own table gets the menu by building on the mixin below.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/records_export.py</span><a class="headerlink" aria-label="Link to this code: reference/records_export.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">export_cores</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">cores</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Write the rows of a table in CSV and name the format's extension."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.import_export.exports</span><span class="w"> </span><span class="kn">import</span> <span class="n">TableExport</span><span class="p">,</span> <span class="n">format_for</span>
 
-<span class="n">format_for</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">)</span><span class="o">.</span><span class="n">extension</span>  <span class="c1"># "csv"</span>
-<span class="n">TableExport</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="o">.</span><span class="n">response</span><span class="p">(</span><span class="n">queryset</span><span class="p">,</span> <span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"Core 14 samples"</span><span class="p">)</span>
+    <span class="n">extension</span> <span class="o">=</span> <span class="n">format_for</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">)</span><span class="o">.</span><span class="n">extension</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">TableExport</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="o">.</span><span class="n">response</span><span class="p">(</span><span class="n">cores</span><span class="p">,</span> <span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"Core 14 samples"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">extension</span><span class="p">,</span> <span class="n">response</span>
 </pre></div>
+</div>
 </div>
 <section id="formats">
 <h2>Formats<a class="headerlink" aria-label="Link to this heading: Formats" href="#formats" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.exports</span></code> lists the formats in the order the menu shows them, each an <a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.ExportFormat" title="fairdm.contrib.import_export.exports.ExportFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExportFormat</span></code></a> of <code class="docutils literal notranslate"><span class="pre">key</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">hint</span></code>, <code class="docutils literal notranslate"><span class="pre">content_type</span></code> and <code class="docutils literal notranslate"><span class="pre">extension</span></code>. <a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.format_for" title="fairdm.contrib.import_export.exports.format_for"><code class="xref py py-func docutils literal notranslate"><span class="pre">format_for()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(key)</span></code> returns the format with a key, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.exports</span></code> lists the formats in the order the menu shows them, each an <a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.ExportFormat" title="fairdm.contrib.import_export.exports.ExportFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExportFormat</span></code></a> of <code class="docutils literal notranslate"><span class="pre">key</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">hint</span></code>, <code class="docutils literal notranslate"><span class="pre">content_type</span></code> and <code class="docutils literal notranslate"><span class="pre">extension</span></code>.</p>
+<section id="format-for">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.format_for" title="fairdm.contrib.import_export.exports.format_for"><code class="xref py py-func docutils literal notranslate"><span class="pre">format_for()</span></code></a><a class="headerlink" aria-label="Link to this heading: format_for()" href="#format-for" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">format_for(key)</span></code></p></li>
+<li><p><strong>Accepts</strong>: A format’s key.</p></li>
+<li><p><strong>Returns</strong>: The format with that key, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<p>These are the formats.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -462,34 +493,49 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>An Excel file holds the rows on its first sheet, the column guide on its second and the allowed values of each column that has a fixed list on its third. Each sheet is named by <code class="docutils literal notranslate"><span class="pre">sheet_title</span></code>: the type’s plural name, then <code class="docutils literal notranslate"><span class="pre">Column</span> <span class="pre">guide</span></code> and <code class="docutils literal notranslate"><span class="pre">Allowed</span> <span class="pre">values</span></code>, in the active language. A name loses <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span> <span class="pre">:</span> <span class="pre">*</span> <span class="pre">?</span> <span class="pre">/</span> <span class="pre">\</span></code>, is cut to <code class="docutils literal notranslate"><span class="pre">SHEET_NAME_LIMIT</span></code> (31) characters, and gets <code class="docutils literal notranslate"> <span class="pre">(2)</span></code> and so on when another sheet has it. Every heading carries a note of the column’s label, kind and unit, how to write it, whether a new record needs it and whether an import ignores it. A required heading is shaded one colour, an export-only heading another. Every string is stored as text, so a name that starts with <code class="docutils literal notranslate"><span class="pre">=</span></code> is never run as a formula, and control characters a spreadsheet cannot hold are left out.</p>
 </section>
+</section>
 <section id="tableexport">
-<h2>TableExport<a class="headerlink" aria-label="Link to this heading: TableExport" href="#tableexport" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.TableExport" title="fairdm.contrib.import_export.exports.TableExport"><code class="xref py py-class docutils literal notranslate"><span class="pre">TableExport</span></code></a> <code class="docutils literal notranslate"><span class="pre">(schema)</span></code> writes the rows of one type in any format. It keeps the <code class="docutils literal notranslate"><span class="pre">schema</span></code> that decides the columns.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rows(queryset)</span></code></p></td>
-<td><p>Yields a list of cells for each record, one per column, read in chunks of 500. A measurement’s <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">sample_name</span></code> cells are empty unless its <code class="docutils literal notranslate"><span class="pre">sample_open</span></code> annotation is true</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">response(queryset,</span> <span class="pre">key,</span> <span class="pre">filename_stem)</span></code></p></td>
-<td><p>An <code class="docutils literal notranslate"><span class="pre">HttpResponse</span></code> of the rows in the format with <code class="docutils literal notranslate"><span class="pre">key</span></code>, in primary-key order, as an attachment named from the slugified stem and the format’s extension. Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for an unknown key</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">workbook(rows=())</span></code></p></td>
-<td><p>The bytes of an Excel workbook. With no rows it is the same workbook with no data, which the import’s template download uses</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sheet_title(name,</span> <span class="pre">taken)</span></code></p></td>
-<td><p>A sheet name Excel accepts that no sheet in <code class="docutils literal notranslate"><span class="pre">taken</span></code> has</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_text</span></code>, <code class="docutils literal notranslate"><span class="pre">write_data</span></code>, <code class="docutils literal notranslate"><span class="pre">note_for</span></code>, <code class="docutils literal notranslate"><span class="pre">write_allowed</span></code>, <code class="docutils literal notranslate"><span class="pre">write_guide</span></code></p></td>
-<td><p>Write one part of the workbook</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.TableExport" title="fairdm.contrib.import_export.exports.TableExport"><code class="xref py py-class docutils literal notranslate"><span class="pre">TableExport</span></code></a><a class="headerlink" aria-label="Link to this heading: TableExport" href="#tableexport" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">TableExport(schema)</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the rows of one type in any format. It keeps the <code class="docutils literal notranslate"><span class="pre">schema</span></code> that decides the columns.</p></li>
+<li><p><strong>Accepts</strong>: The type’s table schema.</p></li>
+</ul>
+<p>A <code class="docutils literal notranslate"><span class="pre">TableExport</span></code> has these methods.</p>
+<section id="rows">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.TableExport.rows" title="fairdm.contrib.import_export.exports.TableExport.rows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rows()</span></code></a><a class="headerlink" aria-label="Link to this heading: rows()" href="#rows" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">rows(queryset)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the records in chunks of 500. A measurement’s <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">sample_name</span></code> cells are empty unless its <code class="docutils literal notranslate"><span class="pre">sample_open</span></code> annotation is true.</p></li>
+<li><p><strong>Returns</strong>: Yields a list of cells for each record, one per column.</p></li>
+</ul>
+</section>
+<section id="response">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.TableExport.response" title="fairdm.contrib.import_export.exports.TableExport.response"><code class="xref py py-meth docutils literal notranslate"><span class="pre">response()</span></code></a><a class="headerlink" aria-label="Link to this heading: response()" href="#response" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">response(queryset,</span> <span class="pre">key,</span> <span class="pre">filename_stem)</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the rows in primary-key order as an attachment named from the slugified stem and the format’s extension.</p></li>
+<li><p><strong>Accepts</strong>: A queryset, a format key and the stem of the file’s name.</p></li>
+<li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">HttpResponse</span></code> of the rows in the format with <code class="docutils literal notranslate"><span class="pre">key</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for an unknown key.</p></li>
+</ul>
+</section>
+<section id="workbook">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.TableExport.workbook" title="fairdm.contrib.import_export.exports.TableExport.workbook"><code class="xref py py-meth docutils literal notranslate"><span class="pre">workbook()</span></code></a><a class="headerlink" aria-label="Link to this heading: workbook()" href="#workbook" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">workbook(rows=())</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes an Excel workbook. With no rows it is the same workbook with no data, which the import’s template download uses.</p></li>
+<li><p><strong>Returns</strong>: The bytes of the workbook.</p></li>
+</ul>
+</section>
+<section id="sheet-title">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.exports.html#fairdm.contrib.import_export.exports.TableExport.sheet_title" title="fairdm.contrib.import_export.exports.TableExport.sheet_title"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sheet_title()</span></code></a><a class="headerlink" aria-label="Link to this heading: sheet_title()" href="#sheet-title" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">sheet_title(name,</span> <span class="pre">taken)</span></code></p></li>
+<li><p><strong>Returns</strong>: A sheet name Excel accepts that no sheet in <code class="docutils literal notranslate"><span class="pre">taken</span></code> has.</p></li>
+</ul>
+<p>The methods <code class="docutils literal notranslate"><span class="pre">write_text</span></code>, <code class="docutils literal notranslate"><span class="pre">write_data</span></code>, <code class="docutils literal notranslate"><span class="pre">note_for</span></code>, <code class="docutils literal notranslate"><span class="pre">write_allowed</span></code> and <code class="docutils literal notranslate"><span class="pre">write_guide</span></code> write one part of the workbook each.</p>
+<p>The module holds these constants.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Constant</p></th>
@@ -519,41 +565,61 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+</section>
 <section id="what-a-file-holds">
 <h2>What a file holds<a class="headerlink" aria-label="Link to this heading: What a file holds" href="#what-a-file-holds" title="Link to this heading">¶</a></h2>
 <p>The headings are the type’s file columns in their order, with the portal ID first. A cell is written by the widget an import reads the column with. Rows are in primary-key order whatever order the table is sorted in, so two downloads of the same data compare line by line. A measurement file has a <code class="docutils literal notranslate"><span class="pre">sample</span></code> and a <code class="docutils literal notranslate"><span class="pre">sample_name</span></code> column, both empty for a measurement whose sample the viewer may not open.</p>
 </section>
 <section id="recordexportmixin">
-<h2>RecordExportMixin<a class="headerlink" aria-label="Link to this heading: RecordExportMixin" href="#recordexportmixin" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin" title="fairdm.contrib.import_export.mixins.RecordExportMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordExportMixin</span></code></a> is the first base of <code class="docutils literal notranslate"><span class="pre">DataTableView</span></code>, so a records table built on it needs no configuration. A request without <code class="docutils literal notranslate"><span class="pre">export</span></code> is left to the view.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get(request,</span> <span class="pre">*args,</span> <span class="pre">**kwargs)</span></code></p></td>
-<td><p>The file when the request has <code class="docutils literal notranslate"><span class="pre">export</span></code>, else the page. Raises <code class="docutils literal notranslate"><span class="pre">Http404</span></code> when the table lists no type or the format is not in <code class="docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code>, and sends no file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">export_definition()</span></code></p></td>
-<td><p>The import definition of the listed type, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the view lists no type or the type has no definition of its own</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export_queryset(definition=None)</span></code></p></td>
-<td><p>The records of the file, in primary-key order. A measurement is annotated with <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>, whether its sample is open to the viewer, and the cells’ relations load with the rows</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">export_stem()</span></code></p></td>
-<td><p>The words the file’s name is made from: the record whose tab it is, the type’s plural name and today’s date</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export_menu(context)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> when the table lists no type or no rows, else a dict of <code class="docutils literal notranslate"><span class="pre">filtered</span></code>, <code class="docutils literal notranslate"><span class="pre">shown</span></code>, <code class="docutils literal notranslate"><span class="pre">type_name</span></code> and <code class="docutils literal notranslate"><span class="pre">formats</span></code>, each format with <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">hint</span></code>, <code class="docutils literal notranslate"><span class="pre">shown_url</span></code> and <code class="docutils literal notranslate"><span class="pre">all_url</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_context_data(**kwargs)</span></code></p></td>
-<td><p>The context with <code class="docutils literal notranslate"><span class="pre">export_menu</span></code> added</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin" title="fairdm.contrib.import_export.mixins.RecordExportMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordExportMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordExportMixin" href="#recordexportmixin" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Is the first base of <code class="docutils literal notranslate"><span class="pre">DataTableView</span></code>, so a records table built on it needs no configuration. A request without <code class="docutils literal notranslate"><span class="pre">export</span></code> is left to the view.</p></li>
+</ul>
+<p>The mixin has these methods.</p>
+<section id="get">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin.get" title="fairdm.contrib.import_export.mixins.RecordExportMixin.get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get()</span></code></a><a class="headerlink" aria-label="Link to this heading: get()" href="#get" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get(request,</span> <span class="pre">*args,</span> <span class="pre">**kwargs)</span></code></p></li>
+<li><p><strong>Returns</strong>: The file when the request has <code class="docutils literal notranslate"><span class="pre">export</span></code>, else the page.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">Http404</span></code> when the table lists no type or the format is not in <code class="docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code>, and sends no file.</p></li>
+</ul>
+</section>
+<section id="export-definition">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin.export_definition" title="fairdm.contrib.import_export.mixins.RecordExportMixin.export_definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_definition()</span></code></a><a class="headerlink" aria-label="Link to this heading: export_definition()" href="#export-definition" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">export_definition()</span></code></p></li>
+<li><p><strong>Returns</strong>: The import definition of the listed type, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the view lists no type or the type has no definition of its own.</p></li>
+</ul>
+</section>
+<section id="export-queryset">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin.export_queryset" title="fairdm.contrib.import_export.mixins.RecordExportMixin.export_queryset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_queryset()</span></code></a><a class="headerlink" aria-label="Link to this heading: export_queryset()" href="#export-queryset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">export_queryset(definition=None)</span></code></p></li>
+<li><p><strong>What it does</strong>: A measurement is annotated with <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>, whether its sample is open to the viewer, and the cells’ relations load with the rows.</p></li>
+<li><p><strong>Returns</strong>: The records of the file, in primary-key order.</p></li>
+</ul>
+</section>
+<section id="export-stem">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin.export_stem" title="fairdm.contrib.import_export.mixins.RecordExportMixin.export_stem"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_stem()</span></code></a><a class="headerlink" aria-label="Link to this heading: export_stem()" href="#export-stem" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">export_stem()</span></code></p></li>
+<li><p><strong>Returns</strong>: The words the file’s name is made from: the record whose tab it is, the type’s plural name and today’s date.</p></li>
+</ul>
+</section>
+<section id="export-menu">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin.export_menu" title="fairdm.contrib.import_export.mixins.RecordExportMixin.export_menu"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_menu()</span></code></a><a class="headerlink" aria-label="Link to this heading: export_menu()" href="#export-menu" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">export_menu(context)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code> when the table lists no type or no rows, else a dict of <code class="docutils literal notranslate"><span class="pre">filtered</span></code>, <code class="docutils literal notranslate"><span class="pre">shown</span></code>, <code class="docutils literal notranslate"><span class="pre">type_name</span></code> and <code class="docutils literal notranslate"><span class="pre">formats</span></code>, each format with <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">hint</span></code>, <code class="docutils literal notranslate"><span class="pre">shown_url</span></code> and <code class="docutils literal notranslate"><span class="pre">all_url</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-context-data">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.mixins.html#fairdm.contrib.import_export.mixins.RecordExportMixin.get_context_data" title="fairdm.contrib.import_export.mixins.RecordExportMixin.get_context_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_context_data()" href="#get-context-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_context_data(**kwargs)</span></code></p></li>
+<li><p><strong>Returns</strong>: The context with <code class="docutils literal notranslate"><span class="pre">export_menu</span></code> added.</p></li>
+</ul>
+<p>The rows a request exports follow its query.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Query</p></th>
@@ -572,11 +638,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>The search and filters are read as the table reads them, and an export never holds a record the table would not list for that viewer.</p>
 </section>
+</section>
 <section id="the-menu">
 <h2>The menu<a class="headerlink" aria-label="Link to this heading: The menu" href="#the-menu" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">c-import.export-menu</span></code> component draws the <code class="docutils literal notranslate"><span class="pre">export_menu</span></code> of the context, and draws nothing for <code class="docutils literal notranslate"><span class="pre">None</span></code>. It takes one prop, <code class="docutils literal notranslate"><span class="pre">menu</span></code>. When a search or filter is set it offers the shown rows and every row, and otherwise only every row. The menu is a <code class="docutils literal notranslate"><span class="pre">&lt;details&gt;</span></code> element and opens without script. <code class="docutils literal notranslate"><span class="pre">fairdm/static/js/export-menu.js</span></code> closes it on Escape, which returns focus to its button, on a click outside and on choosing a file.</p>
-<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">c-import.export-menu</span> <span class="na">:menu</span><span class="o">=</span><span class="s">"export_menu"</span> <span class="p">/&gt;</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/records_export.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/records_export.html" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: export-menu #}</span>
+<span class="x">&lt;c-import.export-menu :menu="export_menu" /&gt;</span>
 </pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -601,10 +672,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a></li>
-<li><a class="daisy-toc-link reference internal" href="#tableexport">TableExport</a></li>
+<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#format-for"><code class="xref py py-func docutils literal notranslate"><span class="pre">format_for()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#tableexport"><code class="xref py py-class docutils literal notranslate"><span class="pre">TableExport</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#rows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rows()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#response"><code class="xref py py-meth docutils literal notranslate"><span class="pre">response()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#workbook"><code class="xref py py-meth docutils literal notranslate"><span class="pre">workbook()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#sheet-title"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sheet_title()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-file-holds">What a file holds</a></li>
-<li><a class="daisy-toc-link reference internal" href="#recordexportmixin">RecordExportMixin</a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordexportmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordExportMixin</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_definition()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-queryset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-stem"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_stem()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#export-menu"><code class="xref py py-meth docutils literal notranslate"><span class="pre">export_menu()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-context-data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#the-menu">The menu</a></li>
 </ul>
 

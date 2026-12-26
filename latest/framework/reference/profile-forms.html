@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/profile-forms.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The module fairdm.contrib.contributors.forms.profile holds the two forms a profile is edited with and the field their lists are typed into. A portal changes which fields a profile offers by subclas..." />
-<meta name="description" content="The module fairdm.contrib.contributors.forms.profile holds the two forms a profile is edited with and the field their lists are typed into. A portal changes which fields a profile offers by subclas..." />
+<meta property="og:description" content="A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting. The module fairdm.contrib.contributors.forms.profile holds the t..." />
+<meta name="description" content="A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting. The module fairdm.contrib.contributors.forms.profile holds the t..." />
 
     <title>Profile forms &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,50 +402,74 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fairdm-profile-forms">FAIRDM_PROFILE_FORMS</a></li>
-<li><a class="daisy-toc-link reference internal" href="#update">Update</a></li>
-<li><a class="daisy-toc-link reference internal" href="#module-members">Module members</a></li>
-<li><a class="daisy-toc-link reference internal" href="#linesfield">LinesField</a></li>
-<li><a class="daisy-toc-link reference internal" href="#profileform">ProfileForm</a></li>
-<li><a class="daisy-toc-link reference internal" href="#personprofileform">PersonProfileForm</a></li>
-<li><a class="daisy-toc-link reference internal" href="#organizationprofileform">OrganizationProfileForm</a></li>
+<li><a class="daisy-toc-link reference internal" href="#update">Update</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#update-get-form-class"><code class="docutils literal notranslate"><span class="pre">Update.get_form_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-get-page-title"><code class="docutils literal notranslate"><span class="pre">Update.get_page_title</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-get-success-url"><code class="docutils literal notranslate"><span class="pre">Update.get_success_url</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-get-context-data"><code class="docutils literal notranslate"><span class="pre">Update.get_context_data</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributor-is-editable"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_is_editable()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#module-members">Module members</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#max-links"><code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-refusal"><code class="docutils literal notranslate"><span class="pre">LINK_REFUSAL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-validator"><code class="docutils literal notranslate"><span class="pre">link_validator()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-entry-error-messages"><code class="docutils literal notranslate"><span class="pre">link_entry_error_messages()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#language-choices"><code class="docutils literal notranslate"><span class="pre">language_choices()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#linesfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinesField</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileform"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileForm</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#profileform-sections"><code class="docutils literal notranslate"><span class="pre">ProfileForm.sections</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileform-get-layout"><code class="docutils literal notranslate"><span class="pre">ProfileForm.get_layout</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileform-get-section"><code class="docutils literal notranslate"><span class="pre">ProfileForm.get_section</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#personprofileform"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonProfileForm</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#personprofileform-init"><code class="docutils literal notranslate"><span class="pre">PersonProfileForm.__init__</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#personprofileform-clean-lang"><code class="docutils literal notranslate"><span class="pre">PersonProfileForm.clean_lang</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform-init"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.__init__</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform-clean-location"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean_location</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform-clean"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="profile-forms">
 <h1>Profile forms<a class="headerlink" aria-label="Link to this heading: Profile forms" href="#profile-forms" title="Link to this heading">¶</a></h1>
-<p>The module <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#module-fairdm.contrib.contributors.forms.profile" title="fairdm.contrib.contributors.forms.profile"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile</span></code></a> holds the two forms a profile is edited with and the field their lists are typed into. A portal changes which fields a profile offers by subclassing one of the forms and naming the subclass in a setting.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<p>A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting.</p>
+<p>The module <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#module-fairdm.contrib.contributors.forms.profile" title="fairdm.contrib.contributors.forms.profile"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile</span></code></a> holds the two forms and the field their lists are typed into. The forms are the <code class="docutils literal notranslate"><span class="pre">form_class</span></code> of the <code class="docutils literal notranslate"><span class="pre">Update</span></code> plugin, the editing page of every contributor. The guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches how a portal swaps in its own form.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">configured_forms</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read the form that edits each kind of contributor."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 
-<span class="n">settings</span><span class="o">.</span><span class="n">FAIRDM_PROFILE_FORMS</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span>
-<span class="c1"># "fairdm.contrib.contributors.forms.profile.PersonProfileForm"</span>
+    <span class="k">return</span> <span class="n">settings</span><span class="o">.</span><span class="n">FAIRDM_PROFILE_FORMS</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span>
+    <span class="c1"># "fairdm.contrib.contributors.forms.profile.PersonProfileForm"</span>
+
+
 </pre></div>
 </div>
-<p>The forms are the <code class="docutils literal notranslate"><span class="pre">form_class</span></code> of the <code class="docutils literal notranslate"><span class="pre">Update</span></code> plugin, the editing page of every contributor. The guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches how a portal swaps in its own form.</p>
+</div>
 <section id="fairdm-profile-forms">
 <span id="fairdm_profile_forms"></span><h2>FAIRDM_PROFILE_FORMS<a class="headerlink" aria-label="Link to this heading: FAIRDM_PROFILE_FORMS" href="#fairdm-profile-forms" title="Link to this heading">¶</a></h2>
-<p>The setting maps the kind of contributor, <code class="docutils literal notranslate"><span class="pre">person</span></code> or <code class="docutils literal notranslate"><span class="pre">organization</span></code>, to the dotted path of the form that edits it. A kind left out keeps the shipped form.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Default</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">person</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile.PersonProfileForm</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">organization</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile.OrganizationProfileForm</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># settings.py</span>
-<span class="n">FAIRDM_PROFILE_FORMS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"person"</span><span class="p">:</span> <span class="s2">"sediments.forms.SedimentPersonProfileForm"</span><span class="p">,</span>
-<span class="p">}</span>
+<ul class="simple">
+<li><p><strong>Type</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">person</span></code> is <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile.PersonProfileForm</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile.OrganizationProfileForm</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Maps the kind of contributor to the form that edits it. A kind left out keeps the shipped form.</p></li>
+<li><p><strong>Accepts</strong>: The keys <code class="docutils literal notranslate"><span class="pre">person</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code>, each with the dotted path of a form class.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">loans/profile_settings.py</span><a class="headerlink" aria-label="Link to this code: loans/profile_settings.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FAIRDM_PROFILE_FORMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="s2">"loans.profile.PersonProfileForm"</span><span class="p">}</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="update">
@@ -490,107 +514,132 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_form_class()</span></code></p></td>
-<td><p>Imports the path <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROFILE_FORMS</span></code> gives for the contributor’s kind, else returns the shipped form</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_page_title()</span></code></p></td>
-<td><p>The title above</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_success_url()</span></code></p></td>
-<td><p>The contributor’s own page</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_context_data()</span></code></p></td>
-<td><p>Adds <code class="docutils literal notranslate"><span class="pre">cancel_url</span></code> (the contributor’s page), <code class="docutils literal notranslate"><span class="pre">account_centre_url</span></code> (the URL name <code class="docutils literal notranslate"><span class="pre">account-center</span></code>) and <code class="docutils literal notranslate"><span class="pre">is_own_profile</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.update.html#fairdm.contrib.contributors.plugins.update.contributor_is_editable" title="fairdm.contrib.contributors.plugins.update.contributor_is_editable"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_is_editable()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(request,</span> <span class="pre">contributor)</span></code> is the check. It returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when the contributor is not <code class="docutils literal notranslate"><span class="pre">None</span></code> and its <code class="docutils literal notranslate"><span class="pre">is_editable_by()</span></code> accepts <code class="docutils literal notranslate"><span class="pre">request.user</span></code>. A visitor is sent to sign in, and a signed-in user who may not edit gets a 403.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.update</span><span class="w"> </span><span class="kn">import</span> <span class="n">Update</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">shipped_person_form</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read the form the editing page uses for a kind the setting leaves out."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.update</span><span class="w"> </span><span class="kn">import</span> <span class="n">Update</span>
 
-<span class="n">Update</span><span class="o">.</span><span class="n">shipped_forms</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span>  <span class="c1"># PersonProfileForm</span>
+    <span class="k">return</span> <span class="n">Update</span><span class="o">.</span><span class="n">shipped_forms</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span>  <span class="c1"># PersonProfileForm</span>
+
+
 </pre></div>
 </div>
+</div>
+<section id="update-get-form-class">
+<span id="updateget_form_class"></span><h3><code class="docutils literal notranslate"><span class="pre">Update.get_form_class</span></code><a class="headerlink" aria-label="Link to this heading: Update.get_form_class" href="#update-get-form-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_form_class()</span></code></p></li>
+<li><p><strong>What it does</strong>: Imports the path <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROFILE_FORMS</span></code> gives for the contributor’s kind, else returns the shipped form.</p></li>
+<li><p><strong>Returns</strong>: A form class.</p></li>
+</ul>
+</section>
+<section id="update-get-page-title">
+<span id="updateget_page_title"></span><h3><code class="docutils literal notranslate"><span class="pre">Update.get_page_title</span></code><a class="headerlink" aria-label="Link to this heading: Update.get_page_title" href="#update-get-page-title" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_page_title()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the title in the table above.</p></li>
+<li><p><strong>Returns</strong>: A string.</p></li>
+</ul>
+</section>
+<section id="update-get-success-url">
+<span id="updateget_success_url"></span><h3><code class="docutils literal notranslate"><span class="pre">Update.get_success_url</span></code><a class="headerlink" aria-label="Link to this heading: Update.get_success_url" href="#update-get-success-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_success_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the contributor’s own page.</p></li>
+<li><p><strong>Returns</strong>: A URL.</p></li>
+</ul>
+</section>
+<section id="update-get-context-data">
+<span id="updateget_context_data"></span><h3><code class="docutils literal notranslate"><span class="pre">Update.get_context_data</span></code><a class="headerlink" aria-label="Link to this heading: Update.get_context_data" href="#update-get-context-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_context_data()</span></code></p></li>
+<li><p><strong>What it does</strong>: Adds <code class="docutils literal notranslate"><span class="pre">cancel_url</span></code> (the contributor’s page), <code class="docutils literal notranslate"><span class="pre">account_centre_url</span></code> (the URL name <code class="docutils literal notranslate"><span class="pre">account-center</span></code>) and <code class="docutils literal notranslate"><span class="pre">is_own_profile</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The template context.</p></li>
+</ul>
+</section>
+<section id="contributor-is-editable">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.update.html#fairdm.contrib.contributors.plugins.update.contributor_is_editable" title="fairdm.contrib.contributors.plugins.update.contributor_is_editable"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_is_editable()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_is_editable()" href="#contributor-is-editable" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">contributor_is_editable(request,</span> <span class="pre">contributor)</span></code></p></li>
+<li><p><strong>What it does</strong>: Is the check of the page. A visitor is sent to sign in, and a signed-in user who may not edit gets a 403.</p></li>
+<li><p><strong>Accepts</strong>: The <code class="docutils literal notranslate"><span class="pre">request</span></code> and the <code class="docutils literal notranslate"><span class="pre">contributor</span></code>, which may be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the contributor is not <code class="docutils literal notranslate"><span class="pre">None</span></code> and its <code class="docutils literal notranslate"><span class="pre">is_editable_by()</span></code> accepts <code class="docutils literal notranslate"><span class="pre">request.user</span></code>.</p></li>
+</ul>
+</section>
 </section>
 <section id="module-members">
 <h2>Module members<a class="headerlink" aria-label="Link to this heading: Module members" href="#module-members" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>What it is</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
-<td><p>The most links a profile offers rows for. More already stored are kept</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LINK_REFUSAL</span></code></p></td>
-<td><p>“Use the https:// address. Links on profiles must be secure.”</p></td>
-<td><p>What a person is told when a link is not an <code class="docutils literal notranslate"><span class="pre">https://</span></code> address</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link_validator()</span></code></p></td>
-<td><p>A <code class="docutils literal notranslate"><span class="pre">URLValidator</span></code> for <code class="docutils literal notranslate"><span class="pre">https</span></code> only, code <code class="docutils literal notranslate"><span class="pre">insecure</span></code></p></td>
-<td><p>The validator every link on a profile passes</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link_entry_error_messages()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">LinesField</span></code> messages for a refused link (<code class="docutils literal notranslate"><span class="pre">invalid_entry</span></code>) and one too many (<code class="docutils literal notranslate"><span class="pre">too_many</span></code>)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">language_choices()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">(code,</span> <span class="pre">name)</span></code></p></td>
-<td><p>Every ISO 639-1 language by name in the active language, sorted by name. A code Django has no name for is shown as written</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_LINKS</span><span class="p">,</span> <span class="n">link_validator</span>
+<p>These names sit beside the forms in the module.</p>
+<section id="max-links">
+<span id="max_links"></span><h3><code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code><a class="headerlink" aria-label="Link to this heading: MAX_LINKS" href="#max-links" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">int</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">3</span></code></p></li>
+<li><p><strong>What it does</strong>: Is the most links a profile offers rows for. More already stored are kept.</p></li>
+</ul>
+</section>
+<section id="link-refusal">
+<span id="link_refusal"></span><h3><code class="docutils literal notranslate"><span class="pre">LINK_REFUSAL</span></code><a class="headerlink" aria-label="Link to this heading: LINK_REFUSAL" href="#link-refusal" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
+<li><p><strong>Default</strong>: “Use the https:// address. Links on profiles must be secure.”</p></li>
+<li><p><strong>What it does</strong>: Is what a person is told when a link is not an <code class="docutils literal notranslate"><span class="pre">https://</span></code> address.</p></li>
+</ul>
+</section>
+<section id="link-validator">
+<span id="link_validator"></span><h3><code class="docutils literal notranslate"><span class="pre">link_validator()</span></code><a class="headerlink" aria-label="Link to this heading: link_validator()" href="#link-validator" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_validator()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the validator every link on a profile passes.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">URLValidator</span></code> for <code class="docutils literal notranslate"><span class="pre">https</span></code> only, with the code <code class="docutils literal notranslate"><span class="pre">insecure</span></code>.</p></li>
+</ul>
+</section>
+<section id="link-entry-error-messages">
+<span id="link_entry_error_messages"></span><h3><code class="docutils literal notranslate"><span class="pre">link_entry_error_messages()</span></code><a class="headerlink" aria-label="Link to this heading: link_entry_error_messages()" href="#link-entry-error-messages" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_entry_error_messages()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the <code class="docutils literal notranslate"><span class="pre">LinesField</span></code> messages for a refused link (<code class="docutils literal notranslate"><span class="pre">invalid_entry</span></code>) and one too many (<code class="docutils literal notranslate"><span class="pre">too_many</span></code>).</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+</section>
+<section id="language-choices">
+<span id="language_choices"></span><h3><code class="docutils literal notranslate"><span class="pre">language_choices()</span></code><a class="headerlink" aria-label="Link to this heading: language_choices()" href="#language-choices" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">language_choices()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists every ISO 639-1 language by name in the active language, sorted by name. A code Django has no name for is shown as written.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">(code,</span> <span class="pre">name)</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check_a_link</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Pass one link through the validator every profile link passes."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
 
-<span class="n">MAX_LINKS</span>  <span class="c1"># 3</span>
-<span class="n">link_validator</span><span class="p">()(</span><span class="s2">"https://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>  <span class="c1"># accepted</span>
-<span class="n">link_validator</span><span class="p">()(</span><span class="s2">"http://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>  <span class="c1"># raises ValidationError</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_LINKS</span><span class="p">,</span> <span class="n">link_validator</span>
+
+    <span class="n">link_validator</span><span class="p">()(</span><span class="s2">"https://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>  <span class="c1"># accepted</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">link_validator</span><span class="p">()(</span><span class="s2">"http://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">MAX_LINKS</span><span class="p">,</span> <span class="n">error</span><span class="o">.</span><span class="n">code</span>  <span class="c1"># 3, "insecure"</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="linesfield">
-<h2>LinesField<a class="headerlink" aria-label="Link to this heading: LinesField" href="#linesfield" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.LinesField" title="fairdm.contrib.contributors.forms.profile.LinesField"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinesField</span></code></a> is a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> that takes a list of short entries typed one per line into a text area. Its cleaned value is a list.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">entry_validator</span></code></p></td>
-<td><p>A callable or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Called with each entry. A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> it raises is reported for the first entry at fault, with the entry in the error’s <code class="docutils literal notranslate"><span class="pre">params</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_entries</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
-<td><p>The most entries the field accepts</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>Passed to <code class="docutils literal notranslate"><span class="pre">CharField</span></code>. <code class="docutils literal notranslate"><span class="pre">widget</span></code> defaults to a <code class="docutils literal notranslate"><span class="pre">Textarea</span></code> with 4 rows</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Blank lines are dropped, surrounding spaces are trimmed and an entry typed twice is kept once, where it was first typed. <code class="docutils literal notranslate"><span class="pre">prepare_value()</span></code> shows a list one entry per line.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.LinesField" title="fairdm.contrib.contributors.forms.profile.LinesField"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinesField</span></code></a><a class="headerlink" aria-label="Link to this heading: LinesField" href="#linesfield" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">LinesField(*,</span> <span class="pre">entry_validator=None,</span> <span class="pre">max_entries=50,</span> <span class="pre">**kwargs)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">entry_validator</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> and <code class="docutils literal notranslate"><span class="pre">max_entries</span></code> is <code class="docutils literal notranslate"><span class="pre">50</span></code>. <code class="docutils literal notranslate"><span class="pre">widget</span></code> is a <code class="docutils literal notranslate"><span class="pre">Textarea</span></code> with 4 rows.</p></li>
+<li><p><strong>What it does</strong>: Is a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> that takes a list of short entries typed one per line into a text area. Blank lines are dropped, surrounding spaces are trimmed and an entry typed twice is kept once, where it was first typed. <code class="docutils literal notranslate"><span class="pre">prepare_value()</span></code> shows a list one entry per line.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">entry_validator</span></code>, a callable or <code class="docutils literal notranslate"><span class="pre">None</span></code>, called with each entry. A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> it raises is reported for the first entry at fault, with the entry in the error’s <code class="docutils literal notranslate"><span class="pre">params</span></code>. <code class="docutils literal notranslate"><span class="pre">max_entries</span></code>, an <code class="docutils literal notranslate"><span class="pre">int</span></code>, the most entries the field accepts. Any other keyword argument goes to <code class="docutils literal notranslate"><span class="pre">CharField</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A list when cleaned.</p></li>
+<li><p><strong>Raises</strong>: The codes below.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Error code</p></th>
@@ -610,57 +659,70 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinesField</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clean_lines</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Clean three lines typed into a lines field, one of them twice."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinesField</span>
 
-<span class="n">LinesField</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span><span class="s2">" Ada Lovelace </span><span class="se">\n\n</span><span class="s2">A. Lovelace</span><span class="se">\n</span><span class="s2">Ada Lovelace"</span><span class="p">)</span>
-<span class="c1"># ["Ada Lovelace", "A. Lovelace"]</span>
+    <span class="k">return</span> <span class="n">LinesField</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span>
+        <span class="s2">" Ada Lovelace </span><span class="se">\n\n</span><span class="s2">A. Lovelace</span><span class="se">\n</span><span class="s2">Ada Lovelace"</span>
+    <span class="p">)</span>
+    <span class="c1"># ["Ada Lovelace", "A. Lovelace"]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="profileform">
-<h2>ProfileForm<a class="headerlink" aria-label="Link to this heading: ProfileForm" href="#profileform" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.ProfileForm" title="fairdm.contrib.contributors.forms.profile.ProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileForm</span></code></a> is the base of both forms. Subclass it for a profile form of your own. It draws no <code class="docutils literal notranslate"><span class="pre">&lt;form&gt;</span></code> tag, because the editing page supplies the tag and the buttons.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sections</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="docutils literal notranslate"><span class="pre">(heading,</span> <span class="pre">rows)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p>Groups the fields in page order. A row is a field name, or a tuple of names drawn side by side on a wide screen. A heading of <code class="docutils literal notranslate"><span class="pre">None</span></code> draws the rows with no fieldset and no heading</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_layout()</span></code></p></td>
-<td><p>Method</p></td>
-<td><p></p></td>
-<td><p>Returns the crispy layout. A field the form does not carry is left out, a section left with no field is not drawn and a field no section names follows the last section</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_section(heading,</span> <span class="pre">rows,</span> <span class="pre">placed)</span></code></p></td>
-<td><p>Method</p></td>
-<td><p></p></td>
-<td><p>Builds one section and adds the names it draws to <code class="docutils literal notranslate"><span class="pre">placed</span></code>. It returns a fieldset, the bare rows when there is no heading, or nothing</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.ProfileForm" title="fairdm.contrib.contributors.forms.profile.ProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: ProfileForm" href="#profileform" title="Link to this heading">¶</a></h2>
+<p>The base of both forms. Subclass it for a profile form of your own. It draws no <code class="docutils literal notranslate"><span class="pre">&lt;form&gt;</span></code> tag, because the editing page supplies the tag and the buttons.</p>
+<section id="profileform-sections">
+<span id="profileformsections"></span><h3><code class="docutils literal notranslate"><span class="pre">ProfileForm.sections</span></code><a class="headerlink" aria-label="Link to this heading: ProfileForm.sections" href="#profileform-sections" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A <code class="docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="docutils literal notranslate"><span class="pre">(heading,</span> <span class="pre">rows)</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">()</span></code></p></li>
+<li><p><strong>What it does</strong>: Groups the fields in page order. A row is a field name, or a tuple of names drawn side by side on a wide screen. A heading of <code class="docutils literal notranslate"><span class="pre">None</span></code> draws the rows with no fieldset and no heading.</p></li>
+</ul>
+</section>
+<section id="profileform-get-layout">
+<span id="profileformget_layout"></span><h3><code class="docutils literal notranslate"><span class="pre">ProfileForm.get_layout</span></code><a class="headerlink" aria-label="Link to this heading: ProfileForm.get_layout" href="#profileform-get-layout" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_layout()</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds the crispy layout. A field the form does not carry is left out, a section left with no field is not drawn and a field no section names follows the last section.</p></li>
+<li><p><strong>Returns</strong>: A crispy layout.</p></li>
+</ul>
+</section>
+<section id="profileform-get-section">
+<span id="profileformget_section"></span><h3><code class="docutils literal notranslate"><span class="pre">ProfileForm.get_section</span></code><a class="headerlink" aria-label="Link to this heading: ProfileForm.get_section" href="#profileform-get-section" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_section(heading,</span> <span class="pre">rows,</span> <span class="pre">placed)</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds one section and adds the names it draws to <code class="docutils literal notranslate"><span class="pre">placed</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A fieldset, the bare rows when there is no heading, or nothing.</p></li>
+</ul>
 <p>A stored record can fail the model’s validation on a field the form does not carry, such as a malformed identifier. <code class="docutils literal notranslate"><span class="pre">ProfileForm</span></code> reports that error on the form as a whole, in <code class="docutils literal notranslate"><span class="pre">form.non_field_errors()</span></code>, and saves nothing.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">person_sections</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""List the headings of the sections of the person form."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
+
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">heading</span><span class="p">)</span> <span class="k">if</span> <span class="n">heading</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">heading</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">PersonProfileForm</span><span class="o">.</span><span class="n">sections</span>
+    <span class="p">]</span>
+    <span class="c1"># [None, "About you"]</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">SedimentPersonProfileForm</span><span class="p">(</span><span class="n">PersonProfileForm</span><span class="p">):</span>
-    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">(</span><span class="n">PersonProfileForm</span><span class="o">.</span><span class="n">Meta</span><span class="p">):</span>
-        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">PersonProfileForm</span><span class="o">.</span><span class="n">Meta</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"config"</span><span class="p">]</span>
 </pre></div>
 </div>
-<p>The field <code class="docutils literal notranslate"><span class="pre">config</span></code> is named by no section, so the layout draws it after the last section.</p>
+</div>
+</section>
 </section>
 <section id="personprofileform">
-<h2>PersonProfileForm<a class="headerlink" aria-label="Link to this heading: PersonProfileForm" href="#personprofileform" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.PersonProfileForm" title="fairdm.contrib.contributors.forms.profile.PersonProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonProfileForm</span></code></a> is a form on <code class="docutils literal notranslate"><span class="pre">Person</span></code>. The email, password, identifiers, affiliations, portal roles and account state are never on it.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.PersonProfileForm" title="fairdm.contrib.contributors.forms.profile.PersonProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: PersonProfileForm" href="#personprofileform" title="Link to this heading">¶</a></h2>
+<p>A form on <code class="docutils literal notranslate"><span class="pre">Person</span></code>. The email, password, identifiers, affiliations, portal roles and account state are never on it.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -723,40 +785,67 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">image</span></code> accepts <code class="docutils literal notranslate"><span class="pre">jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">png</span></code> or <code class="docutils literal notranslate"><span class="pre">webp</span></code> within the size limit of 5 MB, and a clear box removes the photo. The form’s <code class="docutils literal notranslate"><span class="pre">sections</span></code> are an unheaded group of <code class="docutils literal notranslate"><span class="pre">first_name</span></code> and <code class="docutils literal notranslate"><span class="pre">last_name</span></code> side by side, <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code>, and a group “About you” of <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code>, <code class="docutils literal notranslate"><span class="pre">lang</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></p></td>
-<td><p>Sets the choices of <code class="docutils literal notranslate"><span class="pre">lang</span></code> and raises <code class="docutils literal notranslate"><span class="pre">links</span></code> to the number already stored when that is more than <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clean_lang()</span></code></p></td>
-<td><p>Keeps each language once, in the order chosen</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+<section id="personprofileform-init">
+<span id="personprofileform__init__"></span><h3><code class="docutils literal notranslate"><span class="pre">PersonProfileForm.__init__</span></code><a class="headerlink" aria-label="Link to this heading: PersonProfileForm.__init__" href="#personprofileform-init" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">__init__()</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets the choices of <code class="docutils literal notranslate"><span class="pre">lang</span></code> and raises <code class="docutils literal notranslate"><span class="pre">links</span></code> to the number already stored when that is more than <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code>.</p></li>
+</ul>
+</section>
+<section id="personprofileform-clean-lang">
+<span id="personprofileformclean_lang"></span><h3><code class="docutils literal notranslate"><span class="pre">PersonProfileForm.clean_lang</span></code><a class="headerlink" aria-label="Link to this heading: PersonProfileForm.clean_lang" href="#personprofileform-clean-lang" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">clean_lang()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps each language once, in the order chosen.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of codes.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">insecure_link</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Submit a person form with a link that is not an https address."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">form</span> <span class="o">=</span> <span class="n">PersonProfileForm</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">"first_name"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"last_name"</span><span class="p">:</span> <span class="s2">"Lovelace"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ada Lovelace"</span><span class="p">,</span>
-     <span class="s2">"lang"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"en"</span><span class="p">,</span> <span class="s2">"de"</span><span class="p">,</span> <span class="s2">"en"</span><span class="p">],</span> <span class="s2">"links"</span><span class="p">:</span> <span class="s2">"http://example.org/ada"</span><span class="p">},</span>
-    <span class="n">instance</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>  <span class="c1"># False</span>
-<span class="n">form</span><span class="o">.</span><span class="n">errors</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span>
-<span class="c1"># ["“http://example.org/ada” is not valid. Use the https:// address. Links on profiles must be secure."]</span>
+    <span class="n">form</span> <span class="o">=</span> <span class="n">PersonProfileForm</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"first_name"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">,</span>
+            <span class="s2">"last_name"</span><span class="p">:</span> <span class="s2">"Lovelace"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ada Lovelace"</span><span class="p">,</span>
+            <span class="s2">"lang"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"en"</span><span class="p">,</span> <span class="s2">"de"</span><span class="p">,</span> <span class="s2">"en"</span><span class="p">],</span>
+            <span class="s2">"links"</span><span class="p">:</span> <span class="s2">"http://example.org/ada"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">instance</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>  <span class="c1"># False</span>
+    <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">errors</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span>
+    <span class="c1"># ["“http://example.org/ada” is not valid. Use the https:// address. ..."]</span>
+
+
 </pre></div>
 </div>
+</div>
+<p>A portal drops a field by subclassing the form and naming the subclass in <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROFILE_FORMS</span></code>. This one leaves out <code class="docutils literal notranslate"><span class="pre">lang</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">loans/profile.py</span><a class="headerlink" aria-label="Link to this code: loans/profile.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PersonProfileForm</span> <span class="k">as</span> <span class="n">ShippedPersonProfileForm</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PersonProfileForm</span><span class="p">(</span><span class="n">ShippedPersonProfileForm</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The profile form of the sediment cores portal, without the languages field."""</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">(</span><span class="n">ShippedPersonProfileForm</span><span class="o">.</span><span class="n">Meta</span><span class="p">):</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ShippedPersonProfileForm</span><span class="o">.</span><span class="n">Meta</span><span class="o">.</span><span class="n">fields</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"lang"</span>
+        <span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="organizationprofileform">
-<h2>OrganizationProfileForm<a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm" href="#organizationprofileform" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.OrganizationProfileForm" title="fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a> is a form on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>. <code class="docutils literal notranslate"><span class="pre">website</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code> are two fields over the one stored list <code class="docutils literal notranslate"><span class="pre">Organization.links</span></code>, the website first.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.OrganizationProfileForm" title="fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm" href="#organizationprofileform" title="Link to this heading">¶</a></h2>
+<p>A form on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>. <code class="docutils literal notranslate"><span class="pre">website</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code> are two fields over the one stored list <code class="docutils literal notranslate"><span class="pre">Organization.links</span></code>, the website first.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -836,39 +925,47 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The sections are an unheaded group of <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> beside <code class="docutils literal notranslate"><span class="pre">parent</span></code>, then “Location” with <code class="docutils literal notranslate"><span class="pre">city</span></code> beside <code class="docutils literal notranslate"><span class="pre">country</span></code> and <code class="docutils literal notranslate"><span class="pre">location</span></code>, then “About” with <code class="docutils literal notranslate"><span class="pre">profile</span></code>, then “Online” with <code class="docutils literal notranslate"><span class="pre">website</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code>. <code class="docutils literal notranslate"><span class="pre">location</span></code> takes a latitude and a longitude in signed decimal degrees, and leaving both empty removes the point. The model’s validation refuses a <code class="docutils literal notranslate"><span class="pre">parent</span></code> that is the organization itself or one beneath it, as an error on <code class="docutils literal notranslate"><span class="pre">parent</span></code>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></p></td>
-<td><p>Offers every organization as a parent, shows the first stored link in <code class="docutils literal notranslate"><span class="pre">website</span></code> and the rest in <code class="docutils literal notranslate"><span class="pre">links</span></code>, and sets the number of links allowed to <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code> or the number already stored</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clean_location()</span></code></p></td>
-<td><p>Keeps the point of the cleaned location, which the model field takes</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></td>
-<td><p>Stores the website first among the links and no link twice. The website counts among the links when they are limited, and one too many is the <code class="docutils literal notranslate"><span class="pre">too_many</span></code> error on <code class="docutils literal notranslate"><span class="pre">links</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>A form that keeps <code class="docutils literal notranslate"><span class="pre">website</span></code> must keep <code class="docutils literal notranslate"><span class="pre">links</span></code> too. Without <code class="docutils literal notranslate"><span class="pre">website</span></code>, <code class="docutils literal notranslate"><span class="pre">links</span></code> shows every stored link.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationProfileForm</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<p>The sections are an unheaded group of <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> beside <code class="docutils literal notranslate"><span class="pre">parent</span></code>, then “Location” with <code class="docutils literal notranslate"><span class="pre">city</span></code> beside <code class="docutils literal notranslate"><span class="pre">country</span></code> and <code class="docutils literal notranslate"><span class="pre">location</span></code>, then “About” with <code class="docutils literal notranslate"><span class="pre">profile</span></code>, then “Online” with <code class="docutils literal notranslate"><span class="pre">website</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code>. <code class="docutils literal notranslate"><span class="pre">location</span></code> takes a latitude and a longitude in signed decimal degrees, and leaving both empty removes the point. The model’s validation refuses a <code class="docutils literal notranslate"><span class="pre">parent</span></code> that is the organization itself or one beneath it, as an error on <code class="docutils literal notranslate"><span class="pre">parent</span></code>. A form that keeps <code class="docutils literal notranslate"><span class="pre">website</span></code> must keep <code class="docutils literal notranslate"><span class="pre">links</span></code> too. Without <code class="docutils literal notranslate"><span class="pre">website</span></code>, <code class="docutils literal notranslate"><span class="pre">links</span></code> shows every stored link.</p>
+<section id="organizationprofileform-init">
+<span id="organizationprofileform__init__"></span><h3><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.__init__</span></code><a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm.__init__" href="#organizationprofileform-init" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">__init__()</span></code></p></li>
+<li><p><strong>What it does</strong>: Offers every organization as a parent, shows the first stored link in <code class="docutils literal notranslate"><span class="pre">website</span></code> and the rest in <code class="docutils literal notranslate"><span class="pre">links</span></code>, and sets the number of links allowed to <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code> or the number already stored.</p></li>
+</ul>
+</section>
+<section id="organizationprofileform-clean-location">
+<span id="organizationprofileformclean_location"></span><h3><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean_location</span></code><a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm.clean_location" href="#organizationprofileform-clean-location" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">clean_location()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps the point of the cleaned location, which the model field takes.</p></li>
+</ul>
+</section>
+<section id="organizationprofileform-clean">
+<span id="organizationprofileformclean"></span><h3><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean</span></code><a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm.clean" href="#organizationprofileform-clean" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></li>
+<li><p><strong>What it does</strong>: Stores the website first among the links and no link twice. The website counts among the links when they are limited, and one too many is the <code class="docutils literal notranslate"><span class="pre">too_many</span></code> error on <code class="docutils literal notranslate"><span class="pre">links</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">website_and_links</span><span class="p">(</span><span class="n">gfz</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Submit an organization form with a website that is also among the links."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationProfileForm</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">form</span> <span class="o">=</span> <span class="n">OrganizationProfileForm</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">gfz</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"website"</span><span class="p">:</span> <span class="s2">"https://gfz.de"</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">:</span> <span class="s2">"https://gfz.de</span><span class="se">\n</span><span class="s2">https://ror.org/04aj4c181"</span><span class="p">},</span>
-    <span class="n">instance</span><span class="o">=</span><span class="n">gfz</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>  <span class="c1"># True</span>
-<span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span>  <span class="c1"># ["https://gfz.de", "https://ror.org/04aj4c181"]</span>
+    <span class="n">form</span> <span class="o">=</span> <span class="n">OrganizationProfileForm</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">gfz</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"website"</span><span class="p">:</span> <span class="s2">"https://gfz.de"</span><span class="p">,</span>
+            <span class="s2">"links"</span><span class="p">:</span> <span class="s2">"https://gfz.de</span><span class="se">\n</span><span class="s2">https://ror.org/04aj4c181"</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">instance</span><span class="o">=</span><span class="n">gfz</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>  <span class="c1"># True</span>
+    <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span>  <span class="c1"># ["https://gfz.de", "https://ror.org/04aj4c181"]</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 </section>
 
@@ -893,12 +990,40 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fairdm-profile-forms">FAIRDM_PROFILE_FORMS</a></li>
-<li><a class="daisy-toc-link reference internal" href="#update">Update</a></li>
-<li><a class="daisy-toc-link reference internal" href="#module-members">Module members</a></li>
-<li><a class="daisy-toc-link reference internal" href="#linesfield">LinesField</a></li>
-<li><a class="daisy-toc-link reference internal" href="#profileform">ProfileForm</a></li>
-<li><a class="daisy-toc-link reference internal" href="#personprofileform">PersonProfileForm</a></li>
-<li><a class="daisy-toc-link reference internal" href="#organizationprofileform">OrganizationProfileForm</a></li>
+<li><a class="daisy-toc-link reference internal" href="#update">Update</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#update-get-form-class"><code class="docutils literal notranslate"><span class="pre">Update.get_form_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-get-page-title"><code class="docutils literal notranslate"><span class="pre">Update.get_page_title</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-get-success-url"><code class="docutils literal notranslate"><span class="pre">Update.get_success_url</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-get-context-data"><code class="docutils literal notranslate"><span class="pre">Update.get_context_data</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributor-is-editable"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_is_editable()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#module-members">Module members</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#max-links"><code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-refusal"><code class="docutils literal notranslate"><span class="pre">LINK_REFUSAL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-validator"><code class="docutils literal notranslate"><span class="pre">link_validator()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-entry-error-messages"><code class="docutils literal notranslate"><span class="pre">link_entry_error_messages()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#language-choices"><code class="docutils literal notranslate"><span class="pre">language_choices()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#linesfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinesField</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileform"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileForm</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#profileform-sections"><code class="docutils literal notranslate"><span class="pre">ProfileForm.sections</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileform-get-layout"><code class="docutils literal notranslate"><span class="pre">ProfileForm.get_layout</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileform-get-section"><code class="docutils literal notranslate"><span class="pre">ProfileForm.get_section</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#personprofileform"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonProfileForm</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#personprofileform-init"><code class="docutils literal notranslate"><span class="pre">PersonProfileForm.__init__</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#personprofileform-clean-lang"><code class="docutils literal notranslate"><span class="pre">PersonProfileForm.clean_lang</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform-init"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.__init__</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform-clean-location"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean_location</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationprofileform-clean"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

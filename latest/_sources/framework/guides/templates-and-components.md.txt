@@ -21,11 +21,10 @@ You build from them for the reason the Loans tab did: the components carry the l
 
 A component states how to use it in a comment at the top of its file. Read it before you use the component:
 
-```django
-{# @description A section of an overview page: a heading with an optional count, the panel's own Edit control and a link to the full list, then its content. #}
-{# @prop title:text | description:"The heading." #}
-{# @prop count:text | description:"A count beside the heading." #}
-{# @slot <p>Panel content</p> — The content. #}
+```{literalinclude} ../../../fairdm/templates/cotton/overview/panel.html
+:language: django
+:caption: fairdm/templates/cotton/overview/panel.html
+:lines: 1-3, 14
 ```
 
 `@prop` lines are the attributes, `@slot` lines the content a component takes. An attribute that holds a Python value is written with a leading colon, as in `<c-loans.waiting :loans="loans" />`. Any attribute a component doesn't name is passed to its outer element, which is how the panel gets `data-card`.
@@ -93,10 +92,9 @@ The other templates extend that one and add their own blocks. `list_view.html` a
 
 FairDM ships three tag libraries, `fairdm`, `plugin_tags` and `contributor_tags`, listed in the [template tags reference](../reference/template-tags.md). The one a page reaches for most is `holds_level`, which asks the question the decision page asks, so a template offers a button only to people who may use it:
 
-```django
-{% load plugin_tags %}
-{% holds_level "edit" sample as can_edit %}
-{% if can_edit %}<c-button text="Decide" size="sm" />{% endif %}
+```{literalinclude} ../example/portal/templates/portal/decide_button.html
+:language: django
+:caption: portal/templates/portal/decide_button.html
 ```
 
 ## Replace a generated part
@@ -138,9 +136,9 @@ Route the same address to the subclass ahead of FairDM's URLs, so Django meets i
 
 Several fields hold markdown that people type: a profile, the descriptions of a record, the purpose of a loan. Markdown allows raw HTML, so a description could carry a `<script>` tag or an `onerror` attribute, and every visitor who opened the page would run it. FairDM therefore never sends a markdown library's HTML to a page. `markdownify` renders the text with the extensions in `FAIRDM_MARKDOWN_EXTENSIONS`, then cleans the result with `nh3`, and `safe_markdown` is the filter that calls it:
 
-```django
-{% load fairdm %}
-<div class="prose max-w-none">{{ loan.purpose|safe_markdown }}</div>
+```{literalinclude} ../example/portal/templates/portal/loan_purpose.html
+:language: django
+:caption: portal/templates/portal/loan_purpose.html
 ```
 
 A purpose of `Pollen **counts** <script>alert(1)</script>` becomes `<p>Pollen <strong>counts</strong> </p>`, and the editor's live preview calls the same function, so a preview shows what the page shows. The cleaning keeps the tags in [`ALLOWED_HTML_TAGS`](../../portal-developers/reference/settings.md#allowed_html_tags), the attributes in [`ALLOWED_HTML_ATTRIBUTES`](../../portal-developers/reference/settings.md#allowed_html_attributes) and the link schemes in [`ALLOWED_URL_SCHEMES`](../../portal-developers/reference/settings.md#allowed_url_schemes), which are `https` and `mailto`. A link to `http://example.org` loses its address, an image is dropped and every link gains `rel="noopener noreferrer"`.
@@ -159,10 +157,9 @@ Cleaning runs on every render and the stored text is the markdown as written, so
 
 A card or a search result needs the words without the markup. Every project, dataset, sample and measurement has `get_abstract_summary()`, which renders the abstract through the same function, drops the tags and cuts the result at 400 characters. It returns an empty string when there is no abstract, so a template can test it. Django escapes the text like any string, so it is never marked safe:
 
-```django
-{% with summary=sample.get_abstract_summary %}
-  {% if summary %}<p>{{ summary }}</p>{% endif %}
-{% endwith %}
+```{literalinclude} ../example/portal/templates/portal/abstract_summary.html
+:language: django
+:caption: portal/templates/portal/abstract_summary.html
 ```
 
 An abstract of `## Background` followed by `A core of **fine** silt.` gives `Background — A core of fine silt.`

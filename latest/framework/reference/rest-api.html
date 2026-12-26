@@ -532,11 +532,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">{uuid}</span></code> is the record’s short identifier. <code class="docutils literal notranslate"><span class="pre">{type}</span></code> is the lower-case plural name of the registered type with spaces replaced by hyphens, such as <code class="docutils literal notranslate"><span class="pre">sediment-samples</span></code>, and <a class="reference internal" href="api/fairdm/fairdm.api.endpoints.html#fairdm.api.endpoints.model_to_slug" title="fairdm.api.endpoints.model_to_slug"><code class="xref py py-func docutils literal notranslate"><span class="pre">model_to_slug()</span></code></a> makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">reverse</span><span class="p">(</span><span class="s2">"api:samples-sediment-samples-detail"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="s2">"smgvQVKcvohr7ManTzLJL8J"</span><span class="p">})</span>
-<span class="go">'/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/'</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/rest_api.py</span><a class="headerlink" aria-label="Link to this code: reference/rest_api.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">record_address</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The address of one sediment sample in the API."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span>
+        <span class="s2">"api:samples-sediment-samples-detail"</span><span class="p">,</span>
+        <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="s2">"smgvQVKcvohr7ManTzLJL8J"</span><span class="p">},</span>
+    <span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<p>With a record’s short identifier, <code class="docutils literal notranslate"><span class="pre">reverse</span></code> gives <code class="docutils literal notranslate"><span class="pre">/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/</span></code>.</p>
 </section>
 <section id="records">
 <h2>Records<a class="headerlink" aria-label="Link to this heading: Records" href="#records" title="Link to this heading">¶</a></h2>

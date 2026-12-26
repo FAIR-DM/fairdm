@@ -250,22 +250,40 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#import">Import</a></li>
-<li><a class="daisy-toc-link reference internal" href="#declaring-a-configuration">Declaring a configuration</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declaring-a-configuration">Declaring a configuration</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#modelconfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelConfiguration</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#options">Options</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#metadata"><code class="docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fields"><code class="docutils literal notranslate"><span class="pre">fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#exclude"><code class="docutils literal notranslate"><span class="pre">exclude</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#search-fields"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#display-name"><code class="docutils literal notranslate"><span class="pre">display_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#model"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#metadata"><code class="xref py py-attr docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#exclude"><code class="xref py py-attr docutils literal notranslate"><span class="pre">exclude</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">search_fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#display-name"><code class="xref py py-attr docutils literal notranslate"><span class="pre">display_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#description"><code class="xref py py-attr docutils literal notranslate"><span class="pre">description</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#component-field-lists">Component field lists</a></li>
 <li><a class="daisy-toc-link reference internal" href="#component-classes">Component classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#components">Components</a></li>
-<li><a class="daisy-toc-link reference internal" href="#how-a-field-list-is-resolved">How a field list is resolved</a></li>
-<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a></li>
+<li><a class="daisy-toc-link reference internal" href="#resolving-a-field-list">Resolving a field list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-form-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_form_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-table-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_table_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-filterset-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_filterset_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-serializer-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_serializer_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-admin-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_admin_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#resolve-fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">resolve_fields()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-search-fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_search_fields()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-default-fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_default_fields()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-display-name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_display_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-description"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_description()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-slug"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_slug()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-verbose-name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_verbose_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-verbose-name-plural"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_verbose_name_plural()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#modelmetadata">ModelMetadata</a></li>
 <li><a class="daisy-toc-link reference internal" href="#base-configurations">Base configurations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#refused-configurations">Refused configurations</a></li>
@@ -279,25 +297,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> is the class a portal writes to register a sample or measurement type. The sections below give every option it takes, its methods, the classes that hold a type’s metadata and what the registry refuses. <a class="reference internal" href="../guides/registering-a-type.html"><span class="std std-doc">Registering a type</span></a> registers the sediment types, and <a class="reference internal" href="../../framework/reference/registry.html"><span class="std std-doc">The registry</span></a> stores the configurations.</p>
 <section id="import">
 <h2>Import<a class="headerlink" aria-label="Link to this heading: Import" href="#import" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Authority</span><span class="p">,</span>
-    <span class="n">Citation</span><span class="p">,</span>
-    <span class="n">MeasurementConfig</span><span class="p">,</span>
-    <span class="n">ModelConfiguration</span><span class="p">,</span>
-    <span class="n">ModelMetadata</span><span class="p">,</span>
-    <span class="n">SampleConfig</span><span class="p">,</span>
-    <span class="n">register</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
-</pre></div>
-</div>
+<p><code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code>, <code class="docutils literal notranslate"><span class="pre">SampleConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">MeasurementConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code>, <code class="docutils literal notranslate"><span class="pre">Authority</span></code>, <code class="docutils literal notranslate"><span class="pre">Citation</span></code> and <code class="docutils literal notranslate"><span class="pre">register</span></code> are imported from <code class="docutils literal notranslate"><span class="pre">fairdm.registry</span></code>. The two base configurations are imported from the modules <a class="reference internal" href="#base-configurations">their table</a> gives.</p>
 </section>
 <section id="declaring-a-configuration">
 <h2>Declaring a configuration<a class="headerlink" aria-label="Link to this heading: Declaring a configuration" href="#declaring-a-configuration" title="Link to this heading">¶</a></h2>
 <p>A configuration is a subclass that sets class attributes, the way <code class="docutils literal notranslate"><span class="pre">Meta</span></code> and <code class="docutils literal notranslate"><span class="pre">ModelAdmin</span></code> are written. The <code class="docutils literal notranslate"><span class="pre">register</span></code> decorator builds one instance of it.</p>
-<div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span><span class="p">,</span> <span class="n">register</span>
@@ -351,86 +357,117 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>The examples on this page are the registrations of the sediment portal’s types. Every method is also in the <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration" title="fairdm.registry.config.ModelConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">generated</span> <span class="pre">API</span> <span class="pre">reference</span></code></a>.</p>
-<p>An instance is built from this signature, which the decorator calls without arguments. Building one by hand gives a configuration that is not registered, such as one a test compares:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ModelConfiguration</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">overrides</span><span class="p">)</span>
+<p>The examples on this page are the registrations of the sediment portal’s types and configurations built on the same models.</p>
+<section id="modelconfiguration">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration" title="fairdm.registry.config.ModelConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelConfiguration</span></code></a><a class="headerlink" aria-label="Link to this heading: ModelConfiguration" href="#modelconfiguration" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ModelConfiguration(model=None,</span> <span class="pre">**overrides)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">model</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, which leaves the class attribute <code class="docutils literal notranslate"><span class="pre">model</span></code> in place.</p></li>
+<li><p><strong>What it does</strong>: Builds one configuration. The <code class="docutils literal notranslate"><span class="pre">register</span></code> decorator calls it without arguments. Building one by hand gives a configuration that is not registered, such as one a test compares. An instance gets its own copy of <code class="docutils literal notranslate"><span class="pre">fields</span></code> and <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, so changing one instance’s list never changes another’s.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">model</span></code>, the model, and in <code class="docutils literal notranslate"><span class="pre">overrides</span></code> a keyword for each option to set on that instance. The options that can be set this way are <code class="docutils literal notranslate"><span class="pre">metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">fields</span></code>, <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>, the field lists of the five components and of the import and export columns (<code class="docutils literal notranslate"><span class="pre">resource_fields</span></code>), the five component classes, <code class="docutils literal notranslate"><span class="pre">display_name</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for any other keyword, and the errors under <a class="reference internal" href="#refused-configurations">refused configurations</a>.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">SedimentSampleConfig</span><span class="p">(</span><span class="n">table_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">])</span>
-<span class="n">config</span><span class="o">.</span><span class="n">resolve_fields</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)</span>  <span class="c1"># ["name", "depth"]</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">resolve_fields</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)</span>  <span class="c1"># ["name", "depth"]</span>
+
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">model</span></code> is the model, and each keyword in <code class="docutils literal notranslate"><span class="pre">overrides</span></code> sets an option on that instance. The options that can be set this way are <code class="docutils literal notranslate"><span class="pre">metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">fields</span></code>, <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>, the field lists of the five components and of the import and export columns (<code class="docutils literal notranslate"><span class="pre">resource_fields</span></code>), the five component classes, <code class="docutils literal notranslate"><span class="pre">display_name</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code>. Any other keyword raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. An instance gets its own copy of <code class="docutils literal notranslate"><span class="pre">fields</span></code> and <code class="docutils literal notranslate"><span class="pre">exclude</span></code>, so changing one instance’s list never changes another’s.</p>
+</section>
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" aria-label="Link to this heading: Options" href="#options" title="Link to this heading">¶</a></h2>
-<p>Each option is a class attribute of a configuration, and each can also be passed as a keyword of <code class="docutils literal notranslate"><span class="pre">overrides</span></code>.</p>
-<section id="model">
-<h3><code class="docutils literal notranslate"><span class="pre">model</span></code><a class="headerlink" aria-label="Link to this heading: model" href="#model" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">type[Model]</span></code>. Default: none, the option is required.</p>
-<p>The model the configuration describes.</p>
-<p>Accepts a concrete subclass of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or of <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>. A configuration built without a model raises <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>. The registry refuses any other model when it registers the configuration, and <a class="reference internal" href="#refused-configurations">refused configurations</a> lists what it refuses.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+<p>Each option is a class attribute of a configuration, and each can also be passed as a keyword of <code class="docutils literal notranslate"><span class="pre">overrides</span></code>. This configuration of the sediment sample sets each of them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">ModelMetadata</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+        <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span>
+        <span class="s2">"core_number"</span><span class="p">,</span>
+        <span class="p">(</span><span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">),</span>
+        <span class="s2">"texture"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">exclude</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>  <span class="c1"># no part of the type offers the image</span>
+    <span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
+    <span class="n">display_name</span> <span class="o">=</span> <span class="s2">"Sediment sample"</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="s2">"A slice of a sediment core, cut at a recorded depth."</span>
+
+
 </pre></div>
 </div>
+<section id="model">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.model" title="fairdm.registry.config.ModelConfiguration.model"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model</span></code></a><a class="headerlink" aria-label="Link to this heading: model" href="#model" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">type[Model]</span></code></p></li>
+<li><p><strong>Default</strong>: none, the option is required.</p></li>
+<li><p><strong>What it does</strong>: Names the model the configuration describes.</p></li>
+<li><p><strong>Accepts</strong>: A concrete subclass of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or of <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>. A configuration built without a model raises <code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code>. The registry refuses any other model when it registers the configuration, and <a class="reference internal" href="#refused-configurations">refused configurations</a> lists what it refuses.</p></li>
+</ul>
 </section>
 <section id="metadata">
-<h3><code class="docutils literal notranslate"><span class="pre">metadata</span></code><a class="headerlink" aria-label="Link to this heading: metadata" href="#metadata" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span> <span class="pre">|</span> <span class="pre">None</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which becomes an empty <code class="docutils literal notranslate"><span class="pre">ModelMetadata()</span></code> when the instance is built.</p>
-<p>Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. What it holds is listed under <a class="reference internal" href="#modelmetadata"><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code></a>.</p>
-<p>Accepts a <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> instance.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
-    <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">),</span>
-    <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
-<span class="p">)</span>
-</pre></div>
-</div>
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.metadata" title="fairdm.registry.config.ModelConfiguration.metadata"><code class="xref py py-attr docutils literal notranslate"><span class="pre">metadata</span></code></a><a class="headerlink" aria-label="Link to this heading: metadata" href="#metadata" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span> <span class="pre">|</span> <span class="pre">None</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which becomes an empty <code class="docutils literal notranslate"><span class="pre">ModelMetadata()</span></code> when the instance is built.</p></li>
+<li><p><strong>What it does</strong>: Describes the type for people and for other systems. The API documentation and the page of each record of the type show it, and the home page shows its description. What it holds is listed under <a class="reference internal" href="#modelmetadata"><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code></a>.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> instance.</p></li>
+</ul>
 </section>
 <section id="fields">
-<h3><code class="docutils literal notranslate"><span class="pre">fields</span></code><a class="headerlink" aria-label="Link to this heading: fields" href="#fields" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">list[str</span> <span class="pre">|</span> <span class="pre">tuple[str,</span> <span class="pre">...]]</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
-<p>The field list that every component uses when it has none of its own. An empty list leaves the choice to the framework. The order the registry tries the lists in is under <a class="reference internal" href="#how-a-field-list-is-resolved">how a field list is resolved</a>.</p>
-<p>The generated form leaves out a field with <code class="docutils literal notranslate"><span class="pre">editable=False</span></code> that it inherits from this list, and the other components keep it. The same field listed in <code class="docutils literal notranslate"><span class="pre">form_fields</span></code> raises <code class="docutils literal notranslate"><span class="pre">FieldError</span></code> when the form is built.</p>
-<p>Accepts field names of the model. A name may be a double-underscore path, such as <code class="docutils literal notranslate"><span class="pre">dataset__name</span></code>. The registry checks each segment and refuses the configuration when one does not resolve. A tuple groups names for layout and gives the same fields as writing them one by one.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">BaseSampleConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">),</span> <span class="s2">"texture"</span><span class="p">]</span>
-</pre></div>
-</div>
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.fields" title="fairdm.registry.config.ModelConfiguration.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a><a class="headerlink" aria-label="Link to this heading: fields" href="#fields" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">list[str</span> <span class="pre">|</span> <span class="pre">tuple[str,</span> <span class="pre">...]]</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the field list that every component uses when it has none of its own. An empty list leaves the choice to the framework. The order the registry tries the lists in is under <a class="reference internal" href="#resolving-a-field-list">resolving a field list</a>. The generated form leaves out a field with <code class="docutils literal notranslate"><span class="pre">editable=False</span></code> that it inherits from this list, and the other components keep it. The same field listed in <code class="docutils literal notranslate"><span class="pre">form_fields</span></code> raises <code class="docutils literal notranslate"><span class="pre">FieldError</span></code> when the form is built.</p></li>
+<li><p><strong>Accepts</strong>: Field names of the model. A name may be a double-underscore path, such as <code class="docutils literal notranslate"><span class="pre">dataset__name</span></code>. The registry checks each segment and refuses the configuration when one does not resolve. A tuple groups names for layout and gives the same fields as writing them one by one.</p></li>
+</ul>
 </section>
 <section id="exclude">
-<h3><code class="docutils literal notranslate"><span class="pre">exclude</span></code><a class="headerlink" aria-label="Link to this heading: exclude" href="#exclude" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">list[str]</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
-<p>Names that are left out of every component, including the lists you declared.</p>
-<p>Accepts any names. The registry does not check them, and a name that is not in a list has no effect.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">exclude</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>  <span class="c1"># no part of the type offers the image</span>
-</pre></div>
-</div>
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.exclude" title="fairdm.registry.config.ModelConfiguration.exclude"><code class="xref py py-attr docutils literal notranslate"><span class="pre">exclude</span></code></a><a class="headerlink" aria-label="Link to this heading: exclude" href="#exclude" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<li><p><strong>What it does</strong>: Names fields that are left out of every component, including the lists you declared.</p></li>
+<li><p><strong>Accepts</strong>: Any names. The registry does not check them, and a name that is not in a list has no effect.</p></li>
+</ul>
 </section>
 <section id="search-fields">
-<span id="search_fields"></span><h3><code class="docutils literal notranslate"><span class="pre">search_fields</span></code><a class="headerlink" aria-label="Link to this heading: search_fields" href="#search-fields" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which adds nothing.</p>
-<p>The paths that the listing’s search box matches besides the ones every record of the kind is searched by, through the <code class="docutils literal notranslate"><span class="pre">q</span></code> filter of the generated filter set. Every sample and every measurement is searched by its name, local ID and UUID. A path you list is searched as well, in the listing and in the field that chooses a record of the type, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in <code class="docutils literal notranslate"><span class="pre">admin_list_display</span></code>.</p>
-<p>Accepts paths that end in a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> or a <code class="docutils literal notranslate"><span class="pre">TextField</span></code>, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. The <a class="reference internal" href="../guides/registering-a-type.html#searching-more-fields"><span class="std std-ref">registering guide</span></a> adds the sediment sample’s core number.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">search_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">]</span>
-</pre></div>
-</div>
+<span id="id1"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.search_fields" title="fairdm.registry.config.ModelConfiguration.search_fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">search_fields</span></code></a><a class="headerlink" aria-label="Link to this heading: search_fields" href="#search-fields" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>, which adds nothing.</p></li>
+<li><p><strong>What it does</strong>: Names the paths that the listing’s search box matches besides the ones every record of the kind is searched by, through the <code class="docutils literal notranslate"><span class="pre">q</span></code> filter of the generated filter set. Every sample and every measurement is searched by its name, local ID and UUID. A path you list is searched as well, in the listing and in the field that chooses a record of the type, and listing one that is already searched changes nothing. A record is kept when any word of the search term appears, ignoring case, in any of the paths. The option does not change the search of the administration interface, which takes its own from the field list in <code class="docutils literal notranslate"><span class="pre">admin_list_display</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: Paths that end in a <code class="docutils literal notranslate"><span class="pre">CharField</span></code> or a <code class="docutils literal notranslate"><span class="pre">TextField</span></code>, including their subclasses. A path that names no field, or ends in a number, a boolean, a date or a geometry, is refused. The <a class="reference internal" href="../guides/registering-a-type.html#searching-more-fields"><span class="std std-ref">registering guide</span></a> adds the sediment sample’s core number.</p></li>
+</ul>
 </section>
 <section id="display-name">
-<span id="display_name"></span><h3><code class="docutils literal notranslate"><span class="pre">display_name</span></code><a class="headerlink" aria-label="Link to this heading: display_name" href="#display-name" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, which makes <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> return the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p>
-<p>A human-readable name for the type. <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> returns it. The portal’s own pages name a type by the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, not by this option.</p>
-<p>Accepts any string.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display_name</span> <span class="o">=</span> <span class="s2">"Sediment sample"</span>
-</pre></div>
-</div>
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.display_name" title="fairdm.registry.config.ModelConfiguration.display_name"><code class="xref py py-attr docutils literal notranslate"><span class="pre">display_name</span></code></a><a class="headerlink" aria-label="Link to this heading: display_name" href="#display-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, which makes <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> return the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Gives a human-readable name for the type. <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> returns it. The portal’s own pages name a type by the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, not by this option.</p></li>
+<li><p><strong>Accepts</strong>: Any string.</p></li>
+</ul>
 </section>
 <section id="description">
-<h3><code class="docutils literal notranslate"><span class="pre">description</span></code><a class="headerlink" aria-label="Link to this heading: description" href="#description" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p>
-<p>A sentence about the type. The portal shows it where it describes the type, unless <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> is set, which takes its place. <code class="docutils literal notranslate"><span class="pre">get_description()</span></code> returns <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> first, then this option, then the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p>
-<p>Accepts any string.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">description</span> <span class="o">=</span> <span class="s2">"A slice of a sediment core, cut at a recorded depth."</span>
-</pre></div>
-</div>
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.description" title="fairdm.registry.config.ModelConfiguration.description"><code class="xref py py-attr docutils literal notranslate"><span class="pre">description</span></code></a><a class="headerlink" aria-label="Link to this heading: description" href="#description" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives a sentence about the type. The portal shows it where it describes the type, unless <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> is set, which takes its place. <code class="docutils literal notranslate"><span class="pre">get_description()</span></code> returns <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> first, then this option, then the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: Any string.</p></li>
+</ul>
 </section>
 </section>
 <section id="component-field-lists">
@@ -444,34 +481,45 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">form_fields</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.form_fields" title="fairdm.registry.config.ModelConfiguration.form_fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">form_fields</span></code></a></p></td>
 <td><p>form</p></td>
 <td><p>The fields of the form on a record’s <strong>Edit details</strong> page.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_fields</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.table_fields" title="fairdm.registry.config.ModelConfiguration.table_fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">table_fields</span></code></a></p></td>
 <td><p>table</p></td>
 <td><p>The columns of the listing table.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filterset_fields</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.filterset_fields" title="fairdm.registry.config.ModelConfiguration.filterset_fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">filterset_fields</span></code></a></p></td>
 <td><p>filter set</p></td>
 <td><p>The filters of the listing.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serializer_fields</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.serializer_fields" title="fairdm.registry.config.ModelConfiguration.serializer_fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">serializer_fields</span></code></a></p></td>
 <td><p>serializer</p></td>
 <td><p>The fields the API adds to those every sample or measurement carries.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resource_fields</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.resource_fields" title="fairdm.registry.config.ModelConfiguration.resource_fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">resource_fields</span></code></a></p></td>
 <td><p>import and export</p></td>
 <td><p>The columns of the type’s import and export file.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">admin_list_display</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.admin_list_display" title="fairdm.registry.config.ModelConfiguration.admin_list_display"><code class="xref py py-attr docutils literal notranslate"><span class="pre">admin_list_display</span></code></a></p></td>
 <td><p>admin</p></td>
 <td><p>The fields the administration changelist draws its columns, search and filters from. The add and change forms show every field of the model.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSampleConfiguration</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleListsConfig</span><span class="p">(</span><span class="n">BaseSampleConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">]</span>
+    <span class="n">serializer_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">,</span> <span class="s2">"collected_on"</span><span class="p">,</span> <span class="s2">"texture"</span><span class="p">]</span>
+    <span class="n">resource_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"core_number"</span><span class="p">,</span> <span class="s2">"depth"</span><span class="p">]</span>
+
+
 </pre></div>
 </div>
 </section>
@@ -486,42 +534,45 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">form_class</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.form_class" title="fairdm.registry.config.ModelConfiguration.form_class"><code class="xref py py-attr docutils literal notranslate"><span class="pre">form_class</span></code></a></p></td>
 <td><p>form</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">django.forms.ModelForm</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_class</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.table_class" title="fairdm.registry.config.ModelConfiguration.table_class"><code class="xref py py-attr docutils literal notranslate"><span class="pre">table_class</span></code></a></p></td>
 <td><p>table</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">django_tables2.Table</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filterset_class</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.filterset_class" title="fairdm.registry.config.ModelConfiguration.filterset_class"><code class="xref py py-attr docutils literal notranslate"><span class="pre">filterset_class</span></code></a></p></td>
 <td><p>filter set</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">django_filters.FilterSet</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serializer_class</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.serializer_class" title="fairdm.registry.config.ModelConfiguration.serializer_class"><code class="xref py py-attr docutils literal notranslate"><span class="pre">serializer_class</span></code></a></p></td>
 <td><p>serializer</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rest_framework.serializers.BaseSerializer</span></code>, and the base serializer of the type’s kind when the API loads: <code class="docutils literal notranslate"><span class="pre">BaseSampleSerializer</span></code> or <code class="docutils literal notranslate"><span class="pre">BaseMeasurementSerializer</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">admin_class</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.admin_class" title="fairdm.registry.config.ModelConfiguration.admin_class"><code class="xref py py-attr docutils literal notranslate"><span class="pre">admin_class</span></code></a></p></td>
 <td><p>admin</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">django.contrib.admin.ModelAdmin</span></code>, and <code class="docutils literal notranslate"><span class="pre">SampleChildAdmin</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code> for the type’s kind</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. A portal takes a generated part over in the ways the <a class="reference internal" href="../../framework/guides/templates-and-components.html#replace-a-generated-part"><span class="std std-ref">Templates and components guide</span></a> gives.</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">sediments/config.py</span><a class="headerlink" aria-label="Link to this code: sediments/config.py" href="#id2" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
-<span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="n">table_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementTable</span>
-<span class="n">filterset_fields</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="n">filterset_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementFilter</span>
-<span class="n">admin_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementAdmin</span>
-<span class="n">serializer_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementSerializer</span>
+<p>A class option accepts the class or its dotted path. A path is imported when the instance is built, so a wrong path fails at start-up. A component whose class is set cannot also have a field list, whether declared on the configuration or inherited from its base. The registry refuses the configuration. A portal takes a generated part over in the ways the <a class="reference internal" href="../../framework/guides/templates-and-components.html#replace-a-generated-part"><span class="std std-ref">Templates and components guide</span></a> gives. This configuration of the grain size measurement gives its form as a class and its table as a dotted path:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeMeasurementConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+    <span class="n">form_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">GrainSizeMeasurementForm</span>
+    <span class="n">table_fields</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">table_class</span> <span class="o">=</span> <span class="s2">"sediments.tables.GrainSizeMeasurementTable"</span>
+
+
 </pre></div>
-</div>
 </div>
 </section>
 <section id="components">
@@ -572,8 +623,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>What each factory chooses is in <a class="reference internal" href="../guides/registering-a-type.html#what-it-produces"><span class="std std-ref">What registering a type produces</span></a>.</p>
 </section>
-<section id="how-a-field-list-is-resolved">
-<h2>How a field list is resolved<a class="headerlink" aria-label="Link to this heading: How a field list is resolved" href="#how-a-field-list-is-resolved" title="Link to this heading">¶</a></h2>
+<section id="resolving-a-field-list">
+<h2>Resolving a field list<a class="headerlink" aria-label="Link to this heading: Resolving a field list" href="#resolving-a-field-list" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">resolve_fields(component)</span></code> decides which fields a component is built from. It takes the first of these that applies:</p>
 <ol class="arabic simple">
 <li><p>The component’s own list, when it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -586,57 +637,126 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="methods">
 <h2>Methods<a class="headerlink" aria-label="Link to this heading: Methods" href="#methods" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_form_class()</span></code></p></td>
-<td><p>The form class: the one in <code class="docutils literal notranslate"><span class="pre">form_class</span></code>, or one generated from <code class="docutils literal notranslate"><span class="pre">resolve_fields(&quot;form&quot;)</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_table_class()</span></code></p></td>
-<td><p>The table class, in the same way.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_filterset_class()</span></code></p></td>
-<td><p>The filter set class, generated with <code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code> as its search paths.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_serializer_class()</span></code></p></td>
-<td><p>The serializer class.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_admin_class()</span></code></p></td>
-<td><p>The admin class.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resolve_fields(component)</span></code></p></td>
-<td><p>The flat list of field names for a component. <code class="docutils literal notranslate"><span class="pre">component</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;form&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;filterset&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;serializer&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;admin&quot;</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code></p></td>
-<td><p>The paths every record of the kind is searched by (<code class="docutils literal notranslate"><span class="pre">[&quot;name&quot;,</span> <span class="pre">&quot;local_id&quot;,</span> <span class="pre">&quot;uuid&quot;]</span></code> for a sample and for a measurement), then those of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> that are not among them.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_default_fields(model)</span></code></p></td>
-<td><p>The framework’s own choice of field names for a model. A class method.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display_name</span></code>, or the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_description()</span></code></p></td>
-<td><p>The description, as <code class="docutils literal notranslate"><span class="pre">description</span></code> explains.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_slug()</span></code></p></td>
-<td><p>The model’s lower-case name. The listing address and the listing’s URL name use it.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_verbose_name()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_verbose_name_plural()</span></code></p></td>
-<td><p>The model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>. The menu entries and the listing headings use the plural.</p></td>
-</tr>
-</tbody>
-</table>
+<p>The framework reaches every part of a type through these methods. No accessor caches its result. Each call resolves or builds the class again, so overriding an accessor changes what every part of the framework receives. This module calls each of them on the sediment sample’s registration:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">get_for_model</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">)</span>
+<span class="n">form_class</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_form_class</span><span class="p">()</span>  <span class="c1"># SedimentSampleForm</span>
+<span class="n">table_class</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_table_class</span><span class="p">()</span>
+<span class="n">filterset_class</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_filterset_class</span><span class="p">()</span>
+<span class="n">serializer_class</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_serializer_class</span><span class="p">()</span>
+<span class="n">admin_class</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_admin_class</span><span class="p">()</span>
+<span class="n">table_fields</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">resolve_fields</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)</span>
+<span class="n">search_fields</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">get_search_fields</span><span class="p">()</span>
+<span class="p">)</span>  <span class="c1"># ["name", "local_id", "uuid", "core_number"]</span>
+<span class="n">default_fields</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_default_fields</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">)</span>
+<span class="n">display_name</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_display_name</span><span class="p">()</span>  <span class="c1"># "sediment sample"</span>
+<span class="n">description</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_description</span><span class="p">()</span>
+<span class="n">slug</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_slug</span><span class="p">()</span>  <span class="c1"># "sedimentsample"</span>
+<span class="n">verbose_name</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_verbose_name</span><span class="p">()</span>
+<span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get_verbose_name_plural</span><span class="p">()</span>
+
+</pre></div>
 </div>
-<p>No accessor caches its result. Each call resolves or builds the class again, so overriding an accessor changes what every part of the framework receives.</p>
+<section id="get-form-class">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_form_class" title="fairdm.registry.config.ModelConfiguration.get_form_class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_form_class()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_form_class()" href="#get-form-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_form_class()</span></code></p></li>
+<li><p><strong>Returns</strong>: The form class: the one in <code class="docutils literal notranslate"><span class="pre">form_class</span></code>, or one generated from <code class="docutils literal notranslate"><span class="pre">resolve_fields(&quot;form&quot;)</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-table-class">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_table_class" title="fairdm.registry.config.ModelConfiguration.get_table_class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_table_class()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_table_class()" href="#get-table-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_table_class()</span></code></p></li>
+<li><p><strong>Returns</strong>: The table class: the one in <code class="docutils literal notranslate"><span class="pre">table_class</span></code>, or one generated from <code class="docutils literal notranslate"><span class="pre">resolve_fields(&quot;table&quot;)</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-filterset-class">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_filterset_class" title="fairdm.registry.config.ModelConfiguration.get_filterset_class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_filterset_class()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_filterset_class()" href="#get-filterset-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_filterset_class()</span></code></p></li>
+<li><p><strong>Returns</strong>: The filter set class: the one in <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code>, or one generated with <code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code> as its search paths.</p></li>
+</ul>
+</section>
+<section id="get-serializer-class">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_serializer_class" title="fairdm.registry.config.ModelConfiguration.get_serializer_class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_serializer_class()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_serializer_class()" href="#get-serializer-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_serializer_class()</span></code></p></li>
+<li><p><strong>Returns</strong>: The serializer class.</p></li>
+</ul>
+</section>
+<section id="get-admin-class">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_admin_class" title="fairdm.registry.config.ModelConfiguration.get_admin_class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_admin_class()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_admin_class()" href="#get-admin-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_admin_class()</span></code></p></li>
+<li><p><strong>Returns</strong>: The admin class.</p></li>
+</ul>
+</section>
+<section id="resolve-fields">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.resolve_fields" title="fairdm.registry.config.ModelConfiguration.resolve_fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">resolve_fields()</span></code></a><a class="headerlink" aria-label="Link to this heading: resolve_fields()" href="#resolve-fields" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">resolve_fields(component)</span></code></p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;form&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;filterset&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;serializer&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;admin&quot;</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The flat list of field names for the component, chosen in the order under <a class="reference internal" href="#resolving-a-field-list">resolving a field list</a>.</p></li>
+</ul>
+</section>
+<section id="get-search-fields">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_search_fields" title="fairdm.registry.config.ModelConfiguration.get_search_fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_search_fields()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_search_fields()" href="#get-search-fields" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_search_fields()</span></code></p></li>
+<li><p><strong>Returns</strong>: The paths every record of the kind is searched by (<code class="docutils literal notranslate"><span class="pre">[&quot;name&quot;,</span> <span class="pre">&quot;local_id&quot;,</span> <span class="pre">&quot;uuid&quot;]</span></code> for a sample and for a measurement), then those of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> that are not among them.</p></li>
+</ul>
+</section>
+<section id="get-default-fields">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_default_fields" title="fairdm.registry.config.ModelConfiguration.get_default_fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_default_fields()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_default_fields()" href="#get-default-fields" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_default_fields(model)</span></code>, a class method.</p></li>
+<li><p><strong>Returns</strong>: The framework’s own choice of field names for a model.</p></li>
+</ul>
+</section>
+<section id="get-display-name">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_display_name" title="fairdm.registry.config.ModelConfiguration.get_display_name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_display_name()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_display_name()" href="#get-display-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">display_name</span></code>, or the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-description">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_description" title="fairdm.registry.config.ModelConfiguration.get_description"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_description()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_description()" href="#get-description" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_description()</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> when it is set, then the <code class="docutils literal notranslate"><span class="pre">description</span></code> option, then the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-slug">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_slug" title="fairdm.registry.config.ModelConfiguration.get_slug"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_slug()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_slug()" href="#get-slug" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_slug()</span></code></p></li>
+<li><p><strong>Returns</strong>: The model’s lower-case name. The listing address and the listing’s URL name use it.</p></li>
+</ul>
+</section>
+<section id="get-verbose-name">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_verbose_name" title="fairdm.registry.config.ModelConfiguration.get_verbose_name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_verbose_name()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_verbose_name()" href="#get-verbose-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_verbose_name()</span></code></p></li>
+<li><p><strong>Returns</strong>: The model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-verbose-name-plural">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelConfiguration.get_verbose_name_plural" title="fairdm.registry.config.ModelConfiguration.get_verbose_name_plural"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_verbose_name_plural()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_verbose_name_plural()" href="#get-verbose-name-plural" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_verbose_name_plural()</span></code></p></li>
+<li><p><strong>Returns</strong>: The model’s <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>. The menu entries and the listing headings use it.</p></li>
+</ul>
+</section>
 </section>
 <section id="modelmetadata">
 <h2>ModelMetadata<a class="headerlink" aria-label="Link to this heading: ModelMetadata" href="#modelmetadata" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> holds what a registered type says about itself. It takes its attributes as arguments, all optional.</p>
+<p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.ModelMetadata" title="fairdm.registry.config.ModelMetadata"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelMetadata</span></code></a> holds what a registered type says about itself. It takes its attributes as arguments, all optional.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -685,7 +805,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The API documentation shows <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">authority</span></code>, <code class="docutils literal notranslate"><span class="pre">citation</span></code> and <code class="docutils literal notranslate"><span class="pre">keywords</span></code> in the description of the type’s list operation, and <code class="docutils literal notranslate"><span class="pre">repository_url</span></code> as a link. The page of a record shows <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">authority</span></code>, <code class="docutils literal notranslate"><span class="pre">citation</span></code> and <code class="docutils literal notranslate"><span class="pre">keywords</span></code> too. <code class="docutils literal notranslate"><span class="pre">maintainer</span></code> and <code class="docutils literal notranslate"><span class="pre">maintainer_email</span></code> are not shown anywhere.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Authority</span></code> and <code class="docutils literal notranslate"><span class="pre">Citation</span></code> take keyword arguments only.</p>
+<p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Authority" title="fairdm.registry.config.Authority"><code class="xref py py-class docutils literal notranslate"><span class="pre">Authority</span></code></a> and <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.Citation" title="fairdm.registry.config.Citation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Citation</span></code></a> take keyword arguments only.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
@@ -729,11 +849,39 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Authority</span><span class="p">,</span> <span class="n">Citation</span><span class="p">,</span> <span class="n">ModelMetadata</span>
+
+<span class="n">metadata</span> <span class="o">=</span> <span class="n">ModelMetadata</span><span class="p">(</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"A slice of a sediment core, cut at a recorded depth."</span><span class="p">,</span>
+    <span class="n">authority</span><span class="o">=</span><span class="n">Authority</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Sediment Core Working Group"</span><span class="p">,</span>
+        <span class="n">short_name</span><span class="o">=</span><span class="s2">"SCWG"</span><span class="p">,</span>
+        <span class="n">website</span><span class="o">=</span><span class="s2">"https://sediment-cores.example.org"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">keywords</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediment"</span><span class="p">,</span> <span class="s2">"core"</span><span class="p">,</span> <span class="s2">"stratigraphy"</span><span class="p">],</span>
+    <span class="n">repository_url</span><span class="o">=</span><span class="s2">"https://code.example.org/sediment-cores/portal"</span><span class="p">,</span>
+    <span class="n">citation</span><span class="o">=</span><span class="n">Citation</span><span class="p">(</span>
+        <span class="n">text</span><span class="o">=</span><span class="s2">"Sediment Core Working Group (2025). Slicing a sediment core."</span><span class="p">,</span>
+        <span class="n">doi</span><span class="o">=</span><span class="s2">"10.5555/sediment-cores.2025"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">maintainer</span><span class="o">=</span><span class="s2">"Ana Lima"</span><span class="p">,</span>
+    <span class="n">maintainer_email</span><span class="o">=</span><span class="s2">"ana.lima@sediment-cores.example.org"</span><span class="p">,</span>
+<span class="p">)</span>
+
+</pre></div>
+</div>
 </section>
 <section id="base-configurations">
 <h2>Base configurations<a class="headerlink" aria-label="Link to this heading: Base configurations" href="#base-configurations" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">SampleConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementConfig</span></code> are subclasses of <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> that add nothing. They say at the call site which kind of type is registered, and they set no fields.</p>
-<p><code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code> do set fields. A type extends the one for its kind, and the page of each model describes its values.</p>
+<p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.SampleConfig" title="fairdm.registry.config.SampleConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleConfig</span></code></a> and <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.MeasurementConfig" title="fairdm.registry.config.MeasurementConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementConfig</span></code></a> are subclasses of <code class="docutils literal notranslate"><span class="pre">ModelConfiguration</span></code> that add nothing. They say at the call site which kind of type is registered, and they set no fields, so every component of this configuration comes from the framework’s own choice:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleConfig</span>
+
+<span class="n">default_config</span> <span class="o">=</span> <span class="n">SampleConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">SedimentSample</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code> do set fields. A type extends the one for its kind, as <code class="docutils literal notranslate"><span class="pre">sediments/config.py</span></code> does, and the page of each model describes its values.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
@@ -742,11 +890,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.sample.config.html#fairdm.core.sample.config.BaseSampleConfiguration" title="fairdm.core.sample.config.BaseSampleConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSampleConfiguration</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.config</span></code></p></td>
 <td><p><a class="reference internal" href="sample.html#base-configuration"><span class="std std-ref">Sample model</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.measurement.config.html#fairdm.core.measurement.config.BaseMeasurementConfiguration" title="fairdm.core.measurement.config.BaseMeasurementConfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.config</span></code></p></td>
 <td><p><a class="reference internal" href="measurement.html#base-configuration"><span class="std std-ref">Measurement model</span></a></p></td>
 </tr>
@@ -843,22 +991,40 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#import">Import</a></li>
-<li><a class="daisy-toc-link reference internal" href="#declaring-a-configuration">Declaring a configuration</a></li>
+<li><a class="daisy-toc-link reference internal" href="#declaring-a-configuration">Declaring a configuration</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#modelconfiguration"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelConfiguration</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#options">Options</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#metadata"><code class="docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fields"><code class="docutils literal notranslate"><span class="pre">fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#exclude"><code class="docutils literal notranslate"><span class="pre">exclude</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#search-fields"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#display-name"><code class="docutils literal notranslate"><span class="pre">display_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#model"><code class="xref py py-attr docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#metadata"><code class="xref py py-attr docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#exclude"><code class="xref py py-attr docutils literal notranslate"><span class="pre">exclude</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">search_fields</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#display-name"><code class="xref py py-attr docutils literal notranslate"><span class="pre">display_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#description"><code class="xref py py-attr docutils literal notranslate"><span class="pre">description</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#component-field-lists">Component field lists</a></li>
 <li><a class="daisy-toc-link reference internal" href="#component-classes">Component classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#components">Components</a></li>
-<li><a class="daisy-toc-link reference internal" href="#how-a-field-list-is-resolved">How a field list is resolved</a></li>
-<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a></li>
+<li><a class="daisy-toc-link reference internal" href="#resolving-a-field-list">Resolving a field list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-form-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_form_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-table-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_table_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-filterset-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_filterset_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-serializer-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_serializer_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-admin-class"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_admin_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#resolve-fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">resolve_fields()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-search-fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_search_fields()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-default-fields"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_default_fields()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-display-name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_display_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-description"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_description()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-slug"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_slug()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-verbose-name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_verbose_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-verbose-name-plural"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_verbose_name_plural()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#modelmetadata">ModelMetadata</a></li>
 <li><a class="daisy-toc-link reference internal" href="#base-configurations">Base configurations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#refused-configurations">Refused configurations</a></li>

@@ -502,15 +502,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">join_profile</span></code></strong> joins an unclaimed profile to an account that is already signed in, and is what the “Is this you?” step calls.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">join_profile</span></code> keeps the account and deletes the profile, so everything the profile held has to move. <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> does the moving: credits, identifiers, affiliations, email addresses and sign-ins. Where both people are credited on one record the kept credit takes the higher level and the roles of both. A refusal is a <code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code>, whose message is safe to show:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimingError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimMethod</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.claiming</span><span class="w"> </span><span class="kn">import</span> <span class="n">join_profile</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">guide_examples/claiming.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/claiming.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">join</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">profile</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Join an unclaimed profile to a signed-in account and read a refusal."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimingError</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimMethod</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.claiming</span><span class="w"> </span><span class="kn">import</span> <span class="n">join_profile</span>
 
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">join_profile</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="n">ClaimMethod</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ClaimingError</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">join_profile</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="n">ClaimMethod</span><span class="o">.</span><span class="n">EMAIL</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ClaimingError</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">message</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>When <code class="docutils literal notranslate"><span class="pre">profile</span></code> is already claimed, <code class="docutils literal notranslate"><span class="pre">message</span></code> is “This profile has already been claimed.” and the refusal is logged.</p>
 <p>Every outcome, failures included, is written to <code class="docutils literal notranslate"><span class="pre">ClaimingAuditLog</span></code>. <code class="docutils literal notranslate"><span class="pre">candidates_for(person)</span></code> finds the profiles that may be theirs. A <code class="docutils literal notranslate"><span class="pre">Candidate</span></code> is <code class="docutils literal notranslate"><span class="pre">strong</span></code> when the ORCID iD or a confirmed address matched, and then the step joins it at once. A match by name alone is only recorded, with <code class="docutils literal notranslate"><span class="pre">ask</span></code>, as a <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> for a community manager.</p>
@@ -519,8 +527,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> moves FairDM’s own models and then deletes the profile. A model of yours with a foreign key to <code class="docutils literal notranslate"><span class="pre">Person</span></code> is deleted with it when the key is <code class="docutils literal notranslate"><span class="pre">CASCADE</span></code>. The loans addon would lose every loan of a ghost borrower the day the ghost was claimed.</p>
 </div>
 <p>Hook in where the data is still there. <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> writes its log entry before it deletes the profile, in the same transaction, and names both people in the entry’s <code class="docutils literal notranslate"><span class="pre">details</span></code>. A receiver on the log moves the loans first:</p>
-<div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-text">loans/merging.py</span><a class="headerlink" aria-label="Link to this code: loans/merging.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">loans/merging.py</span><a class="headerlink" aria-label="Link to this code: loans/merging.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">post_save</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">receiver</span>
 
@@ -550,23 +558,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>The review page<a class="headerlink" aria-label="Link to this heading: The review page" href="#the-review-page" title="Link to this heading">¶</a></h2>
 <p>A match by name, a request to manage an organization nobody manages, and an answer to an invitation of “it isn’t me” wait for a community manager. They are listed at <code class="docutils literal notranslate"><span class="pre">/review/requests/</span></code>, named <code class="docutils literal notranslate"><span class="pre">onboarding:review-requests</span></code>, which opens only for someone who holds the Community Manager portal role: a visitor is sent to sign in and everyone else, a superuser in no group included, gets 403.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Reviewing(by)</span></code> carries the decisions, and the page is a thin layer over it. Each decision locks the row, reads its status again inside the lock and refuses a second decision, so two managers deciding at once get one answer:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProfileClaim</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.reviewing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reviewing</span><span class="p">,</span> <span class="n">ReviewRefused</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">guide_examples/claiming.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/claiming.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">approve_the_waiting_claim</span><span class="p">(</span><span class="n">manager</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Approve the one claim waiting for a community manager and read a refusal."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProfileClaim</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.reviewing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Reviewing</span><span class="p">,</span> <span class="n">ReviewRefused</span>
 
-<span class="p">[</span><span class="n">claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">ProfileClaim</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">waiting</span><span class="p">()</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">approve_claim</span><span class="p">(</span><span class="n">claim</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ReviewRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="p">[</span><span class="n">claim</span><span class="p">]</span> <span class="o">=</span> <span class="n">ProfileClaim</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">waiting</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">Reviewing</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span><span class="o">.</span><span class="n">approve_claim</span><span class="p">(</span><span class="n">claim</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ReviewRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">message</span>
 </pre></div>
+</div>
 </div>
 <p>Approving joins the claimed profile to the claimant’s account with <code class="docutils literal notranslate"><span class="pre">join_profile</span></code> and emails the claimant afterwards. A decision that is made twice refuses with “That claim is already decided.”, and a manager can’t decide their own claim. The admin lists claims and invitations but offers no action, so the page is the one place they are decided.</p>
 </section>
 <section id="the-profile-form">
 <h2>The profile form<a class="headerlink" aria-label="Link to this heading: The profile form" href="#the-profile-form" title="Link to this heading">¶</a></h2>
 <p>A person, an organization’s owner and a community manager edit a profile on one page, the <code class="docutils literal notranslate"><span class="pre">Update</span></code> plugin of the contributor overview. The form it shows comes from <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROFILE_FORMS</span></code>, which names a dotted path for <code class="docutils literal notranslate"><span class="pre">person</span></code> and for <code class="docutils literal notranslate"><span class="pre">organization</span></code>. A kind left out keeps FairDM’s form. The sediment cores portal drops the languages field from its people:</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">loans/profile.py</span><a class="headerlink" aria-label="Link to this code: loans/profile.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">loans/profile.py</span><a class="headerlink" aria-label="Link to this code: loans/profile.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PersonProfileForm</span> <span class="k">as</span> <span class="n">ShippedPersonProfileForm</span><span class="p">,</span>
 <span class="p">)</span>
@@ -582,19 +596,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">loans/profile_settings.py</span><a class="headerlink" aria-label="Link to this code: loans/profile_settings.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FAIRDM_PROFILE_FORMS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="s2">"loans.profile.PersonProfileForm"</span><span class="p">}</span>
 </pre></div>
+</div>
 </div>
 <p>A field left out of <code class="docutils literal notranslate"><span class="pre">Meta.fields</span></code> is removed from the form. A <code class="docutils literal notranslate"><span class="pre">sections</span></code> tuple groups fields under headings, and a field no section names is drawn after the last one. The page supplies the <code class="docutils literal notranslate"><span class="pre">&lt;form&gt;</span></code> tag and the buttons, so the form carries neither. Who may open the page is the contributor’s own <code class="docutils literal notranslate"><span class="pre">is_editable_by</span></code>: the person themselves, or a community manager while nobody can sign in to the profile. The shipped forms and <code class="docutils literal notranslate"><span class="pre">LinesField</span></code> are in the <a class="reference internal" href="../reference/profile-forms.html"><span class="std std-doc">profile forms reference</span></a>.</p>
 </section>
 <section id="legal-documents">
 <h2>Legal documents<a class="headerlink" aria-label="Link to this heading: Legal documents" href="#legal-documents" title="Link to this heading">¶</a></h2>
 <p>FairDM installs django-mvp-compliance, whose <code class="docutils literal notranslate"><span class="pre">AgreementMiddleware</span></code> holds a signed-in person at <code class="docutils literal notranslate"><span class="pre">/legal/agree/</span></code> until they have accepted every enforced document that is published. A visitor is never held, and FairDM ships no documents, so the check asks nobody until a portal publishes one. The pages that stay reachable are the agree page, the legal pages, sign-out and static files, plus any address beneath an entry of <code class="docutils literal notranslate"><span class="pre">MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS</span></code>. FairDM sets it to <code class="docutils literal notranslate"><span class="pre">[&quot;/hijack/&quot;]</span></code>, so an addon with a public page of its own extends the list in its setup module instead of replacing it:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">loans/exempt_urls.py</span><a class="headerlink" aria-label="Link to this code: loans/exempt_urls.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="o">*</span><span class="n">MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS</span><span class="p">,</span>
+    <span class="o">*</span><span class="n">MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS</span><span class="p">,</span>  <span class="c1"># noqa: F821 - in scope when FairDM runs this module</span>
     <span class="s2">"/loan-policy/"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">MVP_COMPLIANCE_AGREEMENT_EXEMPT_USERS</span></code> lists usernames to let through, and an account that holds the <a class="reference internal" href="../reference/legal-documents.html#permissions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">mvp_compliance.skip_agreement</span></code> permission</span></a> is let through too. A list setting given as a string is reported by <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code> as <code class="docutils literal notranslate"><span class="pre">mvp_compliance.E003</span></code>, and an interval that isn’t a number as <code class="docutils literal notranslate"><span class="pre">mvp_compliance.E004</span></code>.</p>
 </section>

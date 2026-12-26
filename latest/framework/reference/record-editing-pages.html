@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/record-editing-pages.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A project, a dataset, a sample and a measurement are edited through the same six pages, each a plugin class in fairdm/core/editing.py registered on all four record models. The entries below give a ..." />
-<meta name="description" content="A project, a dataset, a sample and a measurement are edited through the same six pages, each a plugin class in fairdm/core/editing.py registered on all four record models. The entries below give a ..." />
+<meta property="og:description" content="A project, a dataset, a sample and a measurement are edited through the same six pages, and a sample type or measurement type a portal registers receives them with no further work. Each page is a p..." />
+<meta name="description" content="A project, a dataset, a sample and a measurement are edited through the same six pages, and a sample type or measurement type a portal registers receives them with no further work. Each page is a p..." />
 
     <title>Record editing pages &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,25 +402,39 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-pages">The pages</a></li>
-<li><a class="daisy-toc-link reference internal" href="#recordeditingpage"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-edit-links">The edit links</a></li>
-<li><a class="daisy-toc-link reference internal" href="#editdetails"><code class="docutils literal notranslate"><span class="pre">EditDetails</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#editdescriptions"><code class="docutils literal notranslate"><span class="pre">EditDescriptions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#editkeywords"><code class="docutils literal notranslate"><span class="pre">EditKeywords</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#editkeydates-and-editidentifiers"><code class="docutils literal notranslate"><span class="pre">EditKeyDates</span></code> and <code class="docutils literal notranslate"><span class="pre">EditIdentifiers</span></code></a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#row-sets">Row sets</a></li>
-<li><a class="daisy-toc-link reference internal" href="#date-ordering">Date ordering</a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordeditingpage"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#permission-for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permission_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">overview_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#verdict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">verdict()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#may-be-used-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">may_be_used_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#name-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">name_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#without-form-tag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_form_tag()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-success-message"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_success_message()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-success-url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_success_url()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#deleterecord"><code class="docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#edit-links">Edit links</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_links()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#editdetails"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditDetails</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#editdescriptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditDescriptions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#editkeywords"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditKeywords</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#dates-and-identifiers">Dates and identifiers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#row-sets">Row sets</a></li>
+<li><a class="daisy-toc-link reference internal" href="#date-ordering">Date ordering</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#date-ordering-formset"><code class="xref py py-func docutils literal notranslate"><span class="pre">date_ordering_formset()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#deleterecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="record-editing-pages">
 <h1>Record editing pages<a class="headerlink" aria-label="Link to this heading: Record editing pages" href="#record-editing-pages" title="Link to this heading">¶</a></h1>
-<p>A project, a dataset, a sample and a measurement are edited through the same six pages, each a plugin class in <code class="docutils literal notranslate"><span class="pre">fairdm/core/editing.py</span></code> registered on all four record models.</p>
-<p>The entries below give a page’s address, who may open it and the building blocks behind it. A sample type or measurement type a portal registers receives the pages with no further work. The user guides show the screens, starting with <a class="reference internal" href="../../users/projects/edit-details.html"><span class="std std-doc">Edit details</span></a>.</p>
+<p>A project, a dataset, a sample and a measurement are edited through the same six pages, and a sample type or measurement type a portal registers receives them with no further work.</p>
+<p>Each page is a plugin class in <code class="docutils literal notranslate"><span class="pre">fairdm/core/editing.py</span></code>, registered on all four record models. The user guides show the screens, starting with <a class="reference internal" href="../../users/projects/edit-details.html"><span class="std std-doc">Edit details</span></a>.</p>
 <section id="the-pages">
 <h2>The pages<a class="headerlink" aria-label="Link to this heading: The pages" href="#the-pages" title="Link to this heading">¶</a></h2>
 <p>Each page is registered with <code class="docutils literal notranslate"><span class="pre">menu=False</span></code>, so the tab strip beside the overview never lists it. The plugin name is the last segment of the address and the URL name in the namespace of the record’s kind: <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>.</p>
@@ -473,17 +487,32 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The other record types swap <code class="docutils literal notranslate"><span class="pre">/samples/</span></code> for <code class="docutils literal notranslate"><span class="pre">/projects/</span></code>, <code class="docutils literal notranslate"><span class="pre">/datasets/</span></code> or <code class="docutils literal notranslate"><span class="pre">/measurements/</span></code>. The name resolves the same whatever the sample’s type:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"key-dates"</span><span class="p">)</span>
-<span class="go">'/samples/0b8f1c2e-…/key-dates/'</span>
+<p>The other record types swap <code class="docutils literal notranslate"><span class="pre">/samples/</span></code> for <code class="docutils literal notranslate"><span class="pre">/projects/</span></code>, <code class="docutils literal notranslate"><span class="pre">/datasets/</span></code> or <code class="docutils literal notranslate"><span class="pre">/measurements/</span></code>. The name resolves the same whatever the sample’s type.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/record_editing_pages.py</span><a class="headerlink" aria-label="Link to this code: reference/record_editing_pages.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">key_dates_address</span><span class="p">(</span><span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Resolve the address of a record's key dates page."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"key-dates"</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+<p>For a sample the call returns the address with the sample’s own <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/samples/0b8f1c2e-…/key-dates/
 </pre></div>
 </div>
 <p>Every page ends by returning to the record’s own page with the message <code class="docutils literal notranslate"><span class="pre">Saved</span> <span class="pre">&lt;name&gt;.</span></code> Delete says which record was deleted.</p>
 </section>
 <section id="recordeditingpage">
-<h2><code class="docutils literal notranslate"><span class="pre">RecordEditingPage</span></code><a class="headerlink" aria-label="Link to this heading: RecordEditingPage" href="#recordeditingpage" title="Link to this heading">¶</a></h2>
-<p>The class every page inherits, a <code class="docutils literal notranslate"><span class="pre">Plugin</span></code> that holds who may open a page and where it leads afterwards. A plugin has one <code class="docutils literal notranslate"><span class="pre">permission</span></code> attribute and a page is registered on four record types, so the rule that reads <code class="docutils literal notranslate"><span class="pre">access</span></code> lives here.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage" title="fairdm.core.editing.RecordEditingPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordEditingPage" href="#recordeditingpage" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds who may open a page and where it leads afterwards. A plugin has one <code class="docutils literal notranslate"><span class="pre">permission</span></code> attribute and a page is registered on four record types, so the rule that reads <code class="docutils literal notranslate"><span class="pre">access</span></code> lives here.</p></li>
+<li><p><strong>Accepts</strong>: Nothing on its own. Each of the six pages inherits it.</p></li>
+</ul>
+<p>These attributes are declared on the class.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -516,40 +545,62 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">permission_for(record)</span></code></p></td>
-<td><p>The permission that opens the page on a record</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview_for(record)</span></code></p></td>
-<td><p>The overview plugin class of the record’s kind, whose <code class="docutils literal notranslate"><span class="pre">check</span></code> decides who may see the record</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verdict(request,</span> <span class="pre">record,</span> <span class="pre">may_see=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OPEN</span></code>, <code class="docutils literal notranslate"><span class="pre">MISSING</span></code> or <code class="docutils literal notranslate"><span class="pre">REFUSED</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">may_be_used_by(request,</span> <span class="pre">record,</span> <span class="pre">may_see=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the verdict is <code class="docutils literal notranslate"><span class="pre">OPEN</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name_of(record)</span></code></p></td>
-<td><p>The record’s name, or the portal ID of a measurement with no name</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">without_form_tag(form)</span></code></p></td>
-<td><p>The form with its crispy helper’s form tag and buttons removed</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_success_message(cleaned_data)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Saved</span> <span class="pre">&lt;name&gt;.</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_success_url()</span></code></p></td>
-<td><p>The record’s own page</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>A page has these methods.</p>
+<section id="permission-for">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.permission_for" title="fairdm.core.editing.RecordEditingPage.permission_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permission_for()</span></code></a><a class="headerlink" aria-label="Link to this heading: permission_for()" href="#permission-for" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">permission_for(record)</span></code></p></li>
+<li><p><strong>Returns</strong>: The permission that opens the page on a record.</p></li>
+</ul>
+</section>
+<section id="overview-for">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.overview_for" title="fairdm.core.editing.RecordEditingPage.overview_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">overview_for()</span></code></a><a class="headerlink" aria-label="Link to this heading: overview_for()" href="#overview-for" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">overview_for(record)</span></code></p></li>
+<li><p><strong>Returns</strong>: The overview plugin class of the record’s kind, whose <code class="docutils literal notranslate"><span class="pre">check</span></code> decides who may see the record.</p></li>
+</ul>
+</section>
+<section id="verdict">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.verdict" title="fairdm.core.editing.RecordEditingPage.verdict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">verdict()</span></code></a><a class="headerlink" aria-label="Link to this heading: verdict()" href="#verdict" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">verdict(request,</span> <span class="pre">record,</span> <span class="pre">may_see=None)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">OPEN</span></code>, <code class="docutils literal notranslate"><span class="pre">MISSING</span></code> or <code class="docutils literal notranslate"><span class="pre">REFUSED</span></code>.</p></li>
+</ul>
+</section>
+<section id="may-be-used-by">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.may_be_used_by" title="fairdm.core.editing.RecordEditingPage.may_be_used_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">may_be_used_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: may_be_used_by()" href="#may-be-used-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">may_be_used_by(request,</span> <span class="pre">record,</span> <span class="pre">may_see=None)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the verdict is <code class="docutils literal notranslate"><span class="pre">OPEN</span></code>.</p></li>
+</ul>
+</section>
+<section id="name-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.name_of" title="fairdm.core.editing.RecordEditingPage.name_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">name_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: name_of()" href="#name-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">name_of(record)</span></code></p></li>
+<li><p><strong>Returns</strong>: The record’s name, or the portal ID of a measurement with no name.</p></li>
+</ul>
+</section>
+<section id="without-form-tag">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.without_form_tag" title="fairdm.core.editing.RecordEditingPage.without_form_tag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_form_tag()</span></code></a><a class="headerlink" aria-label="Link to this heading: without_form_tag()" href="#without-form-tag" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">without_form_tag(form)</span></code></p></li>
+<li><p><strong>Returns</strong>: The form with its crispy helper’s form tag and buttons removed.</p></li>
+</ul>
+</section>
+<section id="get-success-message">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.get_success_message" title="fairdm.core.editing.RecordEditingPage.get_success_message"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_success_message()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_success_message()" href="#get-success-message" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_success_message(cleaned_data)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">Saved</span> <span class="pre">&lt;name&gt;.</span></code></p></li>
+</ul>
+</section>
+<section id="get-success-url">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.get_success_url" title="fairdm.core.editing.RecordEditingPage.get_success_url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_success_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_success_url()" href="#get-success-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_success_url()</span></code></p></li>
+<li><p><strong>Returns</strong>: The record’s own page.</p></li>
+</ul>
 <p>A page opens for whoever holds the permission <code class="docutils literal notranslate"><span class="pre">access</span></code> names on the record, at the level held on the record, on a record above it or through a portal role. Every request is answered in this order, on a view and again on a save:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -571,18 +622,35 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>A person whose level is removed while a page is open is refused when they save. The levels are on <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">contribution levels and record access</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.editing</span><span class="w"> </span><span class="kn">import</span> <span class="n">EditDetails</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">can_open</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/record_editing_pages.py</span><a class="headerlink" aria-label="Link to this code: reference/record_editing_pages.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">page_permission</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ask which permission opens a page and whether the viewer holds it."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.editing</span><span class="w"> </span><span class="kn">import</span> <span class="n">EditDetails</span>
 
-<span class="n">EditDetails</span><span class="o">.</span><span class="n">permission_for</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
-<span class="c1"># 'sample.change_sample'</span>
-<span class="n">EditDetails</span><span class="o">.</span><span class="n">may_be_used_by</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">sample</span><span class="p">)</span>
+    <span class="n">permission</span> <span class="o">=</span> <span class="n">EditDetails</span><span class="o">.</span><span class="n">permission_for</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+    <span class="n">may_open</span> <span class="o">=</span> <span class="n">EditDetails</span><span class="o">.</span><span class="n">may_be_used_by</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">sample</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">permission</span><span class="p">,</span> <span class="n">may_open</span>
+
+
 </pre></div>
 </div>
+</div>
+<p>For a sample the permission is <code class="docutils literal notranslate"><span class="pre">sample.change_sample</span></code>, and the second value is <code class="docutils literal notranslate"><span class="pre">True</span></code> when the viewer may open the page.</p>
 </section>
-<section id="the-edit-links">
-<h2>The edit links<a class="headerlink" aria-label="Link to this heading: The edit links" href="#the-edit-links" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.edit_links" title="fairdm.core.editing.edit_links"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_links()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(request,</span> <span class="pre">record)</span></code> returns the address of each page the viewer may open, keyed by the page’s <code class="docutils literal notranslate"><span class="pre">part</span></code>, and leaves out a page the viewer may not open, so a visitor gets an empty dict. <code class="docutils literal notranslate"><span class="pre">EDITING_PAGES</span></code> lists the six pages it asks. <code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin</span></code> adds the result to every overview’s context as <code class="docutils literal notranslate"><span class="pre">edit</span></code>, and <a class="reference internal" href="components.html#c-overview-edit"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.edit</span></code></span></a> draws a control and nothing when its address is empty.</p>
+</section>
+<section id="edit-links">
+<h2>Edit links<a class="headerlink" aria-label="Link to this heading: Edit links" href="#edit-links" title="Link to this heading">¶</a></h2>
+<p>The edit links are what an overview page draws its controls from. <code class="docutils literal notranslate"><span class="pre">RecordOverviewPlugin</span></code> adds them to every overview’s context as <code class="docutils literal notranslate"><span class="pre">edit</span></code>, and <a class="reference internal" href="components.html#c-overview-edit"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.edit</span></code></span></a> draws a control and nothing when its address is empty.</p>
+<section id="id1">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.edit_links" title="fairdm.core.editing.edit_links"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_links()</span></code></a><a class="headerlink" aria-label="Link to this heading: edit_links()" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">edit_links(request,</span> <span class="pre">record)</span></code></p></li>
+<li><p><strong>What it does</strong>: Leaves out a page the viewer may not open, so a visitor gets an empty dict. <code class="docutils literal notranslate"><span class="pre">EDITING_PAGES</span></code> lists the six pages it asks.</p></li>
+<li><p><strong>Accepts</strong>: The request and a record.</p></li>
+<li><p><strong>Returns</strong>: The address of each page the viewer may open, keyed by the page’s <code class="docutils literal notranslate"><span class="pre">part</span></code>.</p></li>
+</ul>
+<p>The parts are drawn in these places.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Part</p></th>
@@ -611,16 +679,30 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.editing</span><span class="w"> </span><span class="kn">import</span> <span class="n">edit_links</span>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/record_editing_pages.py</span><a class="headerlink" aria-label="Link to this code: reference/record_editing_pages.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">viewer_edit_links</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""List the editing pages the viewer may open on a sample."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.editing</span><span class="w"> </span><span class="kn">import</span> <span class="n">edit_links</span>
 
-<span class="n">edit_links</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">sample</span><span class="p">)</span>
-<span class="c1"># {'details': '/samples/0b8f1c2e-…/edit/', 'delete': '/samples/0b8f1c2e-…/delete/', …}</span>
+    <span class="k">return</span> <span class="n">edit_links</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">sample</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+<p>The dict for a sample the viewer may change and delete starts like this.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{'details': '/samples/0b8f1c2e-…/edit/', 'delete': '/samples/0b8f1c2e-…/delete/', …}
 </pre></div>
 </div>
 </section>
+</section>
 <section id="editdetails">
-<h2><code class="docutils literal notranslate"><span class="pre">EditDetails</span></code><a class="headerlink" aria-label="Link to this heading: EditDetails" href="#editdetails" title="Link to this heading">¶</a></h2>
-<p>Edits the record’s own fields. Dates and identifiers are not on this page.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditDetails" title="fairdm.core.editing.EditDetails"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditDetails</span></code></a><a class="headerlink" aria-label="Link to this heading: EditDetails" href="#editdetails" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Edits the record’s own fields. Dates and identifiers are not on this page.</p></li>
+<li><p><strong>Accepts</strong>: The form below, by the kind of record.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Record</p></th>
@@ -646,8 +728,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">ProjectForm</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetForm</span></code> offer <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, and the owner of a project or the project of a dataset, only to someone at the manage level, through the form’s <code class="docutils literal notranslate"><span class="pre">manager_only_fields</span></code>. A sample or measurement type changes the page with <code class="docutils literal notranslate"><span class="pre">form_class</span></code> or <code class="docutils literal notranslate"><span class="pre">form_fields</span></code> on its configuration, in <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a>. A form whose <code class="docutils literal notranslate"><span class="pre">__init__</span></code> names <code class="docutils literal notranslate"><span class="pre">request</span></code> or takes <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> receives the request, so a form that passes <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> on to <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> removes <code class="docutils literal notranslate"><span class="pre">request</span></code> first, as <code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFormMixin</span></code> do. A form’s crispy helper loses its form tag and buttons, because the page draws one form element and its own Save buttons. The keywords page does the same.</p>
 </section>
 <section id="editdescriptions">
-<h2><code class="docutils literal notranslate"><span class="pre">EditDescriptions</span></code><a class="headerlink" aria-label="Link to this heading: EditDescriptions" href="#editdescriptions" title="Link to this heading">¶</a></h2>
-<p>Uses <code class="docutils literal notranslate"><span class="pre">VocabularyDescriptionsForm</span></code>, which makes one text area for each concept of the collection the record’s description model offers, in the collection’s order, named after the concept’s address, labelled with its name and helped by its definition. A non-blank area becomes one row of its type on save, and a blank one, whitespace included, removes the row already stored.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditDescriptions" title="fairdm.core.editing.EditDescriptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditDescriptions</span></code></a><a class="headerlink" aria-label="Link to this heading: EditDescriptions" href="#editdescriptions" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Uses <code class="docutils literal notranslate"><span class="pre">VocabularyDescriptionsForm</span></code>, which makes one text area for each concept of the collection the record’s description model offers, in the collection’s order, named after the concept’s address, labelled with its name and helped by its definition. A non-blank area becomes one row of its type on save, and a blank one, whitespace included, removes the row already stored.</p></li>
+<li><p><strong>Accepts</strong>: The collection of the record’s kind.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Record</p></th>
@@ -672,12 +757,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="editkeywords">
-<h2><code class="docutils literal notranslate"><span class="pre">EditKeywords</span></code><a class="headerlink" aria-label="Link to this heading: EditKeywords" href="#editkeywords" title="Link to this heading">¶</a></h2>
-<p>Uses <code class="docutils literal notranslate"><span class="pre">KeywordForm</span></code>: one <code class="docutils literal notranslate"><span class="pre">tags</span></code> field where a person chooses a tag already in use or types a new one. Saving replaces the record’s free keywords with the field’s contents, and an empty field removes them. Vocabulary keywords a record carries are left as they are.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditKeywords" title="fairdm.core.editing.EditKeywords"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditKeywords</span></code></a><a class="headerlink" aria-label="Link to this heading: EditKeywords" href="#editkeywords" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Uses <code class="docutils literal notranslate"><span class="pre">KeywordForm</span></code>: one <code class="docutils literal notranslate"><span class="pre">tags</span></code> field where a person chooses a tag already in use or types a new one. Saving replaces the record’s free keywords with the field’s contents, and an empty field removes them. Vocabulary keywords a record carries are left as they are.</p></li>
+<li><p><strong>Accepts</strong>: A tag already in use, or a new one.</p></li>
+</ul>
 </section>
-<section id="editkeydates-and-editidentifiers">
-<h2><code class="docutils literal notranslate"><span class="pre">EditKeyDates</span></code> and <code class="docutils literal notranslate"><span class="pre">EditIdentifiers</span></code><a class="headerlink" aria-label="Link to this heading: EditKeyDates and EditIdentifiers" href="#editkeydates-and-editidentifiers" title="Link to this heading">¶</a></h2>
-<p>Each is a set of rows with a <code class="docutils literal notranslate"><span class="pre">type</span></code> and a <code class="docutils literal notranslate"><span class="pre">value</span></code>, drawn by the template <code class="docutils literal notranslate"><span class="pre">editing/rows.html</span></code>. The types on offer are those of the record’s collection, as a drop-down in the collection’s order, and a record holds at most one row of each type.</p>
+<section id="dates-and-identifiers">
+<h2>Dates and identifiers<a class="headerlink" aria-label="Link to this heading: Dates and identifiers" href="#dates-and-identifiers" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditKeyDates" title="fairdm.core.editing.EditKeyDates"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditKeyDates</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditIdentifiers" title="fairdm.core.editing.EditIdentifiers"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditIdentifiers</span></code></a> each draw a set of rows with a <code class="docutils literal notranslate"><span class="pre">type</span></code> and a <code class="docutils literal notranslate"><span class="pre">value</span></code>, by the template <code class="docutils literal notranslate"><span class="pre">editing/rows.html</span></code>. The types on offer are those of the record’s collection, as a drop-down in the collection’s order, and a record holds at most one row of each type.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Record</p></th>
@@ -706,8 +794,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>A date is kept as precisely as it was entered: a year, a month or a full day. An identifier already recorded against any other record is refused, and so is the same value entered twice in one save. The <code class="docutils literal notranslate"><span class="pre">uuid</span></code> is the identifier the portal gives and is never a row here. A row set that fails validation saves none of its rows.</p>
+</section>
 <section id="row-sets">
-<h3>Row sets<a class="headerlink" aria-label="Link to this heading: Row sets" href="#row-sets" title="Link to this heading">¶</a></h3>
+<h2>Row sets<a class="headerlink" aria-label="Link to this heading: Row sets" href="#row-sets" title="Link to this heading">¶</a></h2>
 <p>The row sets are in <code class="docutils literal notranslate"><span class="pre">fairdm.core.related_records</span></code>. <code class="docutils literal notranslate"><span class="pre">RelatedRecordInline</span></code> is the base, built on django-mvp’s <code class="docutils literal notranslate"><span class="pre">InlineFormSet</span></code>, with <code class="docutils literal notranslate"><span class="pre">fields</span> <span class="pre">=</span> <span class="pre">(&quot;type&quot;,</span> <span class="pre">&quot;value&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">extra</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code> drawn by <code class="docutils literal notranslate"><span class="pre">ConceptSelectField</span></code> and the set capped at one row for each type in the model’s collection through <code class="docutils literal notranslate"><span class="pre">max_num</span></code> and <code class="docutils literal notranslate"><span class="pre">validate_max</span></code>. A subclass names only its <code class="docutils literal notranslate"><span class="pre">model</span></code>:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -737,37 +826,62 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">ProjectDatesInline</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetDatesInline</span></code> add the ordering rule below to <code class="docutils literal notranslate"><span class="pre">ProjectDateInline</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetDateInline</span></code>. A sample or measurement type uses its base record’s row sets.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDate</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.related_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">RelatedRecordInline</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/record_editing_pages.py</span><a class="headerlink" aria-label="Link to this code: reference/record_editing_pages.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">project_date_inline</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Return the row set of a project's dates."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDate</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.related_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">RelatedRecordInline</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">ProjectDateInline</span><span class="p">(</span><span class="n">RelatedRecordInline</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">ProjectDate</span>
+
+    <span class="k">return</span> <span class="n">ProjectDateInline</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProjectDateInline</span><span class="p">(</span><span class="n">RelatedRecordInline</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">ProjectDate</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="date-ordering">
-<h3>Date ordering<a class="headerlink" aria-label="Link to this heading: Date ordering" href="#date-ordering" title="Link to this heading">¶</a></h3>
-<p><a class="reference internal" href="api/fairdm/fairdm.core.formsets.html#fairdm.core.formsets.date_ordering_formset" title="fairdm.core.formsets.date_ordering_formset"><code class="xref py py-func docutils literal notranslate"><span class="pre">date_ordering_formset()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(start_type,</span> <span class="pre">end_type,</span> <span class="pre">message)</span></code> returns a <code class="docutils literal notranslate"><span class="pre">BaseInlineFormSet</span></code> subclass that refuses an end earlier than its start across the whole formset, so it works when both rows are new in one submission. <code class="docutils literal notranslate"><span class="pre">message</span></code> is a sentence with <code class="docutils literal notranslate"><span class="pre">%(start)s</span></code> and <code class="docutils literal notranslate"><span class="pre">%(end)s</span></code> placeholders. A project refuses an end before its start and a dataset a collection end before its collection start. No other record type has an ordering rule.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.formsets</span><span class="w"> </span><span class="kn">import</span> <span class="n">date_ordering_formset</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDate</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.related_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDateInline</span>
+<h2>Date ordering<a class="headerlink" aria-label="Link to this heading: Date ordering" href="#date-ordering" title="Link to this heading">¶</a></h2>
+<p>A project refuses an end before its start and a dataset a collection end before its collection start. No other record type has an ordering rule.</p>
+<section id="date-ordering-formset">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.formsets.html#fairdm.core.formsets.date_ordering_formset" title="fairdm.core.formsets.date_ordering_formset"><code class="xref py py-func docutils literal notranslate"><span class="pre">date_ordering_formset()</span></code></a><a class="headerlink" aria-label="Link to this heading: date_ordering_formset()" href="#date-ordering-formset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">date_ordering_formset(start_type,</span> <span class="pre">end_type,</span> <span class="pre">message)</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses an end earlier than its start across the whole formset, so it works when both rows are new in one submission.</p></li>
+<li><p><strong>Accepts</strong>: The start type, the end type, and <code class="docutils literal notranslate"><span class="pre">message</span></code>, a sentence with <code class="docutils literal notranslate"><span class="pre">%(start)s</span></code> and <code class="docutils literal notranslate"><span class="pre">%(end)s</span></code> placeholders.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">BaseInlineFormSet</span></code> subclass.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/record_editing_pages.py</span><a class="headerlink" aria-label="Link to this code: reference/record_editing_pages.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">project_dates_inline</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Return the row set that refuses a project ending before it starts."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.formsets</span><span class="w"> </span><span class="kn">import</span> <span class="n">date_ordering_formset</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDate</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.related_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDateInline</span>
 
+    <span class="k">class</span><span class="w"> </span><span class="nc">ProjectDatesInline</span><span class="p">(</span><span class="n">ProjectDateInline</span><span class="p">):</span>
+        <span class="n">formset</span> <span class="o">=</span> <span class="n">date_ordering_formset</span><span class="p">(</span>
+            <span class="n">ProjectDate</span><span class="o">.</span><span class="n">START_TYPE</span><span class="p">,</span>
+            <span class="n">ProjectDate</span><span class="o">.</span><span class="n">END_TYPE</span><span class="p">,</span>
+            <span class="n">ProjectDate</span><span class="o">.</span><span class="n">END_BEFORE_START_MESSAGE</span><span class="p">,</span>
+        <span class="p">)</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">ProjectDatesInline</span><span class="p">(</span><span class="n">ProjectDateInline</span><span class="p">):</span>
-    <span class="n">formset</span> <span class="o">=</span> <span class="n">date_ordering_formset</span><span class="p">(</span>
-        <span class="n">ProjectDate</span><span class="o">.</span><span class="n">START_TYPE</span><span class="p">,</span>
-        <span class="n">ProjectDate</span><span class="o">.</span><span class="n">END_TYPE</span><span class="p">,</span>
-        <span class="n">ProjectDate</span><span class="o">.</span><span class="n">END_BEFORE_START_MESSAGE</span><span class="p">,</span>
-    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ProjectDatesInline</span>
 </pre></div>
+</div>
 </div>
 <p>The comparison behind every date rule is <code class="docutils literal notranslate"><span class="pre">a.relation_to(b)</span> <span class="pre">is</span> <span class="pre">Relation.BEFORE</span></code>. <code class="docutils literal notranslate"><span class="pre">relation_to</span></code> compares the periods two <code class="docutils literal notranslate"><span class="pre">PartialDate</span></code> values cover, so <code class="docutils literal notranslate"><span class="pre">2020</span></code> and <code class="docutils literal notranslate"><span class="pre">2020-03-14</span></code> overlap and neither is before the other. Compare with it and never with <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, which gives only their sort order.</p>
 </section>
 </section>
 <section id="deleterecord">
-<h2><code class="docutils literal notranslate"><span class="pre">DeleteRecord</span></code><a class="headerlink" aria-label="Link to this heading: DeleteRecord" href="#deleterecord" title="Link to this heading">¶</a></h2>
-<p>Removes the record and everything recorded beneath it, with <code class="docutils literal notranslate"><span class="pre">require_confirmation</span> <span class="pre">=</span> <span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">show_related_objects</span> <span class="pre">=</span> <span class="pre">True</span></code> and the template <code class="docutils literal notranslate"><span class="pre">editing/delete_record.html</span></code>. Nothing is deleted until the person types the record’s name, or the portal ID of a measurement with no name.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.core.editing.html#fairdm.core.editing.DeleteRecord" title="fairdm.core.editing.DeleteRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a><a class="headerlink" aria-label="Link to this heading: DeleteRecord" href="#deleterecord" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Removes the record and everything recorded beneath it, with <code class="docutils literal notranslate"><span class="pre">require_confirmation</span> <span class="pre">=</span> <span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">show_related_objects</span> <span class="pre">=</span> <span class="pre">True</span></code> and the template <code class="docutils literal notranslate"><span class="pre">editing/delete_record.html</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: The record’s name, or the portal ID of a measurement with no name, typed by the person. Nothing is deleted until they do.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Record</p></th>
@@ -810,17 +924,31 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#the-pages">The pages</a></li>
-<li><a class="daisy-toc-link reference internal" href="#recordeditingpage"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-edit-links">The edit links</a></li>
-<li><a class="daisy-toc-link reference internal" href="#editdetails"><code class="docutils literal notranslate"><span class="pre">EditDetails</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#editdescriptions"><code class="docutils literal notranslate"><span class="pre">EditDescriptions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#editkeywords"><code class="docutils literal notranslate"><span class="pre">EditKeywords</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#editkeydates-and-editidentifiers"><code class="docutils literal notranslate"><span class="pre">EditKeyDates</span></code> and <code class="docutils literal notranslate"><span class="pre">EditIdentifiers</span></code></a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#row-sets">Row sets</a></li>
-<li><a class="daisy-toc-link reference internal" href="#date-ordering">Date ordering</a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordeditingpage"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#permission-for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permission_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">overview_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#verdict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">verdict()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#may-be-used-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">may_be_used_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#name-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">name_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#without-form-tag"><code class="xref py py-meth docutils literal notranslate"><span class="pre">without_form_tag()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-success-message"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_success_message()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-success-url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_success_url()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#deleterecord"><code class="docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#edit-links">Edit links</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_links()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#editdetails"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditDetails</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#editdescriptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditDescriptions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#editkeywords"><code class="xref py py-class docutils literal notranslate"><span class="pre">EditKeywords</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#dates-and-identifiers">Dates and identifiers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#row-sets">Row sets</a></li>
+<li><a class="daisy-toc-link reference internal" href="#date-ordering">Date ordering</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#date-ordering-formset"><code class="xref py py-func docutils literal notranslate"><span class="pre">date_ordering_formset()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#deleterecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a></li>
 </ul>
 
 </nav></div>

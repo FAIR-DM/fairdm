@@ -415,18 +415,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h1>Locations<a class="headerlink" aria-label="Link to this heading: Locations" href="#locations" title="Link to this heading">¶</a></h1>
 <p>A sample, a measurement and an organization hold their place as a value of their own, and FairDM’s forms, lookups, files and API all read it from there. No record points to a shared place, so correcting one sample’s coordinates moves that sample alone.</p>
 <p>Where a core was cut matters to everyone who later uses it, and a portal’s records are only as findable by place as their coordinates are trustworthy. This guide builds on <a class="reference internal" href="records.html"><span class="std std-doc">records</span></a> and on <a class="reference internal" href="../../portal-developers/guides/fields.html#a-place-on-the-map"><span class="std std-ref">the fields guide</span></a>, which sets a place from a form. It places two sediment cores, finds them by area and distance, and follows the place into a file and the API. A place is <a class="reference internal" href="../../adr/0032-a-location-is-a-value-on-each-record.html"><span class="std std-doc">a value on each record</span></a> and not a row of its own.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">guide_examples/places.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/places.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">place_a_core</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create a core with a place, an elevation and an uncertainty."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-<span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Core 14"</span><span class="p">,</span>
-    <span class="n">core_number</span><span class="o">=</span><span class="s2">"C-14"</span><span class="p">,</span>
-    <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span>
-    <span class="n">location</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mf">8.4115</span><span class="p">,</span> <span class="mf">49.0094</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span>
-    <span class="n">location_elevation</span><span class="o">=</span><span class="mf">112.5</span><span class="p">,</span>
-    <span class="n">location_uncertainty</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
-<span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Core 14"</span><span class="p">,</span>
+        <span class="n">core_number</span><span class="o">=</span><span class="s2">"C-14"</span><span class="p">,</span>
+        <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span>
+        <span class="n">location</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mf">8.4115</span><span class="p">,</span> <span class="mf">49.0094</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span>
+        <span class="n">location_elevation</span><span class="o">=</span><span class="mf">112.5</span><span class="p">,</span>
+        <span class="n">location_uncertainty</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 <section id="three-fields">
 <h2>Three fields<a class="headerlink" aria-label="Link to this heading: Three fields" href="#three-fields" title="Link to this heading">¶</a></h2>
@@ -437,24 +444,42 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="finding-records-by-place">
 <h2>Finding records by place<a class="headerlink" aria-label="Link to this heading: Finding records by place" href="#finding-records-by-place" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization.objects</span></code> carry three lookups from <code class="docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code>. Each returns a queryset, so it combines with other filters in either order. The examples use a core at Karlsruhe, one at Zurich and one with no place:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">D</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">guide_examples/places.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/places.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cores_in_an_area_and_near_a_site</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Find the cores inside a box and the cores within 5 km of Karlsruhe."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">D</span>
 
-<span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">47.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">))</span>  <span class="c1"># C-15, at Zurich</span>
-<span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># C-14</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+
+    <span class="n">zurich</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">47.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">))</span>  <span class="c1"># C-15, at Zurich</span>
+    <span class="n">karlsruhe</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span>
+        <span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="p">)</span>  <span class="c1"># C-14</span>
+    <span class="k">return</span> <span class="n">zurich</span><span class="p">,</span> <span class="n">karlsruhe</span>
+
+
 </pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">inside</span></code> takes a <code class="docutils literal notranslate"><span class="pre">(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code> tuple in degrees or a GEOS polygon. A point on the edge counts, and a record with no place is never inside. <code class="docutils literal notranslate"><span class="pre">within_distance</span></code> takes a point and a <code class="docutils literal notranslate"><span class="pre">D</span></code> measure or a number of metres, measured on the ground, so a kilometre is a kilometre near a pole too. A point given without a reference system is read as WGS 84.</p>
 <p><code class="docutils literal notranslate"><span class="pre">nearest</span></code> orders by distance and gives each record a <code class="docutils literal notranslate"><span class="pre">distance</span></code>, a <code class="docutils literal notranslate"><span class="pre">D</span></code>. Records with no place come last, with <code class="docutils literal notranslate"><span class="pre">None</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">guide_examples/places.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/places.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cores_by_distance</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Print each core, the nearest to Karlsruhe first, with its distance."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
 
-<span class="n">karlsruhe</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">karlsruhe</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">core_number</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
+    <span class="n">karlsruhe</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">karlsruhe</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">core_number</span><span class="p">,</span> <span class="n">sample</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>The first line prints <code class="docutils literal notranslate"><span class="pre">C-14</span></code> and a distance of about 635 m, the second <code class="docutils literal notranslate"><span class="pre">C-15</span></code> and more than 100 km, and the last <code class="docutils literal notranslate"><span class="pre">C-16</span></code> and <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <div class="warning admonition">
@@ -465,18 +490,35 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="where-a-measurement-is">
 <h2>Where a measurement is<a class="headerlink" aria-label="Link to this heading: Where a measurement is" href="#where-a-measurement-is" title="Link to this heading">¶</a></h2>
 <p>A measurement may have a place of its own, such as a probe moved along a transect, and otherwise it is where its sample is. The sample’s place <a class="reference internal" href="../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.html"><span class="std std-doc">counts only for a viewer who may open the sample</span></a>, so a measurement can’t give away the place of a sample that is private. A measurement is therefore found by its effective location for a viewer, and its lookups take that viewer:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">guide_examples/places.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/places.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">where_a_measurement_is</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">measurement</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Find the measurements inside a box and read where one of them is."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
 
-<span class="n">Measurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">),</span> <span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">)</span>
-<span class="n">found</span> <span class="o">=</span> <span class="n">measurement</span><span class="o">.</span><span class="n">effective_location_for</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
-<span class="n">found</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">point</span><span class="o">.</span><span class="n">y</span>  <span class="c1"># ("sample", 49.0094)</span>
+    <span class="n">inside</span> <span class="o">=</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span>
+        <span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">),</span> <span class="n">user</span><span class="o">=</span><span class="n">user</span>
+    <span class="p">)</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">measurement</span><span class="o">.</span><span class="n">effective_location_for</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+    <span class="n">place</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">point</span><span class="o">.</span><span class="n">y</span>  <span class="c1"># ("sample", 49.0094)</span>
+    <span class="k">return</span> <span class="n">inside</span><span class="p">,</span> <span class="n">place</span>
+
+
 </pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">effective_location_for</span></code> returns an <code class="docutils literal notranslate"><span class="pre">EffectiveLocation</span></code> with <code class="docutils literal notranslate"><span class="pre">point</span></code>, <code class="docutils literal notranslate"><span class="pre">elevation</span></code>, <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code> and <code class="docutils literal notranslate"><span class="pre">source</span></code>, which is <code class="docutils literal notranslate"><span class="pre">&quot;own&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;sample&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the viewer has nothing to see. <code class="docutils literal notranslate"><span class="pre">with_effective_location(user)</span></code> annotates a queryset by the same rule. <code class="docutils literal notranslate"><span class="pre">user=None</span></code> is a visitor, and <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> can’t tell a lookup who is asking, so the viewer goes to both.</p>
 <p>A dataset or project says where its records are as a <code class="docutils literal notranslate"><span class="pre">Coverage</span></code>, the smallest box that holds the places the viewer may see:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">box</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">spatial_coverage</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
-<span class="n">box</span><span class="o">.</span><span class="n">west</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">south</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">east</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">north</span>  <span class="c1"># (8.4115, 47.3769, 8.5417, 49.0094)</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">guide_examples/places.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/places.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">the_box_around_a_dataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read the smallest box that holds the places the viewer may see."""</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">spatial_coverage</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">west</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">south</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">east</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">north</span>
+    <span class="c1"># (8.4115, 47.3769, 8.5417, 49.0094)</span>
+    <span class="k">return</span> <span class="n">edges</span>
 </pre></div>
+</div>
 </div>
 <p>A box across the 180th meridian has <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than <code class="docutils literal notranslate"><span class="pre">east</span></code>, so places at 176 and -176 degrees give a narrow box. <code class="docutils literal notranslate"><span class="pre">spatial_coverage(*pairs)</span></code>, in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location.coverage</span></code>, does the same for any querysets, and a dataset’s DataCite record carries its box as one <code class="docutils literal notranslate"><span class="pre">geoLocationBox</span></code>.</p>
 </section>

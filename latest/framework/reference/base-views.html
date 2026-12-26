@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/base-views.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="FairDM’s base views are the classes a page of a portal or an addon subclasses and configures: seven in fairdm.views, and two mixins for views that sit behind a record. The tables below give each vi..." />
-<meta name="description" content="FairDM’s base views are the classes a page of a portal or an addon subclasses and configures: seven in fairdm.views, and two mixins for views that sit behind a record. The tables below give each vi..." />
+<meta property="og:description" content="Every page of a portal or an addon starts from one of seven base views, each a django-mvp view with metadata added. Each base view puts django-mvp’s view under django-meta’s MetadataMixin, which ad..." />
+<meta name="description" content="Every page of a portal or an addon starts from one of seven base views, each a django-mvp view with metadata added. Each base view puts django-mvp’s view under django-meta’s MetadataMixin, which ad..." />
 
     <title>Base views &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -406,12 +406,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#metadata-attributes">Metadata attributes</a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmtemplateview"><code class="docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmlistview"><code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmdetailview"><code class="docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmcreateview-and-fairdmupdateview"><code class="docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmtemplateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmlistview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmdetailview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmcreateview-and-fairdmupdateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#relatedobjectmixin"><code class="docutils literal notranslate"><span class="pre">RelatedObjectMixin</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#createdbyusermixin"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#recordcardlistmixin"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a></li>
@@ -421,8 +421,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="base-views">
 <h1>Base views<a class="headerlink" aria-label="Link to this heading: Base views" href="#base-views" title="Link to this heading">¶</a></h1>
-<p>FairDM’s base views are the classes a page of a portal or an addon subclasses and configures: seven in <code class="docutils literal notranslate"><span class="pre">fairdm.views</span></code>, and two mixins for views that sit behind a record.</p>
-<p>The tables below give each view’s attributes and the <code class="docutils literal notranslate"><span class="pre">get_*</span></code> methods that change what a page draws. Each base view puts django-mvp’s view under django-meta’s <code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code>, which adds a <code class="docutils literal notranslate"><span class="pre">meta</span></code> object to the context. django-mvp draws the page inside the application shell. The home page view is not one of them and has its own entry in the <a class="reference internal" href="../../portal-developers/reference/home-page.html"><span class="std std-doc">home page reference</span></a>.</p>
+<p>Every page of a portal or an addon starts from one of seven base views, each a django-mvp view with metadata added.</p>
+<p>Each base view puts django-mvp’s view under django-meta’s <code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code>, which adds a <code class="docutils literal notranslate"><span class="pre">meta</span></code> object to the context, and django-mvp draws the page inside the application shell. Two mixins serve the views that sit behind a record. The home page view is not one of the seven and has its own entry in the <a class="reference internal" href="../../portal-developers/reference/home-page.html"><span class="std std-doc">home page reference</span></a>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>To build</p></th>
@@ -574,7 +574,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="metadata-attributes">
 <h3>Metadata attributes<a class="headerlink" aria-label="Link to this heading: Metadata attributes" href="#metadata-attributes" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code> builds <code class="docutils literal notranslate"><span class="pre">meta</span></code> from view attributes, each with a <code class="docutils literal notranslate"><span class="pre">get_meta_*</span></code> method. The ones set most often:</p>
+<p><code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code> builds <code class="docutils literal notranslate"><span class="pre">meta</span></code> from view attributes, each with a <code class="docutils literal notranslate"><span class="pre">get_meta_*</span></code> method. The attributes set most often are these:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -605,8 +605,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="fairdmtemplateview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMTemplateView" href="#fairdmtemplateview" title="Link to this heading">¶</a></h2>
-<p>A page that renders a template. Based on <code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">MVPTemplateView</span></code>. Context: <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMTemplateView" title="fairdm.views.base.FairDMTemplateView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMTemplateView" href="#fairdmtemplateview" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FairDMTemplateView(MetadataMixin,</span> <span class="pre">MVPTemplateView)</span></code></p></li>
+<li><p><strong>What it does</strong>: Renders a template. The context holds <code class="docutils literal notranslate"><span class="pre">meta</span></code> and <code class="docutils literal notranslate"><span class="pre">page</span></code>.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -624,20 +627,31 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMTemplateView</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/base_views.py</span><a class="headerlink" aria-label="Link to this code: reference/base_views.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">template_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMTemplateView</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">LoansHelp</span><span class="p">(</span><span class="n">FairDMTemplateView</span><span class="p">):</span>
+        <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"loans/help.html"</span>
+        <span class="n">page_title</span> <span class="o">=</span> <span class="s2">"Borrowing a sample"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"Borrowing a sample"</span>
+        <span class="n">description</span> <span class="o">=</span> <span class="s2">"How a researcher asks to borrow a sample."</span>
+
+    <span class="k">return</span> <span class="n">LoansHelp</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">LoansHelp</span><span class="p">(</span><span class="n">FairDMTemplateView</span><span class="p">):</span>
-    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"loans/help.html"</span>
-    <span class="n">page_title</span> <span class="o">=</span> <span class="s2">"Borrowing a sample"</span>
-    <span class="n">title</span> <span class="o">=</span> <span class="s2">"Borrowing a sample"</span>
-    <span class="n">description</span> <span class="o">=</span> <span class="s2">"How a researcher asks to borrow a sample."</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="fairdmlistview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMListView" href="#fairdmlistview" title="Link to this heading">¶</a></h2>
-<p>A paginated list drawn as cards or custom items. Based on <code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">MVPListView</span></code>. The search, the sort and the filters all come from one filterset. Context: <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_config</span></code>, <code class="docutils literal notranslate"><span class="pre">list_item_template</span></code>, <code class="docutils literal notranslate"><span class="pre">empty_state</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">object_list</span></code>. Its trail is empty on a top-level list, and otherwise leads with the listed type’s icon.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMListView" title="fairdm.views.base.FairDMListView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMListView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMListView" href="#fairdmlistview" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FairDMListView(MetadataMixin,</span> <span class="pre">MVPListView)</span></code></p></li>
+<li><p><strong>What it does</strong>: Draws a paginated list as cards or custom items. The search, the sort and the filters all come from one filterset. The context holds <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_config</span></code>, <code class="docutils literal notranslate"><span class="pre">list_item_template</span></code>, <code class="docutils literal notranslate"><span class="pre">empty_state</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code> and <code class="docutils literal notranslate"><span class="pre">object_list</span></code>. The trail is empty on a top-level list, and otherwise leads with the listed type’s icon. The hooks are <code class="docutils literal notranslate"><span class="pre">get_queryset()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_grid_config()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_list_item_template()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_empty_state_heading()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_empty_state_message()</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> at import for a declaration of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>, <code class="docutils literal notranslate"><span class="pre">max_search_words</span></code>, <code class="docutils literal notranslate"><span class="pre">get_search_fields</span></code>, <code class="docutils literal notranslate"><span class="pre">order_by</span></code> or <code class="docutils literal notranslate"><span class="pre">get_order_by_choices</span></code>, and for a view that also inherits django-filter’s <code class="docutils literal notranslate"><span class="pre">FilterView</span></code>. The search and the sort belong on the filterset. A <code class="docutils literal notranslate"><span class="pre">filter_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">toolbar_filters</span></code> that names a field the filterset lacks, or a layout that holds a field twice, raises the same when the page is drawn.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -705,10 +719,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Hooks: <code class="docutils literal notranslate"><span class="pre">get_queryset()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_grid_config()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_list_item_template()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_empty_state_heading()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_empty_state_message()</span></code>.</p>
-<p>The class refuses at import a declaration of <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>, <code class="docutils literal notranslate"><span class="pre">max_search_words</span></code>, <code class="docutils literal notranslate"><span class="pre">get_search_fields</span></code>, <code class="docutils literal notranslate"><span class="pre">order_by</span></code> or <code class="docutils literal notranslate"><span class="pre">get_order_by_choices</span></code>, and one that also inherits django-filter’s <code class="docutils literal notranslate"><span class="pre">FilterView</span></code>, each with <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>. The search and the sort belong on the filterset. A <code class="docutils literal notranslate"><span class="pre">filter_layout</span></code> or <code class="docutils literal notranslate"><span class="pre">toolbar_filters</span></code> that names a field the filterset lacks, or a layout that holds a field twice, raises the same when the page is drawn. <a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMListView" title="fairdm.views.base.FairDMListView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMListView</span></code></a> is the generated entry.</p>
-<div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-text">loans/views.py</span><a class="headerlink" aria-label="Link to this code: loans/views.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">loans/views.py</span><a class="headerlink" aria-label="Link to this code: loans/views.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">RelatedObjectMixin</span>
@@ -730,8 +742,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="fairdmtableview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMTableView" href="#fairdmtableview" title="Link to this heading">¶</a></h2>
-<p>A paginated list drawn as a table by django-tables2, in a card with its title, row count, Add button, search, filters and pager. Based on <code class="docutils literal notranslate"><span class="pre">MetadataMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">MVPTableView</span></code>. Context: <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">table</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMTableView" title="fairdm.views.base.FairDMTableView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMTableView" href="#fairdmtableview" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FairDMTableView(MetadataMixin,</span> <span class="pre">MVPTableView)</span></code></p></li>
+<li><p><strong>What it does</strong>: Draws a paginated list as a table by django-tables2, in a card with its title, row count, Add button, search, filters and pager. The context holds <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">table</span></code> and <code class="docutils literal notranslate"><span class="pre">filter</span></code>. Filter fields are drawn with ids that start <code class="docutils literal notranslate"><span class="pre">id_filter_</span></code>, such as <code class="docutils literal notranslate"><span class="pre">id_filter_status</span></code>, so one never shares an id with the same field of a create form on the page. A page that extends <code class="docutils literal notranslate"><span class="pre">table_view.html</span></code> overrides <code class="docutils literal notranslate"><span class="pre">page.title_bar</span></code>, <code class="docutils literal notranslate"><span class="pre">page.toolbar</span></code>, <code class="docutils literal notranslate"><span class="pre">page.pager</span></code>, <code class="docutils literal notranslate"><span class="pre">page.table</span></code> and <code class="docutils literal notranslate"><span class="pre">page.table_container</span></code>, and emptying a block leaves its part out. Buttons beside Add go in the <code class="docutils literal notranslate"><span class="pre">actions</span></code> slot of <code class="docutils literal notranslate"><span class="pre">&lt;c-mvp-tables.table.title-bar&gt;</span></code> and buttons before Filters in the <code class="docutils literal notranslate"><span class="pre">actions</span></code> slot of <code class="docutils literal notranslate"><span class="pre">&lt;c-mvp-tables.table.toolbar&gt;</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> for a view that declares <code class="docutils literal notranslate"><span class="pre">order_by</span></code>, so the ordering belongs on the table class.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -799,9 +815,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Filter fields are drawn with ids that start <code class="docutils literal notranslate"><span class="pre">id_filter_</span></code>, such as <code class="docutils literal notranslate"><span class="pre">id_filter_status</span></code>, so one never shares an id with the same field of a create form on the page. A page that extends <code class="docutils literal notranslate"><span class="pre">table_view.html</span></code> overrides <code class="docutils literal notranslate"><span class="pre">page.title_bar</span></code>, <code class="docutils literal notranslate"><span class="pre">page.toolbar</span></code>, <code class="docutils literal notranslate"><span class="pre">page.pager</span></code>, <code class="docutils literal notranslate"><span class="pre">page.table</span></code> and <code class="docutils literal notranslate"><span class="pre">page.table_container</span></code>, and emptying a block leaves its part out. Buttons beside Add go in the <code class="docutils literal notranslate"><span class="pre">actions</span></code> slot of <code class="docutils literal notranslate"><span class="pre">&lt;c-mvp-tables.table.title-bar&gt;</span></code> and buttons before Filters in the <code class="docutils literal notranslate"><span class="pre">actions</span></code> slot of <code class="docutils literal notranslate"><span class="pre">&lt;c-mvp-tables.table.toolbar&gt;</span></code>. A view that declares <code class="docutils literal notranslate"><span class="pre">order_by</span></code> raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>, so the ordering belongs on the table class.</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">loans/all_loans.py</span><a class="headerlink" aria-label="Link to this code: loans/all_loans.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">loans/all_loans.py</span><a class="headerlink" aria-label="Link to this code: loans/all_loans.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleMultipleChoiceField</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordMultipleFilter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMTableView</span>
@@ -833,8 +848,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="fairdmdetailview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMDetailView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMDetailView" href="#fairdmdetailview" title="Link to this heading">¶</a></h2>
-<p>A page for one object, adding nothing to <code class="docutils literal notranslate"><span class="pre">MVPDetailView</span></code> apart from the metadata. Context: <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">object</span></code>. Its template candidates are <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_detail.html</span></code>, then <code class="docutils literal notranslate"><span class="pre">detail_view.html</span></code>.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMDetailView" title="fairdm.views.base.FairDMDetailView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMDetailView" href="#fairdmdetailview" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FairDMDetailView(MetadataMixin,</span> <span class="pre">MVPDetailView)</span></code></p></li>
+<li><p><strong>What it does</strong>: Shows one object, adding nothing to <code class="docutils literal notranslate"><span class="pre">MVPDetailView</span></code> apart from the metadata. The context holds <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code> and <code class="docutils literal notranslate"><span class="pre">object</span></code>. Its template candidates are <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_detail.html</span></code>, then <code class="docutils literal notranslate"><span class="pre">detail_view.html</span></code>. The pages of a project, dataset, sample or measurement are <a class="reference internal" href="plugins.html"><span class="std std-doc">plugins</span></a>, not subclasses of this class.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -857,24 +875,34 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_object_or_404</span>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/base_views.py</span><a class="headerlink" aria-label="Link to this code: reference/base_views.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">detail_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_object_or_404</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMDetailView</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMDetailView</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">CoreDetail</span><span class="p">(</span><span class="n">FairDMDetailView</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">get_object</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">,</span> <span class="n">core_number</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">"core"</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">CoreDetail</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">CoreDetail</span><span class="p">(</span><span class="n">FairDMDetailView</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">SedimentSample</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_object</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">,</span> <span class="n">core_number</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">"core"</span><span class="p">])</span>
 </pre></div>
 </div>
-<p>The pages of a project, dataset, sample or measurement are <a class="reference internal" href="plugins.html"><span class="std std-doc">plugins</span></a>, not subclasses of this class.</p>
+</div>
 </section>
 <section id="fairdmcreateview-and-fairdmupdateview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMCreateView and FairDMUpdateView" href="#fairdmcreateview-and-fairdmupdateview" title="Link to this heading">¶</a></h2>
-<p>A form that creates or edits an object. Based on <code class="docutils literal notranslate"><span class="pre">MVPCreateView</span></code> and <code class="docutils literal notranslate"><span class="pre">MVPUpdateView</span></code>. Neither adds attributes. Context: <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">form</span></code>, and for the update view <code class="docutils literal notranslate"><span class="pre">object</span></code> and <code class="docutils literal notranslate"><span class="pre">delete_url</span></code>, which is empty when no deletion page is registered. Template candidates: <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_form.html</span></code>, then <code class="docutils literal notranslate"><span class="pre">form_view.html</span></code>.</p>
+<span id="-and-"></span><h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMCreateView" title="fairdm.views.base.FairDMCreateView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMCreateView</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMUpdateView" title="fairdm.views.base.FairDMUpdateView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMCreateView and FairDMUpdateView" href="#fairdmcreateview-and-fairdmupdateview" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FairDMCreateView(MetadataMixin,</span> <span class="pre">MVPCreateView)</span></code> and <code class="docutils literal notranslate"><span class="pre">FairDMUpdateView(MetadataMixin,</span> <span class="pre">MVPUpdateView)</span></code></p></li>
+<li><p><strong>What it does</strong>: Shows a form that creates or edits an object. Neither adds attributes. The context holds <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code> and <code class="docutils literal notranslate"><span class="pre">form</span></code>, and for the update view <code class="docutils literal notranslate"><span class="pre">object</span></code> and <code class="docutils literal notranslate"><span class="pre">delete_url</span></code>, which is empty when no deletion page is registered. Template candidates are <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_form.html</span></code>, then <code class="docutils literal notranslate"><span class="pre">form_view.html</span></code>. A <code class="docutils literal notranslate"><span class="pre">?next=</span></code> address that stays on the site wins over <code class="docutils literal notranslate"><span class="pre">success_url</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when there is no <code class="docutils literal notranslate"><span class="pre">success_url</span></code> and the object has no <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code>.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -900,27 +928,38 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success_url</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Where to go after saving</p></td>
+<td><p>Where to go after saving. Without one the view redirects to the object’s <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></td>
 <td><p>A literal path, or a django-mvp shorthand for the model’s other pages such as <code class="docutils literal notranslate"><span class="pre">&quot;list&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;detail&quot;</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">?next=</span></code> address that stays on the site wins. Without a <code class="docutils literal notranslate"><span class="pre">success_url</span></code> the create and update views redirect to the object’s <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code>, and raise <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when it has none.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMUpdateView</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">loans.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/base_views.py</span><a class="headerlink" aria-label="Link to this code: reference/base_views.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">loans.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMUpdateView</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">LoanNote</span><span class="p">(</span><span class="n">FairDMUpdateView</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Loan</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"purpose"</span><span class="p">]</span>
+        <span class="n">success_url</span> <span class="o">=</span> <span class="s2">"detail"</span>
+
+    <span class="k">return</span> <span class="n">LoanNote</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">LoanNote</span><span class="p">(</span><span class="n">FairDMUpdateView</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">Loan</span>
-    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"purpose"</span><span class="p">]</span>
-    <span class="n">success_url</span> <span class="o">=</span> <span class="s2">"detail"</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="fairdmdeleteview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMDeleteView" href="#fairdmdeleteview" title="Link to this heading">¶</a></h2>
-<p>A confirmation page that deletes an object. Based on <code class="docutils literal notranslate"><span class="pre">MVPDeleteView</span></code>. Context: <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">object</span></code>, and the deletion preview and protection state. Template candidates: <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_confirm_delete.html</span></code>, then <code class="docutils literal notranslate"><span class="pre">delete_view.html</span></code>.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMDeleteView" title="fairdm.views.base.FairDMDeleteView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMDeleteView" href="#fairdmdeleteview" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FairDMDeleteView(MetadataMixin,</span> <span class="pre">MVPDeleteView)</span></code></p></li>
+<li><p><strong>What it does</strong>: Shows a confirmation page that deletes an object. The context holds <code class="docutils literal notranslate"><span class="pre">meta</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">object</span></code>, and the deletion preview and protection state. Template candidates are <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;/&lt;model_name&gt;_confirm_delete.html</span></code>, then <code class="docutils literal notranslate"><span class="pre">delete_view.html</span></code>. A record that something else relies on cannot be deleted: the page names what stands in the way and draws no submit control, for relations declared <code class="docutils literal notranslate"><span class="pre">on_delete=PROTECT</span></code> and <code class="docutils literal notranslate"><span class="pre">on_delete=RESTRICT</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when <code class="docutils literal notranslate"><span class="pre">success_url</span></code> is unset and the model has no list page.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -940,8 +979,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">success_url</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Where to go after deleting</p></td>
-<td><p>A literal path or a shorthand such as <code class="docutils literal notranslate"><span class="pre">&quot;list&quot;</span></code>. When unset the model’s list page, and <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when there is none</p></td>
+<td><p>Where to go after deleting. When unset it is the model’s list page</p></td>
+<td><p>A literal path or a shorthand such as <code class="docutils literal notranslate"><span class="pre">&quot;list&quot;</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_related_objects</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
@@ -995,21 +1034,32 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>A record that something else relies on cannot be deleted. The page names what stands in the way and draws no submit control, for relations declared <code class="docutils literal notranslate"><span class="pre">on_delete=PROTECT</span></code> and <code class="docutils literal notranslate"><span class="pre">on_delete=RESTRICT</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMDeleteView</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">loans.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/base_views.py</span><a class="headerlink" aria-label="Link to this code: reference/base_views.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">delete_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">loans.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMDeleteView</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">LoanDelete</span><span class="p">(</span><span class="n">FairDMDeleteView</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Loan</span>
+        <span class="n">success_url</span> <span class="o">=</span> <span class="s2">"list"</span>
+        <span class="n">require_confirmation</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">return</span> <span class="n">LoanDelete</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">LoanDelete</span><span class="p">(</span><span class="n">FairDMDeleteView</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">Loan</span>
-    <span class="n">success_url</span> <span class="o">=</span> <span class="s2">"list"</span>
-    <span class="n">require_confirmation</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="relatedobjectmixin">
 <h2><code class="docutils literal notranslate"><span class="pre">RelatedObjectMixin</span></code><a class="headerlink" aria-label="Link to this heading: RelatedObjectMixin" href="#relatedobjectmixin" title="Link to this heading">¶</a></h2>
-<p>For a view behind the page of a core record. It fetches the record from the address and puts it in the context. List it before the view class. A page reached through a registered address is a <a class="reference internal" href="plugins.html"><span class="std std-doc">plugin</span></a> instead.</p>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RelatedObjectMixin</span></code></p></li>
+<li><p><strong>What it does</strong>: Serves a view behind the page of a core record. It fetches the record from the address and puts it in the context, as <code class="docutils literal notranslate"><span class="pre">base_object</span></code>, <code class="docutils literal notranslate"><span class="pre">base_model</span></code>, <code class="docutils literal notranslate"><span class="pre">base_model_name</span></code>, <code class="docutils literal notranslate"><span class="pre">non_polymorphic_object</span></code> and the record again under its lowercase model name. List it before the view class. A page reached through a registered address is a <a class="reference internal" href="plugins.html"><span class="std std-doc">plugin</span></a> instead.</p></li>
+<li><p><strong>Raises</strong>: A 404 when the record with that <code class="docutils literal notranslate"><span class="pre">uuid</span></code> does not exist.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
@@ -1032,7 +1082,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_object</span></code></p></td>
 <td><p>property</p></td>
 <td><p></p></td>
-<td><p>The record with that <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. A record that does not exist answers 404</p></td>
+<td><p>The record with that <code class="docutils literal notranslate"><span class="pre">uuid</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_related_model()</span></code></p></td>
 <td><p>method</p></td>
@@ -1042,38 +1092,87 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The mixin adds <code class="docutils literal notranslate"><span class="pre">base_object</span></code>, <code class="docutils literal notranslate"><span class="pre">base_model</span></code>, <code class="docutils literal notranslate"><span class="pre">base_model_name</span></code>, <code class="docutils literal notranslate"><span class="pre">non_polymorphic_object</span></code> and the record again under its lowercase model name to the context. <code class="docutils literal notranslate"><span class="pre">SampleLoans</span></code> above is an example.</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">loans/views.py</span><a class="headerlink" aria-label="Link to this code: loans/views.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">RelatedObjectMixin</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SampleLoans</span><span class="p">(</span><span class="n">RelatedObjectMixin</span><span class="p">,</span> <span class="n">FairDMListView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""List the loans of the sample the address names, at an address of the addon's own."""</span>
+
+    <span class="n">base_model</span> <span class="o">=</span> <span class="n">Sample</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Loan</span>
+    <span class="n">page_title</span> <span class="o">=</span> <span class="s2">"Loans of this sample"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Loan</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">sample</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_object</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
 </section>
 <section id="createdbyusermixin">
 <h2><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code><a class="headerlink" aria-label="Link to this heading: CreatedByUserMixin" href="#createdbyusermixin" title="Link to this heading">¶</a></h2>
-<p>For a view that creates a project or a dataset. On a valid form it sets <code class="docutils literal notranslate"><span class="pre">created_by</span></code> to the signed-in user, saves, and credits that user at the manage level with the roles of <code class="docutils literal notranslate"><span class="pre">fairdm.core.vocabularies.CREATOR_ROLES</span></code>. A superuser is recorded as the creator and not credited. List it before the view class. A portal that replaces the project or dataset create view keeps the credit by keeping the mixin.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoginRequiredMixin</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></p></li>
+<li><p><strong>What it does</strong>: Serves a view that creates a project or a dataset. On a valid form it sets <code class="docutils literal notranslate"><span class="pre">created_by</span></code> to the signed-in user, saves, and credits that user at the manage level with the roles of <code class="docutils literal notranslate"><span class="pre">fairdm.core.vocabularies.CREATOR_ROLES</span></code>. A superuser is recorded as the creator and not credited. List it before the view class. A portal that replaces the project or dataset create view keeps the credit by keeping the mixin.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/base_views.py</span><a class="headerlink" aria-label="Link to this code: reference/base_views.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">created_by_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoginRequiredMixin</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectCreateForm</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMCreateView</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreatedByUserMixin</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectCreateForm</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMCreateView</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">CreatedByUserMixin</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectCreate</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">CreatedByUserMixin</span><span class="p">,</span> <span class="n">FairDMCreateView</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
+        <span class="n">form_class</span> <span class="o">=</span> <span class="n">ProjectCreateForm</span>
+        <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"projects/create.html"</span>
+
+    <span class="k">return</span> <span class="n">FieldProjectCreate</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectCreate</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">CreatedByUserMixin</span><span class="p">,</span> <span class="n">FairDMCreateView</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
-    <span class="n">form_class</span> <span class="o">=</span> <span class="n">ProjectCreateForm</span>
-    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"projects/create.html"</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">record_card_list_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordCardListMixin</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectList</span><span class="p">(</span><span class="n">RecordCardListMixin</span><span class="p">,</span> <span class="n">FairDMListView</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
+        <span class="n">list_item_template</span> <span class="o">=</span> <span class="s2">"projects/project_card.html"</span>
+
+    <span class="k">return</span> <span class="n">FieldProjectList</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="recordcardlistmixin">
 <h2><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code><a class="headerlink" aria-label="Link to this heading: RecordCardListMixin" href="#recordcardlistmixin" title="Link to this heading">¶</a></h2>
-<p>Lays out a list of record cards as the project and dataset lists are: one card per row (<code class="docutils literal notranslate"><span class="pre">grid</span> <span class="pre">=</span> <span class="pre">{&quot;cols&quot;:</span> <span class="pre">1,</span> <span class="pre">&quot;gap&quot;:</span> <span class="pre">4}</span></code>), <code class="docutils literal notranslate"><span class="pre">page_width</span> <span class="pre">=</span> <span class="pre">PageWidth.MEDIUM</span></code>, the filters in a panel that slides in from the end at every width, and <code class="docutils literal notranslate"><span class="pre">page_class</span> <span class="pre">=</span> <span class="pre">&quot;record-list&quot;</span></code>, which the list toolbar’s styles select on. List it before <code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code>, and set any of the four attributes on the view to change it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordCardListMixin</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">grid</span> <span class="pre">=</span> <span class="pre">{&quot;cols&quot;:</span> <span class="pre">1,</span> <span class="pre">&quot;gap&quot;:</span> <span class="pre">4}</span></code>, <code class="docutils literal notranslate"><span class="pre">page_width</span> <span class="pre">=</span> <span class="pre">PageWidth.MEDIUM</span></code> and <code class="docutils literal notranslate"><span class="pre">page_class</span> <span class="pre">=</span> <span class="pre">&quot;record-list&quot;</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Lays out a list of record cards as the project and dataset lists are: one card per row, a page one step narrower than a list’s default, and the filters in a panel that slides in from the end at every width. The list toolbar’s styles select on <code class="docutils literal notranslate"><span class="pre">page_class</span></code>. List it before <code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code>, and set any of the attributes on the view to change it.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/base_views.py</span><a class="headerlink" aria-label="Link to this code: reference/base_views.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">record_card_list_view</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordCardListMixin</span>
 
+    <span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectList</span><span class="p">(</span><span class="n">RecordCardListMixin</span><span class="p">,</span> <span class="n">FairDMListView</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
+        <span class="n">list_item_template</span> <span class="o">=</span> <span class="s2">"projects/project_card.html"</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectList</span><span class="p">(</span><span class="n">RecordCardListMixin</span><span class="p">,</span> <span class="n">FairDMListView</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">Project</span>
-    <span class="n">list_item_template</span> <span class="o">=</span> <span class="s2">"projects/project_card.html"</span>
+    <span class="k">return</span> <span class="n">FieldProjectList</span>
 </pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -1103,12 +1202,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#metadata-attributes">Metadata attributes</a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmtemplateview"><code class="docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmlistview"><code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmdetailview"><code class="docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmcreateview-and-fairdmupdateview"><code class="docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmtemplateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmlistview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmdetailview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmcreateview-and-fairdmupdateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#relatedobjectmixin"><code class="docutils literal notranslate"><span class="pre">RelatedObjectMixin</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#createdbyusermixin"><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#recordcardlistmixin"><code class="docutils literal notranslate"><span class="pre">RecordCardListMixin</span></code></a></li>

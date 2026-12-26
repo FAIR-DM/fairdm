@@ -406,8 +406,26 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#has-waiting-request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_waiting_request()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#take-control"><code class="xref py py-meth docutils literal notranslate"><span class="pre">take_control()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#people-waiting"><code class="xref py py-meth docutils literal notranslate"><span class="pre">people_waiting()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#changing-people">Changing people</a></li>
-<li><a class="daisy-toc-link reference internal" href="#helpers">Helpers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#changing-people">Changing people</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#list-as-member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list_as_member()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#decline"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#make-manager"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_manager()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#make-member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_member()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#hand-over"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hand_over()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#approve-request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">approve_request()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#decline-request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline_request()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#helpers">Helpers</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#changing"><code class="xref py py-meth docutils literal notranslate"><span class="pre">changing()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#holds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#awaits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">awaits()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#refuse-unless"><code class="xref py py-meth docutils literal notranslate"><span class="pre">refuse_unless()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#lock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lock()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#raise-affiliation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">raise_affiliation()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#route"><code class="xref py py-class docutils literal notranslate"><span class="pre">Route</span></code></a></li>
@@ -417,7 +435,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#views-before-the-people-page">Views before the people page</a></li>
 <li><a class="daisy-toc-link reference internal" href="#takecontrolform"><code class="xref py py-class docutils literal notranslate"><span class="pre">TakeControlForm</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#neworganizationform"><code class="xref py py-class docutils literal notranslate"><span class="pre">NewOrganizationForm</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#organizationpicker"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationpicker"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#facts-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">facts_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#address"><code class="xref py py-meth docutils literal notranslate"><span class="pre">address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organization-results"><code class="xref py py-func docutils literal notranslate"><span class="pre">organization_results()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#new-organization-address"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_organization_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#registry-id-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">registry_id_of()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#the-menu-entry">The menu entry</a></li>
 </ul>
 </nav>
@@ -425,15 +450,26 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="managing">
 <h1>Managing<a class="headerlink" aria-label="Link to this heading: Managing" href="#managing" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">Managing</span></code> is the one class that decides who manages an organization: who may ask to, who decides, and who is a member, an administrator or the owner. Its refusals are sentences a page can show as they are.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Managing</span><span class="p">,</span> <span class="n">ManagingRefused</span>
+<p><code class="docutils literal notranslate"><span class="pre">Managing</span></code> is the one class that decides who manages an organization: who may ask to, who decides, and who is a member, an administrator or the owner.</p>
+<p>Its refusals are sentences a page can show as they are. A person asking to manage the survey gets either the recorded request or the sentence that says why not.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">Managing</span><span class="p">,</span>
+        <span class="n">ManagingRefused</span><span class="p">,</span>
+    <span class="p">)</span>
 
-<span class="n">managing</span> <span class="o">=</span> <span class="n">Managing</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">request</span> <span class="o">=</span> <span class="n">managing</span><span class="o">.</span><span class="n">take_control</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"Librarian"</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ManagingRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="n">managing</span> <span class="o">=</span> <span class="n">Managing</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">managing</span><span class="o">.</span><span class="n">take_control</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"Librarian"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ManagingRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">request</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>The <a class="reference internal" href="../guides/contributors-and-credit.html#managing-organizations"><span class="std std-ref">contributors guide</span></a> teaches how the routes are used, and the <a class="reference internal" href="../guides/accounts-and-profiles.html#the-review-page"><span class="std std-ref">accounts guide</span></a> how a community manager decides the requests that go to them. The models are in <a class="reference internal" href="affiliation.html"><span class="std std-doc">Affiliation</span></a> and <a class="reference internal" href="organization-request.html"><span class="std std-doc">OrganizationRequest</span></a>, and a person’s address at an organization is found by <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at" title="fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">confirmed_email_at()</span></code></a>.</p>
 <section id="the-managing-class">
@@ -460,130 +496,235 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="route-for">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.route_for" title="fairdm.contrib.contributors.services.managing.Managing.route_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">route_for()</span></code></a><a class="headerlink" aria-label="Link to this heading: route_for()" href="#route-for" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">route_for(person)</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Route</span></code> and changes nothing. The first line that fits decides:</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></th>
-<th class="head"><p>When</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">manager</span></code></p></td>
-<td><p>The person has a current owner or administrator affiliation. An ended one does not count</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">managers</span></code></p></td>
-<td><p>The organization has managers. The person’s <code class="docutils literal notranslate"><span class="pre">email</span></code> is evidence only and never decides</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
-<td><p>Nobody manages the organization and the person has a verified address at one of its domains</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">community</span></code></p></td>
-<td><p>None of the above</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">managing</span><span class="o">.</span><span class="n">route_for</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">kind</span>  <span class="c1"># "domain"</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">route_for(person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the route that decides a request from the person and changes nothing. The first line that fits decides: <code class="docutils literal notranslate"><span class="pre">manager</span></code> when the person has a current owner or administrator affiliation (an ended one does not count), <code class="docutils literal notranslate"><span class="pre">managers</span></code> when the organization has managers (the person’s <code class="docutils literal notranslate"><span class="pre">email</span></code> is evidence only and never decides), <code class="docutils literal notranslate"><span class="pre">domain</span></code> when nobody manages the organization and the person has a verified address at one of its domains, and <code class="docutils literal notranslate"><span class="pre">community</span></code> otherwise.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Route</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">route_for</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">route_for</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">kind</span>  <span class="c1"># "domain"</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="has-waiting-request">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.has_waiting_request" title="fairdm.contrib.contributors.services.managing.Managing.has_waiting_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_waiting_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_waiting_request()" href="#has-waiting-request" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">has_waiting_request(person)</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when the person has a pending <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> for the organization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">managing</span><span class="o">.</span><span class="n">has_waiting_request</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_waiting_request(person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Asks whether the person has a pending <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> for the organization.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">has_waiting_request</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">has_waiting_request</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="take-control">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.take_control" title="fairdm.contrib.contributors.services.managing.Managing.take_control"><code class="xref py py-meth docutils literal notranslate"><span class="pre">take_control()</span></code></a><a class="headerlink" aria-label="Link to this heading: take_control()" href="#take-control" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">take_control(person,</span> <span class="pre">position=&quot;&quot;,</span> <span class="pre">note=&quot;&quot;)</span></code> returns the recorded <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> and follows the route:</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Route</p></th>
-<th class="head"><p>What is saved</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
-<td><p>The person becomes the owner. An existing affiliation of any type or state is raised, its end date cleared and the higher of its type and owner kept. The request is recorded approved, with the evidence <code class="docutils literal notranslate"><span class="pre">email-domain</span></code>, the address as its detail, <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> <code class="docutils literal notranslate"><span class="pre">domain</span></code> and the person as decider. A request of theirs already waiting is the one decided</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">managers</span></code>, <code class="docutils literal notranslate"><span class="pre">community</span></code></p></td>
-<td><p>A waiting request is recorded with the evidence <code class="docutils literal notranslate"><span class="pre">email-domain</span></code> and the address when the person has one, <code class="docutils literal notranslate"><span class="pre">word</span></code> otherwise. <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> is the route, and the position and note are kept. No affiliation changes</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">manager</span></code></p></td>
-<td><p>Refused</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Refused with “You already manage %(organization)s.” on the <code class="docutils literal notranslate"><span class="pre">manager</span></code> route, and with “You already have a request to manage %(organization)s waiting.” when one waits and the route is not <code class="docutils literal notranslate"><span class="pre">domain</span></code>. Nothing is saved.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">managing</span><span class="o">.</span><span class="n">take_control</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"Librarian"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"Listed on the staff page"</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">take_control(person,</span> <span class="pre">position=&quot;&quot;,</span> <span class="pre">note=&quot;&quot;)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> are empty.</p></li>
+<li><p><strong>What it does</strong>: Records a request and follows the route. On <code class="docutils literal notranslate"><span class="pre">domain</span></code> the person becomes the owner: an existing affiliation of any type or state is raised, its end date cleared and the higher of its type and owner kept, and the request is recorded approved with the evidence <code class="docutils literal notranslate"><span class="pre">email-domain</span></code>, the address as its detail, <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> <code class="docutils literal notranslate"><span class="pre">domain</span></code> and the person as decider. A request of theirs already waiting is the one decided. On <code class="docutils literal notranslate"><span class="pre">managers</span></code> and <code class="docutils literal notranslate"><span class="pre">community</span></code> a waiting request is recorded with the evidence <code class="docutils literal notranslate"><span class="pre">email-domain</span></code> and the address when the person has one, <code class="docutils literal notranslate"><span class="pre">word</span></code> otherwise. <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> is the route, the position and note are kept, and no affiliation changes. On <code class="docutils literal notranslate"><span class="pre">manager</span></code> it is refused.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>, a position of up to 255 characters and a note.</p></li>
+<li><p><strong>Returns</strong>: The recorded <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “You already manage %(organization)s.” on the <code class="docutils literal notranslate"><span class="pre">manager</span></code> route, and “You already have a request to manage %(organization)s waiting.” when one waits and the route is not <code class="docutils literal notranslate"><span class="pre">domain</span></code>. Nothing is saved.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">take_control</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">take_control</span><span class="p">(</span>
+        <span class="n">ada</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"Librarian"</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">"Listed on the staff page"</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="people-waiting">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.people_waiting" title="fairdm.contrib.contributors.services.managing.Managing.people_waiting"><code class="xref py py-meth docutils literal notranslate"><span class="pre">people_waiting()</span></code></a><a class="headerlink" aria-label="Link to this heading: people_waiting()" href="#people-waiting" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">people_waiting()</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Waiting</span></code>: the current pending affiliations and the waiting requests that go to the managers, each oldest first.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">managing</span><span class="o">.</span><span class="n">people_waiting</span><span class="p">()</span><span class="o">.</span><span class="n">count</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">people_waiting()</span></code></p></li>
+<li><p><strong>What it does</strong>: Collects the current pending affiliations and the waiting requests that go to the managers, each oldest first.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Waiting</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">people_waiting</span><span class="p">(</span><span class="n">managing</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">people_waiting</span><span class="p">()</span><span class="o">.</span><span class="n">count</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="changing-people">
 <h3>Changing people<a class="headerlink" aria-label="Link to this heading: Changing people" href="#changing-people" title="Link to this heading">¶</a></h3>
 <p>These methods act as <code class="docutils literal notranslate"><span class="pre">by</span></code>. Each takes the row as it was read, locks the organization, reads the row again, and refuses it when it is gone, belongs to another organization, is the acting person’s own or is the current owner’s. The caller decides who may use them. An affiliation must be current, with no end date.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>The row must be</p></th>
-<th class="head"><p>The result</p></th>
-<th class="head"><p>Refused with</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list_as_member(affiliation)</span></code></p></td>
-<td><p>A pending affiliation</p></td>
-<td><p>The type becomes member. Returns the affiliation</p></td>
-<td><p>That person is not waiting.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decline(affiliation)</span></code></p></td>
-<td><p>A pending affiliation</p></td>
-<td><p>The affiliation is deleted. Returns <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>That person is not waiting.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make_manager(affiliation)</span></code></p></td>
-<td><p>A member whose person <code class="docutils literal notranslate"><span class="pre">can_sign_in()</span></code></p></td>
-<td><p>The type becomes administrator. Returns the affiliation</p></td>
-<td><p>Only a member can be made a manager. <code class="docutils literal notranslate"><span class="pre">%(person)s</span> <span class="pre">has</span> <span class="pre">not</span> <span class="pre">joined,</span> <span class="pre">so</span> <span class="pre">cannot</span> <span class="pre">manage</span> <span class="pre">anything.</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make_member(affiliation)</span></code></p></td>
-<td><p>An administrator</p></td>
-<td><p>The type becomes member, the affiliation kept. Returns it</p></td>
-<td><p>Only a manager can be made a member.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code></p></td>
-<td><p>A member or a pending person</p></td>
-<td><p>The affiliation is deleted. Returns <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Only a member can be removed. Make a manager a member first.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hand_over(affiliation)</span></code></p></td>
-<td><p>An administrator, with <code class="docutils literal notranslate"><span class="pre">by</span></code> the current owner</p></td>
-<td><p>The administrator becomes the owner and the former owner an administrator. Returns the affiliation</p></td>
-<td><p>Only the owner can hand over ownership. Ownership can only be handed to a manager. The sentence of <code class="docutils literal notranslate"><span class="pre">Organization.transfer_ownership</span></code> for a person who has not joined or is deactivated</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">approve_request(request,</span> <span class="pre">decider=GoesTo.MANAGERS)</span></code></p></td>
-<td><p>A request that is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code></p></td>
-<td><p>The person becomes the owner when the organization has no current owner and an administrator otherwise. The request records its status, who decided and when. Returns the request</p></td>
-<td><p>That request is decided.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decline_request(request,</span> <span class="pre">note=&quot;&quot;,</span> <span class="pre">decider=GoesTo.MANAGERS)</span></code></p></td>
-<td><p>A request that is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code></p></td>
-<td><p>The request records declined, who decided, when and the note. The person gets nothing. Returns the request</p></td>
-<td><p>That request is decided.</p></td>
-</tr>
-</tbody>
-</table>
+<section id="list-as-member">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.list_as_member" title="fairdm.contrib.contributors.services.managing.Managing.list_as_member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list_as_member()</span></code></a><a class="headerlink" aria-label="Link to this heading: list_as_member()" href="#list-as-member" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">list_as_member(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Changes a pending affiliation to member.</p></li>
+<li><p><strong>Returns</strong>: The affiliation.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “That person is not waiting.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">list_as_member</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">list_as_member</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">decider</span></code> is a value of <code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo</span></code>. The default <code class="docutils literal notranslate"><span class="pre">MANAGERS</span></code> is what the organization’s people page decides, and the review page passes <code class="docutils literal notranslate"><span class="pre">COMMUNITY</span></code> through <code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request</span></code>.</p>
+</div>
+</section>
+<section id="decline">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.decline" title="fairdm.contrib.contributors.services.managing.Managing.decline"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline()</span></code></a><a class="headerlink" aria-label="Link to this heading: decline()" href="#decline" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">decline(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Deletes a pending affiliation.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “That person is not waiting.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decline</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="n">managing</span><span class="o">.</span><span class="n">decline</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="make-manager">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.make_manager" title="fairdm.contrib.contributors.services.managing.Managing.make_manager"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_manager()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_manager()" href="#make-manager" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">make_manager(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Changes a member’s type to administrator.</p></li>
+<li><p><strong>Accepts</strong>: A member whose person <code class="docutils literal notranslate"><span class="pre">can_sign_in()</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The affiliation.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “Only a member can be made a manager.”, and “%(person)s has not joined, so cannot manage anything.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_manager</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">make_manager</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="make-member">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.make_member" title="fairdm.contrib.contributors.services.managing.Managing.make_member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_member()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_member()" href="#make-member" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">make_member(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Changes an administrator’s type to member and keeps the affiliation.</p></li>
+<li><p><strong>Returns</strong>: The affiliation.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “Only a manager can be made a member.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_member</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">make_member</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="remove">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.remove" title="fairdm.contrib.contributors.services.managing.Managing.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a><a class="headerlink" aria-label="Link to this heading: remove()" href="#remove" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Deletes the affiliation of a member or a pending person.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “Only a member can be removed. Make a manager a member first.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="n">managing</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="hand-over">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.hand_over" title="fairdm.contrib.contributors.services.managing.Managing.hand_over"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hand_over()</span></code></a><a class="headerlink" aria-label="Link to this heading: hand_over()" href="#hand-over" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">hand_over(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Makes an administrator the owner and the former owner an administrator. <code class="docutils literal notranslate"><span class="pre">by</span></code> has to be the current owner.</p></li>
+<li><p><strong>Returns</strong>: The affiliation.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “Only the owner can hand over ownership.” and “Ownership can only be handed to a manager.”, or the sentence of <code class="docutils literal notranslate"><span class="pre">Organization.transfer_ownership</span></code> for a person who has not joined or is deactivated.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hand_over</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">hand_over</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="approve-request">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.approve_request" title="fairdm.contrib.contributors.services.managing.Managing.approve_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">approve_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: approve_request()" href="#approve-request" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">approve_request(request,</span> <span class="pre">decider=GoesTo.MANAGERS)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">decider</span></code> is <code class="docutils literal notranslate"><span class="pre">MANAGERS</span></code>, which is what the organization’s people page decides. The review page passes <code class="docutils literal notranslate"><span class="pre">COMMUNITY</span></code> through <code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Makes the person the owner when the organization has no current owner and an administrator otherwise. The request records its status, who decided and when.</p></li>
+<li><p><strong>Accepts</strong>: A request that is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code>, a value of <code class="docutils literal notranslate"><span class="pre">OrganizationRequest.GoesTo</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The request.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “That request is decided.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">approve_request</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">approve_request</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="decline-request">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.decline_request" title="fairdm.contrib.contributors.services.managing.Managing.decline_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: decline_request()" href="#decline-request" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">decline_request(request,</span> <span class="pre">note=&quot;&quot;,</span> <span class="pre">decider=GoesTo.MANAGERS)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">note</span></code> is empty and <code class="docutils literal notranslate"><span class="pre">decider</span></code> is <code class="docutils literal notranslate"><span class="pre">MANAGERS</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Records the request as declined, with who decided, when and the note. The person gets nothing.</p></li>
+<li><p><strong>Accepts</strong>: A request that is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The request.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> “That request is decided.”</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decline_request</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span>
+
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">decline_request</span><span class="p">(</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="n">note</span><span class="o">=</span><span class="s2">"Not on the staff page"</span><span class="p">,</span>
+        <span class="n">decider</span><span class="o">=</span><span class="n">OrganizationRequest</span><span class="o">.</span><span class="n">GoesTo</span><span class="o">.</span><span class="n">MANAGERS</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
 <p>The checks every method shares refuse with these sentences:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -610,47 +751,133 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">managing</span> <span class="o">=</span> <span class="n">Managing</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">owner</span><span class="p">)</span>
-<span class="n">managing</span><span class="o">.</span><span class="n">list_as_member</span><span class="p">(</span><span class="n">pending_affiliation</span><span class="p">)</span>
-<span class="n">managing</span><span class="o">.</span><span class="n">hand_over</span><span class="p">(</span><span class="n">administrator_affiliation</span><span class="p">)</span>
-</pre></div>
-</div>
+</section>
 </section>
 <section id="helpers">
 <h3>Helpers<a class="headerlink" aria-label="Link to this heading: Helpers" href="#helpers" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">changing(row)</span></code></p></td>
-<td><p>A context manager that opens the transaction, applies the shared checks above and yields the row read again</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">holds(affiliation,</span> <span class="pre">*kinds)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the affiliation has no end date and its type is one of <code class="docutils literal notranslate"><span class="pre">kinds</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">awaits(request,</span> <span class="pre">decider)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the request is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refuse_unless(allowed,</span> <span class="pre">message)</span></code></p></td>
-<td><p>Nothing, or raises <code class="docutils literal notranslate"><span class="pre">ManagingRefused(message)</span></code> when <code class="docutils literal notranslate"><span class="pre">allowed</span></code> is false</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lock()</span></code></p></td>
-<td><p>Nothing. Locks the organization’s row until the surrounding transaction ends, so call it inside <code class="docutils literal notranslate"><span class="pre">transaction.atomic()</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">raise_affiliation(person,</span> <span class="pre">kind)</span></code></p></td>
-<td><p>The person’s affiliation, current and of at least <code class="docutils literal notranslate"><span class="pre">kind</span></code>. An existing one has its end date cleared and keeps the higher type</p></td>
-</tr>
-</tbody>
-</table>
+<p>The methods above are built from these helpers, and a project that adds its own change can call them.</p>
+<section id="changing">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.changing" title="fairdm.contrib.contributors.services.managing.Managing.changing"><code class="xref py py-meth docutils literal notranslate"><span class="pre">changing()</span></code></a><a class="headerlink" aria-label="Link to this heading: changing()" href="#changing" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">changing(row)</span></code></p></li>
+<li><p><strong>What it does</strong>: Opens the transaction, applies the shared checks above and reads the row again.</p></li>
+<li><p><strong>Returns</strong>: A context manager that yields the row.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">changing</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">managing</span><span class="o">.</span><span class="n">changing</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span> <span class="k">as</span> <span class="n">row</span><span class="p">:</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">department</span> <span class="o">=</span> <span class="s2">"Sediment lab"</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"department"</span><span class="p">])</span>
+
+
+</pre></div>
 </div>
+</div>
+</section>
+<section id="holds">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.holds" title="fairdm.contrib.contributors.services.managing.Managing.holds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds()</span></code></a><a class="headerlink" aria-label="Link to this heading: holds()" href="#holds" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">holds(affiliation,</span> <span class="pre">*kinds)</span></code></p></li>
+<li><p><strong>What it does</strong>: Asks whether the affiliation has no end date and its type is one of <code class="docutils literal notranslate"><span class="pre">kinds</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">holds</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">holds</span><span class="p">(</span><span class="n">affiliation</span><span class="p">,</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">MEMBER</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="awaits">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.awaits" title="fairdm.contrib.contributors.services.managing.Managing.awaits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">awaits()</span></code></a><a class="headerlink" aria-label="Link to this heading: awaits()" href="#awaits" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">awaits(request,</span> <span class="pre">decider)</span></code></p></li>
+<li><p><strong>What it does</strong>: Asks whether the request is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id16" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">awaits</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span>
+
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">awaits</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">OrganizationRequest</span><span class="o">.</span><span class="n">GoesTo</span><span class="o">.</span><span class="n">MANAGERS</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="refuse-unless">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.refuse_unless" title="fairdm.contrib.contributors.services.managing.Managing.refuse_unless"><code class="xref py py-meth docutils literal notranslate"><span class="pre">refuse_unless()</span></code></a><a class="headerlink" aria-label="Link to this heading: refuse_unless()" href="#refuse-unless" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">refuse_unless(allowed,</span> <span class="pre">message)</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses when <code class="docutils literal notranslate"><span class="pre">allowed</span></code> is false.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ManagingRefused(message)</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id17" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refuse_unless</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">allowed</span><span class="p">):</span>
+    <span class="n">managing</span><span class="o">.</span><span class="n">refuse_unless</span><span class="p">(</span><span class="n">allowed</span><span class="p">,</span> <span class="s2">"That request is decided."</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="lock">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.lock" title="fairdm.contrib.contributors.services.managing.Managing.lock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lock()</span></code></a><a class="headerlink" aria-label="Link to this heading: lock()" href="#lock" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">lock()</span></code></p></li>
+<li><p><strong>What it does</strong>: Locks the organization’s row until the surrounding transaction ends, so call it inside <code class="docutils literal notranslate"><span class="pre">transaction.atomic()</span></code>.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id18" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">lock</span><span class="p">(</span><span class="n">managing</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+
+    <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+        <span class="n">managing</span><span class="o">.</span><span class="n">lock</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="raise-affiliation">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.raise_affiliation" title="fairdm.contrib.contributors.services.managing.Managing.raise_affiliation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">raise_affiliation()</span></code></a><a class="headerlink" aria-label="Link to this heading: raise_affiliation()" href="#raise-affiliation" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">raise_affiliation(person,</span> <span class="pre">kind)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the person a current affiliation of at least <code class="docutils literal notranslate"><span class="pre">kind</span></code>. An existing one has its end date cleared and keeps the higher type.</p></li>
+<li><p><strong>Returns</strong>: The person’s affiliation.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id19" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">raise_affiliation</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+
+    <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">raise_affiliation</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">ADMIN</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 </section>
 <section id="route">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Route" title="fairdm.contrib.contributors.services.managing.Route"><code class="xref py py-class docutils literal notranslate"><span class="pre">Route</span></code></a><a class="headerlink" aria-label="Link to this heading: Route" href="#route" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Route</span></code> is a named tuple returned by <code class="docutils literal notranslate"><span class="pre">route_for</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: A named tuple.</p></li>
+<li><p><strong>What it does</strong>: Is what <code class="docutils literal notranslate"><span class="pre">route_for</span></code> returns.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -674,10 +901,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id20" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">route_fields</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="n">route</span> <span class="o">=</span> <span class="n">managing</span><span class="o">.</span><span class="n">route_for</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">route</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">route</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="n">route</span><span class="o">.</span><span class="n">managers</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="waiting">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Waiting" title="fairdm.contrib.contributors.services.managing.Waiting"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waiting</span></code></a><a class="headerlink" aria-label="Link to this heading: Waiting" href="#waiting" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Waiting</span></code> is a named tuple returned by <code class="docutils literal notranslate"><span class="pre">people_waiting</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: A named tuple.</p></li>
+<li><p><strong>What it does</strong>: Is what <code class="docutils literal notranslate"><span class="pre">people_waiting</span></code> returns.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -701,20 +941,44 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id21" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">waiting_fields</span><span class="p">(</span><span class="n">managing</span><span class="p">):</span>
+    <span class="n">waiting</span> <span class="o">=</span> <span class="n">managing</span><span class="o">.</span><span class="n">people_waiting</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">waiting</span><span class="o">.</span><span class="n">affiliations</span><span class="p">,</span> <span class="n">waiting</span><span class="o">.</span><span class="n">requests</span><span class="p">,</span> <span class="n">waiting</span><span class="o">.</span><span class="n">count</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="managingrefused">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.ManagingRefused" title="fairdm.contrib.contributors.services.managing.ManagingRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManagingRefused</span></code></a><a class="headerlink" aria-label="Link to this heading: ManagingRefused" href="#managingrefused" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> is an <code class="docutils literal notranslate"><span class="pre">Exception</span></code> whose message is the sentence the person reads, in their language.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="n">managing</span><span class="o">.</span><span class="n">make_member</span><span class="p">(</span><span class="n">owner_affiliation</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ManagingRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>  <span class="c1"># "You cannot change your own standing."</span>
+<ul class="simple">
+<li><p><strong>Type</strong>: An <code class="docutils literal notranslate"><span class="pre">Exception</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Carries the sentence the person reads, in their language, as its message.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id22" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refused_change</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">owner_affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManagingRefused</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">managing</span><span class="o">.</span><span class="n">make_member</span><span class="p">(</span><span class="n">owner_affiliation</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ManagingRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>  <span class="c1"># "You cannot change your own standing."</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="organizationpeopleview">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.organization_views.html#fairdm.contrib.onboarding.organization_views.OrganizationPeopleView" title="fairdm.contrib.onboarding.organization_views.OrganizationPeopleView"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationPeopleView</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationPeopleView" href="#organizationpeopleview" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">OrganizationPeopleView</span></code> draws the people of one organization at <code class="docutils literal notranslate"><span class="pre">manage/organizations/&lt;uuid&gt;/people/</span></code>, named <code class="docutils literal notranslate"><span class="pre">onboarding:organization-people</span></code>. The organization is found by its <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom <code class="docutils literal notranslate"><span class="pre">Organization.is_editable_by</span></code> is false gets 403.</p>
+<ul class="simple">
+<li><p><strong>Address</strong>: <code class="docutils literal notranslate"><span class="pre">manage/organizations/&lt;uuid&gt;/people/</span></code>, named <code class="docutils literal notranslate"><span class="pre">onboarding:organization-people</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Draws the people of one organization. The organization is found by its <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom <code class="docutils literal notranslate"><span class="pre">Organization.is_editable_by</span></code> is false gets 403.</p></li>
+</ul>
 <p>The page posts one <code class="docutils literal notranslate"><span class="pre">action</span></code> with the primary key of the row, an affiliation as <code class="docutils literal notranslate"><span class="pre">aff</span></code> or a request as <code class="docutils literal notranslate"><span class="pre">req</span></code>. The row is fetched among the organization’s own, so another organization’s row is a 404, and an unknown <code class="docutils literal notranslate"><span class="pre">action</span></code> redirects to the page. A change that is made shows its message as a success and a <code class="docutils literal notranslate"><span class="pre">ManagingRefused</span></code> shows its sentence as an error. Either way the page redirects to itself.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -769,10 +1033,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The hand-over button is drawn only for the current owner, and a transfer posted by anyone else is refused by <code class="docutils literal notranslate"><span class="pre">hand_over</span></code>. Rows are drawn with <code class="docutils literal notranslate"><span class="pre">c-onboarding.person-row</span></code>, which takes <code class="docutils literal notranslate"><span class="pre">person</span></code> for the avatar, <code class="docutils literal notranslate"><span class="pre">name</span></code>, a <code class="docutils literal notranslate"><span class="pre">meta</span></code> slot for the line of facts, an <code class="docutils literal notranslate"><span class="pre">actions</span></code> slot for the buttons and the default slot for anything beneath.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id23" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">people_page_address</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
 
-<span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:organization-people"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="n">survey</span><span class="o">.</span><span class="n">uuid</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:organization-people"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="n">survey</span><span class="o">.</span><span class="n">uuid</span><span class="p">})</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="views-before-the-people-page">
@@ -811,22 +1081,43 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">new/</span></code> is routed before <code class="docutils literal notranslate"><span class="pre">&lt;uuid&gt;/</span></code>, so <code class="docutils literal notranslate"><span class="pre">new</span></code> is never read as a uuid.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:organization-take-control"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="n">survey</span><span class="o">.</span><span class="n">uuid</span><span class="p">})</span>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id24" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">take_control_address</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:organization-take-control"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="n">survey</span><span class="o">.</span><span class="n">uuid</span><span class="p">})</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="takecontrolform">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.organization_forms.html#fairdm.contrib.onboarding.organization_forms.TakeControlForm" title="fairdm.contrib.onboarding.organization_forms.TakeControlForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">TakeControlForm</span></code></a><a class="headerlink" aria-label="Link to this heading: TakeControlForm" href="#takecontrolform" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">TakeControlForm(data,</span> <span class="pre">route=kind)</span></code> has a <code class="docutils literal notranslate"><span class="pre">position</span></code> (up to 255 characters, optional) and a <code class="docutils literal notranslate"><span class="pre">note</span></code> (optional), and no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag. <code class="docutils literal notranslate"><span class="pre">route</span></code> is <code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">managers</span></code> or <code class="docutils literal notranslate"><span class="pre">community</span></code>, and on <code class="docutils literal notranslate"><span class="pre">domain</span></code> the form has no <code class="docutils literal notranslate"><span class="pre">note</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.organization_forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">TakeControlForm</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">TakeControlForm(data,</span> <span class="pre">route=kind)</span></code></p></li>
+<li><p><strong>What it does</strong>: Asks for a <code class="docutils literal notranslate"><span class="pre">position</span></code> (up to 255 characters, optional) and a <code class="docutils literal notranslate"><span class="pre">note</span></code> (optional), and has no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag. On the <code class="docutils literal notranslate"><span class="pre">domain</span></code> route the form has no <code class="docutils literal notranslate"><span class="pre">note</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">route</span></code> is <code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">managers</span></code> or <code class="docutils literal notranslate"><span class="pre">community</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id25" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">take_control_form</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.organization_forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">TakeControlForm</span>
 
-<span class="nb">list</span><span class="p">(</span><span class="n">TakeControlForm</span><span class="p">(</span><span class="n">route</span><span class="o">=</span><span class="s2">"domain"</span><span class="p">)</span><span class="o">.</span><span class="n">fields</span><span class="p">)</span>  <span class="c1"># ["position"]</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">TakeControlForm</span><span class="p">(</span><span class="n">route</span><span class="o">=</span><span class="s2">"domain"</span><span class="p">)</span><span class="o">.</span><span class="n">fields</span><span class="p">)</span>  <span class="c1"># ["position"]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="neworganizationform">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.organization_forms.html#fairdm.contrib.onboarding.organization_forms.NewOrganizationForm" title="fairdm.contrib.onboarding.organization_forms.NewOrganizationForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">NewOrganizationForm</span></code></a><a class="headerlink" aria-label="Link to this heading: NewOrganizationForm" href="#neworganizationform" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">NewOrganizationForm(data,</span> <span class="pre">person=person)</span></code> adds an organization with the person as its owner.</p>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">NewOrganizationForm(data,</span> <span class="pre">person=person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Adds an organization with the person as its owner.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -862,6 +1153,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id26" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">new_organization_form</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.organization_forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">NewOrganizationForm</span>
+
+    <span class="k">return</span> <span class="n">NewOrganizationForm</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Core Library"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"other"</span><span class="p">},</span> <span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+<p>The form has four methods.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Method</p></th>
@@ -884,43 +1187,125 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">form</span> <span class="o">=</span> <span class="n">NewOrganizationForm</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Geological Survey"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"other"</span><span class="p">},</span> <span class="n">person</span><span class="o">=</span><span class="n">ada</span>
-<span class="p">)</span>
-</pre></div>
-</div>
 </section>
 <section id="organizationpicker">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.OrganizationPicker" title="fairdm.contrib.onboarding.picker.OrganizationPicker"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationPicker" href="#organizationpicker" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">OrganizationPicker</span></code> subclasses <code class="docutils literal notranslate"><span class="pre">AffiliationPicker</span></code>. It has no ORCID group and lists nothing until a name is typed. <code class="docutils literal notranslate"><span class="pre">portal</span></code> holds the portal’s matches, the person’s own among them, as dictionaries with <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">url</span></code>, <code class="docutils literal notranslate"><span class="pre">facts</span></code> (place, kind, what it is part of, its other names and whether it has managers) and <code class="docutils literal notranslate"><span class="pre">managed</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> with <code class="docutils literal notranslate"><span class="pre">parent=True</span></code>).</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">organization_results(person,</span> <span class="pre">query,</span> <span class="pre">here,</span> <span class="pre">parent=False)</span></code></p></td>
-<td><p>Builds the context of the picker’s results: the portal’s matches, the registry’s and, for a name that matches nothing, <code class="docutils literal notranslate"><span class="pre">new_row</span></code>. With <code class="docutils literal notranslate"><span class="pre">parent=True</span></code> each row leads to the new-organization address with <code class="docutils literal notranslate"><span class="pre">stage=parent</span></code> and a <code class="docutils literal notranslate"><span class="pre">parent</span></code> of <code class="docutils literal notranslate"><span class="pre">org:&lt;uuid&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">ror:&lt;id&gt;</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">new_organization_address()</span></code></p></td>
-<td><p>The address of <code class="docutils literal notranslate"><span class="pre">onboarding:organization-new</span></code>, which a name that matches nothing leads to with a <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">registry_id_of(organization)</span></code></p></td>
-<td><p>The organization’s registry ID, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it holds none</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">OrganizationPicker(person,</span> <span class="pre">query,</span> <span class="pre">here=&quot;&quot;,</span> <span class="pre">parent=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">here</span></code> is empty and <code class="docutils literal notranslate"><span class="pre">parent</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Builds the results of the picker that finds an organization to manage. It subclasses <code class="docutils literal notranslate"><span class="pre">AffiliationPicker</span></code>, has no ORCID group, and lists nothing until a name is typed. Each portal row leads to the pick address of its organization and each registry row to the pick address of its registry ID.</p></li>
+<li><p><strong>Accepts</strong>: The signed-in person, what they typed, the address of the page that holds the picker, and whether the rows choose the parent of a new organization.</p></li>
+</ul>
 <p>The picker is drawn by <code class="docutils literal notranslate"><span class="pre">c-onboarding.organization-results</span></code>, and <code class="docutils literal notranslate"><span class="pre">c-onboarding.affiliation-search</span></code> draws its search with <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">placeholder</span></code> and <code class="docutils literal notranslate"><span class="pre">organizations=True</span></code>. Without them it keeps the where-you-work step’s search. Repeated rows are drawn with <code class="docutils literal notranslate"><span class="pre">c-onboarding.organization-row</span></code>, which takes <code class="docutils literal notranslate"><span class="pre">organization</span></code> for the avatar and name, an optional <code class="docutils literal notranslate"><span class="pre">href</span></code> that makes the name a link, a <code class="docutils literal notranslate"><span class="pre">meta</span></code> slot for the line of facts and an <code class="docutils literal notranslate"><span class="pre">actions</span></code> slot.</p>
+<section id="facts-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of" title="fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">facts_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: facts_of()" href="#facts-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">facts_of(organization)</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the line of facts under a portal organization’s name: its place, its kind, what it is part of, its registry ID and, unless the rows choose a parent, whether it has managers.</p></li>
+<li><p><strong>Returns</strong>: The facts joined with a dot.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id27">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id27" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">picker_facts</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationPicker</span>
+
+    <span class="n">picker</span> <span class="o">=</span> <span class="n">OrganizationPicker</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="s2">"survey"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">picker</span><span class="o">.</span><span class="n">facts_of</span><span class="p">(</span><span class="n">survey</span><span class="p">),</span> <span class="n">picker</span><span class="o">.</span><span class="n">has_managers</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="address">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.OrganizationPicker.address" title="fairdm.contrib.onboarding.picker.OrganizationPicker.address"><code class="xref py py-meth docutils literal notranslate"><span class="pre">address()</span></code></a><a class="headerlink" aria-label="Link to this heading: address()" href="#address" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">address(**picked)</span></code></p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">org</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code> or <code class="docutils literal notranslate"><span class="pre">org_name</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Finds the address a row leads to: the new-organization address for a name that matches nothing, the new-organization address with <code class="docutils literal notranslate"><span class="pre">stage=parent</span></code> when the rows choose a parent, and the pick address otherwise.</p></li>
+<li><p><strong>Returns</strong>: The address.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id28">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id28" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">picker_address</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationPicker</span>
+
+    <span class="n">picker</span> <span class="o">=</span> <span class="n">OrganizationPicker</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="s2">"survey"</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">picker</span><span class="o">.</span><span class="n">address</span><span class="p">(</span><span class="n">org</span><span class="o">=</span><span class="n">survey</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="organization-results">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.organization_results" title="fairdm.contrib.onboarding.picker.organization_results"><code class="xref py py-func docutils literal notranslate"><span class="pre">organization_results()</span></code></a><a class="headerlink" aria-label="Link to this heading: organization_results()" href="#organization-results" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">organization_results(person,</span> <span class="pre">query,</span> <span class="pre">here,</span> <span class="pre">parent=False)</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds the context of the picker’s results. <code class="docutils literal notranslate"><span class="pre">portal</span></code> holds a dictionary for each portal row with <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">url</span></code>, <code class="docutils literal notranslate"><span class="pre">facts</span></code> and <code class="docutils literal notranslate"><span class="pre">managed</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> with <code class="docutils literal notranslate"><span class="pre">parent=True</span></code>), and a name that matches nothing adds <code class="docutils literal notranslate"><span class="pre">new_row</span></code> unless the rows choose a parent.</p></li>
+<li><p><strong>Returns</strong>: The context of <code class="docutils literal notranslate"><span class="pre">affiliation_results.html</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id29" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">organization_results</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">organization_results</span>
+
+    <span class="k">return</span> <span class="n">organization_results</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="s2">"survey"</span><span class="p">,</span> <span class="s2">"/manage/organizations/"</span><span class="p">)[</span><span class="s2">"portal"</span><span class="p">]</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="new-organization-address">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.new_organization_address" title="fairdm.contrib.onboarding.picker.new_organization_address"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_organization_address()</span></code></a><a class="headerlink" aria-label="Link to this heading: new_organization_address()" href="#new-organization-address" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">new_organization_address()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the address of <code class="docutils literal notranslate"><span class="pre">onboarding:organization-new</span></code>, which a name that matches nothing leads to with a <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id30" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">new_organization_address</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">new_organization_address</span>
+
+    <span class="k">return</span> <span class="n">new_organization_address</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="registry-id-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.registry_id_of" title="fairdm.contrib.onboarding.picker.registry_id_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">registry_id_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: registry_id_of()" href="#registry-id-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">registry_id_of(organization)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the registry ID the organization holds.</p></li>
+<li><p><strong>Returns</strong>: The bare ROR ID, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when it holds none.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id31">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id31" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">registry_id_of</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry_id_of</span>
+
+    <span class="k">return</span> <span class="n">registry_id_of</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="the-menu-entry">
 <h2>The menu entry<a class="headerlink" aria-label="Link to this heading: The menu entry" href="#the-menu-entry" title="Link to this heading">¶</a></h2>
 <p>The “Manage an organisation” entry of the Community menu uses <code class="docutils literal notranslate"><span class="pre">fairdm.menus.is_signed_in(request,</span> <span class="pre">**kwargs)</span></code> as its <code class="docutils literal notranslate"><span class="pre">check</span></code>, so it is shown to signed-in people only.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.menus</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_signed_in</span>
+<div class="literal-block-wrapper docutils container" id="id32">
+<div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id32" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">menu_check</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.menus</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_signed_in</span>
 
-<span class="n">is_signed_in</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">is_signed_in</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 </pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -950,8 +1335,26 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#has-waiting-request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_waiting_request()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#take-control"><code class="xref py py-meth docutils literal notranslate"><span class="pre">take_control()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#people-waiting"><code class="xref py py-meth docutils literal notranslate"><span class="pre">people_waiting()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#changing-people">Changing people</a></li>
-<li><a class="daisy-toc-link reference internal" href="#helpers">Helpers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#changing-people">Changing people</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#list-as-member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list_as_member()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#decline"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#make-manager"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_manager()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#make-member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_member()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#hand-over"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hand_over()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#approve-request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">approve_request()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#decline-request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline_request()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#helpers">Helpers</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#changing"><code class="xref py py-meth docutils literal notranslate"><span class="pre">changing()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#holds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#awaits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">awaits()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#refuse-unless"><code class="xref py py-meth docutils literal notranslate"><span class="pre">refuse_unless()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#lock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lock()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#raise-affiliation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">raise_affiliation()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#route"><code class="xref py py-class docutils literal notranslate"><span class="pre">Route</span></code></a></li>
@@ -961,7 +1364,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#views-before-the-people-page">Views before the people page</a></li>
 <li><a class="daisy-toc-link reference internal" href="#takecontrolform"><code class="xref py py-class docutils literal notranslate"><span class="pre">TakeControlForm</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#neworganizationform"><code class="xref py py-class docutils literal notranslate"><span class="pre">NewOrganizationForm</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#organizationpicker"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationpicker"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationPicker</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#facts-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">facts_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#address"><code class="xref py py-meth docutils literal notranslate"><span class="pre">address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organization-results"><code class="xref py py-func docutils literal notranslate"><span class="pre">organization_results()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#new-organization-address"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_organization_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#registry-id-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">registry_id_of()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#the-menu-entry">The menu entry</a></li>
 </ul>
 

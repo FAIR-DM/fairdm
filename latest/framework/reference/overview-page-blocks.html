@@ -404,6 +404,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#templates">Templates</a></li>
 <li><a class="daisy-toc-link reference internal" href="#anatomy">Anatomy</a></li>
 <li><a class="daisy-toc-link reference internal" href="#blocks-of-overview-page-html">Blocks of <code class="docutils literal notranslate"><span class="pre">overview/page.html</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#overview-notices"><code class="docutils literal notranslate"><span class="pre">overview.notices</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-image"><code class="docutils literal notranslate"><span class="pre">overview.image</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-badges"><code class="docutils literal notranslate"><span class="pre">overview.badges</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-name"><code class="docutils literal notranslate"><span class="pre">overview.name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-byline"><code class="docutils literal notranslate"><span class="pre">overview.byline</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-facts"><code class="docutils literal notranslate"><span class="pre">overview.facts</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-keywords"><code class="docutils literal notranslate"><span class="pre">overview.keywords</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-actions"><code class="docutils literal notranslate"><span class="pre">overview.actions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-manage"><code class="docutils literal notranslate"><span class="pre">overview.manage</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-figures"><code class="docutils literal notranslate"><span class="pre">overview.figures</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-main"><code class="docutils literal notranslate"><span class="pre">overview.main</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-side"><code class="docutils literal notranslate"><span class="pre">overview.side</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-readiness"><code class="docutils literal notranslate"><span class="pre">overview.readiness</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-cite"><code class="docutils literal notranslate"><span class="pre">overview.cite</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-details"><code class="docutils literal notranslate"><span class="pre">overview.details</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-details-extra"><code class="docutils literal notranslate"><span class="pre">overview.details_extra</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-timeline"><code class="docutils literal notranslate"><span class="pre">overview.timeline</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-people"><code class="docutils literal notranslate"><span class="pre">overview.people</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-record-facts"><code class="docutils literal notranslate"><span class="pre">overview.record_facts</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-chart-library"><code class="docutils literal notranslate"><span class="pre">overview.chart_library</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-map-library"><code class="docutils literal notranslate"><span class="pre">overview.map_library</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#context-the-shared-blocks-read">Context the shared blocks read</a></li>
 </ul>
 </li>
@@ -453,84 +474,157 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A page has, in order, notices, a header band in the record’s colour, and a wide content column beside a narrow side column. Below the <code class="docutils literal notranslate"><span class="pre">lg</span></code> breakpoint the two columns stack, content first.</p>
 <p>The header carries the record’s badges, its name, the people behind it, a line of key facts, its keywords and its actions, with the headline figures along its foot. A record with an image shows it filling the header’s trailing side, and on a phone as a banner above the header. Pressing it opens the image at full size. A record without an image shows its icon, with the sign-in pages’ ruled grid on the trailing side.</p>
 <p>The side column draws, in order: the readiness checklist, how to cite the record, one fact sheet (details, identifiers, funding and how a machine reaches it), the key dates where a record shows them there, the people credited, then what is particular to the record.</p>
-<p>Each part of the record is edited from the panel that shows it, through the <code class="docutils literal notranslate"><span class="pre">edit</span></code> links on <a class="reference internal" href="record-editing-pages.html#the-edit-links"><span class="std std-ref">Record editing pages</span></a>, and a control is drawn only for someone who may use its page.</p>
+<p>Each part of the record is edited from the panel that shows it, through the <code class="docutils literal notranslate"><span class="pre">edit</span></code> links on <a class="reference internal" href="record-editing-pages.html#edit-links"><span class="std std-ref">Record editing pages</span></a>, and a control is drawn only for someone who may use its page.</p>
 </section>
 <section id="blocks-of-overview-page-html">
 <span id="blocks-of-overviewpagehtml"></span><h2>Blocks of <code class="docutils literal notranslate"><span class="pre">overview/page.html</span></code><a class="headerlink" aria-label="Link to this heading: Blocks of overview/page.html" href="#blocks-of-overview-page-html" title="Link to this heading">¶</a></h2>
-<p>The blocks are listed in page order. An indented block sits inside the block above it.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Block</p></th>
-<th class="head"><p>Holds</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.notices</span></code></p></td>
-<td><p>Alerts above the header, so they are read first.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.image</span></code></p></td>
-<td><p>Header: the record’s icon, drawn when the record has no image. A record with an image shows the image instead and draws no <code class="docutils literal notranslate"><span class="pre">overview.image</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.badges</span></code></p></td>
-<td><p>Header: the type, status and access badges.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.name</span></code></p></td>
-<td><p>Header: the name inside the heading. Defaults to <code class="docutils literal notranslate"><span class="pre">record_title</span></code>, else <code class="docutils literal notranslate"><span class="pre">record.name</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.byline</span></code></p></td>
-<td><p>Header: the people behind the record, from <code class="docutils literal notranslate"><span class="pre">header_people</span></code>, each linked to their page. The first four are named and the rest counted.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.facts</span></code></p></td>
-<td><p>Header: a line of key facts, each an <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> with a label and a value. Empty on the shared page.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.keywords</span></code></p></td>
-<td><p>Header: the record’s keywords, with their Edit, or Add keywords when there are none and the viewer may add them.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.actions</span></code></p></td>
-<td><p>Header: the buttons. Metadata and Share, then <code class="docutils literal notranslate"><span class="pre">overview.manage</span></code>. The Metadata button and the viewer it opens are <a class="reference internal" href="components.html#c-overview-formats"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.formats</span></code></span></a>, fed by <code class="docutils literal notranslate"><span class="pre">record_formats</span></code>; a record with no API address has neither. The Share menu is given the record’s <a class="reference internal" href="permalinks.html"><span class="std std-doc">permalink</span></a> from the <code class="docutils literal notranslate"><span class="pre">permalink</span></code> tag, so a block that replaces this one without <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> has to call the tag itself.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.manage</span></code></p></td>
-<td><p>Inside the actions: the header’s Edit, which opens the record’s details.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.figures</span></code></p></td>
-<td><p>The foot of the header: the headline figures, drawn with <a class="reference internal" href="components.html#c-overview-figure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.figure</span></code></span></a>. Empty on the shared page.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.main</span></code></p></td>
-<td><p>The wide column. Empty on the shared page.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.side</span></code></p></td>
-<td><p>The side column, which holds the blocks below.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.readiness</span></code></p></td>
-<td><p><a class="reference internal" href="components.html#c-overview-readiness"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.readiness</span></code></span></a>, drawn when <code class="docutils literal notranslate"><span class="pre">readiness</span></code> is set.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.cite</span></code></p></td>
-<td><p>Empty on the shared page, since the citation is in the Metadata viewer. A template that fills it draws what it writes.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.details</span></code></p></td>
-<td><p><a class="reference internal" href="components.html#c-overview-sheet"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.sheet</span></code></span></a>, fed by <code class="docutils literal notranslate"><span class="pre">details</span></code>, <code class="docutils literal notranslate"><span class="pre">edit</span></code>, <code class="docutils literal notranslate"><span class="pre">record_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>, <code class="docutils literal notranslate"><span class="pre">record.uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">record.local_id</span></code>, the record’s <a class="reference internal" href="permalinks.html"><span class="std std-doc">permalink</span></a> from the <code class="docutils literal notranslate"><span class="pre">permalink</span></code> tag, <code class="docutils literal notranslate"><span class="pre">funding</span></code> and <code class="docutils literal notranslate"><span class="pre">can_manage</span></code>. A block that replaces it without <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> loses the Permalink row unless it calls the tag.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.details_extra</span></code></p></td>
-<td><p>Inside the fact sheet: rows a record adds to the details, each written as <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;&lt;dt&gt;…&lt;/dt&gt;&lt;dd&gt;…&lt;/dd&gt;&lt;/div&gt;</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.timeline</span></code></p></td>
-<td><p>Key dates, where a record shows them in the side column. Empty on the shared page.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.people</span></code></p></td>
-<td><p><a class="reference internal" href="components.html#c-overview-people"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.people</span></code></span></a>, fed by <code class="docutils literal notranslate"><span class="pre">people</span></code> and <code class="docutils literal notranslate"><span class="pre">people_url</span></code>, with Manage for the team.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.record_facts</span></code></p></td>
-<td><p>Panels particular to the record. Empty on the shared page.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overview.chart_library</span></code></p></td>
-<td><p>The ECharts script, loaded only when <code class="docutils literal notranslate"><span class="pre">has_charts</span></code> is true. Replace it to serve ECharts yourself.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overview.map_library</span></code></p></td>
-<td><p>MapLibre’s script and stylesheet, loaded only when <code class="docutils literal notranslate"><span class="pre">has_map</span></code> is true. Replace it to serve MapLibre yourself.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>The blocks are listed in page order.</p>
+<section id="overview-notices">
+<span id="overviewnotices"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.notices</span></code><a class="headerlink" aria-label="Link to this heading: overview.notices" href="#overview-notices" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.notices</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Alerts above the header, so they are read first.</p></li>
+</ul>
+</section>
+<section id="overview-image">
+<span id="overviewimage"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.image</span></code><a class="headerlink" aria-label="Link to this heading: overview.image" href="#overview-image" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.image</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: the record’s icon, drawn when the record has no image. A record with an image shows the image instead and draws no <code class="docutils literal notranslate"><span class="pre">overview.image</span></code>.</p></li>
+</ul>
+</section>
+<section id="overview-badges">
+<span id="overviewbadges"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.badges</span></code><a class="headerlink" aria-label="Link to this heading: overview.badges" href="#overview-badges" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.badges</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: the type, status and access badges.</p></li>
+</ul>
+</section>
+<section id="overview-name">
+<span id="overviewname"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.name</span></code><a class="headerlink" aria-label="Link to this heading: overview.name" href="#overview-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.name</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: the name inside the heading. Defaults to <code class="docutils literal notranslate"><span class="pre">record_title</span></code>, else <code class="docutils literal notranslate"><span class="pre">record.name</span></code>.</p></li>
+</ul>
+</section>
+<section id="overview-byline">
+<span id="overviewbyline"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.byline</span></code><a class="headerlink" aria-label="Link to this heading: overview.byline" href="#overview-byline" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.byline</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: the people behind the record, from <code class="docutils literal notranslate"><span class="pre">header_people</span></code>, each linked to their page. The first four are named and the rest counted.</p></li>
+</ul>
+</section>
+<section id="overview-facts">
+<span id="overviewfacts"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.facts</span></code><a class="headerlink" aria-label="Link to this heading: overview.facts" href="#overview-facts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.facts</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: a line of key facts, each an <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> with a label and a value. Empty on the shared page.</p></li>
+</ul>
+</section>
+<section id="overview-keywords">
+<span id="overviewkeywords"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.keywords</span></code><a class="headerlink" aria-label="Link to this heading: overview.keywords" href="#overview-keywords" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.keywords</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: the record’s keywords, with their Edit, or Add keywords when there are none and the viewer may add them.</p></li>
+</ul>
+</section>
+<section id="overview-actions">
+<span id="overviewactions"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.actions</span></code><a class="headerlink" aria-label="Link to this heading: overview.actions" href="#overview-actions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.actions</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Header: the buttons. Metadata and Share, then <code class="docutils literal notranslate"><span class="pre">overview.manage</span></code>. The Metadata button and the viewer it opens are <a class="reference internal" href="components.html#c-overview-formats"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.formats</span></code></span></a>, fed by <code class="docutils literal notranslate"><span class="pre">record_formats</span></code>. A record with no API address has neither. The Share menu is given the record’s <a class="reference internal" href="permalinks.html"><span class="std std-doc">permalink</span></a> from the <code class="docutils literal notranslate"><span class="pre">permalink</span></code> tag, so a block that replaces this one without <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> has to call the tag itself.</p></li>
+</ul>
+</section>
+<section id="overview-manage">
+<span id="overviewmanage"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.manage</span></code><a class="headerlink" aria-label="Link to this heading: overview.manage" href="#overview-manage" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.manage</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Inside the actions: the header’s Edit, which opens the record’s details.</p></li>
+</ul>
+</section>
+<section id="overview-figures">
+<span id="overviewfigures"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.figures</span></code><a class="headerlink" aria-label="Link to this heading: overview.figures" href="#overview-figures" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.figures</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: The foot of the header: the headline figures, drawn with <a class="reference internal" href="components.html#c-overview-figure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.figure</span></code></span></a>. Empty on the shared page.</p></li>
+</ul>
+</section>
+<section id="overview-main">
+<span id="overviewmain"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.main</span></code><a class="headerlink" aria-label="Link to this heading: overview.main" href="#overview-main" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.main</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: The wide column. Empty on the shared page.</p></li>
+</ul>
+</section>
+<section id="overview-side">
+<span id="overviewside"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.side</span></code><a class="headerlink" aria-label="Link to this heading: overview.side" href="#overview-side" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.side</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: The side column, which holds the blocks below.</p></li>
+</ul>
+</section>
+<section id="overview-readiness">
+<span id="overviewreadiness"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.readiness</span></code><a class="headerlink" aria-label="Link to this heading: overview.readiness" href="#overview-readiness" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.readiness</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: <a class="reference internal" href="components.html#c-overview-readiness"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.readiness</span></code></span></a>, drawn when <code class="docutils literal notranslate"><span class="pre">readiness</span></code> is set.</p></li>
+</ul>
+</section>
+<section id="overview-cite">
+<span id="overviewcite"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.cite</span></code><a class="headerlink" aria-label="Link to this heading: overview.cite" href="#overview-cite" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.cite</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Empty on the shared page, since the citation is in the Metadata viewer. A template that fills it draws what it writes.</p></li>
+</ul>
+</section>
+<section id="overview-details">
+<span id="overviewdetails"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.details</span></code><a class="headerlink" aria-label="Link to this heading: overview.details" href="#overview-details" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.details</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: <a class="reference internal" href="components.html#c-overview-sheet"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.sheet</span></code></span></a>, fed by <code class="docutils literal notranslate"><span class="pre">details</span></code>, <code class="docutils literal notranslate"><span class="pre">edit</span></code>, <code class="docutils literal notranslate"><span class="pre">record_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>, <code class="docutils literal notranslate"><span class="pre">record.uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">record.local_id</span></code>, the record’s <a class="reference internal" href="permalinks.html"><span class="std std-doc">permalink</span></a> from the <code class="docutils literal notranslate"><span class="pre">permalink</span></code> tag, <code class="docutils literal notranslate"><span class="pre">funding</span></code> and <code class="docutils literal notranslate"><span class="pre">can_manage</span></code>. A block that replaces it without <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> loses the Permalink row unless it calls the tag.</p></li>
+</ul>
+</section>
+<section id="overview-details-extra">
+<span id="overviewdetails_extra"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.details_extra</span></code><a class="headerlink" aria-label="Link to this heading: overview.details_extra" href="#overview-details-extra" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.details_extra</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Inside the fact sheet: rows a record adds to the details, each written as <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;&lt;dt&gt;…&lt;/dt&gt;&lt;dd&gt;…&lt;/dd&gt;&lt;/div&gt;</span></code>.</p></li>
+</ul>
+</section>
+<section id="overview-timeline">
+<span id="overviewtimeline"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.timeline</span></code><a class="headerlink" aria-label="Link to this heading: overview.timeline" href="#overview-timeline" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.timeline</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Key dates, where a record shows them in the side column. Empty on the shared page.</p></li>
+</ul>
+</section>
+<section id="overview-people">
+<span id="overviewpeople"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.people</span></code><a class="headerlink" aria-label="Link to this heading: overview.people" href="#overview-people" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.people</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: <a class="reference internal" href="components.html#c-overview-people"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.people</span></code></span></a>, fed by <code class="docutils literal notranslate"><span class="pre">people</span></code> and <code class="docutils literal notranslate"><span class="pre">people_url</span></code>, with Manage for the team.</p></li>
+</ul>
+</section>
+<section id="overview-record-facts">
+<span id="overviewrecord_facts"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.record_facts</span></code><a class="headerlink" aria-label="Link to this heading: overview.record_facts" href="#overview-record-facts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.record_facts</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: Panels particular to the record. Empty on the shared page.</p></li>
+</ul>
+</section>
+<section id="overview-chart-library">
+<span id="overviewchart_library"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.chart_library</span></code><a class="headerlink" aria-label="Link to this heading: overview.chart_library" href="#overview-chart-library" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.chart_library</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: The ECharts script, loaded only when <code class="docutils literal notranslate"><span class="pre">has_charts</span></code> is true. Replace it to serve ECharts yourself.</p></li>
+</ul>
+</section>
+<section id="overview-map-library">
+<span id="overviewmap_library"></span><h3><code class="docutils literal notranslate"><span class="pre">overview.map_library</span></code><a class="headerlink" aria-label="Link to this heading: overview.map_library" href="#overview-map-library" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">overview.map_library</span> <span class="pre">%}</span></code></p></li>
+<li><p><strong>What it does</strong>: MapLibre’s script and stylesheet, loaded only when <code class="docutils literal notranslate"><span class="pre">has_map</span></code> is true. Replace it to serve MapLibre yourself.</p></li>
+</ul>
 <p>The template also fills the shell’s <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">page.title</span></code>, <code class="docutils literal notranslate"><span class="pre">page.content</span></code> and <code class="docutils literal notranslate"><span class="pre">extra_js</span></code> blocks, with <code class="docutils literal notranslate"><span class="pre">overview.notices</span></code> to <code class="docutils literal notranslate"><span class="pre">overview.figures</span></code> inside <code class="docutils literal notranslate"><span class="pre">page.title</span></code> and the columns inside <code class="docutils literal notranslate"><span class="pre">page.content</span></code>: <code class="docutils literal notranslate"><span class="pre">head</span></code> carries the schema.org description from <code class="docutils literal notranslate"><span class="pre">json_ld</span></code>, and <code class="docutils literal notranslate"><span class="pre">extra_js</span></code> loads <code class="docutils literal notranslate"><span class="pre">js/overview.js</span></code>, which runs the description tabs, folds long text, copies identifiers and the citation, opens the image at full size, filters a list by type and draws the maps (see <a class="reference internal" href="components.html#maps-and-filters-in-js-overview-js"><span class="std std-ref">Maps and filters</span></a>).</p>
 <p>The loans addon fills <code class="docutils literal notranslate"><span class="pre">overview.manage</span></code> to put <strong>Request a loan</strong> beside the header’s <strong>Edit</strong>:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
@@ -548,6 +642,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
+</section>
 <section id="context-the-shared-blocks-read">
 <h3>Context the shared blocks read<a class="headerlink" aria-label="Link to this heading: Context the shared blocks read" href="#context-the-shared-blocks-read" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -708,6 +803,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#templates">Templates</a></li>
 <li><a class="daisy-toc-link reference internal" href="#anatomy">Anatomy</a></li>
 <li><a class="daisy-toc-link reference internal" href="#blocks-of-overview-page-html">Blocks of <code class="docutils literal notranslate"><span class="pre">overview/page.html</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#overview-notices"><code class="docutils literal notranslate"><span class="pre">overview.notices</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-image"><code class="docutils literal notranslate"><span class="pre">overview.image</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-badges"><code class="docutils literal notranslate"><span class="pre">overview.badges</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-name"><code class="docutils literal notranslate"><span class="pre">overview.name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-byline"><code class="docutils literal notranslate"><span class="pre">overview.byline</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-facts"><code class="docutils literal notranslate"><span class="pre">overview.facts</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-keywords"><code class="docutils literal notranslate"><span class="pre">overview.keywords</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-actions"><code class="docutils literal notranslate"><span class="pre">overview.actions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-manage"><code class="docutils literal notranslate"><span class="pre">overview.manage</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-figures"><code class="docutils literal notranslate"><span class="pre">overview.figures</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-main"><code class="docutils literal notranslate"><span class="pre">overview.main</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-side"><code class="docutils literal notranslate"><span class="pre">overview.side</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-readiness"><code class="docutils literal notranslate"><span class="pre">overview.readiness</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-cite"><code class="docutils literal notranslate"><span class="pre">overview.cite</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-details"><code class="docutils literal notranslate"><span class="pre">overview.details</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-details-extra"><code class="docutils literal notranslate"><span class="pre">overview.details_extra</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-timeline"><code class="docutils literal notranslate"><span class="pre">overview.timeline</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-people"><code class="docutils literal notranslate"><span class="pre">overview.people</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-record-facts"><code class="docutils literal notranslate"><span class="pre">overview.record_facts</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-chart-library"><code class="docutils literal notranslate"><span class="pre">overview.chart_library</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-map-library"><code class="docutils literal notranslate"><span class="pre">overview.map_library</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#context-the-shared-blocks-read">Context the shared blocks read</a></li>
 </ul>
 </li>

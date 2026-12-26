@@ -251,9 +251,21 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#sections">Sections</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-section-may-show">What a section may show</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmhomeview"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdmhomeview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMHomeView</span></code></a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#attributes">Attributes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a></li>
+<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#get-landing-context"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_landing_context()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-portal-name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_portal_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-hero"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_hero()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-about"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_about()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-counts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-latest-datasets"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_latest_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-latest-projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_latest_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-record-types"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_record_types()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-people"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_people()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-organizations"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_organizations()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -263,7 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="home-page">
 <h1>Home page<a class="headerlink" aria-label="Link to this heading: Home page" href="#home-page" title="Link to this heading">¶</a></h1>
 <p>The landing page at <code class="docutils literal notranslate"><span class="pre">/</span></code> is a stack of sections, each in a template block of its own and fed by one method of the home view.</p>
-<p>The address <code class="docutils literal notranslate"><span class="pre">/</span></code> shows two pages. A signed-in user gets a dashboard (<code class="docutils literal notranslate"><span class="pre">fairdm/dashboard.html</span></code>), whose places, panels and context are in <a class="reference internal" href="../../framework/reference/dashboard-page.html"><span class="std std-doc">Dashboard page</span></a>. Everyone else gets the landing page (<code class="docutils literal notranslate"><span class="pre">fairdm/landing.html</span></code>), the page visitors see on <a class="reference internal" href="../../users/home.html"><span class="std std-doc">the home screen</span></a>. The sections below give its sections, the template blocks that hold them and the view that feeds them. <code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> and <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code> change the page, and <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a> lists them.</p>
+<p>The address <code class="docutils literal notranslate"><span class="pre">/</span></code> shows two pages. A signed-in user gets a dashboard (<code class="docutils literal notranslate"><span class="pre">fairdm/dashboard.html</span></code>), whose places, panels and context are in <a class="reference internal" href="../../framework/reference/dashboard-page.html"><span class="std std-doc">Dashboard page</span></a>, and to which <a class="reference internal" href="../../framework/guides/templates-and-components.html#placing-it-on-the-dashboard"><span class="std std-ref">an addon can add a panel</span></a>. Everyone else gets the landing page (<code class="docutils literal notranslate"><span class="pre">fairdm/landing.html</span></code>), the page visitors see on <a class="reference internal" href="../../users/home.html"><span class="std std-doc">the home screen</span></a>. The sections below give its sections, the template blocks that hold them and the view that feeds them. <code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> and <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code> change the page, and <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a> lists them.</p>
 <p>The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is <code class="docutils literal notranslate"><span class="pre">fairdm.views.generic.FairDMHomeView</span></code>, routed at <code class="docutils literal notranslate"><span class="pre">/</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.conf.urls</span></code>.</p>
 <section id="sections">
 <h2>Sections<a class="headerlink" aria-label="Link to this heading: Sections" href="#sections" title="Link to this heading">¶</a></h2>
@@ -396,10 +408,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Every method that feeds a section returns only what a visitor who has not signed in may open. A private dataset, a public dataset inside a private project, and the samples and measurements of a dataset that is not published are never counted or named.</p>
 </section>
 <section id="fairdmhomeview">
-<h2><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code><a class="headerlink" aria-label="Link to this heading: FairDMHomeView" href="#fairdmhomeview" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code> is the view at <code class="docutils literal notranslate"><span class="pre">/</span></code>. Its attributes set how much each section shows, and its methods build what the sections draw.</p>
+<h2><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView" title="fairdm.views.generic.FairDMHomeView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMHomeView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMHomeView" href="#fairdmhomeview" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code> is the view at <code class="docutils literal notranslate"><span class="pre">/</span></code>. Its attributes set how much each section shows, and its methods build what the sections draw. A portal subclasses it and routes its own view at <code class="docutils literal notranslate"><span class="pre">/</span></code> ahead of FairDM’s addresses:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">config/urls.py</span><a class="headerlink" aria-label="Link to this code: config/urls.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">include</span><span class="p">,</span> <span class="n">path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">HomeView</span>
+
+<span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">HomeView</span><span class="o">.</span><span class="n">as_view</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"home"</span><span class="p">),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">"fairdm.conf.urls"</span><span class="p">)),</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
 <section id="attributes">
 <h3>Attributes<a class="headerlink" aria-label="Link to this heading: Attributes" href="#attributes" title="Link to this heading">¶</a></h3>
+<p>Each attribute is a class attribute, so a subclass changes it by setting it again.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -439,8 +464,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">sediments/views.py</span><a class="headerlink" aria-label="Link to this code: sediments/views.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">sediments/views.py</span><a class="headerlink" aria-label="Link to this code: sediments/views.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.generic</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMHomeView</span>
 
@@ -462,72 +487,102 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="methods">
 <h3>Methods<a class="headerlink" aria-label="Link to this heading: Methods" href="#methods" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>Feeds</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_landing_context(context)</span></code></p></td>
-<td><p>The context with every entry below added.</p></td>
-<td><p>The landing template.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_portal_name()</span></code></p></td>
-<td><p>The name saved in the portal identity, else <code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">hero</span></code> and <code class="docutils literal notranslate"><span class="pre">about</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_hero()</span></code></p></td>
-<td><p>A dictionary of <code class="docutils literal notranslate"><span class="pre">eyebrow</span></code>, <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">lead</span></code> (with <code class="docutils literal notranslate"><span class="pre">{site_name}</span></code> filled in, empty where the setting is <code class="docutils literal notranslate"><span class="pre">False</span></code>), <code class="docutils literal notranslate"><span class="pre">image</span></code> (an address, or empty) and <code class="docutils literal notranslate"><span class="pre">logo</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">hero</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_about()</span></code></p></td>
-<td><p>A dictionary of <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code> (the saved one, else <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code>), <code class="docutils literal notranslate"><span class="pre">keywords</span></code>, <code class="docutils literal notranslate"><span class="pre">authority</span></code> and <code class="docutils literal notranslate"><span class="pre">authority_url</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">about</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_counts()</span></code></p></td>
-<td><p>A list of dictionaries with <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">icon</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code> for public datasets, samples, measurements, people and organizations, leaving out any that is zero.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">portal_counts</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_latest_datasets()</span></code></p></td>
-<td><p>At most <code class="docutils literal notranslate"><span class="pre">latest_limit</span></code> public datasets, most recently modified first, loaded with <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">latest_datasets</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_latest_projects()</span></code></p></td>
-<td><p>At most <code class="docutils literal notranslate"><span class="pre">latest_limit</span></code> public projects, most recently added first, loaded with <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code> and <code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">latest_projects</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_record_types(base,</span> <span class="pre">models)</span></code></p></td>
-<td><p>A dictionary of <code class="docutils literal notranslate"><span class="pre">shown</span></code> (at most <code class="docutils literal notranslate"><span class="pre">record_type_limit</span></code> types, each with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code>, most public records first) and <code class="docutils literal notranslate"><span class="pre">more</span></code>. <code class="docutils literal notranslate"><span class="pre">base</span></code> is <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sample_types</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement_types</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_people()</span></code></p></td>
-<td><p>At most <code class="docutils literal notranslate"><span class="pre">people_limit</span></code> people, credited on the most records first.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">people</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_organizations()</span></code></p></td>
-<td><p>At most <code class="docutils literal notranslate"><span class="pre">organization_limit</span></code> organizations, credited on the most records first.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">organizations</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The view also adds <code class="docutils literal notranslate"><span class="pre">people_count</span></code> (the number of people the portal lists) and <code class="docutils literal notranslate"><span class="pre">allow_registration</span></code> (the <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code> setting).</p>
-<p>The view is routed at <code class="docutils literal notranslate"><span class="pre">/</span></code> ahead of FairDM’s addresses:</p>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">config/urls.py</span><a class="headerlink" aria-label="Link to this code: config/urls.py" href="#id4" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">include</span><span class="p">,</span> <span class="n">path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">HomeView</span>
+<p>Each method below builds one or more context entries of the landing page. A subclass overrides a method to change what its section draws, and calls <code class="docutils literal notranslate"><span class="pre">super()</span></code> to start from FairDM’s result.</p>
+<section id="get-landing-context">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_landing_context" title="fairdm.views.generic.FairDMHomeView.get_landing_context"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_landing_context()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_landing_context()" href="#get-landing-context" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_landing_context(context)</span></code></p></li>
+<li><p><strong>What it does</strong>: Adds every entry the methods below build, and two more: <code class="docutils literal notranslate"><span class="pre">people_count</span></code> (the number of people the portal lists) and <code class="docutils literal notranslate"><span class="pre">allow_registration</span></code> (the <code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code> setting). Feeds the landing template.</p></li>
+<li><p><strong>Accepts</strong>: The template context.</p></li>
+<li><p><strong>Returns</strong>: The context with every entry added.</p></li>
+</ul>
+</section>
+<section id="get-portal-name">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_portal_name" title="fairdm.views.generic.FairDMHomeView.get_portal_name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_portal_name()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_portal_name()" href="#get-portal-name" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_portal_name()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">hero</span></code> and <code class="docutils literal notranslate"><span class="pre">about</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The name saved in the portal identity, else <code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-hero">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_hero" title="fairdm.views.generic.FairDMHomeView.get_hero"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_hero()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_hero()" href="#get-hero" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_hero()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">hero</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A dictionary of <code class="docutils literal notranslate"><span class="pre">eyebrow</span></code>, <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">lead</span></code> (with <code class="docutils literal notranslate"><span class="pre">{site_name}</span></code> filled in, empty where the setting is <code class="docutils literal notranslate"><span class="pre">False</span></code>), <code class="docutils literal notranslate"><span class="pre">image</span></code> (an address, or empty) and <code class="docutils literal notranslate"><span class="pre">logo</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/home_page.py</span><a class="headerlink" aria-label="Link to this code: reference/home_page.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.generic</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMHomeView</span>
 
-<span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">path</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">HomeView</span><span class="o">.</span><span class="n">as_view</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"home"</span><span class="p">),</span>
-    <span class="n">path</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">"fairdm.conf.urls"</span><span class="p">)),</span>
-<span class="p">]</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FundedHomeView</span><span class="p">(</span><span class="n">FairDMHomeView</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_hero</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">hero</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_hero</span><span class="p">()</span>
+        <span class="n">hero</span><span class="p">[</span><span class="s2">"eyebrow"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Funded by the German Research Foundation"</span>
+        <span class="k">return</span> <span class="n">hero</span>
 </pre></div>
 </div>
 </div>
-<p>A signed-in person’s dashboard has places and panels of its own, to which <a class="reference internal" href="../../framework/guides/templates-and-components.html#placing-it-on-the-dashboard"><span class="std std-ref">an addon can add a panel</span></a>.</p>
+</section>
+<section id="get-about">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_about" title="fairdm.views.generic.FairDMHomeView.get_about"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_about()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_about()" href="#get-about" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_about()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">about</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A dictionary of <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code> (the saved one, else <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code>), <code class="docutils literal notranslate"><span class="pre">keywords</span></code>, <code class="docutils literal notranslate"><span class="pre">authority</span></code> and <code class="docutils literal notranslate"><span class="pre">authority_url</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-counts">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_counts" title="fairdm.views.generic.FairDMHomeView.get_counts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_counts()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_counts()" href="#get-counts" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_counts()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">portal_counts</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A list of dictionaries with <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">icon</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code> for public datasets, samples, measurements, people and organizations, leaving out any that is zero.</p></li>
+</ul>
+</section>
+<section id="get-latest-datasets">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_latest_datasets" title="fairdm.views.generic.FairDMHomeView.get_latest_datasets"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_latest_datasets()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_latest_datasets()" href="#get-latest-datasets" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_latest_datasets()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">latest_datasets</span></code>. The example’s <code class="docutils literal notranslate"><span class="pre">HomeView</span></code> above narrows it to published datasets.</p></li>
+<li><p><strong>Returns</strong>: At most <code class="docutils literal notranslate"><span class="pre">latest_limit</span></code> public datasets, most recently modified first, loaded with <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-latest-projects">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_latest_projects" title="fairdm.views.generic.FairDMHomeView.get_latest_projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_latest_projects()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_latest_projects()" href="#get-latest-projects" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_latest_projects()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">latest_projects</span></code>.</p></li>
+<li><p><strong>Returns</strong>: At most <code class="docutils literal notranslate"><span class="pre">latest_limit</span></code> public projects, most recently added first, loaded with <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code> and <code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-record-types">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_record_types" title="fairdm.views.generic.FairDMHomeView.get_record_types"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_record_types()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_record_types()" href="#get-record-types" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_record_types(base,</span> <span class="pre">models)</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">sample_types</span></code> and <code class="docutils literal notranslate"><span class="pre">measurement_types</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">base</span></code> is <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>, and <code class="docutils literal notranslate"><span class="pre">models</span></code> the registered types of it.</p></li>
+<li><p><strong>Returns</strong>: A dictionary of <code class="docutils literal notranslate"><span class="pre">shown</span></code> (at most <code class="docutils literal notranslate"><span class="pre">record_type_limit</span></code> types, each with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code>, most public records first) and <code class="docutils literal notranslate"><span class="pre">more</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-people">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_people" title="fairdm.views.generic.FairDMHomeView.get_people"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_people()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_people()" href="#get-people" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_people()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">people</span></code>.</p></li>
+<li><p><strong>Returns</strong>: At most <code class="docutils literal notranslate"><span class="pre">people_limit</span></code> people, credited on the most records first.</p></li>
+</ul>
+</section>
+<section id="get-organizations">
+<h4><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_organizations" title="fairdm.views.generic.FairDMHomeView.get_organizations"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_organizations()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_organizations()" href="#get-organizations" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_organizations()</span></code></p></li>
+<li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">organizations</span></code>.</p></li>
+<li><p><strong>Returns</strong>: At most <code class="docutils literal notranslate"><span class="pre">organization_limit</span></code> organizations, credited on the most records first.</p></li>
+</ul>
+</section>
 </section>
 </section>
 </section>
@@ -554,9 +609,21 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#sections">Sections</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-section-may-show">What a section may show</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmhomeview"><code class="docutils literal notranslate"><span class="pre">FairDMHomeView</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdmhomeview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMHomeView</span></code></a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#attributes">Attributes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a></li>
+<li><a class="daisy-toc-link reference internal" href="#methods">Methods</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#get-landing-context"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_landing_context()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-portal-name"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_portal_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-hero"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_hero()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-about"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_about()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-counts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-latest-datasets"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_latest_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-latest-projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_latest_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-record-types"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_record_types()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-people"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_people()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-organizations"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_organizations()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

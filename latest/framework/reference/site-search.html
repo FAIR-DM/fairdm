@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/site-search.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="FairDM registers seven kinds of result with django-mvp’s search, so the header field, the dialog and the search page at/search/ find projects, datasets, samples, measurements, people, organizations..." />
-<meta name="description" content="FairDM registers seven kinds of result with django-mvp’s search, so the header field, the dialog and the search page at/search/ find projects, datasets, samples, measurements, people, organizations..." />
+<meta property="og:description" content="Seven kinds of result let the header field, the dialog and the search page at/search/ find any record a person may open. FairDM registers seven kinds of result with django-mvp’s search, so the head..." />
+<meta name="description" content="Seven kinds of result let the header field, the dialog and the search page at/search/ find any record a person may open. FairDM registers seven kinds of result with django-mvp’s search, so the head..." />
 
     <title>Site search &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,21 +401,49 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#recordkind"><code class="docutils literal notranslate"><span class="pre">RecordKind</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-seven-kinds">The seven kinds</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-base-kind">The base kind</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#records"><code class="xref py py-meth docutils literal notranslate"><span class="pre">records()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#describe"><code class="xref py py-meth docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#find"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#result"><code class="xref py py-meth docutils literal notranslate"><span class="pre">result()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#the-seven-kinds">The seven kinds</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projectkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#samplekind"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#measurementkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#peoplekind"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeopleKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#literaturekind"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiteratureKind</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-result-shows">What a result shows</a></li>
-<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a></li>
-<li><a class="daisy-toc-link reference internal" href="#registration">Registration</a></li>
+<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#search-anon-burst"><code class="docutils literal notranslate"><span class="pre">search_anon_burst</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-panel-anon-burst"><code class="docutils literal notranslate"><span class="pre">search_panel_anon_burst</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-anon-day"><code class="docutils literal notranslate"><span class="pre">search_anon_day</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#searchview"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-panel"><code class="xref py py-func docutils literal notranslate"><span class="pre">search_panel()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-three-throttles">The three throttles</a></li>
+<li><a class="daisy-toc-link reference internal" href="#seconds-to-wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#registration">Registration</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#register-kinds"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_kinds()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="site-search">
 <h1>Site search<a class="headerlink" aria-label="Link to this heading: Site search" href="#site-search" title="Link to this heading">¶</a></h1>
-<p>FairDM registers seven kinds of result with django-mvp’s search, so the header field, the dialog and the search page at <code class="docutils literal notranslate"><span class="pre">/search/</span></code> find projects, datasets, samples, measurements, people, organizations and literature. A kind finds records by running the list page’s own <code class="docutils literal notranslate"><span class="pre">q</span></code> filter over the records the person may open.</p>
+<p>Seven kinds of result let the header field, the dialog and the search page at <code class="docutils literal notranslate"><span class="pre">/search/</span></code> find any record a person may open.</p>
+<p>FairDM registers seven kinds of result with django-mvp’s search, so the header field, the dialog and the search page find projects, datasets, samples, measurements, people, organizations and literature. A kind finds records by running the list page’s own <code class="docutils literal notranslate"><span class="pre">q</span></code> filter over the records the person may open.</p>
 <p>django-mvp draws the screens. FairDM mounts them under <code class="docutils literal notranslate"><span class="pre">search/</span></code> with django-mvp’s URL names, <code class="docutils literal notranslate"><span class="pre">mvp-search</span></code> for the page and <code class="docutils literal notranslate"><span class="pre">mvp-search-panel</span></code> for the dialog’s panel, in views that <a class="reference internal" href="#limits">limit visitors</a>. FairDM supplies what they find, in <a class="reference internal" href="api/fairdm/fairdm.search.html#module-fairdm.search" title="fairdm.search"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a>. The list’s <code class="docutils literal notranslate"><span class="pre">q</span></code> filter is <a class="reference internal" href="api/fairdm/fairdm.core.searching.html#fairdm.core.searching.RankedSearchFilter" title="fairdm.core.searching.RankedSearchFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">RankedSearchFilter</span></code></a>, which finds a word cut short or with a letter wrong and orders the closest matches first, so the header, every list and the API’s <code class="docutils literal notranslate"><span class="pre">q</span></code> parameter return the same records in the same order. A kind’s list page and the pickers that choose a record of that kind search the same fields, from <a class="reference internal" href="api/fairdm/fairdm.core.searching.html#fairdm.core.searching.SearchFields" title="fairdm.core.searching.SearchFields"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchFields</span></code></a>.</p>
-<section id="recordkind">
-<h2><code class="docutils literal notranslate"><span class="pre">RecordKind</span></code><a class="headerlink" aria-label="Link to this heading: RecordKind" href="#recordkind" title="Link to this heading">¶</a></h2>
+<section id="the-base-kind">
+<h2>The base kind<a class="headerlink" aria-label="Link to this heading: The base kind" href="#the-base-kind" title="Link to this heading">¶</a></h2>
 <p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind" title="fairdm.search.RecordKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordKind</span></code></a> is the base of all seven. It extends django-mvp’s <code class="docutils literal notranslate"><span class="pre">Kind</span></code>, so a kind also sets <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">icon</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -439,130 +467,141 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>Subclasses</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.records" title="fairdm.search.RecordKind.records"><code class="xref py py-meth docutils literal notranslate"><span class="pre">records()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(user)</span></code></p></td>
-<td><p>The queryset of records the person may open.</p></td>
-<td><p>Must define it.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.describe" title="fairdm.search.RecordKind.describe"><code class="xref py py-meth docutils literal notranslate"><span class="pre">describe()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(item)</span></code></p></td>
-<td><p>A <code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">passage)</span></code> pair of strings, the line under a result’s title.</p></td>
-<td><p>Must define it.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.find" title="fairdm.search.RecordKind.find"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(query,</span> <span class="pre">request)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">records(request.user)</span></code> filtered by the filter set’s <code class="docutils literal notranslate"><span class="pre">q</span></code> filter, closest first, with <code class="docutils literal notranslate"><span class="pre">ordering</span></code> deciding ties.</p></td>
-<td><p>May override it.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.result" title="fairdm.search.RecordKind.result"><code class="xref py py-meth docutils literal notranslate"><span class="pre">result()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(item)</span></code></p></td>
-<td><p>A <code class="docutils literal notranslate"><span class="pre">Result</span></code> titled <code class="docutils literal notranslate"><span class="pre">str(item)</span></code> that links to <code class="docutils literal notranslate"><span class="pre">item.get_absolute_url()</span></code>, with the line from <code class="docutils literal notranslate"><span class="pre">describe</span></code>.</p></td>
-<td><p>Rarely.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">records</span></code> and <code class="docutils literal notranslate"><span class="pre">describe</span></code> raise <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> until a subclass defines them. Nothing is indexed, so the header and the list page agree on what matches.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
+<p>Nothing is indexed, so the header and the list page agree on what matches. <code class="docutils literal notranslate"><span class="pre">records</span></code> and <code class="docutils literal notranslate"><span class="pre">describe</span></code> raise <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> until a subclass defines them.</p>
+<section id="records">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.records" title="fairdm.search.RecordKind.records"><code class="xref py py-meth docutils literal notranslate"><span class="pre">records()</span></code></a><a class="headerlink" aria-label="Link to this heading: records()" href="#records" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">records(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the records the person may open. A subclass must define it.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="describe">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.describe" title="fairdm.search.RecordKind.describe"><code class="xref py py-meth docutils literal notranslate"><span class="pre">describe()</span></code></a><a class="headerlink" aria-label="Link to this heading: describe()" href="#describe" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">describe(item)</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the line under a result’s title. A subclass must define it.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">passage)</span></code> pair of strings.</p></li>
+</ul>
+</section>
+<section id="find">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.find" title="fairdm.search.RecordKind.find"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find()</span></code></a><a class="headerlink" aria-label="Link to this heading: find()" href="#find" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">find(query,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Filters <code class="docutils literal notranslate"><span class="pre">records(request.user)</span></code> by the filter set’s <code class="docutils literal notranslate"><span class="pre">q</span></code> filter and orders the closest matches first, with <code class="docutils literal notranslate"><span class="pre">ordering</span></code> deciding ties. A subclass may override it.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="result">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.RecordKind.result" title="fairdm.search.RecordKind.result"><code class="xref py py-meth docutils literal notranslate"><span class="pre">result()</span></code></a><a class="headerlink" aria-label="Link to this heading: result()" href="#result" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">result(item)</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds a <code class="docutils literal notranslate"><span class="pre">Result</span></code> titled <code class="docutils literal notranslate"><span class="pre">str(item)</span></code> that links to <code class="docutils literal notranslate"><span class="pre">item.get_absolute_url()</span></code>, with the line from <code class="docutils literal notranslate"><span class="pre">describe</span></code>. A subclass rarely overrides it.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Result</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/site_search.py</span><a class="headerlink" aria-label="Link to this code: reference/site_search.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">a_kind_of_sediment_cores</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleFilter</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordKind</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleFilter</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordKind</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">SedimentKind</span><span class="p">(</span><span class="n">RecordKind</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="s2">"sediments"</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Sediment cores"</span><span class="p">)</span>
+        <span class="n">icon</span> <span class="o">=</span> <span class="s2">"sample"</span>
+        <span class="n">description</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Cores from the lake"</span><span class="p">)</span>
+        <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">SampleFilter</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">records</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"Sediment core"</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">local_id</span>
+
+    <span class="k">return</span> <span class="n">SedimentKind</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">SedimentKind</span><span class="p">(</span><span class="n">RecordKind</span><span class="p">):</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">"sediments"</span>
-    <span class="n">label</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Sediment cores"</span><span class="p">)</span>
-    <span class="n">icon</span> <span class="o">=</span> <span class="s2">"sample"</span>
-    <span class="n">description</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Cores from the lake"</span><span class="p">)</span>
-    <span class="n">filterset_class</span> <span class="o">=</span> <span class="n">SampleFilter</span>
-    <span class="n">ordering</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">records</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">"Sediment core"</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">local_id</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="the-seven-kinds">
 <h2>The seven kinds<a class="headerlink" aria-label="Link to this heading: The seven kinds" href="#the-seven-kinds" title="Link to this heading">¶</a></h2>
 <p>The page and the dialog list the kinds in this order. A record the person may not open is neither listed nor counted.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Class</p></th>
-<th class="head"><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></th>
-<th class="head"><p>Filter set</p></th>
-<th class="head"><p>Ordered by</p></th>
-<th class="head"><p>Matches</p></th>
-<th class="head"><p>Who sees a record</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.ProjectKind" title="fairdm.search.ProjectKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">projects</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProjectFilter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, identifier values</p></td>
-<td><p>Public projects, and projects the person holds a level on.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.DatasetKind" title="fairdm.search.DatasetKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">datasets</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">DatasetFilter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, identifier values, description values, keywords</p></td>
-<td><p>Datasets <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects.visible_to(user)</span></code> returns.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.SampleKind" title="fairdm.search.SampleKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">samples</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SampleFilter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code></p></td>
-<td><p>Samples of every registered type that <code class="docutils literal notranslate"><span class="pre">Sample.objects.visible_to(user)</span></code> returns.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.MeasurementKind" title="fairdm.search.MeasurementKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">measurements</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MeasurementFilter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code></p></td>
-<td><p>Measurements of every registered type that <code class="docutils literal notranslate"><span class="pre">Measurement.objects.visible_to(user)</span></code> returns.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.PeopleKind" title="fairdm.search.PeopleKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeopleKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">people</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PersonFilter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code></p></td>
-<td><p>Every person except superusers and the anonymous user.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.OrganizationKind" title="fairdm.search.OrganizationKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">organizations</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OrganizationFilter</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code></p></td>
-<td><p>Everyone.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.LiteratureKind" title="fairdm.search.LiteratureKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiteratureKind</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">literature</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ItemFilterSet</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">pk</span></code></p></td>
-<td><p>What the literature catalogue’s <code class="docutils literal notranslate"><span class="pre">q</span></code> filter matches.</p></td>
-<td><p>Everyone.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<section id="projectkind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.ProjectKind" title="fairdm.search.ProjectKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectKind</span></code></a><a class="headerlink" aria-label="Link to this heading: ProjectKind" href="#projectkind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ProjectKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;projects&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">ProjectFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, identifier values`. Public projects, and projects the person holds a level on.</p></li>
+</ul>
+</section>
+<section id="datasetkind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.DatasetKind" title="fairdm.search.DatasetKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetKind</span></code></a><a class="headerlink" aria-label="Link to this heading: DatasetKind" href="#datasetkind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">DatasetKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;datasets&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">DatasetFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, identifier values, description values, keywords<code class="docutils literal notranslate"><span class="pre">.</span> <span class="pre">Datasets</span> </code>Dataset.all_objects.visible_to(user)` returns.</p></li>
+</ul>
+</section>
+<section id="samplekind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.SampleKind" title="fairdm.search.SampleKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleKind</span></code></a><a class="headerlink" aria-label="Link to this heading: SampleKind" href="#samplekind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">SampleKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;samples&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">SampleFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. Samples of every registered type that <code class="docutils literal notranslate"><span class="pre">Sample.objects.visible_to(user)</span></code> returns.</p></li>
+</ul>
+</section>
+<section id="measurementkind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.MeasurementKind" title="fairdm.search.MeasurementKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementKind</span></code></a><a class="headerlink" aria-label="Link to this heading: MeasurementKind" href="#measurementkind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">MeasurementKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;measurements&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">MeasurementFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. Measurements of every registered type that <code class="docutils literal notranslate"><span class="pre">Measurement.objects.visible_to(user)</span></code> returns.</p></li>
+</ul>
+</section>
+<section id="peoplekind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.PeopleKind" title="fairdm.search.PeopleKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeopleKind</span></code></a><a class="headerlink" aria-label="Link to this heading: PeopleKind" href="#peoplekind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">PeopleKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;people&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">PersonFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code>. Every person except superusers and the anonymous user.</p></li>
+</ul>
+</section>
+<section id="organizationkind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.OrganizationKind" title="fairdm.search.OrganizationKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationKind</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationKind" href="#organizationkind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">OrganizationKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;organizations&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">OrganizationFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code>. Everyone sees every record.</p></li>
+</ul>
+</section>
+<section id="literaturekind">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.LiteratureKind" title="fairdm.search.LiteratureKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiteratureKind</span></code></a><a class="headerlink" aria-label="Link to this heading: LiteratureKind" href="#literaturekind" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">LiteratureKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;literature&quot;</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">ItemFilterSet</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;title&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Matches what the literature catalogue’s <code class="docutils literal notranslate"><span class="pre">q</span></code> filter matches. Everyone sees every record.</p></li>
+</ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">search_fields</span></code> of a registered sample or measurement type match only in that type’s own table. The site search uses the base filter, so a field named only there does not match.</p>
 <p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.LiteratureKind" title="fairdm.search.LiteratureKind"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiteratureKind</span></code></a> overrides <code class="docutils literal notranslate"><span class="pre">find</span></code> so a query that is only a DOI prefix, such as <code class="docutils literal notranslate"><span class="pre">doi:</span></code>, finds no references. The list’s filter would read the prefix as no words and return every reference.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetKind</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/site_search.py</span><a class="headerlink" aria-label="Link to this code: reference/site_search.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_a_kind</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetKind</span>
 
-<span class="n">DatasetKind</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># "datasets"</span>
+    <span class="k">return</span> <span class="n">DatasetKind</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># "datasets"</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="what-a-result-shows">
 <h2>What a result shows<a class="headerlink" aria-label="Link to this heading: What a result shows" href="#what-a-result-shows" title="Link to this heading">¶</a></h2>
@@ -606,66 +645,121 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/site_search.py</span><a class="headerlink" aria-label="Link to this code: reference/site_search.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">find_with_a_kind</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleKind</span>
+
+    <span class="n">results</span> <span class="o">=</span> <span class="n">SampleKind</span><span class="p">()</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"LC-14"</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">SampleKind</span><span class="p">()</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">results</span><span class="p">]</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="limits">
 <h2>Limits<a class="headerlink" aria-label="Link to this heading: Limits" href="#limits" title="Link to this heading">¶</a></h2>
-<p>A visitor who is not signed in is limited, counted by network address, under three scopes of <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;DEFAULT_THROTTLE_RATES&quot;]</span></code>. A signed-in person is not limited.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Scope</p></th>
-<th class="head"><p>Counts</p></th>
-<th class="head"><p>Default</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">search_anon_burst</span></code></p></td>
-<td><p>Requests to the results page</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">30/minute</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">search_panel_anon_burst</span></code></p></td>
-<td><p>Requests to the dialog’s results, which the dialog makes as a person types</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">120/minute</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">search_anon_day</span></code></p></td>
-<td><p>Both addresses together</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1000/day</span></code></p></td>
-</tr>
-</tbody>
-</table>
+<p>A visitor who is not signed in is limited, counted by network address, under three scopes of <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;DEFAULT_THROTTLE_RATES&quot;]</span></code>. A signed-in person is not limited. Past a limit no search runs and the answer carries a <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> header. The results page answers <code class="docutils literal notranslate"><span class="pre">429</span> <span class="pre">Too</span> <span class="pre">Many</span> <span class="pre">Requests</span></code>. The dialog answers with the message “Too many searches. Try again in a moment.” in place of its results, with status 200, because the dialog’s htmx does not swap a 4xx answer and would otherwise stop without a word. <a class="reference internal" href="../how-to/change-the-api-rate-limits.html"><span class="std std-doc">How to change the API rate limits</span></a> changes the rates.</p>
+<section id="search-anon-burst">
+<span id="search_anon_burst"></span><h3><code class="docutils literal notranslate"><span class="pre">search_anon_burst</span></code><a class="headerlink" aria-label="Link to this heading: search_anon_burst" href="#search-anon-burst" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A rate string.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">30/minute</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Limits requests to the results page.</p></li>
+</ul>
+</section>
+<section id="search-panel-anon-burst">
+<span id="search_panel_anon_burst"></span><h3><code class="docutils literal notranslate"><span class="pre">search_panel_anon_burst</span></code><a class="headerlink" aria-label="Link to this heading: search_panel_anon_burst" href="#search-panel-anon-burst" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A rate string.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">120/minute</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Limits requests to the dialog’s results, which the dialog makes as a person types.</p></li>
+</ul>
+</section>
+<section id="search-anon-day">
+<span id="search_anon_day"></span><h3><code class="docutils literal notranslate"><span class="pre">search_anon_day</span></code><a class="headerlink" aria-label="Link to this heading: search_anon_day" href="#search-anon-day" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A rate string.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">1000/day</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Limits both addresses together.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/site_search.py</span><a class="headerlink" aria-label="Link to this code: reference/site_search.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set_the_search_limits</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"DEFAULT_THROTTLE_RATES"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"search_anon_burst"</span><span class="p">:</span> <span class="s2">"60/minute"</span><span class="p">,</span>
+            <span class="s2">"search_panel_anon_burst"</span><span class="p">:</span> <span class="s2">"240/minute"</span><span class="p">,</span>
+            <span class="s2">"search_anon_day"</span><span class="p">:</span> <span class="s2">"5000/day"</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+
+</pre></div>
 </div>
-<p>Past a limit no search runs and the answer carries a <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> header. The results page answers <code class="docutils literal notranslate"><span class="pre">429</span> <span class="pre">Too</span> <span class="pre">Many</span> <span class="pre">Requests</span></code>. The dialog answers with the message “Too many searches. Try again in a moment.” in place of its results, with status 200, because the dialog’s htmx does not swap a 4xx answer and would otherwise stop without a word. <a class="reference internal" href="../how-to/change-the-api-rate-limits.html"><span class="std std-doc">How to change the API rate limits</span></a> changes the rates.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>What it is</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.views.search.html#fairdm.views.search.SearchView" title="fairdm.views.search.SearchView"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchView</span></code></a></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">mvp-search</span></code> view: django-mvp’s <code class="docutils literal notranslate"><span class="pre">SearchView</span></code>, answering a visitor over a limit before it searches.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.views.search.html#fairdm.views.search.search_panel" title="fairdm.views.search.search_panel"><code class="xref py py-func docutils literal notranslate"><span class="pre">search_panel()</span></code></a></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">mvp-search-panel</span></code> view: django-mvp’s <code class="docutils literal notranslate"><span class="pre">search_panel</span></code>, answering a visitor over a limit with the message.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.throttling.SearchAnonBurstThrottle</span></code>, <code class="docutils literal notranslate"><span class="pre">SearchPanelAnonBurstThrottle</span></code>, <code class="docutils literal notranslate"><span class="pre">SearchAnonDailyThrottle</span></code></p></td>
-<td><p>The throttles for the three scopes. Each falls back to its default rate when the portal’s settings lack the scope.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.throttling.html#fairdm.throttling.seconds_to_wait" title="fairdm.throttling.seconds_to_wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a></p></td>
-<td><p>Runs the throttles and returns the whole seconds a refused caller must wait, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the request is allowed. The search views and the autocomplete views use it.</p></td>
-</tr>
-</tbody>
-</table>
 </div>
+</section>
+<section id="searchview">
+<h3><a class="reference internal" href="api/fairdm/fairdm.views.search.html#fairdm.views.search.SearchView" title="fairdm.views.search.SearchView"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchView</span></code></a><a class="headerlink" aria-label="Link to this heading: SearchView" href="#searchview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Is the <code class="docutils literal notranslate"><span class="pre">mvp-search</span></code> view: django-mvp’s <code class="docutils literal notranslate"><span class="pre">SearchView</span></code>, answering a visitor over a limit before it searches.</p></li>
+</ul>
+</section>
+<section id="search-panel">
+<h3><a class="reference internal" href="api/fairdm/fairdm.views.search.html#fairdm.views.search.search_panel" title="fairdm.views.search.search_panel"><code class="xref py py-func docutils literal notranslate"><span class="pre">search_panel()</span></code></a><a class="headerlink" aria-label="Link to this heading: search_panel()" href="#search-panel" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Is the <code class="docutils literal notranslate"><span class="pre">mvp-search-panel</span></code> view: django-mvp’s <code class="docutils literal notranslate"><span class="pre">search_panel</span></code>, answering a visitor over a limit with the message.</p></li>
+</ul>
+</section>
+<section id="the-three-throttles">
+<h3>The three throttles<a class="headerlink" aria-label="Link to this heading: The three throttles" href="#the-three-throttles" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fairdm.throttling.SearchAnonBurstThrottle</span></code>, <code class="docutils literal notranslate"><span class="pre">SearchPanelAnonBurstThrottle</span></code> and <code class="docutils literal notranslate"><span class="pre">SearchAnonDailyThrottle</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Applies the limit of one scope each. Each falls back to its default rate when the portal’s settings lack the scope.</p></li>
+</ul>
+</section>
+<section id="seconds-to-wait">
+<h3><a class="reference internal" href="api/fairdm/fairdm.throttling.html#fairdm.throttling.seconds_to_wait" title="fairdm.throttling.seconds_to_wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a><a class="headerlink" aria-label="Link to this heading: seconds_to_wait()" href="#seconds-to-wait" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seconds_to_wait(request,</span> <span class="pre">view,</span> <span class="pre">throttle_classes)</span></code></p></li>
+<li><p><strong>What it does</strong>: Runs the throttles. The search views and the autocomplete views use it.</p></li>
+<li><p><strong>Returns</strong>: The whole seconds a refused caller must wait, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the request is allowed.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/site_search.py</span><a class="headerlink" aria-label="Link to this code: reference/site_search.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">wait_for_a_visitor</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.throttling</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchAnonBurstThrottle</span><span class="p">,</span> <span class="n">seconds_to_wait</span>
+
+    <span class="k">return</span> <span class="n">seconds_to_wait</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="p">[</span><span class="n">SearchAnonBurstThrottle</span><span class="p">])</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="registration">
 <h2>Registration<a class="headerlink" aria-label="Link to this heading: Registration" href="#registration" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.register_kinds" title="fairdm.search.register_kinds"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_kinds()</span></code></a> registers the seven kinds in the order of the table above. <code class="docutils literal notranslate"><span class="pre">FairDMConfig.ready()</span></code> calls it. A kind already registered under its name is left as it is, so calling it again is safe.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_kinds</span>
+<p>FairDM registers its kinds once, when the app is ready.</p>
+<section id="register-kinds">
+<h3><a class="reference internal" href="api/fairdm/fairdm.search.html#fairdm.search.register_kinds" title="fairdm.search.register_kinds"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_kinds()</span></code></a><a class="headerlink" aria-label="Link to this heading: register_kinds()" href="#register-kinds" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">register_kinds()</span></code></p></li>
+<li><p><strong>What it does</strong>: Registers the seven kinds in the order of the list above. <code class="docutils literal notranslate"><span class="pre">FairDMConfig.ready()</span></code> calls it. A kind already registered under its name is left as it is, so calling it again is safe.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/site_search.py</span><a class="headerlink" aria-label="Link to this code: reference/site_search.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">register_the_kinds</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_kinds</span>
 
-<span class="n">register_kinds</span><span class="p">()</span>
+    <span class="n">register_kinds</span><span class="p">()</span>
 </pre></div>
 </div>
+</div>
 <p>django-mvp’s <code class="docutils literal notranslate"><span class="pre">register</span></code> adds a kind of a portal’s own, and <code class="docutils literal notranslate"><span class="pre">MVP_CONFIG[&quot;search&quot;][&quot;kinds&quot;]</span></code> names the kinds to search, in the order their groups appear. An empty list searches every registered kind.</p>
+</section>
 </section>
 </section>
 
@@ -689,11 +783,38 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#recordkind"><code class="docutils literal notranslate"><span class="pre">RecordKind</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-seven-kinds">The seven kinds</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-base-kind">The base kind</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#records"><code class="xref py py-meth docutils literal notranslate"><span class="pre">records()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#describe"><code class="xref py py-meth docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#find"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#result"><code class="xref py py-meth docutils literal notranslate"><span class="pre">result()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#the-seven-kinds">The seven kinds</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projectkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#samplekind"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#measurementkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#peoplekind"><code class="xref py py-class docutils literal notranslate"><span class="pre">PeopleKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationkind"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationKind</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#literaturekind"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiteratureKind</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-result-shows">What a result shows</a></li>
-<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a></li>
-<li><a class="daisy-toc-link reference internal" href="#registration">Registration</a></li>
+<li><a class="daisy-toc-link reference internal" href="#limits">Limits</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#search-anon-burst"><code class="docutils literal notranslate"><span class="pre">search_anon_burst</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-panel-anon-burst"><code class="docutils literal notranslate"><span class="pre">search_panel_anon_burst</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-anon-day"><code class="docutils literal notranslate"><span class="pre">search_anon_day</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#searchview"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-panel"><code class="xref py py-func docutils literal notranslate"><span class="pre">search_panel()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-three-throttles">The three throttles</a></li>
+<li><a class="daisy-toc-link reference internal" href="#seconds-to-wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#registration">Registration</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#register-kinds"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_kinds()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

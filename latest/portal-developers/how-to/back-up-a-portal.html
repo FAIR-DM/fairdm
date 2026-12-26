@@ -302,7 +302,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">--database-only</span></code> or <code class="docutils literal notranslate"><span class="pre">--media-only</span></code> writes one of the two, and the <a class="reference internal" href="../reference/management-commands.html#backup"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">backup</span></code> command</span></a> then removes the oldest backups the way the scheduled tasks do. Code of your own writes the same backup with <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.backups.run.html#fairdm.backups.run.run_backup" title="fairdm.backups.run.run_backup"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_backup()</span></code></a>, which takes <code class="docutils literal notranslate"><span class="pre">&quot;database&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;media&quot;</span></code> and lets any failure propagate:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.backups.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_backup</span>
 
-<span class="n">run_backup</span><span class="p">(</span><span class="s2">"database"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">back_up_the_database</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Write a database backup now, as the weekly task does."""</span>
+    <span class="n">run_backup</span><span class="p">(</span><span class="s2">"database"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -332,8 +335,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="backups-on-your-own-disk">
 <h2>Backups on your own disk<a class="headerlink" aria-label="Link to this heading: Backups on your own disk" href="#backups-on-your-own-disk" title="Link to this heading">¶</a></h2>
-<p>A portal can send backups somewhere other than the bucket by assigning <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">STORAGES</span><span class="p">[</span><span class="s2">"dbbackup"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<p>A portal can send backups somewhere other than the bucket by assigning <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> in <code class="docutils literal notranslate"><span class="pre">config/settings.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Assigned in config/settings.py after `fairdm.setup()`, which defines STORAGES.</span>
+<span class="c1"># ruff: noqa: F821</span>
+
+<span class="n">STORAGES</span><span class="p">[</span><span class="s2">"dbbackup"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"BACKEND"</span><span class="p">:</span> <span class="s2">"django.core.files.storage.FileSystemStorage"</span><span class="p">,</span>
     <span class="s2">"OPTIONS"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"location"</span><span class="p">:</span> <span class="s2">"/mnt/backups"</span><span class="p">},</span>
 <span class="p">}</span>

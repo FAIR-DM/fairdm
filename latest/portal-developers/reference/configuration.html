@@ -249,7 +249,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#fairdm-setup"><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-setup"><code class="xref py py-func docutils literal notranslate"><span class="pre">fairdm.setup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-resolved-environment">The resolved environment</a></li>
 <li><a class="daisy-toc-link reference internal" href="#layers">Layers</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#baseline-modules">Baseline modules</a></li>
@@ -268,16 +268,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> builds a portal’s settings in five layers from one call in its settings module.</p>
 <p><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> takes four arguments, resolves the environment, applies the layers in order and reads the environment files. The <code class="docutils literal notranslate"><span class="pre">show_config</span></code> command reports what it did. The settings it produces, with their defaults, are in <a class="reference internal" href="settings.html"><span class="std std-doc">Settings</span></a>. A production portal then runs the checks in <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a> as it starts, and stops if one fails.</p>
 <section id="fairdm-setup">
-<span id="fairdmsetup"></span><h2><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.setup()" href="#fairdm-setup" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span>
-    <span class="n">apps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">addons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">env_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
-</pre></div>
-</div>
-<p>A portal’s settings module calls it once. It fills the calling module with a complete Django configuration and returns nothing.</p>
+<h2><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.conf.setup.html#fairdm.conf.setup.setup" title="fairdm.conf.setup.setup"><code class="xref py py-func docutils literal notranslate"><span class="pre">fairdm.setup()</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.setup()" href="#fairdm-setup" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fairdm.setup(apps:</span> <span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">addons:</span> <span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">base_dir:</span> <span class="pre">Path</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">env_file:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+<li><p><strong>Default</strong>: Every argument is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Fills the calling module with a complete Django configuration. A portal’s settings module calls it once.</p></li>
+<li><p><strong>Accepts</strong>: The four arguments in the table below, and no settings. Passing any other keyword argument raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when an addon’s setup module cannot be found or fails while <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is anything but <code class="docutils literal notranslate"><span class="pre">development</span></code>. <code class="docutils literal notranslate"><span class="pre">SystemCheckError</span></code> when <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> names a language that <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> does not include.</p></li>
+</ul>
+<p>The sediment portal’s settings module passes only its app:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
@@ -323,8 +323,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">setup()</span></code> accepts no settings as arguments. Passing any other keyword argument raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. A setting changes by assignment after the call, which <a class="reference internal" href="../guides/settings.html#changing-a-setting"><span class="std std-ref">Changing a setting</span></a> walks through.</p>
-<p><code class="docutils literal notranslate"><span class="pre">setup()</span></code> raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when an addon’s setup module cannot be found or fails while <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is anything but <code class="docutils literal notranslate"><span class="pre">development</span></code>. It raises <code class="docutils literal notranslate"><span class="pre">SystemCheckError</span></code> when <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> names a language that <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> does not include.</p>
+<p>A setting changes by assignment after the call, which <a class="reference internal" href="../guides/settings.html#changing-a-setting"><span class="std std-ref">Changing a setting</span></a> walks through. This settings module passes the directory and an environment file as well:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">A settings module that passes base_dir and env_file</span><a class="headerlink" aria-label="Link to this code: A settings module that passes base_dir and env_file" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
+
+<span class="n">portal_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+
+<span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span>
+    <span class="n">apps</span><span class="o">=</span><span class="p">[</span><span class="s2">"sediments"</span><span class="p">],</span>
+    <span class="n">base_dir</span><span class="o">=</span><span class="n">portal_dir</span><span class="p">,</span>
+    <span class="n">env_file</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">portal_dir</span> <span class="o">/</span> <span class="s2">".env"</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">setup()</span></code> adds four names to the calling module besides the settings:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -389,8 +404,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>A layer chosen by existence is skipped without error when its file is missing. If the settings module has no file on disk, FairDM skips layer 4 and logs a warning.</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">config/production.py</span><a class="headerlink" aria-label="Link to this code: config/production.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">config/production.py</span><a class="headerlink" aria-label="Link to this code: config/production.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LANGUAGES</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">(</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"English"</span><span class="p">)),</span>
     <span class="p">(</span><span class="s2">"de"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"German"</span><span class="p">)),</span>
@@ -428,19 +443,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">celery.py</span></code></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">CELERY_*</span></code> settings</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auth.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">control_room.py</span></code></p></td>
+<td><p>The Django Control Room dashboard’s apps and the settings of its Redis, cache and Celery panels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">auth.py</span></code></p></td>
 <td><p>Authentication backends, allauth, sign-in and profile forms</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logging.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logging.py</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LOGGING</span></code> and Sentry</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">email.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">email.py</span></code></p></td>
 <td><p>The email backend and addresses</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">addons.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">addons.py</span></code></p></td>
 <td><p>Settings for other packages, identifiers, markdown, the page shell and branding. This is a settings module and not the addon loader.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">api.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api.py</span></code></p></td>
 <td><p>The REST framework, OpenAPI and CORS settings</p></td>
 </tr>
 </tbody>
@@ -572,7 +590,7 @@ REDIS_URL=redis://localhost:6379/0
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#fairdm-setup"><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-setup"><code class="xref py py-func docutils literal notranslate"><span class="pre">fairdm.setup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-resolved-environment">The resolved environment</a></li>
 <li><a class="daisy-toc-link reference internal" href="#layers">Layers</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#baseline-modules">Baseline modules</a></li>

@@ -280,7 +280,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The Celery app finds a <code class="docutils literal notranslate"><span class="pre">tasks.py</span></code> in every installed app when it starts, so there is nothing to register. Call the task with <code class="docutils literal notranslate"><span class="pre">delay()</span></code> from a view, a signal or a management command, and the call returns at once while a worker runs it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">count_undated_samples</span>
 
-<span class="n">count_undated_samples</span><span class="o">.</span><span class="n">delay</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_undated_samples_later</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Hand the count to a worker and return at once."""</span>
+    <span class="k">return</span> <span class="n">count_undated_samples</span><span class="o">.</span><span class="n">delay</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Pass a task the identifiers of records rather than the records themselves, since its arguments travel through Redis as JSON.</p>

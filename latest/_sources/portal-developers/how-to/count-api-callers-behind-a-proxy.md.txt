@@ -8,13 +8,21 @@ This guide sets that number, which a production portal needs before it will star
 
 1. Count the proxies between a visitor and the portal. A reverse proxy, a load balancer and a content delivery network each count as one, and each must add the address it received the request from to the end of the `X-Forwarded-For` header.
 
-2. Set `NUM_PROXIES` to that count in the stack's `.env`, or `0` if nothing stands in front of the portal:
+2. Set `NUM_PROXIES` to that count in the stack's `.env`, or `0` if nothing stands in front of the portal. The portal template's `.env.example` sets it for the one reverse proxy of the production stack:
 
-   ```text
-   NUM_PROXIES=1
+   ```{literalinclude} ../../../template/.env.example.jinja
+   :language: text
+   :caption: .env
+   :start-at: "# The one proxy"
+   :end-at: NUM_PROXIES=
    ```
 
-   To set it in the settings instead, assign `REST_FRAMEWORK["NUM_PROXIES"] = 1` after `fairdm.setup()`.
+   To set it in the settings instead, assign it after `fairdm.setup()` in `config/settings.py`:
+
+   ```{literalinclude} ../example/how_to/num_proxies.py
+   :language: python
+   :start-at: REST_FRAMEWORK
+   ```
 
 3. Restart the containers and run the deployment checks:
 

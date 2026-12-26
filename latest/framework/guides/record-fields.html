@@ -449,14 +449,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Adding one to a form<a class="headerlink" aria-label="Link to this heading: Adding one to a form" href="#adding-one-to-a-form" title="Link to this heading">¶</a></h2>
 <p>FairDM has a <a class="reference internal" href="../reference/record-fields.html"><span class="std std-doc">single and a multiple field</span></a> for each kind of record, such as <code class="docutils literal notranslate"><span class="pre">DatasetChoiceField</span></code> and <code class="docutils literal notranslate"><span class="pre">ProjectMultipleChoiceField</span></code>, and they take Django’s <code class="docutils literal notranslate"><span class="pre">ModelChoiceField</span></code> arguments, except the <code class="docutils literal notranslate"><span class="pre">queryset</span></code>. The field decides what it offers, so you never pass one.</p>
 <p>The field finds the person through the form’s <code class="docutils literal notranslate"><span class="pre">request</span></code> attribute, as FairDM’s own record forms have one, so <code class="docutils literal notranslate"><span class="pre">BorrowForm</span></code> takes the request and keeps it. A view builds the form inside the request, and the cleaned values are records:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">loans.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BorrowForm</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">guide_examples/borrowing.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/borrowing.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">borrow</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Save the loan a signed-in person asks for, when the form is valid."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">loans.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BorrowForm</span>
 
-<span class="n">form</span> <span class="o">=</span> <span class="n">BorrowForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">():</span>
-    <span class="n">loan</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">commit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">loan</span><span class="o">.</span><span class="n">borrower</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-    <span class="n">loan</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+    <span class="n">form</span> <span class="o">=</span> <span class="n">BorrowForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">():</span>
+        <span class="n">loan</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">commit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">loan</span><span class="o">.</span><span class="n">borrower</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
+        <span class="n">loan</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">loan</span>
+
+
 </pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">form.cleaned_data[&quot;dataset&quot;]</span></code> is a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> and the loan’s <code class="docutils literal notranslate"><span class="pre">sample</span></code> is the chosen sample. A form built outside any request, in a script or a test, accepts what is in the field’s <code class="docutils literal notranslate"><span class="pre">queryset</span></code> and nothing by default.</p>
 </section>
@@ -489,10 +497,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A sample can’t be put in a dataset the person may only read, so a field that places a record inside another asks for <code class="docutils literal notranslate"><span class="pre">edit</span></code>. <code class="docutils literal notranslate"><span class="pre">BorrowForm</span></code> only links a loan to a sample, so it keeps the default. Take a person with the view level on <strong>Read-only cores</strong>, the edit level on <strong>Our cores</strong> and no part in <strong>Someone else’s cores</strong>, beside the public <strong>Lake Tana</strong>. A <code class="docutils literal notranslate"><span class="pre">DatasetChoiceField</span></code> offers them <strong>Lake Tana</strong>, <strong>Our cores</strong> and <strong>Read-only cores</strong>, and <code class="docutils literal notranslate"><span class="pre">scope=&quot;edit&quot;</span></code> offers <strong>Our cores</strong> alone. To a visitor it offers <strong>Lake Tana</strong> and, at <code class="docutils literal notranslate"><span class="pre">scope=&quot;edit&quot;</span></code>, nothing.</p>
 <p>Each scope has an address of its own, so a request can’t ask for more than its address gives. FairDM could have read the scope from a query parameter, but then a request could ask for a wider one. A separate view for each scope turns “which records does this page offer?” into “which address does it call?”, and the field fixes the answer when it is created (<a class="reference internal" href="../../adr/0038-each-autocomplete-scope-is-its-own-view.html"><span class="std std-doc">ADR 0038</span></a>). The view address is <code class="docutils literal notranslate"><span class="pre">autocomplete:dataset-view</span></code>, and a person searching “cores” there is shown <strong>Our cores</strong> and <strong>Read-only cores</strong> under “Your datasets”, then <strong>Lake Tana cores</strong> under “Public datasets”. Their own records come first, because the record someone wants is usually one they work on.</p>
 <p>A page that lists one person’s records gives its field that person as <code class="docutils literal notranslate"><span class="pre">owner</span></code>, which can’t be given with a <code class="docutils literal notranslate"><span class="pre">scope</span></code>. It offers their private records to them and public records to everyone else. Create the field when the page is built, because the person belongs to the page:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectMultipleChoiceField</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">guide_examples/borrowing.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/borrowing.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">projects_of</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Offer the projects of one person, their private ones to them alone."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectMultipleChoiceField</span>
 
-<span class="n">projects</span> <span class="o">=</span> <span class="n">ProjectMultipleChoiceField</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">person</span><span class="p">)</span>
+    <span class="n">projects</span> <span class="o">=</span> <span class="n">ProjectMultipleChoiceField</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">person</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">projects</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="what-a-field-accepts">
@@ -509,8 +523,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Narrowing one field by another<a class="headerlink" aria-label="Link to this heading: Narrowing one field by another" href="#narrowing-one-field-by-another" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">BorrowForm</span></code> offers a sample only from the chosen dataset, because <code class="docutils literal notranslate"><span class="pre">sample</span></code> names <code class="docutils literal notranslate"><span class="pre">dataset</span></code> as <code class="docutils literal notranslate"><span class="pre">depends_on</span></code>. In the browser the field searches only that dataset’s samples and clears its choice when the dataset changes. On submit it reads the dataset from the form’s own data, never from the page’s address, because a value in the address is something the visitor can edit. A sample of any other dataset is refused with <code class="docutils literal notranslate"><span class="pre">invalid_choice</span></code>, and with no dataset chosen the field isn’t narrowed.</p>
 <p><code class="docutils literal notranslate"><span class="pre">prefer</span></code> only orders. A measurement may be made on a sample of another dataset, because provenance crosses dataset boundaries, so narrowing there would forbid a valid record. A form for borrowing a sample from anywhere lists the chosen dataset’s samples first, under a heading of their own, and still accepts every sample the person may view:</p>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">loans/anywhere_forms.py</span><a class="headerlink" aria-label="Link to this code: loans/anywhere_forms.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">loans/anywhere_forms.py</span><a class="headerlink" aria-label="Link to this code: loans/anywhere_forms.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
@@ -530,8 +544,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="one-sample-type">
 <h2>One sample type<a class="headerlink" aria-label="Link to this heading: One sample type" href="#one-sample-type" title="Link to this heading">¶</a></h2>
 <p>The sediment cores portal lends its cores and nothing else, so its form keeps the sample field to <code class="docutils literal notranslate"><span class="pre">SedimentSample</span></code>. The <code class="docutils literal notranslate"><span class="pre">type</span></code> argument offers that type only, and refuses a rock sample whose key was posted:</p>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">cores/borrow_forms.py</span><a class="headerlink" aria-label="Link to this code: cores/borrow_forms.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">cores/borrow_forms.py</span><a class="headerlink" aria-label="Link to this code: cores/borrow_forms.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">loans.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BorrowForm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
@@ -553,8 +567,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="a-dataset-filter">
 <h2>A dataset filter<a class="headerlink" aria-label="Link to this heading: A dataset filter" href="#a-dataset-filter" title="Link to this heading">¶</a></h2>
 <p>A filter is a record field in a filter set, and a list that has one needs the same care as a form. <code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code> draws the multiple field of one kind, at the <code class="docutils literal notranslate"><span class="pre">public</span></code> scope unless told otherwise, so a visitor and a signed-in researcher are offered the same records:</p>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">loans/dataset_filters.py</span><a class="headerlink" aria-label="Link to this code: loans/dataset_filters.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">loans/dataset_filters.py</span><a class="headerlink" aria-label="Link to this code: loans/dataset_filters.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">django_filters</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mvp.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchFilter</span>
 
@@ -583,6 +597,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="filtering-by-keywords">
 <h2>Filtering by keywords<a class="headerlink" aria-label="Link to this heading: Filtering by keywords" href="#filtering-by-keywords" title="Link to this heading">¶</a></h2>
 <p>A portal filters its project list by the keywords of the vocabularies it chooses, one filter for each. The setting <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROJECT</span></code> lists the address of each vocabulary, here the sediment texture vocabulary of the example portal:</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">cores/project_settings.py</span><a class="headerlink" aria-label="Link to this code: cores/project_settings.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fairdm</span>
 
 <span class="n">fairdm</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
@@ -591,6 +607,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="s2">"keywords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"https://vocab.example.org/sediment-texture"</span><span class="p">],</span>
 <span class="p">}</span>
 </pre></div>
+</div>
 </div>
 <p>The filter panel of the project list then shows a filter named <code class="docutils literal notranslate"><span class="pre">keywords_sediment-texture</span></code>, which is <code class="docutils literal notranslate"><span class="pre">keywords_</span></code> and the last part of the address, labelled with the vocabulary’s own name, <strong>Sediment texture</strong>. It lists only the concepts that at least one project carries. Choosing two keywords in one filter keeps the projects that carry both, so each further keyword narrows the list. FairDM sets <code class="docutils literal notranslate"><span class="pre">&quot;keywords&quot;</span></code> to an empty list, and the list then has a single <code class="docutils literal notranslate"><span class="pre">keywords</span></code> filter over every vocabulary. The vocabulary must already be loaded, as the <a class="reference internal" href="../../portal-developers/guides/fields.html#loading-the-vocabulary"><span class="std std-ref">fields guide</span></a> shows.</p>
 </section>

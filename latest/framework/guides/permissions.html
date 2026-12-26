@@ -538,20 +538,31 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="models-of-your-own">
 <h2>Models of your own<a class="headerlink" aria-label="Link to this heading: Models of your own" href="#models-of-your-own" title="Link to this heading">¶</a></h2>
 <p>django-guardian is still in use for the models the levels don’t cover, an organization or a polymorphic model of your own. A permission declared on a polymorphic base is stored under the base’s content type, so guardian’s functions miss it when you give them a subclass. FairDM’s helpers retarget the record to its base when the base declares the permission:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">assign_perm</span><span class="p">,</span>
-    <span class="n">get_objects_for_user</span><span class="p">,</span>
-    <span class="n">get_perms</span><span class="p">,</span>
-    <span class="n">remove_perm</span><span class="p">,</span>
-<span class="p">)</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">portal/guarded_permissions.py</span><a class="headerlink" aria-label="Link to this code: portal/guarded_permissions.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Granting a permission on a record of a model FairDM's levels don't cover."""</span>
 
-<span class="n">assign_perm</span><span class="p">(</span><span class="s2">"change_contributor"</span><span class="p">,</span> <span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>
-<span class="n">archivist</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="s2">"contributors.change_contributor"</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>  <span class="c1"># True</span>
-<span class="n">get_perms</span><span class="p">(</span><span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>  <span class="c1"># ["change_contributor"]</span>
-<span class="n">get_objects_for_user</span><span class="p">(</span><span class="n">archivist</span><span class="p">,</span> <span class="s2">"contributors.change_organization"</span><span class="p">,</span> <span class="n">Organization</span><span class="p">)</span>
-<span class="n">remove_perm</span><span class="p">(</span><span class="s2">"change_contributor"</span><span class="p">,</span> <span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grant_and_read</span><span class="p">(</span><span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Give a person a permission on one organization and read it back."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">assign_perm</span><span class="p">,</span>
+        <span class="n">get_objects_for_user</span><span class="p">,</span>
+        <span class="n">get_perms</span><span class="p">,</span>
+        <span class="n">remove_perm</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">assign_perm</span><span class="p">(</span><span class="s2">"change_contributor"</span><span class="p">,</span> <span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>
+    <span class="n">allowed</span> <span class="o">=</span> <span class="n">archivist</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="s2">"contributors.change_contributor"</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>  <span class="c1"># True</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">get_perms</span><span class="p">(</span><span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>  <span class="c1"># ["change_contributor"]</span>
+    <span class="n">reachable</span> <span class="o">=</span> <span class="n">get_objects_for_user</span><span class="p">(</span>
+        <span class="n">archivist</span><span class="p">,</span> <span class="s2">"contributors.change_organization"</span><span class="p">,</span> <span class="n">Organization</span>
+    <span class="p">)</span>
+    <span class="n">remove_perm</span><span class="p">(</span><span class="s2">"change_contributor"</span><span class="p">,</span> <span class="n">archivist</span><span class="p">,</span> <span class="n">repository</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">allowed</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">reachable</span>
 </pre></div>
+</div>
 </div>
 <p>The helpers cover a model that names its base with <code class="docutils literal notranslate"><span class="pre">type_of</span></code>. <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> does, and so does a model of your own that declares it. <code class="docutils literal notranslate"><span class="pre">get_perms</span></code> merges the rows stored against the subclass and against its base. <code class="docutils literal notranslate"><span class="pre">get_objects_for_user</span></code> works out the base permission from the subclass name and narrows your queryset by it.</p>
 </section>

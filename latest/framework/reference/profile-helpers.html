@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/profile-helpers.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The module fairdm.contrib.contributors.profiles holds the pure functions behind a profile page. None reads the database or a request, so each can be called with plain values in a test or in a templ..." />
-<meta name="description" content="The module fairdm.contrib.contributors.profiles holds the pure functions behind a profile page. None reads the database or a request, so each can be called with plain values in a test or in a templ..." />
+<meta property="og:description" content="A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request. The module fairdm.contrib.contributors.profiles holds the pur..." />
+<meta name="description" content="A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request. The module fairdm.contrib.contributors.profiles holds the pur..." />
 
     <title>Profile helpers &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,216 +401,166 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#link-host">link_host</a></li>
-<li><a class="daisy-toc-link reference internal" href="#language-names">language_names</a></li>
-<li><a class="daisy-toc-link reference internal" href="#ranked-shares">ranked_shares</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fill-slots">fill_slots</a></li>
-<li><a class="daisy-toc-link reference internal" href="#active-then-recent">active_then_recent</a></li>
-<li><a class="daisy-toc-link reference internal" href="#checklist">checklist</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#link-host"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_host()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#language-names"><code class="xref py py-func docutils literal notranslate"><span class="pre">language_names()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ranked-shares"><code class="xref py py-func docutils literal notranslate"><span class="pre">ranked_shares()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fill-slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_slots()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#active-then-recent"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_then_recent()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#checklist"><code class="xref py py-func docutils literal notranslate"><span class="pre">checklist()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="profile-helpers">
 <h1>Profile helpers<a class="headerlink" aria-label="Link to this heading: Profile helpers" href="#profile-helpers" title="Link to this heading">¶</a></h1>
-<p>The module <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#module-fairdm.contrib.contributors.profiles" title="fairdm.contrib.contributors.profiles"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.profiles</span></code></a> holds the pure functions behind a profile page. None reads the database or a request, so each can be called with plain values in a test or in a template tag.</p>
-<p>The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to <a class="reference internal" href="../guides/overview-pages.html"><span class="std std-doc">overview pages</span></a> teaches for any block.</p>
+<p>A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request.</p>
+<p>The module <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#module-fairdm.contrib.contributors.profiles" title="fairdm.contrib.contributors.profiles"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.profiles</span></code></a> holds the pure functions behind a profile page. None reads the database or a request. The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to <a class="reference internal" href="../guides/overview-pages.html"><span class="std std-doc">overview pages</span></a> teaches for any block.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
+<p>Each function takes plain values and returns a new one, and leaves what it was given as it was.</p>
 <section id="link-host">
-<span id="link_host"></span><h2>link_host<a class="headerlink" aria-label="Link to this heading: link_host" href="#link-host" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.link_host" title="fairdm.contrib.contributors.profiles.link_host"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_host()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(url)</span></code> names a link by the site it points at.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">url</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>None, required</p></td>
-<td><p>A link</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>It returns the host without a leading <code class="docutils literal notranslate"><span class="pre">www.</span></code>, or the link as written when it has no host. <code class="docutils literal notranslate"><span class="pre">Contributor.get_links_display()</span></code> uses it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_host</span>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.link_host" title="fairdm.contrib.contributors.profiles.link_host"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_host()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_host()" href="#link-host" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_host(url)</span></code></p></li>
+<li><p><strong>What it does</strong>: Names a link by the site it points at. <code class="docutils literal notranslate"><span class="pre">Contributor.get_links_display()</span></code> uses it.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">url</span></code>, a <code class="docutils literal notranslate"><span class="pre">str</span></code>, required: a link.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>: the host without a leading <code class="docutils literal notranslate"><span class="pre">www.</span></code>, or the link as written when it has no host.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">link_host</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_host</span>
 
-<span class="n">link_host</span><span class="p">(</span><span class="s2">"https://www.github.com/someone"</span><span class="p">)</span>  <span class="c1"># "github.com"</span>
-<span class="n">link_host</span><span class="p">(</span><span class="s2">"mailto:ada"</span><span class="p">)</span>  <span class="c1"># "mailto:ada"</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">link_host</span><span class="p">(</span><span class="s2">"https://www.github.com/someone"</span><span class="p">),</span>  <span class="c1"># "github.com"</span>
+        <span class="n">link_host</span><span class="p">(</span><span class="s2">"mailto:ada"</span><span class="p">),</span>  <span class="c1"># "mailto:ada"</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="language-names">
-<span id="language_names"></span><h2>language_names<a class="headerlink" aria-label="Link to this heading: language_names" href="#language-names" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.language_names" title="fairdm.contrib.contributors.profiles.language_names"><code class="xref py py-func docutils literal notranslate"><span class="pre">language_names()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(codes)</span></code> names each ISO 639-1 code in the active language.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">codes</span></code></p></td>
-<td><p>An iterable of <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>None, required</p></td>
-<td><p>Language codes</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>It returns a <code class="docutils literal notranslate"><span class="pre">list</span></code> with one name per code, in the order given. A code Django does not know is kept as written, and <code class="docutils literal notranslate"><span class="pre">None</span></code> gives an empty list. <code class="docutils literal notranslate"><span class="pre">Contributor.get_language_names()</span></code> uses it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">language_names</span>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.language_names" title="fairdm.contrib.contributors.profiles.language_names"><code class="xref py py-func docutils literal notranslate"><span class="pre">language_names()</span></code></a><a class="headerlink" aria-label="Link to this heading: language_names()" href="#language-names" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">language_names(codes)</span></code></p></li>
+<li><p><strong>What it does</strong>: Names each ISO 639-1 code in the active language. <code class="docutils literal notranslate"><span class="pre">Contributor.get_language_names()</span></code> uses it.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">codes</span></code>, an iterable of <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>: language codes.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> with one name per code, in the order given. A code Django does not know is kept as written, and <code class="docutils literal notranslate"><span class="pre">None</span></code> gives an empty list.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">language_names</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">language_names</span>
 
-<span class="n">language_names</span><span class="p">([</span><span class="s2">"en"</span><span class="p">,</span> <span class="s2">"de"</span><span class="p">,</span> <span class="s2">"xx"</span><span class="p">])</span>  <span class="c1"># ["English", "German", "xx"]</span>
+    <span class="k">return</span> <span class="n">language_names</span><span class="p">([</span><span class="s2">"en"</span><span class="p">,</span> <span class="s2">"de"</span><span class="p">,</span> <span class="s2">"xx"</span><span class="p">])</span>  <span class="c1"># ["English", "German", "xx"]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="ranked-shares">
-<span id="ranked_shares"></span><h2>ranked_shares<a class="headerlink" aria-label="Link to this heading: ranked_shares" href="#ranked-shares" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.ranked_shares" title="fairdm.contrib.contributors.profiles.ranked_shares"><code class="xref py py-func docutils literal notranslate"><span class="pre">ranked_shares()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(counts)</span></code> ranks counts, largest first, each with its share of the largest.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">counts</span></code></p></td>
-<td><p>A mapping of <code class="docutils literal notranslate"><span class="pre">str</span></code> to <code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>None, required</p></td>
-<td><p>A count for each label</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>It returns a <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">{&quot;label&quot;,</span> <span class="pre">&quot;count&quot;,</span> <span class="pre">&quot;percent&quot;}</span></code> entries in which the largest count is 100. An empty mapping gives an empty list. Pair it with <code class="docutils literal notranslate"><span class="pre">Contributor.get_role_counts()</span></code> to draw the roles a person holds.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">ranked_shares</span>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.ranked_shares" title="fairdm.contrib.contributors.profiles.ranked_shares"><code class="xref py py-func docutils literal notranslate"><span class="pre">ranked_shares()</span></code></a><a class="headerlink" aria-label="Link to this heading: ranked_shares()" href="#ranked-shares" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ranked_shares(counts)</span></code></p></li>
+<li><p><strong>What it does</strong>: Ranks counts, largest first, each with its share of the largest. Pair it with <code class="docutils literal notranslate"><span class="pre">Contributor.get_role_counts()</span></code> to draw the roles a person holds.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">counts</span></code>, a mapping of <code class="docutils literal notranslate"><span class="pre">str</span></code> to <code class="docutils literal notranslate"><span class="pre">int</span></code>, required: a count for each label.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">{&quot;label&quot;,</span> <span class="pre">&quot;count&quot;,</span> <span class="pre">&quot;percent&quot;}</span></code> entries in which the largest count is 100. An empty mapping gives an empty list.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ranked_shares</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">ranked_shares</span>
 
-<span class="n">ranked_shares</span><span class="p">({</span><span class="s2">"Collector"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"Preparer"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
-<span class="c1"># [{"label": "Collector", "count": 4, "percent": 100},</span>
-<span class="c1">#  {"label": "Preparer", "count": 2, "percent": 50}]</span>
+    <span class="k">return</span> <span class="n">ranked_shares</span><span class="p">({</span><span class="s2">"Collector"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"Preparer"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="c1"># [{"label": "Collector", "count": 4, "percent": 100},</span>
+    <span class="c1">#  {"label": "Preparer", "count": 2, "percent": 50}]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="fill-slots">
-<span id="fill_slots"></span><h2>fill_slots<a class="headerlink" aria-label="Link to this heading: fill_slots" href="#fill-slots" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.fill_slots" title="fairdm.contrib.contributors.profiles.fill_slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_slots()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(items,</span> <span class="pre">slots,</span> <span class="pre">reserve=False)</span></code> fits a list into a fixed number of places.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">items</span></code></p></td>
-<td><p>A sequence</p></td>
-<td><p>None, required</p></td>
-<td><p>Everything there is to show, in order</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slots</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>None, required</p></td>
-<td><p>How many places there are</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reserve</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p>Keeps the last place for a “+n more” entry when the items do not all fit, so the list never takes more than <code class="docutils literal notranslate"><span class="pre">slots</span></code> places</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>It returns a <code class="docutils literal notranslate"><span class="pre">dict</span></code> with <code class="docutils literal notranslate"><span class="pre">shown</span></code> (the items that fit), <code class="docutils literal notranslate"><span class="pre">more</span></code> (how many do not) and <code class="docutils literal notranslate"><span class="pre">total</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_slots</span>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.fill_slots" title="fairdm.contrib.contributors.profiles.fill_slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_slots()</span></code></a><a class="headerlink" aria-label="Link to this heading: fill_slots()" href="#fill-slots" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fill_slots(items,</span> <span class="pre">slots,</span> <span class="pre">reserve=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">reserve</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Fits a list into a fixed number of places.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">items</span></code>, a sequence, required: everything there is to show, in order. <code class="docutils literal notranslate"><span class="pre">slots</span></code>, an <code class="docutils literal notranslate"><span class="pre">int</span></code>, required: how many places there are. <code class="docutils literal notranslate"><span class="pre">reserve</span></code>, a <code class="docutils literal notranslate"><span class="pre">bool</span></code>: keeps the last place for a “+n more” entry when the items do not all fit, so the list never takes more than <code class="docutils literal notranslate"><span class="pre">slots</span></code> places.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code> with <code class="docutils literal notranslate"><span class="pre">shown</span></code> (the items that fit), <code class="docutils literal notranslate"><span class="pre">more</span></code> (how many do not) and <code class="docutils literal notranslate"><span class="pre">total</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fill_slots</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_slots</span>
 
-<span class="n">fill_slots</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)),</span> <span class="mi">10</span><span class="p">,</span> <span class="n">reserve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1"># {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8], "more": 3, "total": 12}</span>
-<span class="n">fill_slots</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)),</span> <span class="mi">10</span><span class="p">)</span>
-<span class="c1"># {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "more": 2, "total": 12}</span>
+    <span class="n">reserved</span> <span class="o">=</span> <span class="n">fill_slots</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)),</span> <span class="mi">10</span><span class="p">,</span> <span class="n">reserve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8], "more": 3, "total": 12}</span>
+    <span class="n">plain</span> <span class="o">=</span> <span class="n">fill_slots</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)),</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="c1"># {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "more": 2, "total": 12}</span>
+    <span class="k">return</span> <span class="n">reserved</span><span class="p">,</span> <span class="n">plain</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="active-then-recent">
-<span id="active_then_recent"></span><h2>active_then_recent<a class="headerlink" aria-label="Link to this heading: active_then_recent" href="#active-then-recent" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.active_then_recent" title="fairdm.contrib.contributors.profiles.active_then_recent"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_then_recent()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(items,</span> <span class="pre">modified,</span> <span class="pre">active=None)</span></code> orders items with the active ones first, each group most recently updated first.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">items</span></code></p></td>
-<td><p>An iterable</p></td>
-<td><p>None, required</p></td>
-<td><p>The items to order</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modified</span></code></p></td>
-<td><p>A callable</p></td>
-<td><p>None, required</p></td>
-<td><p>Takes one item and returns when it was last updated</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">active</span></code></p></td>
-<td><p>A callable or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Takes one item and says whether it is active. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the items have no such state, and only the date orders them</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>It returns a <code class="docutils literal notranslate"><span class="pre">list</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">active_then_recent</span>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.active_then_recent" title="fairdm.contrib.contributors.profiles.active_then_recent"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_then_recent()</span></code></a><a class="headerlink" aria-label="Link to this heading: active_then_recent()" href="#active-then-recent" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">active_then_recent(items,</span> <span class="pre">modified,</span> <span class="pre">active=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">active</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Orders items with the active ones first, each group most recently updated first.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">items</span></code>, an iterable, required: the items to order. <code class="docutils literal notranslate"><span class="pre">modified</span></code>, a callable, required: takes one item and returns when it was last updated. <code class="docutils literal notranslate"><span class="pre">active</span></code>, a callable or <code class="docutils literal notranslate"><span class="pre">None</span></code>: takes one item and says whether it is active. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the items have no such state, and only the date orders them.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">active_then_recent</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">active_then_recent</span>
 
-<span class="n">loans</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-12"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-13"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-14"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-<span class="p">]</span>
-<span class="p">[</span><span class="n">loan</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="k">for</span> <span class="n">loan</span> <span class="ow">in</span> <span class="n">active_then_recent</span><span class="p">(</span>
-    <span class="n">loans</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">loan</span><span class="p">:</span> <span class="n">loan</span><span class="p">[</span><span class="s2">"returned"</span><span class="p">],</span> <span class="k">lambda</span> <span class="n">loan</span><span class="p">:</span> <span class="n">loan</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span>
-<span class="p">)]</span>
-<span class="c1"># ["C-14", "C-12", "C-13"]</span>
+    <span class="n">loans</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-12"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-13"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-14"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">]</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="n">active_then_recent</span><span class="p">(</span>
+        <span class="n">loans</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">loan</span><span class="p">:</span> <span class="n">loan</span><span class="p">[</span><span class="s2">"returned"</span><span class="p">],</span> <span class="k">lambda</span> <span class="n">loan</span><span class="p">:</span> <span class="n">loan</span><span class="p">[</span><span class="s2">"open"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">loan</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="k">for</span> <span class="n">loan</span> <span class="ow">in</span> <span class="n">ordered</span><span class="p">]</span>  <span class="c1"># ["C-14", "C-12", "C-13"]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="checklist">
-<h2>checklist<a class="headerlink" aria-label="Link to this heading: checklist" href="#checklist" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.checklist" title="fairdm.contrib.contributors.profiles.checklist"><code class="xref py py-func docutils literal notranslate"><span class="pre">checklist()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(items)</span></code> sums up a checklist.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>What it accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">items</span></code></p></td>
-<td><p>A sequence of mappings</p></td>
-<td><p>None, required</p></td>
-<td><p>Items that each carry a <code class="docutils literal notranslate"><span class="pre">done</span></code> flag</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>It returns a <code class="docutils literal notranslate"><span class="pre">dict</span></code> with <code class="docutils literal notranslate"><span class="pre">items</span></code>, <code class="docutils literal notranslate"><span class="pre">done</span></code> (how many are done), <code class="docutils literal notranslate"><span class="pre">total</span></code> and <code class="docutils literal notranslate"><span class="pre">ready</span></code> (whether all of them are). An empty list is ready.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">checklist</span>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.checklist" title="fairdm.contrib.contributors.profiles.checklist"><code class="xref py py-func docutils literal notranslate"><span class="pre">checklist()</span></code></a><a class="headerlink" aria-label="Link to this heading: checklist()" href="#checklist" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">checklist(items)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sums up a checklist.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">items</span></code>, a sequence of mappings, required: items that each carry a <code class="docutils literal notranslate"><span class="pre">done</span></code> flag.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code> with <code class="docutils literal notranslate"><span class="pre">items</span></code>, <code class="docutils literal notranslate"><span class="pre">done</span></code> (how many are done), <code class="docutils literal notranslate"><span class="pre">total</span></code> and <code class="docutils literal notranslate"><span class="pre">ready</span></code> (whether all of them are). An empty list is ready.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">checklist</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">checklist</span>
 
-<span class="n">checklist</span><span class="p">([{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Photo"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Biography"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}])</span>
-<span class="c1"># {"items": [...], "done": 1, "total": 2, "ready": False}</span>
+    <span class="k">return</span> <span class="n">checklist</span><span class="p">(</span>
+        <span class="p">[{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Photo"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Biography"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}]</span>
+    <span class="p">)</span>
+    <span class="c1"># {"items": [...], "done": 1, "total": 2, "ready": False}</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 </section>
 
@@ -634,12 +584,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#link-host">link_host</a></li>
-<li><a class="daisy-toc-link reference internal" href="#language-names">language_names</a></li>
-<li><a class="daisy-toc-link reference internal" href="#ranked-shares">ranked_shares</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fill-slots">fill_slots</a></li>
-<li><a class="daisy-toc-link reference internal" href="#active-then-recent">active_then_recent</a></li>
-<li><a class="daisy-toc-link reference internal" href="#checklist">checklist</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#link-host"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_host()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#language-names"><code class="xref py py-func docutils literal notranslate"><span class="pre">language_names()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#ranked-shares"><code class="xref py py-func docutils literal notranslate"><span class="pre">ranked_shares()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fill-slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_slots()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#active-then-recent"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_then_recent()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#checklist"><code class="xref py py-func docutils literal notranslate"><span class="pre">checklist()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

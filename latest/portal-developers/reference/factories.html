@@ -251,8 +251,28 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#arguments-every-record-factory-takes">Arguments every record factory takes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#images">Images</a></li>
-<li><a class="daisy-toc-link reference internal" href="#core-records">Core records</a></li>
-<li><a class="daisy-toc-link reference internal" href="#contributors-and-credits">Contributors and credits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#core-records">Core records</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projectfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#samplefactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#measurementfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementFactory</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#contributors-and-credits">Contributors and credits</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#userfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributorfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#personfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributoridentifierfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifierFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationrequestfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationRequestFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributionfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributionFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileclaimfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileClaimFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvitationFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-every-contributor-factory-shares">What every contributor factory shares</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#metadata-and-relations">Metadata and relations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#faker-provider">Faker provider</a></li>
 </ul>
@@ -263,10 +283,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h1>Test factories<a class="headerlink" aria-label="Link to this heading: Test factories" href="#test-factories" title="Link to this heading">¶</a></h1>
 <p>FairDM ships factories that build valid projects, datasets, people and credits in one call, for tests and development data.</p>
 <p>The factories are <a class="reference external" href="https://factoryboy.readthedocs.io/">factory_boy</a> factories, so a portal’s tests do not have to build projects, datasets, people and credits by hand. The sections below give each factory with what it fills in and the arguments it takes. <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">Developing and testing</span></a> uses them in a test, and <a class="reference internal" href="../guides/developing-and-testing.html#metadata-when-asked"><span class="std std-ref">Metadata when asked</span></a> explains why metadata is opt-in.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetFactory</span><span class="p">,</span> <span class="n">PersonFactory</span><span class="p">,</span> <span class="n">ProjectFactory</span>
-</pre></div>
-</div>
-<p>Each factory is a <code class="docutils literal notranslate"><span class="pre">DjangoModelFactory</span></code>. It takes any field of its model as a keyword argument, and it has the usual factory_boy methods: <code class="docutils literal notranslate"><span class="pre">create()</span></code>, <code class="docutils literal notranslate"><span class="pre">build()</span></code>, <code class="docutils literal notranslate"><span class="pre">create_batch(n)</span></code> and <code class="docutils literal notranslate"><span class="pre">build_batch(n)</span></code>. Calling the class creates a record and saves it.</p>
+<p>Every factory on this page is imported from <code class="docutils literal notranslate"><span class="pre">fairdm.factories</span></code>. Each factory is a <code class="docutils literal notranslate"><span class="pre">DjangoModelFactory</span></code>. It takes any field of its model as a keyword argument, and it has the usual factory_boy methods: <code class="docutils literal notranslate"><span class="pre">create()</span></code>, <code class="docutils literal notranslate"><span class="pre">build()</span></code>, <code class="docutils literal notranslate"><span class="pre">create_batch(n)</span></code> and <code class="docutils literal notranslate"><span class="pre">build_batch(n)</span></code>. Calling the class creates a record and saves it.</p>
 <section id="arguments-every-record-factory-takes">
 <h2>Arguments every record factory takes<a class="headerlink" aria-label="Link to this heading: Arguments every record factory takes" href="#arguments-every-record-factory-takes" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ProjectFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">DatasetFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> take these opt-in arguments. Nothing is created unless you pass one.</p>
@@ -298,7 +315,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <ul class="simple">
-<li><p>Without <code class="docutils literal notranslate"><span class="pre">descriptions__types</span></code> or <code class="docutils literal notranslate"><span class="pre">dates__types</span></code>, the types are taken in order from the record kind’s collection, so <code class="docutils literal notranslate"><span class="pre">descriptions=2</span></code> on a project creates an abstract and an introduction. The vocabularies must be loaded, as the test suite does once per session with <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code>. A portal’s tests load them in a <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>, as the <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">developing and testing guide</span></a> shows.</p></li>
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">descriptions__types</span></code> or <code class="docutils literal notranslate"><span class="pre">dates__types</span></code>, the types are taken in order from the record kind’s collection, so <code class="docutils literal notranslate"><span class="pre">descriptions=2</span></code> on a project creates an abstract and an introduction. The vocabularies must be loaded, as the test suite does once per session with <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code>. A portal’s tests load them in the <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code> that the <a class="reference internal" href="../guides/developing-and-testing.html#tests"><span class="std std-ref">developing and testing guide</span></a> writes.</p></li>
 <li><p>A value that is not an <code class="docutils literal notranslate"><span class="pre">int</span></code> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></li>
 <li><p>A type that is not in the record kind’s collection raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> listing the valid types.</p></li>
 <li><p>More descriptions or dates than there are types raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">descriptions__types</span></code> or <code class="docutils literal notranslate"><span class="pre">dates__types</span></code> with at least that many.</p></li>
@@ -334,12 +351,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>A type’s address is its vocabulary’s address, a slash and the identifier, as in <code class="docutils literal notranslate"><span class="pre">f&quot;{DESCRIPTION_TYPES}/introduction&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">ProjectDescription.get_type_concepts()</span></code> and the same method on the other description and date models give the concepts in code. Every factory that makes a row with a <code class="docutils literal notranslate"><span class="pre">type</span></code>, and <code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> for <code class="docutils literal notranslate"><span class="pre">status</span></code>, takes the concept’s address as well as the concept.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABSTRACT</span><span class="p">,</span> <span class="n">DESCRIPTION_TYPES</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectFactory</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleFactory</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleFactory</span>
 
-<span class="n">ProjectFactory</span><span class="p">(</span><span class="n">descriptions</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">descriptions__types</span><span class="o">=</span><span class="p">[</span><span class="n">ABSTRACT</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DESCRIPTION_TYPES</span><span class="si">}</span><span class="s2">/objectives"</span><span class="p">])</span>
-<span class="n">SedimentSampleFactory</span><span class="p">(</span><span class="n">dates</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># one date, of the first sample date type</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABSTRACT</span><span class="p">,</span> <span class="n">DESCRIPTION_TYPES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectFactory</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">described_records</span><span class="p">():</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="n">ProjectFactory</span><span class="p">(</span>
+        <span class="n">descriptions</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">descriptions__types</span><span class="o">=</span><span class="p">[</span><span class="n">ABSTRACT</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DESCRIPTION_TYPES</span><span class="si">}</span><span class="s2">/objectives"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="n">SedimentSampleFactory</span><span class="p">(</span><span class="n">dates</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># one date, of the first sample date type</span>
+    <span class="k">return</span> <span class="n">project</span><span class="p">,</span> <span class="n">sample</span>
+
+
 </pre></div>
 </div>
 </section>
@@ -364,42 +390,62 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonFactory</span><span class="p">,</span> <span class="n">ProjectFactory</span>
 
-<span class="n">ProjectFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">PersonFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 400 by 400 pixels</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">records_with_images</span><span class="p">():</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="n">ProjectFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">person</span> <span class="o">=</span> <span class="n">PersonFactory</span><span class="p">(</span><span class="n">with_image</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 400 by 400 pixels</span>
+    <span class="k">return</span> <span class="n">project</span><span class="p">,</span> <span class="n">person</span>
+
+
 </pre></div>
 </div>
 </section>
 <section id="core-records">
 <h2>Core records<a class="headerlink" aria-label="Link to this heading: Core records" href="#core-records" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Factory</p></th>
-<th class="head"><p>Model</p></th>
-<th class="head"><p>Fills in</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Project</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (a short sentence), <code class="docutils literal notranslate"><span class="pre">status</span></code> (a random project status), <code class="docutils literal notranslate"><span class="pre">funding</span></code> (one DataCite funding reference), <code class="docutils literal notranslate"><span class="pre">owner</span></code> (a new organization). <code class="docutils literal notranslate"><span class="pre">visibility</span></code> is the model’s default, which is private</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DatasetFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (a short sentence), <code class="docutils literal notranslate"><span class="pre">project</span></code> (a new project), <code class="docutils literal notranslate"><span class="pre">license</span></code> (the licence named by <code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code>, created if it does not exist). <code class="docutils literal notranslate"><span class="pre">visibility</span></code> is private</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Sample</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code> (<code class="docutils literal notranslate"><span class="pre">SAMPLE-</span></code> and four digits), <code class="docutils literal notranslate"><span class="pre">status</span></code> (<code class="docutils literal notranslate"><span class="pre">unknown</span></code>), <code class="docutils literal notranslate"><span class="pre">dataset</span></code> (a new dataset), <code class="docutils literal notranslate"><span class="pre">location</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code> (a new dataset)</p></td>
-</tr>
-</tbody>
-</table>
+<p>These factories build the four kinds of record. Each one called with no arguments builds a valid record and the records it belongs to:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetFactory</span><span class="p">,</span> <span class="n">ProjectFactory</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dataset_in_a_project</span><span class="p">():</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="n">ProjectFactory</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Lake Constance cores"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DatasetFactory</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Core LC-1"</span><span class="p">)</span>
+
+
+</pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> are abstract. <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. The <a class="reference internal" href="../guides/developing-and-testing.html#a-factory-for-each-type"><span class="std std-ref">developing and testing guide</span></a> writes one for each sediment type.</p>
-<p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> gives <code class="docutils literal notranslate"><span class="pre">sample</span></code> no default. Pass a concrete sample, or declare a <code class="docutils literal notranslate"><span class="pre">sample</span></code> in your subclass, as the sediment portal’s factories do:</p>
+<section id="projectfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectFactory" title="fairdm.factories.core.ProjectFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: ProjectFactory" href="#projectfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">name</span></code> (a short sentence), <code class="docutils literal notranslate"><span class="pre">status</span></code> (a random project status), <code class="docutils literal notranslate"><span class="pre">funding</span></code> (one DataCite funding reference), <code class="docutils literal notranslate"><span class="pre">owner</span></code> (a new organization). <code class="docutils literal notranslate"><span class="pre">visibility</span></code> is the model’s default, which is private.</p></li>
+<li><p><strong>Accepts</strong>: Any field of <code class="docutils literal notranslate"><span class="pre">Project</span></code>, and the arguments <a class="reference internal" href="#arguments-every-record-factory-takes">every record factory takes</a> and the <a class="reference internal" href="#images">image arguments</a>.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Project</span></code>.</p></li>
+</ul>
+</section>
+<section id="datasetfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetFactory" title="fairdm.factories.core.DatasetFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: DatasetFactory" href="#datasetfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">name</span></code> (a short sentence), <code class="docutils literal notranslate"><span class="pre">project</span></code> (a new project), <code class="docutils literal notranslate"><span class="pre">license</span></code> (the licence named by <code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code>, created if it does not exist). <code class="docutils literal notranslate"><span class="pre">visibility</span></code> is private.</p></li>
+<li><p><strong>Accepts</strong>: Any field of <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>, and the arguments every record factory takes and the image arguments.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>.</p></li>
+</ul>
+<p>The licence a dataset gets is the one named by the <code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code> setting, whose default is in <a class="reference internal" href="settings.html#fairdm-default-license"><span class="std std-ref">Settings</span></a>.</p>
+</section>
+<section id="samplefactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory" title="fairdm.factories.core.SampleFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: SampleFactory" href="#samplefactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code> (<code class="docutils literal notranslate"><span class="pre">SAMPLE-</span></code> and four digits), <code class="docutils literal notranslate"><span class="pre">status</span></code> (<code class="docutils literal notranslate"><span class="pre">unknown</span></code>), <code class="docutils literal notranslate"><span class="pre">dataset</span></code> (a new dataset), <code class="docutils literal notranslate"><span class="pre">location</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code>).</p></li>
+<li><p><strong>Accepts</strong>: Any field of the concrete sample type, and the arguments every record factory takes.</p></li>
+<li><p><strong>Returns</strong>: A saved sample of the subclass’s model.</p></li>
+</ul>
+</section>
+<section id="measurementfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory" title="fairdm.factories.core.MeasurementFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: MeasurementFactory" href="#measurementfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code> (a new dataset). <code class="docutils literal notranslate"><span class="pre">sample</span></code> has no default.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the concrete measurement type, and the arguments every record factory takes. Pass a concrete sample as <code class="docutils literal notranslate"><span class="pre">sample</span></code>, or declare a <code class="docutils literal notranslate"><span class="pre">sample</span></code> in your subclass.</p></li>
+<li><p><strong>Returns</strong>: A saved measurement of the subclass’s model.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> are abstract. <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> cannot be created directly, so you subclass the factory for each concrete type your portal defines. The framework ships no concrete sample or measurement factory. The <a class="reference internal" href="../guides/developing-and-testing.html#a-factory-for-each-type"><span class="std std-ref">developing and testing guide</span></a> writes one for each sediment type, and the sediment portal’s measurement factory declares its <code class="docutils literal notranslate"><span class="pre">sample</span></code>:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">sediments/factories.py</span><a class="headerlink" aria-label="Link to this code: sediments/factories.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
@@ -435,77 +481,116 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>The licence a dataset gets is the one named by the <code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code> setting, whose default is in <a class="reference internal" href="settings.html#fairdm-default-license"><span class="std std-ref">Settings</span></a>.</p>
+</section>
 </section>
 <section id="contributors-and-credits">
 <h2>Contributors and credits<a class="headerlink" aria-label="Link to this heading: Contributors and credits" href="#contributors-and-credits" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Factory</p></th>
-<th class="head"><p>Model</p></th>
-<th class="head"><p>Fills in</p></th>
-<th class="head"><p>Needs from you</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UserFactory</span></code></p></td>
-<td><p>The portal’s user model, <code class="docutils literal notranslate"><span class="pre">Person</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">email</span></code> (<code class="docutils literal notranslate"><span class="pre">user0&#64;example.com</span></code>, then <code class="docutils literal notranslate"><span class="pre">user1&#64;example.com</span></code>), <code class="docutils literal notranslate"><span class="pre">first_name</span></code> (<code class="docutils literal notranslate"><span class="pre">Test</span></code>), <code class="docutils literal notranslate"><span class="pre">last_name</span></code> (<code class="docutils literal notranslate"><span class="pre">User</span></code>), <code class="docutils literal notranslate"><span class="pre">is_active</span></code> (<code class="docutils literal notranslate"><span class="pre">True</span></code>), <code class="docutils literal notranslate"><span class="pre">is_staff</span></code> and <code class="docutils literal notranslate"><span class="pre">is_superuser</span></code> (<code class="docutils literal notranslate"><span class="pre">False</span></code>), password <code class="docutils literal notranslate"><span class="pre">password123</span></code></p></td>
-<td><p>Nothing. Pass <code class="docutils literal notranslate"><span class="pre">password=&quot;...&quot;</span></code> to set another</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ContributorFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Contributor</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">Contributor</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">Contributor</span> <span class="pre">1</span></code>, and so on), <code class="docutils literal notranslate"><span class="pre">profile</span></code> (a paragraph of text)</p></td>
-<td><p>Nothing</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PersonFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">email</span></code> (<code class="docutils literal notranslate"><span class="pre">person0&#64;fakeuser.org</span></code>, and so on), <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code> (random names), <code class="docutils literal notranslate"><span class="pre">is_active</span></code> (<code class="docutils literal notranslate"><span class="pre">True</span></code>), an unusable password</p></td>
-<td><p>Nothing. Pass <code class="docutils literal notranslate"><span class="pre">password=&quot;...&quot;</span></code> for a person who can sign in</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OrganizationFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-<td><p>The fields of <code class="docutils literal notranslate"><span class="pre">ContributorFactory</span></code></p></td>
-<td><p>Nothing</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ContributorIdentifierFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">type</span></code> (<code class="docutils literal notranslate"><span class="pre">ORCID</span></code>), <code class="docutils literal notranslate"><span class="pre">value</span></code> (a unique sequence)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">related</span></code>, the contributor that holds it</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AffiliationFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Affiliation</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">person</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">organization</span></code> (a new organization), <code class="docutils literal notranslate"><span class="pre">type</span></code> (the plain member level), <code class="docutils literal notranslate"><span class="pre">start_date</span></code> (<code class="docutils literal notranslate"><span class="pre">2020</span></code>), no end date</p></td>
-<td><p>Nothing</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OrganizationRequestFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">person</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">organization</span></code> (a new organization), <code class="docutils literal notranslate"><span class="pre">evidence</span></code> (an email address at the organization), <code class="docutils literal notranslate"><span class="pre">evidence_detail</span></code> (a numbered address), <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> (the organization’s managers), <code class="docutils literal notranslate"><span class="pre">status</span></code> (pending)</p></td>
-<td><p>Nothing</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ContributionFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Contribution</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">contributor</span></code> (a new person), the credited object (a new project)</p></td>
-<td><p>Nothing. Pass <code class="docutils literal notranslate"><span class="pre">content_object=&lt;record&gt;</span></code> to credit another record, and <code class="docutils literal notranslate"><span class="pre">level=</span></code> to give the person a level on it</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OnboardingFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Onboarding</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">person</span></code> (a new person). The record starts with no step done and nothing confirmed</p></td>
-<td><p>Nothing. Pass <code class="docutils literal notranslate"><span class="pre">person=</span></code> for a person you made</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProfileClaimFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">claimant</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">profile</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">profile_name</span></code> (the profile’s name), <code class="docutils literal notranslate"><span class="pre">evidence</span></code> (the same name), <code class="docutils literal notranslate"><span class="pre">status</span></code> (pending)</p></td>
-<td><p>Nothing</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">InvitationFactory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Invitation</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">email</span></code> (a numbered address), <code class="docutils literal notranslate"><span class="pre">invited_by</span></code> (a new person). The invitation is unanswered and not reviewed</p></td>
-<td><p>Nothing. Pass <code class="docutils literal notranslate"><span class="pre">answer=</span></code> for an answered one</p></td>
-</tr>
-</tbody>
-</table>
+<p>These factories build people, organizations and the records that tie them to each other and to the portal’s records. The example gives a new person the edit level on a dataset:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionFactory</span><span class="p">,</span> <span class="n">PersonFactory</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">editor_of</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+    <span class="n">person</span> <span class="o">=</span> <span class="n">PersonFactory</span><span class="p">(</span><span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">is_claimed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ContributionFactory</span><span class="p">(</span>
+        <span class="n">content_object</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">contributor</span><span class="o">=</span><span class="n">person</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">person</span>
+
+
+</pre></div>
 </div>
+<section id="userfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.UserFactory" title="fairdm.factories.contributors.UserFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: UserFactory" href="#userfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">email</span></code> (<code class="docutils literal notranslate"><span class="pre">user0&#64;example.com</span></code>, then <code class="docutils literal notranslate"><span class="pre">user1&#64;example.com</span></code>), <code class="docutils literal notranslate"><span class="pre">first_name</span></code> (<code class="docutils literal notranslate"><span class="pre">Test</span></code>), <code class="docutils literal notranslate"><span class="pre">last_name</span></code> (<code class="docutils literal notranslate"><span class="pre">User</span></code>), <code class="docutils literal notranslate"><span class="pre">is_active</span></code> (<code class="docutils literal notranslate"><span class="pre">True</span></code>), <code class="docutils literal notranslate"><span class="pre">is_staff</span></code> and <code class="docutils literal notranslate"><span class="pre">is_superuser</span></code> (<code class="docutils literal notranslate"><span class="pre">False</span></code>), password <code class="docutils literal notranslate"><span class="pre">password123</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required. Pass <code class="docutils literal notranslate"><span class="pre">password=&quot;...&quot;</span></code> to set another.</p></li>
+<li><p><strong>Returns</strong>: A saved user of the portal’s user model, <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+</ul>
+</section>
+<section id="contributorfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.ContributorFactory" title="fairdm.factories.contributors.ContributorFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: ContributorFactory" href="#contributorfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">Contributor</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">Contributor</span> <span class="pre">1</span></code>, and so on), <code class="docutils literal notranslate"><span class="pre">profile</span></code> (a paragraph of text).</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>.</p></li>
+</ul>
+</section>
+<section id="personfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.PersonFactory" title="fairdm.factories.contributors.PersonFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: PersonFactory" href="#personfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">email</span></code> (<code class="docutils literal notranslate"><span class="pre">person0&#64;fakeuser.org</span></code>, and so on), <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code> (random names), <code class="docutils literal notranslate"><span class="pre">is_active</span></code> (<code class="docutils literal notranslate"><span class="pre">True</span></code>), an unusable password.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required. Pass <code class="docutils literal notranslate"><span class="pre">password=&quot;...&quot;</span></code> for a person who can sign in.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+</ul>
+</section>
+<section id="organizationfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.OrganizationFactory" title="fairdm.factories.contributors.OrganizationFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationFactory" href="#organizationfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: The fields of <code class="docutils literal notranslate"><span class="pre">ContributorFactory</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+</ul>
+</section>
+<section id="contributoridentifierfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.ContributorIdentifierFactory" title="fairdm.factories.contributors.ContributorIdentifierFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifierFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: ContributorIdentifierFactory" href="#contributoridentifierfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">type</span></code> (<code class="docutils literal notranslate"><span class="pre">ORCID</span></code>), <code class="docutils literal notranslate"><span class="pre">value</span></code> (a unique sequence).</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">related</span></code>, the contributor that holds it, which you must pass.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code>.</p></li>
+</ul>
+</section>
+<section id="affiliationfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.AffiliationFactory" title="fairdm.factories.contributors.AffiliationFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: AffiliationFactory" href="#affiliationfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">person</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">organization</span></code> (a new organization), <code class="docutils literal notranslate"><span class="pre">type</span></code> (the plain member level), <code class="docutils literal notranslate"><span class="pre">start_date</span></code> (<code class="docutils literal notranslate"><span class="pre">2020</span></code>), no end date.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code>.</p></li>
+</ul>
+</section>
+<section id="organizationrequestfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.OrganizationRequestFactory" title="fairdm.factories.contributors.OrganizationRequestFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationRequestFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationRequestFactory" href="#organizationrequestfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">person</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">organization</span></code> (a new organization), <code class="docutils literal notranslate"><span class="pre">evidence</span></code> (an email address at the organization), <code class="docutils literal notranslate"><span class="pre">evidence_detail</span></code> (a numbered address), <code class="docutils literal notranslate"><span class="pre">goes_to</span></code> (the organization’s managers), <code class="docutils literal notranslate"><span class="pre">status</span></code> (pending).</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code>.</p></li>
+</ul>
+</section>
+<section id="contributionfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.ContributionFactory" title="fairdm.factories.contributors.ContributionFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributionFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: ContributionFactory" href="#contributionfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">contributor</span></code> (a new person), the credited object (a new project). No <code class="docutils literal notranslate"><span class="pre">level</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required. Pass <code class="docutils literal notranslate"><span class="pre">content_object=&lt;record&gt;</span></code> to credit another record, and <code class="docutils literal notranslate"><span class="pre">level=</span></code> to give the person a level on it.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Contribution</span></code>.</p></li>
+</ul>
+</section>
+<section id="onboardingfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.onboarding.html#fairdm.factories.onboarding.OnboardingFactory" title="fairdm.factories.onboarding.OnboardingFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: OnboardingFactory" href="#onboardingfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">person</span></code> (a new person). The record starts with no step done and nothing confirmed.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required. Pass <code class="docutils literal notranslate"><span class="pre">person=</span></code> for a person you made.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Onboarding</span></code>.</p></li>
+</ul>
+</section>
+<section id="profileclaimfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.onboarding.html#fairdm.factories.onboarding.ProfileClaimFactory" title="fairdm.factories.onboarding.ProfileClaimFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileClaimFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: ProfileClaimFactory" href="#profileclaimfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">claimant</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">profile</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">profile_name</span></code> (the profile’s name), <code class="docutils literal notranslate"><span class="pre">evidence</span></code> (a claim by name alone), <code class="docutils literal notranslate"><span class="pre">status</span></code> (pending).</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code>.</p></li>
+</ul>
+</section>
+<section id="invitationfactory">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.onboarding.html#fairdm.factories.onboarding.InvitationFactory" title="fairdm.factories.onboarding.InvitationFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvitationFactory</span></code></a><a class="headerlink" aria-label="Link to this heading: InvitationFactory" href="#invitationfactory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">profile</span></code> (a new person), <code class="docutils literal notranslate"><span class="pre">email</span></code> (a numbered address), <code class="docutils literal notranslate"><span class="pre">invited_by</span></code> (a new person). The invitation is unanswered and not reviewed.</p></li>
+<li><p><strong>Accepts</strong>: Any field of the model, none required. Pass <code class="docutils literal notranslate"><span class="pre">answer=</span></code> for an answered one.</p></li>
+<li><p><strong>Returns</strong>: A saved <code class="docutils literal notranslate"><span class="pre">Invitation</span></code>.</p></li>
+</ul>
+</section>
+<section id="what-every-contributor-factory-shares">
+<h3>What every contributor factory shares<a class="headerlink" aria-label="Link to this heading: What every contributor factory shares" href="#what-every-contributor-factory-shares" title="Link to this heading">¶</a></h3>
+<p>These facts hold across the contributor factories above.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Person</span></code> has no username. A person signs in by email.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">PersonFactory</span></code> builds a new person on each call because the email is a sequence. Passing an <code class="docutils literal notranslate"><span class="pre">email</span></code> that already exists returns that person instead of creating a second one.</p></li>
@@ -513,13 +598,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><code class="docutils literal notranslate"><span class="pre">ContributorIdentifierFactory</span></code> generates a unique <code class="docutils literal notranslate"><span class="pre">value</span></code> because an identifier’s value is unique across every record that carries one, not only across contributors.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ContributionFactory</span></code> sets no <code class="docutils literal notranslate"><span class="pre">level</span></code>. Pass one when a test depends on what the person may do. The levels are <code class="docutils literal notranslate"><span class="pre">ContributionLevel.VIEW</span></code>, <code class="docutils literal notranslate"><span class="pre">EDIT</span></code> and <code class="docutils literal notranslate"><span class="pre">MANAGE</span></code>.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionFactory</span><span class="p">,</span> <span class="n">PersonFactory</span>
-
-<span class="n">person</span> <span class="o">=</span> <span class="n">PersonFactory</span><span class="p">(</span><span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">is_claimed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">ContributionFactory</span><span class="p">(</span><span class="n">content_object</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">contributor</span><span class="o">=</span><span class="n">person</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
-</pre></div>
-</div>
+</section>
 </section>
 <section id="metadata-and-relations">
 <h2>Metadata and relations<a class="headerlink" aria-label="Link to this heading: Metadata and relations" href="#metadata-and-relations" title="Link to this heading">¶</a></h2>
@@ -534,91 +613,91 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectDescriptionFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectDescriptionFactory" title="fairdm.factories.core.ProjectDescriptionFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDescriptionFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ProjectDescription</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Abstract</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (text)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectDateFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectDateFactory" title="fairdm.factories.core.ProjectDateFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDateFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ProjectDate</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Start</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a year, a month or a day)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectIdentifierFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectIdentifierFactory" title="fairdm.factories.core.ProjectIdentifierFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectIdentifierFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ProjectIdentifier</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DOI</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a random DOI)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DatasetDescriptionFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetDescriptionFactory" title="fairdm.factories.core.DatasetDescriptionFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetDescriptionFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DatasetDescription</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Abstract</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (text)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DatasetDateFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetDateFactory" title="fairdm.factories.core.DatasetDateFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetDateFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DatasetDate</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Available</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a year, a month or a day)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DatasetIdentifierFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetIdentifierFactory" title="fairdm.factories.core.DatasetIdentifierFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetIdentifierFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DatasetIdentifier</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DOI</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a unique sequence)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SampleDescriptionFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleDescriptionFactory" title="fairdm.factories.core.SampleDescriptionFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleDescriptionFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SampleDescription</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SampleCollection</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (text)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SampleDateFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleDateFactory" title="fairdm.factories.core.SampleDateFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleDateFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SampleDate</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Created</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a year, a month or a day)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SampleIdentifierFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleIdentifierFactory" title="fairdm.factories.core.SampleIdentifierFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleIdentifierFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SampleIdentifier</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DOI</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a unique sequence)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SampleRelationFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleRelationFactory" title="fairdm.factories.core.SampleRelationFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleRelationFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">child_of</span></code></p></td>
 <td><p></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">target</span></code>, both concrete samples</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MeasurementDescriptionFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementDescriptionFactory" title="fairdm.factories.core.MeasurementDescriptionFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementDescriptionFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MeasurementDescription</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MeasurementConditions</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (text)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MeasurementDateFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementDateFactory" title="fairdm.factories.core.MeasurementDateFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementDateFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MeasurementDate</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Setup</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a year, a month or a day)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MeasurementIdentifierFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementIdentifierFactory" title="fairdm.factories.core.MeasurementIdentifierFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementIdentifierFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MeasurementIdentifier</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DOI</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">value</span></code> (a unique sequence)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">related</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LiteratureItemFactory</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.LiteratureItemFactory" title="fairdm.factories.core.LiteratureItemFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiteratureItemFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">literature.Item</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">article-journal</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">citation_key</span></code> (a unique sequence), <code class="docutils literal notranslate"><span class="pre">title</span></code>. Also takes <code class="docutils literal notranslate"><span class="pre">doi</span></code>, <code class="docutils literal notranslate"><span class="pre">year</span></code> (the issued year) and <code class="docutils literal notranslate"><span class="pre">authors</span></code> (<code class="docutils literal notranslate"><span class="pre">(family,</span> <span class="pre">given)</span></code> pairs), and no other field</p></td>
 <td><p>Nothing</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DatasetLiteratureRelationFactory</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetLiteratureRelationFactory" title="fairdm.factories.core.DatasetLiteratureRelationFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetLiteratureRelationFactory</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DatasetLiteratureRelation</span></code></p></td>
 <td><p></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code> (a new dataset), <code class="docutils literal notranslate"><span class="pre">literature_item</span></code> (a new item), <code class="docutils literal notranslate"><span class="pre">relationship_type</span></code> (<code class="docutils literal notranslate"><span class="pre">IsCitedBy</span></code>)</p></td>
@@ -629,8 +708,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleDescriptionFactory</span><span class="p">,</span> <span class="n">SampleRelationFactory</span>
 
-<span class="n">SampleDescriptionFactory</span><span class="p">(</span><span class="n">related</span><span class="o">=</span><span class="n">sample</span><span class="p">)</span>
-<span class="n">SampleRelationFactory</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">slice_</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">core</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">describe_and_relate</span><span class="p">(</span><span class="n">slice_</span><span class="p">,</span> <span class="n">core</span><span class="p">):</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="n">SampleDescriptionFactory</span><span class="p">(</span><span class="n">related</span><span class="o">=</span><span class="n">slice_</span><span class="p">)</span>
+    <span class="n">relation</span> <span class="o">=</span> <span class="n">SampleRelationFactory</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">slice_</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">core</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">description</span><span class="p">,</span> <span class="n">relation</span>
+
+
 </pre></div>
 </div>
 </section>
@@ -644,30 +728,36 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geo_point</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.FairDMProvider.geo_point" title="fairdm.factories.utils.FairDMProvider.geo_point"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geo_point()</span></code></a></p></td>
 <td><p>A random point as a WKT string, <code class="docutils literal notranslate"><span class="pre">POINT(&lt;latitude&gt;</span> <span class="pre">&lt;longitude&gt;)</span></code>. Keyword arguments go to Faker’s <code class="docutils literal notranslate"><span class="pre">latlng</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html_paragraphs</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.FairDMProvider.html_paragraphs" title="fairdm.factories.utils.FairDMProvider.html_paragraphs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">html_paragraphs()</span></code></a></p></td>
 <td><p>Paragraphs wrapped in <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> tags. <code class="docutils literal notranslate"><span class="pre">nb</span></code> is the number, or a function returning it</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multiline_text</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.FairDMProvider.multiline_text" title="fairdm.factories.utils.FairDMProvider.multiline_text"><code class="xref py py-meth docutils literal notranslate"><span class="pre">multiline_text()</span></code></a></p></td>
 <td><p>Paragraphs of plain text separated by blank lines. <code class="docutils literal notranslate"><span class="pre">nb</span></code> works as above</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">partial_date</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.FairDMProvider.partial_date" title="fairdm.factories.utils.FairDMProvider.partial_date"><code class="xref py py-meth docutils literal notranslate"><span class="pre">partial_date()</span></code></a></p></td>
 <td><p>A date written as a year, a year and month, or a full date, chosen at random</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random_instance</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.FairDMProvider.random_instance" title="fairdm.factories.utils.FairDMProvider.random_instance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">random_instance()</span></code></a></p></td>
 <td><p>A random existing record. Pass <code class="docutils literal notranslate"><span class="pre">model=</span></code> or <code class="docutils literal notranslate"><span class="pre">queryset=</span></code>, and it returns <code class="docutils literal notranslate"><span class="pre">None</span></code> if there are none</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.randint" title="fairdm.factories.utils.randint"><code class="xref py py-func docutils literal notranslate"><span class="pre">fairdm.factories.utils.randint(min_value,</span> <span class="pre">max_value)</span></code></a> returns a function that gives a random integer in the range, for use with <code class="docutils literal notranslate"><span class="pre">factory.LazyFunction</span></code>. This factory uses a generator and <code class="docutils literal notranslate"><span class="pre">randint</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">factory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleFactory</span>
 
-<span class="n">date_collected</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Faker</span><span class="p">(</span><span class="s2">"partial_date"</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.factories.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">randint</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RandomSedimentSampleFactory</span><span class="p">(</span><span class="n">SedimentSampleFactory</span><span class="p">):</span>
+    <span class="n">collected_on</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">Faker</span><span class="p">(</span><span class="s2">"partial_date"</span><span class="p">)</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">factory</span><span class="o">.</span><span class="n">LazyFunction</span><span class="p">(</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">fairdm.factories.utils.randint(min_value,</span> <span class="pre">max_value)</span></code> returns a function that gives a random integer in the range, for use with <code class="docutils literal notranslate"><span class="pre">factory.LazyFunction</span></code>.</p>
 </section>
 </section>
 
@@ -693,8 +783,28 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#arguments-every-record-factory-takes">Arguments every record factory takes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#images">Images</a></li>
-<li><a class="daisy-toc-link reference internal" href="#core-records">Core records</a></li>
-<li><a class="daisy-toc-link reference internal" href="#contributors-and-credits">Contributors and credits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#core-records">Core records</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projectfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#samplefactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#measurementfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementFactory</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#contributors-and-credits">Contributors and credits</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#userfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributorfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#personfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributoridentifierfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifierFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organizationrequestfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationRequestFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributionfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributionFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profileclaimfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileClaimFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationfactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvitationFactory</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-every-contributor-factory-shares">What every contributor factory shares</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#metadata-and-relations">Metadata and relations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#faker-provider">Faker provider</a></li>
 </ul>

@@ -2,18 +2,14 @@
 
 {py:class}`~fairdm.contrib.contributors.models.Affiliation` joins one person to one organization. Its type says how far the organization has verified the person and what the person may do there, and its dates say when.
 
-```python
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
-
-Affiliation.objects.create(
-    person=Person.objects.get(name="Ada Lovelace"),
-    organization=Organization.objects.get(name="GFZ Helmholtz Centre"),
-    type=Affiliation.MembershipType.MEMBER,
-    is_primary=True,
-)
-```
-
 The rows are what `Organization.members`, `Person.primary_organization` and the `manage_organization` permission read. Joining and leaving are done by the [affiliating service](affiliating.md), and the guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches when each state applies. `OrganizationMember` is another name for the same class.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def start(
+:end-before: def fields(
+```
 
 ## Fields
 
@@ -38,12 +34,11 @@ The rows are what `Organization.members`, `Person.primary_organization` and the 
 
 The model also carries `tracker`, a `FieldTracker` that records which fields changed since the row was loaded.
 
-```python
-from fairdm.contrib.contributors.models import Affiliation
-
-affiliation = Affiliation.objects.get(person__name="Ada Lovelace")
-affiliation.type  # 1
-affiliation.is_primary  # True
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def fields(
+:end-before: def membership_types(
 ```
 
 ## Membership types
@@ -57,50 +52,141 @@ affiliation.is_primary  # True
 | `ADMIN` | 2 | Admin | May keep the organization's record, as `is_managed_by()` says |
 | `OWNER` | 3 | Owner | Holds `manage_organization` |
 
-```python
-from fairdm.contrib.contributors.models import Affiliation
-
-Affiliation.objects.filter(type__gte=Affiliation.MembershipType.MEMBER)  # verified
-Affiliation.MembershipType.OWNER.label  # "Owner"
-```
-
 The rights each type confers are in [Organization](organization.md#management-of-an-organization).
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def membership_types(
+:end-before: def display_dates(
+```
 
 ## Members
 
-| Member | Returns | What it does |
-|---|---|---|
-| `start_display` | Property, `str` | The start as precisely as it was recorded, such as `2015`, or an empty string |
-| `end_display` | Property, `str` | The end in the same way, such as `May 2019`, or an empty string |
-| `clean()` | `None` | Refuses a second affiliation of the same person and organization with the message *person* is already a member of *organization*., keyed to `organization` |
-| `save()` | `None` | When `is_primary` is set, demotes the person's other primary affiliation and saves in one transaction |
-| `__str__()` | `str` | The person and the organization joined by ` - ` |
+The model has two date properties and three methods.
 
-```python
-from fairdm.contrib.contributors.models import Affiliation
+### `start_display`
 
-past = Affiliation.objects.get(person__name="Grace Hopper", end_date__isnull=False)
-past.start_display  # "2015"
-past.end_display  # "May 2019"
+- **Type**: A property, `str`.
+- **What it does**: Writes the start as precisely as it was recorded, such as `2015`.
+- **Returns**: The text, or an empty string.
+
+### `end_display`
+
+- **Type**: A property, `str`.
+- **What it does**: Writes the end in the same way, such as `May 2019`.
+- **Returns**: The text, or an empty string.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def display_dates(
+:end-before: def clean(
+```
+
+### `clean()`
+
+- **Signature**: `clean()`
+- **What it does**: Refuses a second affiliation of the same person and organization with the message *person* is already a member of *organization*., keyed to `organization`.
+- **Returns**: `None`.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def clean(
+:end-before: def save(
+```
+
+### `save()`
+
+- **Signature**: `save()`
+- **What it does**: When `is_primary` is set, demotes the person's other primary affiliation and saves in one transaction.
+- **Returns**: `None`.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def save(
+:end-before: def text(
+```
+
+### `__str__()`
+
+- **Signature**: `__str__()`
+- **What it does**: Joins the person and the organization with ` - `.
+- **Returns**: `str`.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def text(
+:end-before: def primary(
 ```
 
 ## Manager and queryset
 
 `Affiliation.objects` is an `AffiliationManager` built from {py:class}`~fairdm.contrib.contributors.managers.AffiliationQuerySet`, so every method is available on the manager and on any queryset.
 
-| Method | Returns | What it does |
-|---|---|---|
-| `primary()` | `Affiliation` or `None` | The affiliation marked primary. It returns one row, so it cannot be chained |
-| `current()` | Queryset | Affiliations with no `end_date` |
-| `past()` | Queryset | Affiliations with an `end_date` |
-| `owners()` | Queryset | Current affiliations of type `OWNER`. An ended owner affiliation confers no ownership |
-| `managers()` | Queryset | Current affiliations of type `OWNER` or `ADMIN`. A caller that asks who could vouch for a person leaves that person out |
+### `primary()`
 
-```python
-from fairdm.contrib.contributors.models import Affiliation, Organization
+- **Signature**: `primary()`
+- **What it does**: Finds the affiliation marked primary. It returns one row, so it cannot be chained.
+- **Returns**: An `Affiliation` or `None`.
 
-gfz = Organization.objects.get(name="GFZ Helmholtz Centre")
-gfz.affiliations.owners()
-gfz.affiliations.managers()
-Affiliation.objects.filter(person__name="Ada Lovelace").primary()
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def primary(
+:end-before: def current(
+```
+
+### `current()`
+
+- **Signature**: `current()`
+- **What it does**: Keeps the affiliations with no `end_date`.
+- **Returns**: A queryset.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def current(
+:end-before: def past(
+```
+
+### `past()`
+
+- **Signature**: `past()`
+- **What it does**: Keeps the affiliations with an `end_date`.
+- **Returns**: A queryset.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def past(
+:end-before: def owners(
+```
+
+### `owners()`
+
+- **Signature**: `owners()`
+- **What it does**: Keeps the current affiliations of type `OWNER`. An ended owner affiliation confers no ownership.
+- **Returns**: A queryset.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def owners(
+:end-before: def managers(
+```
+
+### `managers()`
+
+- **Signature**: `managers()`
+- **What it does**: Keeps the current affiliations of type `OWNER` or `ADMIN`. A caller that asks who could vouch for a person leaves that person out.
+- **Returns**: A queryset.
+
+```{literalinclude} ../example/reference/affiliation.py
+:language: python
+:caption: reference/affiliation.py
+:start-at: def managers(
 ```

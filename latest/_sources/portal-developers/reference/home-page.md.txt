@@ -2,7 +2,7 @@
 
 The landing page at `/` is a stack of sections, each in a template block of its own and fed by one method of the home view.
 
-The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`), whose places, panels and context are in [Dashboard page](../../framework/reference/dashboard-page.md). Everyone else gets the landing page (`fairdm/landing.html`), the page visitors see on [the home screen](../../users/home.md). The sections below give its sections, the template blocks that hold them and the view that feeds them. `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION` change the page, and [Settings](settings.md) lists them.
+The address `/` shows two pages. A signed-in user gets a dashboard (`fairdm/dashboard.html`), whose places, panels and context are in [Dashboard page](../../framework/reference/dashboard-page.md), and to which [an addon can add a panel](../../framework/guides/templates-and-components.md#placing-it-on-the-dashboard). Everyone else gets the landing page (`fairdm/landing.html`), the page visitors see on [the home screen](../../users/home.md). The sections below give its sections, the template blocks that hold them and the view that feeds them. `HOME_PAGE_CONFIG`, `PORTAL_DESCRIPTION` and `ACCOUNT_ALLOW_REGISTRATION` change the page, and [Settings](settings.md) lists them.
 
 The landing page is built from daisy-cotton-ext page blocks, whose stylesheet FairDM links for you. The view is `fairdm.views.generic.FairDMHomeView`, routed at `/` in `fairdm.conf.urls`.
 
@@ -52,11 +52,18 @@ The hero's words come from `HOME_PAGE_CONFIG`, and the about section's from `POR
 
 Every method that feeds a section returns only what a visitor who has not signed in may open. A private dataset, a public dataset inside a private project, and the samples and measurements of a dataset that is not published are never counted or named.
 
-## `FairDMHomeView`
+## {py:class}`~fairdm.views.generic.FairDMHomeView`
 
-`FairDMHomeView` is the view at `/`. Its attributes set how much each section shows, and its methods build what the sections draw.
+`FairDMHomeView` is the view at `/`. Its attributes set how much each section shows, and its methods build what the sections draw. A portal subclasses it and routes its own view at `/` ahead of FairDM's addresses:
+
+```{literalinclude} ../example/config/urls.py
+:language: python
+:caption: config/urls.py
+```
 
 ### Attributes
+
+Each attribute is a class attribute, so a subclass changes it by setting it again.
 
 | Attribute | Default | What it limits |
 |---|---|---|
@@ -75,26 +82,71 @@ Every method that feeds a section returns only what a visitor who has not signed
 
 ### Methods
 
-| Method | Returns | Feeds |
-|---|---|---|
-| `get_landing_context(context)` | The context with every entry below added. | The landing template. |
-| `get_portal_name()` | The name saved in the portal identity, else `SITE_NAME`. | `hero` and `about` |
-| `get_hero()` | A dictionary of `eyebrow`, `title`, `lead` (with `{site_name}` filled in, empty where the setting is `False`), `image` (an address, or empty) and `logo`. | `hero` |
-| `get_about()` | A dictionary of `name`, `description` (the saved one, else `PORTAL_DESCRIPTION`), `keywords`, `authority` and `authority_url`. | `about` |
-| `get_counts()` | A list of dictionaries with `title`, `icon` and `value` for public datasets, samples, measurements, people and organizations, leaving out any that is zero. | `portal_counts` |
-| `get_latest_datasets()` | At most `latest_limit` public datasets, most recently modified first, loaded with `with_list_data()`. | `latest_datasets` |
-| `get_latest_projects()` | At most `latest_limit` public projects, most recently added first, loaded with `with_list_data()` and `with_contributors()`. | `latest_projects` |
-| `get_record_types(base, models)` | A dictionary of `shown` (at most `record_type_limit` types, each with `name`, `description`, `count` and `url`, most public records first) and `more`. `base` is `Sample` or `Measurement`. | `sample_types`, `measurement_types` |
-| `get_people()` | At most `people_limit` people, credited on the most records first. | `people` |
-| `get_organizations()` | At most `organization_limit` organizations, credited on the most records first. | `organizations` |
+Each method below builds one or more context entries of the landing page. A subclass overrides a method to change what its section draws, and calls `super()` to start from FairDM's result.
 
-The view also adds `people_count` (the number of people the portal lists) and `allow_registration` (the `ACCOUNT_ALLOW_REGISTRATION` setting).
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_landing_context`
 
-The view is routed at `/` ahead of FairDM's addresses:
+- **Signature**: `get_landing_context(context)`
+- **What it does**: Adds every entry the methods below build, and two more: `people_count` (the number of people the portal lists) and `allow_registration` (the `ACCOUNT_ALLOW_REGISTRATION` setting). Feeds the landing template.
+- **Accepts**: The template context.
+- **Returns**: The context with every entry added.
 
-```{literalinclude} ../example/config/urls.py
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_portal_name`
+
+- **Signature**: `get_portal_name()`
+- **What it does**: Feeds `hero` and `about`.
+- **Returns**: The name saved in the portal identity, else `SITE_NAME`.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_hero`
+
+- **Signature**: `get_hero()`
+- **What it does**: Feeds `hero`.
+- **Returns**: A dictionary of `eyebrow`, `title`, `lead` (with `{site_name}` filled in, empty where the setting is `False`), `image` (an address, or empty) and `logo`.
+
+```{literalinclude} ../example/reference/home_page.py
 :language: python
-:caption: config/urls.py
+:caption: reference/home_page.py
 ```
 
-A signed-in person's dashboard has places and panels of its own, to which [an addon can add a panel](../../framework/guides/templates-and-components.md#placing-it-on-the-dashboard).
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_about`
+
+- **Signature**: `get_about()`
+- **What it does**: Feeds `about`.
+- **Returns**: A dictionary of `name`, `description` (the saved one, else `PORTAL_DESCRIPTION`), `keywords`, `authority` and `authority_url`.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_counts`
+
+- **Signature**: `get_counts()`
+- **What it does**: Feeds `portal_counts`.
+- **Returns**: A list of dictionaries with `title`, `icon` and `value` for public datasets, samples, measurements, people and organizations, leaving out any that is zero.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_latest_datasets`
+
+- **Signature**: `get_latest_datasets()`
+- **What it does**: Feeds `latest_datasets`. The example's `HomeView` above narrows it to published datasets.
+- **Returns**: At most `latest_limit` public datasets, most recently modified first, loaded with `with_list_data()`.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_latest_projects`
+
+- **Signature**: `get_latest_projects()`
+- **What it does**: Feeds `latest_projects`.
+- **Returns**: At most `latest_limit` public projects, most recently added first, loaded with `with_list_data()` and `with_contributors()`.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_record_types`
+
+- **Signature**: `get_record_types(base, models)`
+- **What it does**: Feeds `sample_types` and `measurement_types`.
+- **Accepts**: `base` is `Sample` or `Measurement`, and `models` the registered types of it.
+- **Returns**: A dictionary of `shown` (at most `record_type_limit` types, each with `name`, `description`, `count` and `url`, most public records first) and `more`.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_people`
+
+- **Signature**: `get_people()`
+- **What it does**: Feeds `people`.
+- **Returns**: At most `people_limit` people, credited on the most records first.
+
+#### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_organizations`
+
+- **Signature**: `get_organizations()`
+- **What it does**: Feeds `organizations`.
+- **Returns**: At most `organization_limit` organizations, credited on the most records first.

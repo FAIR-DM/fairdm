@@ -402,8 +402,20 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#members">Members</a></li>
-<li><a class="daisy-toc-link reference internal" href="#syncing">Syncing</a></li>
+<li><a class="daisy-toc-link reference internal" href="#members">Members</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#resolver-url"><code class="docutils literal notranslate"><span class="pre">resolver_url</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-root-url"><code class="docutils literal notranslate"><span class="pre">get_root_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-absolute-url"><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#syncing">Syncing</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#sync-contributor-identifier"><code class="docutils literal notranslate"><span class="pre">sync_contributor_identifier</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#refresh-all-contributors"><code class="docutils literal notranslate"><span class="pre">refresh_all_contributors</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#apply-orcid-record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_orcid_record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#apply-ror-record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_ror_record()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
@@ -411,15 +423,6 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="contributoridentifier">
 <h1>ContributorIdentifier<a class="headerlink" aria-label="Link to this heading: ContributorIdentifier" href="#contributoridentifier" title="Link to this heading">¶</a></h1>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.ContributorIdentifier" title="fairdm.contrib.contributors.models.ContributorIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a> is an external identifier of a contributor, such as a person’s ORCID iD or an organization’s ROR ID. Saving one queues a fetch of the contributor’s record from the registry that issued it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span><span class="p">,</span> <span class="n">Person</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
-
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">related</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span> <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0097"</span>
-<span class="p">)</span>
-</pre></div>
-</div>
 <p>The class extends <code class="docutils literal notranslate"><span class="pre">AbstractIdentifier</span></code>, the base of every identifier model in FairDM, so <code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">get_root_url()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code> come from there. A contributor reads its identifiers as <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>. How a person claims a profile with an ORCID iD is taught in the guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a>, and the lookups themselves are in <a class="reference internal" href="orcid-and-ror-lookups.html"><span class="std std-doc">ORCID and ROR lookups</span></a>.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
@@ -485,44 +488,73 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>A contributor holds at most one identifier of each type. The constraint <code class="docutils literal notranslate"><span class="pre">contributoridentifier_unique_type</span></code> enforces it on <code class="docutils literal notranslate"><span class="pre">related</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/contributor_identifier.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor_identifier.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_orcid</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Give a person an ORCID iD, which queues a fetch of the record."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
 
-<span class="n">orcid</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0097"</span><span class="p">)</span>
-<span class="n">orcid</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">()</span>  <span class="c1"># "https://orcid.org/0000-0002-1825-0097"</span>
+    <span class="k">return</span> <span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">related</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span> <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0097"</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="members">
 <h2>Members<a class="headerlink" aria-label="Link to this heading: Members" href="#members" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolver_url</span></code></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The address the identifier resolves to. The same as <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_root_url()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The resolver’s base address for the type, from <code class="docutils literal notranslate"><span class="pre">IdentifierLookup</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.choices</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The root and the value joined, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a type with no resolver</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Refuses a second identifier of the same type on the contributor, and a value already used by any identifier model</p></td>
-</tr>
-</tbody>
-</table>
+<p>The members below turn an identifier into an address and check it.</p>
+<section id="resolver-url">
+<span id="resolver_url"></span><h3><code class="docutils literal notranslate"><span class="pre">resolver_url</span></code><a class="headerlink" aria-label="Link to this heading: resolver_url" href="#resolver-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">resolver_url</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Gives the address the identifier resolves to. It is the same as <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-root-url">
+<span id="get_root_url"></span><h3><code class="docutils literal notranslate"><span class="pre">get_root_url()</span></code><a class="headerlink" aria-label="Link to this heading: get_root_url()" href="#get-root-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_root_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the resolver’s base address for the type, from <code class="docutils literal notranslate"><span class="pre">IdentifierLookup</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.choices</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-absolute-url">
+<span id="get_absolute_url"></span><h3><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code><a class="headerlink" aria-label="Link to this heading: get_absolute_url()" href="#get-absolute-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Joins the root and the value, or gives <code class="docutils literal notranslate"><span class="pre">None</span></code> for a type with no resolver.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/contributor_identifier.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor_identifier.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resolver_address</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Ask an identifier for the address it resolves to."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
+
+    <span class="n">orcid</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0097"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">orcid</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">()</span>  <span class="c1"># "https://orcid.org/0000-0002-1825-0097"</span>
+
+
+</pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">clean()</span></code> raises these errors, each keyed to its field.</p>
+</div>
+</section>
+<section id="clean">
+<h3><code class="docutils literal notranslate"><span class="pre">clean()</span></code><a class="headerlink" aria-label="Link to this heading: clean()" href="#clean" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses a second identifier of the same type on the contributor, and a value already used by any identifier model.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> keyed to the field, with the messages below.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -539,66 +571,96 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/contributor_identifier.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor_identifier.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">second_of_a_type</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Try to give a person a second identifier of one type."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span><span class="p">,</span> <span class="n">Person</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">second</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="p">(</span><span class="n">related</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span> <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0098"</span><span class="p">)</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">second</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
-<span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-    <span class="n">error</span><span class="o">.</span><span class="n">message_dict</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span>  <span class="c1"># ["This contributor already has an identifier of type ..."]</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="p">(</span>
+        <span class="n">related</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span> <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0098"</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">second</span><span class="o">.</span><span class="n">clean</span><span class="p">()</span>
+    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">error</span><span class="o">.</span><span class="n">message_dict</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span>
+        <span class="c1"># ["This contributor already has an identifier of type ..."]</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="syncing">
 <h2>Syncing<a class="headerlink" aria-label="Link to this heading: Syncing" href="#syncing" title="Link to this heading">¶</a></h2>
 <p>Creating an identifier, or changing its <code class="docutils literal notranslate"><span class="pre">value</span></code> or <code class="docutils literal notranslate"><span class="pre">type</span></code>, queues <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.tasks.html#fairdm.contrib.contributors.tasks.sync_contributor_identifier" title="fairdm.contrib.contributors.tasks.sync_contributor_identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">sync_contributor_identifier()</span></code></a> once the transaction commits. The hook is <code class="docutils literal notranslate"><span class="pre">dispatch_sync_task()</span></code>, which logs a warning and queues nothing when the task cannot be dispatched. The task reads the registry that matches the type, ORCID or ROR, and ignores any other.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Task</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sync_contributor_identifier</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identifier_pk</span></code></p></td>
-<td><p>Fetches the record, applies it to the contributor and records the outcome with <code class="docutils literal notranslate"><span class="pre">record_fetch()</span></code> or <code class="docutils literal notranslate"><span class="pre">record_failed_fetch()</span></code>. It returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success and <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise. A failed request is retried up to three times with a growing delay, a 429 with <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> after the wait it asks for, and the task is limited to ten a minute</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refresh_all_contributors</span></code></p></td>
-<td><p></p></td>
-<td><p>Queues a sync for up to 100 ORCID and ROR identifiers whose contributor was never synced or was last synced more than seven days ago, and returns how many it queued</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The weekly task named “Refresh profiles from ORCID and ROR” runs <code class="docutils literal notranslate"><span class="pre">refresh_all_contributors</span></code> on Mondays at 03:00 in the portal’s time zone. It is created when the database is migrated, and a portal that changes, renames or disables it keeps its choice. Run a sync without a worker as the how-to on <a class="reference internal" href="../how-to/sync-a-profile-from-orcid-or-ror-without-celery.html"><span class="std std-doc">syncing a profile without Celery</span></a> shows.</p>
-<p>A fetched record changes the contributor through two functions in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.tasks</span></code>. Neither saves.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.tasks.html#fairdm.contrib.contributors.tasks.apply_orcid_record" title="fairdm.contrib.contributors.tasks.apply_orcid_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_orcid_record()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">person)</span></code></p></td>
-<td><p>Fills a blank <code class="docutils literal notranslate"><span class="pre">name</span></code>, and the first and last names, from the ORCID record</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.tasks.html#fairdm.contrib.contributors.tasks.apply_ror_record" title="fairdm.contrib.contributors.tasks.apply_ror_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_ror_record()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">organization)</span></code></p></td>
-<td><p>Sets the city, country and location from the ROR record’s first place, and fills a blank name</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The task reads the contributor again under a row lock and saves nothing when the identifier is gone or the person’s name is <a class="reference internal" href="withheld-profile.html"><span class="std std-doc">withheld</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">refresh_all_contributors</span>
+<section id="sync-contributor-identifier">
+<span id="sync_contributor_identifier"></span><h3><code class="docutils literal notranslate"><span class="pre">sync_contributor_identifier</span></code><a class="headerlink" aria-label="Link to this heading: sync_contributor_identifier" href="#sync-contributor-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">sync_contributor_identifier(identifier_pk)</span></code>, a task.</p></li>
+<li><p><strong>What it does</strong>: Fetches the record, applies it to the contributor and records the outcome with <code class="docutils literal notranslate"><span class="pre">record_fetch()</span></code> or <code class="docutils literal notranslate"><span class="pre">record_failed_fetch()</span></code>. A failed request is retried up to three times with a growing delay, a 429 with <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> after the wait it asks for, and the task is limited to ten a minute. It reads the contributor again under a row lock and saves nothing when the identifier is gone or the person’s name is <a class="reference internal" href="withheld-profile.html"><span class="std std-doc">withheld</span></a>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">identifier_pk</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> on success and <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p></li>
+</ul>
+</section>
+<section id="refresh-all-contributors">
+<span id="refresh_all_contributors"></span><h3><code class="docutils literal notranslate"><span class="pre">refresh_all_contributors</span></code><a class="headerlink" aria-label="Link to this heading: refresh_all_contributors" href="#refresh-all-contributors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">refresh_all_contributors()</span></code>, a task.</p></li>
+<li><p><strong>What it does</strong>: Queues a sync for up to 100 ORCID and ROR identifiers whose contributor was never synced or was last synced more than seven days ago. The weekly task named “Refresh profiles from ORCID and ROR” runs it on Mondays at 03:00 in the portal’s time zone. It is created when the database is migrated, and a portal that changes, renames or disables it keeps its choice. Run a sync without a worker as the how-to on <a class="reference internal" href="../how-to/sync-a-profile-from-orcid-or-ror-without-celery.html"><span class="std std-doc">syncing a profile without Celery</span></a> shows.</p></li>
+<li><p><strong>Returns</strong>: How many syncs it queued.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/contributor_identifier.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor_identifier.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Queue a sync for the identifiers that are due."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">refresh_all_contributors</span>
 
-<span class="n">refresh_all_contributors</span><span class="p">()</span>  <span class="c1"># the number of syncs queued</span>
+    <span class="k">return</span> <span class="n">refresh_all_contributors</span><span class="p">()</span>  <span class="c1"># the number of syncs queued</span>
+
+
 </pre></div>
 </div>
+</div>
+<p>A fetched record changes the contributor through two functions in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.tasks</span></code>. Neither saves.</p>
+</section>
+<section id="apply-orcid-record">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.tasks.html#fairdm.contrib.contributors.tasks.apply_orcid_record" title="fairdm.contrib.contributors.tasks.apply_orcid_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_orcid_record()</span></code></a><a class="headerlink" aria-label="Link to this heading: apply_orcid_record()" href="#apply-orcid-record" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">apply_orcid_record(data,</span> <span class="pre">person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Fills a blank <code class="docutils literal notranslate"><span class="pre">name</span></code>, and the first and last names, from the ORCID record.</p></li>
+</ul>
+</section>
+<section id="apply-ror-record">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.tasks.html#fairdm.contrib.contributors.tasks.apply_ror_record" title="fairdm.contrib.contributors.tasks.apply_ror_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_ror_record()</span></code></a><a class="headerlink" aria-label="Link to this heading: apply_ror_record()" href="#apply-ror-record" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">apply_ror_record(data,</span> <span class="pre">organization)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets the city, country and location from the ROR record’s first place, and fills a blank name.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/contributor_identifier.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor_identifier.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fill_a_name</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fill the blank name of a person from an ORCID record, without saving."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_orcid_record</span>
+
+    <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"person"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"given-names"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">},</span>
+                <span class="s2">"family-name"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="s2">"Lovelace"</span><span class="p">},</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="n">apply_orcid_record</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">person</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">person</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># "Ada Lovelace"</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 </section>
 
@@ -623,8 +685,20 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#members">Members</a></li>
-<li><a class="daisy-toc-link reference internal" href="#syncing">Syncing</a></li>
+<li><a class="daisy-toc-link reference internal" href="#members">Members</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#resolver-url"><code class="docutils literal notranslate"><span class="pre">resolver_url</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-root-url"><code class="docutils literal notranslate"><span class="pre">get_root_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-absolute-url"><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#syncing">Syncing</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#sync-contributor-identifier"><code class="docutils literal notranslate"><span class="pre">sync_contributor_identifier</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#refresh-all-contributors"><code class="docutils literal notranslate"><span class="pre">refresh_all_contributors</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#apply-orcid-record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_orcid_record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#apply-ror-record"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_ror_record()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

@@ -451,12 +451,40 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="hang-it-under-the-tab">
 <h2>Hang it under the tab<a class="headerlink" aria-label="Link to this heading: Hang it under the tab" href="#hang-it-under-the-tab" title="Link to this heading">¶</a></h2>
 <p>A page belongs to a tab through <code class="docutils literal notranslate"><span class="pre">extra_views</span></code>. Open <code class="docutils literal notranslate"><span class="pre">loans/plugins.py</span></code> and add an import below <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.models</span> <span class="pre">import</span> <span class="pre">Loan</span></code>, and an <code class="docutils literal notranslate"><span class="pre">extra_views</span></code> line under <code class="docutils literal notranslate"><span class="pre">check</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.pages</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoanRequest</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">loans/plugins.py</span><a class="headerlink" aria-label="Link to this code: loans/plugins.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Value</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="o">...</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">plugins</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">Plugin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMListView</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">can_edit</span><span class="p">,</span> <span class="n">on_the_team</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pages</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoanRequest</span>
+
+
+<span class="nd">@plugins</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Sample</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Loans"</span><span class="p">),</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"share"</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Loans</span><span class="p">(</span><span class="n">Plugin</span><span class="p">,</span> <span class="n">FairDMListView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""List who has asked to borrow the sample, for the sample's team."""</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Loan</span>
+    <span class="n">page_title</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Loans"</span><span class="p">)</span>
+    <span class="n">empty_state_heading</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Nobody has asked to borrow this sample"</span><span class="p">)</span>
+    <span class="n">empty_state_message</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">check</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">on_the_team</span><span class="p">)</span>
     <span class="n">extra_views</span> <span class="o">=</span> <span class="p">[</span><span class="n">LoanRequest</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">loans</span> <span class="o">=</span> <span class="n">Loan</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">sample</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_object</span><span class="p">)</span>
+        <span class="n">decides</span> <span class="o">=</span> <span class="n">can_edit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_object</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">loans</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">"borrower"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">)</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+            <span class="n">can_decide</span><span class="o">=</span><span class="n">Value</span><span class="p">(</span><span class="n">decides</span><span class="p">)</span>
+        <span class="p">)</span>
 </pre></div>
+</div>
 </div>
 <p>The page takes its address from the tab’s, with its own segment added: <code class="docutils literal notranslate"><span class="pre">/samples/&lt;uuid&gt;/loans/request/</span></code>. Its URL name is <code class="docutils literal notranslate"><span class="pre">sample:loans-loan-request</span></code>. The <a class="reference internal" href="../guides/plugins.html#pages-under-one-tab"><span class="std std-ref">Plugins guide</span></a> gives the rest of the rules for these pages.</p>
 </section>

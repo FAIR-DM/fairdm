@@ -420,7 +420,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#error-codes">Error codes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#ordering-and-citation">Ordering and citation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-contributors-tab">The Contributors tab</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#helpers">Helpers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#tab-helpers">Tab helpers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#level-choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">level_choices()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#role-by-slug"><code class="xref py py-func docutils literal notranslate"><span class="pre">role_by_slug()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#first-name-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_name_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#initials-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">initials_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliation-choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">affiliation_choices()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#split-name"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#portal-organization"><code class="xref py py-func docutils literal notranslate"><span class="pre">portal_organization()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -430,15 +437,22 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="crediting">
 <h1>Crediting<a class="headerlink" aria-label="Link to this heading: Crediting" href="#crediting" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">Crediting</span></code> is the one class that adds, changes and removes the credits on a project, dataset, sample or measurement. It refuses every change that would leave the record with nobody who can manage it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">loans.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+<p>A credit is made with <code class="docutils literal notranslate"><span class="pre">credit</span></code>, which lists a contributor if they are not listed yet and gives them roles, as the loans app does when a loan is approved.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">archivist</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">loans.credits</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARCHIVIST</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.crediting</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crediting</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.crediting</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crediting</span>
 
-<span class="n">sample</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">core_number</span><span class="o">=</span><span class="s2">"C-14"</span><span class="p">)</span>
-<span class="n">crediting</span> <span class="o">=</span> <span class="n">Crediting</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
-<span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">archivist</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="s2">"https://w3id.org/fairdm/vocabularies/contributor-roles/storage"</span><span class="p">])</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">core_number</span><span class="o">=</span><span class="s2">"C-14"</span><span class="p">)</span>
+    <span class="n">crediting</span> <span class="o">=</span> <span class="n">Crediting</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">archivist</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="n">ARCHIVIST</span><span class="p">])</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>The methods below make, change and remove <a class="reference internal" href="../guides/contributors-and-credit.html#crediting-a-contributor"><span class="std std-ref">a credit</span></a>.</p>
 <section id="the-crediting-class">
@@ -461,95 +475,249 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="add">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.add" title="fairdm.contrib.contributors.services.crediting.Crediting.add"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add()</span></code></a><a class="headerlink" aria-label="Link to this heading: add()" href="#add" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">add(contributor,</span> <span class="pre">*,</span> <span class="pre">organization=None)</span></code> returns the new <code class="docutils literal notranslate"><span class="pre">Contribution</span></code>. It lists the contributor last among their kind. A person starts at <code class="docutils literal notranslate"><span class="pre">ContributionLevel.VIEW</span></code> and an organization at no level. A person given <code class="docutils literal notranslate"><span class="pre">organization</span></code> is credited from it, and the organization is listed on the record if it is not already. <code class="docutils literal notranslate"><span class="pre">organization</span></code> is ignored for an organization. Raises <code class="docutils literal notranslate"><span class="pre">duplicate</span></code>, <code class="docutils literal notranslate"><span class="pre">superuser</span></code> and <code class="docutils literal notranslate"><span class="pre">anonymous</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">organization</span><span class="o">=</span><span class="n">survey</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">add(contributor,</span> <span class="pre">*,</span> <span class="pre">organization=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Lists the contributor last among their kind. A person starts at <code class="docutils literal notranslate"><span class="pre">ContributionLevel.VIEW</span></code> and an organization at no level. A person given <code class="docutils literal notranslate"><span class="pre">organization</span></code> is credited from it, and the organization is listed on the record if it is not already.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code> or an <code class="docutils literal notranslate"><span class="pre">Organization</span></code>. <code class="docutils literal notranslate"><span class="pre">organization</span></code> is ignored for an organization.</p></li>
+<li><p><strong>Returns</strong>: The new <code class="docutils literal notranslate"><span class="pre">Contribution</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">duplicate</span></code>, <code class="docutils literal notranslate"><span class="pre">superuser</span></code> and <code class="docutils literal notranslate"><span class="pre">anonymous</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">organization</span><span class="o">=</span><span class="n">survey</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="credit">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.credit" title="fairdm.contrib.contributors.services.crediting.Crediting.credit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">credit()</span></code></a><a class="headerlink" aria-label="Link to this heading: credit()" href="#credit" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">credit(contributor,</span> <span class="pre">*,</span> <span class="pre">roles=(),</span> <span class="pre">organization=None)</span></code> returns the contribution, new or already there. A contributor already listed keeps their level, organization and place, and only gains the roles. Anyone else is listed with <code class="docutils literal notranslate"><span class="pre">add</span></code> first. <code class="docutils literal notranslate"><span class="pre">roles</span></code> are the URIs of contributor role concepts. Raises <code class="docutils literal notranslate"><span class="pre">role_not_offered</span></code>, and the codes of <code class="docutils literal notranslate"><span class="pre">add</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="n">STORAGE</span><span class="p">])</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">credit(contributor,</span> <span class="pre">*,</span> <span class="pre">roles=(),</span> <span class="pre">organization=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">roles</span></code> is empty and <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Gives the contributor roles. A contributor already listed keeps their level, organization and place, and only gains the roles. Anyone else is listed with <code class="docutils literal notranslate"><span class="pre">add</span></code> first.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">roles</span></code> are the URIs of contributor role concepts.</p></li>
+<li><p><strong>Returns</strong>: The contribution, new or already there.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">role_not_offered</span></code>, and the codes of <code class="docutils literal notranslate"><span class="pre">add</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">credit</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">loans.credits</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARCHIVIST</span>
+
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="n">ARCHIVIST</span><span class="p">])</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="update">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.update" title="fairdm.contrib.contributors.services.crediting.Crediting.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a><a class="headerlink" aria-label="Link to this heading: update()" href="#update" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">update(contribution,</span> <span class="pre">*,</span> <span class="pre">roles,</span> <span class="pre">level=None,</span> <span class="pre">organization=UNCHANGED)</span></code> returns nothing. <code class="docutils literal notranslate"><span class="pre">roles</span></code> are role concepts, and they replace the roles held. <code class="docutils literal notranslate"><span class="pre">level</span></code> is a <code class="docutils literal notranslate"><span class="pre">ContributionLevel</span></code> for a person, and <code class="docutils literal notranslate"><span class="pre">None</span></code> leaves it. <code class="docutils literal notranslate"><span class="pre">organization</span></code> is an <code class="docutils literal notranslate"><span class="pre">Organization</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code> for no organization, and <code class="docutils literal notranslate"><span class="pre">UNCHANGED</span></code> leaves it. <code class="docutils literal notranslate"><span class="pre">level</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code> are ignored for an organization. Raises <code class="docutils literal notranslate"><span class="pre">role_not_offered</span></code>, <code class="docutils literal notranslate"><span class="pre">below_inherited</span></code> and <code class="docutils literal notranslate"><span class="pre">last_manager</span></code>, all together in <code class="docutils literal notranslate"><span class="pre">error_list</span></code> when several apply.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">update(contribution,</span> <span class="pre">*,</span> <span class="pre">roles,</span> <span class="pre">level=None,</span> <span class="pre">organization=UNCHANGED)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">level</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, which leaves it, and <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">UNCHANGED</span></code>, which leaves it.</p></li>
+<li><p><strong>What it does</strong>: Replaces the roles the contribution holds, and sets the level and the organization when they are given. <code class="docutils literal notranslate"><span class="pre">level</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code> are ignored for an organization.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">roles</span></code> are role concepts. <code class="docutils literal notranslate"><span class="pre">level</span></code> is a <code class="docutils literal notranslate"><span class="pre">ContributionLevel</span></code> for a person. <code class="docutils literal notranslate"><span class="pre">organization</span></code> is an <code class="docutils literal notranslate"><span class="pre">Organization</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for no organization.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">role_not_offered</span></code>, <code class="docutils literal notranslate"><span class="pre">below_inherited</span></code> and <code class="docutils literal notranslate"><span class="pre">last_manager</span></code>, all together in <code class="docutils literal notranslate"><span class="pre">error_list</span></code> when several apply.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
 
-<span class="n">crediting</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">contribution</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[],</span> <span class="n">level</span><span class="o">=</span><span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+    <span class="n">crediting</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">contribution</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[],</span> <span class="n">level</span><span class="o">=</span><span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="remove">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.remove" title="fairdm.contrib.contributors.services.crediting.Crediting.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a><a class="headerlink" aria-label="Link to this heading: remove()" href="#remove" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">remove(contribution)</span></code> deletes the credit and the level it held. Raises <code class="docutils literal notranslate"><span class="pre">credited_from</span></code> and <code class="docutils literal notranslate"><span class="pre">last_manager</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">remove(contribution)</span></code></p></li>
+<li><p><strong>What it does</strong>: Deletes the credit and the level it held.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Contribution</span></code> on the record.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">credited_from</span></code> and <code class="docutils literal notranslate"><span class="pre">last_manager</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="n">crediting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="move">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.move" title="fairdm.contrib.contributors.services.crediting.Crediting.move"><code class="xref py py-meth docutils literal notranslate"><span class="pre">move()</span></code></a><a class="headerlink" aria-label="Link to this heading: move()" href="#move" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">move(contribution,</span> <span class="pre">direction)</span></code> moves a credit one place earlier (<code class="docutils literal notranslate"><span class="pre">&quot;up&quot;</span></code>) or later (<code class="docutils literal notranslate"><span class="pre">&quot;down&quot;</span></code>) among the credits of its kind, so people move among people and organizations among organizations. The first moving earlier and the last moving later change nothing. Raises <code class="docutils literal notranslate"><span class="pre">direction</span></code> and <code class="docutils literal notranslate"><span class="pre">not_listed</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">contribution</span><span class="p">,</span> <span class="s2">"up"</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">move(contribution,</span> <span class="pre">direction)</span></code></p></li>
+<li><p><strong>What it does</strong>: Moves a credit one place earlier or later among the credits of its kind, so people move among people and organizations among organizations. The first moving earlier and the last moving later change nothing.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">direction</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;up&quot;</span></code> for earlier or <code class="docutils literal notranslate"><span class="pre">&quot;down&quot;</span></code> for later.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">direction</span></code> and <code class="docutils literal notranslate"><span class="pre">not_listed</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="n">crediting</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">contribution</span><span class="p">,</span> <span class="s2">"up"</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="make-creator">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.make_creator" title="fairdm.contrib.contributors.services.crediting.Crediting.make_creator"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_creator()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_creator()" href="#make-creator" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">make_creator(user,</span> <span class="pre">*,</span> <span class="pre">roles=())</span></code> lists the person who made the record at <code class="docutils literal notranslate"><span class="pre">ContributionLevel.MANAGE</span></code> and returns their contribution. For a superuser it does nothing and returns <code class="docutils literal notranslate"><span class="pre">None</span></code>. The <code class="docutils literal notranslate"><span class="pre">roles</span></code> it adds are not checked against the type’s offered roles.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">make_creator</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="n">COLLECTION</span><span class="p">])</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">make_creator(user,</span> <span class="pre">*,</span> <span class="pre">roles=())</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">roles</span></code> is empty.</p></li>
+<li><p><strong>What it does</strong>: Lists the person who made the record at <code class="docutils literal notranslate"><span class="pre">ContributionLevel.MANAGE</span></code>. For a superuser it does nothing. The <code class="docutils literal notranslate"><span class="pre">roles</span></code> it adds are not checked against the type’s offered roles.</p></li>
+<li><p><strong>Accepts</strong>: The person who made the record, and role URIs.</p></li>
+<li><p><strong>Returns</strong>: Their contribution, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a superuser.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_creator</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONTRIBUTOR_ROLES</span>
+
+    <span class="n">collection</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">CONTRIBUTOR_ROLES</span><span class="si">}</span><span class="s2">/collection"</span>
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">make_creator</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="n">collection</span><span class="p">])</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="offered-roles">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.offered_roles" title="fairdm.contrib.contributors.services.crediting.Crediting.offered_roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">offered_roles()</span></code></a><a class="headerlink" aria-label="Link to this heading: offered_roles()" href="#offered-roles" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">offered_roles()</span></code> returns the concepts of the roles the record’s <code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code> names, in that collection’s order.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">role</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">crediting</span><span class="o">.</span><span class="n">offered_roles</span><span class="p">()]</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">offered_roles()</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the roles the record’s <code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code> names.</p></li>
+<li><p><strong>Returns</strong>: The role concepts, in that collection’s order.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">offered_roles</span><span class="p">(</span><span class="n">crediting</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">role</span><span class="o">.</span><span class="n">uri</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">crediting</span><span class="o">.</span><span class="n">offered_roles</span><span class="p">()]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="credited-from">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.credited_from" title="fairdm.contrib.contributors.services.crediting.Crediting.credited_from"><code class="xref py py-meth docutils literal notranslate"><span class="pre">credited_from()</span></code></a><a class="headerlink" aria-label="Link to this heading: credited_from()" href="#credited-from" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">credited_from()</span></code> returns a dictionary from an organization’s id to the people credited from it on this record, in their order.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">credited_from</span><span class="p">()[</span><span class="n">survey</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">credited_from()</span></code></p></li>
+<li><p><strong>What it does</strong>: Groups the people credited from an organization on this record.</p></li>
+<li><p><strong>Returns</strong>: A dictionary from an organization’s id to the people credited from it, in their order.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">credited_from</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">credited_from</span><span class="p">()[</span><span class="n">survey</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="list-organization">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.list_organization" title="fairdm.contrib.contributors.services.crediting.Crediting.list_organization"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list_organization()</span></code></a><a class="headerlink" aria-label="Link to this heading: list_organization()" href="#list-organization" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">list_organization(organization)</span></code> lists the organization with <code class="docutils literal notranslate"><span class="pre">add</span></code> unless it already is listed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">list_organization</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">list_organization(organization)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the organization with <code class="docutils literal notranslate"><span class="pre">add</span></code> unless it already is listed.</p></li>
+<li><p><strong>Accepts</strong>: An <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">list_organization</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">list_organization</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="would-leave-no-manager">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.would_leave_no_manager" title="fairdm.contrib.contributors.services.crediting.Crediting.would_leave_no_manager"><code class="xref py py-meth docutils literal notranslate"><span class="pre">would_leave_no_manager()</span></code></a><a class="headerlink" aria-label="Link to this heading: would_leave_no_manager()" href="#would-leave-no-manager" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">would_leave_no_manager(contribution,</span> <span class="pre">level=None)</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when removing the contribution, or giving it a <code class="docutils literal notranslate"><span class="pre">level</span></code> below manage, takes the record from one person who counts as able to manage it to none. A record that has no manager already may lose or raise anyone.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crediting</span><span class="o">.</span><span class="n">would_leave_no_manager</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">would_leave_no_manager(contribution,</span> <span class="pre">level=None)</span></code></p></li>
+<li><p><strong>What it does</strong>: Asks whether removing the contribution, or giving it a <code class="docutils literal notranslate"><span class="pre">level</span></code> below manage, takes the record from one person who counts as able to manage it to none. A record that has no manager already may lose or raise anyone.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">would_leave_no_manager</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">crediting</span><span class="o">.</span><span class="n">would_leave_no_manager</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="last-manager-refusal">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.last_manager_refusal" title="fairdm.contrib.contributors.services.crediting.Crediting.last_manager_refusal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">last_manager_refusal()</span></code></a><a class="headerlink" aria-label="Link to this heading: last_manager_refusal()" href="#last-manager-refusal" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">last_manager_refusal(contribution)</span></code> returns the <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> of code <code class="docutils literal notranslate"><span class="pre">last_manager</span></code> for the person who must stay.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="n">crediting</span><span class="o">.</span><span class="n">last_manager_refusal</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">last_manager_refusal(contribution)</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds the refusal for the person who must stay.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> of code <code class="docutils literal notranslate"><span class="pre">last_manager</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">last_manager_refusal</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="n">crediting</span><span class="o">.</span><span class="n">last_manager_refusal</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="locked">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.crediting.html#fairdm.contrib.contributors.services.crediting.Crediting.locked" title="fairdm.contrib.contributors.services.crediting.Crediting.locked"><code class="xref py py-meth docutils literal notranslate"><span class="pre">locked()</span></code></a><a class="headerlink" aria-label="Link to this heading: locked()" href="#locked" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">locked()</span></code> is a context manager. It opens one transaction and holds the record’s row for its length, so two changes to one record wait for each other. A private record is found too. Read the record’s contributors only inside the block.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">crediting</span><span class="o">.</span><span class="n">locked</span><span class="p">():</span>
-    <span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
-    <span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">grace</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">locked()</span></code></p></li>
+<li><p><strong>What it does</strong>: Opens one transaction and holds the record’s row for its length, so two changes to one record wait for each other. A private record is found too. Read the record’s contributors only inside the block.</p></li>
+<li><p><strong>Returns</strong>: A context manager.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">locked</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">ada</span><span class="p">,</span> <span class="n">grace</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">crediting</span><span class="o">.</span><span class="n">locked</span><span class="p">():</span>
+        <span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+        <span class="n">crediting</span><span class="o">.</span><span class="n">credit</span><span class="p">(</span><span class="n">grace</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="unchanged">
 <h3>UNCHANGED<a class="headerlink" aria-label="Link to this heading: UNCHANGED" href="#unchanged" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">UNCHANGED</span></code> is the value of <code class="docutils literal notranslate"><span class="pre">organization</span></code> that leaves it as it is in <code class="docutils literal notranslate"><span class="pre">update</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: A marker value.</p></li>
+<li><p><strong>What it does</strong>: Is the value of <code class="docutils literal notranslate"><span class="pre">organization</span></code> that leaves it as it is in <code class="docutils literal notranslate"><span class="pre">update</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">unchanged</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.crediting</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNCHANGED</span>
+
+    <span class="n">crediting</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">contribution</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[],</span> <span class="n">organization</span><span class="o">=</span><span class="n">UNCHANGED</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 <section id="error-codes">
@@ -613,23 +781,37 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">credited_from</span></code> error carries <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">names</span></code> and <code class="docutils literal notranslate"><span class="pre">people</span></code> in its <code class="docutils literal notranslate"><span class="pre">params</span></code>, and <code class="docutils literal notranslate"><span class="pre">people</span></code> holds the contributors. The <code class="docutils literal notranslate"><span class="pre">last_manager</span></code> error carries <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">kind</span></code>, and <code class="docutils literal notranslate"><span class="pre">below_inherited</span></code> carries <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code> and <code class="docutils literal notranslate"><span class="pre">source</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id15" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">error_codes</span><span class="p">(</span><span class="n">crediting</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
 
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">crediting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">codes</span> <span class="o">=</span> <span class="p">[</span><span class="n">error</span><span class="o">.</span><span class="n">code</span> <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">refused</span><span class="o">.</span><span class="n">error_list</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">crediting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">error</span><span class="o">.</span><span class="n">code</span> <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">refused</span><span class="o">.</span><span class="n">error_list</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">[]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="ordering-and-citation">
 <h2>Ordering and citation<a class="headerlink" aria-label="Link to this heading: Ordering and citation" href="#ordering-and-citation" title="Link to this heading">¶</a></h2>
 <p>A record lists its people in one order and its organizations in another. <code class="docutils literal notranslate"><span class="pre">Contribution.objects.for_entity(record).people()</span></code> and <code class="docutils literal notranslate"><span class="pre">.organizations()</span></code> read the two lists, each by <code class="docutils literal notranslate"><span class="pre">order</span></code> then <code class="docutils literal notranslate"><span class="pre">pk</span></code>. <code class="docutils literal notranslate"><span class="pre">Contribution.objects.cited()</span></code> leaves out the credits whose <code class="docutils literal notranslate"><span class="pre">in_citation</span></code> is false, in citations, their downloads and the creator lists of a record’s metadata.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contribution</span>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id16" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ordering</span><span class="p">(</span><span class="n">sample</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contribution</span>
 
-<span class="n">Contribution</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">for_entity</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span><span class="o">.</span><span class="n">people</span><span class="p">()</span>
-<span class="n">Contribution</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">for_entity</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span><span class="o">.</span><span class="n">cited</span><span class="p">()</span>
+    <span class="n">people</span> <span class="o">=</span> <span class="n">Contribution</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">for_entity</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span><span class="o">.</span><span class="n">people</span><span class="p">()</span>
+    <span class="n">cited</span> <span class="o">=</span> <span class="n">Contribution</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">for_entity</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span><span class="o">.</span><span class="n">cited</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">people</span><span class="p">,</span> <span class="n">cited</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="the-contributors-tab">
@@ -704,53 +886,161 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The plugin’s <code class="docutils literal notranslate"><span class="pre">reverse</span></code> prefixes an extra view’s name with the plugin’s own:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id17" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tab_addresses</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
 
-<span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list"</span><span class="p">)</span>
-<span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list-add-person"</span><span class="p">)</span>
-<span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list-edit"</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">contribution</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
-<span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list-remove"</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">contribution</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list"</span><span class="p">),</span>
+        <span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list-add-person"</span><span class="p">),</span>
+        <span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list-edit"</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">contribution</span><span class="o">.</span><span class="n">pk</span><span class="p">),</span>
+        <span class="n">reverse</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="s2">"contribution-list-remove"</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">contribution</span><span class="o">.</span><span class="n">pk</span><span class="p">),</span>
+    <span class="p">]</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>Everyone added to a record whose type offers the role holds Project Member, ticked and locked in the roles field. A registry search counts against the <a class="reference internal" href="orcid-and-ror-lookups.html#limits"><span class="std std-ref">search limit</span></a>. A registry that cannot be reached, or a person who has searched too often, is told so in the step and nothing is added.</p>
-<section id="helpers">
-<h3>Helpers<a class="headerlink" aria-label="Link to this heading: Helpers" href="#helpers" title="Link to this heading">¶</a></h3>
+<section id="tab-helpers">
+<h3>Tab helpers<a class="headerlink" aria-label="Link to this heading: Tab helpers" href="#tab-helpers" title="Link to this heading">¶</a></h3>
 <p>A project that builds a step of its own on the tab can call the helpers the views use.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.shared.html#fairdm.contrib.contributors.plugins.shared.level_choices" title="fairdm.contrib.contributors.plugins.shared.level_choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">level_choices()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">floor=None)</span></code></p></td>
-<td><p>The three levels as the edit page draws them, each with <code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">hint</span></code> and <code class="docutils literal notranslate"><span class="pre">disabled</span></code>. A level below <code class="docutils literal notranslate"><span class="pre">floor</span></code> is disabled</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.role_by_slug" title="fairdm.contrib.contributors.plugins.tab_base.role_by_slug"><code class="xref py py-func docutils literal notranslate"><span class="pre">role_by_slug()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(slug)</span></code></p></td>
-<td><p>The contributor role with that slug, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.first_name_of" title="fairdm.contrib.contributors.plugins.tab_base.first_name_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_name_of()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(person,</span> <span class="pre">new_name=None)</span></code></p></td>
-<td><p>The first of a person’s given names, or the family name when there are none</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.initials_of" title="fairdm.contrib.contributors.plugins.tab_base.initials_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">initials_of()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">organization=False)</span></code></p></td>
-<td><p>The initials an avatar shows for a registry record</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.affiliation_choices" title="fairdm.contrib.contributors.plugins.tab_base.affiliation_choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">affiliation_choices()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(person)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">(theirs,</span> <span class="pre">others)</span></code>: the organizations on the person’s profile, current first, and every other organization by name</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.split_name" title="fairdm.contrib.contributors.plugins.tab_people.split_name"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_name()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(typed)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">first_name</span></code> and <code class="docutils literal notranslate"><span class="pre">last_name</span></code> from a name typed whole, the last word being the family name</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.portal_organization" title="fairdm.contrib.contributors.plugins.tab_people.portal_organization"><code class="xref py py-func docutils literal notranslate"><span class="pre">portal_organization()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(entry)</span></code></p></td>
-<td><p>The portal’s organization for one picked from ROR, found by ROR ID and then by name, and made when neither matches</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_people</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_name</span>
+</section>
+<section id="level-choices">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.shared.html#fairdm.contrib.contributors.plugins.shared.level_choices" title="fairdm.contrib.contributors.plugins.shared.level_choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">level_choices()</span></code></a><a class="headerlink" aria-label="Link to this heading: level_choices()" href="#level-choices" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">level_choices(record,</span> <span class="pre">floor=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">floor</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Lists the three levels as the edit page draws them. A level below <code class="docutils literal notranslate"><span class="pre">floor</span></code> is disabled.</p></li>
+<li><p><strong>Returns</strong>: One item for each level, with <code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">hint</span></code> and <code class="docutils literal notranslate"><span class="pre">disabled</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id18" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">level_choices</span><span class="p">(</span><span class="n">sample</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.shared</span><span class="w"> </span><span class="kn">import</span> <span class="n">level_choices</span>
 
-<span class="n">split_name</span><span class="p">(</span><span class="s2">"Ada Augusta Byron"</span><span class="p">)</span>  <span class="c1"># {"first_name": "Ada Augusta", "last_name": "Byron"}</span>
+    <span class="k">return</span> <span class="n">level_choices</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">floor</span><span class="o">=</span><span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
+</div>
+</section>
+<section id="role-by-slug">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.role_by_slug" title="fairdm.contrib.contributors.plugins.tab_base.role_by_slug"><code class="xref py py-func docutils literal notranslate"><span class="pre">role_by_slug()</span></code></a><a class="headerlink" aria-label="Link to this heading: role_by_slug()" href="#role-by-slug" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">role_by_slug(slug)</span></code></p></li>
+<li><p><strong>Returns</strong>: The contributor role with that slug, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id19" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">role_by_slug</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_by_slug</span>
+
+    <span class="k">return</span> <span class="n">role_by_slug</span><span class="p">(</span><span class="s2">"storage"</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="first-name-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.first_name_of" title="fairdm.contrib.contributors.plugins.tab_base.first_name_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_name_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: first_name_of()" href="#first-name-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">first_name_of(person,</span> <span class="pre">new_name=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">new_name</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Reads the first of a person’s given names.</p></li>
+<li><p><strong>Returns</strong>: The first given name, or the family name when there are none.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id20" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">first_name_of</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">first_name_of</span>
+
+    <span class="k">return</span> <span class="n">first_name_of</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="initials-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.initials_of" title="fairdm.contrib.contributors.plugins.tab_base.initials_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">initials_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: initials_of()" href="#initials-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">initials_of(record,</span> <span class="pre">organization=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Works out the initials an avatar shows for a registry record.</p></li>
+<li><p><strong>Returns</strong>: The initials as a string.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id21" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initials_of</span><span class="p">(</span><span class="n">record</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">initials_of</span>
+
+    <span class="k">return</span> <span class="n">initials_of</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">organization</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="affiliation-choices">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.affiliation_choices" title="fairdm.contrib.contributors.plugins.tab_base.affiliation_choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">affiliation_choices()</span></code></a><a class="headerlink" aria-label="Link to this heading: affiliation_choices()" href="#affiliation-choices" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">affiliation_choices(person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Splits the organizations into the ones on the person’s profile and the rest.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">(theirs,</span> <span class="pre">others)</span></code>: the organizations on the person’s profile, current first, and every other organization by name.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id22" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">affiliation_choices</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">affiliation_choices</span>
+
+    <span class="n">theirs</span><span class="p">,</span> <span class="n">others</span> <span class="o">=</span> <span class="n">affiliation_choices</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">theirs</span><span class="p">,</span> <span class="n">others</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="split-name">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.split_name" title="fairdm.contrib.contributors.plugins.tab_people.split_name"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_name()</span></code></a><a class="headerlink" aria-label="Link to this heading: split_name()" href="#split-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">split_name(typed)</span></code></p></li>
+<li><p><strong>What it does</strong>: Splits a name typed whole, the last word being the family name.</p></li>
+<li><p><strong>Returns</strong>: A dictionary with <code class="docutils literal notranslate"><span class="pre">first_name</span></code> and <code class="docutils literal notranslate"><span class="pre">last_name</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id23" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">split_name</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_people</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_name</span>
+
+    <span class="k">return</span> <span class="n">split_name</span><span class="p">(</span><span class="s2">"Ada Augusta Byron"</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="portal-organization">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.portal_organization" title="fairdm.contrib.contributors.plugins.tab_people.portal_organization"><code class="xref py py-func docutils literal notranslate"><span class="pre">portal_organization()</span></code></a><a class="headerlink" aria-label="Link to this heading: portal_organization()" href="#portal-organization" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">portal_organization(entry)</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the portal’s organization for one picked from ROR, by ROR ID and then by name, and makes it when neither matches.</p></li>
+<li><p><strong>Accepts</strong>: A dictionary with the organization’s <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">ror</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-text">reference/crediting.py</span><a class="headerlink" aria-label="Link to this code: reference/crediting.py" href="#id24" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">portal_organization</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.tab_people</span><span class="w"> </span><span class="kn">import</span> <span class="n">portal_organization</span>
+
+    <span class="k">return</span> <span class="n">portal_organization</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -795,7 +1085,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#error-codes">Error codes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#ordering-and-citation">Ordering and citation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-contributors-tab">The Contributors tab</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#helpers">Helpers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#tab-helpers">Tab helpers</a></li>
+<li><a class="daisy-toc-link reference internal" href="#level-choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">level_choices()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#role-by-slug"><code class="xref py py-func docutils literal notranslate"><span class="pre">role_by_slug()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#first-name-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">first_name_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#initials-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">initials_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliation-choices"><code class="xref py py-func docutils literal notranslate"><span class="pre">affiliation_choices()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#split-name"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_name()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#portal-organization"><code class="xref py py-func docutils literal notranslate"><span class="pre">portal_organization()</span></code></a></li>
 </ul>
 </li>
 </ul>

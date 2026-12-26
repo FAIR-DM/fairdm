@@ -284,26 +284,48 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>The value is stored in metres. A value given in another unit is converted when it is saved, and a plain number is taken to be in metres. The form shows a number box with a unit list beside it. Pass <code class="docutils literal notranslate"><span class="pre">unit_choices</span></code>, such as <code class="docutils literal notranslate"><span class="pre">[&quot;centimeter&quot;,</span> <span class="pre">&quot;foot&quot;]</span></code>, to offer more units there:</p>
+<p>The value is stored in metres. A value given in another unit is converted when it is saved, and a plain number is taken to be in metres. The form shows a number box with a unit list beside it. Pass <code class="docutils literal notranslate"><span class="pre">unit_choices</span></code>, such as <code class="docutils literal notranslate"><span class="pre">[&quot;centimeter&quot;,</span> <span class="pre">&quot;foot&quot;]</span></code>, to offer more units there. A depth given as 120 centimetres reads back as 1.2 metres:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quantityfield.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 
-<span class="n">sample</span><span class="o">.</span><span class="n">depth</span> <span class="o">=</span> <span class="mi">120</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">centimeter</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">depth</span>  <span class="c1"># 1.2 meter</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">give_the_depth_in_centimetres</span><span class="p">(</span><span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record a depth of 120 cm, which the field stores as 1.2 metres."""</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">depth</span> <span class="o">=</span> <span class="mi">120</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">centimeter</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">sample</span><span class="o">.</span><span class="n">depth</span>  <span class="c1"># 1.2 meter</span>
+
+
 </pre></div>
 </div>
 <p>Validators such as <code class="docutils literal notranslate"><span class="pre">MinValueValidator(0)</span></code> compare the number in the base units. The API returns <code class="docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">1.2,</span> <span class="pre">&quot;unit&quot;:</span> <span class="pre">&quot;meter&quot;}</span></code>. The grain size measurement uses a decimal quantity field, and FairDM has <a class="reference internal" href="../reference/model-fields.html#quantity-fields"><span class="std std-ref">five quantity fields</span></a> in all, for floats, decimals and integers.</p>
 </section>
 <section id="dates-known-in-part">
 <h2>Dates known in part<a class="headerlink" aria-label="Link to this heading: Dates known in part" href="#dates-known-in-part" title="Link to this heading">¶</a></h2>
-<p>Field records often hold “1987” or “June 1987” and nothing more. A <code class="docutils literal notranslate"><span class="pre">PartialDateField</span></code> stores a date at the precision it was given:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sample</span><span class="o">.</span><span class="n">collected_on</span> <span class="o">=</span> <span class="s2">"1987"</span>        <span class="c1"># a year</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">collected_on</span> <span class="o">=</span> <span class="s2">"1987-06"</span>     <span class="c1"># a year and month</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">collected_on</span> <span class="o">=</span> <span class="s2">"1987-06-14"</span>  <span class="c1"># a full date</span>
+<p>Field records often hold “1987” or “June 1987” and nothing more. A <code class="docutils literal notranslate"><span class="pre">PartialDateField</span></code> stores a date at the precision it was given, whether a year, a year and month, or a full date:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+<span class="n">A_YEAR</span> <span class="o">=</span> <span class="s2">"1987"</span>
+<span class="n">A_YEAR_AND_MONTH</span> <span class="o">=</span> <span class="s2">"1987-06"</span>
+<span class="n">A_FULL_DATE</span> <span class="o">=</span> <span class="s2">"1987-06-14"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">date_the_sample</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">collected_on</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record when a sample was collected, as precisely as anyone knows it."""</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">collected_on</span> <span class="o">=</span> <span class="n">collected_on</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">sample</span><span class="o">.</span><span class="n">collected_on</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">samples_collected_since_1990</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The sediment samples collected in 1990 or later."""</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__gte</span><span class="o">=</span><span class="s2">"1990"</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
-<p>Nothing is stored that was not entered, so a year never turns into the first of January. The value reads back as a <code class="docutils literal notranslate"><span class="pre">PartialDate</span></code> with its <code class="docutils literal notranslate"><span class="pre">year</span></code>, <code class="docutils literal notranslate"><span class="pre">month</span></code>, <code class="docutils literal notranslate"><span class="pre">day</span></code> and <code class="docutils literal notranslate"><span class="pre">precision</span></code>, and filters take the same strings, as in <code class="docutils literal notranslate"><span class="pre">SedimentSample.objects.filter(collected_on__gte=&quot;1990&quot;)</span></code>. A <code class="docutils literal notranslate"><span class="pre">datetime.date</span></code> is refused, so give a string or a <code class="docutils literal notranslate"><span class="pre">PartialDate</span></code>.</p>
+<p>Nothing is stored that was not entered, so a year never turns into the first of January. The value reads back as a <code class="docutils literal notranslate"><span class="pre">PartialDate</span></code> with its <code class="docutils literal notranslate"><span class="pre">year</span></code>, <code class="docutils literal notranslate"><span class="pre">month</span></code>, <code class="docutils literal notranslate"><span class="pre">day</span></code> and <code class="docutils literal notranslate"><span class="pre">precision</span></code>, and filters take the same strings, as <code class="docutils literal notranslate"><span class="pre">samples_collected_since_1990()</span></code> does. A <code class="docutils literal notranslate"><span class="pre">datetime.date</span></code> is refused, so give a string or a <code class="docutils literal notranslate"><span class="pre">PartialDate</span></code>.</p>
 </section>
 <section id="terms-from-a-vocabulary">
 <h2>Terms from a vocabulary<a class="headerlink" aria-label="Link to this heading: Terms from a vocabulary" href="#terms-from-a-vocabulary" title="Link to this heading">¶</a></h2>
@@ -340,26 +362,6 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="p">},</span>
 <span class="p">}</span>
 
-<span class="n">PORTAL_DESCRIPTION</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"Sediment cores from lakes and coastal seas, sampled down to the centimetre."</span>
-<span class="p">)</span>
-
-<span class="n">HOME_PAGE_CONFIG</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Welcome to </span><span class="si">{site_name}</span><span class="s2">"</span><span class="p">,</span>
-    <span class="s2">"lead"</span><span class="p">:</span> <span class="s2">"Find a core, read what was measured on it and cite the data."</span><span class="p">,</span>
-<span class="p">}</span>
-
-<span class="n">MVP_CONFIG</span><span class="p">[</span><span class="s2">"theme"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"default"</span><span class="p">:</span> <span class="s2">"corporate"</span><span class="p">,</span>
-    <span class="s2">"dark"</span><span class="p">:</span> <span class="s2">"business"</span><span class="p">,</span>
-<span class="p">}</span>
-
-<span class="n">LOGGING</span><span class="p">[</span><span class="s2">"loggers"</span><span class="p">][</span><span class="s2">"sediments"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"handlers"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"console"</span><span class="p">],</span> <span class="s2">"level"</span><span class="p">:</span> <span class="s2">"INFO"</span><span class="p">}</span>
-
-<span class="n">FAIRDM_FACTORIES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"sediments.SedimentSample"</span><span class="p">:</span> <span class="s2">"sediments.factories.SedimentSampleFactory"</span><span class="p">,</span>
-    <span class="s2">"sediments.GrainSizeMeasurement"</span><span class="p">:</span> <span class="s2">"sediments.factories.GrainSizeMeasurementFactory"</span><span class="p">,</span>
-<span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -386,17 +388,23 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 </section>
 <section id="reading-a-term">
 <h3>Reading a term<a class="headerlink" aria-label="Link to this heading: Reading a term" href="#reading-a-term" title="Link to this heading">¶</a></h3>
-<p>The form shows a search box that offers the terms by name, and <code class="docutils literal notranslate"><span class="pre">full_clean()</span></code> refuses a term from any other vocabulary. In code, set a term by its address, and read its address or its label back:</p>
+<p>The form shows a search box that offers the terms by name, and <code class="docutils literal notranslate"><span class="pre">full_clean()</span></code> refuses a term from any other vocabulary. In code, set a term by its address, read its address or its label back, and filter by its address:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEDIMENT_TEXTURE</span><span class="p">,</span> <span class="n">SedimentSample</span>
 
-<span class="n">sample</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">texture_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
-<span class="n">sample</span><span class="o">.</span><span class="n">get_texture_uri</span><span class="p">()</span>    <span class="c1"># "https://vocab.example.org/sediment-texture/clay"</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">get_texture_label</span><span class="p">()</span>  <span class="c1"># "Clay"</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">describe_as_clay</span><span class="p">(</span><span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Give a sample the texture clay, and read the term back."""</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">texture_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+    <span class="c1"># "https://vocab.example.org/sediment-texture/clay" and "Clay"</span>
+    <span class="k">return</span> <span class="n">sample</span><span class="o">.</span><span class="n">get_texture_uri</span><span class="p">(),</span> <span class="n">sample</span><span class="o">.</span><span class="n">get_texture_label</span><span class="p">()</span>
 
-<span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">texture</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">clay_samples</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The sediment samples whose texture is clay."""</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">texture</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
 <p>To offer only some of the terms, pass <code class="docutils literal notranslate"><span class="pre">collection</span></code> with the address of one of the vocabulary’s collections, or <code class="docutils literal notranslate"><span class="pre">branch</span></code> with the address of a term to offer it and every term below it. A field that holds several terms is a <a class="reference internal" href="../reference/model-fields.html#multiconceptfield"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code></span></a>.</p>
@@ -411,10 +419,15 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <p>Every sample and measurement already has a location, so there is no field to add. <code class="docutils literal notranslate"><span class="pre">location</span></code> is a point in WGS 84, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> is in metres above mean sea level, and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code> is the radius in metres within which the true place lies. Set them in code with the longitude first:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
-<span class="n">sample</span><span class="o">.</span><span class="n">location</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4115</span><span class="p">,</span> <span class="mf">49.0094</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">location_elevation</span> <span class="o">=</span> <span class="mi">112</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">location_uncertainty</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">place_the_sample</span><span class="p">(</span><span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record where a sample was taken, longitude first."""</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">location</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4115</span><span class="p">,</span> <span class="mf">49.0094</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">location_elevation</span> <span class="o">=</span> <span class="mi">112</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">location_uncertainty</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+
 </pre></div>
 </div>
 <p>All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. <code class="docutils literal notranslate"><span class="pre">BaseSampleConfiguration.fields</span></code> includes <code class="docutils literal notranslate"><span class="pre">location</span></code>, so the sediment sample’s form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. The input is FairDM’s <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">location input</span></a>, which reads signed decimal degrees and refuses anything else with a message.</p>
@@ -422,9 +435,16 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <section id="where-a-measurement-is">
 <h3>Where a measurement is<a class="headerlink" aria-label="Link to this heading: Where a measurement is" href="#where-a-measurement-is" title="Link to this heading">¶</a></h3>
 <p>Most measurements are made where their sample was taken. A measurement with no location of its own takes its sample’s on its page, in the lookups and in a dataset’s coverage. To let a measurement type record its own, such as a reading taken in the field some way from the core, add <code class="docutils literal notranslate"><span class="pre">location</span></code> to its configuration’s <code class="docutils literal notranslate"><span class="pre">fields</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
 
-<span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseMeasurementConfiguration</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FieldReadingConfig</span><span class="p">(</span><span class="n">BaseMeasurementConfiguration</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A grain size registration whose measurements record a location of their own."""</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">BaseMeasurementConfiguration</span><span class="o">.</span><span class="n">fields</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
 </pre></div>
 </div>
 <div class="warning admonition">
@@ -439,10 +459,22 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">D</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span><span class="p">,</span> <span class="n">SedimentSample</span>
 
-<span class="n">site</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
-<span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
-<span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">47.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">))</span>  <span class="c1"># west, south, east, north</span>
-<span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+<span class="n">SITE</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">samples_within_5_km</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The sediment samples taken within 5 km of the site."""</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">SITE</span><span class="p">,</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">samples_in_the_box</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The sediment samples inside a box given as west, south, east, north."""</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">47.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grain_sizes_nearest_the_site</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The grain size measurements the viewer may see, nearest the site first."""</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">SITE</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. To search a box that <a class="reference internal" href="../../framework/guides/locations.html#finding-records-by-place"><span class="std std-ref">crosses the 180th meridian</span></a>, give <code class="docutils literal notranslate"><span class="pre">inside</span></code> a <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than its <code class="docutils literal notranslate"><span class="pre">east</span></code>.</p>

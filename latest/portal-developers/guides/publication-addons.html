@@ -268,7 +268,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">sediments/publication.py</span><a class="headerlink" aria-label="Link to this code: sediments/publication.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">served_metadata</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Read the DataCite JSON the portal serves for the dataset."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">formats</span>
+
     <span class="k">return</span> <span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"datacite"</span><span class="p">)</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
 </div>
@@ -386,7 +390,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">sediments/publication.py</span><a class="headerlink" aria-label="Link to this code: sediments/publication.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gaps_before_submitting</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Name what the archive would refuse the dataset for."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.publication</span><span class="w"> </span><span class="kn">import</span> <span class="n">what_is_missing</span>
+
     <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">what_is_missing</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="s2">"core-archive"</span><span class="p">,</span> <span class="n">request</span><span class="p">)]</span>
+
+
 </pre></div>
 </div>
 </div>
@@ -399,6 +407,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">sediments/publication.py</span><a class="headerlink" aria-label="Link to this code: sediments/publication.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">record_doi</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">doi</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Keep the DOI the archive returned on the dataset's identifiers page."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.import_export.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">recorded_doi</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetIdentifier</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">DOI</span>
+
     <span class="n">DatasetIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">update_or_create</span><span class="p">(</span>
         <span class="n">related</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">type_id</span><span class="o">=</span><span class="n">DOI</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="n">doi</span><span class="p">}</span>
     <span class="p">)</span>

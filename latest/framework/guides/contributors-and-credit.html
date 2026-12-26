@@ -547,16 +547,24 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>A page attaches the error to a field, and a test asserts on the code:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">guide_examples/uncrediting.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/uncrediting.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refusal_codes</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">contribution</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Remove a credit and list the codes of the refusal, when there is one."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.crediting</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crediting</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.crediting</span><span class="w"> </span><span class="kn">import</span> <span class="n">Crediting</span>
 
-<span class="n">crediting</span> <span class="o">=</span> <span class="n">Crediting</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">crediting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">codes</span> <span class="o">=</span> <span class="p">[</span><span class="n">error</span><span class="o">.</span><span class="n">code</span> <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">refused</span><span class="o">.</span><span class="n">error_list</span><span class="p">]</span>
+    <span class="n">crediting</span> <span class="o">=</span> <span class="n">Crediting</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">crediting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">contribution</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="n">codes</span> <span class="o">=</span> <span class="p">[</span><span class="n">error</span><span class="o">.</span><span class="n">code</span> <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">refused</span><span class="o">.</span><span class="n">error_list</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">codes</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>When the contribution is the only manager’s, <code class="docutils literal notranslate"><span class="pre">codes</span></code> is <code class="docutils literal notranslate"><span class="pre">[&quot;last_manager&quot;]</span></code> and the message reads “Ada Byron is the only person who can manage this sample. Give someone else “Can manage” first.” When several refusals apply to one <code class="docutils literal notranslate"><span class="pre">update</span></code>, the error holds them all in <code class="docutils literal notranslate"><span class="pre">error_list</span></code>.</p>
 </section>
@@ -573,12 +581,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Affiliations<a class="headerlink" aria-label="Link to this heading: Affiliations" href="#affiliations" title="Link to this heading">¶</a></h2>
 <p>A person’s affiliations say where they work, and a credit can name the organization the person was credited from on that record. Pass it as <code class="docutils literal notranslate"><span class="pre">organization</span></code> to <code class="docutils literal notranslate"><span class="pre">add</span></code> or <code class="docutils literal notranslate"><span class="pre">credit</span></code>, and the organization is listed on the record too. It is kept with the credit and doesn’t follow the person’s profile. Removing that organization from the record is refused with <code class="docutils literal notranslate"><span class="pre">credited_from</span></code> until those people are credited from another organization or from none.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Affiliating(person)</span></code> is the one place a person’s affiliations change. <code class="docutils literal notranslate"><span class="pre">affiliate</span></code> adds an organization as a member when the person has a verified email address at its domains or nobody manages it, and as pending otherwise, for its managers to decide. It makes the person’s first affiliation primary. <code class="docutils literal notranslate"><span class="pre">end</span></code>, <code class="docutils literal notranslate"><span class="pre">remove</span></code> and <code class="docutils literal notranslate"><span class="pre">make_primary</span></code> change one affiliation, and <code class="docutils literal notranslate"><span class="pre">create_organization</span></code> makes an organization the portal doesn’t hold together with its owner’s affiliation. Each refusal is an <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> whose message the person can read as it is. An owner is never ended or removed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">guide_examples/uncrediting.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/uncrediting.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">affiliate</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">organization</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Affiliate a person with an organization, as a member or as pending."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
 
-<span class="n">affiliation</span> <span class="o">=</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">person</span><span class="p">)</span><span class="o">.</span><span class="n">affiliate</span><span class="p">(</span>
-    <span class="n">organization</span><span class="p">,</span> <span class="n">department</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span>
-<span class="p">)</span>
+    <span class="n">affiliation</span> <span class="o">=</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">person</span><span class="p">)</span><span class="o">.</span><span class="n">affiliate</span><span class="p">(</span>
+        <span class="n">organization</span><span class="p">,</span> <span class="n">department</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">affiliation</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="managing-organizations">

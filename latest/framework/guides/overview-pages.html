@@ -520,8 +520,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <p>The portal then points its sediment template at the addon’s, instead of at FairDM’s. This is the whole change to the template above:</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">portal/templates/sediments/sedimentsample_overview.html</span><a class="headerlink" aria-label="Link to this code: portal/templates/sediments/sedimentsample_overview.html" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"loans/sample_overview.html"</span> <span class="cp">%}</span>
 </pre></div>
+</div>
 </div>
 <p>Open a sample as a signed-in person and <strong>Request a loan</strong> stands beside <strong>Edit</strong> and leads to <code class="docutils literal notranslate"><span class="pre">/samples/&lt;uuid&gt;/loans/request/</span></code>. Open it as a visitor and the button is gone.</p>
 <div class="warning admonition">
@@ -532,8 +535,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="where-actions-belong">
 <h2>Where actions belong<a class="headerlink" aria-label="Link to this heading: Where actions belong" href="#where-actions-belong" title="Link to this heading">¶</a></h2>
 <p>An action on the whole record goes in <code class="docutils literal notranslate"><span class="pre">overview.manage</span></code>, as above. An action on one part of the record belongs on the panel that shows that part, drawn with <code class="docutils literal notranslate"><span class="pre">c-overview.panel</span></code>, which takes the address as <code class="docutils literal notranslate"><span class="pre">edit_url</span></code> and draws it as the panel’s control beside <strong>See all</strong>. Elsewhere, <code class="docutils literal notranslate"><span class="pre">c-overview.edit</span></code> draws the same control and nothing at all when its address is empty:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">loans/templates/loans/request_control.html</span><a class="headerlink" aria-label="Link to this code: loans/templates/loans/request_control.html" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-overview.edit href="</span><span class="cp">{{</span> <span class="nv">loan_pages.request</span> <span class="cp">}}</span><span class="x">" text="Request a loan" icon="share" only /&gt;</span>
 </pre></div>
+</div>
 </div>
 <p>Pass an empty address to anyone who may not use the action, and the control is absent. The shared parts already follow this: the header’s <strong>Edit</strong>, the keywords’ <strong>Edit</strong>, <strong>Manage</strong> on People and <strong>Delete</strong> as the last line of the Details panel, each drawn from the <a class="reference internal" href="views.html#editing-pages"><span class="std std-ref">editing pages</span></a> the viewer may open. Each control is drawn by the <a class="reference internal" href="../reference/components.html#c-overview-edit"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.edit</span></code> component</span></a>.</p>
 </section>

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/onboarding-steps.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A new account goes through the steps in fairdm.contrib.onboarding.steps.STEPS, and everything that draws, counts or guards the flow reads that tuple. The step objects, the record that remembers whe..." />
-<meta name="description" content="A new account goes through the steps in fairdm.contrib.onboarding.steps.STEPS, and everything that draws, counts or guards the flow reads that tuple. The step objects, the record that remembers whe..." />
+<meta property="og:description" content="A new account goes through the steps in STEPS, and everything that draws, counts or guards the flow reads that tuple. STEPS holds one Step for each page of the flow. The record that remembers where..." />
+<meta name="description" content="A new account goes through the steps in STEPS, and everything that draws, counts or guards the flow reads that tuple. STEPS holds one Step for each page of the flow. The record that remembers where..." />
 
     <title>Onboarding steps &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,30 +402,71 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#step"><code class="xref py py-class docutils literal notranslate"><span class="pre">Step</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#steps">STEPS</a></li>
+<li><a class="daisy-toc-link reference internal" href="#steps"><code class="docutils literal notranslate"><span class="pre">STEPS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#url-names">URL names</a></li>
 <li><a class="daisy-toc-link reference internal" href="#onboarding"><code class="xref py py-class docutils literal notranslate"><span class="pre">Onboarding</span></code></a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#onboardingmanager">OnboardingManager</a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding-mark"><code class="docutils literal notranslate"><span class="pre">Onboarding.mark</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding-has-name"><code class="docutils literal notranslate"><span class="pre">Onboarding.has_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding-run-of-steps"><code class="docutils literal notranslate"><span class="pre">Onboarding.run_of_steps</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager"><code class="docutils literal notranslate"><span class="pre">OnboardingManager</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager-start"><code class="docutils literal notranslate"><span class="pre">OnboardingManager.start</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager-is-held"><code class="docutils literal notranslate"><span class="pre">OnboardingManager.is_held</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager-status-for"><code class="docutils literal notranslate"><span class="pre">OnboardingManager.status_for</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#views">Views</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#stepview"><code class="xref py py-class docutils literal notranslate"><span class="pre">StepView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#stepsindexview">StepsIndexView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#namestepview">NameStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#affiliationsstepview">AffiliationsStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identitycontext">IdentityContext</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identifiersstepview">IdentifiersStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#profilesstepview">ProfilesStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#aboutstepview">AboutStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#confirmstepview">ConfirmStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#finishlaterview">FinishLaterView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identityview">IdentityView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#invitationview-and-invitationansweredview">InvitationView and InvitationAnsweredView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview"><code class="xref py py-class docutils literal notranslate"><span class="pre">StepView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#stepview-position"><code class="docutils literal notranslate"><span class="pre">StepView.position</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-back-url"><code class="docutils literal notranslate"><span class="pre">StepView.back_url</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-return-value"><code class="docutils literal notranslate"><span class="pre">StepView.return_value</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-return-query"><code class="docutils literal notranslate"><span class="pre">StepView.return_query</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-next-url"><code class="docutils literal notranslate"><span class="pre">StepView.next_url</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#receivers">Receivers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#forms">Forms</a></li>
-<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepsindexview"><code class="docutils literal notranslate"><span class="pre">StepsIndexView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#namestepview"><code class="docutils literal notranslate"><span class="pre">NameStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationsstepview"><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identitycontext"><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifiersstepview"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profilesstepview"><code class="docutils literal notranslate"><span class="pre">ProfilesStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#aboutstepview"><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#confirmstepview"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#finishlaterview"><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identityview"><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationview"><code class="docutils literal notranslate"><span class="pre">InvitationView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationansweredview"><code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#receivers">Receivers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#record-how-the-person-joined"><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-the-answer-of-an-invitation"><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#forms">Forms</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#nameform"><code class="docutils literal notranslate"><span class="pre">NameForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#othernameform"><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#othernameformset"><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#join-names"><code class="docutils literal notranslate"><span class="pre">join_names</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationdetailsform"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#aboutform"><code class="docutils literal notranslate"><span class="pre">AboutForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#linkform"><code class="docutils literal notranslate"><span class="pre">LinkForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#baselinkformset"><code class="docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-formset-class"><code class="docutils literal notranslate"><span class="pre">link_formset_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifierform"><code class="docutils literal notranslate"><span class="pre">IdentifierForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#baseidentifierformset"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifier-formset"><code class="docutils literal notranslate"><span class="pre">identifier_formset</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profilesform"><code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationform"><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware-is-page-load"><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_page_load</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware-is-held"><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_held</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware-is-open"><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_open</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#the-organization-picker">The organization picker</a></li>
 </ul>
 </nav>
@@ -433,17 +474,32 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="onboarding-steps">
 <h1>Onboarding steps<a class="headerlink" aria-label="Link to this heading: Onboarding steps" href="#onboarding-steps" title="Link to this heading">¶</a></h1>
-<p>A new account goes through the steps in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.steps.STEPS</span></code>, and everything that draws, counts or guards the flow reads that tuple.</p>
-<p>The step objects, the record that remembers where a person is, each step’s view and form, the middleware that holds an account at the first step and the picker the where-you-work step draws follow. A portal adds a step by <a class="reference internal" href="../guides/accounts-and-profiles.html#onboarding-steps"><span class="std std-ref">extending the flow</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">STEPS</span>
+<p>A new account goes through the steps in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code>, and everything that draws, counts or guards the flow reads that tuple.</p>
+<p><code class="docutils literal notranslate"><span class="pre">STEPS</span></code> holds one <code class="docutils literal notranslate"><span class="pre">Step</span></code> for each page of the flow. The record that remembers where a person is, each step’s view and form, the middleware that holds an account at the first step and the picker the where-you-work step draws all read it. A portal adds a step by <a class="reference internal" href="../guides/accounts-and-profiles.html#onboarding-steps"><span class="std std-ref">extending the flow</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">step_keys</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">STEPS</span>
 
-<span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">key</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">STEPS</span><span class="p">]</span>
-<span class="c1"># ['name', 'affiliations', 'identifiers', 'profiles', 'about', 'confirm']</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">key</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">STEPS</span><span class="p">]</span>
+
+
 </pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">The keys, in order</span><a class="headerlink" aria-label="Link to this code: The keys, in order" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">'name'</span><span class="p">,</span> <span class="s1">'affiliations'</span><span class="p">,</span> <span class="s1">'identifiers'</span><span class="p">,</span> <span class="s1">'profiles'</span><span class="p">,</span> <span class="s1">'about'</span><span class="p">,</span> <span class="s1">'confirm'</span><span class="p">]</span>
+</pre></div>
+</div>
 </div>
 <section id="step">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.steps.html#fairdm.contrib.onboarding.steps.Step" title="fairdm.contrib.onboarding.steps.Step"><code class="xref py py-class docutils literal notranslate"><span class="pre">Step</span></code></a><a class="headerlink" aria-label="Link to this heading: Step" href="#step" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Step</span></code> is a frozen dataclass.</p>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">Step</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.steps</span></code>, a frozen dataclass.</p></li>
+<li><p><strong>What it does</strong>: Describes one step of the flow.</p></li>
+<li><p><strong>Accepts</strong>: The fields below. <code class="docutils literal notranslate"><span class="pre">key</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code> and <code class="docutils literal notranslate"><span class="pre">url_name</span></code> are required.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -496,17 +552,26 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">declare_step</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">Step</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">Step</span>
 
-<span class="n">Step</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"loans"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Lending"</span><span class="p">),</span> <span class="n">url_name</span><span class="o">=</span><span class="s2">"onboarding:loans"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Step</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"loans"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Lending"</span><span class="p">),</span> <span class="n">url_name</span><span class="o">=</span><span class="s2">"onboarding:loans"</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="steps">
-<h2>STEPS<a class="headerlink" aria-label="Link to this heading: STEPS" href="#steps" title="Link to this heading">¶</a></h2>
-<p>A step’s number is its position in the tuple, counting from 1. Nothing names a step by position, so a step that is not in the tuple is neither listed nor counted.</p>
+<h2><code class="docutils literal notranslate"><span class="pre">STEPS</span></code><a class="headerlink" aria-label="Link to this heading: STEPS" href="#steps" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">tuple</span></code> of <code class="docutils literal notranslate"><span class="pre">Step</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Lists the steps in order. A step’s number is its position in the tuple, counting from 1. Nothing names a step by position, so a step that is not in the tuple is neither listed nor counted.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>No.</p></th>
@@ -585,10 +650,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">why</span></code> lines are “Every record you’re credited on cites it.”, “It goes into your credits with its ROR ID.” and “It identifies you on every DOI the portal publishes.”, for the first three.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">step_addresses</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">STEPS</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="n">step</span><span class="o">.</span><span class="n">key</span><span class="p">:</span> <span class="n">reverse</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">url_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">STEPS</span><span class="p">}</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="url-names">
 <h2>URL names<a class="headerlink" aria-label="Link to this heading: URL names" href="#url-names" title="Link to this heading">¶</a></h2>
-<p>All sit in the <code class="docutils literal notranslate"><span class="pre">onboarding</span></code> namespace, and the address of each step is above.</p>
+<p>All sit in the <code class="docutils literal notranslate"><span class="pre">onboarding</span></code> namespace, and the address of each step is in the table above.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
@@ -632,10 +710,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">step_address</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
 
-<span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:name"</span><span class="p">)</span>  <span class="c1"># "/welcome/name/"</span>
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:name"</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="onboarding">
@@ -693,59 +777,100 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mark(key,</span> <span class="pre">skipped=False)</span></code></p></td>
-<td><p>Records the key in <code class="docutils literal notranslate"><span class="pre">done</span></code>, and in <code class="docutils literal notranslate"><span class="pre">skipped</span></code> when skipped. Marking a skipped step again, not skipped, removes it from <code class="docutils literal notranslate"><span class="pre">skipped</span></code>. Saves</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the person’s public name is not empty and <code class="docutils literal notranslate"><span class="pre">name</span></code> is in <code class="docutils literal notranslate"><span class="pre">done</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_of_steps(current)</span></code></p></td>
-<td><p>One dictionary per step: <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">url_name</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code> (<code class="docutils literal notranslate"><span class="pre">done</span></code>, <code class="docutils literal notranslate"><span class="pre">skipped</span></code>, <code class="docutils literal notranslate"><span class="pre">current</span></code> or <code class="docutils literal notranslate"><span class="pre">to_come</span></code>) and <code class="docutils literal notranslate"><span class="pre">can_open</span></code>. A step opens once it is done, skipped or reached, and every step opens once the person has a name</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">record</span> <span class="o">=</span> <span class="n">Onboarding</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
-<span class="n">record</span><span class="o">.</span><span class="n">mark</span><span class="p">(</span><span class="s2">"identifiers"</span><span class="p">,</span> <span class="n">skipped</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<section id="onboarding-mark">
+<span id="onboardingmark"></span><h3><code class="docutils literal notranslate"><span class="pre">Onboarding.mark</span></code><a class="headerlink" aria-label="Link to this heading: Onboarding.mark" href="#onboarding-mark" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">mark(key,</span> <span class="pre">skipped=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">skipped</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Records the key in <code class="docutils literal notranslate"><span class="pre">done</span></code>, and in <code class="docutils literal notranslate"><span class="pre">skipped</span></code> when skipped. Marking a skipped step again, not skipped, removes it from <code class="docutils literal notranslate"><span class="pre">skipped</span></code>. It saves.</p></li>
+<li><p><strong>Accepts</strong>: A step’s key.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="onboarding-has-name">
+<span id="onboardinghas_name"></span><h3><code class="docutils literal notranslate"><span class="pre">Onboarding.has_name</span></code><a class="headerlink" aria-label="Link to this heading: Onboarding.has_name" href="#onboarding-has-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: A property.</p></li>
+<li><p><strong>What it does</strong>: Says whether the person has given their name.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the person’s public name is not empty and <code class="docutils literal notranslate"><span class="pre">name</span></code> is in <code class="docutils literal notranslate"><span class="pre">done</span></code>.</p></li>
+</ul>
+</section>
+<section id="onboarding-run-of-steps">
+<span id="onboardingrun_of_steps"></span><h3><code class="docutils literal notranslate"><span class="pre">Onboarding.run_of_steps</span></code><a class="headerlink" aria-label="Link to this heading: Onboarding.run_of_steps" href="#onboarding-run-of-steps" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">run_of_steps(current)</span></code></p></li>
+<li><p><strong>What it does</strong>: Describes every step for the frame. A step opens once it is done, skipped or reached, and every step opens once the person has a name.</p></li>
+<li><p><strong>Accepts</strong>: The key of the current step.</p></li>
+<li><p><strong>Returns</strong>: One dictionary per step: <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">url_name</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code> (<code class="docutils literal notranslate"><span class="pre">done</span></code>, <code class="docutils literal notranslate"><span class="pre">skipped</span></code>, <code class="docutils literal notranslate"><span class="pre">current</span></code> or <code class="docutils literal notranslate"><span class="pre">to_come</span></code>) and <code class="docutils literal notranslate"><span class="pre">can_open</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">skip_identifiers</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Onboarding</span>
+
+    <span class="n">record</span> <span class="o">=</span> <span class="n">Onboarding</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+    <span class="n">record</span><span class="o">.</span><span class="n">mark</span><span class="p">(</span><span class="s2">"identifiers"</span><span class="p">,</span> <span class="n">skipped</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">record</span>
+
+
 </pre></div>
 </div>
-<section id="onboardingmanager">
-<h3>OnboardingManager<a class="headerlink" aria-label="Link to this heading: OnboardingManager" href="#onboardingmanager" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start(person)</span></code></p></td>
-<td><p>The person’s record, created the first time</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_held(user)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status_for(person)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> when the person never started, or has confirmed with nothing left and no claim waiting. Otherwise <code class="docutils literal notranslate"><span class="pre">{&quot;parts&quot;,</span> <span class="pre">&quot;done&quot;,</span> <span class="pre">&quot;total&quot;,</span> <span class="pre">&quot;waiting&quot;}</span></code></p></td>
-</tr>
-</tbody>
-</table>
 </div>
+</section>
+</section>
+<section id="onboardingmanager">
+<h2><code class="docutils literal notranslate"><span class="pre">OnboardingManager</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingManager" href="#onboardingmanager" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OnboardingManager</span></code> is <code class="docutils literal notranslate"><span class="pre">Onboarding.objects</span></code>.</p>
+<section id="onboardingmanager-start">
+<span id="onboardingmanagerstart"></span><h3><code class="docutils literal notranslate"><span class="pre">OnboardingManager.start</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingManager.start" href="#onboardingmanager-start" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">start(person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the person their record, creating it the first time.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The person’s <code class="docutils literal notranslate"><span class="pre">Onboarding</span></code>.</p></li>
+</ul>
+</section>
+<section id="onboardingmanager-is-held">
+<span id="onboardingmanageris_held"></span><h3><code class="docutils literal notranslate"><span class="pre">OnboardingManager.is_held</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingManager.is_held" href="#onboardingmanager-is-held" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_held(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Says whether the account is held at the first step.</p></li>
+<li><p><strong>Accepts</strong>: A user.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> for a signed-in account that is not a superuser and whose public name is empty, or that has started, has not confirmed and has not saved the name step.</p></li>
+</ul>
+</section>
+<section id="onboardingmanager-status-for">
+<span id="onboardingmanagerstatus_for"></span><h3><code class="docutils literal notranslate"><span class="pre">OnboardingManager.status_for</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingManager.status_for" href="#onboardingmanager-status-for" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">status_for(person)</span></code></p></li>
+<li><p><strong>What it does</strong>: Works out what the home page asks of the person.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code> when the person never started, or has confirmed with nothing left and no claim waiting. Otherwise <code class="docutils literal notranslate"><span class="pre">{&quot;parts&quot;,</span> <span class="pre">&quot;done&quot;,</span> <span class="pre">&quot;total&quot;,</span> <span class="pre">&quot;waiting&quot;}</span></code>.</p></li>
+</ul>
 <p><code class="docutils literal notranslate"><span class="pre">parts</span></code> holds, for each citable step not yet done or skipped, then confirming, a dictionary of <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">why</span></code> and <code class="docutils literal notranslate"><span class="pre">url_name</span></code>. <code class="docutils literal notranslate"><span class="pre">total</span></code> is the number of citable steps plus one, <code class="docutils literal notranslate"><span class="pre">done</span></code> is <code class="docutils literal notranslate"><span class="pre">total</span></code> minus the parts, and <code class="docutils literal notranslate"><span class="pre">waiting</span></code> counts the person’s pending profile claims. The <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> part reads “Link your ORCID iD” for as long as <code class="docutils literal notranslate"><span class="pre">Identifying(person).orcid()</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, done or skipped, comes right after the name and is dropped once an iD is linked. A person who has confirmed is not asked to confirm again, and their parts are the iD while none is linked, where they work while they have no organization and have not said they work independently, and any step they skipped. The confirming part reads “Confirm your profile” with the line “Your profile goes live when you confirm it.”.</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">progress</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Onboarding</span>
+
+    <span class="k">return</span> <span class="n">Onboarding</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">status_for</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 <section id="views">
 <h2>Views<a class="headerlink" aria-label="Link to this heading: Views" href="#views" title="Link to this heading">¶</a></h2>
-<p>Each step is a view extending <code class="docutils literal notranslate"><span class="pre">StepView</span></code>, which requires sign-in.</p>
+<p>Each step is a view extending <code class="docutils literal notranslate"><span class="pre">StepView</span></code>, which requires sign-in. Reversing each step’s <code class="docutils literal notranslate"><span class="pre">url_name</span></code> gives the address of its view.</p>
 <section id="stepview">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.views.html#fairdm.contrib.onboarding.views.StepView" title="fairdm.contrib.onboarding.views.StepView"><code class="xref py py-class docutils literal notranslate"><span class="pre">StepView</span></code></a><a class="headerlink" aria-label="Link to this heading: StepView" href="#stepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">StepView</span></code> starts the person’s record and gives the frame the run of steps.</p>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">StepView</span></code>, a <code class="docutils literal notranslate"><span class="pre">TemplateView</span></code> that requires sign-in.</p></li>
+<li><p><strong>What it does</strong>: Starts the person’s record and gives the frame the run of steps.</p></li>
+<li><p><strong>Accepts</strong>: The attributes below, set on a subclass.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -773,44 +898,79 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">position()</span></code></p></td>
-<td><p>The index in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">back_url()</span></code></p></td>
-<td><p>The address of the step before, keeping the way back, or <code class="docutils literal notranslate"><span class="pre">None</span></code> on the first</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">return_value()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">profile</span></code> when <code class="docutils literal notranslate"><span class="pre">?next=</span></code> holds it, otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">return_query()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">next_url()</span></code></p></td>
-<td><p>The person’s editing page for <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, the confirm step for <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code>, otherwise the next step, and the confirm step after the last</p></td>
-</tr>
-</tbody>
-</table>
-</div>
 <p>The context holds <code class="docutils literal notranslate"><span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">total</span></code>, <code class="docutils literal notranslate"><span class="pre">back_url</span></code>, <code class="docutils literal notranslate"><span class="pre">return_query</span></code>, <code class="docutils literal notranslate"><span class="pre">completed</span></code>, <code class="docutils literal notranslate"><span class="pre">can_finish_later</span></code> (not confirmed and has a name) and <code class="docutils literal notranslate"><span class="pre">can_sign_out</span></code> (not confirmed and no name). <code class="docutils literal notranslate"><span class="pre">RETURN_PARAM</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;next&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">RETURN_VALUES</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;confirm&quot;,</span> <span class="pre">&quot;profile&quot;)</span></code>, compared with the query and never used as an address, and the form and Back both keep the query.</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding</span><span class="w"> </span><span class="kn">import</span> <span class="n">views</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LoansStepView</span><span class="p">(</span><span class="n">views</span><span class="o">.</span><span class="n">StepView</span><span class="p">):</span>
+    <span class="n">needs_name</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">step_key</span> <span class="o">=</span> <span class="s2">"loans"</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"loans/onboarding_loans.html"</span>
+
+
+</pre></div>
+</div>
+</div>
+<section id="stepview-position">
+<h4><code class="docutils literal notranslate"><span class="pre">StepView.position</span></code><a class="headerlink" aria-label="Link to this heading: StepView.position" href="#stepview-position" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">position()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the step’s place in <code class="docutils literal notranslate"><span class="pre">STEPS</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The index, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="stepview-back-url">
+<h4><code class="docutils literal notranslate"><span class="pre">StepView.back_url</span></code><a class="headerlink" aria-label="Link to this heading: StepView.back_url" href="#stepview-back-url" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">back_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the step before this one, keeping the way back.</p></li>
+<li><p><strong>Returns</strong>: The address, or <code class="docutils literal notranslate"><span class="pre">None</span></code> on the first step.</p></li>
+</ul>
+</section>
+<section id="stepview-return-value">
+<h4><code class="docutils literal notranslate"><span class="pre">StepView.return_value</span></code><a class="headerlink" aria-label="Link to this heading: StepView.return_value" href="#stepview-return-value" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">return_value()</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads where the step was opened from.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">profile</span></code> when <code class="docutils literal notranslate"><span class="pre">?next=</span></code> holds it, otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="stepview-return-query">
+<h4><code class="docutils literal notranslate"><span class="pre">StepView.return_query</span></code><a class="headerlink" aria-label="Link to this heading: StepView.return_query" href="#stepview-return-query" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">return_query()</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds the query a step’s form posts to, to keep the way back.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code> or <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+</ul>
+</section>
+<section id="stepview-next-url">
+<h4><code class="docutils literal notranslate"><span class="pre">StepView.next_url</span></code><a class="headerlink" aria-label="Link to this heading: StepView.next_url" href="#stepview-next-url" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">next_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds where the person goes once the step is saved or skipped.</p></li>
+<li><p><strong>Returns</strong>: The person’s editing page for <code class="docutils literal notranslate"><span class="pre">?next=profile</span></code>, the confirm step for <code class="docutils literal notranslate"><span class="pre">?next=confirm</span></code>, otherwise the next step, and the confirm step after the last.</p></li>
+</ul>
+</section>
 </section>
 <section id="stepsindexview">
-<h3>StepsIndexView<a class="headerlink" aria-label="Link to this heading: StepsIndexView" href="#stepsindexview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/</span></code> redirects to <code class="docutils literal notranslate"><span class="pre">home</span></code> for a person who has confirmed, otherwise to the first step not in <code class="docutils literal notranslate"><span class="pre">done</span></code>, and to <code class="docutils literal notranslate"><span class="pre">home</span></code> when none is left.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">StepsIndexView</span></code><a class="headerlink" aria-label="Link to this heading: StepsIndexView" href="#stepsindexview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">StepsIndexView</span></code> at <code class="docutils literal notranslate"><span class="pre">welcome/</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sends a person who has confirmed to <code class="docutils literal notranslate"><span class="pre">home</span></code>, and otherwise to the first step not in <code class="docutils literal notranslate"><span class="pre">done</span></code>, or to <code class="docutils literal notranslate"><span class="pre">home</span></code> when none is left.</p></li>
+</ul>
 </section>
 <section id="namestepview">
-<h3>NameStepView<a class="headerlink" aria-label="Link to this heading: NameStepView" href="#namestepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/name/</span></code> shows <code class="docutils literal notranslate"><span class="pre">NameForm</span></code> and the other names, and in one transaction stores <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code> and <code class="docutils literal notranslate"><span class="pre">Onboarding.single_name</span></code>, then marks the step.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">NameStepView</span></code><a class="headerlink" aria-label="Link to this heading: NameStepView" href="#namestepview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">NameStepView</span></code> at <code class="docutils literal notranslate"><span class="pre">welcome/name/</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Shows <code class="docutils literal notranslate"><span class="pre">NameForm</span></code> and the other names, and in one transaction stores <code class="docutils literal notranslate"><span class="pre">first_name</span></code>, <code class="docutils literal notranslate"><span class="pre">last_name</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">alternative_names</span></code> and <code class="docutils literal notranslate"><span class="pre">Onboarding.single_name</span></code>, then marks the step.</p></li>
+</ul>
 </section>
 <section id="affiliationsstepview">
-<h3>AffiliationsStepView<a class="headerlink" aria-label="Link to this heading: AffiliationsStepView" href="#affiliationsstepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/where-you-work/</span></code> needs a name. Its <code class="docutils literal notranslate"><span class="pre">stage</span></code> query values answer for htmx with a part of the picker alone, and its POST <code class="docutils literal notranslate"><span class="pre">action</span></code> values decide what the step does.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView</span></code><a class="headerlink" aria-label="Link to this heading: AffiliationsStepView" href="#affiliationsstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView</span></code> is at <code class="docutils literal notranslate"><span class="pre">welcome/where-you-work/</span></code> and needs a name. Its <code class="docutils literal notranslate"><span class="pre">stage</span></code> query values answer for htmx with a part of the picker alone, and its POST <code class="docutils literal notranslate"><span class="pre">action</span></code> values decide what the step does.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">stage</span></code> (GET)</p></th>
@@ -855,12 +1015,35 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Every ROR fetch counts against the person’s search limit. A pick ROR cannot answer, or one past the limit, adds nothing and shows the picker with a request to try again. Back goes to the name step. For a person who has confirmed, the step goes on to the editing page. Each change goes through <a class="reference internal" href="affiliating.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Affiliating</span></code></span></a>.</p>
 </section>
 <section id="identitycontext">
-<h3>IdentityContext<a class="headerlink" aria-label="Link to this heading: IdentityContext" href="#identitycontext" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code> is a mixin listed before the view class it extends. It adds <code class="docutils literal notranslate"><span class="pre">orcid</span></code> (the linked iD or <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">orcid_account</span></code> (the allauth account or <code class="docutils literal notranslate"><span class="pre">None</span></code>) and <code class="docutils literal notranslate"><span class="pre">orcid_available</span></code> (<code class="docutils literal notranslate"><span class="pre">False</span></code> when the portal has no ORCID application). <code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code>, <code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code> and <code class="docutils literal notranslate"><span class="pre">IdentityView</span></code> use it.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code><a class="headerlink" aria-label="Link to this heading: IdentityContext" href="#identitycontext" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>, a mixin listed before the view class it extends.</p></li>
+<li><p><strong>What it does</strong>: Adds <code class="docutils literal notranslate"><span class="pre">orcid</span></code> (the linked iD or <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">orcid_account</span></code> (the allauth account or <code class="docutils literal notranslate"><span class="pre">None</span></code>) and <code class="docutils literal notranslate"><span class="pre">orcid_available</span></code> (<code class="docutils literal notranslate"><span class="pre">False</span></code> when the portal has no ORCID application) to the context. <code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code>, <code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code> and <code class="docutils literal notranslate"><span class="pre">IdentityView</span></code> use it.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.views.generic</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemplateView</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding</span><span class="w"> </span><span class="kn">import</span> <span class="n">views</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LoansStepView</span><span class="p">(</span><span class="n">views</span><span class="o">.</span><span class="n">StepView</span><span class="p">):</span>
+    <span class="n">needs_name</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">step_key</span> <span class="o">=</span> <span class="s2">"loans"</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"loans/onboarding_loans.html"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LoansIdentityView</span><span class="p">(</span><span class="n">views</span><span class="o">.</span><span class="n">IdentityContext</span><span class="p">,</span> <span class="n">TemplateView</span><span class="p">):</span>
+    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"loans/identity.html"</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="identifiersstepview">
-<h3>IdentifiersStepView<a class="headerlink" aria-label="Link to this heading: IdentifiersStepView" href="#identifiersstepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/personal-identifiers/</span></code> needs a name. It draws <code class="docutils literal notranslate"><span class="pre">c-onboarding.orcid-panel</span></code> and the rows of the person’s other identifiers, and adds <code class="docutils literal notranslate"><span class="pre">ids</span></code> and <code class="docutils literal notranslate"><span class="pre">refused</span></code> to the context.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code><a class="headerlink" aria-label="Link to this heading: IdentifiersStepView" href="#identifiersstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code> is at <code class="docutils literal notranslate"><span class="pre">welcome/personal-identifiers/</span></code> and needs a name. It draws <code class="docutils literal notranslate"><span class="pre">c-onboarding.orcid-panel</span></code> and the rows of the person’s other identifiers, and adds <code class="docutils literal notranslate"><span class="pre">ids</span></code> and <code class="docutils literal notranslate"><span class="pre">refused</span></code> to the context.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>POST</p></th>
@@ -883,8 +1066,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A saved or skipped step goes to <code class="docutils literal notranslate"><span class="pre">next_url()</span></code>, which for a person who has confirmed is the editing page. Back goes to the where-you-work step. The ORCID iD itself is kept by <a class="reference internal" href="identifying.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Identifying</span></code></span></a>.</p>
 </section>
 <section id="profilesstepview">
-<h3>ProfilesStepView<a class="headerlink" aria-label="Link to this heading: ProfilesStepView" href="#profilesstepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/is-this-you/</span></code> may be looked at without a name, and saving needs one. It offers the profiles <code class="docutils literal notranslate"><span class="pre">candidates_for</span></code> finds, leaving out those the person already decided, as one <code class="docutils literal notranslate"><span class="pre">CardSelectMultiple</span></code> of <code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code>.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">ProfilesStepView</span></code><a class="headerlink" aria-label="Link to this heading: ProfilesStepView" href="#profilesstepview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ProfilesStepView</span></code> is at <code class="docutils literal notranslate"><span class="pre">welcome/is-this-you/</span></code>. It may be looked at without a name, and saving needs one. It offers the profiles <code class="docutils literal notranslate"><span class="pre">candidates_for</span></code> finds, leaving out those the person already decided, as one <code class="docutils literal notranslate"><span class="pre">CardSelectMultiple</span></code> of <code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Chosen card</p></th>
@@ -907,20 +1090,30 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Cards not chosen record nothing. The step is marked either way, and the context holds <code class="docutils literal notranslate"><span class="pre">candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">joined</span></code>, <code class="docutils literal notranslate"><span class="pre">pending</span></code>, <code class="docutils literal notranslate"><span class="pre">orcid_linked</span></code>, <code class="docutils literal notranslate"><span class="pre">other_names</span></code> and <code class="docutils literal notranslate"><span class="pre">claim_docs_url</span></code>. <a class="reference internal" href="profile-claiming.html#joining"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">join</span></code> and <code class="docutils literal notranslate"><span class="pre">ask</span></code></span></a> record a chosen card.</p>
 </section>
 <section id="aboutstepview">
-<h3>AboutStepView<a class="headerlink" aria-label="Link to this heading: AboutStepView" href="#aboutstepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/about-you/</span></code> needs a name. It shows <code class="docutils literal notranslate"><span class="pre">AboutForm</span></code> and the links, and in one transaction stores <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code> and marks the step. <code class="docutils literal notranslate"><span class="pre">action=skip</span></code> stores nothing and marks it skipped. Back goes to the Is this you? step.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code><a class="headerlink" aria-label="Link to this heading: AboutStepView" href="#aboutstepview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code> at <code class="docutils literal notranslate"><span class="pre">welcome/about-you/</span></code>, which needs a name.</p></li>
+<li><p><strong>What it does</strong>: Shows <code class="docutils literal notranslate"><span class="pre">AboutForm</span></code> and the links, and in one transaction stores <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code> and marks the step. <code class="docutils literal notranslate"><span class="pre">action=skip</span></code> stores nothing and marks it skipped. Back goes to the Is this you? step.</p></li>
+</ul>
 </section>
 <section id="confirmstepview">
-<h3>ConfirmStepView<a class="headerlink" aria-label="Link to this heading: ConfirmStepView" href="#confirmstepview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/confirm/</span></code> may be looked at without a name, and confirming needs one. The context holds <code class="docutils literal notranslate"><span class="pre">person</span></code>, <code class="docutils literal notranslate"><span class="pre">identifiers_shown</span></code> (label and shown value of each other identifier), <code class="docutils literal notranslate"><span class="pre">organizations</span></code> (current ones, the primary first), and <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>’s values. A POST sets <code class="docutils literal notranslate"><span class="pre">completed</span></code> once, adds the message “Your profile is live.” and redirects to <code class="docutils literal notranslate"><span class="pre">home</span></code>. It changes nothing on the person.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code><a class="headerlink" aria-label="Link to this heading: ConfirmStepView" href="#confirmstepview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code> at <code class="docutils literal notranslate"><span class="pre">welcome/confirm/</span></code>. It may be looked at without a name, and confirming needs one.</p></li>
+<li><p><strong>What it does</strong>: A POST sets <code class="docutils literal notranslate"><span class="pre">completed</span></code> once, adds the message “Your profile is live.” and redirects to <code class="docutils literal notranslate"><span class="pre">home</span></code>. It changes nothing on the person.</p></li>
+<li><p><strong>Returns</strong>: A context of <code class="docutils literal notranslate"><span class="pre">person</span></code>, <code class="docutils literal notranslate"><span class="pre">identifiers_shown</span></code> (label and shown value of each other identifier), <code class="docutils literal notranslate"><span class="pre">organizations</span></code> (current ones, the primary first), and <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>’s values.</p></li>
+</ul>
 </section>
 <section id="finishlaterview">
-<h3>FinishLaterView<a class="headerlink" aria-label="Link to this heading: FinishLaterView" href="#finishlaterview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">welcome/later/</span></code> accepts POST only. For a person with a name it adds the message “Your profile is saved as it is. Pick up where you left off from your home page.” and goes to <code class="docutils literal notranslate"><span class="pre">home</span></code>. Otherwise it adds “Tell us your name first. Everything after it can wait.” and goes to the name step.</p>
+<h3><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code><a class="headerlink" aria-label="Link to this heading: FinishLaterView" href="#finishlaterview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code> at <code class="docutils literal notranslate"><span class="pre">welcome/later/</span></code>, which accepts POST only.</p></li>
+<li><p><strong>What it does</strong>: For a person with a name it adds the message “Your profile is saved as it is. Pick up where you left off from your home page.” and goes to <code class="docutils literal notranslate"><span class="pre">home</span></code>. Otherwise it adds “Tell us your name first. Everything after it can wait.” and goes to the name step.</p></li>
+</ul>
 </section>
 <section id="identityview">
-<h3>IdentityView<a class="headerlink" aria-label="Link to this heading: IdentityView" href="#identityview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">account-center/identity/</span></code> requires sign-in and sits in the Account Center under an Identity group of <code class="docutils literal notranslate"><span class="pre">AccountCenterMenu</span></code>, loaded from <code class="docutils literal notranslate"><span class="pre">menus.py</span></code>. It adds <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>’s values and:</p>
+<h3><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code><a class="headerlink" aria-label="Link to this heading: IdentityView" href="#identityview" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code> is at <code class="docutils literal notranslate"><span class="pre">account-center/identity/</span></code>. It requires sign-in and sits in the Account Center under an Identity group of <code class="docutils literal notranslate"><span class="pre">AccountCenterMenu</span></code>, loaded from <code class="docutils literal notranslate"><span class="pre">menus.py</span></code>. It adds <code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code>’s values and:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Context key</p></th>
@@ -945,97 +1138,183 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>A POST saves the rows with <code class="docutils literal notranslate"><span class="pre">Identifying.save_other_identifiers</span></code> for the signed-in person only, adds “Your identifiers are saved.” and redirects to <code class="docutils literal notranslate"><span class="pre">#identifiers</span></code>. A refused row shows the page again. A portal that turns on another allauth provider sees it listed once a person connects it.</p>
 </section>
-<section id="invitationview-and-invitationansweredview">
-<h3>InvitationView and InvitationAnsweredView<a class="headerlink" aria-label="Link to this heading: InvitationView and InvitationAnsweredView" href="#invitationview-and-invitationansweredview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">InvitationView</span></code> and <code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code> need no sign-in and send <code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">same-origin</span></code>. A closed invitation renders <code class="docutils literal notranslate"><span class="pre">onboarding/join/invitation_closed.html</span></code>, and an unknown token is a 404. A valid answer of <code class="docutils literal notranslate"><span class="pre">join</span></code> puts <code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code> in the session and redirects to <code class="docutils literal notranslate"><span class="pre">account_signup?email=&lt;address&gt;</span></code>. The other two answers redirect to <code class="docutils literal notranslate"><span class="pre">invitation-answered</span></code>. <a class="reference internal" href="profile-claiming.html#invitations"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">answer</span></code></span></a> stores them.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:invitation"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"token"</span><span class="p">:</span> <span class="n">invitation</span><span class="o">.</span><span class="n">token</span><span class="p">})</span>
+<section id="invitationview">
+<h3><code class="docutils literal notranslate"><span class="pre">InvitationView</span></code><a class="headerlink" aria-label="Link to this heading: InvitationView" href="#invitationview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">InvitationView</span></code> at <code class="docutils literal notranslate"><span class="pre">invitation/&lt;uuid:token&gt;/</span></code>. It needs no sign-in and sends <code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">same-origin</span></code>.</p></li>
+<li><p><strong>What it does</strong>: A valid answer of <code class="docutils literal notranslate"><span class="pre">join</span></code> puts <code class="docutils literal notranslate"><span class="pre">account_verified_email</span></code> in the session and redirects to <code class="docutils literal notranslate"><span class="pre">account_signup?email=&lt;address&gt;</span></code>. The other two answers redirect to <code class="docutils literal notranslate"><span class="pre">invitation-answered</span></code>. <a class="reference internal" href="profile-claiming.html#invitations"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">answer</span></code></span></a> stores them.</p></li>
+<li><p><strong>Raises</strong>: A 404 for an unknown token. A closed invitation renders <code class="docutils literal notranslate"><span class="pre">onboarding/join/invitation_closed.html</span></code>.</p></li>
+</ul>
+</section>
+<section id="invitationansweredview">
+<h3><code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code><a class="headerlink" aria-label="Link to this heading: InvitationAnsweredView" href="#invitationansweredview" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code> at <code class="docutils literal notranslate"><span class="pre">invitation/&lt;uuid:token&gt;/thanks/</span></code>. It needs no sign-in and sends <code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">same-origin</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Thanks the person once they have answered.</p></li>
+<li><p><strong>Raises</strong>: A 404 for an unknown token. A closed invitation renders <code class="docutils literal notranslate"><span class="pre">onboarding/join/invitation_closed.html</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">invitation_address</span><span class="p">(</span><span class="n">invitation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s2">"onboarding:invitation"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"token"</span><span class="p">:</span> <span class="n">invitation</span><span class="o">.</span><span class="n">token</span><span class="p">})</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 </section>
 <section id="receivers">
 <h2>Receivers<a class="headerlink" aria-label="Link to this heading: Receivers" href="#receivers" title="Link to this heading">¶</a></h2>
-<p>Defined in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.signals</span></code>, both on allauth’s <code class="docutils literal notranslate"><span class="pre">user_signed_up</span></code>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Receiver</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code></p></td>
-<td><p>Starts the person’s record and sets <code class="docutils literal notranslate"><span class="pre">route</span></code> to <code class="docutils literal notranslate"><span class="pre">orcid</span></code> when a social login signed them up, <code class="docutils literal notranslate"><span class="pre">email</span></code> otherwise</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code></p></td>
-<td><p>For each of the person’s invitations with no answer and an address they have verified, sets the answer <code class="docutils literal notranslate"><span class="pre">joined</span></code> and the time</p></td>
-</tr>
-</tbody>
-</table>
+<p>Both are in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.onboarding.signals</span></code>, on allauth’s <code class="docutils literal notranslate"><span class="pre">user_signed_up</span></code>.</p>
+<section id="record-how-the-person-joined">
+<span id="record_how_the_person_joined"></span><h3><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code><a class="headerlink" aria-label="Link to this heading: record_how_the_person_joined" href="#record-how-the-person-joined" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code>, a signal receiver.</p></li>
+<li><p><strong>What it does</strong>: Starts the person’s record and sets <code class="docutils literal notranslate"><span class="pre">route</span></code> to <code class="docutils literal notranslate"><span class="pre">orcid</span></code> when a social login signed them up, <code class="docutils literal notranslate"><span class="pre">email</span></code> otherwise.</p></li>
+</ul>
+</section>
+<section id="record-the-answer-of-an-invitation">
+<span id="record_the_answer_of_an_invitation"></span><h3><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code><a class="headerlink" aria-label="Link to this heading: record_the_answer_of_an_invitation" href="#record-the-answer-of-an-invitation" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code>, a signal receiver.</p></li>
+<li><p><strong>What it does</strong>: For each of the person’s invitations with no answer and an address they have verified, sets the answer <code class="docutils literal notranslate"><span class="pre">joined</span></code> and the time.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">how_the_person_joined</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">ada</span><span class="o">.</span><span class="n">onboarding</span><span class="o">.</span><span class="n">route</span>
+
+
+</pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="forms">
 <h2>Forms<a class="headerlink" aria-label="Link to this heading: Forms" href="#forms" title="Link to this heading">¶</a></h2>
-<p>All forms draw no <code class="docutils literal notranslate"><span class="pre">form</span></code> tag.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>What it holds</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NameForm(person=None,</span> <span class="pre">single_name=False)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">given_name</span></code> and <code class="docutils literal notranslate"><span class="pre">family_name</span></code> (150 characters each), <code class="docutils literal notranslate"><span class="pre">single_name</span></code> and <code class="docutils literal notranslate"><span class="pre">public_name</span></code> (255). The given name is required, with “Enter your given names”, or “Enter your name” when <code class="docutils literal notranslate"><span class="pre">single_name</span></code> is set. The family name is required, with “Enter your family name, or tick that you have only one name”, unless <code class="docutils literal notranslate"><span class="pre">single_name</span></code> is set, and is cleared then. <code class="docutils literal notranslate"><span class="pre">initial_for(person,</span> <span class="pre">single_name)</span></code> fills the form, leaving <code class="docutils literal notranslate"><span class="pre">public_name</span></code> empty when it is only the two names together, and <code class="docutils literal notranslate"><span class="pre">stored_name()</span></code> returns the public name given, otherwise the two names together</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></p></td>
-<td><p>One other name as <code class="docutils literal notranslate"><span class="pre">given_name</span></code> and <code class="docutils literal notranslate"><span class="pre">family_name</span></code>. <code class="docutils literal notranslate"><span class="pre">joined()</span></code> returns it as stored, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> for an empty or deleted row</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></p></td>
-<td><p>Rows of <code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code> built on <code class="docutils literal notranslate"><span class="pre">BaseOtherNameFormSet</span></code>, with deletion and at most <code class="docutils literal notranslate"><span class="pre">MAX_OTHER_NAMES</span></code> (10). <code class="docutils literal notranslate"><span class="pre">for_names(names,</span> <span class="pre">**kwargs)</span></code> builds a row for each stored name, split at the last space with a single word as a family name, and <code class="docutils literal notranslate"><span class="pre">names()</span></code> returns the stored string of every kept row</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">join_names(given,</span> <span class="pre">family)</span></code></p></td>
-<td><p>The two names with a space, leaving out an empty one</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm(new_org=False,</span> <span class="pre">first=False)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">department</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> (partial dates not in the future, <code class="docutils literal notranslate"><span class="pre">end</span></code> not before <code class="docutils literal notranslate"><span class="pre">start</span></code> at each date’s precision, with “This is before the date you started.”) and <code class="docutils literal notranslate"><span class="pre">main</span></code>. <code class="docutils literal notranslate"><span class="pre">new_org</span></code> adds <code class="docutils literal notranslate"><span class="pre">type</span></code> (default <code class="docutils literal notranslate"><span class="pre">OrganizationType.OTHER</span></code>) and <code class="docutils literal notranslate"><span class="pre">city</span></code>, and <code class="docutils literal notranslate"><span class="pre">first</span></code> leaves out <code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AboutForm</span></code></p></td>
-<td><p>A model form on <code class="docutils literal notranslate"><span class="pre">Person</span></code> with <code class="docutils literal notranslate"><span class="pre">image</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code> (up to 1500 characters)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LinkForm</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code>, up to 500 characters, drawn after a fixed <code class="docutils literal notranslate"><span class="pre">https://</span></code>. A bare address is stored with <code class="docutils literal notranslate"><span class="pre">https://</span></code>, a typed <code class="docutils literal notranslate"><span class="pre">https://</span></code> is not doubled, and <code class="docutils literal notranslate"><span class="pre">http://</span></code> or anything that is not a web address is refused. A stored address shows without its leading <code class="docutils literal notranslate"><span class="pre">https://</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">links()</span></code> returns the address of every kept, non-empty row</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link_formset_class(count)</span></code></p></td>
-<td><p>A links formset class allowing <code class="docutils literal notranslate"><span class="pre">max(MAX_LINKS,</span> <span class="pre">count)</span></code> rows, so a profile with more than three links keeps them all. <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code> is 3</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IdentifierForm(person=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">type</span></code> (ResearcherID or ISNI) and <code class="docutils literal notranslate"><span class="pre">value</span></code> (100 characters). An empty row is ignored. Refused: a type with no value, “Enter the identifier, or remove this row.”, a value with no type, “Choose what kind of identifier this is.”, a value not in the format, “That is not in the %(label)s format, such as %(example)s.”, a value another profile holds, “Another profile in the portal already holds that %(label)s.” The cleaned value is the stored one</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></p></td>
-<td><p>Refuses a second row of one type with “You have already given an identifier of this type.”. <code class="docutils literal notranslate"><span class="pre">rows()</span></code> returns the <code class="docutils literal notranslate"><span class="pre">(type,</span> <span class="pre">value)</span></code> of every kept, non-empty row</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IdentifierFormSet</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier_formset(person,</span> <span class="pre">data=None)</span></code></p></td>
-<td><p>At most one row per offered type, prefix <code class="docutils literal notranslate"><span class="pre">ids</span></code>. Bound to <code class="docutils literal notranslate"><span class="pre">data</span></code> when given, otherwise filled from the ResearcherID and ISNI the person holds, or one empty row</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProfilesForm(candidates=())</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles</span></code> (cards) and <code class="docutils literal notranslate"><span class="pre">note</span></code> (1000 characters). <code class="docutils literal notranslate"><span class="pre">candidates</span></code> maps a profile’s key to its <code class="docutils literal notranslate"><span class="pre">Candidate</span></code>, <code class="docutils literal notranslate"><span class="pre">needs_review</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> when any card matched by name only, and <code class="docutils literal notranslate"><span class="pre">chosen()</span></code> returns the selected candidates</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">answer</span></code> (<code class="docutils literal notranslate"><span class="pre">InvitationForm.JOIN</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;join&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT_ME</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;not-me&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">OBJECT</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;object&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">objection</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> (1000). <code class="docutils literal notranslate"><span class="pre">OBJECT</span></code> requires an objection, “Choose why you would like not to be listed.”</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>None of the forms draws a <code class="docutils literal notranslate"><span class="pre">form</span></code> tag.</p>
+<section id="nameform">
+<h3><code class="docutils literal notranslate"><span class="pre">NameForm</span></code><a class="headerlink" aria-label="Link to this heading: NameForm" href="#nameform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">NameForm(person=None,</span> <span class="pre">single_name=False)</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">given_name</span></code> and <code class="docutils literal notranslate"><span class="pre">family_name</span></code> (150 characters each), <code class="docutils literal notranslate"><span class="pre">single_name</span></code> and <code class="docutils literal notranslate"><span class="pre">public_name</span></code> (255). The given name is required, with “Enter your given names”, or “Enter your name” when <code class="docutils literal notranslate"><span class="pre">single_name</span></code> is set. The family name is required, with “Enter your family name, or tick that you have only one name”, unless <code class="docutils literal notranslate"><span class="pre">single_name</span></code> is set, and is cleared then. <code class="docutils literal notranslate"><span class="pre">initial_for(person,</span> <span class="pre">single_name)</span></code> fills the form, leaving <code class="docutils literal notranslate"><span class="pre">public_name</span></code> empty when it is only the two names together, and <code class="docutils literal notranslate"><span class="pre">stored_name()</span></code> returns the public name given, otherwise the two names together.</p></li>
+</ul>
+</section>
+<section id="othernameform">
+<h3><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code><a class="headerlink" aria-label="Link to this heading: OtherNameForm" href="#othernameform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds one other name as <code class="docutils literal notranslate"><span class="pre">given_name</span></code> and <code class="docutils literal notranslate"><span class="pre">family_name</span></code>. <code class="docutils literal notranslate"><span class="pre">joined()</span></code> returns it as stored, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> for an empty or deleted row.</p></li>
+</ul>
+</section>
+<section id="othernameformset">
+<h3><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code><a class="headerlink" aria-label="Link to this heading: OtherNameFormSet" href="#othernameformset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code>, rows of <code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code> built on <code class="docutils literal notranslate"><span class="pre">BaseOtherNameFormSet</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Allows deletion and at most <code class="docutils literal notranslate"><span class="pre">MAX_OTHER_NAMES</span></code> (10) rows. <code class="docutils literal notranslate"><span class="pre">for_names(names,</span> <span class="pre">**kwargs)</span></code> builds a row for each stored name, split at the last space with a single word as a family name, and <code class="docutils literal notranslate"><span class="pre">names()</span></code> returns the stored string of every kept row.</p></li>
+</ul>
+</section>
+<section id="join-names">
+<span id="join_names"></span><h3><code class="docutils literal notranslate"><span class="pre">join_names</span></code><a class="headerlink" aria-label="Link to this heading: join_names" href="#join-names" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">join_names(given,</span> <span class="pre">family)</span></code></p></li>
+<li><p><strong>What it does</strong>: Joins the two names with a space, leaving out an empty one.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="affiliationdetailsform">
+<h3><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code><a class="headerlink" aria-label="Link to this heading: AffiliationDetailsForm" href="#affiliationdetailsform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm(new_org=False,</span> <span class="pre">first=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">new_org</span></code> and <code class="docutils literal notranslate"><span class="pre">first</span></code> are <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">department</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> (partial dates not in the future, <code class="docutils literal notranslate"><span class="pre">end</span></code> not before <code class="docutils literal notranslate"><span class="pre">start</span></code> at each date’s precision, with “This is before the date you started.”) and <code class="docutils literal notranslate"><span class="pre">main</span></code>. <code class="docutils literal notranslate"><span class="pre">new_org</span></code> adds <code class="docutils literal notranslate"><span class="pre">type</span></code> (default <code class="docutils literal notranslate"><span class="pre">OrganizationType.OTHER</span></code>) and <code class="docutils literal notranslate"><span class="pre">city</span></code>, and <code class="docutils literal notranslate"><span class="pre">first</span></code> leaves out <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
+</ul>
+</section>
+<section id="aboutform">
+<h3><code class="docutils literal notranslate"><span class="pre">AboutForm</span></code><a class="headerlink" aria-label="Link to this heading: AboutForm" href="#aboutform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">AboutForm</span></code></p></li>
+<li><p><strong>What it does</strong>: Is a model form on <code class="docutils literal notranslate"><span class="pre">Person</span></code> with <code class="docutils literal notranslate"><span class="pre">image</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code> (up to 1500 characters).</p></li>
+</ul>
+</section>
+<section id="linkform">
+<h3><code class="docutils literal notranslate"><span class="pre">LinkForm</span></code><a class="headerlink" aria-label="Link to this heading: LinkForm" href="#linkform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">LinkForm</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">url</span></code>, up to 500 characters, drawn after a fixed <code class="docutils literal notranslate"><span class="pre">https://</span></code>. A bare address is stored with <code class="docutils literal notranslate"><span class="pre">https://</span></code>, a typed <code class="docutils literal notranslate"><span class="pre">https://</span></code> is not doubled, and <code class="docutils literal notranslate"><span class="pre">http://</span></code> or anything that is not a web address is refused. A stored address shows without its leading <code class="docutils literal notranslate"><span class="pre">https://</span></code>.</p></li>
+</ul>
+</section>
+<section id="baselinkformset">
+<h3><code class="docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code><a class="headerlink" aria-label="Link to this heading: BaseLinkFormSet" href="#baselinkformset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></p></li>
+<li><p><strong>What it does</strong>: <code class="docutils literal notranslate"><span class="pre">links()</span></code> returns the address of every kept, non-empty row.</p></li>
+</ul>
+</section>
+<section id="link-formset-class">
+<span id="link_formset_class"></span><h3><code class="docutils literal notranslate"><span class="pre">link_formset_class</span></code><a class="headerlink" aria-label="Link to this heading: link_formset_class" href="#link-formset-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_formset_class(count)</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds a links formset class allowing <code class="docutils literal notranslate"><span class="pre">max(MAX_LINKS,</span> <span class="pre">count)</span></code> rows, so a profile with more than three links keeps them all. <code class="docutils literal notranslate"><span class="pre">MAX_LINKS</span></code> is 3.</p></li>
+<li><p><strong>Returns</strong>: A formset class.</p></li>
+</ul>
+</section>
+<section id="identifierform">
+<h3><code class="docutils literal notranslate"><span class="pre">IdentifierForm</span></code><a class="headerlink" aria-label="Link to this heading: IdentifierForm" href="#identifierform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">IdentifierForm(person=None)</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">type</span></code> (ResearcherID or ISNI) and <code class="docutils literal notranslate"><span class="pre">value</span></code> (100 characters). An empty row is ignored. The cleaned value is the stored one.</p></li>
+<li><p><strong>Raises</strong>: A validation error for a type with no value, “Enter the identifier, or remove this row.”, a value with no type, “Choose what kind of identifier this is.”, a value not in the format, “That is not in the %(label)s format, such as %(example)s.”, and a value another profile holds, “Another profile in the portal already holds that %(label)s.”</p></li>
+</ul>
+</section>
+<section id="baseidentifierformset">
+<h3><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code><a class="headerlink" aria-label="Link to this heading: BaseIdentifierFormSet" href="#baseidentifierformset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses a second row of one type with “You have already given an identifier of this type.”. <code class="docutils literal notranslate"><span class="pre">rows()</span></code> returns the <code class="docutils literal notranslate"><span class="pre">(type,</span> <span class="pre">value)</span></code> of every kept, non-empty row.</p></li>
+</ul>
+</section>
+<section id="identifier-formset">
+<span id="identifier_formset"></span><h3><code class="docutils literal notranslate"><span class="pre">identifier_formset</span></code><a class="headerlink" aria-label="Link to this heading: identifier_formset" href="#identifier-formset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">identifier_formset(person,</span> <span class="pre">data=None)</span></code>, and <code class="docutils literal notranslate"><span class="pre">IdentifierFormSet</span></code>, the class it builds.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">data</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Allows at most one row per offered type, with the prefix <code class="docutils literal notranslate"><span class="pre">ids</span></code>. It is bound to <code class="docutils literal notranslate"><span class="pre">data</span></code> when given, otherwise filled from the ResearcherID and ISNI the person holds, or one empty row.</p></li>
+<li><p><strong>Returns</strong>: A formset.</p></li>
+</ul>
+</section>
+<section id="profilesform">
+<h3><code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code><a class="headerlink" aria-label="Link to this heading: ProfilesForm" href="#profilesform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ProfilesForm(candidates=())</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">profiles</span></code> (cards) and <code class="docutils literal notranslate"><span class="pre">note</span></code> (1000 characters). <code class="docutils literal notranslate"><span class="pre">candidates</span></code> maps a profile’s key to its <code class="docutils literal notranslate"><span class="pre">Candidate</span></code>, <code class="docutils literal notranslate"><span class="pre">needs_review</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> when any card matched by name only, and <code class="docutils literal notranslate"><span class="pre">chosen()</span></code> returns the selected candidates.</p></li>
+</ul>
+</section>
+<section id="invitationform">
+<h3><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code><a class="headerlink" aria-label="Link to this heading: InvitationForm" href="#invitationform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">answer</span></code> (<code class="docutils literal notranslate"><span class="pre">InvitationForm.JOIN</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;join&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT_ME</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;not-me&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">OBJECT</span></code> <code class="docutils literal notranslate"><span class="pre">&quot;object&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">objection</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> (1000).</p></li>
+<li><p><strong>Raises</strong>: A validation error for <code class="docutils literal notranslate"><span class="pre">OBJECT</span></code> with no objection, “Choose why you would like not to be listed.”</p></li>
+</ul>
 <p>Other constants are the key names <code class="docutils literal notranslate"><span class="pre">NAME_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">AFFILIATIONS_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">IDENTIFIERS_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">PROFILES_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">ABOUT_KEY</span></code> and <code class="docutils literal notranslate"><span class="pre">CONFIRM_KEY</span></code>, the formset prefixes <code class="docutils literal notranslate"><span class="pre">OTHER_NAMES_PREFIX</span></code> (<code class="docutils literal notranslate"><span class="pre">others</span></code>) and <code class="docutils literal notranslate"><span class="pre">LINKS_PREFIX</span></code> (<code class="docutils literal notranslate"><span class="pre">links</span></code>), and <code class="docutils literal notranslate"><span class="pre">CLAIM_DOCS_URL</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentifierForm</span>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">identifier_value</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">researcher_id</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentifierForm</span>
 
-<span class="n">form</span> <span class="o">=</span> <span class="n">IdentifierForm</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="n">RESEARCHER_ID</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"a-1234-2008"</span><span class="p">},</span> <span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
-<span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
-<span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span>  <span class="c1"># "A-1234-2008"</span>
+    <span class="n">form</span> <span class="o">=</span> <span class="n">IdentifierForm</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="n">researcher_id</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"a-1234-2008"</span><span class="p">},</span> <span class="n">person</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
+    <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span>  <span class="c1"># "A-1234-2008"</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="onboardingmiddleware">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.onboarding.middleware.html#fairdm.contrib.onboarding.middleware.OnboardingMiddleware" title="fairdm.contrib.onboarding.middleware.OnboardingMiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code></a><a class="headerlink" aria-label="Link to this heading: OnboardingMiddleware" href="#onboardingmiddleware" title="Link to this heading">¶</a></h2>
@@ -1064,32 +1343,38 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>An address whose view comes from a module starting with <code class="docutils literal notranslate"><span class="pre">allauth.</span></code>, and one under <code class="docutils literal notranslate"><span class="pre">STATIC_URL</span></code> or <code class="docutils literal notranslate"><span class="pre">MEDIA_URL</span></code>, stays open too. A step added to <code class="docutils literal notranslate"><span class="pre">STEPS</span></code> is open without a change here, because the names are built from the tuple.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_page_load(request)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for a <code class="docutils literal notranslate"><span class="pre">GET</span></code> that accepts HTML and is not an htmx request</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_held(request)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the account is held and the address is not open. Starts the record when it is</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_open(request)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for an address a held account may open</p></td>
-</tr>
-</tbody>
-</table>
-</div>
 <p><code class="docutils literal notranslate"><span class="pre">NAME_URL</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;onboarding:name&quot;</span></code>.</p>
+<section id="onboardingmiddleware-is-page-load">
+<span id="onboardingmiddlewareis_page_load"></span><h3><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_page_load</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingMiddleware.is_page_load" href="#onboardingmiddleware-is-page-load" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_page_load(request)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> for a <code class="docutils literal notranslate"><span class="pre">GET</span></code> that accepts HTML and is not an htmx request.</p></li>
+</ul>
+</section>
+<section id="onboardingmiddleware-is-held">
+<span id="onboardingmiddlewareis_held"></span><h3><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_held</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingMiddleware.is_held" href="#onboardingmiddleware-is-held" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_held(request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Starts the account’s record when the account is held.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the account is held and the address is not open.</p></li>
+</ul>
+</section>
+<section id="onboardingmiddleware-is-open">
+<span id="onboardingmiddlewareis_open"></span><h3><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_open</span></code><a class="headerlink" aria-label="Link to this heading: OnboardingMiddleware.is_open" href="#onboardingmiddleware-is-open" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_open(request)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> for an address a held account may open.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"allauth.account.middleware.AccountMiddleware"</span><span class="p">,</span>
     <span class="s2">"fairdm.contrib.onboarding.middleware.OnboardingMiddleware"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="the-organization-picker">
 <h2>The organization picker<a class="headerlink" aria-label="Link to this heading: The organization picker" href="#the-organization-picker" title="Link to this heading">¶</a></h2>
@@ -1129,10 +1414,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The constants are <code class="docutils literal notranslate"><span class="pre">ROR_MIN_CHARACTERS</span></code>, <code class="docutils literal notranslate"><span class="pre">ROR_ADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">https://ror.org/{}</span></code>), and <code class="docutils literal notranslate"><span class="pre">MANAGE_PICKER</span></code> and <code class="docutils literal notranslate"><span class="pre">PARENT_PICKER</span></code>, the label, placeholder and <code class="docutils literal notranslate"><span class="pre">organizations=True</span></code> that the organization pages’ searches read. <code class="docutils literal notranslate"><span class="pre">OrganizationPicker</span></code> and the organization pages are in <a class="reference internal" href="managing.html#organizationpicker"><span class="std std-ref">Managing</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">affiliation_results</span>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">reference/onboarding_steps.py</span><a class="headerlink" aria-label="Link to this code: reference/onboarding_steps.py" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">new_organization_row</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.onboarding.picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">affiliation_results</span>
 
-<span class="n">affiliation_results</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="s2">"Geological"</span><span class="p">,</span> <span class="s2">"/welcome/where-you-work/?x=1"</span><span class="p">)[</span><span class="s2">"new_row"</span><span class="p">]</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">affiliation_results</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="s2">"Geological"</span><span class="p">,</span> <span class="s2">"/welcome/where-you-work/?x=1"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">results</span><span class="p">[</span><span class="s2">"new_row"</span><span class="p">]</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -1158,30 +1450,71 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#step"><code class="xref py py-class docutils literal notranslate"><span class="pre">Step</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#steps">STEPS</a></li>
+<li><a class="daisy-toc-link reference internal" href="#steps"><code class="docutils literal notranslate"><span class="pre">STEPS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#url-names">URL names</a></li>
 <li><a class="daisy-toc-link reference internal" href="#onboarding"><code class="xref py py-class docutils literal notranslate"><span class="pre">Onboarding</span></code></a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#onboardingmanager">OnboardingManager</a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding-mark"><code class="docutils literal notranslate"><span class="pre">Onboarding.mark</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding-has-name"><code class="docutils literal notranslate"><span class="pre">Onboarding.has_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboarding-run-of-steps"><code class="docutils literal notranslate"><span class="pre">Onboarding.run_of_steps</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager"><code class="docutils literal notranslate"><span class="pre">OnboardingManager</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager-start"><code class="docutils literal notranslate"><span class="pre">OnboardingManager.start</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager-is-held"><code class="docutils literal notranslate"><span class="pre">OnboardingManager.is_held</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmanager-status-for"><code class="docutils literal notranslate"><span class="pre">OnboardingManager.status_for</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#views">Views</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#stepview"><code class="xref py py-class docutils literal notranslate"><span class="pre">StepView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#stepsindexview">StepsIndexView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#namestepview">NameStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#affiliationsstepview">AffiliationsStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identitycontext">IdentityContext</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identifiersstepview">IdentifiersStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#profilesstepview">ProfilesStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#aboutstepview">AboutStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#confirmstepview">ConfirmStepView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#finishlaterview">FinishLaterView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identityview">IdentityView</a></li>
-<li><a class="daisy-toc-link reference internal" href="#invitationview-and-invitationansweredview">InvitationView and InvitationAnsweredView</a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview"><code class="xref py py-class docutils literal notranslate"><span class="pre">StepView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#stepview-position"><code class="docutils literal notranslate"><span class="pre">StepView.position</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-back-url"><code class="docutils literal notranslate"><span class="pre">StepView.back_url</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-return-value"><code class="docutils literal notranslate"><span class="pre">StepView.return_value</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-return-query"><code class="docutils literal notranslate"><span class="pre">StepView.return_query</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepview-next-url"><code class="docutils literal notranslate"><span class="pre">StepView.next_url</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#receivers">Receivers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#forms">Forms</a></li>
-<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#stepsindexview"><code class="docutils literal notranslate"><span class="pre">StepsIndexView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#namestepview"><code class="docutils literal notranslate"><span class="pre">NameStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationsstepview"><code class="docutils literal notranslate"><span class="pre">AffiliationsStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identitycontext"><code class="docutils literal notranslate"><span class="pre">IdentityContext</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifiersstepview"><code class="docutils literal notranslate"><span class="pre">IdentifiersStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profilesstepview"><code class="docutils literal notranslate"><span class="pre">ProfilesStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#aboutstepview"><code class="docutils literal notranslate"><span class="pre">AboutStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#confirmstepview"><code class="docutils literal notranslate"><span class="pre">ConfirmStepView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#finishlaterview"><code class="docutils literal notranslate"><span class="pre">FinishLaterView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identityview"><code class="docutils literal notranslate"><span class="pre">IdentityView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationview"><code class="docutils literal notranslate"><span class="pre">InvitationView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationansweredview"><code class="docutils literal notranslate"><span class="pre">InvitationAnsweredView</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#receivers">Receivers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#record-how-the-person-joined"><code class="docutils literal notranslate"><span class="pre">record_how_the_person_joined</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-the-answer-of-an-invitation"><code class="docutils literal notranslate"><span class="pre">record_the_answer_of_an_invitation</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#forms">Forms</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#nameform"><code class="docutils literal notranslate"><span class="pre">NameForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#othernameform"><code class="docutils literal notranslate"><span class="pre">OtherNameForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#othernameformset"><code class="docutils literal notranslate"><span class="pre">OtherNameFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#join-names"><code class="docutils literal notranslate"><span class="pre">join_names</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#affiliationdetailsform"><code class="docutils literal notranslate"><span class="pre">AffiliationDetailsForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#aboutform"><code class="docutils literal notranslate"><span class="pre">AboutForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#linkform"><code class="docutils literal notranslate"><span class="pre">LinkForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#baselinkformset"><code class="docutils literal notranslate"><span class="pre">BaseLinkFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#link-formset-class"><code class="docutils literal notranslate"><span class="pre">link_formset_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifierform"><code class="docutils literal notranslate"><span class="pre">IdentifierForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#baseidentifierformset"><code class="docutils literal notranslate"><span class="pre">BaseIdentifierFormSet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifier-formset"><code class="docutils literal notranslate"><span class="pre">identifier_formset</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#profilesform"><code class="docutils literal notranslate"><span class="pre">ProfilesForm</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#invitationform"><code class="docutils literal notranslate"><span class="pre">InvitationForm</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnboardingMiddleware</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware-is-page-load"><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_page_load</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware-is-held"><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_held</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#onboardingmiddleware-is-open"><code class="docutils literal notranslate"><span class="pre">OnboardingMiddleware.is_open</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#the-organization-picker">The organization picker</a></li>
 </ul>
 

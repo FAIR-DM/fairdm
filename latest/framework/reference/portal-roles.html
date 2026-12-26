@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/portal-roles.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Four portal roles are declared once in fairdm.portal_roles, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentic..." />
-<meta name="description" content="Four portal roles are declared once in fairdm.portal_roles, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentic..." />
+<meta property="og:description" content="One declaration of four roles gives every portal the same groups, rights and guard against deleting them. The four portal roles are declared once in fairdm.portal_roles, installed into every portal..." />
+<meta name="description" content="One declaration of four roles gives every portal the same groups, rights and guard against deleting them. The four portal roles are declared once in fairdm.portal_roles, installed into every portal..." />
 
     <title>Portal roles in code &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,24 +401,43 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#portalrole"><code class="docutils literal notranslate"><span class="pre">PortalRole</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#portalroles"><code class="docutils literal notranslate"><span class="pre">PortalRoles</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-role-type">The role type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-role-catalogue">The role catalogue</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#shipped-names"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shipped_names()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groups()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#rights-carrying"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rights_carrying()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-held-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_held_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#permissions-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reaches-every-record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reaches_every_record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reconcile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reconcile()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#installation">Installation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#protecting-the-role-groups">Protecting the role groups</a></li>
-<li><a class="daisy-toc-link reference internal" href="#portalrolepermissionbackend"><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#administration-site">Administration site</a></li>
-<li><a class="daisy-toc-link reference internal" href="#teamview"><code class="docutils literal notranslate"><span class="pre">TeamView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-permission-backend">The permission backend</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#has-perm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_perm()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#administration-site">Administration site</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#customadminsite"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomAdminSite</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#portaladminauthenticationform"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#the-team-page">The team page</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_roles()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-context-data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="portal-roles-in-code">
 <h1>Portal roles in code<a class="headerlink" aria-label="Link to this heading: Portal roles in code" href="#portal-roles-in-code" title="Link to this heading">¶</a></h1>
-<p>Four portal roles are declared once in <code class="docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code>, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend.</p>
-<p>Portal-wide rights belong to a role for <a class="reference internal" href="../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.html"><span class="std std-doc">a recorded reason</span></a>, and what each role may do is written for <a class="reference internal" href="../../administrators/reference/portal-roles.html"><span class="std std-doc">administrators</span></a>.</p>
-<p>Roles sit beside <a class="reference internal" href="../guides/permissions.html#portal-roles"><span class="std std-ref">record-level access</span></a>, and a development portal has a <a class="reference internal" href="../../portal-developers/reference/development-accounts.html"><span class="std std-doc">sign-in for each role</span></a>.</p>
-<section id="portalrole">
-<h2><code class="docutils literal notranslate"><span class="pre">PortalRole</span></code><a class="headerlink" aria-label="Link to this heading: PortalRole" href="#portalrole" title="Link to this heading">¶</a></h2>
+<p>One declaration of four roles gives every portal the same groups, rights and guard against deleting them.</p>
+<p>The four portal roles are declared once in <code class="docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code>, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend. Portal-wide rights belong to a role for <a class="reference internal" href="../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.html"><span class="std std-doc">a recorded reason</span></a>, and what each role may do is written for <a class="reference internal" href="../../administrators/reference/portal-roles.html"><span class="std std-doc">administrators</span></a>. Roles sit beside <a class="reference internal" href="../guides/permissions.html#portal-roles"><span class="std std-ref">record-level access</span></a>, and a development portal has a <a class="reference internal" href="../../portal-developers/reference/development-accounts.html"><span class="std std-doc">sign-in for each role</span></a>.</p>
+<section id="the-role-type">
+<h2>The role type<a class="headerlink" aria-label="Link to this heading: The role type" href="#the-role-type" title="Link to this heading">¶</a></h2>
 <p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRole" title="fairdm.portal_roles.PortalRole"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalRole</span></code></a> is a <code class="docutils literal notranslate"><span class="pre">NamedTuple</span></code> that describes one role.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -452,15 +471,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.portal_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalRole</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">declare_a_role</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="n">PortalRole</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Curator"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Curator"</span><span class="p">,</span> <span class="n">permissions</span><span class="o">=</span><span class="p">(</span><span class="s2">"dataset.view_dataset"</span><span class="p">,))</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.portal_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalRole</span>
+
+    <span class="k">return</span> <span class="n">PortalRole</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Core Librarian"</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Core Librarian"</span><span class="p">),</span>
+        <span class="n">permissions</span><span class="o">=</span><span class="p">(</span><span class="s2">"loans.view_loan"</span><span class="p">,</span> <span class="s2">"loans.change_loan"</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
 </section>
-<section id="portalroles">
-<h2><code class="docutils literal notranslate"><span class="pre">PortalRoles</span></code><a class="headerlink" aria-label="Link to this heading: PortalRoles" href="#portalroles" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles" title="fairdm.portal_roles.PortalRoles"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalRoles</span></code></a> carries the declarations and the methods that read and install them. Every method is a class method.</p>
+<section id="the-role-catalogue">
+<h2>The role catalogue<a class="headerlink" aria-label="Link to this heading: The role catalogue" href="#the-role-catalogue" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles" title="fairdm.portal_roles.PortalRoles"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalRoles</span></code></a> carries the four declarations and the methods that read and install them. Every method is a class method.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -496,55 +527,106 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.shipped_names" title="fairdm.portal_roles.PortalRoles.shipped_names"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shipped_names()</span></code></a> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p>list of strings</p></td>
-<td><p>The stored names of the four roles, in declaration order.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.groups" title="fairdm.portal_roles.PortalRoles.groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groups()</span></code></a> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Group</span></code> queryset</p></td>
-<td><p>The groups of the shipped roles.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.rights_carrying" title="fairdm.portal_roles.PortalRoles.rights_carrying"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rights_carrying()</span></code></a> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p>list of strings</p></td>
-<td><p>The names of the roles that hold at least one permission. Holding any of them gives access to the administration interface, and holding only <code class="docutils literal notranslate"><span class="pre">Developer</span></code> does not.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.is_held_by" title="fairdm.portal_roles.PortalRoles.is_held_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_held_by()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(user,</span> <span class="pre">role)</span></code></p></td>
-<td><p>boolean</p></td>
-<td><p>True when the user is authenticated, active and in the group named <code class="docutils literal notranslate"><span class="pre">role.name</span></code>. False for a visitor, a deactivated account and a user in another role. A superuser in no group does not hold the role, because the check reads the group and never a Django permission.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.permissions_of" title="fairdm.portal_roles.PortalRoles.permissions_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(role)</span></code></p></td>
-<td><p>tuple of strings</p></td>
-<td><p>Every permission the role holds in this portal: its declaration, and for a role with <code class="docutils literal notranslate"><span class="pre">covers_registered_types</span></code> the default permissions of every sample and measurement type in the registry.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.reaches_every_record" title="fairdm.portal_roles.PortalRoles.reaches_every_record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reaches_every_record()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(user,</span> <span class="pre">permission)</span></code></p></td>
-<td><p>boolean</p></td>
-<td><p>True when the permission applies to every record for the user, listed on it or not: an active superuser, or someone who holds it through a shipped role. False for a permission granted straight to a person or held through a group a portal created. <code class="docutils literal notranslate"><span class="pre">permission</span></code> is <code class="docutils literal notranslate"><span class="pre">app_label.codename</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.reconcile" title="fairdm.portal_roles.PortalRoles.reconcile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reconcile()</span></code></a> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Installs the four roles. It renames a legacy group in place when its target name is free, so membership carries across, creates each role that is missing and sets each role’s permissions to exactly <code class="docutils literal notranslate"><span class="pre">permissions_of(role)</span></code>. A permission removed by hand comes back and one added by hand goes. It never changes who is in a role.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">reconcile</span></code> skips a declared permission that has no database row yet, because the app that defines it may not have migrated. A later run picks it up.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.portal_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalRoles</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">PortalRoles</span><span class="o">.</span><span class="n">shipped_names</span><span class="p">()</span>
-<span class="go">['Portal Administrator', 'Data Curator', 'Community Manager', 'Developer']</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">PortalRoles</span><span class="o">.</span><span class="n">rights_carrying</span><span class="p">()</span>
-<span class="go">['Portal Administrator', 'Data Curator', 'Community Manager']</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">PortalRoles</span><span class="o">.</span><span class="n">is_held_by</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">COMMUNITY_MANAGER</span><span class="p">)</span>
-<span class="go">False</span>
+<section id="shipped-names">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.shipped_names" title="fairdm.portal_roles.PortalRoles.shipped_names"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shipped_names()</span></code></a><a class="headerlink" aria-label="Link to this heading: shipped_names()" href="#shipped-names" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">shipped_names()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the stored names of the four roles, in declaration order.</p></li>
+<li><p><strong>Returns</strong>: A list of strings.</p></li>
+</ul>
+</section>
+<section id="groups">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.groups" title="fairdm.portal_roles.PortalRoles.groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groups()</span></code></a><a class="headerlink" aria-label="Link to this heading: groups()" href="#groups" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">groups()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the groups of the shipped roles.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Group</span></code> queryset.</p></li>
+</ul>
+</section>
+<section id="rights-carrying">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.rights_carrying" title="fairdm.portal_roles.PortalRoles.rights_carrying"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rights_carrying()</span></code></a><a class="headerlink" aria-label="Link to this heading: rights_carrying()" href="#rights-carrying" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">rights_carrying()</span></code></p></li>
+<li><p><strong>What it does</strong>: Names the roles that hold at least one permission. Holding any of them gives access to the administration interface, and holding only <code class="docutils literal notranslate"><span class="pre">Developer</span></code> does not.</p></li>
+<li><p><strong>Returns</strong>: A list of strings.</p></li>
+</ul>
+</section>
+<section id="is-held-by">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.is_held_by" title="fairdm.portal_roles.PortalRoles.is_held_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_held_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_held_by()" href="#is-held-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_held_by(user,</span> <span class="pre">role)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the group named <code class="docutils literal notranslate"><span class="pre">role.name</span></code>. A superuser in no group does not hold the role, because the check reads the group and never a Django permission.</p></li>
+<li><p><strong>Accepts</strong>: A user, which may be anonymous, and a <code class="docutils literal notranslate"><span class="pre">PortalRole</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the user is authenticated, active and in the group, and <code class="docutils literal notranslate"><span class="pre">False</span></code> for a visitor, a deactivated account and a user in another role.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_the_roles</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.portal_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalRoles</span>
+
+    <span class="n">names</span> <span class="o">=</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">shipped_names</span><span class="p">()</span>
+    <span class="c1"># ['Portal Administrator', 'Data Curator', 'Community Manager', 'Developer']</span>
+    <span class="n">carrying</span> <span class="o">=</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">rights_carrying</span><span class="p">()</span>
+    <span class="c1"># ['Portal Administrator', 'Data Curator', 'Community Manager']</span>
+    <span class="n">holds</span> <span class="o">=</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">is_held_by</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">COMMUNITY_MANAGER</span><span class="p">)</span>
+    <span class="c1"># False for a person who is in no group</span>
+    <span class="k">return</span> <span class="n">names</span><span class="p">,</span> <span class="n">carrying</span><span class="p">,</span> <span class="n">holds</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
+<section id="permissions-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.permissions_of" title="fairdm.portal_roles.PortalRoles.permissions_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: permissions_of()" href="#permissions-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">permissions_of(role)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gathers every permission the role holds in this portal: its declaration, and for a role with <code class="docutils literal notranslate"><span class="pre">covers_registered_types</span></code> the default permissions of every sample and measurement type in the registry.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">PortalRole</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A tuple of strings.</p></li>
+</ul>
+</section>
+<section id="reaches-every-record">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.reaches_every_record" title="fairdm.portal_roles.PortalRoles.reaches_every_record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reaches_every_record()</span></code></a><a class="headerlink" aria-label="Link to this heading: reaches_every_record()" href="#reaches-every-record" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">reaches_every_record(user,</span> <span class="pre">permission)</span></code></p></li>
+<li><p><strong>What it does</strong>: Decides whether the permission applies to every record for the user, listed on it or not: an active superuser, or someone who holds it through a shipped role. A permission granted straight to a person, or held through a group a portal created, does not.</p></li>
+<li><p><strong>Accepts</strong>: A user and a permission as <code class="docutils literal notranslate"><span class="pre">app_label.codename</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A boolean.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_the_permissions</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.portal_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalRoles</span>
+
+    <span class="n">curator</span> <span class="o">=</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">permissions_of</span><span class="p">(</span><span class="n">PortalRoles</span><span class="o">.</span><span class="n">DATA_CURATOR</span><span class="p">)</span>
+    <span class="n">everywhere</span> <span class="o">=</span> <span class="n">PortalRoles</span><span class="o">.</span><span class="n">reaches_every_record</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s2">"dataset.change_dataset"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">curator</span><span class="p">,</span> <span class="n">everywhere</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="reconcile">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.reconcile" title="fairdm.portal_roles.PortalRoles.reconcile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reconcile()</span></code></a><a class="headerlink" aria-label="Link to this heading: reconcile()" href="#reconcile" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">reconcile()</span></code></p></li>
+<li><p><strong>What it does</strong>: Installs the four roles. It renames a legacy group in place when its target name is free, so membership carries across, creates each role that is missing and sets each role’s permissions to exactly <code class="docutils literal notranslate"><span class="pre">permissions_of(role)</span></code>. A permission removed by hand comes back and one added by hand goes. It never changes who is in a role. It skips a declared permission that has no database row yet, because the app that defines it may not have migrated, and a later run picks it up.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">install_the_roles</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.portal_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalRoles</span>
+
+    <span class="n">PortalRoles</span><span class="o">.</span><span class="n">reconcile</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="installation">
 <h2>Installation<a class="headerlink" aria-label="Link to this heading: Installation" href="#installation" title="Link to this heading">¶</a></h2>
@@ -577,45 +659,81 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>The messages are <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">requires</span> <span class="pre">the</span> <span class="pre">&quot;&lt;name&gt;&quot;</span> <span class="pre">role</span> <span class="pre">and</span> <span class="pre">refuses</span> <span class="pre">to</span> <span class="pre">delete</span> <span class="pre">it.</span></code> and <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">requires</span> <span class="pre">the</span> <span class="pre">&quot;&lt;name&gt;&quot;</span> <span class="pre">role</span> <span class="pre">and</span> <span class="pre">refuses</span> <span class="pre">to</span> <span class="pre">rename</span> <span class="pre">it.</span></code></p>
 </section>
-<section id="portalrolepermissionbackend">
-<h2><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code><a class="headerlink" aria-label="Link to this heading: PortalRolePermissionBackend" href="#portalrolepermissionbackend" title="Link to this heading">¶</a></h2>
+<section id="the-permission-backend">
+<h2>The permission backend<a class="headerlink" aria-label="Link to this heading: The permission backend" href="#the-permission-backend" title="Link to this heading">¶</a></h2>
 <p><a class="reference internal" href="api/fairdm/fairdm.permissions.html#fairdm.permissions.PortalRolePermissionBackend" title="fairdm.permissions.PortalRolePermissionBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code></a> is last in <code class="docutils literal notranslate"><span class="pre">AUTHENTICATION_BACKENDS</span></code>. A role’s permissions are declared at the model level and Django answers <code class="docutils literal notranslate"><span class="pre">False</span></code> to every object-level question about a model-level permission, so this backend derives the object-level answer from role membership.</p>
-<p><code class="docutils literal notranslate"><span class="pre">has_perm(user_obj,</span> <span class="pre">perm,</span> <span class="pre">obj=None)</span></code> returns true only when all of these hold:</p>
+<section id="has-perm">
+<h3><a class="reference internal" href="api/fairdm/fairdm.permissions.html#fairdm.permissions.PortalRolePermissionBackend.has_perm" title="fairdm.permissions.PortalRolePermissionBackend.has_perm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_perm()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_perm()" href="#has-perm" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>. It never answers the model-level question.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">perm</span></code> is not <code class="docutils literal notranslate"><span class="pre">contributors.manage_organization</span></code> or <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code>, which a current owner affiliation decides and nothing else.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">PortalRoles.reaches_every_record(user_obj,</span> <span class="pre">perm)</span></code> is true.</p></li>
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_perm(user_obj,</span> <span class="pre">perm,</span> <span class="pre">obj=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">obj</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Answers true only when <code class="docutils literal notranslate"><span class="pre">obj</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">perm</span></code> is not <code class="docutils literal notranslate"><span class="pre">contributors.manage_organization</span></code> or <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> (which a current owner affiliation decides and nothing else), and <code class="docutils literal notranslate"><span class="pre">PortalRoles.reaches_every_record(user_obj,</span> <span class="pre">perm)</span></code> is true. A permission granted straight to a person, or through a group a portal created, gives no right on any individual record. The answer applies to every instance of the model.</p></li>
+<li><p><strong>Accepts</strong>: A user, a permission as <code class="docutils literal notranslate"><span class="pre">app_label.codename</span></code> and a record.</p></li>
+<li><p><strong>Returns</strong>: A boolean.</p></li>
 </ul>
-<p>A permission granted straight to a person, or through a group a portal created, gives no right on any individual record. The answer applies to every instance of the model.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">person</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="s2">"dataset.change_dataset"</span><span class="p">,</span> <span class="n">dataset</span><span class="p">)</span>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_about_a_record</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">dataset</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">person</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="s2">"dataset.change_dataset"</span><span class="p">,</span> <span class="n">dataset</span><span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="administration-site">
 <h2>Administration site<a class="headerlink" aria-label="Link to this heading: Administration site" href="#administration-site" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Module</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.admin.sites.html#fairdm.contrib.admin.sites.CustomAdminSite" title="fairdm.contrib.admin.sites.CustomAdminSite"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomAdminSite</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.admin.sites</span></code></p></td>
-<td><p>The default admin site. <code class="docutils literal notranslate"><span class="pre">has_permission(request)</span></code> is true for an active user who is staff or holds a rights-carrying role. Nothing is stored on the person and no <code class="docutils literal notranslate"><span class="pre">is_staff</span></code> flag is set.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.admin.sites.html#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm" title="fairdm.contrib.admin.sites.PortalAdminAuthenticationForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.admin.sites</span></code></p></td>
-<td><p>The admin login form. <code class="docutils literal notranslate"><span class="pre">confirm_login_allowed(user)</span></code> admits staff and holders of a rights-carrying role, where Django’s own form refuses anyone without <code class="docutils literal notranslate"><span class="pre">is_staff</span></code>.</p></td>
-</tr>
-</tbody>
-</table>
+<p>The administration interface opens to the holders of a rights-carrying role, and removing someone from their last such role closes it to them again.</p>
+<section id="customadminsite">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.admin.sites.html#fairdm.contrib.admin.sites.CustomAdminSite" title="fairdm.contrib.admin.sites.CustomAdminSite"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomAdminSite</span></code></a><a class="headerlink" aria-label="Link to this heading: CustomAdminSite" href="#customadminsite" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_permission(request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Is the default admin site. Nothing is stored on the person and no <code class="docutils literal notranslate"><span class="pre">is_staff</span></code> flag is set.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> for an active user who is staff or holds a rights-carrying role.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">may_open_the_admin</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">admin</span>
+
+    <span class="k">return</span> <span class="n">admin</span><span class="o">.</span><span class="n">site</span><span class="o">.</span><span class="n">has_permission</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+
+
+</pre></div>
 </div>
-<p>Removing someone from their last rights-carrying role closes the administration interface to them again.</p>
+</div>
 </section>
-<section id="teamview">
-<h2><code class="docutils literal notranslate"><span class="pre">TeamView</span></code><a class="headerlink" aria-label="Link to this heading: TeamView" href="#teamview" title="Link to this heading">¶</a></h2>
+<section id="portaladminauthenticationform">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.admin.sites.html#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm" title="fairdm.contrib.admin.sites.PortalAdminAuthenticationForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a><a class="headerlink" aria-label="Link to this heading: PortalAdminAuthenticationForm" href="#portaladminauthenticationform" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">confirm_login_allowed(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Is the admin login form. It admits staff and holders of a rights-carrying role, where Django’s own form refuses anyone without <code class="docutils literal notranslate"><span class="pre">is_staff</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: A user.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> for anyone it does not admit.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">may_sign_in_to_the_admin</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">person</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.admin.sites</span><span class="w"> </span><span class="kn">import</span> <span class="n">PortalAdminAuthenticationForm</span>
+
+    <span class="n">form</span> <span class="o">=</span> <span class="n">PortalAdminAuthenticationForm</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">form</span><span class="o">.</span><span class="n">confirm_login_allowed</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ValidationError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-team-page">
+<h2>The team page<a class="headerlink" aria-label="Link to this heading: The team page" href="#the-team-page" title="Link to this heading">¶</a></h2>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView" title="fairdm.contrib.contributors.views.team.TeamView"><code class="xref py py-class docutils literal notranslate"><span class="pre">TeamView</span></code></a> renders the Team page of the Community menu, at <code class="docutils literal notranslate"><span class="pre">community/team/</span></code> under the URL name <code class="docutils literal notranslate"><span class="pre">team</span></code>. It lists each shipped role with the active people who hold it, in declaration order, and leaves out a role nobody holds. It shows portal roles only, because a role on a contribution is credit on a record and is never shown. The page is public, and what it lists is not configurable.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -664,33 +782,35 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView.get_roles" title="fairdm.contrib.contributors.views.team.TeamView.get_roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_roles()</span></code></a> <code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
-<td><p>list of <code class="docutils literal notranslate"><span class="pre">{&quot;role&quot;:</span> <span class="pre">PortalRole,</span> <span class="pre">&quot;holders&quot;:</span> <span class="pre">[Person]}</span></code></p></td>
-<td><p>One entry per role that has active holders, in declaration order, in two queries however many roles or holders there are. The holders are ordered by name and prefetched with <code class="docutils literal notranslate"><span class="pre">for_cards()</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView.get_context_data" title="fairdm.contrib.contributors.views.team.TeamView.get_context_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(**kwargs)</span></code></p></td>
-<td><p>dictionary</p></td>
-<td><p>Adds <code class="docutils literal notranslate"><span class="pre">roles</span></code>, <code class="docutils literal notranslate"><span class="pre">list_item_template</span></code> and <code class="docutils literal notranslate"><span class="pre">grid_config</span></code>.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.views.team</span><span class="w"> </span><span class="kn">import</span> <span class="n">TeamView</span>
+<section id="get-roles">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView.get_roles" title="fairdm.contrib.contributors.views.team.TeamView.get_roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_roles()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_roles()" href="#get-roles" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_roles()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives one entry per role that has active holders, in declaration order, in two queries however many roles or holders there are. The holders are ordered by name and prefetched with <code class="docutils literal notranslate"><span class="pre">for_cards()</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A list of <code class="docutils literal notranslate"><span class="pre">{&quot;role&quot;:</span> <span class="pre">PortalRole,</span> <span class="pre">&quot;holders&quot;:</span> <span class="pre">[Person]}</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-context-data">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView.get_context_data" title="fairdm.contrib.contributors.views.team.TeamView.get_context_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_context_data()" href="#get-context-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_context_data(**kwargs)</span></code></p></li>
+<li><p><strong>What it does</strong>: Adds <code class="docutils literal notranslate"><span class="pre">roles</span></code>, <code class="docutils literal notranslate"><span class="pre">list_item_template</span></code> and <code class="docutils literal notranslate"><span class="pre">grid_config</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A dictionary.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">a_team_page_with_three_columns</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.views.team</span><span class="w"> </span><span class="kn">import</span> <span class="n">TeamView</span>
 
+    <span class="k">class</span><span class="w"> </span><span class="nc">PortalTeamView</span><span class="p">(</span><span class="n">TeamView</span><span class="p">):</span>
+        <span class="n">grid_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cols"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"md"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"lg"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"gap"</span><span class="p">:</span> <span class="mi">6</span><span class="p">}</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">PortalTeamView</span><span class="p">(</span><span class="n">TeamView</span><span class="p">):</span>
-    <span class="n">grid_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cols"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"md"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"lg"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"gap"</span><span class="p">:</span> <span class="mi">6</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">PortalTeamView</span>
 </pre></div>
 </div>
+</div>
 <p>A portal can <a class="reference internal" href="../how-to/define-a-portal-role-of-your-own.html"><span class="std std-doc">define a portal role of its own</span></a> beyond the four above.</p>
+</section>
 </section>
 </section>
 
@@ -714,13 +834,33 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#portalrole"><code class="docutils literal notranslate"><span class="pre">PortalRole</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#portalroles"><code class="docutils literal notranslate"><span class="pre">PortalRoles</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-role-type">The role type</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-role-catalogue">The role catalogue</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#shipped-names"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shipped_names()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groups()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#rights-carrying"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rights_carrying()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-held-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_held_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#permissions-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reaches-every-record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reaches_every_record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reconcile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reconcile()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#installation">Installation</a></li>
 <li><a class="daisy-toc-link reference internal" href="#protecting-the-role-groups">Protecting the role groups</a></li>
-<li><a class="daisy-toc-link reference internal" href="#portalrolepermissionbackend"><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#administration-site">Administration site</a></li>
-<li><a class="daisy-toc-link reference internal" href="#teamview"><code class="docutils literal notranslate"><span class="pre">TeamView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-permission-backend">The permission backend</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#has-perm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_perm()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#administration-site">Administration site</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#customadminsite"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomAdminSite</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#portaladminauthenticationform"><code class="xref py py-class docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#the-team-page">The team page</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_roles()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-context-data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

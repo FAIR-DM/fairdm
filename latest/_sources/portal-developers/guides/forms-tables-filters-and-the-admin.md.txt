@@ -87,10 +87,9 @@ Extend the mixin's `Meta`, or the filter set loses the mixin's field list. The m
 
 The listing's search box is a filter named `q`. A generated filter set builds it from the type's [`search_fields`](registering-a-type.md#searching-more-fields), and so do the mixins, from the default paths. A filter set of your own ignores `search_fields`. To search more paths, declare `q` in the filter set:
 
-```python
-from mvp.filters import SearchFilter
-
-q = SearchFilter(fields=["name", "method"])
+```{literalinclude} ../example/guides/forms_tables_filters_and_the_admin.py
+:language: python
+:start-at: from mvp.filters
 ```
 :::
 
@@ -99,14 +98,10 @@ q = SearchFilter(fields=["name", "method"])
 
 A table sorts by its column headers. A list of cards sorts by a filter named `o`. `record_sort()` builds it with the sorts every list of records offers: name and date added each way. Pass `updated=True` to add most recently updated first, and `extra` for a sort only your records have. Each option is a `(key, label, columns)` triple, and each sort ends with the primary key so records that tie keep one order:
 
-```python
-from django.utils.translation import gettext_lazy as _
-
-from fairdm.core.sorting import record_sort
-
-o = record_sort(
-    extra=[("-size", _("Size (largest first)"), ["-size", "pk"])],
-)
+```{literalinclude} ../example/guides/card_sort.py
+:language: python
+:caption: guides/card_sort.py
+:start-at: from django.utils.translation
 ```
 :::
 

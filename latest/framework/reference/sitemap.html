@@ -401,11 +401,15 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-routes">The routes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-routes">The routes</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#index"><code class="xref py py-func docutils literal notranslate"><span class="pre">index()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#records"><code class="xref py py-func docutils literal notranslate"><span class="pre">records()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#sitemaps"><code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#publicrecords"><code class="docutils literal notranslate"><span class="pre">PublicRecords</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#indexentry"><code class="docutils literal notranslate"><span class="pre">IndexEntry</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#keep-out-of-search-results"><code class="docutils literal notranslate"><span class="pre">keep_out_of_search_results</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#publicrecords"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicRecords</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#indexentry"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexEntry</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#keep-out-of-search-results"><code class="xref py py-func docutils literal notranslate"><span class="pre">keep_out_of_search_results()</span></code></a></li>
 </ul>
 </nav>
           </details>
@@ -435,11 +439,55 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">fairdm/conf/urls.py</span></code> declares both. The index lists one sitemap for each key of <code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code>, and one more entry for each further page of a sitemap that holds more than 50,000 addresses, as <code class="docutils literal notranslate"><span class="pre">?p=2</span></code>. Both views write each address with the host the request used, so a portal needs no site domain set, and both set <code class="docutils literal notranslate"><span class="pre">X-Robots-Tag:</span> <span class="pre">noindex</span></code> so that search engines read the lists without offering them as pages.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm/conf/urls.py</span></code> declares both. Both views write each address with the host the request used, so a portal needs no site domain set.</p>
+<section id="index">
+<h3><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.index" title="fairdm.sitemaps.index"><code class="xref py py-func docutils literal notranslate"><span class="pre">index()</span></code></a><a class="headerlink" aria-label="Link to this heading: index()" href="#index" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">index(request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists one sitemap for each key of <code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code>, and one more entry for each further page of a sitemap that holds more than 50,000 addresses, as <code class="docutils literal notranslate"><span class="pre">?p=2</span></code>. Answers <code class="docutils literal notranslate"><span class="pre">GET</span></code> and <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> only.</p></li>
+<li><p><strong>Returns</strong>: The index as XML, marked by <code class="docutils literal notranslate"><span class="pre">keep_out_of_search_results</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_the_index</span><span class="p">(</span><span class="n">client</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/sitemap.xml"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"X-Robots-Tag"</span><span class="p">]</span>
+    <span class="c1"># (200, "noindex, noodp, noarchive")</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="records">
+<h3><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.records" title="fairdm.sitemaps.records"><code class="xref py py-func docutils literal notranslate"><span class="pre">records()</span></code></a><a class="headerlink" aria-label="Link to this heading: records()" href="#records" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">records(request,</span> <span class="pre">section)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists one page of the addresses of one kind of record. The page is the <code class="docutils literal notranslate"><span class="pre">p</span></code> parameter, <code class="docutils literal notranslate"><span class="pre">1</span></code> when it is absent.</p></li>
+<li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">section</span></code> that is a key of <code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The page of addresses as XML, marked by <code class="docutils literal notranslate"><span class="pre">keep_out_of_search_results</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">Http404</span></code> for a section <code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code> lacks and for a page that does not exist.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_a_section</span><span class="p">(</span><span class="n">client</span><span class="p">):</span>
+    <span class="n">projects</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/sitemap-projects.xml"</span><span class="p">)</span>
+    <span class="n">people</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/sitemap-people.xml"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">projects</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">people</span><span class="o">.</span><span class="n">status_code</span>
+    <span class="c1"># (200, 404)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="sitemaps">
 <h2><code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code><a class="headerlink" aria-label="Link to this heading: SITEMAPS" href="#sitemaps" title="Link to this heading">¶</a></h2>
-<p>A dict from a section’s key to the class that lists it. The key is the <code class="docutils literal notranslate"><span class="pre">&lt;section&gt;</span></code> of its address.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: A dict from a section’s key to the class that lists it. The key is the <code class="docutils literal notranslate"><span class="pre">&lt;section&gt;</span></code> of its address.</p></li>
+<li><p><strong>What it does</strong>: Names what the sitemap lists:</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -468,18 +516,76 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>Each queryset is what a visitor who is not signed in may open, so a private record, and a record a private project or an unpublished dataset hides, is not listed. People and organizations are not listed.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sections</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.sitemaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">SITEMAPS</span>
+
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">SITEMAPS</span><span class="p">)</span>
+    <span class="c1"># ["projects", "datasets", "samples", "measurements"]</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="publicrecords">
-<h2><code class="docutils literal notranslate"><span class="pre">PublicRecords</span></code><a class="headerlink" aria-label="Link to this heading: PublicRecords" href="#publicrecords" title="Link to this heading">¶</a></h2>
-<p>The base of the four classes, a <code class="docutils literal notranslate"><span class="pre">django.contrib.sitemaps.Sitemap</span></code>. A subclass sets <code class="docutils literal notranslate"><span class="pre">items()</span></code> to the ordered queryset it lists, and every entry gets the record’s <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code> as its address and its <code class="docutils literal notranslate"><span class="pre">modified</span></code> time as <code class="docutils literal notranslate"><span class="pre">lastmod</span></code>. <code class="docutils literal notranslate"><span class="pre">get_latest_lastmod()</span></code> reads the newest <code class="docutils literal notranslate"><span class="pre">modified</span></code> time in one query, so the index does not load every record.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.PublicRecords" title="fairdm.sitemaps.PublicRecords"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicRecords</span></code></a><a class="headerlink" aria-label="Link to this heading: PublicRecords" href="#publicrecords" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Type</strong>: A <code class="docutils literal notranslate"><span class="pre">django.contrib.sitemaps.Sitemap</span></code>, the base of the four classes.</p></li>
+<li><p><strong>What it does</strong>: Gives every entry the record’s <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code> as its address and its <code class="docutils literal notranslate"><span class="pre">modified</span></code> time as <code class="docutils literal notranslate"><span class="pre">lastmod</span></code>. A subclass sets <code class="docutils literal notranslate"><span class="pre">items()</span></code> to the ordered queryset it lists. <code class="docutils literal notranslate"><span class="pre">get_latest_lastmod()</span></code> reads the newest <code class="docutils literal notranslate"><span class="pre">modified</span></code> time in one query, so the index does not load every record.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">public_projects</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.sitemaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublicProjects</span>
+
+    <span class="n">sitemap</span> <span class="o">=</span> <span class="n">PublicProjects</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">sitemap</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">sitemap</span><span class="o">.</span><span class="n">get_latest_lastmod</span><span class="p">()</span>
+    <span class="c1"># (the projects a visitor may open, the newest of their modified times)</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="indexentry">
-<h2><code class="docutils literal notranslate"><span class="pre">IndexEntry</span></code><a class="headerlink" aria-label="Link to this heading: IndexEntry" href="#indexentry" title="Link to this heading">¶</a></h2>
-<p>A dataclass of one address in the index: <code class="docutils literal notranslate"><span class="pre">location</span></code>, and <code class="docutils literal notranslate"><span class="pre">last_mod</span></code>, the time the sitemap it leads to last changed.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.IndexEntry" title="fairdm.sitemaps.IndexEntry"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexEntry</span></code></a><a class="headerlink" aria-label="Link to this heading: IndexEntry" href="#indexentry" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Type</strong>: A dataclass of one address in the index.</p></li>
+<li><p><strong>What it does</strong>: Holds <code class="docutils literal notranslate"><span class="pre">location</span></code>, the address, and <code class="docutils literal notranslate"><span class="pre">last_mod</span></code>, the time the sitemap it leads to last changed.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">last_mod</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">index_entry</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.sitemaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexEntry</span>
+
+    <span class="k">return</span> <span class="n">IndexEntry</span><span class="p">(</span><span class="s2">"https://portal.example.org/sitemap-projects.xml?p=2"</span><span class="p">)</span>
+    <span class="c1"># last_mod is None until a time is given</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="keep-out-of-search-results">
-<span id="keep_out_of_search_results"></span><h2><code class="docutils literal notranslate"><span class="pre">keep_out_of_search_results</span></code><a class="headerlink" aria-label="Link to this heading: keep_out_of_search_results" href="#keep-out-of-search-results" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.keep_out_of_search_results" title="fairdm.sitemaps.keep_out_of_search_results"><code class="xref py py-func docutils literal notranslate"><span class="pre">keep_out_of_search_results()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(response)</span></code> sets <code class="docutils literal notranslate"><span class="pre">X-Robots-Tag:</span> <span class="pre">noindex,</span> <span class="pre">noodp,</span> <span class="pre">noarchive</span></code> on a response and returns it. Both views call it, so the lists are read by crawlers and never offered as pages.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.keep_out_of_search_results" title="fairdm.sitemaps.keep_out_of_search_results"><code class="xref py py-func docutils literal notranslate"><span class="pre">keep_out_of_search_results()</span></code></a><a class="headerlink" aria-label="Link to this heading: keep_out_of_search_results()" href="#keep-out-of-search-results" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">keep_out_of_search_results(response)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets <code class="docutils literal notranslate"><span class="pre">X-Robots-Tag:</span> <span class="pre">noindex,</span> <span class="pre">noodp,</span> <span class="pre">noarchive</span></code> on a response. Both views call it, so the lists are read by crawlers and never offered as pages.</p></li>
+<li><p><strong>Returns</strong>: The same response.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mark</span><span class="p">(</span><span class="n">response</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.sitemaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">keep_out_of_search_results</span>
+
+    <span class="k">return</span> <span class="n">keep_out_of_search_results</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+    <span class="c1"># response.headers["X-Robots-Tag"] == "noindex, noodp, noarchive"</span>
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 
@@ -503,11 +609,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-routes">The routes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-routes">The routes</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#index"><code class="xref py py-func docutils literal notranslate"><span class="pre">index()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#records"><code class="xref py py-func docutils literal notranslate"><span class="pre">records()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#sitemaps"><code class="docutils literal notranslate"><span class="pre">SITEMAPS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#publicrecords"><code class="docutils literal notranslate"><span class="pre">PublicRecords</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#indexentry"><code class="docutils literal notranslate"><span class="pre">IndexEntry</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#keep-out-of-search-results"><code class="docutils literal notranslate"><span class="pre">keep_out_of_search_results</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#publicrecords"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicRecords</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#indexentry"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexEntry</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#keep-out-of-search-results"><code class="xref py py-func docutils literal notranslate"><span class="pre">keep_out_of_search_results()</span></code></a></li>
 </ul>
 
 </nav></div>

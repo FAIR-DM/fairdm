@@ -436,22 +436,30 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Search lives in the filter set</p>
 <p>The listing’s search box is a filter named <code class="docutils literal notranslate"><span class="pre">q</span></code>. A generated filter set builds it from the type’s <a class="reference internal" href="registering-a-type.html#searching-more-fields"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">search_fields</span></code></span></a>, and so do the mixins, from the default paths. A filter set of your own ignores <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>. To search more paths, declare <code class="docutils literal notranslate"><span class="pre">q</span></code> in the filter set:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mvp.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurementFilter</span>
 
-<span class="n">q</span> <span class="o">=</span> <span class="n">SearchFilter</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">])</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GrainSizeSearchFilter</span><span class="p">(</span><span class="n">GrainSizeMeasurementFilter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The grain size filters, with a search box over the method as well."""</span>
+
+    <span class="n">q</span> <span class="o">=</span> <span class="n">SearchFilter</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Sorting a list of cards</p>
 <p>A table sorts by its column headers. A list of cards sorts by a filter named <code class="docutils literal notranslate"><span class="pre">o</span></code>. <code class="docutils literal notranslate"><span class="pre">record_sort()</span></code> builds it with the sorts every list of records offers: name and date added each way. Pass <code class="docutils literal notranslate"><span class="pre">updated=True</span></code> to add most recently updated first, and <code class="docutils literal notranslate"><span class="pre">extra</span></code> for a sort only your records have. Each option is a <code class="docutils literal notranslate"><span class="pre">(key,</span> <span class="pre">label,</span> <span class="pre">columns)</span></code> triple, and each sort ends with the primary key so records that tie keep one order:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">guides/card_sort.py</span><a class="headerlink" aria-label="Link to this code: guides/card_sort.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sorting</span><span class="w"> </span><span class="kn">import</span> <span class="n">record_sort</span>
 
 <span class="n">o</span> <span class="o">=</span> <span class="n">record_sort</span><span class="p">(</span>
-    <span class="n">extra</span><span class="o">=</span><span class="p">[(</span><span class="s2">"-size"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Size (largest first)"</span><span class="p">),</span> <span class="p">[</span><span class="s2">"-size"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">])],</span>
+    <span class="n">extra</span><span class="o">=</span><span class="p">[(</span><span class="s2">"-depth"</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Depth (deepest first)"</span><span class="p">),</span> <span class="p">[</span><span class="s2">"-depth"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">])],</span>
 <span class="p">)</span>
 </pre></div>
+</div>
 </div>
 </div>
 <p>Outside the listing, pass the request as with a form, as in <code class="docutils literal notranslate"><span class="pre">GrainSizeMeasurementFilter(request.GET,</span> <span class="pre">queryset=queryset,</span> <span class="pre">request=request)</span></code>, so filters over records offer only what the viewer may see.</p>
@@ -459,8 +467,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="the-admin-page">
 <h2>The admin page<a class="headerlink" aria-label="Link to this heading: The admin page" href="#the-admin-page" title="Link to this heading">¶</a></h2>
 <p>The admin page for a type extends <code class="docutils literal notranslate"><span class="pre">SampleChildAdmin</span></code> or <code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code>:</p>
-<div class="literal-block-wrapper docutils container" id="id6">
-<div class="code-block-caption"><span class="caption-text">sediments/admin.py</span><a class="headerlink" aria-label="Link to this code: sediments/admin.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">sediments/admin.py</span><a class="headerlink" aria-label="Link to this code: sediments/admin.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasurementChildAdmin</span>
 
 

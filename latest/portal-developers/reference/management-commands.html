@@ -250,16 +250,25 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fairdm-commands">FairDM commands</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#backup">backup</a></li>
-<li><a class="daisy-toc-link reference internal" href="#cleanup-permissions">cleanup_permissions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#create-dev-accounts">create_dev_accounts</a></li>
-<li><a class="daisy-toc-link reference internal" href="#generate-fake-data">generate_fake_data</a></li>
-<li><a class="daisy-toc-link reference internal" href="#seed-licenses">seed_licenses</a></li>
-<li><a class="daisy-toc-link reference internal" href="#show-config">show_config</a></li>
-<li><a class="daisy-toc-link reference internal" href="#upgrade-vocabularies">upgrade_vocabularies</a></li>
+<li><a class="daisy-toc-link reference internal" href="#backup"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backup</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#cleanup-permissions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cleanup_permissions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#create-dev-accounts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#generate-fake-data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generate_fake_data</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-licenses"><code class="xref py py-mod docutils literal notranslate"><span class="pre">seed_licenses</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#show-config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">show_config</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#upgrade-vocabularies"><code class="xref py py-mod docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#demo-project-commands">Demo project commands</a></li>
+<li><a class="daisy-toc-link reference internal" href="#demo-project-commands">Demo project commands</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#seed-overviews"><code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-profiles"><code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-contributors"><code class="docutils literal notranslate"><span class="pre">seed_contributors</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-organization-management"><code class="docutils literal notranslate"><span class="pre">seed_organization_management</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-review-requests"><code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-record-lists"><code class="docutils literal notranslate"><span class="pre">seed_record_lists</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-record-search"><code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
@@ -268,7 +277,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h1>Management commands<a class="headerlink" aria-label="Link to this heading: Management commands" href="#management-commands" title="Link to this heading">¶</a></h1>
 <p>FairDM adds management commands for backups, permissions, licences, vocabularies, development data and settings.</p>
 <p>The sections below give each <code class="docutils literal notranslate"><span class="pre">manage.py</span></code> command FairDM adds to a portal, with the arguments it takes, what it does and when it refuses to run. Commands from Django and other packages are not among them. The accounts that the account commands create are in <a class="reference internal" href="development-accounts.html"><span class="std std-doc">Development accounts</span></a>.</p>
-<p>FairDM adds seven commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.</p>
+<p>FairDM adds seven commands to every portal. The demo project in the FairDM repository adds seven more, which a portal does not have.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
@@ -302,49 +311,63 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="fairdm-commands">
 <h2>FairDM commands<a class="headerlink" aria-label="Link to this heading: FairDM commands" href="#fairdm-commands" title="Link to this heading">¶</a></h2>
-<p>The seven commands below ship in the <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> package, so every portal has them.</p>
+<p>The seven commands below ship in the <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> package, so every portal has them. Each entry ends with the commands you type, run in the portal’s <code class="docutils literal notranslate"><span class="pre">django</span></code> container.</p>
 <section id="backup">
-<h3>backup<a class="headerlink" aria-label="Link to this heading: backup" href="#backup" title="Link to this heading">¶</a></h3>
+<span id="id1"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.backups.management.commands.backup.html#module-fairdm.backups.management.commands.backup" title="fairdm.backups.management.commands.backup"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backup</span></code></a><a class="headerlink" aria-label="Link to this heading: backup" href="#backup" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">backup</span> <span class="pre">[--database-only</span> <span class="pre">|</span> <span class="pre">--media-only]</span></code></p></li>
+<li><p><strong>Default</strong>: With no option it writes one database backup and one media archive.</p></li>
+<li><p><strong>What it does</strong>: Writes the backups the scheduled tasks write, in the foreground, to the <code class="docutils literal notranslate"><span class="pre">dbbackup</span></code> storage in <a class="reference internal" href="settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a>. After each backup it removes the oldest of that kind beyond <a class="reference internal" href="settings.html#backup-keep"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BACKUP_KEEP</span></code></span></a>. Database backups and media archives are counted separately.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">--database-only</span></code> writes the database backup alone, and <code class="docutils literal notranslate"><span class="pre">--media-only</span></code> writes the media archive alone. The two options exclude each other.</p></li>
+<li><p><strong>Returns</strong>: Prints <code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">backed</span> <span class="pre">up.</span></code> and <code class="docutils literal notranslate"><span class="pre">Media</span> <span class="pre">backed</span> <span class="pre">up.</span></code> for the backups it wrote.</p></li>
+<li><p><strong>Raises</strong>: A failed backup ends the command with an error and leaves the existing backups in place.</p></li>
+</ul>
+<p>The command needs <code class="docutils literal notranslate"><span class="pre">pg_dump</span></code> for the database backup. The <a class="reference internal" href="container-images.html"><span class="std std-doc">container images</span></a> carry it, so the command runs in a running container, as <a class="reference internal" href="../how-to/back-up-a-portal.html"><span class="std std-doc">Back up a portal</span></a> does.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>backup
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>backup<span class="w"> </span>--database-only
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>backup<span class="w"> </span>--media-only
 </pre></div>
 </div>
-<p>Writes the backups the scheduled tasks write, in the foreground, to the <code class="docutils literal notranslate"><span class="pre">dbbackup</span></code> storage in <a class="reference internal" href="settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a>. With no option it writes one database backup and one media archive. <code class="docutils literal notranslate"><span class="pre">--database-only</span></code> writes the database backup alone, and <code class="docutils literal notranslate"><span class="pre">--media-only</span></code> writes the media archive alone. The two options exclude each other.</p>
-<p>After each backup it removes the oldest of that kind beyond <a class="reference internal" href="settings.html#backup-keep"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BACKUP_KEEP</span></code></span></a>. Database backups and media archives are counted separately. A failed backup ends the command with an error and leaves the existing backups in place.</p>
-<p>The command needs <code class="docutils literal notranslate"><span class="pre">pg_dump</span></code> for the database backup. The <a class="reference internal" href="container-images.html"><span class="std std-doc">container images</span></a> carry it, so the command runs in a running container, as <a class="reference internal" href="../how-to/back-up-a-portal.html"><span class="std std-doc">Back up a portal</span></a> does.</p>
 </section>
 <section id="cleanup-permissions">
-<span id="cleanup_permissions"></span><h3>cleanup_permissions<a class="headerlink" aria-label="Link to this heading: cleanup_permissions" href="#cleanup-permissions" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>cleanup_permissions
-</pre></div>
-</div>
-<p>Takes no arguments. Scans every installed model for the permissions it declares, in <code class="docutils literal notranslate"><span class="pre">default_permissions</span></code> and <code class="docutils literal notranslate"><span class="pre">Meta.permissions</span></code>. Prints the stale permission rows it finds, deletes them, and prints how many it deleted. There is no dry run.</p>
+<span id="id2"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.cleanup_permissions.html#module-fairdm.management.commands.cleanup_permissions" title="fairdm.management.commands.cleanup_permissions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cleanup_permissions</span></code></a><a class="headerlink" aria-label="Link to this heading: cleanup_permissions" href="#cleanup-permissions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">cleanup_permissions</span></code></p></li>
+<li><p><strong>What it does</strong>: Scans every installed model for the permissions it declares, in <code class="docutils literal notranslate"><span class="pre">default_permissions</span></code> and <code class="docutils literal notranslate"><span class="pre">Meta.permissions</span></code>. Prints the stale permission rows it finds, deletes them, and prints how many it deleted. There is no dry run.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+<li><p><strong>Returns</strong>: Prints <code class="docutils literal notranslate"><span class="pre">Found</span> <span class="pre">&lt;n&gt;</span> <span class="pre">stale</span> <span class="pre">permissions:</span></code> with one <code class="docutils literal notranslate"><span class="pre">&lt;app</span> <span class="pre">label&gt;.&lt;codename&gt;</span></code> line for each, then <code class="docutils literal notranslate"><span class="pre">Deleted</span> <span class="pre">&lt;n&gt;</span> <span class="pre">stale</span> <span class="pre">permissions.</span></code>, or <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">stale</span> <span class="pre">permissions</span> <span class="pre">found.</span></code> when there are none.</p></li>
+</ul>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Deleting a permission takes it from everyone</p>
 <p>Deleting a permission also removes it from every group and person that held it. Read the list the command prints before you run it on a portal with data you care about.</p>
 </div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>cleanup_permissions
+</pre></div>
+</div>
 </section>
 <section id="create-dev-accounts">
-<span id="create_dev_accounts"></span><h3>create_dev_accounts<a class="headerlink" aria-label="Link to this heading: create_dev_accounts" href="#create-dev-accounts" title="Link to this heading">¶</a></h3>
+<span id="id3"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.create_dev_accounts.html#module-fairdm.management.commands.create_dev_accounts" title="fairdm.management.commands.create_dev_accounts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></a><a class="headerlink" aria-label="Link to this heading: create_dev_accounts" href="#create-dev-accounts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></p></li>
+<li><p><strong>What it does</strong>: Creates five accounts: one for each of the four portal roles and one that holds none. Each account is active and its email address is already confirmed. It runs in one transaction, so a refusal part-way leaves nothing behind. Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+<li><p><strong>Returns</strong>: Prints <code class="docutils literal notranslate"><span class="pre">Created</span> <span class="pre">&lt;address&gt;.</span></code> for each new account and <code class="docutils literal notranslate"><span class="pre">&lt;address&gt;</span> <span class="pre">already</span> <span class="pre">exists;</span> <span class="pre">left</span> <span class="pre">unchanged.</span></code> for each existing one.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>, creating nothing, when the resolved environment is not <code class="docutils literal notranslate"><span class="pre">development</span></code>. The accounts share a published password, so the refusal is their safety. An address that already belongs to a person with a different name also raises a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>. The command does not take that account over.</p></li>
+</ul>
+<p>The check <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> reports these accounts on a portal that is not in development. It is one of the <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">configuration checks</span></a> a production portal runs at start-up. <a class="reference internal" href="development-accounts.html"><span class="std std-doc">Development accounts</span></a> lists the accounts with their roles and password, and <a class="reference internal" href="../guides/developing-and-testing.html#signing-in-as-each-role"><span class="std std-ref">Signing in as each role</span></a> signs in as each one.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>create_dev_accounts
 </pre></div>
 </div>
-<p>Takes no arguments. Creates five accounts: one for each of the four portal roles and one that holds none. Each account is active and its email address is already confirmed.</p>
-<ul class="simple">
-<li><p>It refuses and creates nothing when the resolved environment is not <code class="docutils literal notranslate"><span class="pre">development</span></code>. The accounts share a published password, so the refusal is their safety.</p></li>
-<li><p>It runs in one transaction, so a refusal part-way leaves nothing behind.</p></li>
-<li><p>Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.</p></li>
-<li><p>An address that already belongs to a person with a different name is refused with an error. The command does not take that account over.</p></li>
-</ul>
-<p>The check <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> reports these accounts on a portal that is not in development. It is one of the <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">configuration checks</span></a> a production portal runs at start-up. <a class="reference internal" href="development-accounts.html"><span class="std std-doc">Development accounts</span></a> lists the accounts with their roles and password, and <a class="reference internal" href="../guides/developing-and-testing.html#signing-in-as-each-role"><span class="std std-ref">Signing in as each role</span></a> signs in as each one.</p>
 </section>
 <section id="generate-fake-data">
-<span id="generate_fake_data"></span><h3>generate_fake_data<a class="headerlink" aria-label="Link to this heading: generate_fake_data" href="#generate-fake-data" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>generate_fake_data<span class="w"> </span>--projects<span class="w"> </span><span class="m">5</span><span class="w"> </span>--min-datasets<span class="w"> </span><span class="m">3</span>
-</pre></div>
-</div>
-<p>Fills the database with a hierarchy of fake records: people, organizations, projects, datasets, samples and measurements, with descriptions and dates on each record. Projects and datasets also carry credits. The projects and datasets it makes are private.</p>
+<span id="id4"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.generate_fake_data.html#module-fairdm.management.commands.generate_fake_data" title="fairdm.management.commands.generate_fake_data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generate_fake_data</span></code></a><a class="headerlink" aria-label="Link to this heading: generate_fake_data" href="#generate-fake-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">generate_fake_data</span> <span class="pre">[--projects</span> <span class="pre">N]</span> <span class="pre">[--min-datasets</span> <span class="pre">N]</span> <span class="pre">[--max-datasets</span> <span class="pre">N]</span> <span class="pre">[--min-samples</span> <span class="pre">N]</span> <span class="pre">[--max-samples</span> <span class="pre">N]</span> <span class="pre">[--min-measurements</span> <span class="pre">N]</span> <span class="pre">[--max-measurements</span> <span class="pre">N]</span> <span class="pre">[--people</span> <span class="pre">N]</span> <span class="pre">[--organizations</span> <span class="pre">N]</span> <span class="pre">[--clear]</span></code></p></li>
+<li><p><strong>Default</strong>: The defaults in the table below.</p></li>
+<li><p><strong>What it does</strong>: Fills the database with a hierarchy of fake records: people, organizations, projects, datasets, samples and measurements, with descriptions and dates on each record. Projects and datasets also carry credits. The projects and datasets it makes are private.</p></li>
+<li><p><strong>Accepts</strong>: The options in the table below.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>, creating and deleting nothing, on any environment but development, including a misspelled one and the empty string. The rule is the one the development accounts follow, which <a class="reference internal" href="development-accounts.html#environment-rule"><span class="std std-ref">Environment rule</span></a> gives.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Option</p></th>
@@ -412,104 +435,129 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <li><p>When no sample factory is listed, it creates no samples. When no measurement factory is listed, it creates no measurements. It never falls back to the base <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>, which cannot be created.</p></li>
 <li><p>A measurement is made on one of the samples created for its dataset.</p></li>
 <li><p>Each project is owned by one of its credited organizations when it has one.</p></li>
-<li><p>It runs only in development. On any other environment, including a misspelled one and the empty string, it raises a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code> and creates and deletes nothing. The rule is the one the development accounts follow, which <a class="reference internal" href="development-accounts.html#environment-rule"><span class="std std-ref">Environment rule</span></a> gives.</p></li>
 </ul>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Clearing deletes real people too</p>
 <p><code class="docutils literal notranslate"><span class="pre">--clear</span></code> deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. A published dataset is never deleted anywhere else, so the command unpublishes each one first, in the same transaction as the deletion. Never use it on a development database copied from a portal that holds real data.</p>
 </div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>generate_fake_data<span class="w"> </span>--projects<span class="w"> </span><span class="m">5</span><span class="w"> </span>--min-datasets<span class="w"> </span><span class="m">3</span>
+</pre></div>
+</div>
 </section>
 <section id="seed-licenses">
-<span id="seed_licenses"></span><h3>seed_licenses<a class="headerlink" aria-label="Link to this heading: seed_licenses" href="#seed-licenses" title="Link to this heading">¶</a></h3>
+<span id="id5"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.seed_licenses.html#module-fairdm.management.commands.seed_licenses" title="fairdm.management.commands.seed_licenses"><code class="xref py py-mod docutils literal notranslate"><span class="pre">seed_licenses</span></code></a><a class="headerlink" aria-label="Link to this heading: seed_licenses" href="#seed-licenses" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_licenses</span></code></p></li>
+<li><p><strong>What it does</strong>: Creates the three licences FairDM recommends if they do not exist: <code class="docutils literal notranslate"><span class="pre">CC0</span> <span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY</span> <span class="pre">4.0</span></code> and <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY-SA</span> <span class="pre">4.0</span></code>. It reads their text and canonical addresses from the fixture that <code class="docutils literal notranslate"><span class="pre">django-content-license</span></code> ships. It does not create the no-derivatives and non-commercial variants that fixture also holds. A portal that wants one adds it itself.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+<li><p><strong>Returns</strong>: Prints <code class="docutils literal notranslate"><span class="pre">Created</span> <span class="pre">licence</span> <span class="pre">'&lt;name&gt;'.</span></code> for each new licence and <code class="docutils literal notranslate"><span class="pre">Licence</span> <span class="pre">'&lt;name&gt;'</span> <span class="pre">already</span> <span class="pre">exists;</span> <span class="pre">left</span> <span class="pre">unchanged.</span></code> for each existing one.</p></li>
+</ul>
+<p>It is safe to run again. A licence is matched by name, and one that already exists is left unchanged, even if you edited it. When it cannot read the fixture, it prints a warning on standard error, creates nothing and exits normally.</p>
+<p>Run it on every deployment, beside <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code>, so an existing portal gets the licences on its next one. A portal does that with a <a class="reference internal" href="container-images.html#start-sequence"><span class="std std-ref">start step</span></a>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_licenses
 </pre></div>
 </div>
-<p>Takes no arguments. Creates the three licences FairDM recommends if they do not exist: <code class="docutils literal notranslate"><span class="pre">CC0</span> <span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY</span> <span class="pre">4.0</span></code> and <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY-SA</span> <span class="pre">4.0</span></code>. It reads their text and canonical addresses from the fixture that <code class="docutils literal notranslate"><span class="pre">django-content-license</span></code> ships. It does not create the no-derivatives and non-commercial variants that fixture also holds. A portal that wants one adds it itself.</p>
-<ul class="simple">
-<li><p>It is safe to run again. A licence is matched by name, and one that already exists is left unchanged, even if you edited it.</p></li>
-<li><p>When it cannot read the fixture, it prints a warning on standard error, creates nothing and exits normally.</p></li>
-<li><p>Run it on every deployment, beside <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code>, so an existing portal gets the licences on its next one. A portal does that with a <a class="reference internal" href="container-images.html#start-sequence"><span class="std std-ref">start step</span></a>.</p></li>
-</ul>
 </section>
 <section id="show-config">
-<span id="show_config"></span><h3>show_config<a class="headerlink" aria-label="Link to this heading: show_config" href="#show-config" title="Link to this heading">¶</a></h3>
+<span id="id6"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.show_config.html#module-fairdm.management.commands.show_config" title="fairdm.management.commands.show_config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">show_config</span></code></a><a class="headerlink" aria-label="Link to this heading: show_config" href="#show-config" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">show_config</span> <span class="pre">[setting]</span></code></p></li>
+<li><p><strong>Default</strong>: With no argument it lists every layer.</p></li>
+<li><p><strong>What it does</strong>: With no argument it lists every layer <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> considered, in the order they were applied, each marked <code class="docutils literal notranslate"><span class="pre">found</span></code> or <code class="docutils literal notranslate"><span class="pre">absent</span></code>. With a name it prints the setting’s value and the layer that produced it.</p></li>
+<li><p><strong>Accepts</strong>: One optional argument, the name of a setting.</p></li>
+<li><p><strong>Returns</strong>: One <code class="docutils literal notranslate"><span class="pre">&lt;layer&gt;:</span> <span class="pre">found</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;layer&gt;:</span> <span class="pre">absent</span></code> line for each layer, or <code class="docutils literal notranslate"><span class="pre">NAME</span> <span class="pre">=</span> <span class="pre">value</span> <span class="pre">(layer)</span></code> for a setting. A setting no layer produced is reported as <code class="docutils literal notranslate"><span class="pre">unattributed</span></code>. The value passes through Django’s setting cleanser first, so a secret such as a key or password is masked.</p></li>
+</ul>
+<p>The layers are the ones <a class="reference internal" href="../guides/settings.html"><span class="std std-doc">Settings</span></a> explains.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>show_config
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>show_config<span class="w"> </span>DEBUG
 </pre></div>
 </div>
-<p>Takes one optional argument, the name of a setting.</p>
-<ul class="simple">
-<li><p>With no argument it lists every layer <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> considered, in the order they were applied, each marked <code class="docutils literal notranslate"><span class="pre">found</span></code> or <code class="docutils literal notranslate"><span class="pre">absent</span></code>.</p></li>
-<li><p>With a name it prints the setting’s value and the layer that produced it, as <code class="docutils literal notranslate"><span class="pre">NAME</span> <span class="pre">=</span> <span class="pre">value</span> <span class="pre">(layer)</span></code>. A setting no layer produced is reported as <code class="docutils literal notranslate"><span class="pre">unattributed</span></code>.</p></li>
-<li><p>The value passes through Django’s setting cleanser first, so a secret such as a key or password is masked.</p></li>
-</ul>
-<p>The layers are the ones <a class="reference internal" href="../guides/settings.html"><span class="std std-doc">Settings</span></a> explains.</p>
 </section>
 <section id="upgrade-vocabularies">
-<span id="upgrade_vocabularies"></span><h3>upgrade_vocabularies<a class="headerlink" aria-label="Link to this heading: upgrade_vocabularies" href="#upgrade-vocabularies" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>upgrade_vocabularies
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>upgrade_vocabularies<span class="w"> </span>--database<span class="o">=</span>archive
-</pre></div>
-</div>
-<p>Takes <code class="docutils literal notranslate"><span class="pre">--database</span></code>, the alias of the database to convert, <code class="docutils literal notranslate"><span class="pre">default</span></code> unless given. It converts a database that stored terms with django-research-vocabs, which FairDM used before it stored them by their vocabulary addresses, and is run once, before <code class="docutils literal notranslate"><span class="pre">migrate</span></code>. It skips a model whose table does not exist yet, because <code class="docutils literal notranslate"><span class="pre">migrate</span></code> creates that table with the new schema.</p>
+<span id="id7"></span><h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.upgrade_vocabularies.html#module-fairdm.management.commands.upgrade_vocabularies" title="fairdm.management.commands.upgrade_vocabularies"><code class="xref py py-mod docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code></a><a class="headerlink" aria-label="Link to this heading: upgrade_vocabularies" href="#upgrade-vocabularies" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span> <span class="pre">[--database</span> <span class="pre">ALIAS]</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">--database</span></code> is <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Converts a database that stored terms with django-research-vocabs, which FairDM used before it stored them by their vocabulary addresses. Run it once, before <code class="docutils literal notranslate"><span class="pre">migrate</span></code>. It skips a model whose table does not exist yet, because <code class="docutils literal notranslate"><span class="pre">migrate</span></code> creates that table with the new schema.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">--database</span></code>, the alias of the database to convert.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>, changing no stored term, while any of FairDM’s five vocabularies is not loaded, or when any stored value has no match.</p></li>
 <li><p>A database that holds nothing from django-research-vocabs is reported and left unchanged, so a new portal never needs it.</p></li>
 <li><p>When the tables of django-controlled-vocabularies are missing, it creates them and stops, so that <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> can load the vocabularies before it runs again.</p></li>
-<li><p>It stops, and changes no stored term, while any of FairDM’s five vocabularies is not loaded.</p></li>
 <li><p>It matches each stored type name and sample status to the concept of its field’s vocabulary whose <code class="docutils literal notranslate"><span class="pre">skos:notation</span></code> is that name. It matches a keyword or role from one of FairDM’s own vocabularies by notation in the same way, and one from any other vocabulary by the address django-research-vocabs held for it.</p></li>
 <li><p>It matches every value before it writes anything. If any value has no match, it lists every one with its field and how many rows hold it, and changes nothing.</p></li>
 <li><p>Otherwise it stores every term by its address in one transaction, moves the keywords and roles into tables that point at the loaded concepts, drops the tables of django-research-vocabs and removes its migration records.</p></li>
 </ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>upgrade_vocabularies
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>upgrade_vocabularies<span class="w"> </span>--database<span class="o">=</span>archive
+</pre></div>
+</div>
 </section>
 </section>
 <section id="demo-project-commands">
 <h2>Demo project commands<a class="headerlink" aria-label="Link to this heading: Demo project commands" href="#demo-project-commands" title="Link to this heading">¶</a></h2>
 <p>The commands below belong to the demo project in the FairDM repository, in <code class="docutils literal notranslate"><span class="pre">demo/management/commands/</span></code>. A portal built on FairDM does not have them. They load development data for the demo’s screens.</p>
-<p>All five refuse to run, and create nothing, when the resolved environment is not <code class="docutils literal notranslate"><span class="pre">development</span></code>. They sign in through accounts whose password is published, which is why.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Argument</p></th>
-<th class="head"><p>Does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></p></td>
-<td><p>None</p></td>
-<td><p>Seeds a project, datasets, samples and measurements that reach every state of the four record overview pages. Signs them in through <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code> at <code class="docutils literal notranslate"><span class="pre">example.com</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code></p></td>
-<td><p>None</p></td>
-<td><p>Seeds the person and organization pages and an organization’s Members tab in every state they answer for, and five more accounts around the organization <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> owns. Runs <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code> first when its records are missing</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_contributors</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--keep-records</span></code></p></td>
-<td><p>Seeds every state of a record’s Contributors tab on a project, a dataset, a sample and a measurement</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed_organization_management</span></code></p></td>
-<td><p>None</p></td>
-<td><p>Seeds an organization <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> owns, with a person waiting to be listed as a member, a person waiting to manage it, an administrator, a member and a group within it. Seeds an organization with a registry identifier and domains and no manager, where <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> has a verified address at its domain, one with managers, one with no managers and no domains, and a waiting and a declined request by <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> The class is <code class="docutils literal notranslate"><span class="pre">OrganizationManagementSeed</span></code> in <code class="docutils literal notranslate"><span class="pre">demo.seed.organization_management</span></code>. Run <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> first on a new database, because the seed reads the registry identifier type.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code></p></td>
-<td><p>None</p></td>
-<td><p>Seeds the “Requests to review” page: two claims by name, one where the claimant has a verified address at the domain of an organization the profile is credited at and one where they have none, a request to manage an organization nobody manages, and two answers to an invitation, one asking not to be listed and one saying it isn’t them. Signs in through <code class="docutils literal notranslate"><span class="pre">community-manager.user</span></code> at <code class="docutils literal notranslate"><span class="pre">example.com</span></code>. The class is <code class="docutils literal notranslate"><span class="pre">ReviewRequestsSeed</span></code> in <code class="docutils literal notranslate"><span class="pre">demo.seed.review_requests</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed_record_lists</span></code></p></td>
-<td><p>None</p></td>
-<td><p>Seeds a dataset with several sample and measurement types, one that is public but not published, a private one and an empty one, a measurement on another dataset’s sample, a project that owns them all, a private project, a sample measured by several methods in its own dataset, a partner dataset, an unpublished one and a private one, and credits on a project, a dataset, a sample and a measurement for <code class="docutils literal notranslate"><span class="pre">regular.user</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--large</span></code></p></td>
-<td><p>Seeds the records the record search fields are tried against. <code class="docutils literal notranslate"><span class="pre">--large</span></code> adds a public dataset of 100,000 samples</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>All seven raise a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>, and create nothing, when the resolved environment is not <code class="docutils literal notranslate"><span class="pre">development</span></code>. They sign in through accounts whose password is published, which is why. Running one again replaces only the records it created, except <code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code>, which adds only what is missing. <a class="reference internal" href="development-accounts.html"><span class="std std-doc">Development accounts</span></a> lists the accounts these commands create and their rights.</p>
+<section id="seed-overviews">
+<span id="seed_overviews"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code><a class="headerlink" aria-label="Link to this heading: seed_overviews" href="#seed-overviews" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Running one again replaces only the records it created. <code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code> adds only what is missing.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">seed_contributors</span> <span class="pre">--keep-records</span></code> adds what a newer seed needs to the records an earlier run made, without replacing them, so their addresses stay the same.</p></li>
-<li><p><a class="reference internal" href="development-accounts.html"><span class="std std-doc">Development accounts</span></a> lists the accounts these commands create and their rights.</p></li>
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds a project, datasets, samples and measurements that reach every state of the four record overview pages. Signs them in through <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">regular.user2</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code> at <code class="docutils literal notranslate"><span class="pre">example.com</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
 </ul>
+</section>
+<section id="seed-profiles">
+<span id="seed_profiles"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code><a class="headerlink" aria-label="Link to this heading: seed_profiles" href="#seed-profiles" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds the person and organization pages and an organization’s Members tab in every state they answer for, and five more accounts around the organization <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> owns. Runs <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code> first when its records are missing.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+</ul>
+</section>
+<section id="seed-contributors">
+<span id="seed_contributors"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_contributors</span></code><a class="headerlink" aria-label="Link to this heading: seed_contributors" href="#seed-contributors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_contributors</span> <span class="pre">[--keep-records]</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds every state of a record’s Contributors tab on a project, a dataset, a sample and a measurement.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">--keep-records</span></code> adds what a newer seed needs to the records an earlier run made, without replacing them, so their addresses stay the same.</p></li>
+</ul>
+</section>
+<section id="seed-organization-management">
+<span id="seed_organization_management"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_organization_management</span></code><a class="headerlink" aria-label="Link to this heading: seed_organization_management" href="#seed-organization-management" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_organization_management</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds an organization <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> owns, with a person waiting to be listed as a member, a person waiting to manage it, an administrator, a member and a group within it. Seeds an organization with a registry identifier and domains and no manager, where <code class="docutils literal notranslate"><span class="pre">regular.user</span></code> has a verified address at its domain, one with managers, one with no managers and no domains, and a waiting and a declined request by <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>. The class is <code class="docutils literal notranslate"><span class="pre">OrganizationManagementSeed</span></code> in <code class="docutils literal notranslate"><span class="pre">demo.seed.organization_management</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+</ul>
+<p>Run <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> first on a new database, because the seed reads the registry identifier type.</p>
+</section>
+<section id="seed-review-requests">
+<span id="seed_review_requests"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code><a class="headerlink" aria-label="Link to this heading: seed_review_requests" href="#seed-review-requests" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds the “Requests to review” page: two claims by name, one where the claimant has a verified address at the domain of an organization the profile is credited at and one where they have none, a request to manage an organization nobody manages, and two answers to an invitation, one asking not to be listed and one saying it isn’t them. Signs in through <code class="docutils literal notranslate"><span class="pre">community-manager.user</span></code> at <code class="docutils literal notranslate"><span class="pre">example.com</span></code>. The class is <code class="docutils literal notranslate"><span class="pre">ReviewRequestsSeed</span></code> in <code class="docutils literal notranslate"><span class="pre">demo.seed.review_requests</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+</ul>
+</section>
+<section id="seed-record-lists">
+<span id="seed_record_lists"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_record_lists</span></code><a class="headerlink" aria-label="Link to this heading: seed_record_lists" href="#seed-record-lists" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_record_lists</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds a dataset with several sample and measurement types, one that is public but not published, a private one and an empty one, a measurement on another dataset’s sample, a project that owns them all, a private project, a sample measured by several methods in its own dataset, a partner dataset, an unpublished one and a private one, and credits on a project, a dataset, a sample and a measurement for <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: No arguments.</p></li>
+</ul>
+</section>
+<section id="seed-record-search">
+<span id="seed_record_search"></span><h3><code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code><a class="headerlink" aria-label="Link to this heading: seed_record_search" href="#seed-record-search" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seed_record_search</span> <span class="pre">[--large]</span></code></p></li>
+<li><p><strong>What it does</strong>: Seeds the records the record search fields are tried against.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">--large</span></code> adds a public dataset of 100,000 samples.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_overviews
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_contributors<span class="w"> </span>--keep-records
+</pre></div>
+</div>
+</section>
 </section>
 </section>
 
@@ -534,16 +582,25 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fairdm-commands">FairDM commands</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#backup">backup</a></li>
-<li><a class="daisy-toc-link reference internal" href="#cleanup-permissions">cleanup_permissions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#create-dev-accounts">create_dev_accounts</a></li>
-<li><a class="daisy-toc-link reference internal" href="#generate-fake-data">generate_fake_data</a></li>
-<li><a class="daisy-toc-link reference internal" href="#seed-licenses">seed_licenses</a></li>
-<li><a class="daisy-toc-link reference internal" href="#show-config">show_config</a></li>
-<li><a class="daisy-toc-link reference internal" href="#upgrade-vocabularies">upgrade_vocabularies</a></li>
+<li><a class="daisy-toc-link reference internal" href="#backup"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backup</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#cleanup-permissions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cleanup_permissions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#create-dev-accounts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#generate-fake-data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generate_fake_data</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-licenses"><code class="xref py py-mod docutils literal notranslate"><span class="pre">seed_licenses</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#show-config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">show_config</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#upgrade-vocabularies"><code class="xref py py-mod docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#demo-project-commands">Demo project commands</a></li>
+<li><a class="daisy-toc-link reference internal" href="#demo-project-commands">Demo project commands</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#seed-overviews"><code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-profiles"><code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-contributors"><code class="docutils literal notranslate"><span class="pre">seed_contributors</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-organization-management"><code class="docutils literal notranslate"><span class="pre">seed_organization_management</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-review-requests"><code class="docutils literal notranslate"><span class="pre">seed_review_requests</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-record-lists"><code class="docutils literal notranslate"><span class="pre">seed_record_lists</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#seed-record-search"><code class="docutils literal notranslate"><span class="pre">seed_record_search</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

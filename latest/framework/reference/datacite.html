@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/datacite.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest. The entries below giv..." />
-<meta name="description" content="The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest. The entries below giv..." />
+<meta property="og:description" content="The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest. The datacite and data..." />
+<meta name="description" content="The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest. The datacite and data..." />
 
     <title>DataCite writer &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,8 +401,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a></li>
-<li><a class="daisy-toc-link reference internal" href="#datacite">DataCite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#write-json"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_json()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#write-xml"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_xml()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#datacite"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataCite</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#constants">Constants</a></li>
 </ul>
 </nav>
@@ -411,16 +415,10 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="datacite-writer">
 <h1>DataCite writer<a class="headerlink" aria-label="Link to this heading: DataCite writer" href="#datacite-writer" title="Link to this heading">¶</a></h1>
 <p>The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest.</p>
-<p>The entries below give where each DataCite property comes from and the two functions that write the formats. The <code class="docutils literal notranslate"><span class="pre">datacite</span></code> and <code class="docutils literal notranslate"><span class="pre">datacite-xml</span></code> formats of the <a class="reference internal" href="../guides/the-rest-api.html"><span class="std std-doc">metadata format list</span></a> call <a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.write_json" title="fairdm.contrib.formats.writers.datacite.write_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_json()</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.write_xml" title="fairdm.contrib.formats.writers.datacite.write_xml"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_xml()</span></code></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers.datacite</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataCite</span>
-
-<span class="n">writer</span> <span class="o">=</span> <span class="n">DataCite</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
-<span class="n">writer</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"publisher"</span><span class="p">]</span>  <span class="c1"># the current site's name</span>
-<span class="n">writer</span><span class="o">.</span><span class="n">to_xml</span><span class="p">()</span>
-</pre></div>
-</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">datacite</span></code> and <code class="docutils literal notranslate"><span class="pre">datacite-xml</span></code> formats of the <a class="reference internal" href="../guides/the-rest-api.html"><span class="std std-doc">metadata format list</span></a> call the two functions below, and the class beneath them gives where each DataCite property comes from.</p>
 <section id="formats">
 <h2>Formats<a class="headerlink" aria-label="Link to this heading: Formats" href="#formats" title="Link to this heading">¶</a></h2>
+<p>Two formats write DataCite metadata, each with its own function.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -446,11 +444,41 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Both functions take what a format’s <code class="docutils literal notranslate"><span class="pre">writer</span></code> takes and return the text.</p>
+<section id="write-json">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.write_json" title="fairdm.contrib.formats.writers.datacite.write_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_json()</span></code></a><a class="headerlink" aria-label="Link to this heading: write_json()" href="#write-json" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">write_json(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the <code class="docutils literal notranslate"><span class="pre">datacite</span></code> format.</p></li>
+<li><p><strong>Accepts</strong>: A record of any kind, a person and an organization included, and the request.</p></li>
+<li><p><strong>Returns</strong>: The record’s DataCite JSON, as text.</p></li>
+</ul>
+</section>
+<section id="write-xml">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.write_xml" title="fairdm.contrib.formats.writers.datacite.write_xml"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_xml()</span></code></a><a class="headerlink" aria-label="Link to this heading: write_xml()" href="#write-xml" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">write_xml(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the <code class="docutils literal notranslate"><span class="pre">datacite-xml</span></code> format.</p></li>
+<li><p><strong>Accepts</strong>: A project, dataset, sample or measurement, and the request.</p></li>
+<li><p><strong>Returns</strong>: The record’s DataCite XML, as text.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/datacite.py</span><a class="headerlink" aria-label="Link to this code: reference/datacite.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">write_both</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers.datacite</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_json</span><span class="p">,</span> <span class="n">write_xml</span>
+
+    <span class="k">return</span> <span class="n">write_json</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">),</span> <span class="n">write_xml</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="datacite">
-<h2>DataCite<a class="headerlink" aria-label="Link to this heading: DataCite" href="#datacite" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.DataCite" title="fairdm.contrib.formats.writers.datacite.DataCite"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataCite</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">request)</span></code> describes one record. The record’s creators, year and publisher are the ones its citation gives, read from its overview plugin set up for the request, so the request needs a user and a site. The XML is written from the dictionary <code class="docutils literal notranslate"><span class="pre">data</span></code> holds, so the two formats never differ.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.DataCite" title="fairdm.contrib.formats.writers.datacite.DataCite"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataCite</span></code></a><a class="headerlink" aria-label="Link to this heading: DataCite" href="#datacite" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">DataCite(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Describes one record. The record’s creators, year and publisher are the ones its citation gives, read from its overview plugin set up for the request. The XML is written from the dictionary <code class="docutils literal notranslate"><span class="pre">data</span></code> holds, so the two formats never differ.</p></li>
+<li><p><strong>Accepts</strong>: A project, dataset, sample, measurement, person or organization, and a request that has a user and a site.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Member</p></th>
@@ -585,9 +613,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/datacite.py</span><a class="headerlink" aria-label="Link to this code: reference/datacite.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers.datacite</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataCite</span>
+
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">DataCite</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+    <span class="n">publisher</span> <span class="o">=</span> <span class="n">writer</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"publisher"</span><span class="p">]</span>  <span class="c1"># the current site's name</span>
+    <span class="k">return</span> <span class="n">publisher</span><span class="p">,</span> <span class="n">writer</span><span class="o">.</span><span class="n">to_xml</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="constants">
 <h2>Constants<a class="headerlink" aria-label="Link to this heading: Constants" href="#constants" title="Link to this heading">¶</a></h2>
+<p>The module defines these constants.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
@@ -639,8 +681,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a></li>
-<li><a class="daisy-toc-link reference internal" href="#datacite">DataCite</a></li>
+<li><a class="daisy-toc-link reference internal" href="#formats">Formats</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#write-json"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_json()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#write-xml"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_xml()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#datacite"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataCite</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#constants">Constants</a></li>
 </ul>
 

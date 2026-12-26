@@ -263,11 +263,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Set the number of proxies<a class="headerlink" aria-label="Link to this heading: Set the number of proxies" href="#set-the-number-of-proxies" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>Count the proxies between a visitor and the portal. A reverse proxy, a load balancer and a content delivery network each count as one, and each must add the address it received the request from to the end of the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header.</p></li>
-<li><p>Set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> to that count in the stack’s <code class="docutils literal notranslate"><span class="pre">.env</span></code>, or <code class="docutils literal notranslate"><span class="pre">0</span></code> if nothing stands in front of the portal:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NUM_PROXIES=1
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> to that count in the stack’s <code class="docutils literal notranslate"><span class="pre">.env</span></code>, or <code class="docutils literal notranslate"><span class="pre">0</span></code> if nothing stands in front of the portal. The portal template’s <code class="docutils literal notranslate"><span class="pre">.env.example</span></code> sets it for the one reverse proxy of the production stack:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">.env</span><a class="headerlink" aria-label="Link to this code: .env" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># The one proxy in front of the portal is Traefik.
+NUM_PROXIES=1
 </pre></div>
 </div>
-<p>To set it in the settings instead, assign <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;NUM_PROXIES&quot;]</span> <span class="pre">=</span> <span class="pre">1</span></code> after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>.</p>
+</div>
+<p>To set it in the settings instead, assign it after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> in <code class="docutils literal notranslate"><span class="pre">config/settings.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Assigned in config/settings.py after `fairdm.setup()`, which defines REST_FRAMEWORK.</span>
+<span class="c1"># ruff: noqa: F821</span>
+
+<span class="n">REST_FRAMEWORK</span><span class="p">[</span><span class="s2">"NUM_PROXIES"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</pre></div>
+</div>
 </li>
 <li><p>Restart the containers and run the deployment checks:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--detach

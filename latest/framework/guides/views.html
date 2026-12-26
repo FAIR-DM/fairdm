@@ -627,6 +627,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Forms and deletion<a class="headerlink" aria-label="Link to this heading: Forms and deletion" href="#forms-and-deletion" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code> draw the form, so a plugin that creates or edits a record has no template. <code class="docutils literal notranslate"><span class="pre">fields</span></code> or <code class="docutils literal notranslate"><span class="pre">form_class</span></code> says what the form holds. After a save the view goes to <code class="docutils literal notranslate"><span class="pre">success_url</span></code>, which is a literal path. With none set, the view goes to the object’s <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code> and raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> when the object has none. <code class="docutils literal notranslate"><span class="pre">LoanRequest</span></code> and <code class="docutils literal notranslate"><span class="pre">LoanDecision</span></code> in the plugins guide set <code class="docutils literal notranslate"><span class="pre">get_success_url</span></code> instead, because their destination is a page of the sample.</p>
 <p>A form built on <code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code> takes the request and uses it to decide which datasets the person may choose, and it withholds <code class="docutils literal notranslate"><span class="pre">dataset</span></code> from someone who can’t manage a saved sample. A view that uses one passes the request on:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">portal/sample_edit.py</span><a class="headerlink" aria-label="Link to this code: portal/sample_edit.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sediments.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSampleForm</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMUpdateView</span>
@@ -641,8 +643,11 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="k">return</span> <span class="n">kwargs</span>
 </pre></div>
 </div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code> shows a confirmation page. A record that something else relies on can’t be deleted, and the page lists what is in the way and offers no way to confirm. <code class="docutils literal notranslate"><span class="pre">require_confirmation</span></code> makes the person type the record’s name, and <code class="docutils literal notranslate"><span class="pre">show_related_objects</span></code> lists what goes with it.</p>
 <p><code class="docutils literal notranslate"><span class="pre">CreatedByUserMixin</span></code> is for a view that creates a project or a dataset. On a valid form it sets <code class="docutils literal notranslate"><span class="pre">created_by</span></code> to the signed-in user, saves, and credits that user at the manage level through the <a class="reference internal" href="contributors-and-credit.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Crediting</span></code> service</span></a>. The project and dataset create views use it, so a portal that replaces one keeps the step by keeping the mixin:</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">portal/field_project_create.py</span><a class="headerlink" aria-label="Link to this code: portal/field_project_create.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoginRequiredMixin</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMCreateView</span>
@@ -652,6 +657,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="k">class</span><span class="w"> </span><span class="nc">FieldProjectCreateView</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">CreatedByUserMixin</span><span class="p">,</span> <span class="n">FairDMCreateView</span><span class="p">):</span>
     <span class="k">pass</span>
 </pre></div>
+</div>
 </div>
 </section>
 <section id="editing-pages">

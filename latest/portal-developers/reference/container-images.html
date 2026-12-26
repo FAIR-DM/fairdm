@@ -287,7 +287,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/fair-dm/fairdm:&lt;image</span> <span class="pre">version&gt;-dev</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Built from</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python:3.15-slim</span></code></p></td>
 <td><p>The runtime image</p></td>
 </tr>
 <tr class="row-odd"><td><p>Added system packages</p></td>
@@ -478,11 +478,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="settings.html#email-host"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code></span></a></p></td>
 <td><p>Yes, unless <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> sends without one</p></td>
-<td><p>The mail server. <a class="reference internal" href="settings.html#email-port"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code></span></a> defaults to <code class="docutils literal notranslate"><span class="pre">587</span></code> and <a class="reference internal" href="settings.html#email-use-tls"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code></span></a> to <code class="docutils literal notranslate"><span class="pre">True</span></code>; set <a class="reference internal" href="settings.html#email-host-user"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code></span></a> and <a class="reference internal" href="settings.html#email-host-password"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code></span></a> as the server needs</p></td>
+<td><p>The mail server. <a class="reference internal" href="settings.html#email-port"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code></span></a> defaults to <code class="docutils literal notranslate"><span class="pre">587</span></code> and <a class="reference internal" href="settings.html#email-use-tls"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code></span></a> to <code class="docutils literal notranslate"><span class="pre">True</span></code>. Set <a class="reference internal" href="settings.html#email-host-user"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code></span></a> and <a class="reference internal" href="settings.html#email-host-password"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code></span></a> as the server needs</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="settings.html#django-default-from-email"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_DEFAULT_FROM_EMAIL</span></code></span></a></p></td>
 <td><p>No</p></td>
-<td><p>The sender address of the portal’s email; <code class="docutils literal notranslate"><span class="pre">noreply&#64;</span></code> the site domain when unset</p></td>
+<td><p>The sender address of the portal’s email, <code class="docutils literal notranslate"><span class="pre">noreply&#64;</span></code> the site domain when unset</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="settings.html#s3-bucket-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code></span></a></p></td>
 <td><p>Yes</p></td>
@@ -633,10 +633,17 @@ docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span clas
 <section id="tool-fairdm-platform">
 <span id="toolfairdmplatform"></span><h2><code class="docutils literal notranslate"><span class="pre">[tool.fairdm.platform]</span></code><a class="headerlink" aria-label="Link to this heading: [tool.fairdm.platform]" href="#tool-fairdm-platform" title="Link to this heading">¶</a></h2>
 <p>FairDM records the image and the database it is tested on in its <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">pyproject.toml</span><a class="headerlink" aria-label="Link to this code: pyproject.toml" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.fairdm.platform]</span>
+<span class="c1"># What this FairDM is tested on, and so what a portal that installs it runs on: the version of</span>
+<span class="c1"># the base images built from docker/Dockerfile (released as image-v&lt;version&gt;) and the tag of</span>
+<span class="c1"># the postgis/postgis image. FairDM's own workflows read the PostGIS tag from here, and so do</span>
+<span class="c1"># the workflows portals share.</span>
 <span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.1.0"</span>
 <span class="n">postgis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"17-3.5"</span>
 </pre></div>
+</div>
 </div>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>

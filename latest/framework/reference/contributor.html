@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/contributor.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Contributor is the polymorphic base of Person and Organization. Query it to get everyone who can be credited on a record, each row returned as its own class. The model has a table of its own and ho..." />
-<meta name="description" content="Contributor is the polymorphic base of Person and Organization. Query it to get everyone who can be credited on a record, each row returned as its own class. The model has a table of its own and ho..." />
+<meta property="og:description" content="Contributor is the polymorphic base of Person and Organization. Query it to get everyone who can be credited on a record, each row returned as its own class. reference/contributor.py, The model has..." />
+<meta name="description" content="Contributor is the polymorphic base of Person and Organization. Query it to get everyone who can be credited on a record, each row returned as its own class. reference/contributor.py, The model has..." />
 
     <title>Contributor &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,14 +402,71 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#names-and-addresses">Names and addresses</a></li>
-<li><a class="daisy-toc-link reference internal" href="#display-helpers">Display helpers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identifiers">Identifiers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#provider-syncing">Provider syncing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a></li>
-<li><a class="daisy-toc-link reference internal" href="#credit-summaries">Credit summaries</a></li>
-<li><a class="daisy-toc-link reference internal" href="#metadata-export">Metadata export</a></li>
+<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#is-organization"><code class="docutils literal notranslate"><span class="pre">is_organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#default-identifier"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#default-identifier-icon"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#type-of"><code class="docutils literal notranslate"><span class="pre">type_of</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#names-and-addresses">Names and addresses</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#str"><code class="docutils literal notranslate"><span class="pre">__str__()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-absolute-url"><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-update-url"><code class="docutils literal notranslate"><span class="pre">get_update_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-api-url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_api_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#base-class"><code class="docutils literal notranslate"><span class="pre">base_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-editable-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#display-helpers">Display helpers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#profile-image"><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-initials"><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-links-display"><code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-language-names"><code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-identifier-icon"><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#identifiers">Identifiers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-default-identifier"><code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">default_identifier</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#primary-organization"><code class="docutils literal notranslate"><span class="pre">primary_organization</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#provider-syncing">Provider syncing</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#record-fetch"><code class="docutils literal notranslate"><span class="pre">record_fetch()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-failed-fetch"><code class="docutils literal notranslate"><span class="pre">record_failed_fetch()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projects"><code class="docutils literal notranslate"><span class="pre">projects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasets"><code class="docutils literal notranslate"><span class="pre">datasets</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#samples"><code class="docutils literal notranslate"><span class="pre">samples</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#measurements"><code class="docutils literal notranslate"><span class="pre">measurements</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#credited-object-ids"><code class="docutils literal notranslate"><span class="pre">credited_object_ids()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-contribution-to"><code class="docutils literal notranslate"><span class="pre">has_contribution_to()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-to"><code class="docutils literal notranslate"><span class="pre">add_to()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-projects"><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-datasets"><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-associated-records"><code class="docutils literal notranslate"><span class="pre">get_associated_records()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#credit-summaries">Credit summaries</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-visible-contributions"><code class="docutils literal notranslate"><span class="pre">get_visible_contributions()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-credit-totals"><code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-credit-counts"><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-role-counts"><code class="docutils literal notranslate"><span class="pre">get_role_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-recent-contributions"><code class="docutils literal notranslate"><span class="pre">get_recent_contributions()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-contributions-by-type"><code class="docutils literal notranslate"><span class="pre">get_contributions_by_type()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-collaborators"><code class="docutils literal notranslate"><span class="pre">get_collaborators()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#metadata-export">Metadata export</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#to-datacite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_datacite()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#to-schema-org"><code class="docutils literal notranslate"><span class="pre">to_schema_org()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#to-public-schema-org"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
@@ -417,11 +474,20 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="contributor">
 <h1>Contributor<a class="headerlink" aria-label="Link to this heading: Contributor" href="#contributor" title="Link to this heading">¶</a></h1>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor" title="fairdm.contrib.contributors.models.Contributor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contributor</span></code></a> is the polymorphic base of <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><code class="xref py py-class docutils literal notranslate"><span class="pre">Person</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Organization" title="fairdm.contrib.contributors.models.Organization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Organization</span></code></a>. Query it to get everyone who can be credited on a record, each row returned as its own class.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">everyone</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Query the base class and get each row as its own class."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
 
-<span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>  <span class="c1"># &lt;Person: Ada Lovelace&gt;</span>
-<span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>  <span class="c1"># &lt;Organization: GFZ Helmholtz Centre&gt;</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">),</span>  <span class="c1"># &lt;Person: Ada Lovelace&gt;</span>
+        <span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">),</span>  <span class="c1"># &lt;Organization: ...&gt;</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>The model has a table of its own and holds what a credit needs: a name, links, a profile text and the state of the last fetch from ORCID or ROR. Who is credited on what is <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a>, and the guide to <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">contributors and credit</span></a> teaches how the pieces fit together.</p>
 <section id="fields">
@@ -526,402 +592,501 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> orders rows by <code class="docutils literal notranslate"><span class="pre">name</span></code>, names the model “contributor” and sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span></code> to <code class="docutils literal notranslate"><span class="pre">contributors</span></code>. The <code class="docutils literal notranslate"><span class="pre">choices</span></code> of <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> are the members of <code class="docutils literal notranslate"><span class="pre">SyncStatus</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.choices</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">links</span></code> and <code class="docutils literal notranslate"><span class="pre">lang</span></code> are stored as given. <code class="docutils literal notranslate"><span class="pre">Person.clean()</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization.clean()</span></code> check every link, and <code class="docutils literal notranslate"><span class="pre">lang</span></code> is checked by its validator when the model is validated.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">identify</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read a contributor's public identifier and the state of its last fetch."""</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span>  <span class="c1"># "c" followed by 22 characters</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">sync_status</span><span class="p">,</span>  <span class="c1"># "" until a fetch is tried</span>
+    <span class="p">)</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">uuid</span>  <span class="c1"># "c" followed by 22 characters</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">sync_status</span>  <span class="c1"># "" until a fetch is tried</span>
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="class-attributes">
 <h2>Class attributes<a class="headerlink" aria-label="Link to this heading: Class attributes" href="#class-attributes" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Attribute</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_organization</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code> on <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> and <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">True</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-<td><p>Lets a template or a view branch on the concrete class without an <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> check</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code></p></td>
-<td><p>Declared on the concrete classes: <code class="docutils literal notranslate"><span class="pre">ORCID</span></code> on <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">ROR</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-<td><p>The address of the identifier type that <code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code> returns</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;ORCID&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ROR&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-<td><p>The icon name <code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code> draws</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type_of</span></code></p></td>
-<td><p>Class property, <code class="docutils literal notranslate"><span class="pre">Contributor</span></code></p></td>
-<td><p>The base class the polymorphic machinery resolves from</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">Contributor</span></code> itself declares neither default identifier. A contributor read from the database is always a <code class="docutils literal notranslate"><span class="pre">Person</span></code> or an <code class="docutils literal notranslate"><span class="pre">Organization</span></code>, so both are always there.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
+<p>Four attributes tell a template, a view or the polymorphic machinery which class it holds. <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> itself declares neither default identifier. A contributor read from the database is always a <code class="docutils literal notranslate"><span class="pre">Person</span></code> or an <code class="docutils literal notranslate"><span class="pre">Organization</span></code>, so both are always there.</p>
+<section id="is-organization">
+<span id="is_organization"></span><h3><code class="docutils literal notranslate"><span class="pre">is_organization</span></code><a class="headerlink" aria-label="Link to this heading: is_organization" href="#is-organization" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">False</span></code> on <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> and <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">True</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Lets a template or a view branch on the concrete class without an <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> check.</p></li>
+</ul>
+</section>
+<section id="default-identifier">
+<span id="default_identifier"></span><h3><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code><a class="headerlink" aria-label="Link to this heading: DEFAULT_IDENTIFIER" href="#default-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: Declared on the concrete classes: <code class="docutils literal notranslate"><span class="pre">ORCID</span></code> on <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">ROR</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Holds the address of the identifier type that <code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code> returns.</p></li>
+</ul>
+</section>
+<section id="default-identifier-icon">
+<span id="default_identifier_icon"></span><h3><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code><a class="headerlink" aria-label="Link to this heading: DEFAULT_IDENTIFIER_ICON" href="#default-identifier-icon" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;ORCID&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ROR&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Names the icon <code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code> draws.</p></li>
+</ul>
+</section>
+<section id="type-of">
+<span id="type_of"></span><h3><code class="docutils literal notranslate"><span class="pre">type_of</span></code><a class="headerlink" aria-label="Link to this heading: type_of" href="#type-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">type_of</span></code>, a class property.</p></li>
+<li><p><strong>What it does</strong>: Gives the base class the polymorphic machinery resolves from.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">class_attributes</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read the attributes the concrete classes declare."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
 
-<span class="n">Person</span><span class="o">.</span><span class="n">is_organization</span>  <span class="c1"># False</span>
-<span class="n">Organization</span><span class="o">.</span><span class="n">DEFAULT_IDENTIFIER_ICON</span>  <span class="c1"># "ROR"</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">Person</span><span class="o">.</span><span class="n">is_organization</span><span class="p">,</span>  <span class="c1"># False</span>
+        <span class="n">Organization</span><span class="o">.</span><span class="n">DEFAULT_IDENTIFIER_ICON</span><span class="p">,</span>  <span class="c1"># "ROR"</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="names-and-addresses">
 <h2>Names and addresses<a class="headerlink" aria-label="Link to this heading: Names and addresses" href="#names-and-addresses" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__str__()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The address of the overview page, the URL name <code class="docutils literal notranslate"><span class="pre">contributor:overview</span></code> with the <code class="docutils literal notranslate"><span class="pre">uuid</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_update_url()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The address of the profile editing page, the URL name <code class="docutils literal notranslate"><span class="pre">contributor:overview-update</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_api_url()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The address in the REST API, the URL name <code class="docutils literal notranslate"><span class="pre">api:&lt;model&gt;-detail</span></code> of the concrete class. <code class="docutils literal notranslate"><span class="pre">None</span></code> for a class with no API route</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The model name of the concrete class, such as <code class="docutils literal notranslate"><span class="pre">person</span></code>. An <code class="docutils literal notranslate"><span class="pre">Organization</span></code> hides it behind its own <code class="docutils literal notranslate"><span class="pre">type</span></code> field</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base_class()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Contributor</span></code>. A static method the polymorphic base requires</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">user</span></code>, a user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>Whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may open and save the profile editing page. <code class="docutils literal notranslate"><span class="pre">False</span></code> on <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>, overridden by <code class="docutils literal notranslate"><span class="pre">Person</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
+<p>The members below name a contributor and say where its pages are.</p>
+<section id="str">
+<span id="__str__"></span><h3><code class="docutils literal notranslate"><span class="pre">__str__()</span></code><a class="headerlink" aria-label="Link to this heading: __str__()" href="#str" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">__str__()</span></code></p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-absolute-url">
+<span id="get_absolute_url"></span><h3><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code><a class="headerlink" aria-label="Link to this heading: get_absolute_url()" href="#get-absolute-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the address of the overview page, the URL name <code class="docutils literal notranslate"><span class="pre">contributor:overview</span></code> with the <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-update-url">
+<span id="get_update_url"></span><h3><code class="docutils literal notranslate"><span class="pre">get_update_url()</span></code><a class="headerlink" aria-label="Link to this heading: get_update_url()" href="#get-update-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_update_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the address of the profile editing page, the URL name <code class="docutils literal notranslate"><span class="pre">contributor:overview-update</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-api-url">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.get_api_url" title="fairdm.contrib.contributors.models.Contributor.get_api_url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_api_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_api_url()" href="#get-api-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_api_url()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the address in the REST API, the URL name <code class="docutils literal notranslate"><span class="pre">api:&lt;model&gt;-detail</span></code> of the concrete class.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a class with no API route.</p></li>
+</ul>
+</section>
+<section id="type">
+<h3><code class="docutils literal notranslate"><span class="pre">type()</span></code><a class="headerlink" aria-label="Link to this heading: type()" href="#type" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">type()</span></code></p></li>
+<li><p><strong>What it does</strong>: Names the model of the concrete class, such as <code class="docutils literal notranslate"><span class="pre">person</span></code>. An <code class="docutils literal notranslate"><span class="pre">Organization</span></code> hides it behind its own <code class="docutils literal notranslate"><span class="pre">type</span></code> field.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="base-class">
+<span id="base_class"></span><h3><code class="docutils literal notranslate"><span class="pre">base_class()</span></code><a class="headerlink" aria-label="Link to this heading: base_class()" href="#base-class" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">base_class()</span></code>, a static method.</p></li>
+<li><p><strong>What it does</strong>: Gives the base the polymorphic machinery requires.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>.</p></li>
+</ul>
+</section>
+<section id="is-editable-by">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.is_editable_by" title="fairdm.contrib.contributors.models.Contributor.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may open and save the profile editing page. <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> answers <code class="docutils literal notranslate"><span class="pre">False</span></code>, and <code class="docutils literal notranslate"><span class="pre">Person</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code> override it. The rules are in <a class="reference internal" href="person.html#who-may-edit-a-profile"><span class="std std-ref">Person</span></a> and <a class="reference internal" href="organization.html#management-of-an-organization"><span class="std std-ref">Organization</span></a>.</p></li>
+<li><p><strong>Accepts</strong>: A user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">addresses</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ask for a contributor's address, type and editing right."""</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">(),</span>  <span class="c1"># "/contributor/&lt;uuid&gt;/"</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">type</span><span class="p">(),</span>  <span class="c1"># "person"</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">is_editable_by</span><span class="p">(</span><span class="n">ada</span><span class="p">),</span>  <span class="c1"># True: it is her own active account</span>
+    <span class="p">)</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">()</span>  <span class="c1"># "/contributor/&lt;uuid&gt;/"</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">type</span><span class="p">()</span>  <span class="c1"># "person"</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">is_editable_by</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>  <span class="c1"># True: it is her own active account</span>
+
 </pre></div>
 </div>
-<p>The editing rules are in <a class="reference internal" href="person.html#who-may-edit-a-profile"><span class="std std-ref">Person</span></a> and <a class="reference internal" href="organization.html#management-of-an-organization"><span class="std std-ref">Organization</span></a>. The generated entries are <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.get_api_url" title="fairdm.contrib.contributors.models.Contributor.get_api_url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_api_url()</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.is_editable_by" title="fairdm.contrib.contributors.models.Contributor.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a>.</p>
+</div>
+</section>
 </section>
 <section id="display-helpers">
 <h2>Display helpers<a class="headerlink" aria-label="Link to this heading: Display helpers" href="#display-helpers" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The image address, or the portal’s brand icon when there is no image</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The first letters of the first two words of <code class="docutils literal notranslate"><span class="pre">name</span></code>, capitalised. One word gives one letter, and no name gives <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>One <code class="docutils literal notranslate"><span class="pre">{&quot;url&quot;,</span> <span class="pre">&quot;host&quot;}</span></code> entry per link, in the stored order. A link that does not start with <code class="docutils literal notranslate"><span class="pre">http://</span></code> or <code class="docutils literal notranslate"><span class="pre">https://</span></code> is left out</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>One name per code in <code class="docutils literal notranslate"><span class="pre">lang</span></code>, in the active language. An unknown code stays as written</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></p></td>
-<td><p></p></td>
-<td><p>Rendered icon</p></td>
-<td><p>The icon for <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">Person</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code> override <code class="docutils literal notranslate"><span class="pre">get_initials()</span></code>. The helpers behind <code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code> are in <a class="reference internal" href="profile-helpers.html"><span class="std std-doc">Profile helpers</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
+<p>The helpers behind <code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code> are in <a class="reference internal" href="profile-helpers.html"><span class="std std-doc">Profile helpers</span></a>.</p>
+<section id="profile-image">
+<span id="profile_image"></span><h3><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code><a class="headerlink" aria-label="Link to this heading: profile_image()" href="#profile-image" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the image address, or the portal’s brand icon when there is no image.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-initials">
+<span id="get_initials"></span><h3><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code><a class="headerlink" aria-label="Link to this heading: get_initials()" href="#get-initials" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></p></li>
+<li><p><strong>What it does</strong>: Takes the first letters of the first two words of <code class="docutils literal notranslate"><span class="pre">name</span></code>, capitalised. One word gives one letter, and no name gives <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">Person</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code> override it.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-links-display">
+<span id="get_links_display"></span><h3><code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code><a class="headerlink" aria-label="Link to this heading: get_links_display()" href="#get-links-display" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives one <code class="docutils literal notranslate"><span class="pre">{&quot;url&quot;,</span> <span class="pre">&quot;host&quot;}</span></code> entry per link, in the stored order. A link that does not start with <code class="docutils literal notranslate"><span class="pre">http://</span></code> or <code class="docutils literal notranslate"><span class="pre">https://</span></code> is left out.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-language-names">
+<span id="get_language_names"></span><h3><code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code><a class="headerlink" aria-label="Link to this heading: get_language_names()" href="#get-language-names" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives one name per code in <code class="docutils literal notranslate"><span class="pre">lang</span></code>, in the active language. An unknown code stays as written.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-identifier-icon">
+<span id="get_identifier_icon"></span><h3><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code><a class="headerlink" aria-label="Link to this heading: get_identifier_icon()" href="#get-identifier-icon" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></p></li>
+<li><p><strong>What it does</strong>: Draws the icon for <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A rendered icon.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">links_display</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Keep only the web links of a contributor."""</span>
+    <span class="n">ada</span><span class="o">.</span><span class="n">links</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"https://www.github.com/ada"</span><span class="p">,</span> <span class="s2">"javascript:alert(1)"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">ada</span><span class="o">.</span><span class="n">get_links_display</span><span class="p">()</span>
+    <span class="c1"># [{"url": "https://www.github.com/ada", "host": "github.com"}]</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">links</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"https://www.github.com/ada"</span><span class="p">,</span> <span class="s2">"javascript:alert(1)"</span><span class="p">]</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">get_links_display</span><span class="p">()</span>
-<span class="c1"># [{"url": "https://www.github.com/ada", "host": "github.com"}]</span>
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="identifiers">
 <h2>Identifiers<a class="headerlink" aria-label="Link to this heading: Identifiers" href="#identifiers" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code></p></td>
-<td><p></p></td>
-<td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.ContributorIdentifier" title="fairdm.contrib.contributors.models.ContributorIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The identifier whose type is <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code>. It reads <code class="docutils literal notranslate"><span class="pre">identifiers.all()</span></code>, so a queryset that prefetches <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> costs no query per contributor</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">default_identifier</span></code></p></td>
-<td><p></p></td>
-<td><p>Property</p></td>
-<td><p>The same value</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">primary_organization</span></code></p></td>
-<td><p></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The organisation a page shows with the contributor. <code class="docutils literal notranslate"><span class="pre">Person</span></code> overrides it</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+<p>Three members reach the identifiers a contributor holds.</p>
+<section id="get-default-identifier">
+<span id="get_default_identifier"></span><h3><code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code><a class="headerlink" aria-label="Link to this heading: get_default_identifier()" href="#get-default-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the identifier whose type is <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code>. It reads <code class="docutils literal notranslate"><span class="pre">identifiers.all()</span></code>, so a queryset that prefetches <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> costs no query per contributor.</p></li>
+<li><p><strong>Returns</strong>: A <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.ContributorIdentifier" title="fairdm.contrib.contributors.models.ContributorIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="id1">
+<span id="default_identifier-1"></span><h3><code class="docutils literal notranslate"><span class="pre">default_identifier</span></code><a class="headerlink" aria-label="Link to this heading: default_identifier" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">default_identifier</span></code>, a property.</p></li>
+<li><p><strong>Returns</strong>: The same value as <code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code>.</p></li>
+</ul>
+</section>
+<section id="primary-organization">
+<span id="primary_organization"></span><h3><code class="docutils literal notranslate"><span class="pre">primary_organization</span></code><a class="headerlink" aria-label="Link to this heading: primary_organization" href="#primary-organization" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">primary_organization</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Gives the organisation a page shows with the contributor. <code class="docutils literal notranslate"><span class="pre">Person</span></code> overrides it.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code> on <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">default_identifier</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read a person's ORCID identifier without a query per person."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
-<span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s2">"identifiers"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">person</span><span class="o">.</span><span class="n">default_identifier</span>  <span class="c1"># her ORCID identifier, or None</span>
+    <span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s2">"identifiers"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">person</span><span class="o">.</span><span class="n">default_identifier</span>  <span class="c1"># her ORCID identifier, or None</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="provider-syncing">
 <h2>Provider syncing<a class="headerlink" aria-label="Link to this heading: Provider syncing" href="#provider-syncing" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">record_fetch(data)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">data</span></code>, the record the provider sent</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Sets <code class="docutils literal notranslate"><span class="pre">synced_data</span></code>, dates <code class="docutils literal notranslate"><span class="pre">last_synced</span></code> today, sets <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> to <code class="docutils literal notranslate"><span class="pre">succeeded</span></code> and clears <code class="docutils literal notranslate"><span class="pre">sync_error</span></code>. It does not save</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">record_failed_fetch(reason)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">reason</span></code>, a sentence</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Sets <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> to <code class="docutils literal notranslate"><span class="pre">failed</span></code> and <code class="docutils literal notranslate"><span class="pre">sync_error</span></code> to <code class="docutils literal notranslate"><span class="pre">reason</span></code>, and writes those two columns alone, so nothing else held on the instance is saved</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+<p>The two methods below record the outcome of a fetch from ORCID or ROR. How a sync is queued is in <a class="reference internal" href="contributor-identifier.html#syncing"><span class="std std-ref">ContributorIdentifier</span></a>.</p>
+<section id="record-fetch">
+<span id="record_fetch"></span><h3><code class="docutils literal notranslate"><span class="pre">record_fetch()</span></code><a class="headerlink" aria-label="Link to this heading: record_fetch()" href="#record-fetch" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record_fetch(data)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets <code class="docutils literal notranslate"><span class="pre">synced_data</span></code>, dates <code class="docutils literal notranslate"><span class="pre">last_synced</span></code> today, sets <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> to <code class="docutils literal notranslate"><span class="pre">succeeded</span></code> and clears <code class="docutils literal notranslate"><span class="pre">sync_error</span></code>. It does not save.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">data</span></code>, the record the provider sent.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="record-failed-fetch">
+<span id="record_failed_fetch"></span><h3><code class="docutils literal notranslate"><span class="pre">record_failed_fetch()</span></code><a class="headerlink" aria-label="Link to this heading: record_failed_fetch()" href="#record-failed-fetch" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record_failed_fetch(reason)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> to <code class="docutils literal notranslate"><span class="pre">failed</span></code> and <code class="docutils literal notranslate"><span class="pre">sync_error</span></code> to <code class="docutils literal notranslate"><span class="pre">reason</span></code>, and writes those two columns alone, so nothing else held on the instance is saved.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">reason</span></code>, a sentence.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">failed_fetch</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record that the registry did not answer and read it back."""</span>
+    <span class="n">person</span><span class="o">.</span><span class="n">record_failed_fetch</span><span class="p">(</span><span class="s2">"ORCID did not answer."</span><span class="p">)</span>
+    <span class="n">person</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">person</span><span class="o">.</span><span class="n">sync_status</span>  <span class="c1"># "failed"</span>
 
-<span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">person</span><span class="o">.</span><span class="n">record_failed_fetch</span><span class="p">(</span><span class="s2">"ORCID did not answer."</span><span class="p">)</span>
-<span class="n">person</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
-<span class="n">person</span><span class="o">.</span><span class="n">sync_status</span>  <span class="c1"># "failed"</span>
+
 </pre></div>
 </div>
-<p>How a sync is queued is in <a class="reference internal" href="contributor-identifier.html#syncing"><span class="std std-ref">ContributorIdentifier</span></a>.</p>
+</div>
+</section>
 </section>
 <section id="credited-records">
 <h2>Credited records<a class="headerlink" aria-label="Link to this heading: Credited records" href="#credited-records" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">projects</span></code></p></td>
-<td><p></p></td>
-<td><p>Property, queryset</p></td>
-<td><p>The projects the contributor is credited on</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datasets</span></code></p></td>
-<td><p></p></td>
-<td><p>Property, queryset</p></td>
-<td><p>The datasets the contributor is credited on</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">samples</span></code></p></td>
-<td><p></p></td>
-<td><p>Property, queryset</p></td>
-<td><p>The samples the contributor is credited on, each as its registered type</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measurements</span></code></p></td>
-<td><p></p></td>
-<td><p>Property, queryset</p></td>
-<td><p>The measurements the contributor is credited on, each as its registered type</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">credited_object_ids(base_model)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">base_model</span></code>, a polymorphic base such as <code class="docutils literal notranslate"><span class="pre">Sample</span></code></p></td>
-<td><p>Values queryset</p></td>
-<td><p>The ids of the credits on <code class="docutils literal notranslate"><span class="pre">base_model</span></code> or a subclass of it. A credit on a sample is stored under the sample’s concrete class, which this method matches</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_contribution_to(obj)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">obj</span></code>, a project, dataset, sample or measurement, loaded as any class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>Whether the contributor is credited on <code class="docutils literal notranslate"><span class="pre">obj</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_to(obj,</span> <span class="pre">roles=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">obj</span></code>, and role addresses</p></td>
-<td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a></p></td>
-<td><p>Credits the contributor through <code class="docutils literal notranslate"><span class="pre">Crediting.credit()</span></code>, adding the roles to a credit already there. It raises what <code class="docutils literal notranslate"><span class="pre">Crediting.credit()</span></code> raises: a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> for a superuser, the account that stands for visitors, or a role the record’s type does not offer</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></p></td>
-<td><p></p></td>
-<td><p>Queryset</p></td>
-<td><p>The public projects the contributor is credited on. A project a private rule hides is left out</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></p></td>
-<td><p></p></td>
-<td><p>Queryset</p></td>
-<td><p>The public datasets the contributor is credited on, outside private projects</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_associated_records(base_model)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">base_model</span></code>, <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code></p></td>
-<td><p>Queryset</p></td>
-<td><p>The records credited to the contributor, those in a dataset credited to them and those in a dataset of a project credited to them, none twice. Private datasets are included, so narrow the result with <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">Organization</span></code> overrides the last three. The credit itself is made and changed by the <a class="reference internal" href="crediting.html"><span class="std std-doc">Crediting service</span></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+<p>The credit itself is made and changed by the <a class="reference internal" href="crediting.html"><span class="std std-doc">Crediting service</span></a>. The members below read and add credits from the contributor’s side. <code class="docutils literal notranslate"><span class="pre">Organization</span></code> overrides the last three.</p>
+<section id="projects">
+<h3><code class="docutils literal notranslate"><span class="pre">projects</span></code><a class="headerlink" aria-label="Link to this heading: projects" href="#projects" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">projects</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Lists the projects the contributor is credited on.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="datasets">
+<h3><code class="docutils literal notranslate"><span class="pre">datasets</span></code><a class="headerlink" aria-label="Link to this heading: datasets" href="#datasets" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">datasets</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Lists the datasets the contributor is credited on.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="samples">
+<h3><code class="docutils literal notranslate"><span class="pre">samples</span></code><a class="headerlink" aria-label="Link to this heading: samples" href="#samples" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">samples</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Lists the samples the contributor is credited on, each as its registered type.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="measurements">
+<h3><code class="docutils literal notranslate"><span class="pre">measurements</span></code><a class="headerlink" aria-label="Link to this heading: measurements" href="#measurements" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">measurements</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Lists the measurements the contributor is credited on, each as its registered type.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="credited-object-ids">
+<span id="credited_object_ids"></span><h3><code class="docutils literal notranslate"><span class="pre">credited_object_ids()</span></code><a class="headerlink" aria-label="Link to this heading: credited_object_ids()" href="#credited-object-ids" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">credited_object_ids(base_model)</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the ids of the credits on <code class="docutils literal notranslate"><span class="pre">base_model</span></code> or a subclass of it. A credit on a sample is stored under the sample’s concrete class, which this method matches.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">base_model</span></code>, a polymorphic base such as <code class="docutils literal notranslate"><span class="pre">Sample</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A values queryset.</p></li>
+</ul>
+</section>
+<section id="has-contribution-to">
+<span id="has_contribution_to"></span><h3><code class="docutils literal notranslate"><span class="pre">has_contribution_to()</span></code><a class="headerlink" aria-label="Link to this heading: has_contribution_to()" href="#has-contribution-to" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_contribution_to(obj)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether the contributor is credited on <code class="docutils literal notranslate"><span class="pre">obj</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">obj</span></code>, a project, dataset, sample or measurement, loaded as any class.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+</section>
+<section id="add-to">
+<span id="add_to"></span><h3><code class="docutils literal notranslate"><span class="pre">add_to()</span></code><a class="headerlink" aria-label="Link to this heading: add_to()" href="#add-to" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">add_to(obj,</span> <span class="pre">roles=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">roles</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Credits the contributor through <code class="docutils literal notranslate"><span class="pre">Crediting.credit()</span></code>, adding the roles to a credit already there.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">obj</span></code>, and role addresses.</p></li>
+<li><p><strong>Returns</strong>: A <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a>.</p></li>
+<li><p><strong>Raises</strong>: What <code class="docutils literal notranslate"><span class="pre">Crediting.credit()</span></code> raises: a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> for a superuser, the account that stands for visitors, or a role the record’s type does not offer.</p></li>
+</ul>
+</section>
+<section id="get-public-projects">
+<span id="get_public_projects"></span><h3><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code><a class="headerlink" aria-label="Link to this heading: get_public_projects()" href="#get-public-projects" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the public projects the contributor is credited on. A project a private rule hides is left out.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-public-datasets">
+<span id="get_public_datasets"></span><h3><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code><a class="headerlink" aria-label="Link to this heading: get_public_datasets()" href="#get-public-datasets" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the public datasets the contributor is credited on, outside private projects.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-associated-records">
+<span id="get_associated_records"></span><h3><code class="docutils literal notranslate"><span class="pre">get_associated_records()</span></code><a class="headerlink" aria-label="Link to this heading: get_associated_records()" href="#get-associated-records" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_associated_records(base_model)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the records credited to the contributor, those in a dataset credited to them and those in a dataset of a project credited to them, none twice. Private datasets are included, so narrow the result with <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">base_model</span></code>, <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">credit_a_core</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">core</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Credit a person on a core with a role and ask what that makes visible."""</span>
+    <span class="n">roles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"https://w3id.org/fairdm/vocabularies/contributor-roles/collection"</span><span class="p">]</span>
+    <span class="n">ada</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">core</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="n">roles</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">has_contribution_to</span><span class="p">(</span><span class="n">core</span><span class="p">),</span>  <span class="c1"># True</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">samples</span><span class="p">,</span>  <span class="c1"># a queryset holding the core</span>
+    <span class="p">)</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">core</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">core_number</span><span class="o">=</span><span class="s2">"C-14"</span><span class="p">)</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">core</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="s2">"https://w3id.org/fairdm/vocabularies/contributor-roles/collection"</span><span class="p">])</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">has_contribution_to</span><span class="p">(</span><span class="n">core</span><span class="p">)</span>  <span class="c1"># True</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">samples</span>  <span class="c1"># a queryset holding the core</span>
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="credit-summaries">
 <h2>Credit summaries<a class="headerlink" aria-label="Link to this heading: Credit summaries" href="#credit-summaries" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_visible_contributions(user)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">user</span></code>, a user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">Contribution</span></code>, newest first</p></td>
-<td><p>The credits on records a profile may name. A project or dataset counts only when it is public. A sample or measurement counts when its own dataset is visible to <code class="docutils literal notranslate"><span class="pre">user</span></code> and its project, where it has one, is public. Each credit carries <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>), and projects and datasets also carry <code class="docutils literal notranslate"><span class="pre">record</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>One entry per kind with at least one visible credit, in the order project, dataset, sample, measurement, each with <code class="docutils literal notranslate"><span class="pre">singular</span></code>, <code class="docutils literal notranslate"><span class="pre">plural</span></code> and <code class="docutils literal notranslate"><span class="pre">count</span></code>. It counts as a visitor, so a public page never shows that private work exists</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>The same counts, keyed by the plural verbose name</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_role_counts(contributions=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">contributions</span></code>, the credits to count, every credit by default</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Counter</span></code></p></td>
-<td><p>How many credits each role label is held on</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_recent_contributions(limit=5)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">limit</span></code>, how many</p></td>
-<td><p>Queryset</p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">limit</span></code> newest credits, newest first</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_contributions_by_type(model_name)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;project&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;app_label.ModelName&quot;</span></code></p></td>
-<td><p>Queryset</p></td>
-<td><p>The credits on one type of record</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_collaborators(limit=None,</span> <span class="pre">contributions=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">limit</span></code>, how many, and the credits to look at</p></td>
-<td><p>Queryset</p></td>
-<td><p>The other contributors credited on the same records, most frequent first, each with <code class="docutils literal notranslate"><span class="pre">collaboration_count</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnonymousUser</span>
+<p>The members below summarise a contributor’s credits for a profile page.</p>
+<section id="get-visible-contributions">
+<span id="get_visible_contributions"></span><h3><code class="docutils literal notranslate"><span class="pre">get_visible_contributions()</span></code><a class="headerlink" aria-label="Link to this heading: get_visible_contributions()" href="#get-visible-contributions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_visible_contributions(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the credits on records a profile may name. A project or dataset counts only when it is public. A sample or measurement counts when its own dataset is visible to <code class="docutils literal notranslate"><span class="pre">user</span></code> and its project, where it has one, is public. Each credit carries <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>), and projects and datasets also carry <code class="docutils literal notranslate"><span class="pre">record</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">user</span></code>, a user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">Contribution</span></code>, newest first.</p></li>
+</ul>
+</section>
+<section id="get-credit-totals">
+<span id="get_credit_totals"></span><h3><code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code><a class="headerlink" aria-label="Link to this heading: get_credit_totals()" href="#get-credit-totals" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code></p></li>
+<li><p><strong>What it does</strong>: Counts the visible credits, one entry per kind with at least one, in the order project, dataset, sample, measurement, each with <code class="docutils literal notranslate"><span class="pre">singular</span></code>, <code class="docutils literal notranslate"><span class="pre">plural</span></code> and <code class="docutils literal notranslate"><span class="pre">count</span></code>. It counts as a visitor, so a public page never shows that private work exists.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-credit-counts">
+<span id="get_credit_counts"></span><h3><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code><a class="headerlink" aria-label="Link to this heading: get_credit_counts()" href="#get-credit-counts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gives the same counts, keyed by the plural verbose name.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-role-counts">
+<span id="get_role_counts"></span><h3><code class="docutils literal notranslate"><span class="pre">get_role_counts()</span></code><a class="headerlink" aria-label="Link to this heading: get_role_counts()" href="#get-role-counts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_role_counts(contributions=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">contributions</span></code> is every credit.</p></li>
+<li><p><strong>What it does</strong>: Counts how many credits each role label is held on.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">contributions</span></code>, the credits to count.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Counter</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-recent-contributions">
+<span id="get_recent_contributions"></span><h3><code class="docutils literal notranslate"><span class="pre">get_recent_contributions()</span></code><a class="headerlink" aria-label="Link to this heading: get_recent_contributions()" href="#get-recent-contributions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_recent_contributions(limit=5)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">limit</span></code> is <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Lists the <code class="docutils literal notranslate"><span class="pre">limit</span></code> newest credits, newest first.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">limit</span></code>, how many.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-contributions-by-type">
+<span id="get_contributions_by_type"></span><h3><code class="docutils literal notranslate"><span class="pre">get_contributions_by_type()</span></code><a class="headerlink" aria-label="Link to this heading: get_contributions_by_type()" href="#get-contributions-by-type" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_contributions_by_type(model_name)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the credits on one type of record.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">model_name</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;project&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;app_label.ModelName&quot;</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-collaborators">
+<span id="get_collaborators"></span><h3><code class="docutils literal notranslate"><span class="pre">get_collaborators()</span></code><a class="headerlink" aria-label="Link to this heading: get_collaborators()" href="#get-collaborators" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_collaborators(limit=None,</span> <span class="pre">contributions=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">limit</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> and <code class="docutils literal notranslate"><span class="pre">contributions</span></code> is every credit.</p></li>
+<li><p><strong>What it does</strong>: Lists the other contributors credited on the same records, most frequent first, each with <code class="docutils literal notranslate"><span class="pre">collaboration_count</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">limit</span></code>, how many, and the credits to look at.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">credit_summaries</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Count what a visitor may see of a person's credits."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnonymousUser</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">get_credit_totals</span><span class="p">(),</span>
+        <span class="c1"># [{"singular": "sample", "plural": "samples", "count": 1}]</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">get_role_counts</span><span class="p">(),</span>  <span class="c1"># Counter({"Collector": 1})</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">get_visible_contributions</span><span class="p">(</span><span class="n">AnonymousUser</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span>  <span class="c1"># "sample"</span>
+    <span class="p">)</span>
 
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">get_credit_totals</span><span class="p">()</span>
-<span class="c1"># [{"singular": "sample", "plural": "samples", "count": 1}]</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">get_role_counts</span><span class="p">()</span>  <span class="c1"># Counter({"Collector": 1})</span>
-<span class="n">ada</span><span class="o">.</span><span class="n">get_visible_contributions</span><span class="p">(</span><span class="n">AnonymousUser</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span>  <span class="c1"># "sample"</span>
+
 </pre></div>
+</div>
 </div>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Samples are stored under their own type</p>
 <p>A credit on a <code class="docutils literal notranslate"><span class="pre">SedimentSample</span></code> is stored under the <code class="docutils literal notranslate"><span class="pre">sedimentsample</span></code> content type, so <code class="docutils literal notranslate"><span class="pre">get_contributions_by_type(&quot;sample&quot;)</span></code> finds none. Pass <code class="docutils literal notranslate"><span class="pre">&quot;sediments.SedimentSample&quot;</span></code> for the registered type, or use <code class="docutils literal notranslate"><span class="pre">samples</span></code> and <code class="docutils literal notranslate"><span class="pre">credited_object_ids()</span></code>, which match every subclass.</p>
 </div>
 </section>
+</section>
 <section id="metadata-export">
 <h2>Metadata export<a class="headerlink" aria-label="Link to this heading: Metadata export" href="#metadata-export" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_datacite()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>The contributor as a DataCite 4.4 creator or contributor object</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">to_schema_org()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>The contributor as a Schema.org <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> in JSON-LD</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p>The same without the email address, safe to publish on a page</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The transforms are in <a class="reference internal" href="jsonld.html"><span class="std std-doc">JSON-LD</span></a> and <a class="reference internal" href="datacite.html"><span class="std std-doc">DataCite</span></a>. The generated entries are <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.to_datacite" title="fairdm.contrib.contributors.models.Contributor.to_datacite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_datacite()</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.to_public_schema_org" title="fairdm.contrib.contributors.models.Contributor.to_public_schema_org"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
-
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="s2">"email"</span> <span class="ow">in</span> <span class="n">ada</span><span class="o">.</span><span class="n">to_public_schema_org</span><span class="p">()</span>  <span class="c1"># False</span>
+<p>The transforms behind these methods are in <a class="reference internal" href="jsonld.html"><span class="std std-doc">JSON-LD</span></a> and <a class="reference internal" href="datacite.html"><span class="std std-doc">DataCite</span></a>.</p>
+<section id="to-datacite">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.to_datacite" title="fairdm.contrib.contributors.models.Contributor.to_datacite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_datacite()</span></code></a><a class="headerlink" aria-label="Link to this heading: to_datacite()" href="#to-datacite" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">to_datacite()</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the contributor as a DataCite 4.4 creator or contributor object.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+</section>
+<section id="to-schema-org">
+<span id="to_schema_org"></span><h3><code class="docutils literal notranslate"><span class="pre">to_schema_org()</span></code><a class="headerlink" aria-label="Link to this heading: to_schema_org()" href="#to-schema-org" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">to_schema_org()</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the contributor as a Schema.org <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> in JSON-LD.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+</section>
+<section id="to-public-schema-org">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.to_public_schema_org" title="fairdm.contrib.contributors.models.Contributor.to_public_schema_org"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></a><a class="headerlink" aria-label="Link to this heading: to_public_schema_org()" href="#to-public-schema-org" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></p></li>
+<li><p><strong>What it does</strong>: Writes the same without the email address, safe to publish on a page.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">public_schema_org</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check that the public JSON-LD of a person leaves out the email address."""</span>
+    <span class="k">return</span> <span class="s2">"email"</span> <span class="ow">in</span> <span class="n">ada</span><span class="o">.</span><span class="n">to_public_schema_org</span><span class="p">()</span>  <span class="c1"># False</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 </section>
 
@@ -946,14 +1111,71 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#names-and-addresses">Names and addresses</a></li>
-<li><a class="daisy-toc-link reference internal" href="#display-helpers">Display helpers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#identifiers">Identifiers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#provider-syncing">Provider syncing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a></li>
-<li><a class="daisy-toc-link reference internal" href="#credit-summaries">Credit summaries</a></li>
-<li><a class="daisy-toc-link reference internal" href="#metadata-export">Metadata export</a></li>
+<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#is-organization"><code class="docutils literal notranslate"><span class="pre">is_organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#default-identifier"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#default-identifier-icon"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#type-of"><code class="docutils literal notranslate"><span class="pre">type_of</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#names-and-addresses">Names and addresses</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#str"><code class="docutils literal notranslate"><span class="pre">__str__()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-absolute-url"><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-update-url"><code class="docutils literal notranslate"><span class="pre">get_update_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-api-url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_api_url()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#base-class"><code class="docutils literal notranslate"><span class="pre">base_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-editable-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#display-helpers">Display helpers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#profile-image"><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-initials"><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-links-display"><code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-language-names"><code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-identifier-icon"><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#identifiers">Identifiers</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-default-identifier"><code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">default_identifier</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#primary-organization"><code class="docutils literal notranslate"><span class="pre">primary_organization</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#provider-syncing">Provider syncing</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#record-fetch"><code class="docutils literal notranslate"><span class="pre">record_fetch()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record-failed-fetch"><code class="docutils literal notranslate"><span class="pre">record_failed_fetch()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projects"><code class="docutils literal notranslate"><span class="pre">projects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasets"><code class="docutils literal notranslate"><span class="pre">datasets</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#samples"><code class="docutils literal notranslate"><span class="pre">samples</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#measurements"><code class="docutils literal notranslate"><span class="pre">measurements</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#credited-object-ids"><code class="docutils literal notranslate"><span class="pre">credited_object_ids()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-contribution-to"><code class="docutils literal notranslate"><span class="pre">has_contribution_to()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#add-to"><code class="docutils literal notranslate"><span class="pre">add_to()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-projects"><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-datasets"><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-associated-records"><code class="docutils literal notranslate"><span class="pre">get_associated_records()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#credit-summaries">Credit summaries</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-visible-contributions"><code class="docutils literal notranslate"><span class="pre">get_visible_contributions()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-credit-totals"><code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-credit-counts"><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-role-counts"><code class="docutils literal notranslate"><span class="pre">get_role_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-recent-contributions"><code class="docutils literal notranslate"><span class="pre">get_recent_contributions()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-contributions-by-type"><code class="docutils literal notranslate"><span class="pre">get_contributions_by_type()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-collaborators"><code class="docutils literal notranslate"><span class="pre">get_collaborators()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#metadata-export">Metadata export</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#to-datacite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_datacite()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#to-schema-org"><code class="docutils literal notranslate"><span class="pre">to_schema_org()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#to-public-schema-org"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

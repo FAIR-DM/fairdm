@@ -852,11 +852,19 @@ window.runMermaid = runMermaid;</script>
 <section id="managers-and-visibility">
 <h2>Managers and visibility<a class="headerlink" aria-label="Link to this heading: Managers and visibility" href="#managers-and-visibility" title="Link to this heading">¶</a></h2>
 <p>A record’s manager decides which rows a bare query reaches. <code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code> return every row. <code class="docutils literal notranslate"><span class="pre">Project.objects</span></code> does too. <code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code> is different. It leaves out private datasets, and <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> is the manager that reaches all of them:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">guide_examples/records.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/records.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">public_and_every_dataset</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Count the public datasets, then every dataset."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="n">Dataset</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># public datasets only</span>
-<span class="n">Dataset</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># every dataset</span>
+    <span class="n">public</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># public datasets only</span>
+    <span class="n">every</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># every dataset</span>
+    <span class="k">return</span> <span class="n">public</span><span class="p">,</span> <span class="n">every</span>
+
+
 </pre></div>
+</div>
 </div>
 <p>The narrowing is on the default manager because most reads of a dataset are public ones. Code that has to reach a private dataset, to check what a person holds on it, names <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>. Following a foreign key to a private dataset and cascading a deletion to one both use Django’s base manager, so neither is affected.</p>
 <p>The rest of what a queryset does for visibility is <a class="reference internal" href="../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.html"><span class="std std-doc">a method you choose, not a default</span></a>, because narrowing a default would have silently changed every place that already reads the manager.</p>
@@ -897,8 +905,8 @@ window.runMermaid = runMermaid;</script>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">published()</span></code> and <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> answer different questions. Publication is a flag on the dataset and is independent of its visibility, so a dataset can be published and private (<a class="reference internal" href="../../adr/0014-publication-is-a-separate-flag-from-visibility.html"><span class="std std-doc">ADR 0014</span></a>). A sample is listed when its own dataset is published, and never because of a record it points at (<a class="reference internal" href="../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.html"><span class="std std-doc">ADR 0015</span></a>). <code class="docutils literal notranslate"><span class="pre">visible_to</span></code> is about a person, and <a class="reference internal" href="permissions.html#records-people-may-see"><span class="std std-ref">Permissions</span></a> gives its rules.</p>
 <p>Every method returns a queryset, so they chain with each other and with your own. The addon uses <code class="docutils literal notranslate"><span class="pre">visible_to</span></code> to list a borrower’s requests for the samples a viewer may see, so a request never names a sample the viewer couldn’t open:</p>
-<div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-text">loans/queries.py</span><a class="headerlink" aria-label="Link to this code: loans/queries.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">loans/queries.py</span><a class="headerlink" aria-label="Link to this code: loans/queries.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
@@ -916,10 +924,15 @@ window.runMermaid = runMermaid;</script>
 <section id="sample-relationships">
 <h2>Sample relationships<a class="headerlink" aria-label="Link to this heading: Sample relationships" href="#sample-relationships" title="Link to this heading">¶</a></h2>
 <p>A sample can come from another, such as a section cut from a core. <code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code> records it with the child as <code class="docutils literal notranslate"><span class="pre">source</span></code> and the parent as <code class="docutils literal notranslate"><span class="pre">target</span></code>. <code class="docutils literal notranslate"><span class="pre">child_of</span></code> is its only type:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleRelation</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">guide_examples/records.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/records.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">relate</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">core</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record that a section was cut from a core."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleRelation</span>
 
-<span class="n">SampleRelation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">section</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">core</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"child_of"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SampleRelation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">section</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">core</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"child_of"</span><span class="p">)</span>
 </pre></div>
+</div>
 </div>
 <p>Both samples have to be saved first, and each can be of any registered type. Either sample reads the relationship, and each method returns samples of their own types:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">core</span><span class="o">.</span><span class="n">get_children</span><span class="p">(),</span> <span class="n">section</span><span class="o">.</span><span class="n">get_parents</span><span class="p">()</span>

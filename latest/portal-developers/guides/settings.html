@@ -283,7 +283,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="changing-a-setting">
 <h2>Changing a setting<a class="headerlink" aria-label="Link to this heading: Changing a setting" href="#changing-a-setting" title="Link to this heading">¶</a></h2>
-<p>Assign a setting after the call. The sediment portal declares its vocabulary, describes itself, sets its theme and logs its own app:</p>
+<p>Assign a setting after the call. The sediment portal declares its vocabulary, describes itself, sets its theme, logs its own app and raises one of the API’s limits:</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">config/settings.py</span><a class="headerlink" aria-label="Link to this code: config/settings.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">CONTROLLED_VOCABULARIES</span> <span class="o">=</span> <span class="p">{</span>
@@ -307,6 +307,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="p">}</span>
 
 <span class="n">LOGGING</span><span class="p">[</span><span class="s2">"loggers"</span><span class="p">][</span><span class="s2">"sediments"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"handlers"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"console"</span><span class="p">],</span> <span class="s2">"level"</span><span class="p">:</span> <span class="s2">"INFO"</span><span class="p">}</span>
+
+<span class="n">REST_FRAMEWORK</span><span class="p">[</span><span class="s2">"DEFAULT_THROTTLE_RATES"</span><span class="p">][</span><span class="s2">"user_day"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"50000/day"</span>
 
 </pre></div>
 </div>

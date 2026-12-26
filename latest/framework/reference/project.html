@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/project.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A project groups the datasets of one body of research and carries its funding, status and owner. The entries below give a project’s fields, the rows it carries, its queryset methods and the one del..." />
-<meta name="description" content="A project groups the datasets of one body of research and carries its funding, status and owner. The entries below give a project’s fields, the rows it carries, its queryset methods and the one del..." />
+<meta property="og:description" content="A project groups the datasets of one body of research and carries its funding, status and owner. A project is one of the four records, so it has the fields every record has ( image, name, keywords,..." />
+<meta name="description" content="A project groups the datasets of one body of research and carries its funding, status and owner. A project is one of the four records, so it has the fields every record has ( image, name, keywords,..." />
 
     <title>Project &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,14 +402,45 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-funding-value">The funding value</a></li>
+<li><a class="daisy-toc-link reference internal" href="#validate-funding"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_funding()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#properties-and-methods">Properties and methods</a></li>
-<li><a class="daisy-toc-link reference internal" href="#queryset-methods">Queryset methods</a></li>
-<li><a class="daisy-toc-link reference internal" href="#rows-a-project-carries">Rows a project carries</a></li>
-<li><a class="daisy-toc-link reference internal" href="#deleting-a-project">Deleting a project</a></li>
+<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#contributor-roles"><code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#date-types"><code class="docutils literal notranslate"><span class="pre">DATE_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#description-types"><code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#status-choices"><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#visibility"><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#status-badge-variants"><code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#properties-and-methods">Properties and methods</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#open-to-everyone"><code class="docutils literal notranslate"><span class="pre">open_to_everyone</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-active"><code class="docutils literal notranslate"><span class="pre">is_active</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#status-badge-variant"><code class="docutils literal notranslate"><span class="pre">status_badge_variant</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#spatial-coverage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-absolute-url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#queryset-methods">Queryset methods</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-visible"><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-contributors"><code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-metadata"><code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-list-data"><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#accessible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#rows-a-project-carries">Rows a project carries</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projectdescription"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDescription</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#projectdate"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#projectidentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectIdentifier</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#deleting-a-project">Deleting a project</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#prevent-project-deletion-with-datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a></li>
 </ul>
 </nav>
@@ -418,22 +449,16 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="project">
 <h1>Project<a class="headerlink" aria-label="Link to this heading: Project" href="#project" title="Link to this heading">¶</a></h1>
 <p>A project groups the datasets of one body of research and carries its funding, status and owner.</p>
-<p>The entries below give a project’s fields, the rows it carries, its queryset methods and the one deletion rule it enforces. A project is one of the four <a class="reference internal" href="../guides/records.html"><span class="std std-doc">records</span></a>. The fields every record has (<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">keywords</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">options</span></code>, <code class="docutils literal notranslate"><span class="pre">added</span></code> and <code class="docutils literal notranslate"><span class="pre">modified</span></code>) and the methods every record has are on the Records guide, and <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project" title="fairdm.core.project.models.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a> adds what follows. The <code class="docutils literal notranslate"><span class="pre">project</span></code> namespace and its pages are on <a class="reference internal" href="plugins.html"><span class="std std-doc">Plugins</span></a> and <a class="reference internal" href="overview-plugins.html"><span class="std std-doc">Overview plugins</span></a>, and access is on <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visibility</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">project</span> <span class="o">=</span> <span class="n">Project</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Alpine lake sediments"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">project</span><span class="o">.</span><span class="n">visibility</span> <span class="o">==</span> <span class="n">Visibility</span><span class="o">.</span><span class="n">PRIVATE</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">uuid</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"p"</span><span class="p">)</span>
-<span class="go">(True, True)</span>
-</pre></div>
-</div>
+<p>A project is one of the four <a class="reference internal" href="../guides/records.html"><span class="std std-doc">records</span></a>, so it has the fields every record has (<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">keywords</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">options</span></code>, <code class="docutils literal notranslate"><span class="pre">added</span></code> and <code class="docutils literal notranslate"><span class="pre">modified</span></code>) and the methods every record has, and <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project" title="fairdm.core.project.models.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a> adds what the entries below give. The <code class="docutils literal notranslate"><span class="pre">project</span></code> namespace and its pages are on <a class="reference internal" href="plugins.html"><span class="std std-doc">Plugins</span></a> and <a class="reference internal" href="overview-plugins.html"><span class="std std-doc">Overview plugins</span></a>, and who may see and change a project is on <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
+<p>A project declares these fields beyond the ones every record has.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
 <th class="head"><p>Type</p></th>
 <th class="head"><p>Default</p></th>
-<th class="head"><p>What it does</p></th>
+<th class="head"><p>What it holds</p></th>
 <th class="head"><p>Accepts</p></th>
 </tr>
 </thead>
@@ -484,9 +509,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">tracker</span></code> is a <code class="docutils literal notranslate"><span class="pre">FieldTracker</span></code> that tells which fields a save changed, and adds no column. The model sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span> <span class="pre">=</span> <span class="pre">&quot;projects&quot;</span></code>, orders by <code class="docutils literal notranslate"><span class="pre">-modified</span></code>, and indexes <code class="docutils literal notranslate"><span class="pre">modified</span></code> as <code class="docutils literal notranslate"><span class="pre">project_modified_idx</span></code>, <code class="docutils literal notranslate"><span class="pre">visibility</span></code> as <code class="docutils literal notranslate"><span class="pre">project_visibility_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">status</span></code> as <code class="docutils literal notranslate"><span class="pre">project_status_idx</span></code>. The <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">uuid</span></code> carry trigram indexes, <code class="docutils literal notranslate"><span class="pre">project_name_trgm_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">project_uuid_trgm_idx</span></code>, which the list’s search reads.</p>
-<section id="the-funding-value">
-<h3>The funding value<a class="headerlink" aria-label="Link to this heading: The funding value" href="#the-funding-value" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">funding</span></code> is checked by <a class="reference internal" href="api/fairdm/fairdm.core.project.validators.html#fairdm.core.project.validators.validate_funding" title="fairdm.core.project.validators.validate_funding"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_funding()</span></code></a>. It takes a list of objects, each with these keys and no others:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_project</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visibility</span>
+
+    <span class="n">project</span> <span class="o">=</span> <span class="n">Project</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Alpine lake sediments"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">project</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">visibility</span> <span class="o">==</span> <span class="n">Visibility</span><span class="o">.</span><span class="n">PRIVATE</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">uuid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># (&lt;Project: Alpine lake sediments&gt;, True, "p")</span>
+
+
+</pre></div>
+</div>
+</div>
+<section id="validate-funding">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.validators.html#fairdm.core.project.validators.validate_funding" title="fairdm.core.project.validators.validate_funding"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_funding()</span></code></a><a class="headerlink" aria-label="Link to this heading: validate_funding()" href="#validate-funding" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">validate_funding(value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Checks the value of <code class="docutils literal notranslate"><span class="pre">funding</span></code>. <code class="docutils literal notranslate"><span class="pre">FUNDING_REFERENCE_KEYS</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.core.project.validators</span></code> holds the six keys below.</p></li>
+<li><p><strong>Accepts</strong>: A list of objects, each with these keys and no others:</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -522,7 +565,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">FUNDING_REFERENCE_KEYS</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.core.project.validators</span></code> holds the six keys. A value that fails raises a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with one of these codes:</p>
+<ul class="simple">
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with one of these codes:</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Code</p></th>
@@ -548,49 +593,68 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.validators</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_funding</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">validate_funding</span><span class="p">([{</span><span class="s2">"funderName"</span><span class="p">:</span> <span class="s2">"Swiss National Science Foundation"</span><span class="p">}])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">validate_funding</span><span class="p">([{</span><span class="s2">"funderName"</span><span class="p">:</span> <span class="s2">"SNSF"</span><span class="p">,</span> <span class="s2">"grant"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">}])</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">error</span><span class="o">.</span><span class="n">code</span>
-<span class="go">'funding_unknown_key'</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check_funding</span><span class="p">(</span><span class="n">funding</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.validators</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_funding</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">validate_funding</span><span class="p">(</span><span class="n">funding</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">error</span><span class="o">.</span><span class="n">code</span>
+    <span class="k">return</span> <span class="kc">None</span>
+    <span class="c1"># check_funding([{"funderName": "Swiss National Science Foundation"}]) is None</span>
+    <span class="c1"># check_funding([{"funderName": "SNSF", "grant": "1"}]) is "funding_unknown_key"</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 </section>
 <section id="class-attributes">
 <h2>Class attributes<a class="headerlink" aria-label="Link to this heading: Class attributes" href="#class-attributes" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Value</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code></p></td>
-<td><p>The address of the project collection of the contributor roles</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATE_TYPES</span></code></p></td>
-<td><p>The address of the project collection of the date types</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code></p></td>
-<td><p>The address of the project collection of the description types</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProjectStatus</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Visibility</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code></p></td>
-<td><p>The theme colour of each status on a project card</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">ProjectStatus</span></code> is in <code class="docutils literal notranslate"><span class="pre">fairdm.core.choices</span></code>, and <code class="docutils literal notranslate"><span class="pre">Visibility</span></code> is in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.choices</span></code>.</p>
+<p>Each attribute names the vocabulary collection or the choices the project’s rows and fields draw on.</p>
+<section id="contributor-roles">
+<span id="contributor_roles"></span><h3><code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code><a class="headerlink" aria-label="Link to this heading: CONTRIBUTOR_ROLES" href="#contributor-roles" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds the address of the project collection of the contributor roles.</p></li>
+</ul>
+</section>
+<section id="date-types">
+<span id="date_types"></span><h3><code class="docutils literal notranslate"><span class="pre">DATE_TYPES</span></code><a class="headerlink" aria-label="Link to this heading: DATE_TYPES" href="#date-types" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds the address of the project collection of the date types.</p></li>
+</ul>
+</section>
+<section id="description-types">
+<span id="description_types"></span><h3><code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code><a class="headerlink" aria-label="Link to this heading: DESCRIPTION_TYPES" href="#description-types" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds the address of the project collection of the description types.</p></li>
+</ul>
+</section>
+<section id="status-choices">
+<span id="status_choices"></span><h3><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code><a class="headerlink" aria-label="Link to this heading: STATUS_CHOICES" href="#status-choices" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Names the choices of <code class="docutils literal notranslate"><span class="pre">status</span></code>, which are in <code class="docutils literal notranslate"><span class="pre">fairdm.core.choices</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">ProjectStatus</span></code>.</p></li>
+</ul>
+</section>
+<section id="visibility">
+<h3><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code><a class="headerlink" aria-label="Link to this heading: VISIBILITY" href="#visibility" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Names the choices of <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, which are in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.choices</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">Visibility</span></code>.</p></li>
+</ul>
+</section>
+<section id="status-badge-variants">
+<span id="status_badge_variants"></span><h3><code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code><a class="headerlink" aria-label="Link to this heading: STATUS_BADGE_VARIANTS" href="#status-badge-variants" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Gives the theme colour of each status on a project card.</p></li>
+<li><p><strong>Returns</strong>: A mapping from each <code class="docutils literal notranslate"><span class="pre">ProjectStatus</span></code> member to its colour:</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">ProjectStatus</span></code> member</p></th>
@@ -623,151 +687,194 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+</section>
 <section id="properties-and-methods">
 <h2>Properties and methods<a class="headerlink" aria-label="Link to this heading: Properties and methods" href="#properties-and-methods" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Signature</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open_to_everyone</span></code></p></td>
-<td><p>property</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the visibility is public</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_active</span></code></p></td>
-<td><p>property</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the status is <code class="docutils literal notranslate"><span class="pre">IN_PROGRESS</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status_badge_variant</span></code></p></td>
-<td><p>property</p></td>
-<td><p>The colour of the status in <code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code>, or <code class="docutils literal notranslate"><span class="pre">neutral</span></code> when it has none</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spatial_coverage</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">spatial_coverage(user=None)</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">Coverage</span></code> that holds the places in the project’s public datasets and those the viewer holds a level on, counting only records the viewer may see. <code class="docutils literal notranslate"><span class="pre">None</span></code> when none is located</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_absolute_url</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></td>
-<td><p>The address of <code class="docutils literal notranslate"><span class="pre">project:overview</span></code> for the project</p></td>
-</tr>
-</tbody>
-</table>
+<p>The project answers what stage it is in and where it lies with these.</p>
+<section id="open-to-everyone">
+<span id="open_to_everyone"></span><h3><code class="docutils literal notranslate"><span class="pre">open_to_everyone</span></code><a class="headerlink" aria-label="Link to this heading: open_to_everyone" href="#open-to-everyone" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: Property.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the visibility is public.</p></li>
+</ul>
+</section>
+<section id="is-active">
+<span id="is_active"></span><h3><code class="docutils literal notranslate"><span class="pre">is_active</span></code><a class="headerlink" aria-label="Link to this heading: is_active" href="#is-active" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: Property.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the status is <code class="docutils literal notranslate"><span class="pre">IN_PROGRESS</span></code>.</p></li>
+</ul>
+</section>
+<section id="status-badge-variant">
+<span id="status_badge_variant"></span><h3><code class="docutils literal notranslate"><span class="pre">status_badge_variant</span></code><a class="headerlink" aria-label="Link to this heading: status_badge_variant" href="#status-badge-variant" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: Property.</p></li>
+<li><p><strong>Returns</strong>: The colour of the status in <code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code>, or <code class="docutils literal notranslate"><span class="pre">neutral</span></code> when it has none.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">status_and_visibility</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">project</span><span class="o">.</span><span class="n">is_active</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">open_to_everyone</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">status_badge_variant</span>
+    <span class="c1"># (False, False, "neutral") for a new project</span>
+
+
+</pre></div>
 </div>
-<p><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.spatial_coverage" title="fairdm.core.project.models.Project.spatial_coverage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a> is the project’s version of the dataset’s. What a viewer sees is set out in <a class="reference internal" href="dataset.html#properties-and-methods"><span class="std std-ref">Dataset</span></a> and <a class="reference internal" href="location.html#spatial-coverage"><span class="std std-ref">Location</span></a>.</p>
+</div>
+</section>
+<section id="spatial-coverage">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.spatial_coverage" title="fairdm.core.project.models.Project.spatial_coverage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a><a class="headerlink" aria-label="Link to this heading: spatial_coverage()" href="#spatial-coverage" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">spatial_coverage(user=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">user</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, a visitor.</p></li>
+<li><p><strong>What it does</strong>: Is the project’s version of the dataset’s, so what a viewer sees is set out in <a class="reference internal" href="dataset.html#properties-and-methods"><span class="std std-ref">Dataset</span></a> and <a class="reference internal" href="location.html#spatial-coverage"><span class="std std-ref">Location</span></a>. It counts only records the viewer may see.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">Coverage</span></code> that holds the places in the project’s public datasets and those the viewer holds a level on. <code class="docutils literal notranslate"><span class="pre">None</span></code> when none is located.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">spatial_coverage</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">spatial_coverage</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">box</span><span class="o">.</span><span class="n">west</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">south</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">east</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">north</span>
+    <span class="c1"># (8.4115, 47.3769, 8.5417, 49.0094)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="get-absolute-url">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.get_absolute_url" title="fairdm.core.project.models.Project.get_absolute_url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_absolute_url()" href="#get-absolute-url" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></p></li>
+<li><p><strong>Returns</strong>: The address of <code class="docutils literal notranslate"><span class="pre">project:overview</span></code> for the project.</p></li>
+</ul>
+</section>
 </section>
 <section id="queryset-methods">
 <h2>Queryset methods<a class="headerlink" aria-label="Link to this heading: Queryset methods" href="#queryset-methods" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Project.objects</span></code> is a <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectQuerySet</span></code></a> manager and hides nothing, so it returns private projects too.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></p></td>
-<td><p>The public projects</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code></p></td>
-<td><p>The projects with their credits and the contributors behind them loaded</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></p></td>
-<td><p>The projects with owner, descriptions, dates, identifiers, credits and keywords loaded</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></p></td>
-<td><p>The projects with what a card draws loaded, and <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code> annotated, which counts datasets that are not private</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_level(user,</span> <span class="pre">level)</span></code></p></td>
-<td><p>The projects the user holds at least <code class="docutils literal notranslate"><span class="pre">level</span></code> on. None for a visitor</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">accessible_to(user,</span> <span class="pre">level)</span></code></p></td>
-<td><p>The projects the user may act on at <code class="docutils literal notranslate"><span class="pre">level</span></code>, and every project for a user a portal-wide right reaches</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The last two come from <a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordLevelMixin" title="fairdm.core.managers.RecordLevelMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a> and a level’s meaning is defined in <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">Project</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">with_list_data</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">dataset_count</span>  <span class="c1"># one public dataset and one private one</span>
-<span class="go">1</span>
+<section id="get-visible">
+<span id="get_visible"></span><h3><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code><a class="headerlink" aria-label="Link to this heading: get_visible()" href="#get-visible" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></p></li>
+<li><p><strong>Returns</strong>: The public projects.</p></li>
+</ul>
+</section>
+<section id="with-contributors">
+<span id="with_contributors"></span><h3><code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code><a class="headerlink" aria-label="Link to this heading: with_contributors()" href="#with-contributors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code></p></li>
+<li><p><strong>Returns</strong>: The projects with their credits and the contributors behind them loaded.</p></li>
+</ul>
+</section>
+<section id="with-metadata">
+<span id="with_metadata"></span><h3><code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code><a class="headerlink" aria-label="Link to this heading: with_metadata()" href="#with-metadata" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></p></li>
+<li><p><strong>Returns</strong>: The projects with owner, descriptions, dates, identifiers, credits and keywords loaded.</p></li>
+</ul>
+</section>
+<section id="with-list-data">
+<span id="with_list_data"></span><h3><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code><a class="headerlink" aria-label="Link to this heading: with_list_data()" href="#with-list-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></p></li>
+<li><p><strong>Returns</strong>: The projects with what a card draws loaded, and <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code> annotated, which counts datasets that are not private.</p></li>
+</ul>
+</section>
+<section id="with-level">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordLevelMixin.with_level" title="fairdm.core.managers.RecordLevelMixin.with_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a><a class="headerlink" aria-label="Link to this heading: with_level()" href="#with-level" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_level(user,</span> <span class="pre">level)</span></code></p></li>
+<li><p><strong>What it does</strong>: Comes from <code class="docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code>, and a level’s meaning is defined in <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p></li>
+<li><p><strong>Returns</strong>: The projects the user holds at least <code class="docutils literal notranslate"><span class="pre">level</span></code> on. None for a visitor.</p></li>
+</ul>
+</section>
+<section id="accessible-to">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordLevelMixin.accessible_to" title="fairdm.core.managers.RecordLevelMixin.accessible_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a><a class="headerlink" aria-label="Link to this heading: accessible_to()" href="#accessible-to" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">accessible_to(user,</span> <span class="pre">level)</span></code></p></li>
+<li><p><strong>What it does</strong>: Comes from <code class="docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code> as well.</p></li>
+<li><p><strong>Returns</strong>: The projects the user may act on at <code class="docutils literal notranslate"><span class="pre">level</span></code>, and every project for a user a portal-wide right reaches.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">dataset_count</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
+
+    <span class="n">card</span> <span class="o">=</span> <span class="n">Project</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">with_list_data</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">card</span><span class="o">.</span><span class="n">dataset_count</span>
+    <span class="c1"># 1, for one public dataset and one private one</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="rows-a-project-carries">
 <h2>Rows a project carries<a class="headerlink" aria-label="Link to this heading: Rows a project carries" href="#rows-a-project-carries" title="Link to this heading">¶</a></h2>
-<p>Each kind of row has a model with a <code class="docutils literal notranslate"><span class="pre">related</span></code> foreign key to the project and a <code class="docutils literal notranslate"><span class="pre">type</span></code> that holds a concept address from the project’s collection of the vocabulary. A project reaches them as <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>, <code class="docutils literal notranslate"><span class="pre">dates</span></code> and <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>, and each pair of <code class="docutils literal notranslate"><span class="pre">related</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> is unique.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Model</p></th>
-<th class="head"><p>Related name</p></th>
-<th class="head"><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></th>
-<th class="head"><p>Rule</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectDescription" title="fairdm.core.project.models.ProjectDescription"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDescription</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">descriptions</span></code></p></td>
-<td><p>Text, at most 20,000 characters</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">clean()</span></code> refuses a second row of a type</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectDate" title="fairdm.core.project.models.ProjectDate"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDate</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dates</span></code></p></td>
-<td><p>A partial date</p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">end</span></code> date may not precede the <code class="docutils literal notranslate"><span class="pre">start</span></code> date, with the message in <code class="docutils literal notranslate"><span class="pre">END_BEFORE_START_MESSAGE</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectIdentifier" title="fairdm.core.project.models.ProjectIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectIdentifier</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identifiers</span></code></p></td>
-<td><p>Text, at most 255 characters</p></td>
-<td><p>The value is unique across every kind of record</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The types a project accepts, in the order its collection lists them:</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Rows</p></th>
-<th class="head"><p>Types</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Descriptions</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">abstract</span></code>, <code class="docutils literal notranslate"><span class="pre">introduction</span></code>, <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">objectives</span></code>, <code class="docutils literal notranslate"><span class="pre">expected-output</span></code>, <code class="docutils literal notranslate"><span class="pre">conclusions</span></code>, <code class="docutils literal notranslate"><span class="pre">other</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Dates</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Identifiers</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">doi</span></code>, <code class="docutils literal notranslate"><span class="pre">grant-number</span></code>, <code class="docutils literal notranslate"><span class="pre">proposal-id</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Contributor roles</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">creator</span></code>, <code class="docutils literal notranslate"><span class="pre">project-leader</span></code>, <code class="docutils literal notranslate"><span class="pre">project-member</span></code>, <code class="docutils literal notranslate"><span class="pre">project-manager</span></code>, <code class="docutils literal notranslate"><span class="pre">contact-person</span></code>, <code class="docutils literal notranslate"><span class="pre">other</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">get_type_concepts()</span></code> on a row model returns the concepts its collection offers, and <code class="docutils literal notranslate"><span class="pre">in_order()</span></code> on its manager returns the rows in the collection’s order. <code class="docutils literal notranslate"><span class="pre">PROJECT_START</span></code> and <code class="docutils literal notranslate"><span class="pre">PROJECT_END</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.core.vocabularies</span></code> are the two date addresses.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">concept</span><span class="o">.</span><span class="n">uri</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">concept</span> <span class="ow">in</span> <span class="n">ProjectDate</span><span class="o">.</span><span class="n">get_type_concepts</span><span class="p">()]</span>
-<span class="go">['start', 'end']</span>
+<p>Each kind of row has a model with a <code class="docutils literal notranslate"><span class="pre">related</span></code> foreign key to the project and a <code class="docutils literal notranslate"><span class="pre">type</span></code> that holds a concept address from the project’s collection of the vocabulary. A project reaches them as <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>, <code class="docutils literal notranslate"><span class="pre">dates</span></code> and <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>, and each pair of <code class="docutils literal notranslate"><span class="pre">related</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> is unique. <code class="docutils literal notranslate"><span class="pre">get_type_concepts()</span></code> on a row model returns the concepts its collection offers, and <code class="docutils literal notranslate"><span class="pre">in_order()</span></code> on its manager returns the rows in the collection’s order.</p>
+<section id="projectdescription">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectDescription" title="fairdm.core.project.models.ProjectDescription"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDescription</span></code></a><a class="headerlink" aria-label="Link to this heading: ProjectDescription" href="#projectdescription" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds a description, reached as <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>. <code class="docutils literal notranslate"><span class="pre">clean()</span></code> refuses a second row of a type.</p></li>
+<li><p><strong>Accepts</strong>: Text in <code class="docutils literal notranslate"><span class="pre">value</span></code>, at most 20,000 characters, of type <code class="docutils literal notranslate"><span class="pre">abstract</span></code>, <code class="docutils literal notranslate"><span class="pre">introduction</span></code>, <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">objectives</span></code>, <code class="docutils literal notranslate"><span class="pre">expected-output</span></code>, <code class="docutils literal notranslate"><span class="pre">conclusions</span></code> or <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p></li>
+</ul>
+</section>
+<section id="projectdate">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectDate" title="fairdm.core.project.models.ProjectDate"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDate</span></code></a><a class="headerlink" aria-label="Link to this heading: ProjectDate" href="#projectdate" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds a date, reached as <code class="docutils literal notranslate"><span class="pre">dates</span></code>. The <code class="docutils literal notranslate"><span class="pre">end</span></code> date may not precede the <code class="docutils literal notranslate"><span class="pre">start</span></code> date, with the message in <code class="docutils literal notranslate"><span class="pre">END_BEFORE_START_MESSAGE</span></code>. <code class="docutils literal notranslate"><span class="pre">PROJECT_START</span></code> and <code class="docutils literal notranslate"><span class="pre">PROJECT_END</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.core.vocabularies</span></code> are the two date addresses.</p></li>
+<li><p><strong>Accepts</strong>: A partial date in <code class="docutils literal notranslate"><span class="pre">value</span></code>, of type <code class="docutils literal notranslate"><span class="pre">start</span></code> or <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p></li>
+</ul>
+</section>
+<section id="projectidentifier">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectIdentifier" title="fairdm.core.project.models.ProjectIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectIdentifier</span></code></a><a class="headerlink" aria-label="Link to this heading: ProjectIdentifier" href="#projectidentifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds an identifier, reached as <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>. The value is unique across every kind of record.</p></li>
+<li><p><strong>Accepts</strong>: Text in <code class="docutils literal notranslate"><span class="pre">value</span></code>, at most 255 characters, of type <code class="docutils literal notranslate"><span class="pre">doi</span></code>, <code class="docutils literal notranslate"><span class="pre">grant-number</span></code> or <code class="docutils literal notranslate"><span class="pre">proposal-id</span></code>.</p></li>
+</ul>
+<p>The contributor roles of the collection, in the order it lists them, are <code class="docutils literal notranslate"><span class="pre">creator</span></code>, <code class="docutils literal notranslate"><span class="pre">project-leader</span></code>, <code class="docutils literal notranslate"><span class="pre">project-member</span></code>, <code class="docutils literal notranslate"><span class="pre">project-manager</span></code>, <code class="docutils literal notranslate"><span class="pre">contact-person</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">date_types</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectDate</span>
+
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">concept</span><span class="o">.</span><span class="n">uri</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">concept</span> <span class="ow">in</span> <span class="n">ProjectDate</span><span class="o">.</span><span class="n">get_type_concepts</span><span class="p">()</span>
+    <span class="p">]</span>
+    <span class="c1"># ["start", "end"]</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="deleting-a-project">
 <h2>Deleting a project<a class="headerlink" aria-label="Link to this heading: Deleting a project" href="#deleting-a-project" title="Link to this heading">¶</a></h2>
-<p>A project that still has a public dataset cannot be deleted. A <code class="docutils literal notranslate"><span class="pre">pre_delete</span></code> receiver, <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.prevent_project_deletion_with_datasets" title="fairdm.core.project.models.prevent_project_deletion_with_datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a>, raises <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.PublicDatasetsProtect" title="fairdm.core.project.models.PublicDatasetsProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicDatasetsProtect</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">datasets</span></code> holds the blocking queryset. A project with only private datasets is deleted, and its datasets go with it.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublicDatasetsProtect</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">project</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">PublicDatasetsProtect</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-<span class="go">Cannot delete project: 1 public dataset must be made private or deleted first.</span>
+<p>A project that still has a public dataset cannot be deleted. A project with only private datasets is deleted, and its datasets go with it.</p>
+<section id="prevent-project-deletion-with-datasets">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.prevent_project_deletion_with_datasets" title="fairdm.core.project.models.prevent_project_deletion_with_datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a><a class="headerlink" aria-label="Link to this heading: prevent_project_deletion_with_datasets()" href="#prevent-project-deletion-with-datasets" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: A <code class="docutils literal notranslate"><span class="pre">pre_delete</span></code> receiver.</p></li>
+<li><p><strong>What it does</strong>: Stops the deletion of a project that has a public dataset.</p></li>
+<li><p><strong>Raises</strong>: <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.PublicDatasetsProtect" title="fairdm.core.project.models.PublicDatasetsProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicDatasetsProtect</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">datasets</span></code> holds the blocking queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublicDatasetsProtect</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">project</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+    <span class="k">except</span> <span class="n">PublicDatasetsProtect</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+    <span class="c1"># "Cannot delete project: 1 public dataset must be made private or deleted first."</span>
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="permissions">
 <h2>Permissions<a class="headerlink" aria-label="Link to this heading: Permissions" href="#permissions" title="Link to this heading">¶</a></h2>
@@ -796,14 +903,45 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-funding-value">The funding value</a></li>
+<li><a class="daisy-toc-link reference internal" href="#validate-funding"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_funding()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#properties-and-methods">Properties and methods</a></li>
-<li><a class="daisy-toc-link reference internal" href="#queryset-methods">Queryset methods</a></li>
-<li><a class="daisy-toc-link reference internal" href="#rows-a-project-carries">Rows a project carries</a></li>
-<li><a class="daisy-toc-link reference internal" href="#deleting-a-project">Deleting a project</a></li>
+<li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#contributor-roles"><code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#date-types"><code class="docutils literal notranslate"><span class="pre">DATE_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#description-types"><code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#status-choices"><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#visibility"><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#status-badge-variants"><code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#properties-and-methods">Properties and methods</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#open-to-everyone"><code class="docutils literal notranslate"><span class="pre">open_to_everyone</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-active"><code class="docutils literal notranslate"><span class="pre">is_active</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#status-badge-variant"><code class="docutils literal notranslate"><span class="pre">status_badge_variant</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#spatial-coverage"><code class="xref py py-meth docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-absolute-url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_absolute_url()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#queryset-methods">Queryset methods</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-visible"><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-contributors"><code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-metadata"><code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-list-data"><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#accessible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#rows-a-project-carries">Rows a project carries</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#projectdescription"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDescription</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#projectdate"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectDate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#projectidentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectIdentifier</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#deleting-a-project">Deleting a project</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#prevent-project-deletion-with-datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a></li>
 </ul>
 

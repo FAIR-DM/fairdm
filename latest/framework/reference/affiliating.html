@@ -414,7 +414,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#affiliationrefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationRefused</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#where-the-email-is-read">Where the email is read</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-the-email-is-read">Where the email is read</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#managers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">managers()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organization-domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organization-has-email-at-address-domains-none"><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at(address,</span> <span class="pre">domains=None)</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#registry-rows">Registry rows</a></li>
 </ul>
 </nav>
@@ -423,113 +428,218 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="affiliating">
 <h1>Affiliating<a class="headerlink" aria-label="Link to this heading: Affiliating" href="#affiliating" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">Affiliating</span></code> is the one class that adds, ends and removes the organizations a person works at. Every refusal is an <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> whose message the person can read as it is.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Affiliating</span><span class="p">,</span>
-    <span class="n">AffiliationRefused</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">affiliation</span> <span class="o">=</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">affiliate</span><span class="p">(</span>
-        <span class="n">survey</span><span class="p">,</span> <span class="n">department</span><span class="o">=</span><span class="s2">"Sediment lab"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span>
+<p>It changes <a class="reference internal" href="../guides/contributors-and-credit.html#affiliations"><span class="std std-ref">the affiliations of a contributor</span></a>, which the <a class="reference internal" href="affiliation.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Affiliation</span></code></span></a> model stores, and the <a class="reference internal" href="onboarding-steps.html#affiliationsstepview"><span class="std std-ref">affiliations step</span></a> calls it from its screens.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">Affiliating</span><span class="p">,</span>
+        <span class="n">AffiliationRefused</span><span class="p">,</span>
     <span class="p">)</span>
-<span class="k">except</span> <span class="n">AffiliationRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">affiliation</span> <span class="o">=</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">affiliate</span><span class="p">(</span>
+            <span class="n">survey</span><span class="p">,</span> <span class="n">department</span><span class="o">=</span><span class="s2">"Sediment lab"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="n">AffiliationRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">affiliation</span>
+
+
 </pre></div>
 </div>
-<p>It changes <a class="reference internal" href="../guides/contributors-and-credit.html#affiliations"><span class="std std-ref">the affiliations of a contributor</span></a>, which the <a class="reference internal" href="affiliation.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Affiliation</span></code></span></a> model stores, and the <a class="reference internal" href="onboarding-steps.html#affiliationsstepview"><span class="std std-ref">affiliations step</span></a> calls it from its screens.</p>
+</div>
 <section id="the-affiliating-class">
 <h2>The Affiliating class<a class="headerlink" aria-label="Link to this heading: The Affiliating class" href="#the-affiliating-class" title="Link to this heading">¶</a></h2>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating" title="fairdm.contrib.contributors.services.affiliating.Affiliating"><code class="xref py py-class docutils literal notranslate"><span class="pre">Affiliating(person)</span></code></a> takes the person whose affiliations it changes, and holds them as <code class="docutils literal notranslate"><span class="pre">person</span></code>.</p>
 <section id="has-confirmed-email-at">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at" title="fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_confirmed_email_at()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_confirmed_email_at()" href="#has-confirmed-email-at" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">has_confirmed_email_at(organization)</span></code> returns <code class="docutils literal notranslate"><span class="pre">True</span></code> when <code class="docutils literal notranslate"><span class="pre">confirmed_email_at</span></code> finds an address.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">has_confirmed_email_at</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_confirmed_email_at(organization)</span></code></p></li>
+<li><p><strong>What it does</strong>: Asks whether <code class="docutils literal notranslate"><span class="pre">confirmed_email_at</span></code> finds an address.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">has_confirmed_email_at</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="k">return</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">has_confirmed_email_at</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="confirmed-email-at">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at" title="fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">confirmed_email_at()</span></code></a><a class="headerlink" aria-label="Link to this heading: confirmed_email_at()" href="#confirmed-email-at" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">confirmed_email_at(organization)</span></code> returns the first verified address of the person, in the order they were added, that is at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>. An unverified address never counts.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">confirmed_email_at</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>  <span class="c1"># "ada@survey.example"</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">confirmed_email_at(organization)</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the person’s verified addresses in the order they were added, and stops at the first one at one of <code class="docutils literal notranslate"><span class="pre">organization.domains()</span></code>. An unverified address never counts.</p></li>
+<li><p><strong>Returns</strong>: The address, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">confirmed_email_at</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="k">return</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">confirmed_email_at</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>  <span class="c1"># "ada@survey.example"</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="create-organization">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization" title="fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create_organization()</span></code></a><a class="headerlink" aria-label="Link to this heading: create_organization()" href="#create-organization" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">create_organization(name,</span> <span class="pre">kind,</span> <span class="pre">city,</span> <span class="pre">*,</span> <span class="pre">parent=None,</span> <span class="pre">website=&quot;&quot;,</span> <span class="pre">profile=&quot;&quot;,</span> <span class="pre">department=&quot;&quot;,</span> <span class="pre">start=&quot;&quot;,</span> <span class="pre">end=&quot;&quot;,</span> <span class="pre">primary=False)</span></code> makes an organization the portal does not hold, and the person’s affiliation to it as its owner, together or not at all. It returns the <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>What it takes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
-<td><p>One of the organization types</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parent</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">Organization</span></code> it is part of, <code class="docutils literal notranslate"><span class="pre">None</span></code> for a top-level one</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">website</span></code></p></td>
-<td><p>Becomes the only entry of the organization’s <code class="docutils literal notranslate"><span class="pre">links</span></code>, empty for none</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
-<td><p>Its description, empty for none</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">department</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">primary</span></code></p></td>
-<td><p>As for <code class="docutils literal notranslate"><span class="pre">affiliate</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">end</span></code></p></td>
-<td><p>Has to be empty</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> and makes nothing when <code class="docutils literal notranslate"><span class="pre">end</span></code> is given.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">create_organization</span><span class="p">(</span><span class="s2">"Geological Survey"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">,</span> <span class="s2">"Bern"</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">create_organization(name,</span> <span class="pre">kind,</span> <span class="pre">city,</span> <span class="pre">*,</span> <span class="pre">parent=None,</span> <span class="pre">website=&quot;&quot;,</span> <span class="pre">profile=&quot;&quot;,</span> <span class="pre">department=&quot;&quot;,</span> <span class="pre">start=&quot;&quot;,</span> <span class="pre">end=&quot;&quot;,</span> <span class="pre">primary=False)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">parent</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, and the other keywords are empty or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Makes an organization the portal does not hold, and the person’s affiliation to it as its owner, together or not at all.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">kind</span></code> is one of the organization types. <code class="docutils literal notranslate"><span class="pre">parent</span></code> is the <code class="docutils literal notranslate"><span class="pre">Organization</span></code> it is part of, <code class="docutils literal notranslate"><span class="pre">None</span></code> for a top-level one. <code class="docutils literal notranslate"><span class="pre">website</span></code> becomes the only entry of the organization’s <code class="docutils literal notranslate"><span class="pre">links</span></code>. <code class="docutils literal notranslate"><span class="pre">profile</span></code> is its description. <code class="docutils literal notranslate"><span class="pre">department</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">primary</span></code> are as for <code class="docutils literal notranslate"><span class="pre">affiliate</span></code>. <code class="docutils literal notranslate"><span class="pre">end</span></code> has to be empty.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> when <code class="docutils literal notranslate"><span class="pre">end</span></code> is given. Nothing is made.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_organization</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="k">return</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">create_organization</span><span class="p">(</span><span class="s2">"Core Library"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">,</span> <span class="s2">"Bern"</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="affiliate">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate" title="fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">affiliate()</span></code></a><a class="headerlink" aria-label="Link to this heading: affiliate()" href="#affiliate" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">affiliate(organization,</span> <span class="pre">*,</span> <span class="pre">department,</span> <span class="pre">start,</span> <span class="pre">end,</span> <span class="pre">primary)</span></code> returns the new <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code>. <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> are partial dates (<code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>), empty for unknown or still working there. Its type is member when the person has a verified address at the organization or nobody else manages it, and pending otherwise. It is the person’s primary affiliation when they have no current one or <code class="docutils literal notranslate"><span class="pre">primary</span></code> is set, and never when it has ended. Raises <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> and changes nothing when the person already has an affiliation to the organization, of any type.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">grace</span><span class="p">)</span><span class="o">.</span><span class="n">affiliate</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">department</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">affiliate(organization,</span> <span class="pre">*,</span> <span class="pre">department,</span> <span class="pre">start,</span> <span class="pre">end,</span> <span class="pre">primary)</span></code></p></li>
+<li><p><strong>What it does</strong>: Adds the affiliation. Its type is member when the person has a verified address at the organization or nobody else manages it, and pending otherwise. It is the person’s primary affiliation when they have no current one or <code class="docutils literal notranslate"><span class="pre">primary</span></code> is set, and never when it has ended.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> are partial dates (<code class="docutils literal notranslate"><span class="pre">YYYY</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM</span></code> or <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>), empty for unknown or still working there.</p></li>
+<li><p><strong>Returns</strong>: The new <code class="docutils literal notranslate"><span class="pre">Affiliation</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> and changes nothing when the person already has an affiliation to the organization, of any type.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">affiliate</span><span class="p">(</span><span class="n">grace</span><span class="p">,</span> <span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="k">return</span> <span class="n">Affiliating</span><span class="p">(</span><span class="n">grace</span><span class="p">)</span><span class="o">.</span><span class="n">affiliate</span><span class="p">(</span>
+        <span class="n">survey</span><span class="p">,</span> <span class="n">department</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">primary</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="end">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.end" title="fairdm.contrib.contributors.services.affiliating.Affiliating.end"><code class="xref py py-meth docutils literal notranslate"><span class="pre">end()</span></code></a><a class="headerlink" aria-label="Link to this heading: end()" href="#end" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">end(affiliation)</span></code> sets Until to the current year and clears primary. No other affiliation becomes primary. Returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">end</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">end(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets Until to the current year and clears primary. No other affiliation becomes primary.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">end</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">end</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="remove">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.remove" title="fairdm.contrib.contributors.services.affiliating.Affiliating.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a><a class="headerlink" aria-label="Link to this heading: remove()" href="#remove" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code> deletes the affiliation and returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Deletes the affiliation.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="make-primary">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary" title="fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_primary()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_primary()" href="#make-primary" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">make_primary(affiliation)</span></code> makes a current affiliation the person’s only primary one and returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">make_primary</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">make_primary(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Makes a current affiliation the person’s only primary one.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_primary</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">make_primary</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="require-theirs">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs" title="fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">require_theirs()</span></code></a><a class="headerlink" aria-label="Link to this heading: require_theirs()" href="#require-theirs" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">require_theirs(affiliation)</span></code> returns nothing, or raises when the affiliation is not the person’s.</p>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">require_theirs(affiliation)</span></code></p></li>
+<li><p><strong>What it does</strong>: Checks that the affiliation is the person’s.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> when it is not.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">require_theirs</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">require_theirs</span><span class="p">(</span><span class="n">affiliation</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 <section id="require-changeable">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable" title="fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable"><code class="xref py py-meth docutils literal notranslate"><span class="pre">require_changeable()</span></code></a><a class="headerlink" aria-label="Link to this heading: require_changeable()" href="#require-changeable" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">require_changeable(affiliation,</span> <span class="pre">action)</span></code> returns nothing, or raises when the affiliation is not the person’s or is an owner’s. <code class="docutils literal notranslate"><span class="pre">action</span></code> is the word for what is refused, <code class="docutils literal notranslate"><span class="pre">end</span></code> or <code class="docutils literal notranslate"><span class="pre">remove</span></code>, in the person’s language.</p>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">require_changeable(affiliation,</span> <span class="pre">action)</span></code></p></li>
+<li><p><strong>What it does</strong>: Checks that the affiliation is the person’s and is not an owner’s.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">action</span></code> is the word for what is refused, <code class="docutils literal notranslate"><span class="pre">end</span></code> or <code class="docutils literal notranslate"><span class="pre">remove</span></code>, in the person’s language.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> when it is not the person’s or is an owner’s.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">require_changeable</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliating</span>
+
+    <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">require_changeable</span><span class="p">(</span><span class="n">affiliation</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
 </section>
 </section>
 <section id="affiliationrefused">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.AffiliationRefused" title="fairdm.contrib.contributors.services.affiliating.AffiliationRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationRefused</span></code></a><a class="headerlink" aria-label="Link to this heading: AffiliationRefused" href="#affiliationrefused" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">AffiliationRefused</span></code> is an <code class="docutils literal notranslate"><span class="pre">Exception</span></code> whose message is the sentence the person reads. It has no code.</p>
+<ul class="simple">
+<li><p><strong>Type</strong>: An <code class="docutils literal notranslate"><span class="pre">Exception</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Carries the sentence the person reads as its message. It has no code.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Method</p></th>
@@ -565,39 +675,79 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">owner_affiliation</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">AffiliationRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
-    <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>  <span class="c1"># "You own Geological Survey. Hand it on to somebody else before you remove your affiliation."</span>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refused_removal</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">owner_affiliation</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.affiliating</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">Affiliating</span><span class="p">,</span>
+        <span class="n">AffiliationRefused</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">Affiliating</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">owner_affiliation</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">AffiliationRefused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refused</span><span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="where-the-email-is-read">
 <h2>Where the email is read<a class="headerlink" aria-label="Link to this heading: Where the email is read" href="#where-the-email-is-read" title="Link to this heading">¶</a></h2>
 <p>An address is at an organization when its whole host, in lower case, equals one of the organization’s domains or ends with a dot and one of them. <code class="docutils literal notranslate"><span class="pre">user&#64;mail.example.org</span></code> is at <code class="docutils literal notranslate"><span class="pre">example.org</span></code>, while <code class="docutils literal notranslate"><span class="pre">user&#64;evil-example.org</span></code> and <code class="docutils literal notranslate"><span class="pre">user&#64;example.org.evil.net</span></code> are not.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.managers()</span></code></p></td>
-<td><p>The current owner and administrator affiliations. An ended one is not a manager. A caller leaves out the person adding with <code class="docutils literal notranslate"><span class="pre">.exclude(person=...)</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></p></td>
-<td><p>The internet domains whose addresses belong to the organization, in lower case, from the ROR record it stores. An organization with a ROR ID and no stored record asks ROR once and keeps the answer. When ROR cannot be asked, none are returned and nothing is stored. Only an organization with no ROR ID takes the domains of the organization it is part of</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at(address,</span> <span class="pre">domains=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the address is at the organization. A caller that checks several addresses passes the domains it read, so they are read once</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">Affiliation.department</span></code> holds the department or group for one person at one organization. It is not an organization of its own.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">survey</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@mail.survey.example"</span><span class="p">)</span>
+<section id="managers">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.managers.html#fairdm.contrib.contributors.managers.AffiliationQuerySet.managers" title="fairdm.contrib.contributors.managers.AffiliationQuerySet.managers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">managers()</span></code></a><a class="headerlink" aria-label="Link to this heading: managers()" href="#managers" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.managers()</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps the current owner and administrator affiliations. An ended one is not a manager. A caller leaves out the person adding with <code class="docutils literal notranslate"><span class="pre">.exclude(person=...)</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">managers</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+
+    <span class="k">return</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">organization</span><span class="o">=</span><span class="n">survey</span><span class="p">)</span><span class="o">.</span><span class="n">managers</span><span class="p">()</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
+<section id="organization-domains">
+<span id="organizationdomains"></span><h3><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code><a class="headerlink" aria-label="Link to this heading: Organization.domains()" href="#organization-domains" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">domains()</span></code></p></li>
+<li><p><strong>What it does</strong>: Reads the internet domains whose addresses belong to the organization, in lower case, from the ROR record it stores. An organization with a ROR ID and no stored record asks ROR once and keeps the answer. When ROR cannot be asked, none are returned and nothing is stored. Only an organization with no ROR ID takes the domains of the organization it is part of.</p></li>
+<li><p><strong>Returns</strong>: A list of domains.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">domains</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">survey</span><span class="o">.</span><span class="n">domains</span><span class="p">()</span>  <span class="c1"># ["survey.example"]</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="organization-has-email-at-address-domains-none">
+<span id="organizationhas_email_ataddress-domainsnone"></span><h3><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at(address,</span> <span class="pre">domains=None)</span></code><a class="headerlink" aria-label="Link to this heading: Organization.has_email_at(address, domains=None)" href="#organization-has-email-at-address-domains-none" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_email_at(address,</span> <span class="pre">domains=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">domains</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, so the organization’s own are read.</p></li>
+<li><p><strong>What it does</strong>: Asks whether the address is at the organization. A caller that checks several addresses passes the domains it read, so they are read once.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">reference/affiliating.py</span><a class="headerlink" aria-label="Link to this code: reference/affiliating.py" href="#id14" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">has_email_at</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">survey</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@mail.survey.example"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Affiliation.department</span></code> holds the department or group for one person at one organization. It is not an organization of its own.</p>
+</section>
 </section>
 <section id="registry-rows">
 <h2>Registry rows<a class="headerlink" aria-label="Link to this heading: Registry rows" href="#registry-rows" title="Link to this heading">¶</a></h2>
@@ -638,7 +788,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#affiliationrefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">AffiliationRefused</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#where-the-email-is-read">Where the email is read</a></li>
+<li><a class="daisy-toc-link reference internal" href="#where-the-email-is-read">Where the email is read</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#managers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">managers()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organization-domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#organization-has-email-at-address-domains-none"><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at(address,</span> <span class="pre">domains=None)</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#registry-rows">Registry rows</a></li>
 </ul>
 

@@ -107,7 +107,7 @@ A factory builds a valid record in one call, for tests and development data alik
 :caption: sediments/factories.py
 ```
 
-The factories are [factory_boy](https://factoryboy.readthedocs.io/) factories. `SampleFactory` already fills in `name`, `local_id`, `status` and a new private `dataset`, so a type's factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in `Params`, such as `undated`, switches a scenario on with a keyword, as in `SedimentSampleFactory(undated=True)`.
+The factories are [factory_boy](https://factoryboy.readthedocs.io/) factories. `SampleFactory` already fills in `name`, `local_id` and a new private `dataset`, and `status` takes its default, so a type's factory gives a value to each field of its own that the model requires. A field with a default, or one that may be blank, can be left out. A trait in `Params`, such as `undated`, switches a scenario on with a keyword, as in `SedimentSampleFactory(undated=True)`.
 
 `MeasurementFactory` gives `sample` no default, so `GrainSizeMeasurementFactory` declares one, in the measurement's own dataset. `SelfAttribute("..dataset")` reads `dataset` from the measurement being built, and a test that passes its own `dataset` or `sample` replaces the default.
 
@@ -137,15 +137,9 @@ The factories for FairDM's own records, `ProjectFactory`, `DatasetFactory`, `Per
 
 A factory makes the record and its parents and stops. It creates descriptions and dates only when the test asks, with `descriptions=2` or `dates=1`, and `descriptions__types` chooses their types by their addresses:
 
-```python
-from fairdm.core.vocabularies import ABSTRACT, DESCRIPTION_TYPES
-from fairdm.factories import ProjectFactory
-
-project = ProjectFactory(
-    descriptions=2,
-    descriptions__types=[ABSTRACT, f"{DESCRIPTION_TYPES}/objectives"],
-    dates=1,
-)
+```{literalinclude} ../example/guides/developing_and_testing.py
+:language: python
+:start-at: from fairdm.core.vocabularies
 ```
 
 A record holds one description of each type, so a default set would clash with the abstract a test adds of its own. Most tests read no description, and those that do should say which. A type that isn't in the record's vocabulary raises `ValueError` with the list of valid ones, at the line that asked for it. Images follow the same rule, and a factory writes one only with `with_image=True`. A type's own factory takes the [arguments every record factory takes](../reference/factories.md#arguments-every-record-factory-takes), because it extends `SampleFactory` or `MeasurementFactory`.

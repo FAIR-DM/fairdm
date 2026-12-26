@@ -260,7 +260,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h1>Move a portal’s files and backups to S3<a class="headerlink" aria-label="Link to this heading: Move a portal’s files and backups to S3" href="#move-a-portals-files-and-backups-to-s3" title="Link to this heading">¶</a></h1>
 <p>A production portal keeps its uploaded files and its backups in an S3 bucket, and refuses to start without one.</p>
 <p>This guide moves a portal that kept them on volumes, as portals did until production storage moved to S3. It builds on the <a class="reference internal" href="../guides/deployment.html#files-and-backups"><span class="std std-ref">deployment guide</span></a>, where the portal keeps its files and backups in the bucket. Here the sediment portal’s files are on a volume named <code class="docutils literal notranslate"><span class="pre">sediment-portal-media</span></code>, mounted at <code class="docutils literal notranslate"><span class="pre">/app/media</span></code>, and its backups on <code class="docutils literal notranslate"><span class="pre">sediment-portal-backups</span></code>, mounted at <code class="docutils literal notranslate"><span class="pre">/var/lib/fairdm/backups</span></code>. You need a private bucket, <code class="docutils literal notranslate"><span class="pre">sediment-portal</span></code>, and an access key that can list, read and write it.</p>
-<p>The database stores each upload as its path within the file storage, such as <code class="docutils literal notranslate"><span class="pre">projects/images/survey.jpg</span></code>, so only the files move and the database doesn’t change.</p>
+<p>The database stores each upload as its path within the file storage, such as <code class="docutils literal notranslate"><span class="pre">projects/&lt;the</span> <span class="pre">project's</span> <span class="pre">UUID&gt;/survey.jpg</span></code>, so only the files move and the database doesn’t change.</p>
 <section id="copy-the-files">
 <h2>Copy the files<a class="headerlink" aria-label="Link to this heading: Copy the files" href="#copy-the-files" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
@@ -290,11 +290,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Switch to the bucket<a class="headerlink" aria-label="Link to this heading: Switch to the bucket" href="#switch-to-the-bucket" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>Add the bucket to the stack’s <code class="docutils literal notranslate"><span class="pre">.env</span></code>, with <code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code> for a provider other than AWS and <code class="docutils literal notranslate"><span class="pre">S3_REGION_NAME</span></code> if the provider asks for a region:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">.env</span><a class="headerlink" aria-label="Link to this code: .env" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>S3_BUCKET_NAME=sediment-portal
 S3_ACCESS_KEY_ID=&lt;access key&gt;
 S3_SECRET_ACCESS_KEY=&lt;secret key&gt;
 S3_ENDPOINT_URL=&lt;the provider's S3 address&gt;
 </pre></div>
+</div>
 </div>
 </li>
 <li><p>Remove the two volumes from the <code class="docutils literal notranslate"><span class="pre">django</span></code>, <code class="docutils literal notranslate"><span class="pre">worker</span></code> and <code class="docutils literal notranslate"><span class="pre">beat</span></code> services, and any rule in the proxy that served <code class="docutils literal notranslate"><span class="pre">/media/</span></code>. Start the containers again with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span> <span class="pre">-d</span></code>.</p></li>

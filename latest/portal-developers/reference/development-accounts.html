@@ -283,12 +283,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></p></td>
 <td><p>The demo application only</p></td>
-<td><p>Three at <code class="docutils literal notranslate"><span class="pre">example.com</span></code>: <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code></p></td>
-<td><p>Opening the overview pages as a visitor, as a team member and as an administrator</p></td>
+<td><p>Four at <code class="docutils literal notranslate"><span class="pre">example.com</span></code>: <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">regular.user2</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code></p></td>
+<td><p>Opening the overview pages as a team member, as a new team, as a staff member and as an administrator</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed_contributors</span></code></p></td>
 <td><p>The demo application only</p></td>
-<td><p>The same three, and the Data Curator account of <code class="docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code>, and the Data Curator account of <code class="docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></p></td>
 <td><p>Opening a record’s Contributors tab in every state it has, and stepping in on a record as a data curator</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code></p></td>
@@ -351,7 +351,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>An address that belongs to a person with a different name stops the command with a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>, and the command creates nothing.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">regular.user&#64;example.com</span></code> is also the account the seed commands sign in through. Whichever command runs first creates it, and the others leave it as it is.</p>
-<p>The accounts are declared in <code class="docutils literal notranslate"><span class="pre">fairdm.management.commands.create_dev_accounts</span></code> as <code class="docutils literal notranslate"><span class="pre">DEV_ACCOUNTS</span></code>, with the password in <code class="docutils literal notranslate"><span class="pre">DEV_ACCOUNT_PASSWORD</span></code> and the addresses in <code class="docutils literal notranslate"><span class="pre">DEV_ACCOUNT_EMAILS</span></code>.</p>
+<p>The accounts are declared in <code class="docutils literal notranslate"><span class="pre">fairdm.management.commands.create_dev_accounts</span></code> as <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.create_dev_accounts.html#fairdm.management.commands.create_dev_accounts.DEV_ACCOUNTS" title="fairdm.management.commands.create_dev_accounts.DEV_ACCOUNTS"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEV_ACCOUNTS</span></code></a>, with the password in <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.create_dev_accounts.html#fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_PASSWORD" title="fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_PASSWORD"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEV_ACCOUNT_PASSWORD</span></code></a> and the addresses in <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.management.commands.create_dev_accounts.html#fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_EMAILS" title="fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_EMAILS"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEV_ACCOUNT_EMAILS</span></code></a>.</p>
 </section>
 <section id="seed-overviews">
 <span id="seed_overviews"></span><h2>seed_overviews<a class="headerlink" aria-label="Link to this heading: seed_overviews" href="#seed-overviews" title="Link to this heading">¶</a></h2>
@@ -366,12 +366,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regular.user&#64;example.com</span></code></p></td>
-<td><p>None. It is on the team of no seeded record, so it sees what any visitor sees once signed in</p></td>
+<td><p>None beyond its team. Listed at the manage level on the showcase project</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">staff.user&#64;example.com</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regular.user2&#64;example.com</span></code></p></td>
+<td><p>None beyond its team. Listed at the manage level on an empty project and its one dataset, so a new team’s first visit can be judged</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">staff.user&#64;example.com</span></code></p></td>
 <td><p>A staff account. Listed at the manage level on the seeded projects and datasets that have a team</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">super.user&#64;example.com</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">super.user&#64;example.com</span></code></p></td>
 <td><p>A superuser</p></td>
 </tr>
 </tbody>
@@ -417,7 +420,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>seed_contributors<span class="w"> </span>--keep-records
 </pre></div>
 </div>
-<p>The command loads a project, datasets, a sample and a measurement that reach every state a record’s Contributors tab answers for. It signs them in through the three accounts of <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code>. It prints the address of each record’s tab.</p>
+<p>The command loads a project, datasets, a sample and a measurement that reach every state a record’s Contributors tab answers for. It signs them in through <code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code>. It prints the address of each record’s tab.</p>
 <p>One dataset is private, belongs to no project, and has no manager who can sign in. The person managing it has no account. The command creates <code class="docutils literal notranslate"><span class="pre">data.curator&#64;example.com</span></code> when it is missing, with the Data Curator role and the password <code class="docutils literal notranslate"><span class="pre">password</span></code>, and does not list it on the dataset. It creates only that account of the five in <code class="docutils literal notranslate"><span class="pre">create_dev_accounts</span></code>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -435,7 +438,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="environment-rule">
 <h2>Environment rule<a class="headerlink" aria-label="Link to this heading: Environment rule" href="#environment-rule" title="Link to this heading">¶</a></h2>
-<p>Every command above runs only in an environment for which FairDM ships a non-production override. The set is <code class="docutils literal notranslate"><span class="pre">fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS</span></code>, which holds <code class="docutils literal notranslate"><span class="pre">development</span></code>. The environment is the value of the <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> setting, and it defaults to <code class="docutils literal notranslate"><span class="pre">production</span></code>. <a class="reference internal" href="configuration.html#the-resolved-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> resolves it</span></a> before any layer applies.</p>
+<p>Every command above runs only in an environment for which FairDM ships a non-production override. The set is <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.conf.environment.html#fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS" title="fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS"><code class="xref py py-data docutils literal notranslate"><span class="pre">fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS</span></code></a>, which holds <code class="docutils literal notranslate"><span class="pre">development</span></code>. The environment is the value of the <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> setting, and it defaults to <code class="docutils literal notranslate"><span class="pre">production</span></code>. <a class="reference internal" href="configuration.html#the-resolved-environment"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> resolves it</span></a> before any layer applies.</p>
 <p>On any other environment, including a misspelled one and the empty string, the command raises a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code> and creates nothing.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>The password is published</p>
@@ -447,7 +450,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> is a deployment check, tagged <code class="docutils literal notranslate"><span class="pre">deploy</span></code> and <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>. It runs when the environment is not in <code class="docutils literal notranslate"><span class="pre">NON_PRODUCTION_ENVIRONMENTS</span></code>. It reports an error that names every address it finds among:</p>
 <ul class="simple">
 <li><p>the five addresses of <code class="docutils literal notranslate"><span class="pre">create_dev_accounts</span></code></p></li>
-<li><p>the three addresses of <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">regular.user</span></code>, <code class="docutils literal notranslate"><span class="pre">staff.user</span></code> and <code class="docutils literal notranslate"><span class="pre">super.user</span></code> of <code class="docutils literal notranslate"><span class="pre">seed_overviews</span></code></p></li>
 <li><p>the five addresses of <code class="docutils literal notranslate"><span class="pre">seed_profiles</span></code></p></li>
 </ul>
 <p>It guards against a database copied down from production, a dump restored the wrong way round, and an environment variable changed under a database that already holds these accounts. A portal outside development that holds one of the addresses refuses to start:</p>

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/recent-activity.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="fairdm.contrib.activity draws the Recent activity panel of a project or dataset page and each record’s full list of activity, from the records’ own dates and the actions it records for edits, publi..." />
-<meta name="description" content="fairdm.contrib.activity draws the Recent activity panel of a project or dataset page and each record’s full list of activity, from the records’ own dates and the actions it records for edits, publi..." />
+<meta property="og:description" content="Every project and dataset page shows what has happened to it lately, drawn from the records’ own dates and a few recorded actions. fairdm.contrib.activity draws the Recent activity panel of a proje..." />
+<meta name="description" content="Every project and dataset page shows what has happened to it lately, drawn from the records’ own dates and a few recorded actions. fairdm.contrib.activity draws the Recent activity panel of a proje..." />
 
     <title>Recent activity &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,143 +401,320 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#what-is-recorded">What is recorded</a></li>
-<li><a class="daisy-toc-link reference internal" href="#gathering-the-lines">Gathering the lines</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-full-list">The full list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-is-recorded">What is recorded</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#edited"><code class="docutils literal notranslate"><span class="pre">EDITED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#published"><code class="docutils literal notranslate"><span class="pre">PUBLISHED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#joined"><code class="docutils literal notranslate"><span class="pre">JOINED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record"><code class="xref py py-func docutils literal notranslate"><span class="pre">record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#unreported-fields"><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#gathering-the-lines">Gathering the lines</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#activitylines"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLines</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#line"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#day"><code class="xref py py-class docutils literal notranslate"><span class="pre">Day</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#row"><code class="xref py py-class docutils literal notranslate"><span class="pre">Row</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#group-days"><code class="xref py py-func docutils literal notranslate"><span class="pre">group_days()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#panel-lines"><code class="docutils literal notranslate"><span class="pre">PANEL_LINES</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#the-full-list">The full list</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#activitylist"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityList</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#projectactivity-and-datasetactivity"><code class="docutils literal notranslate"><span class="pre">ProjectActivity</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetActivity</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="recent-activity">
 <h1>Recent activity<a class="headerlink" aria-label="Link to this heading: Recent activity" href="#recent-activity" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity</span></code> draws the Recent activity panel of a project or dataset page and each record’s full list of activity, from the records’ own dates and the actions it records for edits, publishing and contributors joining.</p>
-<p>The panel’s component is <a class="reference internal" href="components.html#c-overview-activity"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.activity</span></code></span></a> and its block is <code class="docutils literal notranslate"><span class="pre">overview.activity</span></code> on <a class="reference internal" href="overview-page-blocks.html"><span class="std std-doc">Overview page blocks</span></a>.</p>
+<p>Every project and dataset page shows what has happened to it lately, drawn from the records’ own dates and a few recorded actions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity</span></code> draws the Recent activity panel of a project or dataset page and each record’s full list of activity, from the records’ own dates and the actions it records for edits, publishing and contributors joining. The panel’s component is <a class="reference internal" href="components.html#c-overview-activity"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-overview.activity</span></code></span></a> and its block is <code class="docutils literal notranslate"><span class="pre">overview.activity</span></code> on <a class="reference internal" href="overview-page-blocks.html"><span class="std std-doc">Overview page blocks</span></a>.</p>
 <section id="what-is-recorded">
 <h2>What is recorded<a class="headerlink" aria-label="Link to this heading: What is recorded" href="#what-is-recorded" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.receivers</span></code> records three kinds of event as django-activity-stream actions, each with <code class="docutils literal notranslate"><span class="pre">public=False</span></code>:</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Verb</p></th>
-<th class="head"><p>Constant</p></th>
-<th class="head"><p>Recorded when</p></th>
-<th class="head"><p>Actor</p></th>
-<th class="head"><p>Target</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edited</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">EDITED</span></code></p></td>
-<td><p>A project or dataset is saved with a field changed other than <code class="docutils literal notranslate"><span class="pre">modified</span></code>, <code class="docutils literal notranslate"><span class="pre">visibility</span></code> and <code class="docutils literal notranslate"><span class="pre">published</span></code>, or one of its descriptions, dates or identifiers is saved or deleted on its own</p></td>
-<td><p>The project or dataset</p></td>
-<td><p>None</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">published</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PUBLISHED</span></code></p></td>
-<td><p>A dataset is created published, or its <code class="docutils literal notranslate"><span class="pre">published</span></code> flag is set</p></td>
-<td><p>The dataset</p></td>
-<td><p>None</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joined</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">JOINED</span></code></p></td>
-<td><p>A contributor is credited on a project or dataset</p></td>
-<td><p>The contributor</p></td>
-<td><p>The project or dataset</p></td>
-</tr>
-</tbody>
-</table>
+<p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.receivers</span></code> records three kinds of event as django-activity-stream actions, each with <code class="docutils literal notranslate"><span class="pre">public=False</span></code>. Additions are not recorded. A project or dataset created, and the samples and measurements added to a dataset, are worked out from each record’s own <code class="docutils literal notranslate"><span class="pre">added</span></code> time when the page is drawn.</p>
+<section id="edited">
+<h3><code class="docutils literal notranslate"><span class="pre">EDITED</span></code><a class="headerlink" aria-label="Link to this heading: EDITED" href="#edited" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">EDITED</span> <span class="pre">=</span> <span class="pre">&quot;edited&quot;</span></code></p></li>
+<li><p><strong>What it does</strong>: Marks an action recorded when a project or dataset is saved with a field changed other than <code class="docutils literal notranslate"><span class="pre">modified</span></code>, <code class="docutils literal notranslate"><span class="pre">visibility</span></code> and <code class="docutils literal notranslate"><span class="pre">published</span></code>, or when one of its descriptions, dates or identifiers is saved or deleted on its own. The actor is the project or dataset and there is no target.</p></li>
+</ul>
+</section>
+<section id="published">
+<h3><code class="docutils literal notranslate"><span class="pre">PUBLISHED</span></code><a class="headerlink" aria-label="Link to this heading: PUBLISHED" href="#published" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">PUBLISHED</span> <span class="pre">=</span> <span class="pre">&quot;published&quot;</span></code></p></li>
+<li><p><strong>What it does</strong>: Marks an action recorded when a dataset is created published or its <code class="docutils literal notranslate"><span class="pre">published</span></code> flag is set. The actor is the dataset and there is no target.</p></li>
+</ul>
+</section>
+<section id="joined">
+<h3><code class="docutils literal notranslate"><span class="pre">JOINED</span></code><a class="headerlink" aria-label="Link to this heading: JOINED" href="#joined" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">JOINED</span> <span class="pre">=</span> <span class="pre">&quot;joined&quot;</span></code></p></li>
+<li><p><strong>What it does</strong>: Marks an action recorded when a contributor is credited on a project or dataset. The actor is the contributor and the target is the project or dataset.</p></li>
+</ul>
+</section>
+<section id="record">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.receivers.html#fairdm.contrib.activity.receivers.record" title="fairdm.contrib.activity.receivers.record"><code class="xref py py-func docutils literal notranslate"><span class="pre">record()</span></code></a><a class="headerlink" aria-label="Link to this heading: record()" href="#record" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record(actor,</span> <span class="pre">verb,</span> <span class="pre">target=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">target</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Sends one action inside a savepoint. A failure is logged and never reaches the save that caused it.</p></li>
+<li><p><strong>Accepts</strong>: The object the action is about, one of <code class="docutils literal notranslate"><span class="pre">EDITED</span></code>, <code class="docutils literal notranslate"><span class="pre">PUBLISHED</span></code> or <code class="docutils literal notranslate"><span class="pre">JOINED</span></code>, and the object the action was done to.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">record_an_edit</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.receivers</span><span class="w"> </span><span class="kn">import</span> <span class="n">EDITED</span><span class="p">,</span> <span class="n">record</span>
+
+    <span class="n">record</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">EDITED</span><span class="p">)</span>
+
+
+</pre></div>
 </div>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.receivers.html#fairdm.contrib.activity.receivers.record" title="fairdm.contrib.activity.receivers.record"><code class="xref py py-func docutils literal notranslate"><span class="pre">record()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(actor,</span> <span class="pre">verb,</span> <span class="pre">target=None)</span></code> sends one action inside a savepoint. A failure is logged and never reaches the save that caused it. <code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code> is the set of fields whose change is not an edit.</p>
-<p>Additions are not recorded. A project or dataset created, and the samples and measurements added to a dataset, are worked out from each record’s own <code class="docutils literal notranslate"><span class="pre">added</span></code> time when the page is drawn.</p>
+</div>
+</section>
+<section id="unreported-fields">
+<span id="unreported_fields"></span><h3><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code><a class="headerlink" aria-label="Link to this heading: UNREPORTED_FIELDS" href="#unreported-fields" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span> <span class="pre">=</span> <span class="pre">frozenset({&quot;modified&quot;,</span> <span class="pre">&quot;visibility&quot;,</span> <span class="pre">&quot;published&quot;})</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds the fields whose change is not an edit.</p></li>
+</ul>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Leave <code class="docutils literal notranslate"><span class="pre">actstream.urls</span></code> out of a portal’s URLs</p>
 <p>Some of django-activity-stream’s views show actions that are not public, to anyone.</p>
 </div>
 </section>
+</section>
 <section id="gathering-the-lines">
 <h2>Gathering the lines<a class="headerlink" aria-label="Link to this heading: Gathering the lines" href="#gathering-the-lines" title="Link to this heading">¶</a></h2>
-<p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.lines</span></code>:</p>
+<p>Everything in this section is in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.lines</span></code>. Samples and measurements count only when the viewer may see them, by their managers’ <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code>, as the page’s own figures do. A measurement counts in the dataset it belongs to.</p>
+<section id="activitylines">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.ActivityLines" title="fairdm.contrib.activity.lines.ActivityLines"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLines</span></code></a><a class="headerlink" aria-label="Link to this heading: ActivityLines" href="#activitylines" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ActivityLines(record,</span> <span class="pre">user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Holds the lines of a project or dataset for one viewer, newest first. A project covers itself and the datasets the viewer may see, a dataset itself. It is sliced and never indexed, and <code class="docutils literal notranslate"><span class="pre">len()</span></code> counts its lines in the database, so a <code class="docutils literal notranslate"><span class="pre">Paginator</span></code> can page it.</p></li>
+<li><p><strong>Accepts</strong>: The project or dataset, and the viewer, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a visitor.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gather_the_lines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActivityLines</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">ActivityLines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span>
+    <span class="n">newest</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">newest</span><span class="p">,</span> <span class="n">total</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="line">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Line" title="fairdm.contrib.activity.lines.Line"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a><a class="headerlink" aria-label="Link to this heading: Line" href="#line" title="Link to this heading">¶</a></h3>
+<p>A dataclass that holds one line.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
 <th class="head"><p>Type</p></th>
-<th class="head"><p>What it is</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.ActivityLines" title="fairdm.contrib.activity.lines.ActivityLines"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLines</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">user)</span></code></p></td>
-<td><p>class</p></td>
-<td><p>The lines of a project or dataset for one viewer, newest first. A project covers itself and the datasets the viewer may see, a dataset itself. It is sliced and never indexed, and <code class="docutils literal notranslate"><span class="pre">len()</span></code> counts its lines in the database, so a <code class="docutils literal notranslate"><span class="pre">Paginator</span></code> can page it</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timestamp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datetime</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The newest event the line covers.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Line" title="fairdm.contrib.activity.lines.Line"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a></p></td>
-<td><p>dataclass</p></td>
-<td><p>One line: <code class="docutils literal notranslate"><span class="pre">timestamp</span></code>, <code class="docutils literal notranslate"><span class="pre">day</span></code> (the portal’s day), <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>), <code class="docutils literal notranslate"><span class="pre">html</span></code> (the sentence, escaped and linked) and <code class="docutils literal notranslate"><span class="pre">count</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">day</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">date</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The portal’s day the line falls on.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Day" title="fairdm.contrib.activity.lines.Day"><code class="xref py py-class docutils literal notranslate"><span class="pre">Day</span></code></a></p></td>
-<td><p>dataclass</p></td>
-<td><p>One day’s lines: <code class="docutils literal notranslate"><span class="pre">day</span></code> and <code class="docutils literal notranslate"><span class="pre">lines</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p>string</p></td>
+<td><p>Required</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Row" title="fairdm.contrib.activity.lines.Row"><code class="xref py py-class docutils literal notranslate"><span class="pre">Row</span></code></a></p></td>
-<td><p>dataclass</p></td>
-<td><p>What one source found before the records it names are fetched: <code class="docutils literal notranslate"><span class="pre">timestamp</span></code>, <code class="docutils literal notranslate"><span class="pre">day</span></code>, <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">record_id</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code> and <code class="docutils literal notranslate"><span class="pre">contributor_id</span></code>. Used inside <code class="docutils literal notranslate"><span class="pre">ActivityLines</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html</span></code></p></td>
+<td><p>safe string</p></td>
+<td><p>Required</p></td>
+<td><p>The sentence, escaped and linked.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.group_days" title="fairdm.contrib.activity.lines.group_days"><code class="xref py py-func docutils literal notranslate"><span class="pre">group_days()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(lines)</span></code></p></td>
-<td><p>function</p></td>
-<td><p>The lines in order, grouped into <code class="docutils literal notranslate"><span class="pre">Day</span></code> items</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.recent_activity" title="fairdm.contrib.activity.lines.recent_activity"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">request)</span></code></p></td>
-<td><p>function</p></td>
-<td><p>The panel’s context: <code class="docutils literal notranslate"><span class="pre">days</span></code>, the newest lines grouped by day, and <code class="docutils literal notranslate"><span class="pre">more_url</span></code>, the full list’s address when there are more and an empty string otherwise</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PANEL_LINES</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">count</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>How many lines the panel shows, <code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>How many records the line adds up.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Samples and measurements count only when the viewer may see them, by their managers’ <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code>, as the page’s own figures do. A measurement counts in the dataset it belongs to.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">recent_activity</span>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_the_newest_line</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActivityLines</span>
 
-<span class="n">panel</span> <span class="o">=</span> <span class="n">recent_activity</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
-<span class="n">panel</span><span class="p">[</span><span class="s2">"more_url"</span><span class="p">]</span>
-<span class="c1"># "/datasets/&lt;uuid&gt;/activity/"</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">ActivityLines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">)[:</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">line</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">count</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">html</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
+<section id="day">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Day" title="fairdm.contrib.activity.lines.Day"><code class="xref py py-class docutils literal notranslate"><span class="pre">Day</span></code></a><a class="headerlink" aria-label="Link to this heading: Day" href="#day" title="Link to this heading">¶</a></h3>
+<p>A dataclass that holds one day’s lines.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">day</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">date</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The portal’s day.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lines</span></code></p></td>
+<td><p>tuple of <code class="docutils literal notranslate"><span class="pre">Line</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The day’s lines.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">group_the_newest_lines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">PANEL_LINES</span><span class="p">,</span> <span class="n">ActivityLines</span><span class="p">,</span> <span class="n">group_days</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">ActivityLines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">)[:</span><span class="n">PANEL_LINES</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">group_days</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="row">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Row" title="fairdm.contrib.activity.lines.Row"><code class="xref py py-class docutils literal notranslate"><span class="pre">Row</span></code></a><a class="headerlink" aria-label="Link to this heading: Row" href="#row" title="Link to this heading">¶</a></h3>
+<p>A dataclass that holds what one source found before the records it names are fetched. <code class="docutils literal notranslate"><span class="pre">ActivityLines</span></code> uses it inside and a portal never builds one.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timestamp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datetime</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The newest event the row covers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">day</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">date</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The portal’s day.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source</span></code></p></td>
+<td><p>string</p></td>
+<td><p>Required</p></td>
+<td><p>Which source found it: <code class="docutils literal notranslate"><span class="pre">samples</span></code>, <code class="docutils literal notranslate"><span class="pre">measurements</span></code>, <code class="docutils literal notranslate"><span class="pre">datasets</span></code>, <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">edited</span></code>, <code class="docutils literal notranslate"><span class="pre">published</span></code> or <code class="docutils literal notranslate"><span class="pre">joined</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>string</p></td>
+<td><p>Required</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">project</span></code> or <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, the record the row is about.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">record_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>The key of that record.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>How many records the row adds up.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contributor_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The key of the contributor, for <code class="docutils literal notranslate"><span class="pre">joined</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="group-days">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.group_days" title="fairdm.contrib.activity.lines.group_days"><code class="xref py py-func docutils literal notranslate"><span class="pre">group_days()</span></code></a><a class="headerlink" aria-label="Link to this heading: group_days()" href="#group-days" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">group_days(lines)</span></code></p></li>
+<li><p><strong>What it does</strong>: Groups the lines, which stay in order, into <code class="docutils literal notranslate"><span class="pre">Day</span></code> items.</p></li>
+<li><p><strong>Accepts</strong>: A sequence of <code class="docutils literal notranslate"><span class="pre">Line</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A list of <code class="docutils literal notranslate"><span class="pre">Day</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">group_the_newest_lines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">PANEL_LINES</span><span class="p">,</span> <span class="n">ActivityLines</span><span class="p">,</span> <span class="n">group_days</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">ActivityLines</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">user</span><span class="p">)[:</span><span class="n">PANEL_LINES</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">group_days</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id1">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.recent_activity" title="fairdm.contrib.activity.lines.recent_activity"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a><a class="headerlink" aria-label="Link to this heading: recent_activity()" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">recent_activity(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds the panel’s context.</p></li>
+<li><p><strong>Accepts</strong>: The project or dataset, and the request.</p></li>
+<li><p><strong>Returns</strong>: A dictionary with <code class="docutils literal notranslate"><span class="pre">days</span></code>, the newest lines grouped by day, and <code class="docutils literal notranslate"><span class="pre">more_url</span></code>, the full list’s address when there are more lines and an empty string otherwise.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fill_the_panel</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">recent_activity</span>
+
+    <span class="n">panel</span> <span class="o">=</span> <span class="n">recent_activity</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">panel</span><span class="p">[</span><span class="s2">"days"</span><span class="p">],</span> <span class="n">panel</span><span class="p">[</span><span class="s2">"more_url"</span><span class="p">]</span>
+    <span class="c1"># more_url is "/datasets/&lt;uuid&gt;/activity/" when there are more lines</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="panel-lines">
+<span id="panel_lines"></span><h3><code class="docutils literal notranslate"><span class="pre">PANEL_LINES</span></code><a class="headerlink" aria-label="Link to this heading: PANEL_LINES" href="#panel-lines" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">PANEL_LINES</span> <span class="pre">=</span> <span class="pre">8</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets how many lines the panel shows.</p></li>
+</ul>
+</section>
 </section>
 <section id="the-full-list">
 <h2>The full list<a class="headerlink" aria-label="Link to this heading: The full list" href="#the-full-list" title="Link to this heading">¶</a></h2>
-<p>In <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.plugins</span></code>. Each plugin is registered with <code class="docutils literal notranslate"><span class="pre">menu=False</span></code>, so it adds no tab:</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Class</p></th>
-<th class="head"><p>Registered on</p></th>
-<th class="head"><p>Address</p></th>
-<th class="head"><p>URL name</p></th>
-<th class="head"><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.plugins.html#fairdm.contrib.activity.plugins.ActivityList" title="fairdm.contrib.activity.plugins.ActivityList"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityList</span></code></a></p></td>
-<td><p>Base class</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectActivity</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Project</span></code></p></td>
-<td><p>the project’s address followed by <code class="docutils literal notranslate"><span class="pre">activity/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">project:activity</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">project_is_visible</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DatasetActivity</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></p></td>
-<td><p>the dataset’s address followed by <code class="docutils literal notranslate"><span class="pre">activity/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dataset:activity</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dataset_is_visible</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>Everything in this section is in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.plugins</span></code>. Each plugin is registered with <code class="docutils literal notranslate"><span class="pre">menu=False</span></code>, so it adds no tab.</p>
+<section id="activitylist">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.plugins.html#fairdm.contrib.activity.plugins.ActivityList" title="fairdm.contrib.activity.plugins.ActivityList"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityList</span></code></a><a class="headerlink" aria-label="Link to this heading: ActivityList" href="#activitylist" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Is the base class of the two below. It lists lines through the <code class="docutils literal notranslate"><span class="pre">ActivityLines</span></code> of the record and the viewer, answers 404 for a page number that does not exist, and applies the record page’s own check, so a private record answers 404 wherever its page does. Its context holds <code class="docutils literal notranslate"><span class="pre">page_obj</span></code> and <code class="docutils literal notranslate"><span class="pre">days</span></code>.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -550,17 +727,47 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paginate_by</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">25</span></code></p></td>
-<td><p>Lines to a page</p></td>
+<td><p>Lines to a page.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">template_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;activity/activity_list.html&quot;</span></code></p></td>
-<td><p>The page</p></td>
+<td><p>The page.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ActivityList</span></code> lists lines through the <code class="docutils literal notranslate"><span class="pre">ActivityLines</span></code> of the record and the viewer, answers 404 for a page number that does not exist, and applies the record page’s own check, so a private record answers 404 wherever its page does. Its context holds <code class="docutils literal notranslate"><span class="pre">page_obj</span></code> and <code class="docutils literal notranslate"><span class="pre">days</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">a_longer_page</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.activity.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActivityList</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">LongerActivityList</span><span class="p">(</span><span class="n">ActivityList</span><span class="p">):</span>
+        <span class="n">paginate_by</span> <span class="o">=</span> <span class="mi">50</span>
+
+    <span class="k">return</span> <span class="n">LongerActivityList</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="projectactivity-and-datasetactivity">
+<h3><code class="docutils literal notranslate"><span class="pre">ProjectActivity</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetActivity</span></code><a class="headerlink" aria-label="Link to this heading: ProjectActivity and DatasetActivity" href="#projectactivity-and-datasetactivity" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Registers the list on <code class="docutils literal notranslate"><span class="pre">Project</span></code> and on <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>. The project’s list is at the project’s address followed by <code class="docutils literal notranslate"><span class="pre">activity/</span></code> under the URL name <code class="docutils literal notranslate"><span class="pre">project:activity</span></code>, checked by <code class="docutils literal notranslate"><span class="pre">project_is_visible</span></code>. The dataset’s is at the dataset’s address followed by <code class="docutils literal notranslate"><span class="pre">activity/</span></code> under <code class="docutils literal notranslate"><span class="pre">dataset:activity</span></code>, checked by <code class="docutils literal notranslate"><span class="pre">dataset_is_visible</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/recent_activity.py</span><a class="headerlink" aria-label="Link to this code: reference/recent_activity.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">find_the_full_list</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+    <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s2">"dataset:activity"</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="n">dataset</span><span class="o">.</span><span class="n">uuid</span><span class="p">})</span>
+    <span class="c1"># "/datasets/&lt;uuid&gt;/activity/"</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 </section>
 
@@ -584,9 +791,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#what-is-recorded">What is recorded</a></li>
-<li><a class="daisy-toc-link reference internal" href="#gathering-the-lines">Gathering the lines</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-full-list">The full list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-is-recorded">What is recorded</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#edited"><code class="docutils literal notranslate"><span class="pre">EDITED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#published"><code class="docutils literal notranslate"><span class="pre">PUBLISHED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#joined"><code class="docutils literal notranslate"><span class="pre">JOINED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#record"><code class="xref py py-func docutils literal notranslate"><span class="pre">record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#unreported-fields"><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#gathering-the-lines">Gathering the lines</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#activitylines"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLines</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#line"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#day"><code class="xref py py-class docutils literal notranslate"><span class="pre">Day</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#row"><code class="xref py py-class docutils literal notranslate"><span class="pre">Row</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#group-days"><code class="xref py py-func docutils literal notranslate"><span class="pre">group_days()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#panel-lines"><code class="docutils literal notranslate"><span class="pre">PANEL_LINES</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#the-full-list">The full list</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#activitylist"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityList</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#projectactivity-and-datasetactivity"><code class="docutils literal notranslate"><span class="pre">ProjectActivity</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetActivity</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

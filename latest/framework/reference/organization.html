@@ -402,14 +402,58 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#place">Place</a></li>
-<li><a class="daisy-toc-link reference internal" href="#hierarchy">Hierarchy</a></li>
-<li><a class="daisy-toc-link reference internal" href="#members-and-owner">Members and owner</a></li>
-<li><a class="daisy-toc-link reference internal" href="#management-of-an-organization">Management of an organization</a></li>
-<li><a class="daisy-toc-link reference internal" href="#domains">Domains</a></li>
-<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a></li>
-<li><a class="daisy-toc-link reference internal" href="#validation-and-creation">Validation and creation</a></li>
-<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a></li>
+<li><a class="daisy-toc-link reference internal" href="#place">Place</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#lat"><code class="docutils literal notranslate"><span class="pre">lat</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#lon"><code class="docutils literal notranslate"><span class="pre">lon</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-location-display"><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#summary"><code class="docutils literal notranslate"><span class="pre">summary</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#as-geojson"><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#icon"><code class="docutils literal notranslate"><span class="pre">icon()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#hierarchy">Hierarchy</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-descendant-ids"><code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-hierarchy"><code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#members-and-owner">Members and owner</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-memberships"><code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-current-memberships"><code class="docutils literal notranslate"><span class="pre">get_current_memberships()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-member"><code class="docutils literal notranslate"><span class="pre">has_member()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-managed-by"><code class="docutils literal notranslate"><span class="pre">is_managed_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#owner"><code class="docutils literal notranslate"><span class="pre">owner()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#transfer-ownership"><code class="docutils literal notranslate"><span class="pre">transfer_ownership()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#management-of-an-organization">Management of an organization</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#is-editable-by"><code class="docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#domains">Domains</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">domains()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-email-at"><code class="docutils literal notranslate"><span class="pre">has_email_at()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-public-projects"><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-datasets"><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-associated-records"><code class="docutils literal notranslate"><span class="pre">get_associated_records()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#validation-and-creation">Validation and creation</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-identifier"><code class="docutils literal notranslate"><span class="pre">update_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#from-ror"><code class="docutils literal notranslate"><span class="pre">from_ror()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-initials"><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-record-completeness"><code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#inside"><code class="docutils literal notranslate"><span class="pre">inside()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#within-distance"><code class="docutils literal notranslate"><span class="pre">within_distance()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#nearest"><code class="docutils literal notranslate"><span class="pre">nearest()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
@@ -417,12 +461,21 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="organization">
 <h1>Organization<a class="headerlink" aria-label="Link to this heading: Organization" href="#organization" title="Link to this heading">¶</a></h1>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Organization" title="fairdm.contrib.contributors.models.Organization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Organization</span></code></a> is a contributor that stands for a group of people, such as a university, an institute or a funder. It can be credited like a person and can hold members, a parent and a place on a map.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">university</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read the summary and the owner of an organisation."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">uni</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"University of Potsdam"</span><span class="p">)</span>
-<span class="n">uni</span><span class="o">.</span><span class="n">summary</span>  <span class="c1"># "Education · Potsdam, Germany"</span>
-<span class="n">uni</span><span class="o">.</span><span class="n">owner</span><span class="p">()</span>  <span class="c1"># the person who manages it</span>
+    <span class="n">uni</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"University of Potsdam"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">uni</span><span class="o">.</span><span class="n">summary</span><span class="p">,</span>  <span class="c1"># "Education · Potsdam, Germany"</span>
+        <span class="n">uni</span><span class="o">.</span><span class="n">owner</span><span class="p">(),</span>  <span class="c1"># the person who manages it</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Organization</span></code> extends <a class="reference internal" href="contributor.html"><span class="std std-doc">Contributor</span></a>, so every member of that page applies and the sections below add to it. People belong to an organization through <a class="reference internal" href="affiliation.html"><span class="std std-doc">Affiliation</span></a>, and a person asks to manage one through <a class="reference internal" href="organization-request.html"><span class="std std-doc">OrganizationRequest</span></a>. The guide to <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">contributors and credit</span></a> teaches how organizations fit in.</p>
 <section id="fields">
@@ -515,134 +568,177 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> names the model “organization”, sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span></code> to <code class="docutils literal notranslate"><span class="pre">organizations</span></code> and adds a geography index on <code class="docutils literal notranslate"><span class="pre">location</span></code>. <code class="docutils literal notranslate"><span class="pre">is_organization</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code> is the ROR type and <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;ROR&quot;</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationType</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">by_type_and_parent</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Filter by type and read a parent."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationType</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">OrganizationType</span><span class="o">.</span><span class="n">EDUCATION</span><span class="p">)</span>
-<span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Faculty of Science"</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>  <span class="c1"># &lt;Organization: University of Potsdam&gt;</span>
+    <span class="n">education</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">OrganizationType</span><span class="o">.</span><span class="n">EDUCATION</span><span class="p">)</span>
+    <span class="n">faculty</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Faculty of Science"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">education</span><span class="p">,</span> <span class="n">faculty</span><span class="o">.</span><span class="n">parent</span>  <span class="c1"># &lt;Organization: University of Potsdam&gt;</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="place">
 <h2>Place<a class="headerlink" aria-label="Link to this heading: Place" href="#place" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lat</span></code></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The latitude of <code class="docutils literal notranslate"><span class="pre">location</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lon</span></code></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The longitude of <code class="docutils literal notranslate"><span class="pre">location</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The city and the country name joined by a comma, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when both are empty</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">summary</span></code></p></td>
-<td><p>Property, <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The type label and the place joined by <code class="docutils literal notranslate"><span class="pre">·</span></code>, an empty string when neither is known</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>A GeoJSON feature at <code class="docutils literal notranslate"><span class="pre">location</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">icon</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> as properties, or <code class="docutils literal notranslate"><span class="pre">None</span></code> without a location</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">icon()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;organization&quot;</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<p>The members below read where an organisation is.</p>
+<section id="lat">
+<h3><code class="docutils literal notranslate"><span class="pre">lat</span></code><a class="headerlink" aria-label="Link to this heading: lat" href="#lat" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">lat</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Gives the latitude of <code class="docutils literal notranslate"><span class="pre">location</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="lon">
+<h3><code class="docutils literal notranslate"><span class="pre">lon</span></code><a class="headerlink" aria-label="Link to this heading: lon" href="#lon" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">lon</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Gives the longitude of <code class="docutils literal notranslate"><span class="pre">location</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-location-display">
+<span id="get_location_display"></span><h3><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code><a class="headerlink" aria-label="Link to this heading: get_location_display()" href="#get-location-display" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></p></li>
+<li><p><strong>What it does</strong>: Joins the city and the country name with a comma.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when both are empty.</p></li>
+</ul>
+</section>
+<section id="summary">
+<h3><code class="docutils literal notranslate"><span class="pre">summary</span></code><a class="headerlink" aria-label="Link to this heading: summary" href="#summary" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">summary</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Joins the type label and the place with <code class="docutils literal notranslate"><span class="pre">·</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, empty when neither is known.</p></li>
+</ul>
+</section>
+<section id="as-geojson">
+<span id="as_geojson"></span><h3><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code><a class="headerlink" aria-label="Link to this heading: as_geojson()" href="#as-geojson" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></p></li>
+<li><p><strong>What it does</strong>: Builds a GeoJSON feature at <code class="docutils literal notranslate"><span class="pre">location</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">icon</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> as properties.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> without a location.</p></li>
+</ul>
+</section>
+<section id="icon">
+<h3><code class="docutils literal notranslate"><span class="pre">icon()</span></code><a class="headerlink" aria-label="Link to this heading: icon()" href="#icon" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">icon()</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;organization&quot;</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Write an organisation's place."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">uni</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"University of Potsdam"</span><span class="p">)</span>
-<span class="n">uni</span><span class="o">.</span><span class="n">get_location_display</span><span class="p">()</span>  <span class="c1"># "Potsdam, Germany"</span>
-<span class="n">uni</span><span class="o">.</span><span class="n">summary</span>  <span class="c1"># "Education · Potsdam, Germany"</span>
+    <span class="n">uni</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"University of Potsdam"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">uni</span><span class="o">.</span><span class="n">get_location_display</span><span class="p">(),</span>  <span class="c1"># "Potsdam, Germany"</span>
+        <span class="n">uni</span><span class="o">.</span><span class="n">summary</span><span class="p">,</span>  <span class="c1"># "Education · Potsdam, Germany"</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="hierarchy">
 <h2>Hierarchy<a class="headerlink" aria-label="Link to this heading: Hierarchy" href="#hierarchy" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">set</span></code> of <code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
-<td><p>The keys of every organization beneath this one at any depth. Empty for an organization that is not saved. A loop already stored ends when it comes back to one it has seen</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">parent</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">siblings</span></code> (the parent’s sub-organizations by name, this one included, empty without a parent) and <code class="docutils literal notranslate"><span class="pre">children</span></code> (the direct sub-organizations by name)</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<p>Two methods walk the tree of parents and sub-organisations.</p>
+<section id="get-descendant-ids">
+<span id="get_descendant_ids"></span><h3><code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code><a class="headerlink" aria-label="Link to this heading: get_descendant_ids()" href="#get-descendant-ids" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code></p></li>
+<li><p><strong>What it does</strong>: Collects the keys of every organization beneath this one at any depth. It is empty for an organization that is not saved. A loop already stored ends when it comes back to one it has seen.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">set</span></code> of <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-hierarchy">
+<span id="get_hierarchy"></span><h3><code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code><a class="headerlink" aria-label="Link to this heading: get_hierarchy()" href="#get-hierarchy" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code></p></li>
+<li><p><strong>What it does</strong>: Gathers <code class="docutils literal notranslate"><span class="pre">parent</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">siblings</span></code> (the parent’s sub-organizations by name, this one included, empty without a parent) and <code class="docutils literal notranslate"><span class="pre">children</span></code> (the direct sub-organizations by name).</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hierarchy</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read the parent and the descendants of a faculty."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">faculty</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Faculty of Science"</span><span class="p">)</span>
-<span class="n">faculty</span><span class="o">.</span><span class="n">get_hierarchy</span><span class="p">()[</span><span class="s2">"parent"</span><span class="p">]</span>  <span class="c1"># &lt;Organization: University of Potsdam&gt;</span>
-<span class="n">faculty</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">get_descendant_ids</span><span class="p">()</span>  <span class="c1"># {faculty.pk, ...}</span>
+    <span class="n">faculty</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Faculty of Science"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">faculty</span><span class="o">.</span><span class="n">get_hierarchy</span><span class="p">()[</span><span class="s2">"parent"</span><span class="p">],</span>  <span class="c1"># &lt;Organization: University of Potsdam&gt;</span>
+        <span class="n">faculty</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">get_descendant_ids</span><span class="p">(),</span>  <span class="c1"># {faculty.pk, ...}</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="members-and-owner">
 <h2>Members and owner<a class="headerlink" aria-label="Link to this heading: Members and owner" href="#members-and-owner" title="Link to this heading">¶</a></h2>
 <p>Every method reads affiliations. A member holds an affiliation of type member or above with no end date. The types are in <a class="reference internal" href="affiliation.html#membership-types"><span class="std std-ref">Affiliation</span></a>.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code></p></td>
-<td><p></p></td>
-<td><p>Queryset</p></td>
-<td><p>Every affiliation, with <code class="docutils literal notranslate"><span class="pre">person</span></code> loaded</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_current_memberships()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
-<td><p>The verified, current affiliations, the owner first, then administrators, then members, each group by name</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">has_member(user)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">user</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>Whether the user holds a verified, current affiliation. Always <code class="docutils literal notranslate"><span class="pre">False</span></code> for a visitor</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_managed_by(user)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">user</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>Whether the user holds a current affiliation of type admin or owner</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">owner()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The person with the current owner affiliation</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transfer_ownership(new_owner)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">new_owner</span></code>, a <code class="docutils literal notranslate"><span class="pre">Person</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Makes an existing member the owner and demotes every current owner to admin, in one transaction. Only affiliation rows change</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">transfer_ownership()</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> and changes nothing in these cases.</p>
+<section id="get-memberships">
+<span id="get_memberships"></span><h3><code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code><a class="headerlink" aria-label="Link to this heading: get_memberships()" href="#get-memberships" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists every affiliation, with <code class="docutils literal notranslate"><span class="pre">person</span></code> loaded.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-current-memberships">
+<span id="get_current_memberships"></span><h3><code class="docutils literal notranslate"><span class="pre">get_current_memberships()</span></code><a class="headerlink" aria-label="Link to this heading: get_current_memberships()" href="#get-current-memberships" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_current_memberships()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the verified, current affiliations, the owner first, then administrators, then members, each group by name.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code>.</p></li>
+</ul>
+</section>
+<section id="has-member">
+<span id="has_member"></span><h3><code class="docutils literal notranslate"><span class="pre">has_member()</span></code><a class="headerlink" aria-label="Link to this heading: has_member()" href="#has-member" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_member(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether the user holds a verified, current affiliation. It is always <code class="docutils literal notranslate"><span class="pre">False</span></code> for a visitor.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+</section>
+<section id="is-managed-by">
+<span id="is_managed_by"></span><h3><code class="docutils literal notranslate"><span class="pre">is_managed_by()</span></code><a class="headerlink" aria-label="Link to this heading: is_managed_by()" href="#is-managed-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_managed_by(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether the user holds a current affiliation of type admin or owner.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+</section>
+<section id="owner">
+<h3><code class="docutils literal notranslate"><span class="pre">owner()</span></code><a class="headerlink" aria-label="Link to this heading: owner()" href="#owner" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">owner()</span></code></p></li>
+<li><p><strong>What it does</strong>: Finds the person with the current owner affiliation.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="transfer-ownership">
+<span id="transfer_ownership"></span><h3><code class="docutils literal notranslate"><span class="pre">transfer_ownership()</span></code><a class="headerlink" aria-label="Link to this heading: transfer_ownership()" href="#transfer-ownership" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">transfer_ownership(new_owner)</span></code></p></li>
+<li><p><strong>What it does</strong>: Makes an existing member the owner and demotes every current owner to admin, in one transaction. Only affiliation rows change.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">new_owner</span></code>, a <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code>, changing nothing, in the cases below.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Case</p></th>
@@ -668,15 +764,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hand_over</span><span class="p">(</span><span class="n">gfz</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Make a member the owner of an organisation."""</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="n">gfz</span><span class="o">.</span><span class="n">is_managed_by</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>  <span class="c1"># False</span>
+    <span class="n">gfz</span><span class="o">.</span><span class="n">transfer_ownership</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">before</span><span class="p">,</span> <span class="n">gfz</span><span class="o">.</span><span class="n">owner</span><span class="p">()</span>  <span class="c1"># &lt;Person: Ada Lovelace&gt;</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">is_managed_by</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>  <span class="c1"># False</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">transfer_ownership</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">owner</span><span class="p">()</span>  <span class="c1"># &lt;Person: Ada Lovelace&gt;</span>
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="management-of-an-organization">
 <h2>Management of an organization<a class="headerlink" aria-label="Link to this heading: Management of an organization" href="#management-of-an-organization" title="Link to this heading">¶</a></h2>
@@ -687,106 +787,119 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>For anyone else it answers <code class="docutils literal notranslate"><span class="pre">True</span></code> only with a current <code class="docutils literal notranslate"><span class="pre">OWNER</span></code> affiliation to the organization.</p></li>
 </ul>
 <p>A stored django-guardian grant of the permission is never read. Setting <code class="docutils literal notranslate"><span class="pre">end_date</span></code> on an affiliation, changing its type away from <code class="docutils literal notranslate"><span class="pre">OWNER</span></code> or deactivating the account removes the right at the next check. FairDM’s default <code class="docutils literal notranslate"><span class="pre">AUTHENTICATION_BACKENDS</span></code> lists the backend.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">manage_permission</span><span class="p">(</span><span class="n">gfz</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ask the permission backend whether the owner may manage the organisation."""</span>
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">gfz</span><span class="o">.</span><span class="n">owner</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">owner</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="s2">"contributors.manage_organization"</span><span class="p">,</span> <span class="n">gfz</span><span class="p">)</span>  <span class="c1"># True</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">owner</span> <span class="o">=</span> <span class="n">gfz</span><span class="o">.</span><span class="n">owner</span><span class="p">()</span>
-<span class="n">owner</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="s2">"contributors.manage_organization"</span><span class="p">,</span> <span class="n">gfz</span><span class="p">)</span>  <span class="c1"># True</span>
+
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code> is a different question: may the user open the profile editing page. It is true for an active user who keeps the record, an owner or an administrator with a current affiliation, and for an active community manager. A superuser, the holder of any other <a class="reference internal" href="portal-roles.html"><span class="std std-doc">portal role</span></a> and an ordinary member get no right from that alone.</p>
+</div>
+<p>The profile editing page asks a different question.</p>
+<section id="is-editable-by">
+<span id="is_editable_by"></span><h3><code class="docutils literal notranslate"><span class="pre">is_editable_by()</span></code><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether the user may open the profile editing page. It is true for an active user who keeps the record, an owner or an administrator with a current affiliation, and for an active community manager. A superuser, the holder of any other <a class="reference internal" href="portal-roles.html"><span class="std std-doc">portal role</span></a> and an ordinary member get no right from that alone.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+</section>
 </section>
 <section id="domains">
 <h2>Domains<a class="headerlink" aria-label="Link to this heading: Domains" href="#domains" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">domains()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
-<td><p>The internet domains whose email addresses belong to the organization, in lower case, from ROR’s stored record. With a ROR identifier and no stored record it asks ROR once and keeps the record. When ROR cannot be asked it returns an empty list and stores nothing. An organization with no ROR identifier takes its parent’s domains, and one whose ROR record lists none has none</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">has_email_at(address,</span> <span class="pre">domains=None)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">address</span></code>, and <code class="docutils literal notranslate"><span class="pre">domains</span></code> when the caller has read them</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
-<td><p>Whether the whole host of the address is one of the domains or ends with a dot and one of them. Pass <code class="docutils literal notranslate"><span class="pre">domains</span></code> to read them once for a loop of addresses</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<p>Two members tell which email addresses belong to an organisation.</p>
+<section id="id1">
+<span id="domains-1"></span><h3><code class="docutils literal notranslate"><span class="pre">domains()</span></code><a class="headerlink" aria-label="Link to this heading: domains()" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">domains()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the internet domains whose email addresses belong to the organization, in lower case, from ROR’s stored record. With a ROR identifier and no stored record it asks ROR once and keeps the record. When ROR cannot be asked it returns an empty list and stores nothing. An organization with no ROR identifier takes its parent’s domains, and one whose ROR record lists none has none.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="has-email-at">
+<span id="has_email_at"></span><h3><code class="docutils literal notranslate"><span class="pre">has_email_at()</span></code><a class="headerlink" aria-label="Link to this heading: has_email_at()" href="#has-email-at" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_email_at(address,</span> <span class="pre">domains=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">domains</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, and the method reads them.</p></li>
+<li><p><strong>What it does</strong>: Answers whether the whole host of the address is one of the domains or ends with a dot and one of them. Pass <code class="docutils literal notranslate"><span class="pre">domains</span></code> to read them once for a loop of addresses.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">address</span></code>, and <code class="docutils literal notranslate"><span class="pre">domains</span></code> when the caller has read them.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id8" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">email_domains</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Match addresses against the domains of an organisation."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@gfz.de"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">])</span>  <span class="c1"># True</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@mail.gfz.de"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">])</span>  <span class="c1"># True</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@evil-gfz.de"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">])</span>  <span class="c1"># False</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@gfz.de.evil.net"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">])</span>  <span class="c1"># False</span>
+    <span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@gfz.de"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">]),</span>  <span class="c1"># True</span>
+        <span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@mail.gfz.de"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">]),</span>  <span class="c1"># True</span>
+        <span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@evil-gfz.de"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">]),</span>  <span class="c1"># False</span>
+        <span class="n">gfz</span><span class="o">.</span><span class="n">has_email_at</span><span class="p">(</span><span class="s2">"ada@gfz.de.evil.net"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"gfz.de"</span><span class="p">]),</span>  <span class="c1"># False</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="credited-records">
 <h2>Credited records<a class="headerlink" aria-label="Link to this heading: Credited records" href="#credited-records" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Organization</span></code> widens three lists of <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> with what it owns.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>What it returns beyond the contributor’s own</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></p></td>
-<td><p>The public projects the organization owns, none twice</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></p></td>
-<td><p>The public datasets in projects it owns, outside private projects, none twice</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_associated_records(base_model)</span></code></p></td>
-<td><p>The records of every dataset in a project it owns. Its members’ records are not included</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+<section id="get-public-projects">
+<span id="get_public_projects"></span><h3><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code><a class="headerlink" aria-label="Link to this heading: get_public_projects()" href="#get-public-projects" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the public projects the organization is credited on, and the public projects it owns, none twice.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-public-datasets">
+<span id="get_public_datasets"></span><h3><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code><a class="headerlink" aria-label="Link to this heading: get_public_datasets()" href="#get-public-datasets" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists the public datasets the organization is credited on, and those in projects it owns, outside private projects, none twice.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+</section>
+<section id="get-associated-records">
+<span id="get_associated_records"></span><h3><code class="docutils literal notranslate"><span class="pre">get_associated_records()</span></code><a class="headerlink" aria-label="Link to this heading: get_associated_records()" href="#get-associated-records" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_associated_records(base_model)</span></code></p></li>
+<li><p><strong>What it does</strong>: Lists what <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> lists, and the records of every dataset in a project the organization owns. Its members’ records are not included.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">base_model</span></code>, <code class="docutils literal notranslate"><span class="pre">Sample</span></code> or <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A queryset.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id9" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">public_projects</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""List the public projects an organisation is credited on or owns."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">get_public_projects</span><span class="p">()</span>  <span class="c1"># credited and owned, public only</span>
+    <span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">gfz</span><span class="o">.</span><span class="n">get_public_projects</span><span class="p">()</span>  <span class="c1"># credited and owned, public only</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="validation-and-creation">
 <h2>Validation and creation<a class="headerlink" aria-label="Link to this heading: Validation and creation" href="#validation-and-creation" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Member</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></td>
-<td><p>Refuses a parent that makes the organization part of itself or of one of its sub-organizations, a link <code class="docutils literal notranslate"><span class="pre">URLValidator</span></code> refuses and a ROR identifier that does not match <code class="docutils literal notranslate"><span class="pre">0xxxxxx00</span></code> after its <code class="docutils literal notranslate"><span class="pre">https://ror.org/</span></code> prefix</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">update_identifier()</span></code></p></td>
-<td><p>A hook that runs after creation. It creates the ROR identifier from <code class="docutils literal notranslate"><span class="pre">synced_data[&quot;id&quot;]</span></code> when there is one</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">from_ror(ror)</span></code></p></td>
-<td><p>A class method that creates or updates an organization from a ROR record, such as <code class="docutils literal notranslate"><span class="pre">https://ror.org/04aj4c181</span></code>. A new identifier queues its own sync</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></p></td>
-<td><p>The first word of the name when it is upper case and at most five letters, else the first two capital letters. “GFZ Helmholtz Centre” gives “GFZ” and “University of Potsdam” gives “UP”</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code></p></td>
-<td><p>A flag for each of <code class="docutils literal notranslate"><span class="pre">ror</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">location</span></code> (city and country), <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">clean()</span></code> raises these messages.</p>
+<p>The members below check an organisation and build one from ROR.</p>
+<section id="clean">
+<h3><code class="docutils literal notranslate"><span class="pre">clean()</span></code><a class="headerlink" aria-label="Link to this heading: clean()" href="#clean" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">clean()</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses a parent that makes the organization part of itself or of one of its sub-organizations, a link <code class="docutils literal notranslate"><span class="pre">URLValidator</span></code> refuses and a ROR identifier that does not match <code class="docutils literal notranslate"><span class="pre">0xxxxxx00</span></code> after its <code class="docutils literal notranslate"><span class="pre">https://ror.org/</span></code> prefix.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with the messages below.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -810,50 +923,98 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+</section>
+<section id="update-identifier">
+<span id="update_identifier"></span><h3><code class="docutils literal notranslate"><span class="pre">update_identifier()</span></code><a class="headerlink" aria-label="Link to this heading: update_identifier()" href="#update-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">update_identifier()</span></code></p></li>
+<li><p><strong>What it does</strong>: Runs as a hook after creation. It creates the ROR identifier from <code class="docutils literal notranslate"><span class="pre">synced_data[&quot;id&quot;]</span></code> when there is one.</p></li>
+</ul>
+</section>
+<section id="from-ror">
+<span id="from_ror"></span><h3><code class="docutils literal notranslate"><span class="pre">from_ror()</span></code><a class="headerlink" aria-label="Link to this heading: from_ror()" href="#from-ror" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">from_ror(ror)</span></code>, a class method.</p></li>
+<li><p><strong>What it does</strong>: Creates or updates an organization from a ROR record. A new identifier queues its own sync.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">ror</span></code>, a ROR address such as <code class="docutils literal notranslate"><span class="pre">https://ror.org/04aj4c181</span></code>.</p></li>
+<li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-initials">
+<span id="get_initials"></span><h3><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code><a class="headerlink" aria-label="Link to this heading: get_initials()" href="#get-initials" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></p></li>
+<li><p><strong>What it does</strong>: Takes the first word of the name when it is upper case and at most five letters, else the first two capital letters. “GFZ Helmholtz Centre” gives “GFZ” and “University of Potsdam” gives “UP”.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-record-completeness">
+<span id="get_record_completeness"></span><h3><code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code><a class="headerlink" aria-label="Link to this heading: get_record_completeness()" href="#get-record-completeness" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code></p></li>
+<li><p><strong>What it does</strong>: Flags which parts of the record are filled in: <code class="docutils literal notranslate"><span class="pre">ror</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">location</span></code> (city and country), <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code> with a flag for each.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id10" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initials_and_ror</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Read initials and fetch an organisation from ROR."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
-<span class="n">gfz</span><span class="o">.</span><span class="n">get_initials</span><span class="p">()</span>  <span class="c1"># "GFZ"</span>
-<span class="n">Organization</span><span class="o">.</span><span class="n">from_ror</span><span class="p">(</span><span class="s2">"https://ror.org/04aj4c181"</span><span class="p">)</span>  <span class="c1"># fetches the record from ROR</span>
+    <span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">gfz</span><span class="o">.</span><span class="n">get_initials</span><span class="p">(),</span>  <span class="c1"># "GFZ"</span>
+        <span class="n">Organization</span><span class="o">.</span><span class="n">from_ror</span><span class="p">(</span><span class="s2">"https://ror.org/04aj4c181"</span><span class="p">),</span>  <span class="c1"># fetches the record</span>
+    <span class="p">)</span>
+
+
 </pre></div>
 </div>
+</div>
+</section>
 </section>
 <section id="manager-and-queryset">
 <h2>Manager and queryset<a class="headerlink" aria-label="Link to this heading: Manager and queryset" href="#manager-and-queryset" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Organization.objects</span></code> is a polymorphic manager built from <code class="docutils literal notranslate"><span class="pre">OrganizationQuerySet</span></code>. The queryset adds the location lookups of <a class="reference internal" href="api/fairdm/fairdm.utils.location.managers.html#fairdm.utils.location.managers.LocatedQuerySet" title="fairdm.utils.location.managers.LocatedQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code></a>. Each returns a queryset, so it combines with any other filter.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inside(area)</span></code></p></td>
-<td><p>A GEOS polygon, or a <code class="docutils literal notranslate"><span class="pre">(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code> tuple in degrees</p></td>
-<td><p>Organizations whose location lies in the area. One with no location is never inside</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">within_distance(point,</span> <span class="pre">distance)</span></code></p></td>
-<td><p>A GEOS point and a <code class="docutils literal notranslate"><span class="pre">D</span></code> measure or a number of metres</p></td>
-<td><p>Organizations within the distance of the point, measured on the ground</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nearest(point)</span></code></p></td>
-<td><p>A GEOS point</p></td>
-<td><p>Organizations nearest first, each with <code class="docutils literal notranslate"><span class="pre">distance</span></code> as a <code class="docutils literal notranslate"><span class="pre">D</span></code> measure. One with no location comes last</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<p><code class="docutils literal notranslate"><span class="pre">Organization.objects</span></code> is a polymorphic manager built from <code class="docutils literal notranslate"><span class="pre">OrganizationQuerySet</span></code>. The queryset adds the location lookups of <a class="reference internal" href="api/fairdm/fairdm.utils.location.managers.html#fairdm.utils.location.managers.LocatedQuerySet" title="fairdm.utils.location.managers.LocatedQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code></a>, each returning a queryset that combines with any other filter. The lookups are taught in the guide to <a class="reference internal" href="../guides/locations.html"><span class="std std-doc">locations</span></a> and listed in <a class="reference internal" href="location.html"><span class="std std-doc">Location fields</span></a>.</p>
+<section id="inside">
+<h3><code class="docutils literal notranslate"><span class="pre">inside()</span></code><a class="headerlink" aria-label="Link to this heading: inside()" href="#inside" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">inside(area)</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps organizations whose location lies in the area. One with no location is never inside.</p></li>
+<li><p><strong>Accepts</strong>: A GEOS polygon, or a <code class="docutils literal notranslate"><span class="pre">(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code> tuple in degrees.</p></li>
+</ul>
+</section>
+<section id="within-distance">
+<span id="within_distance"></span><h3><code class="docutils literal notranslate"><span class="pre">within_distance()</span></code><a class="headerlink" aria-label="Link to this heading: within_distance()" href="#within-distance" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">within_distance(point,</span> <span class="pre">distance)</span></code></p></li>
+<li><p><strong>What it does</strong>: Keeps organizations within the distance of the point, measured on the ground.</p></li>
+<li><p><strong>Accepts</strong>: A GEOS point and a <code class="docutils literal notranslate"><span class="pre">D</span></code> measure or a number of metres.</p></li>
+</ul>
+</section>
+<section id="nearest">
+<h3><code class="docutils literal notranslate"><span class="pre">nearest()</span></code><a class="headerlink" aria-label="Link to this heading: nearest()" href="#nearest" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">nearest(point)</span></code></p></li>
+<li><p><strong>What it does</strong>: Orders organizations nearest first, each with <code class="docutils literal notranslate"><span class="pre">distance</span></code> as a <code class="docutils literal notranslate"><span class="pre">D</span></code> measure. One with no location comes last.</p></li>
+<li><p><strong>Accepts</strong>: A GEOS point.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id11" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">near_potsdam</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Find organisations by where they are."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
-<span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">53.0</span><span class="p">))</span>
-<span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.4</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span> <span class="mi">10_000</span><span class="p">)</span>
-<span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.4</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">distance</span><span class="o">.</span><span class="n">m</span>
+    <span class="n">inside</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">53.0</span><span class="p">))</span>
+    <span class="n">close</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.4</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span> <span class="mi">10_000</span><span class="p">)</span>
+    <span class="n">nearest</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.4</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">distance</span><span class="o">.</span><span class="n">m</span>
+    <span class="k">return</span> <span class="n">inside</span><span class="p">,</span> <span class="n">close</span><span class="p">,</span> <span class="n">nearest</span>
 </pre></div>
 </div>
-<p>The lookups are taught in the guide to <a class="reference internal" href="../guides/locations.html"><span class="std std-doc">locations</span></a> and listed in <a class="reference internal" href="location.html"><span class="std std-doc">Location fields</span></a>.</p>
+</div>
+</section>
 </section>
 </section>
 
@@ -878,14 +1039,58 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#place">Place</a></li>
-<li><a class="daisy-toc-link reference internal" href="#hierarchy">Hierarchy</a></li>
-<li><a class="daisy-toc-link reference internal" href="#members-and-owner">Members and owner</a></li>
-<li><a class="daisy-toc-link reference internal" href="#management-of-an-organization">Management of an organization</a></li>
-<li><a class="daisy-toc-link reference internal" href="#domains">Domains</a></li>
-<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a></li>
-<li><a class="daisy-toc-link reference internal" href="#validation-and-creation">Validation and creation</a></li>
-<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a></li>
+<li><a class="daisy-toc-link reference internal" href="#place">Place</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#lat"><code class="docutils literal notranslate"><span class="pre">lat</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#lon"><code class="docutils literal notranslate"><span class="pre">lon</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-location-display"><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#summary"><code class="docutils literal notranslate"><span class="pre">summary</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#as-geojson"><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#icon"><code class="docutils literal notranslate"><span class="pre">icon()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#hierarchy">Hierarchy</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-descendant-ids"><code class="docutils literal notranslate"><span class="pre">get_descendant_ids()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-hierarchy"><code class="docutils literal notranslate"><span class="pre">get_hierarchy()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#members-and-owner">Members and owner</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-memberships"><code class="docutils literal notranslate"><span class="pre">get_memberships()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-current-memberships"><code class="docutils literal notranslate"><span class="pre">get_current_memberships()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-member"><code class="docutils literal notranslate"><span class="pre">has_member()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-managed-by"><code class="docutils literal notranslate"><span class="pre">is_managed_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#owner"><code class="docutils literal notranslate"><span class="pre">owner()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#transfer-ownership"><code class="docutils literal notranslate"><span class="pre">transfer_ownership()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#management-of-an-organization">Management of an organization</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#is-editable-by"><code class="docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#domains">Domains</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">domains()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-email-at"><code class="docutils literal notranslate"><span class="pre">has_email_at()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#credited-records">Credited records</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#get-public-projects"><code class="docutils literal notranslate"><span class="pre">get_public_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-datasets"><code class="docutils literal notranslate"><span class="pre">get_public_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-associated-records"><code class="docutils literal notranslate"><span class="pre">get_associated_records()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#validation-and-creation">Validation and creation</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#clean"><code class="docutils literal notranslate"><span class="pre">clean()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-identifier"><code class="docutils literal notranslate"><span class="pre">update_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#from-ror"><code class="docutils literal notranslate"><span class="pre">from_ror()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-initials"><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-record-completeness"><code class="docutils literal notranslate"><span class="pre">get_record_completeness()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#manager-and-queryset">Manager and queryset</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#inside"><code class="docutils literal notranslate"><span class="pre">inside()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#within-distance"><code class="docutils literal notranslate"><span class="pre">within_distance()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#nearest"><code class="docutils literal notranslate"><span class="pre">nearest()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

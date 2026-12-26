@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/jsonld.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read. The entries below give what each kin..." />
-<meta name="description" content="The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read. The entries below give what each kin..." />
+<meta property="og:description" content="The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read. The jsonld format of the metadata fo..." />
+<meta name="description" content="The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read. The jsonld format of the metadata fo..." />
 
     <title>JSON-LD writer &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,8 +402,16 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-each-kind-gives">What each kind gives</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#jsonld">JsonLd</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#write"><code class="xref py py-func docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#project-data"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributor-data"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#people-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">people_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#address-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">address_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">overview_of()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#jsonld"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonLd</span></code></a></li>
 </ul>
 </nav>
           </details>
@@ -411,13 +419,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="json-ld-writer">
 <h1>JSON-LD writer<a class="headerlink" aria-label="Link to this heading: JSON-LD writer" href="#json-ld-writer" title="Link to this heading">¶</a></h1>
 <p>The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read.</p>
-<p>The entries below give what each kind carries, the functions that write it and the class to subclass to describe a kind differently.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">jsonld</span></code> format of the <a class="reference internal" href="../guides/the-rest-api.html"><span class="std std-doc">metadata format list</span></a> calls <a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.write" title="fairdm.contrib.formats.writers.jsonld.write"><code class="xref py py-func docutils literal notranslate"><span class="pre">write()</span></code></a>, and so does the head of every record page: the page’s <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> context entry is <a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.JsonLd" title="fairdm.contrib.formats.writers.jsonld.JsonLd"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonLd</span></code></a> output, so the script in the page and the downloaded file are the same description. The format is served as <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code> with the profile <code class="docutils literal notranslate"><span class="pre">https://schema.org/</span></code>. The <code class="docutils literal notranslate"><span class="pre">json</span></code> format, <code class="docutils literal notranslate"><span class="pre">application/json</span></code>, is registered beside it and is the API’s own serializer. The writer is in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.formats.writers.jsonld</span></code>, and <code class="docutils literal notranslate"><span class="pre">CONTEXT</span></code> there is <code class="docutils literal notranslate"><span class="pre">https://schema.org/</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers</span><span class="w"> </span><span class="kn">import</span> <span class="n">jsonld</span>
-
-<span class="n">text</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
-</pre></div>
-</div>
 <section id="what-each-kind-gives">
 <h2>What each kind gives<a class="headerlink" aria-label="Link to this heading: What each kind gives" href="#what-each-kind-gives" title="Link to this heading">¶</a></h2>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -456,38 +458,89 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.write" title="fairdm.contrib.formats.writers.jsonld.write"><code class="xref py py-func docutils literal notranslate"><span class="pre">write()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">request)</span></code></p></td>
-<td><p>The indented JSON text, the writer of the <code class="docutils literal notranslate"><span class="pre">jsonld</span></code> format</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.project_data" title="fairdm.contrib.formats.writers.jsonld.project_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_data()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(project,</span> <span class="pre">request)</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">ResearchProject</span></code> dictionary, which the project admin’s JSON export writes</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.contributor_data" title="fairdm.contrib.formats.writers.jsonld.contributor_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_data()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(contributor,</span> <span class="pre">request)</span></code></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> dictionary, with its context and the address of its page, and no email address</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.people_of" title="fairdm.contrib.formats.writers.jsonld.people_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">people_of()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(contributors)</span></code></p></td>
-<td><p>A <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> for each contributor, as <code class="docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code> gives it</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.address_of" title="fairdm.contrib.formats.writers.jsonld.address_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">address_of()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">request)</span></code></p></td>
-<td><p>The absolute address of a record’s page</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.html#fairdm.contrib.formats.writers.overview_of" title="fairdm.contrib.formats.writers.overview_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">overview_of()</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record,</span> <span class="pre">request)</span></code></p></td>
-<td><p>The overview plugin of a project, dataset, sample or measurement, set up for the request. The DataCite and JSON-LD writers read the record’s page through it</p></td>
-</tr>
-</tbody>
-</table>
+<p>Six functions write and gather the descriptions.</p>
+<section id="write">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.write" title="fairdm.contrib.formats.writers.jsonld.write"><code class="xref py py-func docutils literal notranslate"><span class="pre">write()</span></code></a><a class="headerlink" aria-label="Link to this heading: write()" href="#write" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">write(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Is the writer of the <code class="docutils literal notranslate"><span class="pre">jsonld</span></code> format.</p></li>
+<li><p><strong>Returns</strong>: The indented JSON text.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/jsonld.py</span><a class="headerlink" aria-label="Link to this code: reference/jsonld.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">write_text</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers</span><span class="w"> </span><span class="kn">import</span> <span class="n">jsonld</span>
+
+    <span class="k">return</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
 </div>
 </section>
+<section id="project-data">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.project_data" title="fairdm.contrib.formats.writers.jsonld.project_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_data()</span></code></a><a class="headerlink" aria-label="Link to this heading: project_data()" href="#project-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">project_data(project,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Describes a project. The project admin’s JSON export writes it.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">ResearchProject</span></code> dictionary.</p></li>
+</ul>
+</section>
+<section id="contributor-data">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.contributor_data" title="fairdm.contrib.formats.writers.jsonld.contributor_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_data()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_data()" href="#contributor-data" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">contributor_data(contributor,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> dictionary, with its context and the address of its page, and no email address.</p></li>
+</ul>
+</section>
+<section id="people-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.people_of" title="fairdm.contrib.formats.writers.jsonld.people_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">people_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: people_of()" href="#people-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">people_of(contributors)</span></code></p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> for each contributor, as <code class="docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code> gives it.</p></li>
+</ul>
+</section>
+<section id="address-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.address_of" title="fairdm.contrib.formats.writers.jsonld.address_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">address_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: address_of()" href="#address-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">address_of(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>Returns</strong>: The absolute address of a record’s page.</p></li>
+</ul>
+</section>
+<section id="overview-of">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.html#fairdm.contrib.formats.writers.overview_of" title="fairdm.contrib.formats.writers.overview_of"><code class="xref py py-func docutils literal notranslate"><span class="pre">overview_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: overview_of()" href="#overview-of" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">overview_of(record,</span> <span class="pre">request)</span></code></p></li>
+<li><p><strong>What it does</strong>: Sets up the overview plugin for the request. The DataCite and JSON-LD writers read the record’s page through it.</p></li>
+<li><p><strong>Accepts</strong>: A project, dataset, sample or measurement.</p></li>
+<li><p><strong>Returns</strong>: The record’s overview plugin.</p></li>
+</ul>
+<p>One example uses the five functions that describe a record or its page.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/jsonld.py</span><a class="headerlink" aria-label="Link to this code: reference/jsonld.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">kind_functions</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers</span><span class="w"> </span><span class="kn">import</span> <span class="n">jsonld</span><span class="p">,</span> <span class="n">overview_of</span>
+
+    <span class="n">project_data</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">project_data</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>  <span class="c1"># a ResearchProject</span>
+    <span class="n">person_data</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">contributor_data</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>  <span class="c1"># a Person</span>
+    <span class="n">people</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">people_of</span><span class="p">([</span><span class="n">person</span><span class="p">])</span>
+    <span class="n">address</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">address_of</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+    <span class="n">overview</span> <span class="o">=</span> <span class="n">overview_of</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">project_data</span><span class="p">,</span> <span class="n">person_data</span><span class="p">,</span> <span class="n">people</span><span class="p">,</span> <span class="n">address</span><span class="p">,</span> <span class="n">overview</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+</section>
 <section id="jsonld">
-<h2>JsonLd<a class="headerlink" aria-label="Link to this heading: JsonLd" href="#jsonld" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">JsonLd(overview,</span> <span class="pre">page)</span></code> describes a project, dataset, sample or measurement from its overview plugin and the page context gathered so far. The page head and the format both build one, and a subclass overrides <code class="docutils literal notranslate"><span class="pre">describe</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_data</span></code> or <code class="docutils literal notranslate"><span class="pre">thing_data</span></code> to change how a kind is described.</p>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.formats.writers.jsonld.html#fairdm.contrib.formats.writers.jsonld.JsonLd" title="fairdm.contrib.formats.writers.jsonld.JsonLd"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonLd</span></code></a><a class="headerlink" aria-label="Link to this heading: JsonLd" href="#jsonld" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">JsonLd(overview,</span> <span class="pre">page)</span></code></p></li>
+<li><p><strong>What it does</strong>: Describes a project, dataset, sample or measurement from its overview plugin and the page context gathered so far. The page head and the format both build one, and a subclass overrides <code class="docutils literal notranslate"><span class="pre">describe</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_data</span></code> or <code class="docutils literal notranslate"><span class="pre">thing_data</span></code> to change how a kind is described.</p></li>
+<li><p><strong>Accepts</strong>: The record’s overview plugin and the page context.</p></li>
+</ul>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -538,12 +591,34 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers</span><span class="w"> </span><span class="kn">import</span> <span class="n">overview_of</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers.jsonld</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonLd</span>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/jsonld.py</span><a class="headerlink" aria-label="Link to this code: reference/jsonld.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">describe_sample</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers</span><span class="w"> </span><span class="kn">import</span> <span class="n">overview_of</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers.jsonld</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonLd</span>
 
-<span class="n">overview</span> <span class="o">=</span> <span class="n">overview_of</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
-<span class="n">JsonLd</span><span class="p">(</span><span class="n">overview</span><span class="p">,</span> <span class="n">overview</span><span class="o">.</span><span class="n">get_context_data</span><span class="p">())</span><span class="o">.</span><span class="n">describe</span><span class="p">()[</span><span class="s2">"@type"</span><span class="p">]</span>  <span class="c1"># "Thing"</span>
+    <span class="n">overview</span> <span class="o">=</span> <span class="n">overview_of</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">JsonLd</span><span class="p">(</span><span class="n">overview</span><span class="p">,</span> <span class="n">overview</span><span class="o">.</span><span class="n">get_context_data</span><span class="p">())</span><span class="o">.</span><span class="n">describe</span><span class="p">()[</span><span class="s2">"@type"</span><span class="p">]</span>
+
+
 </pre></div>
+</div>
+</div>
+<p>A subclass changes how a kind is described by overriding <code class="docutils literal notranslate"><span class="pre">describe</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/jsonld.py</span><a class="headerlink" aria-label="Link to this code: reference/jsonld.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">subclassed_description</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.writers.jsonld</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonLd</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">SedimentJsonLd</span><span class="p">(</span><span class="n">JsonLd</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"keywords"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sediment core"</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">data</span>
+
+    <span class="k">return</span> <span class="n">SedimentJsonLd</span>
+</pre></div>
+</div>
 </div>
 </section>
 </section>
@@ -569,8 +644,16 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-each-kind-gives">What each kind gives</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#jsonld">JsonLd</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#write"><code class="xref py py-func docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#project-data"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#contributor-data"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#people-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">people_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#address-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">address_of()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#overview-of"><code class="xref py py-func docutils literal notranslate"><span class="pre">overview_of()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#jsonld"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonLd</span></code></a></li>
 </ul>
 
 </nav></div>

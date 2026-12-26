@@ -170,8 +170,36 @@ the settings, the management commands, a configuration class.
   entries in the order the code defines them or in alphabetical order.
 - **Every entry gives the same facts in the same order**: the name, its type or signature, its
   default, what it does and what it accepts.
+- **An entry is a heading and bold-labelled bullets.** The heading names the entry. The bullets
+  give the facts in this order, leaving out one that does not apply, and the entry ends with its
+  example:
+
+  ```markdown
+  ### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.add`
+
+  - **Signature**: `add(contributor, *, organization=None)`
+  - **Default**: `organization` is `None`.
+  - **What it does**: Lists the contributor last among their kind.
+  - **Accepts**: A `Person` or an `Organization`.
+  - **Returns**: The new `Contribution`.
+  - **Raises**: `duplicate`, `superuser` and `anonymous`.
+  ```
+
+  The heading carries the `{py:class}`, `{py:meth}`, `{py:func}` or `{py:attr}` role when the entry
+  has a generated API page, and plain code when it has none. That role is the entry's only link to
+  the generated API, so no "See …" sentence follows it.
+- **The labels fit the kind of entry.** A setting has **Type**, **Default**, **What it does** and
+  **Accepts**. A model field type adds **Stores** and **Form field** after **Accepts**. A class
+  or method has **Signature**, and adds **Returns** and **Raises** where they apply. A template
+  tag gives its form, simple tag or filter, in **Signature**.
+- **The fields a model declares stay in one table** for the model, with the columns Field, Type,
+  Default and What it holds, because they are many small entries. One example follows the table
+  for the whole group.
 - **Every entry has an example**, short enough to copy. A page with many small entries, such as
   the settings, may give one example for each group of entries.
+- **A reference page has no size limit.** A page that lists every setting or every component stays
+  one page, because a reader searches it, and the headings and the sidebar take the reader to an
+  entry. Guides keep to their length. A reference page never splits to shorten itself.
 - **Caveats are titled notes**, as in a guide.
 - **It is complete.** Every public setting, field, command and option has an entry. One that is
   missing is a defect.
@@ -211,9 +239,18 @@ project in `example/`.
   `:pyobject:` is not used, because it drops the imports. Where no contiguous range shows the
   imports a block needs, split the example file or move the class so one does. Short fragments that are not part of the project, such as a shell command,
   may be written inline.
+- **Reference pages take their examples from it too.** The example for an entry is a file or a
+  module of the example, in a `reference/` package with one module for each reference page, and
+  a reference page never pastes Python. A command's output, a shell command and a fragment of
+  configuration for something other than Python may stay inline.
 - **It is tested.** A test in the repository's suite loads the example with the current code,
   checks that it does what the pages say, and checks every value a page quotes from it. A change
   that breaks an example fails the suite, not a reader.
+- **"Tested" means at least two things.** Every value a page quotes from the example, such as a
+  command's output, a column of a listing, a setting's value or a name in a table, has a test that
+  fails when the value changes. And every file a page includes is loaded by a test, so a file that
+  stops importing fails the suite. The tests have one module for each part of the section: its
+  guides, its how-to guides and its reference.
 - **It grows with the pages.** A page that needs more of the example adds it there. A change that
   would make an earlier page's prose wrong updates that page too.
 - **Its folder holds a README** saying what it is and that the pages include it.

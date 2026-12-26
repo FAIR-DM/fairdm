@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/withheld-profile.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="WithheldProfile keeps the name and personal details of a person who asked not to be named. The person’s own row holds only a placeholder, so everything that reads a person gives the placeholder. Ev..." />
-<meta name="description" content="WithheldProfile keeps the name and personal details of a person who asked not to be named. The person’s own row holds only a placeholder, so everything that reads a person gives the placeholder. Ev..." />
+<meta property="og:description" content="A person who asks not to be named keeps their credits and loses their name. WithheldProfile keeps the name and personal details of that person. The person’s own row holds only a placeholder, so eve..." />
+<meta name="description" content="A person who asks not to be named keeps their credits and loses their name. WithheldProfile keeps the name and personal details of that person. The person’s own row holds only a placeholder, so eve..." />
 
     <title>WithheldProfile &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -402,23 +402,35 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#withholding">Withholding</a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholding">Withholding</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#withheld-name"><code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withhold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">withhold()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#restore"><code class="xref py py-meth docutils literal notranslate"><span class="pre">restore()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholdingrefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="withheldprofile">
 <h1>WithheldProfile<a class="headerlink" aria-label="Link to this heading: WithheldProfile" href="#withheldprofile" title="Link to this heading">¶</a></h1>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.WithheldProfile" title="fairdm.contrib.contributors.models.WithheldProfile"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithheldProfile</span></code></a> keeps the name and personal details of a person who asked not to be named. The person’s own row holds only a placeholder, so everything that reads a person gives the placeholder.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">Withholding</span>
+<p>A person who asks not to be named keeps their credits and loses their name.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.WithheldProfile" title="fairdm.contrib.contributors.models.WithheldProfile"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithheldProfile</span></code></a> keeps the name and personal details of that person. The person’s own row holds only a placeholder, so everything that reads a person gives the placeholder. Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads <code class="docutils literal notranslate"><span class="pre">details</span></code>. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows <code class="docutils literal notranslate"><span class="pre">details</span></code>. A person credited on sediment samples stays credited on them under the placeholder. The guide to <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">contributors and credit</span></a> teaches when a name is withheld, and <a class="reference internal" href="../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html"><span class="std std-doc">ADR 0052</span></a> records why the details move.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">reference/withheld_profile.py</span><a class="headerlink" aria-label="Link to this code: reference/withheld_profile.py" href="#id1" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">withhold_a_name</span><span class="p">(</span><span class="n">community_manager</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">Withholding</span>
 
-<span class="n">ghost</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_unclaimed</span><span class="p">(</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"Lovelace"</span><span class="p">)</span>
-<span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="n">community_manager</span><span class="p">)</span>
-<span class="nb">str</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span>  <span class="c1"># "Name withheld"</span>
+    <span class="n">ghost</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_unclaimed</span><span class="p">(</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"Lovelace"</span><span class="p">)</span>
+    <span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="n">community_manager</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span>  <span class="c1"># "Name withheld"</span>
+
+
 </pre></div>
 </div>
-<p>Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads <code class="docutils literal notranslate"><span class="pre">details</span></code>. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows <code class="docutils literal notranslate"><span class="pre">details</span></code>. A person credited on sediment samples stays credited on them under the placeholder. The guide to <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">contributors and credit</span></a> teaches when a name is withheld, and <a class="reference internal" href="../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.html"><span class="std std-doc">ADR 0052</span></a> records why the details move.</p>
+</div>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -464,7 +476,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> names the model “withheld profile”. <code class="docutils literal notranslate"><span class="pre">__str__()</span></code> returns the placeholder name and never the details. <code class="docutils literal notranslate"><span class="pre">details</span></code> is written by <code class="docutils literal notranslate"><span class="pre">Withholding</span></code> with these keys.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> names the model “withheld profile”. <code class="docutils literal notranslate"><span class="pre">__str__()</span></code> returns the placeholder name and never the details. <code class="docutils literal notranslate"><span class="pre">Withholding</span></code> writes <code class="docutils literal notranslate"><span class="pre">details</span></code> with these keys.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -499,83 +511,114 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/withheld_profile.py</span><a class="headerlink" aria-label="Link to this code: reference/withheld_profile.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_the_kept_details</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
-<span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Name withheld"</span><span class="p">)</span>
-<span class="n">person</span><span class="o">.</span><span class="n">withheld</span><span class="o">.</span><span class="n">withheld_by</span>  <span class="c1"># the person who decided</span>
-<span class="n">person</span><span class="o">.</span><span class="n">withheld</span><span class="o">.</span><span class="n">details</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>  <span class="c1"># never shown to a visitor</span>
+    <span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Name withheld"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">person</span><span class="o">.</span><span class="n">withheld</span><span class="o">.</span><span class="n">withheld_by</span><span class="p">,</span>  <span class="c1"># the person who decided</span>
+        <span class="n">person</span><span class="o">.</span><span class="n">withheld</span><span class="o">.</span><span class="n">details</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span>  <span class="c1"># never shown to a visitor</span>
+    <span class="p">)</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="withholding">
 <h2>Withholding<a class="headerlink" aria-label="Link to this heading: Withholding" href="#withholding" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Withholding(person)</span></code> is the one place names are withheld and restored. A refusal raises <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.withholding.html#fairdm.contrib.contributors.services.withholding.WithholdingRefused" title="fairdm.contrib.contributors.services.withholding.WithholdingRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a>, whose message is the sentence the person reads. <code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code> is the translatable placeholder, “Name withheld”.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Takes</p></th>
-<th class="head"><p>Returns</p></th>
-<th class="head"><p>What it does</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">withhold(by)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">by</span></code>, the person who decides, or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code></p></td>
-<td><p>In one transaction, locks the person, copies the details into a <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>, deletes the person’s <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code> rows, empties the names, biography, links, image reference and synced data, and sets <code class="docutils literal notranslate"><span class="pre">name</span></code> to <code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person</span></code></p></td>
-<td><p>Copies the details back, recreates the identifiers and deletes the <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Each method refuses, changes nothing and raises <code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code> in these cases.</p>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Method</p></th>
-<th class="head"><p>Case</p></th>
-<th class="head"><p>Message</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">withhold()</span></code></p></td>
-<td><p>The name is already withheld</p></td>
-<td><p>This profile’s name is already withheld.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">withhold()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code> is true</p></td>
-<td><p>Somebody can sign in to this profile, so its name cannot be withheld.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></td>
-<td><p>The name is not withheld</p></td>
-<td><p>This profile’s name is not withheld.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></td>
-<td><p>An identifier’s value is now held by another profile, or the person holds one of its type</p></td>
-<td><p>An identifier of this profile is now held by another profile, so its name cannot be restored.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The credits, the email, the account state and the affiliations are untouched. The image file stays on disk and only the reference goes. Recreating an identifier on restore queues a sync, as any new identifier does.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Withholding</span><span class="p">,</span>
-    <span class="n">WithholdingRefused</span><span class="p">,</span>
-<span class="p">)</span>
+<p><code class="docutils literal notranslate"><span class="pre">Withholding(person)</span></code> is the one place names are withheld and restored. The credits, the email, the account state and the affiliations are untouched.</p>
+<section id="withheld-name">
+<span id="withheld_name"></span><h3><code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code><a class="headerlink" aria-label="Link to this heading: WITHHELD_NAME" href="#withheld-name" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: A translatable string.</p></li>
+<li><p><strong>Default</strong>: “Name withheld”.</p></li>
+<li><p><strong>What it does</strong>: Is the placeholder every reader of a withheld person gives.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/withheld_profile.py</span><a class="headerlink" aria-label="Link to this code: reference/withheld_profile.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">placeholder_name</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">WITHHELD_NAME</span>
 
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">Withholding</span><span class="p">(</span><span class="n">claimed_person</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">WithholdingRefused</span> <span class="k">as</span> <span class="n">refusal</span><span class="p">:</span>
-    <span class="nb">str</span><span class="p">(</span><span class="n">refusal</span><span class="p">)</span>  <span class="c1"># "Somebody can sign in to this profile, so its name cannot be withheld."</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">WITHHELD_NAME</span><span class="p">)</span>  <span class="c1"># "Name withheld"</span>
 </pre></div>
+</div>
+</div>
+</section>
+<section id="withhold">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.withholding.html#fairdm.contrib.contributors.services.withholding.Withholding.withhold" title="fairdm.contrib.contributors.services.withholding.Withholding.withhold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">withhold()</span></code></a><a class="headerlink" aria-label="Link to this heading: withhold()" href="#withhold" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">withhold(by)</span></code></p></li>
+<li><p><strong>What it does</strong>: In one transaction, locks the person, copies the details into a <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>, deletes the person’s <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code> rows, empties the names, biography, links, image reference and synced data, and sets <code class="docutils literal notranslate"><span class="pre">name</span></code> to <code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code>. The image file stays on disk and only the reference goes.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">by</span></code>, the person who decides, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code>, changing nothing, with “This profile’s name is already withheld.” when the name is already withheld, and with “Somebody can sign in to this profile, so its name cannot be withheld.” when <code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code> is true.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/withheld_profile.py</span><a class="headerlink" aria-label="Link to this code: reference/withheld_profile.py" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">withhold</span><span class="p">(</span><span class="n">ghost</span><span class="p">,</span> <span class="n">community_manager</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">Withholding</span>
+
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="n">community_manager</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">kept</span><span class="o">.</span><span class="n">details</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">ghost</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># ("Ada Lovelace", "Name withheld")</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="restore">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.withholding.html#fairdm.contrib.contributors.services.withholding.Withholding.restore" title="fairdm.contrib.contributors.services.withholding.Withholding.restore"><code class="xref py py-meth docutils literal notranslate"><span class="pre">restore()</span></code></a><a class="headerlink" aria-label="Link to this heading: restore()" href="#restore" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">restore()</span></code></p></li>
+<li><p><strong>What it does</strong>: Copies the details back, recreates the identifiers and deletes the <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code>. Recreating an identifier queues a sync, as any new identifier does.</p></li>
+<li><p><strong>Returns</strong>: The <code class="docutils literal notranslate"><span class="pre">Person</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code>, changing nothing, with “This profile’s name is not withheld.” when the name is not withheld, and with “An identifier of this profile is now held by another profile, so its name cannot be restored.” when an identifier’s value is now held by another profile or the person holds one of its type.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/withheld_profile.py</span><a class="headerlink" aria-label="Link to this code: reference/withheld_profile.py" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="n">ghost</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="n">Withholding</span>
+
+    <span class="n">person</span> <span class="o">=</span> <span class="n">Withholding</span><span class="p">(</span><span class="n">ghost</span><span class="p">)</span><span class="o">.</span><span class="n">restore</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">person</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># "Ada Lovelace"</span>
+
+
+</pre></div>
+</div>
+</div>
+</section>
+<section id="withholdingrefused">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.withholding.html#fairdm.contrib.contributors.services.withholding.WithholdingRefused" title="fairdm.contrib.contributors.services.withholding.WithholdingRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a><a class="headerlink" aria-label="Link to this heading: WithholdingRefused" href="#withholdingrefused" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code>, an <code class="docutils literal notranslate"><span class="pre">Exception</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Carries the sentence the person reads, in their language, as its message.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">reference/withheld_profile.py</span><a class="headerlink" aria-label="Link to this code: reference/withheld_profile.py" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refused</span><span class="p">(</span><span class="n">claimed_person</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.withholding</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">Withholding</span><span class="p">,</span>
+        <span class="n">WithholdingRefused</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">Withholding</span><span class="p">(</span><span class="n">claimed_person</span><span class="p">)</span><span class="o">.</span><span class="n">withhold</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">WithholdingRefused</span> <span class="k">as</span> <span class="n">refusal</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">refusal</span><span class="p">)</span>
+        <span class="c1"># "Somebody can sign in to this profile, so its name cannot be withheld."</span>
+
+
+</pre></div>
+</div>
 </div>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>A withheld profile cannot be merged or joined</p>
 <p><a class="reference internal" href="profile-claiming.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">join_profile</span></code> and <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code></span></a> refuse a profile whose name is withheld, so its kept details are never deleted with the profile or copied into another person’s other names. <code class="docutils literal notranslate"><span class="pre">find_duplicate_candidates</span></code> and <code class="docutils literal notranslate"><span class="pre">detect_duplicate_contributors</span></code> leave it out, because every withheld profile shares one name. The ORCID and ROR sync task reads the contributor again under a row lock and returns <code class="docutils literal notranslate"><span class="pre">False</span></code> without saving when the identifier it fetched for no longer exists, so a sync already running cannot write a withheld name back.</p>
 </div>
+</section>
 </section>
 </section>
 
@@ -600,7 +643,13 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fields">Fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#withholding">Withholding</a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholding">Withholding</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#withheld-name"><code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withhold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">withhold()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#restore"><code class="xref py py-meth docutils literal notranslate"><span class="pre">restore()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#withholdingrefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>
