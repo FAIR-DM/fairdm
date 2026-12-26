@@ -11,6 +11,8 @@ from django.views.generic import DetailView, TemplateView, UpdateView
 from demo.factories import RockSampleFactory
 from fairdm.contrib.plugins import Plugin
 from fairdm.core.plugins import OverviewPlugin
+from fairdm.core.dataset.models import Dataset
+from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory
 from fairdm.factories.contributors import UserFactory
@@ -301,6 +303,30 @@ class TestReachingTheRecord:
         Detail.as_view(registered_model=Sample)(request, uuid=sample.uuid)
         assert seen["object"] == sample
         assert seen["base_object"] == sample
+
+    def test_a_view_over_another_model_finds_its_own_object(
+        self, rf, plain_user, dataset
+    ):
+        seen = {}
+
+        class ProjectDetail(Plugin, DetailView):
+            model = Project
+            template_name = "base.html"
+            slug_field = "uuid"
+            slug_url_kwarg = "project_uuid"
+
+            def get_context_data(self, **kwargs):
+                seen["object"] = self.object
+                seen["base_object"] = self.base_object
+                return super().get_context_data(**kwargs)
+
+        request = rf.get("/")
+        request.user = plain_user
+        ProjectDetail.as_view(registered_model=Dataset)(
+            request, uuid=dataset.uuid, project_uuid=dataset.project.uuid
+        )
+        assert seen["object"] == dataset.project
+        assert seen["base_object"] == dataset
 
     def test_a_stock_update_view_keeps_its_form_class(self, rf, plain_user, sample):
         from fairdm.core.sample.models import Sample as SampleModel

@@ -34,7 +34,7 @@ FairDM imports the `plugins` module of every installed app when the portal start
 
 A plugin registered against any other model is never reachable, because nothing mounts its addresses. To give `register` several record types, list each one: the Contributors tab is registered against all four core records with one decorator.
 
-In the view, the record is `self.base_object`. It is fetched once for each request, as its own type, so on a sediment sample it is a `SedimentSample`. `get_queryset` narrows the list to the sample's own loans, and it has to: a plugin reads through the model it is registered against, so without it the list would read samples. Each loan also carries `can_decide`, from the same `can_edit` rule the decision page applies, because the template that draws one loan is given the loan alone.
+In the view, the record is `self.base_object`. It is fetched once for each request, as its own type, so on a sediment sample it is a `SedimentSample`. `get_queryset` narrows the list to the sample's own loans, and it has to: the view names `Loan`, so without it the list would read every loan of every sample. Each loan also carries `can_decide`, from the same `can_edit` rule the decision page applies, because the template that draws one loan is given the loan alone.
 
 That template is the one thing the tab writes besides its view. A list view draws each item with `<app_label>/<model_name>_list_item.html`, so the view finds this one without a setting:
 
@@ -138,7 +138,7 @@ The loans pages show what that makes possible. The request page checks `signed_i
 A registration that can't work is refused when its module is imported, with a `PluginRegistrationError` that names the plugin, the record type and the problem. FairDM imports every `plugins` module at start-up, so the portal doesn't start, in development and in production alike. A second plugin on samples whose name is already taken, for example, is refused like this:
 
 ```text
-fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: another plugin already uses the name 'measurements'
+fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: fairdm.contrib.collections.plugins.Measurements already uses the name 'measurements'
 ```
 
 [`PluginRegistrationError`](../reference/plugins.md#pluginregistrationerror) subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own.

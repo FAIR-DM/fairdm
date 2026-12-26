@@ -101,8 +101,8 @@ def test_an_addon_cannot_register_a_second_overview():
             pass
 
     assert str(refused.value) == (
-        "Overview registered against Sample: another plugin already uses the name "
-        "'overview'"
+        "Overview registered against Sample: "
+        "fairdm.core.sample.plugins.Overview already uses the name 'overview'"
     )
 
 

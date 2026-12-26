@@ -460,5 +460,5 @@ def test_an_addon_cannot_take_the_name_of_an_editing_page():
             name = "edit"
 
     assert str(refused.value) == (
-        "Edit registered against Sample: another plugin already uses the name 'edit'"
+        "Edit registered against Sample: EditDetails already uses the name 'edit'"
     )

@@ -97,7 +97,7 @@ class Analysis(Plugin, FairDMTemplateView):
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_urls` | `get_urls(menu_class=None, model=None)` (class method) | The URL patterns of the plugin and each page in `extra_views` |
 | {py:attr}`~fairdm.contrib.plugins.base.Plugin.base_object` | cached property | The record, or `None` on a page mounted on no model. A missing record answers 404, and any other error in the lookup propagates |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_base_object` | `get_base_object()` | The record the address names, found through the model's `all_objects` manager when it has one. Raises `ValueError` when the mount has no model or the address has none of the model's lookup keywords |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset` | `get_queryset()` | The served model's `all_objects`, unless the view sets `queryset`. A plugin reads through the model it is registered against, so a list narrows it |
+| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset` | `get_queryset()` | The view's own resolution when it sets `queryset` or names a `model` other than the one it is mounted on. Otherwise the served model's `all_objects`, so a plugin reads through the model it is registered against |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.has_permission` | `has_permission()` | The answer of {py:func}`~fairdm.contrib.plugins.access.can_open` for the class, the request and the record. A mount whose record is not found answers 404 |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.handle_no_permission` | `handle_no_permission()` | Raises 404 when the reader may not see the record, otherwise refuses as Django does: sign in for a visitor, 403 for a signed-in person |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_breadcrumbs` | `get_breadcrumbs()` | The trail: the plural name of the record's own type linked to its list, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and has no first step when neither exists |
@@ -225,7 +225,7 @@ class DatasetNotes(PrivateRecordNotFoundMixin, Plugin, FairDMTemplateView): ...
 | A value that is not a model class | `expected a Django model, got <type>` |
 | A `check` that is neither bool nor callable | `check is a <type>, which cannot be called. …` |
 | A `url_path` Django rejects | `url_path '<segment>' is not a valid route (…)` |
-| Another plugin with the same name | `another plugin already uses the name '<name>'` |
+| Another plugin with the same name | `<Other> already uses the name '<name>'`, with the plugin's module in front of `<Other>` when both classes share a name |
 | Another plugin with the same segment | `<Other> already serves the segment '<segment>'` |
 | A URL name another plugin generates | `would generate the address name '<name>', which <Other> already generates` |
 | An `extra_views` entry that is not a `Plugin` | `extra_views contains <value>, which is not a Plugin subclass` |

@@ -37,7 +37,8 @@ class Plugin(PermissionRequiredMixin, View):
             path, and any other string is used as given.
         permission: Permission or permissions required to open the page.
         check: Predicate ``(request, obj)`` or bool deciding whether the page opens.
-        model: The base model, set by the registry during registration.
+        model: The model the view itself names, as any Django view does. A view that names
+            a model other than the one it is mounted on finds its own object through it.
         menu: The navigation menu bound per mount by ``as_view``.
         extra_views: Additional view classes belonging to this plugin. Read through
             ``get_extra_views``.
@@ -188,8 +189,15 @@ class Plugin(PermissionRequiredMixin, View):
         return get_object_or_404(manager, **filters)
 
     def get_queryset(self):
-        """Read through the served model's ``all_objects`` manager, as ``get_base_object`` does."""
+        """Resolve the view's own object the way the view says, else through the served record's type.
+
+        A view that sets ``queryset``, or names a ``model`` other than the one it is mounted
+        on, finds its object through that. Otherwise the object is read through the served
+        model's ``all_objects`` manager, as ``get_base_object`` does.
+        """
         if getattr(self, "queryset", None) is not None:
+            return super().get_queryset()  # type: ignore[misc]
+        if self.model is not None and self.model is not self.registered_model:
             return super().get_queryset()  # type: ignore[misc]
         model = self.registered_model or self.model
         manager = getattr(model, "all_objects", None) if model is not None else None
