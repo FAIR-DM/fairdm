@@ -405,6 +405,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#requirements">Requirements</a></li>
 <li><a class="daisy-toc-link reference internal" href="#running">Running</a></li>
+<li><a class="daisy-toc-link reference internal" href="#browser-tests">Browser tests</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-test-database">The test database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#coverage">Coverage</a></li>
 <li><a class="daisy-toc-link reference internal" href="#checking-the-images">Checking the images</a></li>
@@ -449,6 +450,30 @@ uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </sp
 <p>The default options in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> run the suite in parallel, one worker per core, with each
 class or module kept on one worker. Add <code class="docutils literal notranslate"><span class="pre">-n0</span></code> to run serially, which is easier to read when
 debugging a single test.</p>
+</section>
+<section id="browser-tests">
+<h2>Browser tests<a class="headerlink" aria-label="Link to this heading: Browser tests" href="#browser-tests" title="Link to this heading">¶</a></h2>
+<p>The tests in <code class="docutils literal notranslate"><span class="pre">tests/test_browser/</span></code> drive a real Chromium through Playwright. Chromium is not
+part of <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>, so a machine without it <strong>skips</strong> them: a run shows them as skipped, and
+the rest of the suite is unaffected. In CI a missing browser is a <strong>failure</strong> (the <code class="docutils literal notranslate"><span class="pre">CI</span></code>
+environment variable is <code class="docutils literal notranslate"><span class="pre">true</span></code>), so the checks page never shows a skip as a pass. The <code class="docutils literal notranslate"><span class="pre">Test</span> <span class="pre">suite</span></code> workflow installs it with <code class="docutils literal notranslate"><span class="pre">playwright</span> <span class="pre">install</span> <span class="pre">--with-deps</span> <span class="pre">chromium</span></code>.</p>
+<p>The development image has no Chromium and lacks the system libraries it needs, so a run
+there skips the browser tests, or with <code class="docutils literal notranslate"><span class="pre">CI=true</span></code> fails them. To run them in the image,
+install the browser and its libraries in the same container as <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. Installing system
+libraries needs root, as it does in the workflow, so give that run an environment of its own
+rather than the <code class="docutils literal notranslate"><span class="pre">venv</span></code> volume, whose files belong to the image’s user:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>redis
+docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>--user<span class="w"> </span>root<span class="w"> </span>-e<span class="w"> </span><span class="nv">UV_PROJECT_ENVIRONMENT</span><span class="o">=</span>/tmp/venv<span class="w"> </span>django<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"uv sync --locked &amp;&amp; uv run playwright install --with-deps chromium &amp;&amp; uv run pytest -m e2e"</span>
+</pre></div>
+</div>
+<p>Nothing survives the container, so the environment and the browser are installed again on
+every run. On your own machine install it once, after <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>--with-deps<span class="w"> </span>chromium<span class="w">    </span><span class="c1"># --with-deps installs system libraries, and needs sudo on Linux</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>e2e<span class="w">                              </span><span class="c1"># only the browser tests</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--with-deps</span></code> is for Linux. On macOS and Windows, <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">playwright</span> <span class="pre">install</span> <span class="pre">chromium</span></code> is enough.</p>
 </section>
 <section id="the-test-database">
 <h2>The test database<a class="headerlink" aria-label="Link to this heading: The test database" href="#the-test-database" title="Link to this heading">¶</a></h2>
@@ -580,6 +605,7 @@ docker<span class="w"> </span>network<span class="w"> </span>rm<span class="w"> 
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#requirements">Requirements</a></li>
 <li><a class="daisy-toc-link reference internal" href="#running">Running</a></li>
+<li><a class="daisy-toc-link reference internal" href="#browser-tests">Browser tests</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-test-database">The test database</a></li>
 <li><a class="daisy-toc-link reference internal" href="#coverage">Coverage</a></li>
 <li><a class="daisy-toc-link reference internal" href="#checking-the-images">Checking the images</a></li>
