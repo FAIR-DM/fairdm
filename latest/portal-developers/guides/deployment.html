@@ -385,7 +385,7 @@ EMAIL_HOST_PASSWORD=&lt;mail server password&gt;
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">migrate</span></code> and <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">migrate</span></code>, the start checks and <code class="docutils literal notranslate"><span class="pre">collectstatic</span></code></p></td>
 <td><p>On every start of the <code class="docutils literal notranslate"><span class="pre">django</span></code> container, by itself</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code></p></td>
@@ -401,6 +401,7 @@ EMAIL_HOST_PASSWORD=&lt;mail server password&gt;
 </table>
 </div>
 <p>A step that should run on every start becomes a <a class="reference internal" href="../how-to/add-a-start-step-to-a-container.html"><span class="std std-doc">start step</span></a> instead.</p>
+<p>The start checks are <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code>. They read the database and run <code class="docutils literal notranslate"><span class="pre">gpg</span></code>, so the image runs them once, after <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, and they ignore <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>. A portal that does not start from FairDM’s image runs the same command after <code class="docutils literal notranslate"><span class="pre">migrate</span></code> and before it starts serving. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span> <span class="pre">--tag</span> <span class="pre">web_start</span></code> runs them on demand.</p>
 </section>
 </section>
 <section id="files-and-backups">
@@ -487,10 +488,11 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>fairdm:fairdm<span class="w"> </span>.<span class="w"> </span>.
 <span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-dev<span class="w"> </span>--no-editable
 
-<span class="c"># Run on the runtime image, which has neither.</span>
+<span class="c"># Run on the runtime image, which has neither. The code and the environment stay owned by root,</span>
+<span class="c"># so a flaw in the portal cannot rewrite them.</span>
 <span class="k">FROM</span><span class="w"> </span><span class="s">${FAIRDM_IMAGE}:${FAIRDM_IMAGE_VERSION}</span>
 <span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>build<span class="w"> </span>/opt/venv<span class="w"> </span>/opt/venv
-<span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>fairdm:fairdm<span class="w"> </span>.<span class="w"> </span>/app
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
 </pre></div>
 </div>
 </div>

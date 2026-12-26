@@ -291,7 +291,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The runtime image</p></td>
 </tr>
 <tr class="row-odd"><td><p>Added system packages</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gdal-bin</span></code>, <code class="docutils literal notranslate"><span class="pre">gnupg</span></code>, <code class="docutils literal notranslate"><span class="pre">libpq5</span></code>, <code class="docutils literal notranslate"><span class="pre">postgresql-client-17</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gnupg</span></code>, <code class="docutils literal notranslate"><span class="pre">libgdal36</span></code>, <code class="docutils literal notranslate"><span class="pre">libpq5</span></code>, <code class="docutils literal notranslate"><span class="pre">postgresql-client-17</span></code>, <code class="docutils literal notranslate"><span class="pre">tini</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">build-essential</span></code>, <code class="docutils literal notranslate"><span class="pre">libpq-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></p></td>
@@ -305,7 +305,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Both images are published for <code class="docutils literal notranslate"><span class="pre">linux/amd64</span></code>. GDAL, GEOS and PROJ come with <code class="docutils literal notranslate"><span class="pre">gdal-bin</span></code> and are found without <code class="docutils literal notranslate"><span class="pre">GDAL_LIBRARY_PATH</span></code> or <code class="docutils literal notranslate"><span class="pre">GEOS_LIBRARY_PATH</span></code>.</p>
+<p>Both images are published for <code class="docutils literal notranslate"><span class="pre">linux/amd64</span></code>. GDAL, GEOS and PROJ come with <code class="docutils literal notranslate"><span class="pre">libgdal36</span></code>, the library without the command-line tools, and are found without <code class="docutils literal notranslate"><span class="pre">GDAL_LIBRARY_PATH</span></code> or <code class="docutils literal notranslate"><span class="pre">GEOS_LIBRARY_PATH</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;image</span> <span class="pre">version&gt;</span></code> is a three-part version such as <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>. It is the version of the images and not of FairDM. There is no <code class="docutils literal notranslate"><span class="pre">latest</span></code> tag, and a published tag is never replaced. A release is also recorded as the Git tag and GitHub release <code class="docutils literal notranslate"><span class="pre">image-v&lt;image</span> <span class="pre">version&gt;</span></code>.</p>
 </section>
 <section id="what-is-in-an-image">
@@ -327,7 +327,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">fairdm</span></code>, user id 1000, group id 1000</p></td>
 </tr>
 <tr class="row-odd"><td><p>Directories created</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/app/static</span></code>, <code class="docutils literal notranslate"><span class="pre">/app/media</span></code>, <code class="docutils literal notranslate"><span class="pre">/opt/venv</span></code>, <code class="docutils literal notranslate"><span class="pre">/docker-entrypoint.d</span></code> and <code class="docutils literal notranslate"><span class="pre">/var/lib/fairdm/backups</span></code>, all owned by <code class="docutils literal notranslate"><span class="pre">fairdm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/app/static</span></code>, <code class="docutils literal notranslate"><span class="pre">/app/media</span></code> and <code class="docutils literal notranslate"><span class="pre">/var/lib/fairdm/backups</span></code>, owned by <code class="docutils literal notranslate"><span class="pre">fairdm</span></code>, and <code class="docutils literal notranslate"><span class="pre">/opt/venv</span></code> and <code class="docutils literal notranslate"><span class="pre">/docker-entrypoint.d</span></code>, owned by root</p></td>
+</tr>
+<tr class="row-even"><td><p>Ownership</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm</span></code> owns only what a running portal writes: the collected static files, the uploaded media and the backups. A portal that copies its own <code class="docutils literal notranslate"><span class="pre">media</span></code> directory into <code class="docutils literal notranslate"><span class="pre">/app</span></code> replaces the media directory’s owner with root, which does not matter while its files are in the S3 bucket. <code class="docutils literal notranslate"><span class="pre">/app</span></code>, <code class="docutils literal notranslate"><span class="pre">/opt/venv</span></code> and <code class="docutils literal notranslate"><span class="pre">/docker-entrypoint.d</span></code> belong to root, so the running portal cannot change its own code, environment or start steps. The development image gives <code class="docutils literal notranslate"><span class="pre">/app</span></code> and <code class="docutils literal notranslate"><span class="pre">/opt/venv</span></code> to <code class="docutils literal notranslate"><span class="pre">fairdm</span></code>, because <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> installs into them</p></td>
+</tr>
+<tr class="row-odd"><td><p>Health check</p></td>
+<td><p>Requests <code class="docutils literal notranslate"><span class="pre">/</span></code> on <code class="docutils literal notranslate"><span class="pre">$PORT</span></code> every 30 seconds, with <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code> as the host name and <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto:</span> <span class="pre">https</span></code>. It is meaningful for the <code class="docutils literal notranslate"><span class="pre">web</span></code> command only. A container that runs <code class="docutils literal notranslate"><span class="pre">worker</span></code> or <code class="docutils literal notranslate"><span class="pre">beat</span></code> disables it with <code class="docutils literal notranslate"><span class="pre">healthcheck:</span> <span class="pre">{disable:</span> <span class="pre">true}</span></code>, as the compose files do</p></td>
 </tr>
 <tr class="row-even"><td><p>Backup tools</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pg_dump</span></code> and <code class="docutils literal notranslate"><span class="pre">pg_restore</span></code> of PostgreSQL 17, which write and read the database backups, and <code class="docutils literal notranslate"><span class="pre">gpg</span></code>, which encrypts them to <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code></p></td>
@@ -339,7 +345,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">8000</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Entrypoint</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm-entrypoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tini</span> <span class="pre">--</span> <span class="pre">fairdm-entrypoint</span></code>. <code class="docutils literal notranslate"><span class="pre">tini</span></code> is the init process, so it reaps the processes the portal leaves behind and passes stop signals on</p></td>
 </tr>
 <tr class="row-even"><td><p>Default command</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">web</span></code></p></td>
@@ -466,7 +472,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="settings.html#redis-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code></span></a></p></td>
 <td><p>Yes</p></td>
-<td><p>The cache and the Celery broker</p></td>
+<td><p>The cache, on its database, and the Celery broker and results, on databases <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">2</span></code>. <a class="reference internal" href="settings.html#celery-broker-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code></span></a> and <a class="reference internal" href="settings.html#celery-result-backend"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code></span></a> take their place when set</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="settings.html#num-proxies"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code></span></a></p></td>
 <td><p>Yes</p></td>
@@ -520,7 +526,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><code class="docutils literal notranslate"><span class="pre">celery</span> <span class="pre">--app</span> <span class="pre">$CELERY_APP</span> <span class="pre">beat</span></code> with the arguments you give. It runs no migration and no start step. Run one beat for each portal. It sends the scheduled tasks, such as the weekly backups, to the workers.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Anything else</p></td>
-<td><p>The command as given, with no start sequence. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">shell</span></code> and a Compose <code class="docutils literal notranslate"><span class="pre">command:</span></code> line work without a wrapper.</p></td>
+<td><p>The command as given, with no start sequence and no start checks. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">shell</span></code> and a Compose <code class="docutils literal notranslate"><span class="pre">command:</span></code> line work without a wrapper. A container that serves the portal with another command, such as <code class="docutils literal notranslate"><span class="pre">gunicorn</span></code> or <code class="docutils literal notranslate"><span class="pre">uvicorn</span></code> given directly, must run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code> itself after <code class="docutils literal notranslate"><span class="pre">migrate</span></code> and before it serves.</p></td>
 </tr>
 </tbody>
 </table>
@@ -556,7 +562,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Start sequence<a class="headerlink" aria-label="Link to this heading: Start sequence" href="#start-sequence" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">web</span></code> command runs these steps in this order. It stops at the first one that fails and exits with that step’s status, and gunicorn does not start.</p>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">migrate</span> <span class="pre">--noinput</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">migrate_locked</span></code>, which runs <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">--noinput</span></code> while holding a PostgreSQL advisory lock, so web containers that start together migrate one at a time</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code>, the <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">start checks</span></a> that read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">collectstatic</span> <span class="pre">--noinput</span></code></p></li>
 <li><p>Each <a class="reference internal" href="#start-steps">start step</a>, one at a time</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">gunicorn</span> <span class="pre">$WSGI_APP</span></code>, started with <code class="docutils literal notranslate"><span class="pre">exec</span></code></p></li>

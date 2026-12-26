@@ -19,7 +19,7 @@ You need Node.js 22 or later and a checkout that [runs outside Docker](run-faird
 2. Build the stylesheet:
 
    ```bash
-   uv run python manage.py mvp_tailwind build --minify
+   DJANGO_ENV=development uv run python manage.py mvp_tailwind build --minify
    ```
 
    The command writes `tailwind/_apps.css`, which imports each installed app's stylesheet from its path on your machine and is not committed. It then builds `tailwind/fairdm.css` into `fairdm/static/css/fairdm-tailwind.css`.

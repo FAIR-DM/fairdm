@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="adr/0002-configuration-checks-run-in-production-only.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Status: accepted Decision: The production-critical configuration checks — a production-grade database, a shared cache, a secret key that is neither absent nor insecure, a non-empty and non-wildcard..." />
-<meta name="description" content="Status: accepted Decision: The production-critical configuration checks — a production-grade database, a shared cache, a secret key that is neither absent nor insecure, a non-empty and non-wildcard..." />
+<meta property="og:description" content="Status: accepted. Superseded in part by ADR 0058: the checks that read the database or run gpg run once at web start, no longer in every process. Decision: The production-critical configuration che..." />
+<meta name="description" content="Status: accepted. Superseded in part by ADR 0058: the checks that read the database or run gpg run once at web start, no longer in every process. Decision: The production-critical configuration che..." />
 
     <title>ADR 0002 — Configuration checks run automatically in production, and nowhere else &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -413,7 +414,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="adr-0002-configuration-checks-run-automatically-in-production-and-nowhere-else">
 <span id="adr-0002--configuration-checks-run-automatically-in-production-and-nowhere-else"></span><h1>ADR 0002 — Configuration checks run automatically in production, and nowhere else<a class="headerlink" aria-label="Link to this heading: ADR 0002 — Configuration checks run automatically in production, and nowhere else" href="#adr-0002-configuration-checks-run-automatically-in-production-and-nowhere-else" title="Link to this heading">¶</a></h1>
-<p><strong>Status:</strong> accepted</p>
+<p><strong>Status:</strong> accepted. Superseded in part by <a class="reference internal" href="0058-the-database-and-gpg-checks-run-once-at-web-start.html"><span class="std std-doc">ADR 0058</span></a>: the checks that read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code> run once at web start, no longer in every process.</p>
 <section id="decision">
 <h2>Decision<a class="headerlink" aria-label="Link to this heading: Decision" href="#decision" title="Link to this heading">¶</a></h2>
 <p>The production-critical configuration checks — a production-grade database, a shared cache, a secret

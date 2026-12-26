@@ -548,6 +548,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">apps</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.checks</span><span class="w"> </span><span class="kn">import</span> <span class="n">Error</span><span class="p">,</span> <span class="n">Tags</span><span class="p">,</span> <span class="n">register</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.checks</span><span class="w"> </span><span class="kn">import</span> <span class="ne">Warning</span> <span class="k">as</span> <span class="n">CheckWarning</span>
@@ -568,7 +569,13 @@ window.runMermaid = runMermaid;</script>
     <span class="n">email</span> <span class="o">=</span> <span class="s2">"email"</span>
     <span class="c1">#: The subset `FairDMConfig.ready()` aggregates in production. It excludes the Celery</span>
     <span class="c1">#: checks, since a portal may run without a worker.</span>
-    <span class="n">production_critical</span> <span class="o">=</span> <span class="s2">"production_critical"</span></div>
+    <span class="n">production_critical</span> <span class="o">=</span> <span class="s2">"production_critical"</span>
+    <span class="c1">#: Checks that read the database or run ``gpg``. They stay deployment checks, so</span>
+    <span class="c1">#: ``check --deploy`` runs them, but ``FairDMConfig.ready()`` leaves them out of</span>
+    <span class="c1">#: every process's start. The image's web start runs them once with ``check --deploy</span>
+    <span class="c1">#: --tag web_start``, and a portal that does not use the image runs ``check</span>
+    <span class="c1">#: --deploy`` itself.</span>
+    <span class="n">web_start</span> <span class="o">=</span> <span class="s2">"web_start"</span></div>
 
 
 
@@ -824,6 +831,59 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<span class="c1">#: The settings dictionary of each control-room package, by the app that reads it.</span>
+<span class="n">CONTROL_ROOM_SETTINGS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DJ_CONTROL_ROOM_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_control_room"</span><span class="p">,</span>
+    <span class="s2">"DJ_CONTROL_ROOM_BASE_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_control_room_base"</span><span class="p">,</span>
+    <span class="s2">"DJ_REDIS_PANEL_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_redis_panel"</span><span class="p">,</span>
+    <span class="s2">"DJ_CACHE_PANEL_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_cache_panel"</span><span class="p">,</span>
+    <span class="s2">"DJ_CELERY_PANEL_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_celery_panel"</span><span class="p">,</span>
+    <span class="s2">"DJ_URLS_PANEL_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_urls_panel"</span><span class="p">,</span>
+    <span class="s2">"DJ_SIGNALS_PANEL_SETTINGS"</span><span class="p">:</span> <span class="s2">"dj_signals_panel"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="check_control_room_access">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_control_room_access">[docs]</a>
+<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_control_room_access</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.E802 for an installed control-room package open to all staff.</span>
+
+<span class="sd">    A package opens its panel to every staff account unless its dictionary requires a</span>
+<span class="sd">    superuser or names the groups that may open it. A portal changes the rule by</span>
+<span class="sd">    assigning a whole dictionary, so one that leaves out ``REQUIRE_SUPERUSER`` loses</span>
+<span class="sd">    FairDM's rule without any warning.</span>
+<span class="sd">    """</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">app</span> <span class="ow">in</span> <span class="n">CONTROL_ROOM_SETTINGS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">apps</span><span class="o">.</span><span class="n">is_installed</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">panel_settings</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">panel_settings</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">panel_settings</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">panel_settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"REQUIRE_SUPERUSER"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="c1"># The package ignores a group name that is not in a list or tuple.</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="n">panel_settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ALLOWED_GROUPS"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">groups</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">groups</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Error</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> neither requires a superuser nor names the groups that may "</span>
+                <span class="sa">f</span><span class="s2">"open the </span><span class="si">{</span><span class="n">app</span><span class="si">}</span><span class="s2"> panel, so every staff account can open it."</span><span class="p">,</span>
+                <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
+                    <span class="s2">"Set 'REQUIRE_SUPERUSER': True in the dictionary, or name the "</span>
+                    <span class="s2">"groups that may open it in 'ALLOWED_GROUPS'. A dictionary "</span>
+                    <span class="s2">"assigned after fairdm.setup() replaces FairDM's, so repeat "</span>
+                    <span class="s2">"'REQUIRE_SUPERUSER'."</span>
+                <span class="p">),</span>
+                <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.E802"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">errors</span></div>
+
+
+
 <span class="c1">#: Django's email backends that never deliver a message to anyone.</span>
 <span class="n">NON_DELIVERING_EMAIL_BACKENDS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
     <span class="p">{</span>
@@ -887,7 +947,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="check_backup_key_usable">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_backup_key_usable">[docs]</a>
-<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">security</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">web_start</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_backup_key_usable</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E701 when BACKUP_PUBLIC_KEY cannot be encrypted to, or gpg is missing."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.backups.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">BackupKey</span>
@@ -1133,7 +1193,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="check_portal_roles_present">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_portal_roles_present">[docs]</a>
-<span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">web_start</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_portal_roles_present</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E500 when a shipped portal role is missing from the database."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -1170,7 +1230,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="check_dev_accounts_absent">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_dev_accounts_absent">[docs]</a>
-<span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">web_start</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_dev_accounts_absent</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Report fairdm.E501 when development accounts exist outside development."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">apps</span>

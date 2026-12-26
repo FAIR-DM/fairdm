@@ -40,17 +40,34 @@ Bases: {py:obj}`django.core.management.base.BaseCommand`
 ````{py:attribute} help
 :canonical: fairdm.management.commands.cleanup_permissions.Command.help
 :value: >
-   "Remove any permissions not defined in models' default_permissions or Meta.permissions."
+   "Remove any permissions not defined in models' default_permissions or Meta.permissions, or created by..."
 
 ```{autodoc2-docstring} fairdm.management.commands.cleanup_permissions.Command.help
 ```
 
 ````
 
-````{py:method} handle(*args, **options)
+````{py:method} add_arguments(parser: django.core.management.base.CommandParser) -> None
+:canonical: fairdm.management.commands.cleanup_permissions.Command.add_arguments
+
+```{autodoc2-docstring} fairdm.management.commands.cleanup_permissions.Command.add_arguments
+```
+
+````
+
+````{py:method} handle(*args, **options) -> None
 :canonical: fairdm.management.commands.cleanup_permissions.Command.handle
 
 ```{autodoc2-docstring} fairdm.management.commands.cleanup_permissions.Command.handle
+```
+
+````
+
+````{py:method} expected_permissions() -> set[tuple[int, str]]
+:canonical: fairdm.management.commands.cleanup_permissions.Command.expected_permissions
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.management.commands.cleanup_permissions.Command.expected_permissions
 ```
 
 ````

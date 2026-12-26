@@ -238,6 +238,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#production-configuration-is-invalid">“Production configuration is invalid”</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-web-service-stops-at-start">The web service stops at start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-development-machine-refuses">A development machine refuses</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-secret-key-fairdm-e001">The secret key, fairdm.E001</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-database-fairdm-e100-to-e102">The database, fairdm.E100 to E102</a></li>
@@ -245,6 +246,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#debug-mode-fairdm-e005">Debug mode, fairdm.E005</a></li>
 <li><a class="daisy-toc-link reference internal" href="#email-verification-fairdm-e800">Email verification, fairdm.E800</a></li>
 <li><a class="daisy-toc-link reference internal" href="#sending-email-fairdm-e801">Sending email, fairdm.E801</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-control-room-panel-is-open-to-all-staff-fairdm-e802">A control-room panel is open to all staff, fairdm.E802</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-cache-fairdm-e200">The cache, fairdm.E200</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-portal-role-is-missing">A portal role is missing</a></li>
 <li><a class="daisy-toc-link reference internal" href="#development-accounts-fairdm-e501">Development accounts, fairdm.E501</a></li>
@@ -270,6 +272,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The portal stopped with “FairDM production configuration is invalid” because one or more production-critical checks failed. Every management command stops with the same message while the faults remain.</p>
 <p>Read the ids the message lists, find each below or on the reference page, fix them all and restart. Then run the checks again, because the guard covers only part of them:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
+</pre></div>
+</div>
+</section>
+<section id="the-web-service-stops-at-start">
+<h2>The web service stops at start<a class="headerlink" aria-label="Link to this heading: The web service stops at start" href="#the-web-service-stops-at-start" title="Link to this heading">¶</a></h2>
+<p>Three checks do not stop every process this way: <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code>, <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code>. They read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code>, so they run once, when the <code class="docutils literal notranslate"><span class="pre">web</span></code> service starts, and in <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code>. You see them in the <code class="docutils literal notranslate"><span class="pre">django</span></code> container’s start log, not in a worker or a management command, and silencing them does not stop them. Find the id below and fix it. To see what the start would decide, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>fairdm_start_checks
 </pre></div>
 </div>
 </section>
@@ -325,6 +334,11 @@ EMAIL_HOST_PASSWORD=...
 EMAIL_USE_TLS=True
 </pre></div>
 </div>
+</section>
+<section id="a-control-room-panel-is-open-to-all-staff-fairdm-e802">
+<span id="a-control-room-panel-is-open-to-all-staff-fairdme802"></span><h2>A control-room panel is open to all staff, fairdm.E802<a class="headerlink" aria-label="Link to this heading: A control-room panel is open to all staff, fairdm.E802" href="#a-control-room-panel-is-open-to-all-staff-fairdm-e802" title="Link to this heading">¶</a></h2>
+<p>A settings dictionary for a control-room panel, such as <code class="docutils literal notranslate"><span class="pre">DJ_CACHE_PANEL_SETTINGS</span></code>, is set in your portal’s settings without <code class="docutils literal notranslate"><span class="pre">REQUIRE_SUPERUSER</span></code>, so every staff account could open the panel.</p>
+<p>Add <code class="docutils literal notranslate"><span class="pre">&quot;REQUIRE_SUPERUSER&quot;:</span> <span class="pre">True</span></code> to the dictionary the message names. To let one group open a panel instead, name the group in <code class="docutils literal notranslate"><span class="pre">ALLOWED_GROUPS</span></code>, as <a class="reference internal" href="../../framework/how-to/change-who-can-open-the-control-room.html"><span class="std std-doc">How to change who can open the control room</span></a> describes.</p>
 </section>
 <section id="the-cache-fairdm-e200">
 <span id="the-cache-fairdme200"></span><h2>The cache, fairdm.E200<a class="headerlink" aria-label="Link to this heading: The cache, fairdm.E200" href="#the-cache-fairdm-e200" title="Link to this heading">¶</a></h2>
@@ -407,6 +421,7 @@ S3_ENDPOINT_URL=https://s3.example.org
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#production-configuration-is-invalid">“Production configuration is invalid”</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-web-service-stops-at-start">The web service stops at start</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-development-machine-refuses">A development machine refuses</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-secret-key-fairdm-e001">The secret key, fairdm.E001</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-database-fairdm-e100-to-e102">The database, fairdm.E100 to E102</a></li>
@@ -414,6 +429,7 @@ S3_ENDPOINT_URL=https://s3.example.org
 <li><a class="daisy-toc-link reference internal" href="#debug-mode-fairdm-e005">Debug mode, fairdm.E005</a></li>
 <li><a class="daisy-toc-link reference internal" href="#email-verification-fairdm-e800">Email verification, fairdm.E800</a></li>
 <li><a class="daisy-toc-link reference internal" href="#sending-email-fairdm-e801">Sending email, fairdm.E801</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-control-room-panel-is-open-to-all-staff-fairdm-e802">A control-room panel is open to all staff, fairdm.E802</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-cache-fairdm-e200">The cache, fairdm.E200</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-portal-role-is-missing">A portal role is missing</a></li>
 <li><a class="daisy-toc-link reference internal" href="#development-accounts-fairdm-e501">Development accounts, fairdm.E501</a></li>

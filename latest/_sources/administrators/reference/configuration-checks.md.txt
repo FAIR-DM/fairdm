@@ -20,7 +20,8 @@ When you pass a tag to `manage.py check --tag`, only the checks that carry it ru
 | `compatibility` | What the portal's addons import from FairDM |
 | `plugin_report` | Where each registered plugin attached |
 | `deploy` | A FairDM check that runs only with `--deploy` |
-| `production_critical` | A check the start-up guard also runs. A failing one stops a production portal |
+| `production_critical` | A check that reads only the configuration. The start-up guard also runs it, in every process, and a failing one stops a production portal |
+| `web_start` | A check that reads the database or runs `gpg`. It runs once, when the container image starts the `web` service, with `manage.py fairdm_start_checks`, which ignores `SILENCED_SYSTEM_CHECKS`. A failing one stops that start. A portal that does not use the image runs `manage.py fairdm_start_checks` before it starts serving |
 
 ## Summary
 
@@ -38,16 +39,17 @@ When you pass a tag to `manage.py check --tag`, only the checks that carry it ru
 | `fairdm.E300` | Error | With `--deploy` | No |
 | `fairdm.E301` | Error | With `--deploy` | No |
 | `fairdm.E400` | Error | Always, and while the settings load | Yes, in every environment |
-| `fairdm.E500` | Error | With `--deploy` | Yes |
-| `fairdm.E501` | Error | With `--deploy` | Yes |
+| `fairdm.E500` | Error | With `--deploy` | The `web` start only |
+| `fairdm.E501` | Error | With `--deploy` | The `web` start only |
 | `fairdm.E600` | Error | Always | No |
 | `fairdm.E601` | Error | With `--deploy` | Yes |
 | `fairdm.E700` | Error | With `--deploy` | Yes |
-| `fairdm.E701` | Error | With `--deploy` | Yes |
+| `fairdm.E701` | Error | With `--deploy` | The `web` start only |
 | `fairdm.E702` | Error | With `--deploy` | Yes |
 | `fairdm.W700` | Warning | Always | No |
 | `fairdm.E800` | Error | With `--deploy` | Yes |
 | `fairdm.E801` | Error | With `--deploy` | Yes |
+| `fairdm.E802` | Error | With `--deploy` | Yes |
 | `fairdm.W900` | Warning | Always | No |
 | `fairdm.I400` | Information | With `--tag plugin_report` | No |
 | `fairdm.I401` | Information | With `--tag plugin_report` | No |
@@ -117,7 +119,7 @@ These checks guard the secrets, hosts, cookies and backups that keep a live port
 ### `fairdm.E701`
 
 - **Severity**: Error.
-- **Tags**: `security`, `deploy`, `production_critical`.
+- **Tags**: `security`, `deploy`, `web_start`.
 - **Reports**: `BACKUP_PUBLIC_KEY` is not an armoured public key that can encrypt, it holds a private key, or `gpg` is missing from the image.
 - **Fix**: Set the text `gpg --armor --export` prints for the public key, remove any private key, and install `gnupg` in a custom image.
 - **Example**: `BACKUP_PUBLIC_KEY is not an armoured public key that can encrypt.`
@@ -137,6 +139,14 @@ These checks guard the secrets, hosts, cookies and backups that keep a live port
 - **Reports**: `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`. A sign-up with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. The development settings set `"none"`.
 - **Fix**: Remove the assignment from the settings module.
 - **Example**: `ACCOUNT_EMAIL_VERIFICATION is 'none' - production requires 'mandatory'.`
+
+### `fairdm.E802`
+
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: An installed control-room package whose settings dictionary (`DJ_CONTROL_ROOM_SETTINGS`, `DJ_CONTROL_ROOM_BASE_SETTINGS`, `DJ_REDIS_PANEL_SETTINGS`, `DJ_CACHE_PANEL_SETTINGS`, `DJ_CELERY_PANEL_SETTINGS`, `DJ_URLS_PANEL_SETTINGS` or `DJ_SIGNALS_PANEL_SETTINGS`) neither sets `REQUIRE_SUPERUSER` to `True` nor names groups in `ALLOWED_GROUPS`. The package's own default lets every staff account in, and a dictionary a portal assigns after `fairdm.setup()` replaces FairDM's.
+- **Fix**: Add `"REQUIRE_SUPERUSER": True` to the dictionary it names, or name the groups that may open the panel in `ALLOWED_GROUPS`, as [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md) describes.
+- **Example**: `DJ_CACHE_PANEL_SETTINGS neither requires a superuser nor names the groups that may open the dj_cache_panel panel, so every staff account can open it.`
 
 ## Database, cache and files
 
@@ -198,8 +208,8 @@ These checks confirm the portal can send email and run work in the background.
 
 - **Severity**: Error.
 - **Tags**: `deploy`.
-- **Reports**: `CELERY_BROKER_URL` is empty, so background tasks have no queue. FairDM fills it from `REDIS_URL`.
-- **Fix**: Set `REDIS_URL`.
+- **Reports**: `CELERY_BROKER_URL` is empty, so background tasks have no queue. FairDM fills it from the `CELERY_BROKER_URL` variable, or from `REDIS_URL` on database `1`.
+- **Fix**: Set `REDIS_URL`, or set the `CELERY_BROKER_URL` variable.
 - **Example**: `CELERY_BROKER_URL is not configured.`
 
 ### `fairdm.E301`
@@ -217,7 +227,7 @@ These checks look in the database for the roles a portal needs and the accounts 
 ### `fairdm.E500`
 
 - **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
+- **Tags**: `deploy`, `web_start`.
 - **Reports**: One or more of the four portal roles is missing from the database. It stands down while `migrate` runs, and while `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs before it, and reports nothing while the database cannot be read.
 - **Fix**: Run `migrate`, which installs the roles.
 - **Example**: `FairDM role(s) missing from the database: Data Curator.`
@@ -225,7 +235,7 @@ These checks look in the database for the roles a portal needs and the accounts 
 ### `fairdm.E501`
 
 - **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
+- **Tags**: `deploy`, `web_start`.
 - **Reports**: A person holds the email address of one of FairDM's development accounts, whose shared password is published. It stands down when `DJANGO_ENV` is `development`. The addresses are listed under [Development accounts](../../portal-developers/reference/development-accounts.md).
 - **Fix**: Delete the accounts it names, or set `DJANGO_ENV=development` on a development portal.
 - **Example**: `Development account(s) present on a portal outside development: data.curator@example.com.`

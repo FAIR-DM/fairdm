@@ -20,6 +20,14 @@ Read the ids the message lists, find each below or on the reference page, fix th
 docker compose exec django python manage.py check --deploy
 ```
 
+## The web service stops at start
+
+Three checks do not stop every process this way: `fairdm.E500`, `fairdm.E501` and `fairdm.E701`. They read the database or run `gpg`, so they run once, when the `web` service starts, and in `check --deploy`. You see them in the `django` container's start log, not in a worker or a management command, and silencing them does not stop them. Find the id below and fix it. To see what the start would decide, run:
+
+```bash
+docker compose exec django python manage.py fairdm_start_checks
+```
+
 ## A development machine refuses
 
 A machine you treat as a development machine stops with the same message, because only a `DJANGO_ENV` of exactly `development` stands the guard down. `Development`, an empty value and an unset variable are all treated as production.
@@ -85,6 +93,12 @@ EMAIL_HOST_USER=cores@example.org
 EMAIL_HOST_PASSWORD=...
 EMAIL_USE_TLS=True
 ```
+
+## A control-room panel is open to all staff, fairdm.E802
+
+A settings dictionary for a control-room panel, such as `DJ_CACHE_PANEL_SETTINGS`, is set in your portal's settings without `REQUIRE_SUPERUSER`, so every staff account could open the panel.
+
+Add `"REQUIRE_SUPERUSER": True` to the dictionary the message names. To let one group open a panel instead, name the group in `ALLOWED_GROUPS`, as [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md) describes.
 
 ## The cache, fairdm.E200
 

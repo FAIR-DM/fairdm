@@ -250,6 +250,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701"><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w700"><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e800"><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e802"><code class="docutils literal notranslate"><span class="pre">fairdm.E802</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#database-cache-and-files">Database, cache and files</a><ul class="daisy-toc-list">
@@ -327,7 +328,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>A FairDM check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
-<td><p>A check the start-up guard also runs. A failing one stops a production portal</p></td>
+<td><p>A check that reads only the configuration. The start-up guard also runs it, in every process, and a failing one stops a production portal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">web_start</span></code></p></td>
+<td><p>A check that reads the database or runs <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. It runs once, when the container image starts the <code class="docutils literal notranslate"><span class="pre">web</span></code> service, with <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code>, which ignores <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>. A failing one stops that start. A portal that does not use the image runs <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code> before it starts serving</p></td>
 </tr>
 </tbody>
 </table>
@@ -407,12 +411,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code></p></td>
 <td><p>Error</p></td>
 <td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
-<td><p>Yes</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">web</span></code> start only</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code></p></td>
 <td><p>Error</p></td>
 <td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
-<td><p>Yes</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">web</span></code> start only</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></p></td>
 <td><p>Error</p></td>
@@ -432,7 +436,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></p></td>
 <td><p>Error</p></td>
 <td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
-<td><p>Yes</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">web</span></code> start only</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></p></td>
 <td><p>Error</p></td>
@@ -454,17 +458,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E802</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code></p></td>
 <td><p>Warning</p></td>
 <td><p>Always</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code></p></td>
 <td><p>Information</p></td>
 <td><p>With <code class="docutils literal notranslate"><span class="pre">--tag</span> <span class="pre">plugin_report</span></code></p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code></p></td>
 <td><p>Information</p></td>
 <td><p>With <code class="docutils literal notranslate"><span class="pre">--tag</span> <span class="pre">plugin_report</span></code></p></td>
 <td><p>No</p></td>
@@ -551,7 +560,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="fairdme701"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E701" href="#fairdm-e701" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">web_start</span></code>.</p></li>
 <li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is not an armoured public key that can encrypt, it holds a private key, or <code class="docutils literal notranslate"><span class="pre">gpg</span></code> is missing from the image.</p></li>
 <li><p><strong>Fix</strong>: Set the text <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code> prints for the public key, remove any private key, and install <code class="docutils literal notranslate"><span class="pre">gnupg</span></code> in a custom image.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">an</span> <span class="pre">armoured</span> <span class="pre">public</span> <span class="pre">key</span> <span class="pre">that</span> <span class="pre">can</span> <span class="pre">encrypt.</span></code></p></li>
@@ -575,6 +584,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A sign-up with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. The development settings set <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></li>
 <li><p><strong>Fix</strong>: Remove the assignment from the settings module.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span> <span class="pre">is</span> <span class="pre">'none'</span> <span class="pre">-</span> <span class="pre">production</span> <span class="pre">requires</span> <span class="pre">'mandatory'.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e802">
+<span id="fairdme802"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E802</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E802" href="#fairdm-e802" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: An installed control-room package whose settings dictionary (<code class="docutils literal notranslate"><span class="pre">DJ_CONTROL_ROOM_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CONTROL_ROOM_BASE_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_REDIS_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CACHE_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CELERY_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_URLS_PANEL_SETTINGS</span></code> or <code class="docutils literal notranslate"><span class="pre">DJ_SIGNALS_PANEL_SETTINGS</span></code>) neither sets <code class="docutils literal notranslate"><span class="pre">REQUIRE_SUPERUSER</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> nor names groups in <code class="docutils literal notranslate"><span class="pre">ALLOWED_GROUPS</span></code>. The package’s own default lets every staff account in, and a dictionary a portal assigns after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> replaces FairDM’s.</p></li>
+<li><p><strong>Fix</strong>: Add <code class="docutils literal notranslate"><span class="pre">&quot;REQUIRE_SUPERUSER&quot;:</span> <span class="pre">True</span></code> to the dictionary it names, or name the groups that may open the panel in <code class="docutils literal notranslate"><span class="pre">ALLOWED_GROUPS</span></code>, as <a class="reference internal" href="../../framework/how-to/change-who-can-open-the-control-room.html"><span class="std std-doc">How to change who can open the control room</span></a> describes.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DJ_CACHE_PANEL_SETTINGS</span> <span class="pre">neither</span> <span class="pre">requires</span> <span class="pre">a</span> <span class="pre">superuser</span> <span class="pre">nor</span> <span class="pre">names</span> <span class="pre">the</span> <span class="pre">groups</span> <span class="pre">that</span> <span class="pre">may</span> <span class="pre">open</span> <span class="pre">the</span> <span class="pre">dj_cache_panel</span> <span class="pre">panel,</span> <span class="pre">so</span> <span class="pre">every</span> <span class="pre">staff</span> <span class="pre">account</span> <span class="pre">can</span> <span class="pre">open</span> <span class="pre">it.</span></code></p></li>
 </ul>
 </section>
 </section>
@@ -650,8 +669,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> is empty, so background tasks have no queue. FairDM fills it from <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> is empty, so background tasks have no queue. FairDM fills it from the <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> variable, or from <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> on database <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>, or set the <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> variable.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">configured.</span></code></p></li>
 </ul>
 </section>
@@ -673,7 +692,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="fairdme500"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E500" href="#fairdm-e500" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">web_start</span></code>.</p></li>
 <li><p><strong>Reports</strong>: One or more of the four portal roles is missing from the database. It stands down while <code class="docutils literal notranslate"><span class="pre">migrate</span></code> runs, and while <code class="docutils literal notranslate"><span class="pre">upgrade_literature</span></code>, <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code> or <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs before it, and reports nothing while the database cannot be read.</p></li>
 <li><p><strong>Fix</strong>: Run <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, which installs the roles.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">role(s)</span> <span class="pre">missing</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">database:</span> <span class="pre">Data</span> <span class="pre">Curator.</span></code></p></li>
@@ -683,7 +702,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="fairdme501"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E501" href="#fairdm-e501" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">web_start</span></code>.</p></li>
 <li><p><strong>Reports</strong>: A person holds the email address of one of FairDM’s development accounts, whose shared password is published. It stands down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. The addresses are listed under <a class="reference internal" href="../../portal-developers/reference/development-accounts.html"><span class="std std-doc">Development accounts</span></a>.</p></li>
 <li><p><strong>Fix</strong>: Delete the accounts it names, or set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> on a development portal.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Development</span> <span class="pre">account(s)</span> <span class="pre">present</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">portal</span> <span class="pre">outside</span> <span class="pre">development:</span> <span class="pre">data.curator&#64;example.com.</span></code></p></li>
@@ -769,6 +788,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e701"><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-w700"><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e800"><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e802"><code class="docutils literal notranslate"><span class="pre">fairdm.E802</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#database-cache-and-files">Database, cache and files</a><ul class="daisy-toc-list">

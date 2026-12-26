@@ -63,6 +63,10 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.check_email_verification_mandatory
     :summary:
     ```
+* - {py:obj}`check_control_room_access <fairdm.conf.checks.check_control_room_access>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.check_control_room_access
+    :summary:
+    ```
 * - {py:obj}`check_email_backend_configured <fairdm.conf.checks.check_email_backend_configured>`
   - ```{autodoc2-docstring} fairdm.conf.checks.check_email_backend_configured
     :summary:
@@ -159,6 +163,10 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.MINIMUM_SECRET_KEY_LENGTH
     :summary:
     ```
+* - {py:obj}`CONTROL_ROOM_SETTINGS <fairdm.conf.checks.CONTROL_ROOM_SETTINGS>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.CONTROL_ROOM_SETTINGS
+    :summary:
+    ```
 * - {py:obj}`NON_DELIVERING_EMAIL_BACKENDS <fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS>`
   - ```{autodoc2-docstring} fairdm.conf.checks.NON_DELIVERING_EMAIL_BACKENDS
     :summary:
@@ -239,6 +247,16 @@ Bases: {py:obj}`django.core.checks.Tags`
    'production_critical'
 
 ```{autodoc2-docstring} fairdm.conf.checks.DeployTags.production_critical
+```
+
+````
+
+````{py:attribute} web_start
+:canonical: fairdm.conf.checks.DeployTags.web_start
+:value: >
+   'web_start'
+
+```{autodoc2-docstring} fairdm.conf.checks.DeployTags.web_start
 ```
 
 ````
@@ -355,6 +373,23 @@ Bases: {py:obj}`django.core.checks.Tags`
 :canonical: fairdm.conf.checks.check_email_verification_mandatory
 
 ```{autodoc2-docstring} fairdm.conf.checks.check_email_verification_mandatory
+```
+````
+
+````{py:data} CONTROL_ROOM_SETTINGS
+:canonical: fairdm.conf.checks.CONTROL_ROOM_SETTINGS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.checks.CONTROL_ROOM_SETTINGS
+```
+
+````
+
+````{py:function} check_control_room_access(app_configs, **kwargs)
+:canonical: fairdm.conf.checks.check_control_room_access
+
+```{autodoc2-docstring} fairdm.conf.checks.check_control_room_access
 ```
 ````
 

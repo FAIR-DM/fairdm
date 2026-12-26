@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.conf.settings.celery.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Celery settings: the shared Redis broker and result backend at REDIS_URL. Owns the background-task settings. A portal supplies task-specific time limits and the beat schedule. It may also run no wo..." />
-<meta name="description" content="Celery settings: the shared Redis broker and result backend at REDIS_URL. Owns the background-task settings. A portal supplies task-specific time limits and the beat schedule. It may also run no wo..." />
+<meta property="og:description" content="Celery settings: the Redis broker and result backend, on databases of their own. The broker and the result backend are REDIS_URL with its database replaced by 1 and 2, so flushing the cache, which ..." />
+<meta name="description" content="Celery settings: the Redis broker and result backend, on databases of their own. The broker and the result backend are REDIS_URL with its database replaced by 1 and 2, so flushing the cache, which ..." />
 
     <title>fairdm.conf.settings.celery &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.conf.checks" href="fairdm.conf.checks.html" />
+    <link rel="next" title="fairdm.conf.redis_urls" href="fairdm.conf.redis_urls.html" />
     <link rel="prev" title="fairdm.conf.settings.email" href="fairdm.conf.settings.email.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -436,7 +437,10 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.conf.settings.celery">
 <span id="fairdm-conf-settings-celery"></span><h1><a class="reference internal" href="#module-fairdm.conf.settings.celery" title="fairdm.conf.settings.celery"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.celery</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.conf.settings.celery" href="#module-fairdm.conf.settings.celery" title="Link to this heading">¶</a></h1>
-<p>Celery settings: the shared Redis broker and result backend at <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p>
+<p>Celery settings: the Redis broker and result backend, on databases of their own.</p>
+<p>The broker and the result backend are <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> with its database replaced by 1 and
+2, so flushing the cache, which uses the URL’s own database, never empties the queue.
+<code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code> replace them when set.</p>
 <p>Owns the background-task settings. A portal supplies task-specific time limits and the beat
 schedule. It may also run no worker at all.</p>
 <section id="module-contents">
@@ -589,7 +593,7 @@ schedule. It may also run no worker at all.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="fairdm.conf.settings.celery.CELERY_BROKER_URL">
 <span class="sig-name descname"><span class="pre">CELERY_BROKER_URL</span></span><a class="headerlink" aria-label="Link to this definition: CELERY_BROKER_URL" href="#fairdm.conf.settings.celery.CELERY_BROKER_URL" title="Link to this definition">¶</a></dt>
-<dd><p>‘env(…)’</p>
+<dd><p>None</p>
 </dd></dl>
 
 <dl class="py data">
@@ -615,8 +619,8 @@ schedule. It may also run no worker at all.</p>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.settings.email</span></code></span></span>
               </a>
-              <a href="fairdm.conf.checks.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.checks</span></code></span></span>
+              <a href="fairdm.conf.redis_urls.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.redis_urls</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>

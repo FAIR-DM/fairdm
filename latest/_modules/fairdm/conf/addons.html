@@ -639,11 +639,22 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        path so a later failure applying that file can still name the addon.</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        ImproperlyConfigured: An addon's configuration is invalid, so production fails fast.</span>
+<span class="sd">        ImproperlyConfigured: On the production baseline, an addon cannot be imported,</span>
+<span class="sd">            has no ``__fdm_setup_module__``, has a setup module that cannot be located,</span>
+<span class="sd">            or fails unexpectedly. Under ``development`` each of these is logged as a</span>
+<span class="sd">            warning and the addon is skipped.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.checks</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_addon_module</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">NON_PRODUCTION_ENVIRONMENTS</span>
 
+    <span class="n">fail_closed</span> <span class="o">=</span> <span class="n">env_profile</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">NON_PRODUCTION_ENVIRONMENTS</span>
     <span class="n">setup_modules</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">unusable</span><span class="p">(</span><span class="n">addon_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cause</span><span class="p">:</span> <span class="ne">Exception</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">full_message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Addon '</span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">fail_closed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ImproperlyConfigured</span><span class="p">(</span><span class="n">full_message</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">cause</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"⚠️  </span><span class="si">{</span><span class="n">full_message</span><span class="si">}</span><span class="s2"> (skipping in development)"</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">addon_name</span> <span class="ow">in</span> <span class="n">addons</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
@@ -652,9 +663,10 @@ window.runMermaid = runMermaid;</script>
             <span class="n">setup_module_path</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">addon_module</span><span class="p">,</span> <span class="s2">"__fdm_setup_module__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">setup_module_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"⚠️  Addon '</span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2">' does not define '__fdm_setup_module__'. "</span>
-                    <span class="s2">"No settings will be loaded from this addon."</span>
+                <span class="n">unusable</span><span class="p">(</span>
+                    <span class="n">addon_name</span><span class="p">,</span>
+                    <span class="s2">"does not define '__fdm_setup_module__', "</span>
+                    <span class="s2">"so no settings can be loaded from it."</span><span class="p">,</span>
                 <span class="p">)</span>
                 <span class="k">continue</span>
 
@@ -663,21 +675,25 @@ window.runMermaid = runMermaid;</script>
 
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">module_file_path</span> <span class="o">=</span> <span class="n">get_module_path</span><span class="p">(</span><span class="n">setup_module_path</span><span class="p">)</span>
-                <span class="n">setup_modules</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">addon_name</span><span class="p">,</span> <span class="n">module_file_path</span><span class="p">))</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"✓ Loaded addon setup module: </span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">setup_module_path</span><span class="si">}</span><span class="s2">"</span>
-                <span class="p">)</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">ModuleNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"❌ Could not locate setup module '</span><span class="si">{</span><span class="n">setup_module_path</span><span class="si">}</span><span class="s2">' for addon '</span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">unusable</span><span class="p">(</span>
+                    <span class="n">addon_name</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"could not locate setup module '</span><span class="si">{</span><span class="n">setup_module_path</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">e</span><span class="p">,</span>
                 <span class="p">)</span>
+                <span class="k">continue</span>
+
+            <span class="n">setup_modules</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">addon_name</span><span class="p">,</span> <span class="n">module_file_path</span><span class="p">))</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"✓ Loaded addon setup module: </span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">setup_module_path</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
 
         <span class="k">except</span> <span class="n">ImproperlyConfigured</span><span class="p">:</span>
             <span class="k">raise</span>
         <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ Could not import addon '</span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">unusable</span><span class="p">(</span><span class="n">addon_name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"could not be imported: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ Unexpected error loading addon '</span><span class="si">{</span><span class="n">addon_name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">unusable</span><span class="p">(</span><span class="n">addon_name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"failed unexpectedly while loading: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">setup_modules</span></div>
 

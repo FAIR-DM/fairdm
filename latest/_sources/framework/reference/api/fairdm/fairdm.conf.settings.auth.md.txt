@@ -374,7 +374,7 @@
 ````{py:data} FAIRDM_INVITATION_ONLY_SIGNUP
 :canonical: fairdm.conf.settings.auth.FAIRDM_INVITATION_ONLY_SIGNUP
 :value: >
-   False
+   'env(...)'
 
 ```{autodoc2-docstring} fairdm.conf.settings.auth.FAIRDM_INVITATION_ONLY_SIGNUP
 ```

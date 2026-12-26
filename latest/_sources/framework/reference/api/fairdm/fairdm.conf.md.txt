@@ -22,6 +22,7 @@ fairdm.conf.settings
 :titlesonly:
 :maxdepth: 1
 
+fairdm.conf.redis_urls
 fairdm.conf.checks
 fairdm.conf.urls
 fairdm.conf.addons
@@ -156,6 +157,22 @@ fairdm.conf.celery
 :canonical: fairdm.conf.Provenance.producer
 
 ```{autodoc2-docstring} fairdm.conf.Provenance.producer
+```
+
+````
+
+````{py:method} keep_composed_scope(composed: dict) -> None
+:canonical: fairdm.conf.Provenance.keep_composed_scope
+
+```{autodoc2-docstring} fairdm.conf.Provenance.keep_composed_scope
+```
+
+````
+
+````{py:method} changed_after_setup(setting: str, value, explicitly_set: bool) -> bool
+:canonical: fairdm.conf.Provenance.changed_after_setup
+
+```{autodoc2-docstring} fairdm.conf.Provenance.changed_after_setup
 ```
 
 ````

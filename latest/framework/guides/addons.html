@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -449,7 +450,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <p>The line extends <code class="docutils literal notranslate"><span class="pre">INSTALLED_APPS</span></code> where it could have assigned it, because the list already holds FairDM’s apps and the portal’s. The module follows five rules:</p>
-<p><strong>It is one file.</strong> <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code> names a module, never a package. A package is found but can’t be applied, and the addon is skipped with an error that says so, in every environment.</p>
+<p><strong>It is one file.</strong> <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code> names a module, never a package. A package is found but can’t be applied, so a production portal stops with an error that names the addon, and a <code class="docutils literal notranslate"><span class="pre">development</span></code> portal skips the addon with a warning.</p>
 <p><strong>It extends what is there.</strong> A list is extended with <code class="docutils literal notranslate"><span class="pre">[*LIST,</span> <span class="pre">&quot;new&quot;]</span></code> or <code class="docutils literal notranslate"><span class="pre">+=</span></code>, and a dictionary is changed by assigning an item, so the entries FairDM and the portal put there stay.</p>
 <p><strong>It never calls <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>.</strong> FairDM is already running the module from inside that call, with the settings it has composed so far.</p>
 <p><strong>It sees the portal’s environment.</strong> <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code>, <code class="docutils literal notranslate"><span class="pre">BASE_DIR</span></code> and <code class="docutils literal notranslate"><span class="pre">env</span></code>, the reader of environment variables, are in scope beside the settings, so an addon can read its own variables the way the baseline does.</p>
@@ -522,7 +523,7 @@ portal override: absent
 </section>
 <section id="when-an-addon-fails">
 <h2>When an addon fails<a class="headerlink" aria-label="Link to this heading: When an addon fails" href="#when-an-addon-fails" title="Link to this heading">¶</a></h2>
-<p>A broken setup module is a mistake worth stopping for in production and a nuisance in development. In <code class="docutils literal notranslate"><span class="pre">development</span></code> FairDM logs the problem and skips the addon, so the rest of the portal can still be worked on. In every other environment, <code class="docutils literal notranslate"><span class="pre">production</span></code> and any name FairDM ships no override for, a setup module that can’t be found or that raises stops the portal.</p>
+<p>A broken setup module is a mistake worth stopping for in production and a nuisance in development. In <code class="docutils literal notranslate"><span class="pre">development</span></code> FairDM logs the problem and skips the addon, so the rest of the portal can still be worked on. In every other environment, <code class="docutils literal notranslate"><span class="pre">production</span></code> and any name FairDM ships no override for, an addon that can’t be imported, that defines no <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code>, whose setup module can’t be found or that raises stops the portal.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>What went wrong</p></th>
@@ -532,12 +533,12 @@ portal override: absent
 </thead>
 <tbody>
 <tr class="row-even"><td><p>The package can’t be imported</p></td>
-<td><p>Logs the error and skips the addon</p></td>
-<td><p>The same</p></td>
+<td><p>Raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code></p></td>
+<td><p>Logs a warning and skips the addon</p></td>
 </tr>
 <tr class="row-odd"><td><p>The package has no <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code></p></td>
+<td><p>Raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code></p></td>
 <td><p>Logs a warning and skips the addon</p></td>
-<td><p>The same</p></td>
 </tr>
 <tr class="row-even"><td><p>The setup module can’t be found</p></td>
 <td><p>Raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code></p></td>
@@ -550,8 +551,8 @@ portal override: absent
 </tbody>
 </table>
 </div>
-<p>The messages name the addon. A portal that lists <code class="docutils literal notranslate"><span class="pre">loan</span></code> where it meant <code class="docutils literal notranslate"><span class="pre">loans</span></code> logs this, and starts without the addon:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Could not import addon 'loan': No module named 'loan'
+<p>The messages name the addon. A portal that lists <code class="docutils literal notranslate"><span class="pre">loan</span></code> where it meant <code class="docutils literal notranslate"><span class="pre">loans</span></code> stops in production with the first line below, and logs it as a warning in <code class="docutils literal notranslate"><span class="pre">development</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>django.core.exceptions.ImproperlyConfigured: Addon 'loan': could not be imported: No module named 'loan'
 </pre></div>
 </div>
 <p>A package whose <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code> names a module that isn’t there stops a production portal with:</p>
@@ -561,10 +562,6 @@ portal override: absent
 <p>A setup module with a typo, <code class="docutils literal notranslate"><span class="pre">MIDDLEWARE</span> <span class="pre">=</span> <span class="pre">[*MIDDLWARE,</span> <span class="pre">&quot;loans.middleware.Audit&quot;]</span></code> for example, stops it with:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>django.core.exceptions.ImproperlyConfigured: Addon 'loans' setup module raised while applying its settings: name 'MIDDLWARE' is not defined
 </pre></div>
-</div>
-<div class="warning admonition">
-<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A missing addon only logs</p>
-<p>A package that can’t be imported, or that defines no <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code>, is skipped in production too, with a line in the log and nothing else. A portal that depends on an addon should check that <a class="reference internal" href="../../portal-developers/reference/configuration.html#addons"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">show_config</span></code></span></a> shows <code class="docutils literal notranslate"><span class="pre">addons:</span> <span class="pre">found</span></code>, or its first sign of the problem is a missing page.</p>
 </div>
 </section>
 <section id="addon-or-app">

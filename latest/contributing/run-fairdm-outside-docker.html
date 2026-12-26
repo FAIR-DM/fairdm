@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -429,7 +430,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>redis
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">stack.development.env</span></code> already points a development portal at them, on <code class="docutils literal notranslate"><span class="pre">localhost:5432</span></code> and <code class="docutils literal notranslate"><span class="pre">localhost:6379</span></code>. To use a PostGIS server of your own, set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> or the <code class="docutils literal notranslate"><span class="pre">POSTGRES_*</span></code> variables, which take precedence over the file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">stack.development.env</span></code> already points a development portal at them, on <code class="docutils literal notranslate"><span class="pre">localhost:5432</span></code> and <code class="docutils literal notranslate"><span class="pre">localhost:6379</span></code>, which the compose file publishes on this machine only. To use a PostGIS server of your own, set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> or the <code class="docutils literal notranslate"><span class="pre">POSTGRES_*</span></code> variables, which take precedence over the file.</p>
+</li>
+<li><p>Name the development environment, so <code class="docutils literal notranslate"><span class="pre">manage.py</span></code> applies the development settings and reads <code class="docutils literal notranslate"><span class="pre">stack.development.env</span></code>. <code class="docutils literal notranslate"><span class="pre">manage.py</span></code> does not choose an environment, and without this it runs as production:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>development
+</pre></div>
+</div>
 </li>
 <li><p>Apply the migrations and start the development server:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
@@ -447,7 +453,7 @@ uv<span class="w"> </span>run<span class="w"> </span>pre-commit<span class="w"> 
 </section>
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
-<p>The demo portal runs at <a class="reference external" href="http://localhost:8000">http://localhost:8000</a> from your own Python, and the tests run against the same databases as in Docker. <code class="docutils literal notranslate"><span class="pre">manage.py</span></code> sets <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code>, so the development settings apply.</p>
+<p>The demo portal runs at <a class="reference external" href="http://localhost:8000">http://localhost:8000</a> from your own Python, and the tests run against the same databases as in Docker. <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> makes the development settings apply. The tests set it themselves.</p>
 </section>
 </section>
 

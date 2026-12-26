@@ -230,7 +230,7 @@
 ````{py:data} CELERY_BROKER_URL
 :canonical: fairdm.conf.settings.celery.CELERY_BROKER_URL
 :value: >
-   'env(...)'
+   None
 
 ```{autodoc2-docstring} fairdm.conf.settings.celery.CELERY_BROKER_URL
 ```

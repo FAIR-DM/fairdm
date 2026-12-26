@@ -4,21 +4,23 @@ FairDM adds management commands for backups, permissions, licences, vocabularies
 
 The sections below give each `manage.py` command FairDM adds to a portal, with the arguments it takes, what it does and when it refuses to run. Commands from Django and other packages are not among them. The accounts that the account commands create are in [Development accounts](development-accounts.md).
 
-FairDM adds seven commands to every portal. The demo project in the FairDM repository adds seven more, which a portal does not have.
+FairDM adds nine commands to every portal. The demo project in the FairDM repository adds seven more, which a portal does not have.
 
 | Command | Does |
 |---|---|
 | [`backup`](#backup) | Backs up the database and the media now |
 | [`cleanup_permissions`](#cleanup_permissions) | Deletes permission rows that no model declares |
 | [`create_dev_accounts`](#create_dev_accounts) | Creates one development account for each portal role and one holding none |
+| [`fairdm_start_checks`](#fairdm_start_checks) | Runs the checks that read the database or run `gpg`, before the web service starts |
 | [`generate_fake_data`](#generate_fake_data) | Fills a development database with projects, datasets, samples and measurements |
+| [`migrate_locked`](#migrate_locked) | Runs `migrate` under a database lock |
 | [`seed_licenses`](#seed_licenses) | Creates the recommended licences |
 | [`show_config`](#show_config) | Reports where the portal's settings came from |
 | [`upgrade_vocabularies`](#upgrade_vocabularies) | Converts a database that stored terms with django-research-vocabs |
 
 ## FairDM commands
 
-The seven commands below ship in the `fairdm` package, so every portal has them. Each entry ends with the commands you type, run in the portal's `django` container.
+The nine commands below ship in the `fairdm` package, so every portal has them. Each entry ends with the commands you type, run in the portal's `django` container.
 
 (backup)=
 ### {py:mod}`backup <fairdm.backups.management.commands.backup>`
@@ -41,10 +43,10 @@ docker compose exec django python manage.py backup --media-only
 (cleanup_permissions)=
 ### {py:mod}`cleanup_permissions <fairdm.management.commands.cleanup_permissions>`
 
-- **Signature**: `cleanup_permissions`
-- **What it does**: Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. Prints the stale permission rows it finds, deletes them, and prints how many it deleted. There is no dry run.
-- **Accepts**: No arguments.
-- **Returns**: Prints `Found <n> stale permissions:` with one `<app label>.<codename>` line for each, then `Deleted <n> stale permissions.`, or `No stale permissions found.` when there are none.
+- **Signature**: `cleanup_permissions [--dry-run]`
+- **What it does**: Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. A proxy model counts under its own content type, and the permissions django-adminactions creates for each model count as declared. Prints the stale permission rows it finds, deletes them, and prints how many it deleted.
+- **Accepts**: `--dry-run` prints the stale permission rows and deletes nothing. Looking up a model's permissions can still create a content type the database lacks, so a dry run is not read-only. Run it first on a portal with data you care about.
+- **Returns**: Prints `Found <n> stale permissions:` with one `<app label>.<codename>` line for each, then `Deleted <n> stale permissions.`, or `Dry run: nothing was deleted.` with `--dry-run`. Prints `No stale permissions found.` when there are none.
 
 :::{admonition} Deleting a permission takes it from everyone
 :class: warning
@@ -53,6 +55,7 @@ Deleting a permission also removes it from every group and person that held it. 
 :::
 
 ```bash
+docker compose exec django python manage.py cleanup_permissions --dry-run
 docker compose exec django python manage.py cleanup_permissions
 ```
 
@@ -65,10 +68,23 @@ docker compose exec django python manage.py cleanup_permissions
 - **Returns**: Prints `Created <address>.` for each new account and `<address> already exists; left unchanged.` for each existing one.
 - **Raises**: A `CommandError`, creating nothing, when the resolved environment is not `development`. The accounts share a published password, so the refusal is their safety. An address that already belongs to a person with a different name also raises a `CommandError`. The command does not take that account over.
 
-The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs at start-up. [Development accounts](development-accounts.md) lists the accounts with their roles and password, and [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) signs in as each one.
+The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs when its `web` service starts. [Development accounts](development-accounts.md) lists the accounts with their roles and password, and [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) signs in as each one.
 
 ```bash
 docker compose exec django python manage.py create_dev_accounts
+```
+
+(fairdm_start_checks)=
+### {py:mod}`fairdm_start_checks <fairdm.management.commands.fairdm_start_checks>`
+
+- **Signature**: `fairdm_start_checks`
+- **What it does**: Runs the checks that read the database or run `gpg` (`fairdm.E500`, `fairdm.E501` and `fairdm.E701`). It ignores `SILENCED_SYSTEM_CHECKS`, and does nothing when `DJANGO_ENV` is `development`. The container image's `web` command runs it after `migrate_locked`. A container started with another command, or a portal that does not use the image, runs it before it serves, as [Container images](container-images.md#start-sequence) describes.
+- **Accepts**: No arguments.
+- **Returns**: Prints `The web-start checks passed.`
+- **Raises**: A `SystemCheckError` naming every check that fails.
+
+```bash
+docker compose exec django python manage.py fairdm_start_checks
 ```
 
 (generate_fake_data)=
@@ -108,6 +124,20 @@ docker compose exec django python manage.py create_dev_accounts
 docker compose exec django python manage.py generate_fake_data --projects 5 --min-datasets 3
 ```
 
+(migrate_locked)=
+### {py:mod}`migrate_locked <fairdm.management.commands.migrate_locked>`
+
+- **Signature**: `migrate_locked`
+- **What it does**: Takes a PostgreSQL advisory lock on the default database, runs `migrate` without prompting, and releases the lock when `migrate` ends, whether it succeeded or not. A second `migrate_locked` that starts meanwhile waits for the lock, then finds no migration left to apply. The container image's `web` command runs it in place of `migrate --noinput`, so several web containers that start together do not run the same migrations at once, as [Container images](container-images.md#start-sequence) describes.
+- **Accepts**: No arguments.
+- **Raises**: The error `migrate` raised. If the lock cannot be released after a failed `migrate`, the command logs a warning and the migration error is the one you see.
+
+The lock belongs to one database session, so the command needs a direct connection to PostgreSQL. Behind a connection pooler in transaction mode, such as PgBouncer, each statement can reach another session and the lock holds nothing, so point `DATABASE_URL` at the database itself for this command.
+
+```bash
+docker compose exec django python manage.py migrate_locked
+```
+
 (seed_licenses)=
 ### {py:mod}`seed_licenses <fairdm.management.commands.seed_licenses>`
 
@@ -131,7 +161,7 @@ docker compose exec django python manage.py seed_licenses
 - **Default**: With no argument it lists every layer.
 - **What it does**: With no argument it lists every layer `fairdm.setup()` considered, in the order they were applied, each marked `found` or `absent`. With a name it prints the setting's value and the layer that produced it.
 - **Accepts**: One optional argument, the name of a setting.
-- **Returns**: One `<layer>: found` or `<layer>: absent` line for each layer, or `NAME = value (layer)` for a setting. A setting no layer produced is reported as `unattributed`. The value passes through Django's setting cleanser first, so a secret such as a key or password is masked.
+- **Returns**: One `<layer>: found` or `<layer>: absent` line for each layer, or `NAME = value (layer)` for a setting. A setting the portal's settings module changed after `setup()` returned is reported as `portal settings module`, and one nothing produced as `unattributed`. The value passes through Django's setting cleanser first, so a secret such as a key or password is masked.
 
 The layers are the ones [Settings](../guides/settings.md) explains.
 

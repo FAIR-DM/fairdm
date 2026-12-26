@@ -543,7 +543,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#s3-secret-access-key"><code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#sentry-environment"><code class="docutils literal notranslate"><span class="pre">SENTRY_ENVIRONMENT</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#sentry-traces-sample-rate"><code class="docutils literal notranslate"><span class="pre">SENTRY_TRACES_SAMPLE_RATE</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#variables-nothing-reads">Variables nothing reads</a></li>
 </ul>
 </li>
 </ul>
@@ -1533,7 +1532,11 @@ S3_ENDPOINT_URL=https://s3.example.org
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>REDIS_URL=redis://redis:6379/0
 </pre></div>
 </div>
-<p>The broker, and so the result backend, follow <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p>
+<p>The broker and the result backend follow <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>, each on a database of its own, unless <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> or <code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code> is set. A <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> whose scheme is not <code class="docutils literal notranslate"><span class="pre">redis</span></code> or <code class="docutils literal notranslate"><span class="pre">rediss</span></code>, such as a <code class="docutils literal notranslate"><span class="pre">unix://</span></code> socket or a <code class="docutils literal notranslate"><span class="pre">redis+sentinel://</span></code> address, is left as written and not split into databases, so set <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code> yourself. The cache keeps the database in <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>, or <code class="docutils literal notranslate"><span class="pre">0</span></code> when it names none, the broker uses database <code class="docutils literal notranslate"><span class="pre">1</span></code> and the results database <code class="docutils literal notranslate"><span class="pre">2</span></code>. Clearing the cache then never clears the task queue.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>REDIS_URL=redis://redis:6379/0
+CELERY_BROKER_URL=redis://queue:6379/0
+</pre></div>
+</div>
 <section id="celery-accept-content">
 <span id="celery_accept_content"></span><h3><code class="docutils literal notranslate"><span class="pre">CELERY_ACCEPT_CONTENT</span></code><a class="headerlink" aria-label="Link to this heading: CELERY_ACCEPT_CONTENT" href="#celery-accept-content" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -1556,16 +1559,16 @@ S3_ENDPOINT_URL=https://s3.example.org
 <span id="celery_broker_url"></span><h3><code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code><a class="headerlink" aria-label="Link to this heading: CELERY_BROKER_URL" href="#celery-broker-url" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, from <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code></p></li>
+<li><p><strong>Default</strong>: The value of the <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> variable when it is set. Otherwise <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> with its database replaced by <code class="docutils literal notranslate"><span class="pre">1</span></code>, so <code class="docutils literal notranslate"><span class="pre">redis://redis:6379/0</span></code> gives <code class="docutils literal notranslate"><span class="pre">redis://redis:6379/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is unset.</p></li>
 <li><p><strong>What it does</strong>: The message broker. A portal without one stops <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> with <code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code>.</p></li>
-<li><p><strong>Accepts</strong>: A broker URL such as <code class="docutils literal notranslate"><span class="pre">&quot;redis://redis:6379/0&quot;</span></code>. The setting takes its value when <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> runs. Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> and not the setting, or also reassign <code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: A broker URL such as <code class="docutils literal notranslate"><span class="pre">&quot;redis://queue:6379/0&quot;</span></code>. The setting takes its value when <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> runs, so set the variable and not the setting.</p></li>
 </ul>
 </section>
 <section id="celery-result-backend">
 <span id="celery_result_backend"></span><h3><code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code><a class="headerlink" aria-label="Link to this heading: CELERY_RESULT_BACKEND" href="#celery-result-backend" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
-<li><p><strong>Default</strong>: The value of <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code></p></li>
+<li><p><strong>Default</strong>: The value of the <code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code> variable when it is set. Otherwise <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> with its database replaced by <code class="docutils literal notranslate"><span class="pre">2</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is unset.</p></li>
 <li><p><strong>What it does</strong>: Where task results are stored.</p></li>
 <li><p><strong>Accepts</strong>: A result backend URL.</p></li>
 </ul>
@@ -2018,9 +2021,9 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <span id="fairdm_invitation_only_signup"></span><h3><code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code><a class="headerlink" aria-label="Link to this heading: FAIRDM_INVITATION_ONLY_SIGNUP" href="#fairdm-invitation-only-signup" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">False</span></code>, from the environment variable of the same name</p></li>
 <li><p><strong>What it does</strong>: When <code class="docutils literal notranslate"><span class="pre">True</span></code>, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person who answers an invitation to a credited profile can still sign up, because the invitation confirms the address.</p></li>
-<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>. The <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> django-waffle switch must also be on for any signup to open.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>. Set it in the settings module after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code>, or set the variable, such as <code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP=True</span></code> in <code class="docutils literal notranslate"><span class="pre">stack.env</span></code>. The <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> django-waffle switch must also be on for any signup to open.</p></li>
 </ul>
 </section>
 <section id="login-redirect-url">
@@ -2637,7 +2640,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <section id="environment-variables">
 <h2>Environment variables<a class="headerlink" aria-label="Link to this heading: Environment variables" href="#environment-variables" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> reads these variables through django-environ. A variable can be set in the process environment, in <code class="docutils literal notranslate"><span class="pre">stack.env</span></code>, in <code class="docutils literal notranslate"><span class="pre">stack.&lt;environment&gt;.env</span></code> or in the file named by <code class="docutils literal notranslate"><span class="pre">env_file</span></code>, in the order <a class="reference internal" href="configuration.html#environment-files"><span class="std std-ref">Configuration</span></a> gives. The <a class="reference internal" href="container-images.html"><span class="std std-doc">container images</span></a> set or read a few more variables of their own.</p>
-<p>Three kinds of variable have no entry here. <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> and <code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code> are described above, because the variable and the setting share a name. The email variables <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> are described under the <a class="reference internal" href="#email">Email</a> setting of the same name. <code class="docutils literal notranslate"><span class="pre">GDAL_LIBRARY_PATH</span></code> and <code class="docutils literal notranslate"><span class="pre">GEOS_LIBRARY_PATH</span></code> are described under <a class="reference internal" href="#database">Database</a> in the same way, and <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> under the <a class="reference internal" href="#num-proxies"><code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK</span></code> key</a> of the same name.</p>
+<p>Three kinds of variable have no entry here. <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code>, <code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code>, <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code>, <code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code> and <code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code> are described above, because the variable and the setting share a name. The email variables <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> are described under the <a class="reference internal" href="#email">Email</a> setting of the same name. <code class="docutils literal notranslate"><span class="pre">GDAL_LIBRARY_PATH</span></code> and <code class="docutils literal notranslate"><span class="pre">GEOS_LIBRARY_PATH</span></code> are described under <a class="reference internal" href="#database">Database</a> in the same way, and <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> under the <a class="reference internal" href="#num-proxies"><code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK</span></code> key</a> of the same name.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DJANGO_SECRET_KEY=...
 DATABASE_URL=postgis://portal:secret@db:5432/sediments
 REDIS_URL=redis://redis:6379/0
@@ -2855,8 +2858,8 @@ BACKUP_KEEP=8
 <span id="django_superuser_password"></span><h3><code class="docutils literal notranslate"><span class="pre">DJANGO_SUPERUSER_PASSWORD</span></code><a class="headerlink" aria-label="Link to this heading: DJANGO_SUPERUSER_PASSWORD" href="#django-superuser-password" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>. FairDM ships no working password.</p></li>
-<li><p><strong>What it does</strong>: The password that Django’s <code class="docutils literal notranslate"><span class="pre">createsuperuser</span> <span class="pre">--no-input</span></code> reads for the administrator account.</p></li>
+<li><p><strong>Default</strong>: Unset. FairDM ships no working password and does not read this variable itself.</p></li>
+<li><p><strong>What it does</strong>: The password that Django’s <code class="docutils literal notranslate"><span class="pre">createsuperuser</span> <span class="pre">--no-input</span></code> reads from the environment for the administrator account.</p></li>
 <li><p><strong>Accepts</strong>: A password. Keep it out of the repository.</p></li>
 </ul>
 </section>
@@ -2928,7 +2931,7 @@ BACKUP_KEEP=8
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></li>
-<li><p><strong>What it does</strong>: The Redis server for the <code class="docutils literal notranslate"><span class="pre">default</span></code> cache in <a class="reference internal" href="#caches"><code class="docutils literal notranslate"><span class="pre">CACHES</span></code></a>, for the Redis panel in <a class="reference internal" href="#dj-redis-panel-settings"><code class="docutils literal notranslate"><span class="pre">DJ_REDIS_PANEL_SETTINGS</span></code></a> and for <a class="reference internal" href="#celery-broker-url"><code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code></a>. In production it must be set. In development, leaving it unset holds every cache in memory and runs tasks in the calling process.</p></li>
+<li><p><strong>What it does</strong>: The Redis server for the <code class="docutils literal notranslate"><span class="pre">default</span></code> cache in <a class="reference internal" href="#caches"><code class="docutils literal notranslate"><span class="pre">CACHES</span></code></a>, which uses the database the URL names, or <code class="docutils literal notranslate"><span class="pre">0</span></code>, and for the Redis panel in <a class="reference internal" href="#dj-redis-panel-settings"><code class="docutils literal notranslate"><span class="pre">DJ_REDIS_PANEL_SETTINGS</span></code></a>. <a class="reference internal" href="#celery-broker-url"><code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code></a> and <a class="reference internal" href="#celery-result-backend"><code class="docutils literal notranslate"><span class="pre">CELERY_RESULT_BACKEND</span></code></a> use the same server on databases <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">2</span></code>, unless their own variables are set. In production it must be set. In development, leaving it unset holds every cache in memory and runs tasks in the calling process.</p></li>
 <li><p><strong>Accepts</strong>: A Redis URL such as <code class="docutils literal notranslate"><span class="pre">&quot;redis://redis:6379/0&quot;</span></code>.</p></li>
 </ul>
 </section>
@@ -2993,17 +2996,6 @@ BACKUP_KEEP=8
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></li>
 <li><p><strong>What it does</strong>: The share of requests Sentry traces. It applies only when <a class="reference internal" href="#sentry-dsn"><code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code></a> is set.</p></li>
 <li><p><strong>Accepts</strong>: A number from <code class="docutils literal notranslate"><span class="pre">0.0</span></code> to <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></li>
-</ul>
-</section>
-<section id="variables-nothing-reads">
-<h3>Variables nothing reads<a class="headerlink" aria-label="Link to this heading: Variables nothing reads" href="#variables-nothing-reads" title="Link to this heading">¶</a></h3>
-<p>FairDM declares these variables when it builds the environment reader, and no setting is built from them. Setting them changes nothing.</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">DJANGO_CACHE</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">DJANGO_READ_DOT_ENV_FILE</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">DJANGO_SECURE</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FAIRDM_ALLOW_PUBLIC_REGISTRATION</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">USE_DOCKER</span></code></p></li>
 </ul>
 </section>
 </section>
@@ -3323,7 +3315,6 @@ BACKUP_KEEP=8
 <li><a class="daisy-toc-link reference internal" href="#s3-secret-access-key"><code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#sentry-environment"><code class="docutils literal notranslate"><span class="pre">SENTRY_ENVIRONMENT</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#sentry-traces-sample-rate"><code class="docutils literal notranslate"><span class="pre">SENTRY_TRACES_SAMPLE_RATE</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#variables-nothing-reads">Variables nothing reads</a></li>
 </ul>
 </li>
 </ul>

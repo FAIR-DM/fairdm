@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.management.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Management commands for FairDM. Subpackages: fairdm.management.commands- fairdm.management.commands.cleanup_permissions, fairdm.management.commands.generate_fake_data, fairdm.management.commands.sh..." />
-<meta name="description" content="Management commands for FairDM. Subpackages: fairdm.management.commands- fairdm.management.commands.cleanup_permissions, fairdm.management.commands.generate_fake_data, fairdm.management.commands.sh..." />
+<meta property="og:description" content="Management commands for FairDM. Subpackages: fairdm.management.commands- fairdm.management.commands.fairdm_start_checks, fairdm.management.commands.cleanup_permissions, fairdm.management.commands.g..." />
+<meta name="description" content="Management commands for FairDM. Subpackages: fairdm.management.commands- fairdm.management.commands.fairdm_start_checks, fairdm.management.commands.cleanup_permissions, fairdm.management.commands.g..." />
 
     <title>fairdm.management &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -417,12 +418,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="toctree-wrapper compound">
 <ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm.management.commands"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.fairdm_start_checks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.fairdm_start_checks</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.cleanup_permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.cleanup_permissions</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.generate_fake_data.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.generate_fake_data</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.show_config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.show_config</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.create_dev_accounts.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.create_dev_accounts</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.upgrade_vocabularies.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.upgrade_vocabularies</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.seed_licenses.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.seed_licenses</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.commands.migrate_locked.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.migrate_locked</span></code></a></li>
 </ul>
 </li>
 </ul>

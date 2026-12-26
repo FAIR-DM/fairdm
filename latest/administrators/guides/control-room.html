@@ -260,8 +260,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p><strong>Celery</strong> shows you the background workers that are running, the queues and the tasks. When it lists no worker, nothing takes tasks from the queue, and syncs and backups wait until a worker starts.</p>
 <p>When a service is down, you can still open its panel, and it tells you it cannot connect, so you know which part is at fault.</p>
 <div class="warning admonition">
-<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Flushing the cache empties the queue too</p>
-<p>You can flush the cache from the cache panel, and doing so clears the whole Redis database. If your portal’s cache and task queue share one Redis, as they do unless whoever deploys it separates them, every task waiting in the queue is lost with it.</p>
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Flushing the cache clears its whole Redis database</p>
+<p>You can flush the cache from the cache panel, and doing so clears the whole Redis database the cache uses. The task queue and the task results are kept in other databases of the same Redis, so tasks waiting in the queue survive. If whoever deploys your portal points the queue at the cache’s database, every waiting task is lost with it.</p>
 </div>
 </section>
 <section id="scheduled-tasks">

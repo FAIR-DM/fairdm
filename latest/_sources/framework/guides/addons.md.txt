@@ -32,7 +32,7 @@ The setup module is a file of settings, which FairDM runs with the portal's sett
 
 The line extends `INSTALLED_APPS` where it could have assigned it, because the list already holds FairDM's apps and the portal's. The module follows five rules:
 
-**It is one file.** `__fdm_setup_module__` names a module, never a package. A package is found but can't be applied, and the addon is skipped with an error that says so, in every environment.
+**It is one file.** `__fdm_setup_module__` names a module, never a package. A package is found but can't be applied, so a production portal stops with an error that names the addon, and a `development` portal skips the addon with a warning.
 
 **It extends what is there.** A list is extended with `[*LIST, "new"]` or `+=`, and a dictionary is changed by assigning an item, so the entries FairDM and the portal put there stay.
 
@@ -91,19 +91,19 @@ The page is served at `/loans/` and named `my-loans`. FairDM's own addresses com
 
 ## When an addon fails
 
-A broken setup module is a mistake worth stopping for in production and a nuisance in development. In `development` FairDM logs the problem and skips the addon, so the rest of the portal can still be worked on. In every other environment, `production` and any name FairDM ships no override for, a setup module that can't be found or that raises stops the portal.
+A broken setup module is a mistake worth stopping for in production and a nuisance in development. In `development` FairDM logs the problem and skips the addon, so the rest of the portal can still be worked on. In every other environment, `production` and any name FairDM ships no override for, an addon that can't be imported, that defines no `__fdm_setup_module__`, whose setup module can't be found or that raises stops the portal.
 
 | What went wrong | Any environment but `development` | `development` |
 |---|---|---|
-| The package can't be imported | Logs the error and skips the addon | The same |
-| The package has no `__fdm_setup_module__` | Logs a warning and skips the addon | The same |
+| The package can't be imported | Raises `ImproperlyConfigured` | Logs a warning and skips the addon |
+| The package has no `__fdm_setup_module__` | Raises `ImproperlyConfigured` | Logs a warning and skips the addon |
 | The setup module can't be found | Raises `ImproperlyConfigured` | Logs a warning and skips the addon |
 | The setup module raises | Raises `ImproperlyConfigured` | Logs a warning and skips the addon |
 
-The messages name the addon. A portal that lists `loan` where it meant `loans` logs this, and starts without the addon:
+The messages name the addon. A portal that lists `loan` where it meant `loans` stops in production with the first line below, and logs it as a warning in `development`:
 
 ```text
-Could not import addon 'loan': No module named 'loan'
+django.core.exceptions.ImproperlyConfigured: Addon 'loan': could not be imported: No module named 'loan'
 ```
 
 A package whose `__fdm_setup_module__` names a module that isn't there stops a production portal with:
@@ -117,12 +117,6 @@ A setup module with a typo, `MIDDLEWARE = [*MIDDLWARE, "loans.middleware.Audit"]
 ```text
 django.core.exceptions.ImproperlyConfigured: Addon 'loans' setup module raised while applying its settings: name 'MIDDLWARE' is not defined
 ```
-
-:::{admonition} A missing addon only logs
-:class: warning
-
-A package that can't be imported, or that defines no `__fdm_setup_module__`, is skipped in production too, with a line in the log and nothing else. A portal that depends on an addon should check that [`show_config`](../../portal-developers/reference/configuration.md#addons) shows `addons: found`, or its first sign of the problem is a missing page.
-:::
 
 ## Addon or app?
 

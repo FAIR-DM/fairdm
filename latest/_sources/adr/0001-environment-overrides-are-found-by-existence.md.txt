@@ -14,8 +14,8 @@ exists, and is skipped silently if it does not.** There is no list of permitted 
 and no name is special apart from being the one FairDM happens to ship a module for. An environment
 nobody ships a module for resolves to the production baseline without error.
 
-The portal's override is resolved **beside its settings module**, captured before `split_settings`
-overwrites `__file__`. It is not resolved from a directory named `config`.
+The portal's override is resolved **beside its settings module**, from that module's own `__file__`.
+It is not resolved from a directory named `config`.
 
 ## Why
 

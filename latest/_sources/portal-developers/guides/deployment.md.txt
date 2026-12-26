@@ -65,12 +65,14 @@ Compose reads `$` in `.env` as the start of a variable. Write `$$` for each `$` 
 
 | Step | When |
 | --- | --- |
-| `migrate` and `collectstatic` | On every start of the `django` container, by itself |
+| `migrate`, the start checks and `collectstatic` | On every start of the `django` container, by itself |
 | `sync_vocabularies` | On a new database, and after each update of FairDM, which may bring new vocabulary releases. Safe to repeat |
 | `seed_licenses` | On a new database, and after each update of FairDM. A licence you edited is left as it is |
 | `createsuperuser` | Once, for the first administrator |
 
 A step that should run on every start becomes a [start step](../how-to/add-a-start-step-to-a-container.md) instead.
+
+The start checks are `python manage.py fairdm_start_checks`. They read the database and run `gpg`, so the image runs them once, after `migrate`, and they ignore `SILENCED_SYSTEM_CHECKS`. A portal that does not start from FairDM's image runs the same command after `migrate` and before it starts serving. `python manage.py check --deploy --tag web_start` runs them on demand.
 
 ## Files and backups
 

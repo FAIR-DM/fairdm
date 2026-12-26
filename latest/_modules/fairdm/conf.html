@@ -546,12 +546,17 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">environment overrides selected by the DJANGO_ENV variable, and addon</span>
 <span class="sd">integration.</span>
 
-<span class="sd">Also holds ``record``, the provenance of the layers ``setup()`` composes.</span>
-<span class="sd">``setup()`` snapshots the caller's scope before and after each layer's</span>
-<span class="sd">``include()`` call and records the delta: the uppercase setting names that layer</span>
-<span class="sd">wrote. Never a value, because the scope holds ``SECRET_KEY`` and the database and</span>
-<span class="sd">email passwords. The record lives here rather than in settings so it never</span>
-<span class="sd">appears in a settings dump. ``show_config`` reads it after ``django.setup()``.</span>
+<span class="sd">Also holds ``record``, the provenance of the layers ``setup()`` composes. ``setup()``</span>
+<span class="sd">snapshots the caller's scope before and after each layer's ``include()`` call and</span>
+<span class="sd">records the delta: the uppercase setting names that layer wrote. Each layer's entry</span>
+<span class="sd">holds names only, because the scope holds ``SECRET_KEY`` and the database and email</span>
+<span class="sd">passwords. The record lives here rather than in settings so it never appears in a</span>
+<span class="sd">settings dump. ``show_config`` reads it after ``django.setup()``.</span>
+
+<span class="sd">At the end of ``setup()`` the record also keeps the composed scope, values included, in</span>
+<span class="sd">memory. It exists for one comparison: whether a setting's resolved value differs from</span>
+<span class="sd">what ``setup()`` composed, which means the portal's settings module changed it</span>
+<span class="sd">afterwards. The values are never printed or logged.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -586,12 +591,14 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_layers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Layer</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">composed</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Provenance.reset">
 <a class="viewcode-back" href="../../framework/reference/api/fairdm/fairdm.conf.html#fairdm.conf.Provenance.reset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Clear the record so a second ``setup()`` call replaces it rather than appends."""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_layers</span> <span class="o">=</span> <span class="p">[]</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layers</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">composed</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="Provenance.add_layer">
@@ -642,15 +649,60 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
+<div class="viewcode-block" id="Provenance.keep_composed_scope">
+<a class="viewcode-back" href="../../framework/reference/api/fairdm/fairdm.conf.html#fairdm.conf.Provenance.keep_composed_scope">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">keep_composed_scope</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">composed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Keep the scope ``setup()`` composed, to detect later assignments to it.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            composed: The uppercase settings as ``setup()`` leaves them. Held in memory</span>
+<span class="sd">                only for ``changed_after_setup`` and never printed.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">composed</span> <span class="o">=</span> <span class="n">composed</span></div>
+
+
+<div class="viewcode-block" id="Provenance.changed_after_setup">
+<a class="viewcode-back" href="../../framework/reference/api/fairdm/fairdm.conf.html#fairdm.conf.Provenance.changed_after_setup">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">changed_after_setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">setting</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">explicitly_set</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return whether the settings module changed ``setting`` after ``setup()``.</span>
+
+<span class="sd">        A name ``setup()`` did not compose counts as changed when Django holds it as</span>
+<span class="sd">        explicitly set, because only the settings module can have set it. Any other name</span>
+<span class="sd">        is compared with what ``setup()`` composed, by value for lists, dictionaries and</span>
+<span class="sd">        sets and by identity for everything else.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            setting: The setting name.</span>
+<span class="sd">            value: The value Django's settings resolve for it.</span>
+<span class="sd">            explicitly_set: Whether Django's settings hold the name as explicitly set</span>
+<span class="sd">                (``settings.is_overridden(setting)``).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``False`` when no ``setup()`` has run since the record was last reset.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">composed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">setting</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">composed</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">explicitly_set</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">_written_keys</span>
+
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_written_keys</span><span class="p">({</span><span class="n">setting</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">composed</span><span class="p">[</span><span class="n">setting</span><span class="p">]},</span> <span class="p">{</span><span class="n">setting</span><span class="p">:</span> <span class="n">value</span><span class="p">}))</span></div>
+
+
 <div class="viewcode-block" id="Provenance.replace">
 <a class="viewcode-back" href="../../framework/reference/api/fairdm/fairdm.conf.html#fairdm.conf.Provenance.replace">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Restore a previously captured layer list, discarding the current one.</span>
 
+<span class="sd">        The composed scope is discarded too: it belongs to a ``setup()`` call whose</span>
+<span class="sd">        layers are no longer the record.</span>
+
 <span class="sd">        Args:</span>
 <span class="sd">            layers: The layers to restore, in application order.</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_layers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_layers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">composed</span> <span class="o">=</span> <span class="kc">None</span></div>
 </div>
 
 

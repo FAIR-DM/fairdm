@@ -21,6 +21,18 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`run_serious_checks <fairdm.apps.run_serious_checks>`
+  - ```{autodoc2-docstring} fairdm.apps.run_serious_checks
+    :summary:
+    ```
+````
+
 ### API
 
 `````{py:class} FairDMConfig(app_name, app_module)
@@ -81,3 +93,10 @@ Bases: {py:obj}`django.apps.AppConfig`
 ````
 
 `````
+
+````{py:function} run_serious_checks(tag: str) -> None
+:canonical: fairdm.apps.run_serious_checks
+
+```{autodoc2-docstring} fairdm.apps.run_serious_checks
+```
+````

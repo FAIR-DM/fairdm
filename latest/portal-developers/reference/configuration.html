@@ -478,14 +478,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </thead>
 <tbody>
 <tr class="row-even"><td><p>The package cannot be imported</p></td>
-<td><p>Logs an error and skips the addon</p></td>
-<td><p>Logs an error and skips the addon</p></td>
+<td><p>Raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> naming the addon</p></td>
+<td><p>Logs a warning and skips the addon</p></td>
 </tr>
 <tr class="row-odd"><td><p>The package has no <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code></p></td>
-<td><p>Logs a warning and skips the addon</p></td>
+<td><p>Raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> naming the addon</p></td>
 <td><p>Logs a warning and skips the addon</p></td>
 </tr>
-<tr class="row-even"><td><p>The setup module cannot be found</p></td>
+<tr class="row-even"><td><p>The setup module cannot be found, or is a package</p></td>
 <td><p>Raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> naming the addon</p></td>
 <td><p>Logs a warning and skips the addon</p></td>
 </tr>
@@ -548,12 +548,12 @@ REDIS_URL=redis://localhost:6379/0
 <td><p>One line for each layer <code class="docutils literal notranslate"><span class="pre">setup()</span></code> considered, in order, as <code class="docutils literal notranslate"><span class="pre">&lt;layer&gt;:</span> <span class="pre">found</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;layer&gt;:</span> <span class="pre">absent</span></code>. The layers are named <code class="docutils literal notranslate"><span class="pre">baseline</span></code>, <code class="docutils literal notranslate"><span class="pre">fairdm</span> <span class="pre">override</span></code>, <code class="docutils literal notranslate"><span class="pre">addons</span></code> and <code class="docutils literal notranslate"><span class="pre">portal</span> <span class="pre">override</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_config</span> <span class="pre">SETTING</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">SETTING</span> <span class="pre">=</span> <span class="pre">&lt;value&gt;</span> <span class="pre">(&lt;layer&gt;)</span></code>, where the layer is the last of those four that changed the setting, or <code class="docutils literal notranslate"><span class="pre">unattributed</span></code> when none did. A secret value is cleansed first.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SETTING</span> <span class="pre">=</span> <span class="pre">&lt;value&gt;</span> <span class="pre">(&lt;layer&gt;)</span></code>, where the layer is the last of those four that changed the setting, <code class="docutils literal notranslate"><span class="pre">portal</span> <span class="pre">settings</span> <span class="pre">module</span></code> when the portal’s settings module changed it after <code class="docutils literal notranslate"><span class="pre">setup()</span></code> returned (by assigning it, or by changing a list or dictionary in place), or <code class="docutils literal notranslate"><span class="pre">unattributed</span></code> when nothing did. A secret value is cleansed first.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The command reports layers 1 to 4. An assignment in the portal’s settings module after the <code class="docutils literal notranslate"><span class="pre">setup()</span></code> call is not a layer it records, so for a setting you assign there it names the layer that set the value before your assignment, or <code class="docutils literal notranslate"><span class="pre">unattributed</span></code>.</p>
+<p>The four recorded layers are the ones <code class="docutils literal notranslate"><span class="pre">setup()</span></code> applies. A setting that the portal’s settings module assigns or changes in place after <code class="docutils literal notranslate"><span class="pre">setup()</span></code> returns is reported as <code class="docutils literal notranslate"><span class="pre">portal</span> <span class="pre">settings</span> <span class="pre">module</span></code>.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-e<span class="w"> </span><span class="nv">DJANGO_ENV</span><span class="o">=</span>production<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>show_config
 <span class="go">baseline: found</span>
 <span class="go">fairdm override: absent</span>
@@ -566,7 +566,7 @@ REDIS_URL=redis://localhost:6379/0
 </section>
 <section id="boot-checks">
 <h2>Boot checks<a class="headerlink" aria-label="Link to this heading: Boot checks" href="#boot-checks" title="Link to this heading">¶</a></h2>
-<p>When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span></code> runs the full set against production standards in any environment. The checks, their ids and their fixes are in <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a>.</p>
+<p>When the settings in force are the production baseline, FairDM runs its production-critical checks, the ones that read only the configuration, as each process of the portal starts and stops the process if one fails. The checks that read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code> run once, when the container image starts the <code class="docutils literal notranslate"><span class="pre">web</span></code> service. A portal that does not use the image runs <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span></code> before it starts serving. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--deploy</span></code> runs the full set against production standards in any environment. The checks, their ids and their fixes are in <a class="reference internal" href="../../administrators/reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a>.</p>
 </section>
 </section>
 

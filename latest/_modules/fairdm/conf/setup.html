@@ -752,9 +752,8 @@ window.runMermaid = runMermaid;</script>
 
     <span class="n">caller_globals</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">stack</span><span class="p">()[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">f_globals</span>
 
-    <span class="c1"># Captured before `__file__` is overwritten below for split_settings. A settings module</span>
-    <span class="c1"># with no usable `__file__` (generated, or imported from an archive) cannot be anchored,</span>
-    <span class="c1"># so the portal override lookup is skipped.</span>
+    <span class="c1"># A settings module with no usable `__file__` (generated, or imported from an</span>
+    <span class="c1"># archive) cannot be anchored, so the portal override lookup is skipped.</span>
     <span class="n">portal_settings_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">caller_file</span> <span class="o">=</span> <span class="n">caller_globals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__file__"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">caller_file</span><span class="p">:</span>
@@ -799,9 +798,10 @@ window.runMermaid = runMermaid;</script>
             <span class="s2">"BASE_DIR"</span><span class="p">:</span> <span class="n">base_dir</span><span class="p">,</span>
             <span class="s2">"FAIRDM_APPS"</span><span class="p">:</span> <span class="n">apps</span><span class="p">,</span>
             <span class="s2">"DJANGO_ENV"</span><span class="p">:</span> <span class="n">env_profile</span><span class="p">,</span>
-            <span class="s2">"__file__"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span>
         <span class="p">}</span>
     <span class="p">)</span>
+    <span class="c1"># `include()` reads the caller's `__file__` even when every path is absolute.</span>
+    <span class="n">caller_globals</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"__file__"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
 
     <span class="c1"># Each layer's contribution is the delta of the scope's uppercase keys around its</span>
     <span class="c1"># `include()` call.</span>
@@ -810,27 +810,31 @@ window.runMermaid = runMermaid;</script>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Loading production baseline settings..."</span><span class="p">)</span>
 
     <span class="c1"># Order matters: later modules read names the earlier ones define.</span>
+    <span class="n">settings_directory</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"settings"</span>
     <span class="n">settings_modules</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">"settings/apps.py"</span><span class="p">,</span>
-        <span class="s2">"settings/security.py"</span><span class="p">,</span>
-        <span class="s2">"settings/database.py"</span><span class="p">,</span>
-        <span class="s2">"settings/cache.py"</span><span class="p">,</span>
-        <span class="s2">"settings/static_media.py"</span><span class="p">,</span>
-        <span class="s2">"settings/celery.py"</span><span class="p">,</span>
-        <span class="s2">"settings/control_room.py"</span><span class="p">,</span>
-        <span class="s2">"settings/auth.py"</span><span class="p">,</span>
-        <span class="s2">"settings/logging.py"</span><span class="p">,</span>
-        <span class="s2">"settings/email.py"</span><span class="p">,</span>
-        <span class="s2">"settings/addons.py"</span><span class="p">,</span>
-        <span class="s2">"settings/api.py"</span><span class="p">,</span>
+        <span class="s2">"apps.py"</span><span class="p">,</span>
+        <span class="s2">"security.py"</span><span class="p">,</span>
+        <span class="s2">"database.py"</span><span class="p">,</span>
+        <span class="s2">"cache.py"</span><span class="p">,</span>
+        <span class="s2">"static_media.py"</span><span class="p">,</span>
+        <span class="s2">"celery.py"</span><span class="p">,</span>
+        <span class="s2">"control_room.py"</span><span class="p">,</span>
+        <span class="s2">"auth.py"</span><span class="p">,</span>
+        <span class="s2">"logging.py"</span><span class="p">,</span>
+        <span class="s2">"email.py"</span><span class="p">,</span>
+        <span class="s2">"addons.py"</span><span class="p">,</span>
+        <span class="s2">"api.py"</span><span class="p">,</span>
     <span class="p">]</span>
 
     <span class="n">before</span> <span class="o">=</span> <span class="n">_snapshot_scope</span><span class="p">(</span><span class="n">caller_globals</span><span class="p">)</span>
-    <span class="n">include</span><span class="p">(</span><span class="o">*</span><span class="n">settings_modules</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">caller_globals</span><span class="p">)</span>
+    <span class="n">include</span><span class="p">(</span>
+        <span class="o">*</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">settings_directory</span> <span class="o">/</span> <span class="n">module</span><span class="p">)</span> <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">settings_modules</span><span class="p">),</span>
+        <span class="n">scope</span><span class="o">=</span><span class="n">caller_globals</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">after</span> <span class="o">=</span> <span class="n">_uppercase_scope</span><span class="p">(</span><span class="n">caller_globals</span><span class="p">)</span>
     <span class="n">record</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span>
         <span class="s2">"baseline"</span><span class="p">,</span>
-        <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"settings"</span><span class="p">),</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">settings_directory</span><span class="p">),</span>
         <span class="kc">True</span><span class="p">,</span>
         <span class="n">_written_keys</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">),</span>
     <span class="p">)</span>
@@ -843,7 +847,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"Applying FairDM </span><span class="si">{</span><span class="n">env_profile</span><span class="si">}</span><span class="s2"> overrides from </span><span class="si">{</span><span class="n">fairdm_override</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
-        <span class="n">include</span><span class="p">(</span><span class="n">fairdm_override</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">caller_globals</span><span class="p">)</span>
+        <span class="n">include</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fairdm_override</span><span class="p">),</span> <span class="n">scope</span><span class="o">=</span><span class="n">caller_globals</span><span class="p">)</span>
     <span class="n">after</span> <span class="o">=</span> <span class="n">_uppercase_scope</span><span class="p">(</span><span class="n">caller_globals</span><span class="p">)</span>
     <span class="n">record</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span>
         <span class="s2">"fairdm override"</span><span class="p">,</span>
@@ -915,6 +919,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">caller_globals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PARLER_LANGUAGES"</span><span class="p">,</span> <span class="p">{}),</span>
         <span class="n">caller_globals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PARLER_DEFAULT_LANGUAGE_CODE"</span><span class="p">),</span>
     <span class="p">)</span>
+
+    <span class="n">record</span><span class="o">.</span><span class="n">keep_composed_scope</span><span class="p">(</span><span class="n">_snapshot_scope</span><span class="p">(</span><span class="n">caller_globals</span><span class="p">))</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"✅ Configuration complete"</span><span class="p">)</span></div>
 

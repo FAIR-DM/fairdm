@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.management.commands.cleanup_permissions.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Management command that removes permission rows no model declares. Module Contents: Classes:,, Command, Delete permissions that are not in any model’s default_permissions or Meta.permissions.,,,, API:" />
-<meta name="description" content="Management command that removes permission rows no model declares. Module Contents: Classes:,, Command, Delete permissions that are not in any model’s default_permissions or Meta.permissions.,,,, API:" />
+<meta property="og:description" content="Management command that removes permission rows no model declares. Module Contents: Classes:,, Command, Delete permissions that no model declares and no installed package creates.,,,, API:" />
+<meta name="description" content="Management command that removes permission rows no model declares. Module Contents: Classes:,, Command, Delete permissions that no model declares and no installed package creates.,,,, API:" />
 
     <title>fairdm.management.commands.cleanup_permissions &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -60,7 +60,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="fairdm.management.commands.generate_fake_data" href="fairdm.management.commands.generate_fake_data.html" />
-    <link rel="prev" title="fairdm.management.commands" href="fairdm.management.commands.html" /> 
+    <link rel="prev" title="fairdm.management.commands.fairdm_start_checks" href="fairdm.management.commands.fairdm_start_checks.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -411,7 +412,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command"><code class="docutils literal notranslate"><span class="pre">Command</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.help"><code class="docutils literal notranslate"><span class="pre">Command.help</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.add_arguments"><code class="docutils literal notranslate"><span class="pre">Command.add_arguments()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.handle"><code class="docutils literal notranslate"><span class="pre">Command.handle()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.expected_permissions"><code class="docutils literal notranslate"><span class="pre">Command.expected_permissions()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -432,7 +435,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.management.commands.cleanup_permissions.Command" title="fairdm.management.commands.cleanup_permissions.Command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Command</span></code></a></p></td>
-<td><p>Delete permissions that are not in any model’s default_permissions or Meta.permissions.</p></td>
+<td><p>Delete permissions that no model declares and no installed package creates.</p></td>
 </tr>
 </tbody>
 </table>
@@ -444,18 +447,36 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.management.commands.cleanup_permissions.Command">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stderr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Command" href="#fairdm.management.commands.cleanup_permissions.Command" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.core.management.base.BaseCommand</span></code></p>
-<p>Delete permissions that are not in any model’s default_permissions or Meta.permissions.</p>
+<p>Delete permissions that no model declares and no installed package creates.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.management.commands.cleanup_permissions.Command.help">
 <span class="sig-name descname"><span class="pre">help</span></span><a class="headerlink" aria-label="Link to this definition: help" href="#fairdm.management.commands.cleanup_permissions.Command.help" title="Link to this definition">¶</a></dt>
-<dd><p>“Remove any permissions not defined in models’ default_permissions or Meta.permissions.”</p>
+<dd><p>“Remove any permissions not defined in models’ default_permissions or Meta.permissions, or created by…”</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.management.commands.cleanup_permissions.Command.add_arguments">
+<span class="sig-name descname"><span class="pre">add_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parser</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">django.core.management.base.CommandParser</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: add_arguments" href="#fairdm.management.commands.cleanup_permissions.Command.add_arguments" title="Link to this definition">¶</a></dt>
+<dd><p>Add the <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.management.commands.cleanup_permissions.Command.handle">
-<span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: handle" href="#fairdm.management.commands.cleanup_permissions.Command.handle" title="Link to this definition">¶</a></dt>
-<dd><p>Find and delete the stale permissions.</p>
+<span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: handle" href="#fairdm.management.commands.cleanup_permissions.Command.handle" title="Link to this definition">¶</a></dt>
+<dd><p>Find the stale permissions, and delete them unless this is a dry run.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.management.commands.cleanup_permissions.Command.expected_permissions">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">expected_permissions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: expected_permissions" href="#fairdm.management.commands.cleanup_permissions.Command.expected_permissions" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">(content</span> <span class="pre">type</span> <span class="pre">id,</span> <span class="pre">codename)</span></code> for each permission that should exist.</p>
+<p>Django gives a proxy model its own content type, so each model is looked up
+under its own, not its concrete model’s. django-adminactions adds one permission
+per action to the concrete model’s content type, without declaring it in any
+<code class="docutils literal notranslate"><span class="pre">Meta</span></code>.</p>
+<p>Returns:
+The permissions the installed models and packages create.</p>
 </dd></dl>
 
 </dd></dl>
@@ -467,9 +488,9 @@ commentsRunWhenDOMLoaded(addUtterances);
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.management.commands.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.management.commands.fairdm_start_checks.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.fairdm_start_checks</span></code></span></span>
               </a>
               <a href="fairdm.management.commands.generate_fake_data.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management.commands.generate_fake_data</span></code></span></span>
@@ -489,7 +510,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command"><code class="docutils literal notranslate"><span class="pre">Command</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.help"><code class="docutils literal notranslate"><span class="pre">Command.help</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.add_arguments"><code class="docutils literal notranslate"><span class="pre">Command.add_arguments()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.handle"><code class="docutils literal notranslate"><span class="pre">Command.handle()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.cleanup_permissions.Command.expected_permissions"><code class="docutils literal notranslate"><span class="pre">Command.expected_permissions()</span></code></a></li>
 </ul>
 </li>
 </ul>

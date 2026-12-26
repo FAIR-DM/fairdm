@@ -20,7 +20,7 @@ This guide adds a start step that loads the sediment portal's vocabularies. It b
    ```{literalinclude} ../example/Dockerfile
    :language: dockerfile
    :caption: Dockerfile
-   :start-at: COPY --chown=fairdm:fairdm . /app
+   :start-at: COPY . /app
    :emphasize-lines: 2
    ```
 

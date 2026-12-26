@@ -546,7 +546,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">application order, each marked found or absent. Given a setting name,</span>
 <span class="sd">reports that setting's resolved value and the layer that produced it — the</span>
 <span class="sd">value passed through ``SafeExceptionReporterFilter().cleanse_setting()``</span>
-<span class="sd">first, so a secret never reaches stdout.</span>
+<span class="sd">first, so a secret never reaches stdout. A setting the portal's settings module</span>
+<span class="sd">changed after ``setup()`` returned is attributed to ``portal settings module``.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
@@ -603,8 +604,14 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        """</span>
         <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">cleansed</span> <span class="o">=</span> <span class="n">SafeExceptionReporterFilter</span><span class="p">()</span><span class="o">.</span><span class="n">cleanse_setting</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-        <span class="n">layer</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">producer</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="n">layer_name</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"unattributed"</span>
+        <span class="c1"># The django-stubs `Settings` type omits `is_overridden`, which `LazySettings`</span>
+        <span class="c1"># has.</span>
+        <span class="n">explicitly_set</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">is_overridden</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># type: ignore[misc]</span>
+        <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">changed_after_setup</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">explicitly_set</span><span class="p">):</span>
+            <span class="n">layer_name</span> <span class="o">=</span> <span class="s2">"portal settings module"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">layer</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">producer</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">layer_name</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"unattributed"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">cleansed</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span></div>
 
 </pre></div>

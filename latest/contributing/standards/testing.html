@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -591,7 +592,7 @@ project’s media directory.</p></li>
 <td><p>Evaluate the queryset or render the page once to warm caches, then render with one record and with several and assert the same query count under <code class="docutils literal notranslate"><span class="pre">django_assert_num_queries</span></code>. The only absolute count allowed is a constant 1. Never pin a count that grows with rows, and never time a request.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Migrations are complete</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">makemigrations</span> <span class="pre">--check</span></code> is clean after the change.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">makemigrations</span> <span class="pre">--check</span></code> is clean after the change.</p></td>
 </tr>
 <tr class="row-even"><td><p>Every model field has <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">help_text</span></code></p></td>
 <td><p>One test that walks every field of every model, collects the fields that lack either and reports them together (section 7). Package fields need both as lazy translations, demo fields as plain text because the demo app is never translated. A field a dependency declares is listed in the test with the dependency named. Never one test per field, and never asserting the wording.</p></td>

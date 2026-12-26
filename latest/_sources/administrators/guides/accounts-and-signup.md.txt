@@ -35,7 +35,7 @@ Three things decide whether a visitor can make an account for themselves.
 
 Untick **Active** again to close signup. Accounts that exist keep working.
 
-**Invitation-only signup.** The [`FAIRDM_INVITATION_ONLY_SIGNUP`](../../portal-developers/reference/settings.md#fairdm_invitation_only_signup) setting, which whoever deploys your portal changes. When it is `True` and the switch is on, the signup page takes only people whose address your portal already knows to be theirs, such as someone who follows an invitation and chooses to set up an account. Everyone else is refused. Use it if your portal serves a known group, and send invitations as [People and profiles](people-and-profiles.md#invitations) describes.
+**Invitation-only signup.** The [`FAIRDM_INVITATION_ONLY_SIGNUP`](../../portal-developers/reference/settings.md#fairdm_invitation_only_signup) setting, which whoever deploys your portal changes. When it is `True` and the switch is on, the signup page takes only people whose address your portal already knows to be theirs, such as someone who follows an invitation and chooses to set up an account. Everyone else is refused. It can also be set without editing the settings, as the `FAIRDM_INVITATION_ONLY_SIGNUP` environment variable. Use it if your portal serves a known group, and send invitations as [People and profiles](people-and-profiles.md#invitations) describes.
 
 **The sign-up links.** The home page offers **Create account** while the [`ACCOUNT_ALLOW_REGISTRATION`](../../portal-developers/reference/settings.md#account_allow_registration) setting is `True`, which is its default. The setting only hides the links. The signup page still opens for anyone who has its address, so close signup with the switch.
 

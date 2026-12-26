@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -422,6 +423,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.add_layer"><code class="docutils literal notranslate"><span class="pre">Provenance.add_layer()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.layers"><code class="docutils literal notranslate"><span class="pre">Provenance.layers()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.producer"><code class="docutils literal notranslate"><span class="pre">Provenance.producer()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.keep_composed_scope"><code class="docutils literal notranslate"><span class="pre">Provenance.keep_composed_scope()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.changed_after_setup"><code class="docutils literal notranslate"><span class="pre">Provenance.changed_after_setup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.replace"><code class="docutils literal notranslate"><span class="pre">Provenance.replace()</span></code></a></li>
 </ul>
 </li>
@@ -440,12 +443,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Provides a production-ready Django configuration baseline, layered with
 environment overrides selected by the DJANGO_ENV variable, and addon
 integration.</p>
-<p>Also holds <code class="docutils literal notranslate"><span class="pre">record</span></code>, the provenance of the layers <code class="docutils literal notranslate"><span class="pre">setup()</span></code> composes.
-<code class="docutils literal notranslate"><span class="pre">setup()</span></code> snapshots the caller’s scope before and after each layer’s
-<code class="docutils literal notranslate"><span class="pre">include()</span></code> call and records the delta: the uppercase setting names that layer
-wrote. Never a value, because the scope holds <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> and the database and
-email passwords. The record lives here rather than in settings so it never
-appears in a settings dump. <code class="docutils literal notranslate"><span class="pre">show_config</span></code> reads it after <code class="docutils literal notranslate"><span class="pre">django.setup()</span></code>.</p>
+<p>Also holds <code class="docutils literal notranslate"><span class="pre">record</span></code>, the provenance of the layers <code class="docutils literal notranslate"><span class="pre">setup()</span></code> composes. <code class="docutils literal notranslate"><span class="pre">setup()</span></code>
+snapshots the caller’s scope before and after each layer’s <code class="docutils literal notranslate"><span class="pre">include()</span></code> call and
+records the delta: the uppercase setting names that layer wrote. Each layer’s entry
+holds names only, because the scope holds <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> and the database and email
+passwords. The record lives here rather than in settings so it never appears in a
+settings dump. <code class="docutils literal notranslate"><span class="pre">show_config</span></code> reads it after <code class="docutils literal notranslate"><span class="pre">django.setup()</span></code>.</p>
+<p>At the end of <code class="docutils literal notranslate"><span class="pre">setup()</span></code> the record also keeps the composed scope, values included, in
+memory. It exists for one comparison: whether a setting’s resolved value differs from
+what <code class="docutils literal notranslate"><span class="pre">setup()</span></code> composed, which means the portal’s settings module changed it
+afterwards. The values are never printed or logged.</p>
 <section id="subpackages">
 <h2>Subpackages<a class="headerlink" aria-label="Link to this heading: Subpackages" href="#subpackages" title="Link to this heading">¶</a></h2>
 <div class="toctree-wrapper compound">
@@ -472,6 +479,7 @@ appears in a settings dump. <code class="docutils literal notranslate"><span cla
 <h2>Submodules<a class="headerlink" aria-label="Link to this heading: Submodules" href="#submodules" title="Link to this heading">¶</a></h2>
 <div class="toctree-wrapper compound">
 <ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.redis_urls.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.redis_urls</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.checks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.checks</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.urls.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.urls</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.addons.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf.addons</span></code></a></li>
@@ -591,9 +599,37 @@ The producing layer, or <code class="docutils literal notranslate"><span class="
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.conf.Provenance.keep_composed_scope">
+<span class="sig-name descname"><span class="pre">keep_composed_scope</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">composed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/conf.html#Provenance.keep_composed_scope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: keep_composed_scope" href="#fairdm.conf.Provenance.keep_composed_scope" title="Link to this definition">¶</a></dt>
+<dd><p>Keep the scope <code class="docutils literal notranslate"><span class="pre">setup()</span></code> composed, to detect later assignments to it.</p>
+<p>Args:
+composed: The uppercase settings as <code class="docutils literal notranslate"><span class="pre">setup()</span></code> leaves them. Held in memory
+only for <code class="docutils literal notranslate"><span class="pre">changed_after_setup</span></code> and never printed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.conf.Provenance.changed_after_setup">
+<span class="sig-name descname"><span class="pre">changed_after_setup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explicitly_set</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/conf.html#Provenance.changed_after_setup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: changed_after_setup" href="#fairdm.conf.Provenance.changed_after_setup" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the settings module changed <code class="docutils literal notranslate"><span class="pre">setting</span></code> after <code class="docutils literal notranslate"><span class="pre">setup()</span></code>.</p>
+<p>A name <code class="docutils literal notranslate"><span class="pre">setup()</span></code> did not compose counts as changed when Django holds it as
+explicitly set, because only the settings module can have set it. Any other name
+is compared with what <code class="docutils literal notranslate"><span class="pre">setup()</span></code> composed, by value for lists, dictionaries and
+sets and by identity for everything else.</p>
+<p>Args:
+setting: The setting name.
+value: The value Django’s settings resolve for it.
+explicitly_set: Whether Django’s settings hold the name as explicitly set
+(<code class="docutils literal notranslate"><span class="pre">settings.is_overridden(setting)</span></code>).</p>
+<p>Returns:
+<code class="docutils literal notranslate"><span class="pre">False</span></code> when no <code class="docutils literal notranslate"><span class="pre">setup()</span></code> has run since the record was last reset.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.conf.Provenance.replace">
 <span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/conf.html#Provenance.replace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: replace" href="#fairdm.conf.Provenance.replace" title="Link to this definition">¶</a></dt>
 <dd><p>Restore a previously captured layer list, discarding the current one.</p>
+<p>The composed scope is discarded too: it belongs to a <code class="docutils literal notranslate"><span class="pre">setup()</span></code> call whose
+layers are no longer the record.</p>
 <p>Args:
 layers: The layers to restore, in application order.</p>
 </dd></dl>
@@ -648,6 +684,8 @@ layers: The layers to restore, in application order.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.add_layer"><code class="docutils literal notranslate"><span class="pre">Provenance.add_layer()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.layers"><code class="docutils literal notranslate"><span class="pre">Provenance.layers()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.producer"><code class="docutils literal notranslate"><span class="pre">Provenance.producer()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.keep_composed_scope"><code class="docutils literal notranslate"><span class="pre">Provenance.keep_composed_scope()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.changed_after_setup"><code class="docutils literal notranslate"><span class="pre">Provenance.changed_after_setup()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.Provenance.replace"><code class="docutils literal notranslate"><span class="pre">Provenance.replace()</span></code></a></li>
 </ul>
 </li>

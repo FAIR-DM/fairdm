@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -650,12 +651,14 @@ vocabularies must be loaded, as the test suite does once per session.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DatasetFactory</span></code> - Create Dataset instances with optional descriptions/dates</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SampleFactory</span></code> - <strong>Abstract.</strong> The base every specimen factory builds on; it cannot be
 instantiated directly because the <code class="docutils literal notranslate"><span class="pre">Sample</span></code> model it declares cannot be created directly
-either. A reference implementation lives in <code class="docutils literal notranslate"><span class="pre">demo.factories</span></code> (e.g.
-<code class="docutils literal notranslate"><span class="pre">RockSampleFactory</span></code>); a portal defines its own alongside its own specimen types.</p></li>
+either. A portal defines its own in its own factories module, alongside its own
+specimen types. The demo project in the FairDM repository, not in the published
+package, has examples such as <code class="docutils literal notranslate"><span class="pre">RockSampleFactory</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MeasurementFactory</span></code> - <strong>Abstract.</strong> The base every measurement factory builds on; it cannot
 be instantiated directly because the <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> model it declares cannot be created
-directly either. A reference implementation lives in <code class="docutils literal notranslate"><span class="pre">demo.factories</span></code> (e.g.
-<code class="docutils literal notranslate"><span class="pre">ExampleMeasurementFactory</span></code>); a portal defines its own alongside its own measurement types.</p></li>
+directly either. A portal defines its own in its own factories module, alongside
+its own measurement types. The demo project in the FairDM repository, not in the
+published package, has examples such as <code class="docutils literal notranslate"><span class="pre">ExampleMeasurementFactory</span></code>.</p></li>
 </ul>
 </section>
 <section id="metadata-factories">
@@ -671,7 +674,7 @@ directly either. A reference implementation lives in <code class="docutils liter
 <p>Basic creation::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>project = ProjectFactory()
 dataset = DatasetFactory(project=project)
-from demo.factories import RockSampleFactory
+from my_portal.factories import RockSampleFactory
 
 sample = RockSampleFactory(dataset=dataset)
 </pre></div>
@@ -1302,9 +1305,10 @@ the database’s collation.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> is a polymorphic base that cannot be created directly (only a registered
 specimen type can be) - see <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.models.Sample</span></code>’s <code class="docutils literal notranslate"><span class="pre">pre_save</span></code> guard. This
 factory declares the fields every specimen shares and is meant to be subclassed, never
-instantiated on its own. The framework’s reference implementation supplies concrete
-subclasses in <code class="docutils literal notranslate"><span class="pre">demo.factories</span></code> (<code class="docutils literal notranslate"><span class="pre">RockSampleFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">WaterSampleFactory</span></code>,
-<code class="docutils literal notranslate"><span class="pre">SoilSampleFactory</span></code>, …); a portal defines its own alongside its own specimen types.</p>
+instantiated on its own. A portal defines its own concrete subclasses in its own
+factories module, alongside its own specimen types. The demo project in the FairDM
+repository, not in the published package, has examples (<code class="docutils literal notranslate"><span class="pre">RockSampleFactory</span></code>,
+<code class="docutils literal notranslate"><span class="pre">WaterSampleFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilSampleFactory</span></code>, …).</p>
 <p>To create descriptions/dates on a concrete subclass:
 RockSampleFactory(descriptions=2)
 RockSampleFactory(dates=1)</p>
@@ -1461,10 +1465,10 @@ RockSampleFactory(dates=1)</p>
 <p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is a polymorphic base that cannot be created directly (only a registered
 measurement type can be) - see <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.models.Measurement</span></code>’s <code class="docutils literal notranslate"><span class="pre">clean</span></code>
 guard. This factory declares the fields every measurement shares and is meant to be
-subclassed, never instantiated on its own. The framework’s reference implementation
-supplies concrete subclasses in <code class="docutils literal notranslate"><span class="pre">demo.factories</span></code> (<code class="docutils literal notranslate"><span class="pre">ExampleMeasurementFactory</span></code>,
-<code class="docutils literal notranslate"><span class="pre">XRFMeasurementFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">ICP_MS_MeasurementFactory</span></code>, …); a portal defines its own
-alongside its own measurement types.</p>
+subclassed, never instantiated on its own. A portal defines its own concrete
+subclasses in its own factories module, alongside its own measurement types. The
+demo project in the FairDM repository, not in the published package, has examples
+(<code class="docutils literal notranslate"><span class="pre">ExampleMeasurementFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">XRFMeasurementFactory</span></code>, …).</p>
 <p>By default, creates a minimal Measurement with only required fields. Dataset is
 auto-created if not provided, but <code class="docutils literal notranslate"><span class="pre">sample</span></code> has no default and must always be passed
 explicitly: <code class="docutils literal notranslate"><span class="pre">Sample</span></code> is a polymorphic base that cannot be created directly, and this

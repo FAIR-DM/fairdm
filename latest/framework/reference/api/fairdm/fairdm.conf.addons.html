@@ -371,6 +371,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.html">ADR 0055 — No page opens a record its reader may not see</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -550,7 +551,10 @@ env_profile: Environment profile, used for validation.</p>
 whose setup module was found and passed validation. The name travels with its
 path so a later failure applying that file can still name the addon.</p>
 <p>Raises:
-ImproperlyConfigured: An addon’s configuration is invalid, so production fails fast.</p>
+ImproperlyConfigured: On the production baseline, an addon cannot be imported,
+has no <code class="docutils literal notranslate"><span class="pre">__fdm_setup_module__</span></code>, has a setup module that cannot be located,
+or fails unexpectedly. Under <code class="docutils literal notranslate"><span class="pre">development</span></code> each of these is logged as a
+warning and the addon is skipped.</p>
 </dd></dl>
 
 <dl class="py function">
