@@ -52,6 +52,7 @@ portal behaves.
 ## Explanation
 
 - [How the ORCID and ROR lookup works](explanation/how-the-orcid-and-ror-lookup-works.md)
+- [What a portal tells machines](explanation/what-a-portal-tells-machines.md)
 
 ```{toctree}
 :hidden:
@@ -108,5 +109,6 @@ reference/samples
 
 explanation/accounts-and-credits
 explanation/legal-agreements
+explanation/what-a-portal-tells-machines
 explanation/how-the-orcid-and-ror-lookup-works
 ```

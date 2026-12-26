@@ -1,0 +1,235 @@
+# {py:mod}`fairdm.sitemaps`
+
+```{py:module} fairdm.sitemaps
+```
+
+```{autodoc2-docstring} fairdm.sitemaps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PublicRecords <fairdm.sitemaps.PublicRecords>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.PublicRecords
+    :summary:
+    ```
+* - {py:obj}`PublicProjects <fairdm.sitemaps.PublicProjects>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.PublicProjects
+    :summary:
+    ```
+* - {py:obj}`PublicDatasets <fairdm.sitemaps.PublicDatasets>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.PublicDatasets
+    :summary:
+    ```
+* - {py:obj}`PublicSamples <fairdm.sitemaps.PublicSamples>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.PublicSamples
+    :summary:
+    ```
+* - {py:obj}`PublicMeasurements <fairdm.sitemaps.PublicMeasurements>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.PublicMeasurements
+    :summary:
+    ```
+* - {py:obj}`IndexEntry <fairdm.sitemaps.IndexEntry>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.IndexEntry
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`keep_out_of_search_results <fairdm.sitemaps.keep_out_of_search_results>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.keep_out_of_search_results
+    :summary:
+    ```
+* - {py:obj}`index <fairdm.sitemaps.index>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.index
+    :summary:
+    ```
+* - {py:obj}`records <fairdm.sitemaps.records>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.records
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SITEMAPS <fairdm.sitemaps.SITEMAPS>`
+  - ```{autodoc2-docstring} fairdm.sitemaps.SITEMAPS
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} PublicRecords
+:canonical: fairdm.sitemaps.PublicRecords
+
+Bases: {py:obj}`django.contrib.sitemaps.Sitemap`
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicRecords
+```
+
+````{py:method} lastmod(item)
+:canonical: fairdm.sitemaps.PublicRecords.lastmod
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicRecords.lastmod
+```
+
+````
+
+````{py:method} get_latest_lastmod()
+:canonical: fairdm.sitemaps.PublicRecords.get_latest_lastmod
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicRecords.get_latest_lastmod
+```
+
+````
+
+`````
+
+`````{py:class} PublicProjects
+:canonical: fairdm.sitemaps.PublicProjects
+
+Bases: {py:obj}`fairdm.sitemaps.PublicRecords`
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicProjects
+```
+
+````{py:method} items()
+:canonical: fairdm.sitemaps.PublicProjects.items
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicProjects.items
+```
+
+````
+
+`````
+
+`````{py:class} PublicDatasets
+:canonical: fairdm.sitemaps.PublicDatasets
+
+Bases: {py:obj}`fairdm.sitemaps.PublicRecords`
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicDatasets
+```
+
+````{py:method} items()
+:canonical: fairdm.sitemaps.PublicDatasets.items
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicDatasets.items
+```
+
+````
+
+`````
+
+`````{py:class} PublicSamples
+:canonical: fairdm.sitemaps.PublicSamples
+
+Bases: {py:obj}`fairdm.sitemaps.PublicRecords`
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicSamples
+```
+
+````{py:method} items()
+:canonical: fairdm.sitemaps.PublicSamples.items
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicSamples.items
+```
+
+````
+
+`````
+
+`````{py:class} PublicMeasurements
+:canonical: fairdm.sitemaps.PublicMeasurements
+
+Bases: {py:obj}`fairdm.sitemaps.PublicRecords`
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicMeasurements
+```
+
+````{py:method} items()
+:canonical: fairdm.sitemaps.PublicMeasurements.items
+
+```{autodoc2-docstring} fairdm.sitemaps.PublicMeasurements.items
+```
+
+````
+
+`````
+
+````{py:data} SITEMAPS
+:canonical: fairdm.sitemaps.SITEMAPS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.sitemaps.SITEMAPS
+```
+
+````
+
+`````{py:class} IndexEntry
+:canonical: fairdm.sitemaps.IndexEntry
+
+```{autodoc2-docstring} fairdm.sitemaps.IndexEntry
+```
+
+````{py:attribute} location
+:canonical: fairdm.sitemaps.IndexEntry.location
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.sitemaps.IndexEntry.location
+```
+
+````
+
+````{py:attribute} last_mod
+:canonical: fairdm.sitemaps.IndexEntry.last_mod
+:type: object
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.sitemaps.IndexEntry.last_mod
+```
+
+````
+
+`````
+
+````{py:function} keep_out_of_search_results(response)
+:canonical: fairdm.sitemaps.keep_out_of_search_results
+
+```{autodoc2-docstring} fairdm.sitemaps.keep_out_of_search_results
+```
+````
+
+````{py:function} index(request)
+:canonical: fairdm.sitemaps.index
+
+```{autodoc2-docstring} fairdm.sitemaps.index
+```
+````
+
+````{py:function} records(request, section)
+:canonical: fairdm.sitemaps.records
+
+```{autodoc2-docstring} fairdm.sitemaps.records
+```
+````

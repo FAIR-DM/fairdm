@@ -90,6 +90,7 @@ The reference lists FairDM's internals by subject: records and their fields, peo
 - [Transforms](reference/transforms.md)
 - [DataCite writer](reference/datacite.md)
 - [JSON-LD writer](reference/jsonld.md)
+- [Sitemap](reference/sitemap.md)
 - [REST API](reference/rest-api.md)
 - [Site search](reference/site-search.md)
 - [Python API](reference/python-api.md)
@@ -211,6 +212,7 @@ reference/table-schema
 reference/transforms
 reference/datacite
 reference/jsonld
+reference/sitemap
 reference/rest-api
 reference/site-search
 reference/python-api
