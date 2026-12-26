@@ -67,6 +67,7 @@ from fairdm.core.vocabularies import (
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
 )
+from fairdm.management.commands.create_dev_accounts import SEED_ACCOUNTS
 from fairdm.utils.choices import Visibility
 
 SHOWCASE = "Thermal regime and groundwater flow of the Upper Rhine Graben"
@@ -420,9 +421,7 @@ class ProjectSeed(BaseCommand):
 
     def new_team(self, users):
         """Create an empty project and dataset on the teams of ``regular.user2`` and ``staff.user``."""
-        second = create_accounts(
-            [("regular.user2@example.com", "Second", "User", False, False)]
-        )["regular.user2"]
+        second = create_accounts(SEED_ACCOUNTS)["regular.user2"]
         project = Project.objects.create(
             name=NEW_TEAM,
             status=ProjectStatus.CONCEPT,

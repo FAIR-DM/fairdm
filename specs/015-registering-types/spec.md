@@ -108,7 +108,9 @@ Delivered before this spec was written; described from the code in https://githu
 3. **Given** a measurement type whose configuration inherits `BaseMeasurementConfiguration` and lists its own `fields`, **When** its form, table and filter set are generated, **Then** each carries the fields every measurement has, followed by the type's own.
 4. **Given** the demo portal, **When** its types are read, **Then** at least three sample types and two measurement types are registered, most of them on these bases, and between them they cover a bare field list, per-component field lists, a custom component class and an overridden accessor.
 
-### US-8 — A developer builds a measurement type on the framework's base and still replaces one component
+### US-8 — A developer builds a measurement type on the framework's base and still replaces one component — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/898
 
@@ -117,7 +119,9 @@ Issue: https://github.com/FAIR-DM/fairdm/issues/898
 1. **Given** a measurement type whose configuration inherits `BaseMeasurementConfiguration` and declares `table_class`, `form_class` or `filterset_class`, **When** it is registered, **Then** it is accepted, the supplied class is used, and the other components still carry the fields every measurement has with the type's own.
 2. **Given** a configuration on that base that declares the same component's field list and class itself, **When** it is registered, **Then** it is refused as in US-3.
 
-### US-9 — A developer's type is named and described by its own model unless its configuration says otherwise
+### US-9 — A developer's type is named and described by its own model unless its configuration says otherwise — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/899
 
@@ -224,13 +228,13 @@ A researcher opening a measurement wants to know what kind of measurement it is 
 - Five components are generated, each by its factory in `fairdm/registry/factories.py` and listed in `COMPONENTS`: the form (`FormFactory`, built on `SampleFormMixin` or `MeasurementFormMixin`), the table (`TableFactory`, built on the collections app's `SampleTable` or `MeasurementTable`), the filter set (`FilterFactory`, built on `SampleFilterMixin` or `MeasurementFilterMixin`, with the type's search fields), the serializer (`SerializerFactory`, leaving out `options` and `tags` by default) and the admin class (`AdminFactory`, built on `SampleChildAdmin` or `MeasurementChildAdmin`). Each is reached through its accessor, `get_form_class()`, `get_table_class()`, `get_filterset_class()`, `get_serializer_class()` and `get_admin_class()`; `get_search_fields()` and `get_table_schema()` (FS-018) are accessors too. A component's own field list wins, then `fields`, then the default list (`FieldInspector.get_default_fields()` in `fairdm/utils/inspection.py`, the one implementation, which leaves out `password` by exact name through `NEVER_DEFAULT`); `exclude` applies last. Nothing is cached and generating touches no database.
 - Every check runs when the configuration is built at registration, and raises at once: the model is required, a component's field list and class may not both be declared, every field path resolves segment by segment, every search field resolves to a text field, a supplied class subclasses its component's base, and a supplied admin is built on the child admin of its hierarchy. The registry adds that the model is a concrete subclass of `Sample` or `Measurement` and not registered already. The errors are `ConfigurationError`, `FieldValidationError` (naming the type, the attribute, the value and a close match), `DuplicateRegistrationError` (carrying where the first registration was made), `ImproperlyConfigured`, and `ValueError` for a class with no `model`; asking for a type that is not registered raises `NotRegisteredError`, which is a `KeyError`. The registry adds no Django system checks.
 - Registering a type registers its admin class with the admin site, unless the model is there already, in which case the portal's own registration stands; any other failure propagates.
-- `get_display_name()` defaults to the model's verbose name, title-cased, and `get_description()` to "Configuration for <Model>" (US-9 asks for the verbose name); `get_slug()` is the model name, which a type's listing address and URL name are built from; `get_verbose_name_plural()` names its navigation entry and its tab. Templates ask the registry through the `get_registry_info` tag, which returns nothing for a model that is not registered.
+- `get_display_name()` and `get_description()` default to the model's verbose name; `get_slug()` is the model name, which a type's listing address and URL name are built from; `get_verbose_name_plural()` names its navigation entry and its tab. Templates ask the registry through the `get_registry_info` tag, which returns nothing for a model that is not registered.
 
 ### The sample and measurement bases
 
 - `Sample` and `Measurement` are polymorphic bases. A query returns each record as its own type (FS-007). A bare base record is refused by the model's `clean()` (a validation error in a form or the admin) and by a `pre_save` receiver on each base, which also covers the manager, a direct save and loading a fixture; it never fires for a registered type, which sends its own class. The framework's `SampleFactory` and `MeasurementFactory` are abstract; a portal's factories, and the demo's, are concrete.
 - The admin's parent classes, `SampleParentAdmin` and `MeasurementParentAdmin`, take their child models from `registry.samples` and `registry.measurements`.
-- `BaseSampleConfiguration` (`fairdm/core/sample/config.py`) declares `fields` only: name, dataset, local ID, status, location and image. `BaseMeasurementConfiguration` (`fairdm/core/measurement/config.py`) declares `fields`, `form_fields`, `table_fields` and `filterset_fields`, a display name and a description, and appends a type's own `fields` to its form, table and filter set. On `main`, a type on the measurement base that supplies a form, table or filter set class of its own is refused (US-8, not built) and is named "Measurement" unless it declares a name (US-9, not built).
+- `BaseSampleConfiguration` (`fairdm/core/sample/config.py`) declares `fields` only: name, dataset, local ID, status, location and image. `BaseMeasurementConfiguration` (`fairdm/core/measurement/config.py`) declares `fields` and, in `COMMON_FIELDS`, the fields every measurement's form, table and filter set carries, and appends a type's own `fields` to them. It declares no field list per component, so a type that supplies a form, table or filter set class is accepted and the other components are still generated. It declares no display name or description.
 
 ### The form and filter a type inherits
 

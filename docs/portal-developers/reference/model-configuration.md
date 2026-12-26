@@ -116,7 +116,7 @@ Accepts paths that end in a `CharField` or a `TextField`, including their subcla
 
 ### `display_name`
 
-Type: `str`. Default: `""`, which becomes the model's `verbose_name` in title case when the instance is built.
+Type: `str`. Default: `""`, which makes `get_display_name()` return the model's `verbose_name`.
 
 A human-readable name for the type. `get_display_name()` returns it. The portal's own pages name a type by the model's `verbose_name` and `verbose_name_plural`, not by this option.
 
@@ -130,7 +130,7 @@ display_name = "Sediment sample"
 
 Type: `str`. Default: `""`.
 
-A sentence about the type. The portal shows it where it describes the type, unless `metadata.description` is set, which takes its place. `get_description()` returns `metadata.description` first, then this option, then `Configuration for <ModelName>`.
+A sentence about the type. The portal shows it where it describes the type, unless `metadata.description` is set, which takes its place. `get_description()` returns `metadata.description` first, then this option, then the model's `verbose_name`.
 
 Accepts any string.
 
@@ -219,7 +219,7 @@ The measurement base configuration changes the rule for three components. The [m
 | `resolve_fields(component)` | The flat list of field names for a component. `component` is `"form"`, `"table"`, `"filterset"`, `"serializer"` or `"admin"`. |
 | `get_search_fields()` | The paths every record of the kind is searched by (`["name", "local_id", "uuid"]` for a sample and for a measurement), then those of `search_fields` that are not among them. |
 | `get_default_fields(model)` | The framework's own choice of field names for a model. A class method. |
-| `get_display_name()` | `display_name`, or the model's `verbose_name` in title case. |
+| `get_display_name()` | `display_name`, or the model's `verbose_name`. |
 | `get_description()` | The description, as `description` explains. |
 | `get_slug()` | The model's lower-case name. The listing address and the listing's URL name use it. |
 | `get_verbose_name()` and `get_verbose_name_plural()` | The model's `verbose_name` and `verbose_name_plural`. The menu entries and the listing headings use the plural. |
