@@ -39,7 +39,7 @@ You need a browser and `curl`. Use a window where you are not signed in, such as
 2. **Read a record's head.** Open a public record's page, view its source and find the `<script type="application/ld+json">` element. That is the description a search engine reads. The same command in a terminal prints it:
 
    ```console
-   $ curl -s https://your-portal.example/datasets/dXXXXXXXXXXXXXXXXXXXXXX/ | sed -n '/ld+json/,/<\/script>/p'
+   $ curl -s https://your-portal.example/datasets/dXXXXXXXXXXXXXXXXXXXXXX/ | sed -n '/<script type="application\/ld+json">/,/<\/script>/p'
    ```
 
 3. **Read the `Link` header.** Ask for the headers of the same page:
@@ -56,4 +56,4 @@ You need a browser and `curl`. Use a window where you are not signed in, such as
    $ curl -sL 'https://your-portal.example/datasets/dXXXXXXXXXXXXXXXXXXXXXX/?format=datacite-xml'
    ```
 
-5. **Try a private record.** Ask for the address of a record you know to be private, and for one of its formats. The portal doesn't serve the record, and its address is not in the sitemap. If you can read it, the record isn't as private as you meant: see [How to find why a user cannot see a dataset](../how-to/find-why-a-user-cannot-see-a-dataset.md).
+5. **Try a private record.** Ask for the address of a record you know to be private, and for one of its formats. The portal answers that the page was not found, as it does for a record that doesn't exist, and the address is not in the sitemap. If you can read it, the record isn't as private as you meant: see [How to find why a user cannot see a dataset](../how-to/find-why-a-user-cannot-see-a-dataset.md).
