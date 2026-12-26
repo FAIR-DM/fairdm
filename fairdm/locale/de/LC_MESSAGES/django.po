@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FairDM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 03:34+0000\n"
+"POT-Creation-Date: 2026-12-26 05:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Machine-drafted, awaiting a native speaker's review\n"
 "Language-Team: German\n"
@@ -8332,6 +8332,15 @@ msgid "Key dates"
 msgstr "Wichtige Daten"
 
 #: core/editing.py
+#, python-format
+msgid ""
+"'%(value)s' was saved, but it did not resolve at doi.org. Check that it is "
+"typed correctly."
+msgstr ""
+"„%(value)s“ wurde gespeichert, ließ sich aber bei doi.org nicht auflösen. "
+"Prüfen Sie, ob es korrekt eingegeben wurde."
+
+#: core/editing.py
 msgid "Delete"
 msgstr "Löschen"
 
@@ -8367,6 +8376,27 @@ msgstr "Freie Schlagwörter"
 #: core/forms.py
 msgid "Words this record should be found under."
 msgstr "Wörter, unter denen dieser Eintrag gefunden werden soll."
+
+#: core/identifiers.py
+#, python-format
+msgid ""
+"'%(value)s' is not a valid DOI. Expected the form 10.<registrant>/<suffix>, "
+"for example 10.1000/xyz123."
+msgstr ""
+"„%(value)s“ ist kein gültiger DOI. Erwartet wird die Form "
+"10.<registrant>/<suffix>, zum Beispiel 10.1000/xyz123."
+
+#: core/identifiers.py
+#, python-format
+msgid ""
+"'%(value)s' is not a valid IGSN. Expected a DataCite DOI in the form 10."
+"<registrant>/<suffix> (for example 10.60516/AU1101) or a legacy IGSN handle "
+"in the form 10273/<suffix> (for example 10273/BGRB5054RX05201)."
+msgstr ""
+"„%(value)s“ ist keine gültige IGSN. Erwartet wird ein DataCite-DOI in der "
+"Form 10.<registrant>/<suffix> (zum Beispiel 10.60516/AU1101) oder ein "
+"älteres IGSN-Handle in der Form 10273/<suffix> (zum Beispiel "
+"10273/BGRB5054RX05201)."
 
 #: core/image_utils.py
 msgid ""
@@ -9295,15 +9325,6 @@ msgstr "Die Art der Kennung, aus den Kennungstypen der Probe."
 #: core/sample/models.py
 msgid "The sample this identifier belongs to."
 msgstr "Die Probe, zu der diese Kennung gehört."
-
-#: core/sample/models.py
-#, python-format
-msgid ""
-"'%(value)s' is not a valid IGSN. Expected a DataCite DOI (e.g. 10.60516/"
-"AU1101) or a legacy IGSN handle (e.g. 10273/BGRB5054RX05201)."
-msgstr ""
-"„%(value)s“ ist keine gültige IGSN. Erwartet wird ein DataCite-DOI (z. B. "
-"10.60516/AU1101) oder ein älteres IGSN-Handle (z. B. 10273/BGRB5054RX05201)."
 
 #: core/sample/models.py
 msgid "child of"
