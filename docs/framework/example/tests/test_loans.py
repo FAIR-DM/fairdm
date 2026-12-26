@@ -224,6 +224,5 @@ def test_a_second_plugin_with_a_taken_name_is_refused_when_its_module_is_importe
     )
     assert str(refused.value) == (
         "Measurements registered against Sample: "
-        "fairdm.contrib.collections.plugins.Measurements already uses the name "
-        "'measurements'"
+        "SampleMeasurements already uses the name 'measurements'"
     )

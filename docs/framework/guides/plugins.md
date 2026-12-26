@@ -138,7 +138,7 @@ The loans pages show what that makes possible. The request page checks `signed_i
 A registration that can't work is refused when its module is imported, with a `PluginRegistrationError` that names the plugin, the record type and the problem. FairDM imports every `plugins` module at start-up, so the portal doesn't start, in development and in production alike. A second plugin on samples whose name is already taken, for example, is refused like this:
 
 ```text
-fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: fairdm.contrib.collections.plugins.Measurements already uses the name 'measurements'
+fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: SampleMeasurements already uses the name 'measurements'
 ```
 
 [`PluginRegistrationError`](../reference/plugins.md#pluginregistrationerror) subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own.
