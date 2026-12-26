@@ -22,6 +22,7 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [The API](guides/the-api.md)
 - [The home page and the portal's look](guides/home-page-and-look.md)
 - [Settings](guides/settings.md)
+- [Translations](guides/translations.md)
 - [Deployment](guides/deployment.md)
 - [Developing and testing](guides/developing-and-testing.md)
 
@@ -75,6 +76,7 @@ guides/forms-tables-filters-and-the-admin
 guides/the-api
 guides/home-page-and-look
 guides/settings
+guides/translations
 guides/deployment
 guides/developing-and-testing
 ```

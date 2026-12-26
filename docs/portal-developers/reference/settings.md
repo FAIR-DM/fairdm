@@ -293,7 +293,7 @@ These settings choose the languages, the time zone and where fixtures are found.
 
 - **Type**: `list[str]`
 - **Default**: `[str(BASE_DIR / "project" / "locale")]`
-- **What it does**: The directories Django searches for translation files, ahead of each app's own.
+- **What it does**: The directories Django searches for translation files, ahead of each app's own, FairDM's German catalogue among them. A string translated here replaces FairDM's translation of it, as [the translations guide](../guides/translations.md) shows.
 - **Accepts**: A list of directory paths.
 
 ### `PARLER_DEFAULT_LANGUAGE_CODE`

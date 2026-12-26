@@ -28,7 +28,7 @@
               <c-badge variant="neutral" class="badge-soft">{% blocktranslate count counter=members %}{{ counter }} member{% plural %}{{ counter }} members{% endblocktranslate %}</c-badge>
             {% endif %}
             {% for total in totals %}
-              <c-badge variant="neutral" class="badge-soft">{% blocktranslate count counter=total.count with singular=total.singular many=total.plural %}{{ counter }} {{ singular }}{% plural %}{{ counter }} {{ many }}{% endblocktranslate %}</c-badge>
+              <c-badge variant="neutral" class="badge-soft">{{ total.count }} {% if total.count == 1 %}{{ total.singular }}{% else %}{{ total.plural }}{% endif %}</c-badge>
             {% endfor %}
             {% if not members and not totals %}<span class="text-sm text-base-content/70">{% translate "No members or credits yet" %}</span>{% endif %}
           </div>
