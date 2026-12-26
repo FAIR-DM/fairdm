@@ -1,4 +1,5 @@
-"""The examples on the onboarding, review, legal, lookup and transform reference pages run."""
+"""The examples on the onboarding, review, legal, lookup and transform reference pages
+run."""
 
 from pathlib import Path
 from unittest import mock

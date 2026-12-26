@@ -132,7 +132,9 @@ class TestSearchingMoreFields:
 
 
 class TestAnIndexIsYoursToAdd:
-    """The index the guide shows is the trigram index a search over core numbers reads."""
+    """The index the guide shows is the trigram index a search over core numbers
+    reads.
+    """
 
     @pytest.mark.django_db
     def test_the_index_is_a_trigram_index_on_the_core_number(self):

@@ -1,8 +1,8 @@
 """Every file the portal developer guides include loads, and shows what the page means.
 
-Checks the ``literalinclude`` blocks of every guide in ``docs/portal-developers/guides/``
-except ``deployment.md``: each included file is loaded, and each range of a Python file
-reads as Python that starts at its imports.
+Checks the ``literalinclude`` blocks of every guide in
+``docs/portal-developers/guides/`` except ``deployment.md``: each included file is
+loaded, and each range of a Python file reads as Python that starts at its imports.
 """
 
 import ast

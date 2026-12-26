@@ -1,6 +1,7 @@
 """The sample types guide's claims hold for the example's sediment sample.
 
-Checks ``docs/portal-developers/guides/sample-types.md`` against ``sediments/models.py``,
+Checks ``docs/portal-developers/guides/sample-types.md`` against
+``sediments/models.py``,
 ``sediments/config.py``, the overview template and the example's
 ``guides/sample_types.py``.
 """

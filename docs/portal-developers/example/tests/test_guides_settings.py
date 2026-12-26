@@ -29,7 +29,9 @@ settings = runpy.run_path("docs/portal-developers/example/config/settings.py")
 apps = settings["INSTALLED_APPS"]
 print(json.dumps({
     "sediments_first": apps.index("sediments") < apps.index("fairdm"),
-    "vocabulary": str(settings["CONTROLLED_VOCABULARIES"]["sediment-texture"]["source"]),
+    "vocabulary": str(
+        settings["CONTROLLED_VOCABULARIES"]["sediment-texture"]["source"]
+    ),
     "theme": settings["MVP_CONFIG"]["theme"],
     "site_name": bool(settings["MVP_CONFIG"].get("site_name")),
     "logger": settings["LOGGING"]["loggers"]["sediments"],

@@ -43,8 +43,9 @@ def assigned(name):
 def landing_page(settings):
     """The example's home page as a visitor who has not signed in sees it.
 
-    The test settings list the example's app after FairDM's, so its `fairdm/landing.html`
-    is drawn from its file here, over the context the example's view gives.
+    The test settings list the example's app after FairDM's, so its
+    `fairdm/landing.html` is drawn from its file here, over the context the example's
+    view gives.
     """
     settings.HOME_PAGE_CONFIG = assigned("HOME_PAGE_CONFIG")
     settings.PORTAL_DESCRIPTION = assigned("PORTAL_DESCRIPTION")

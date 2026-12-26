@@ -1,4 +1,5 @@
-"""The examples on the template tags, REST API, import, table, block and plugin pages run."""
+"""The examples on the template tags, REST API, import, table, block and plugin pages
+run."""
 
 import copy
 import re
@@ -51,7 +52,10 @@ def snippets(path):
 
 
 def render(example, show="", **context):
-    """Render an example, then ``show``, which prints a variable it keeps with ``as``."""
+    """Render an example, then ``show``.
+
+    ``show`` prints a variable the example keeps with ``as``.
+    """
     source = LIBRARIES + snippets(TAGS)[example] + show
     return Template(source).render(Context(context)).strip()
 
