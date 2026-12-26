@@ -134,7 +134,9 @@ A person searching a list, or the whole portal from the header, finds what they 
 3. **Given** a portal holding many records, **When** a person searches or filters any list, **Then** the first page answers within the time the portal states as usable, because the fields that are searched and filtered are indexed.
 4. **Given** the header search and a list's search for the same text, **When** both are run, **Then** they find the same records of that type in the same order.
 
-### US-9 — A user sorts any list by the columns they expect
+### US-9 — A user sorts any list by the columns they expect — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1017
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/882
 
