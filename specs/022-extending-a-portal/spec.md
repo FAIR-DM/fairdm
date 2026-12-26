@@ -23,7 +23,9 @@ The developer writes a view class that summarises a sample's analysis history, c
 7. **Given** a model of the portal's own that declares with `registry.declare_addressing` how its records appear in an address when that is not their `uuid`, **When** a plugin is registered against it, **Then** the plugin is served and finds its record by the declared lookup, and `reverse(record, name)` fills that lookup in.
 8. **Given** a package that ships a plugin class without registering it, **When** a portal registers a subclass of it, **Then** the subclass is served as any other plugin.
 
-### US-2 — A developer's view reaches its record and keeps its own behaviour
+### US-2 — A developer's view reaches its record and keeps its own behaviour — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1013
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/885
 
@@ -55,7 +57,9 @@ The developer restricts a curation plugin to people who may curate. They state t
 7. **Given** a plugin on projects, datasets, samples or measurements, whatever `check` it states, `True` included, **When** its address names a record the reader may not see, **Then** no tab is shown and the page answers 404. **Given** a reader who may see the record, **Then** the plugin's own `check` or `permission` decides. **Given** `PrivateRecordNotFoundMixin` listed before `Plugin`, **Then** a request the plugin's own rule refuses for a record that is not public answers 404, and one for a public record is refused as usual.
 8. **Given** a `check` that raises instead of answering, **When** the record's tabs are drawn, **Then** that tab is left out, the error is logged and the page still renders.
 
-### US-4 — A developer's registration that cannot work stops the portal from starting
+### US-4 — A developer's registration that cannot work stops the portal from starting — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1013
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/886
 
@@ -175,7 +179,9 @@ The developer writes an About page, a form for a model of their own and a confir
 5. **Given** a view behind a record's page that lists `RelatedObjectMixin` first, **When** its address carries the record's `uuid`, **Then** the record is its `base_object`, and an unknown `uuid` answers 404.
 6. **Given** a change FairDM makes in its layer of the views, **When** a portal's views extend the FairDM classes, **Then** they receive the change with no edit of their own.
 
-### US-12 — A developer's plugin attaches to any model registered with the portal
+### US-12 — A developer's plugin attaches to any model registered with the portal — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1013
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/887
 
