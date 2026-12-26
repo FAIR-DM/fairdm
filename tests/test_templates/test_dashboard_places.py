@@ -151,6 +151,20 @@ SETTING_UP_EMPTIED = """
 {% block dashboard.setting_up %}{% endblock %}
 """
 
+SETTING_UP_BOTH_REPLACED = """
+{% extends "fairdm/dashboard.html" %}
+{% block dashboard.setting_up %}<section data-card="own-side">x</section>{% endblock %}
+{% block dashboard.setting_up_narrow %}
+  <section data-card="own-main">x</section>
+{% endblock %}
+"""
+
+SETTING_UP_BOTH_EMPTIED = """
+{% extends "fairdm/dashboard.html" %}
+{% block dashboard.setting_up %}{% endblock %}
+{% block dashboard.setting_up_narrow %}{% endblock %}
+"""
+
 SETTING_UP_KEPT = """
 {% extends "fairdm/dashboard.html" %}
 {% block dashboard.setting_up %}
@@ -258,3 +272,42 @@ class TestDashboardSettingUpPlace:
         assert page.select_one(".ov-main > [data-card='start']") is not None
         assert page.select(".ov-main [data-card='setting_up']") == []
         assert page.select_one(".ov-side > [data-card='setting_up']") is not None
+
+
+class TestDashboardSettingUpPlaces:
+    """A portal that replaces or removes the panel fills both of its places."""
+
+    def page_of(self, client, monkeypatch, child_template, source):
+        monkeypatch.setattr(
+            FairDMHomeView, "dashboard_template_name", child_template(source)
+        )
+        client.force_login(setting_up_person())
+        return BeautifulSoup(
+            client.get(reverse("home")).content.decode(), "html.parser"
+        )
+
+    def test_emptying_both_blocks_removes_the_panel_from_both_columns(
+        self, client, monkeypatch, child_template
+    ):
+        page = self.page_of(client, monkeypatch, child_template, SETTING_UP_BOTH_EMPTIED)
+
+        assert page.select("[data-card^='setting_up']") == []
+
+    def test_replacing_both_blocks_shows_the_portals_content_in_each_column(
+        self, client, monkeypatch, child_template
+    ):
+        page = self.page_of(
+            client, monkeypatch, child_template, SETTING_UP_BOTH_REPLACED
+        )
+
+        assert page.select_one(".ov-main > [data-card='own-main']") is not None
+        assert page.select_one(".ov-side > [data-card='own-side']") is not None
+        assert page.select("[data-card^='setting_up']") == []
+
+    def test_emptying_only_the_side_block_leaves_the_panel_in_the_wide_column(
+        self, client, monkeypatch, child_template
+    ):
+        page = self.page_of(client, monkeypatch, child_template, SETTING_UP_EMPTIED)
+
+        assert page.select("[data-card='setting_up']") == []
+        assert page.select_one(".ov-main > [data-card='setting_up_narrow']")

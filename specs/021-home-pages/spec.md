@@ -216,7 +216,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **The organisations panel lists current memberships only**, with no count of requests to join: a pending request is not a member.
 - **Every place is a template block, and an empty one draws nothing**, so later panels and a portal's own fill places without changing the layout. Each column ends with a place for a portal's own panels.
 - **The panels are Cotton components whose data are `get_*` methods on the home view**, as the landing page's sections are, so a portal overrides a method rather than patching a module.
-- **The setting-up panel has a place at the top of each column**, `dashboard.setting_up` in the side column and `dashboard.setting_up_narrow` in the wide one, and the stylesheet shows one per width, so a person sees it first wherever the page starts. A developer fills or empties both. This supersedes ADR 0051's single place before the columns; the documentation and tests follow in https://github.com/FAIR-DM/fairdm/issues/907.
+- **The setting-up panel has a place at the top of each column**, `dashboard.setting_up` in the side column and `dashboard.setting_up_narrow` in the wide one, and the stylesheet shows one per width, so a person sees it first wherever the page starts. A developer fills or empties both. This supersedes ADR 0051's single place before the columns, as `docs/adr/0057-the-setting-up-panel-has-a-place-in-each-column.md` records.
 - **The setting-up panel lists what makes a person citable, and confirming.** About you improves a profile but credits nobody, so it is never listed. A claim waiting for a community manager is noted apart from what is left.
 
 ## Out of scope
