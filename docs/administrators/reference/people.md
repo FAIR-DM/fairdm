@@ -1,6 +1,6 @@
 # People
 
-The people screens of the administration interface list, add and change the people a portal knows about: accounts that sign in, profiles waiting to be claimed and profiles made only for credit. This page describes each part of the screens as FairDM configures them. It does not cover the portal's own profile pages, which are in the [user guide](../../users/account/your-profile.md).
+The people screens of the administration interface list, add and change the people a portal knows about: accounts that sign in, profiles waiting to be claimed and profiles made only for credit. This page describes each part of the screens as FairDM configures them. It does not cover the portal's own profile pages, which are in the [user guide](../../users/guides/your-profile.md).
 
 You reach the screens from the administration index. Open **Community** and select **Users**. The administration interface names the model by Django's word for it, so the screens say "user" where this page says "person".
 

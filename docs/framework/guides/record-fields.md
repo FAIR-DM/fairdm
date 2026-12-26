@@ -9,7 +9,7 @@ This guide builds on [Plugins](plugins.md) and gives the loans addon a form for 
 :caption: loans/forms.py
 ```
 
-A search box is a way to read records. Someone who types "granite" and is shown a private dataset's name has learned that it exists, even if they can't open it. A field therefore never offers a record by name unless its user may see it, by the rule that decides [who may open a record](../../users/datasets/access.md), and a filter on a public list follows the same rule, because a filter is a second way to read the list ([ADR 0015](../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.md)).
+A search box is a way to read records. Someone who types "granite" and is shown a private dataset's name has learned that it exists, even if they can't open it. A field therefore never offers a record by name unless its user may see it, by the rule that decides [who may open a record](../../users/guides/access.md), and a filter on a public list follows the same rule, because a filter is a second way to read the list ([ADR 0015](../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.md)).
 
 ## Adding one to a form
 

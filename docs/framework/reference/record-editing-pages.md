@@ -2,7 +2,7 @@
 
 A project, a dataset, a sample and a measurement are edited through the same six pages, and a sample type or measurement type a portal registers receives them with no further work.
 
-Each page is a plugin class in `fairdm/core/editing.py`, registered on all four record models. The user guides show the screens, starting with [Edit details](../../users/projects/edit-details.md).
+Each page is a plugin class in `fairdm/core/editing.py`, registered on all four record models. Researchers learn to use them from [the user guide on editing records](../../users/guides/editing-and-deleting.md).
 
 ## The pages
 

@@ -1,3 +1,3 @@
 ### Changed
 
-- The user documentation follows the portal's menus. It opens with a tutorial in seven parts, from a new account to a public dataset, then has a part for each menu (projects, datasets, samples, measurements, literature, the community pages, the API and the account pages). Each part has a guide that teaches what you can do there and a page for each of its screens. New guides cover importing records and the literature catalogue, and the old addresses of moved pages forward to their new place.
+- The user documentation is rewritten for the researcher using a portal. It opens with three tutorials (setting up your profile, starting a project, sharing a dataset), followed by guides built around what you want to do, troubleshooting pages headed by what you see, and reference for the contributor roles, access levels, import file columns, metadata formats and API endpoints.

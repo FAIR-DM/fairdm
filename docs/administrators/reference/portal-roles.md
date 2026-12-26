@@ -1,6 +1,6 @@
 # Portal roles
 
-FairDM ships four portal roles. This page lists each role, the permissions it holds, who may edit a profile, how a person reaches the administration interface, and how the roles are protected. It does not explain why access is divided this way, which is in [Record access](../../users/datasets/access.md), and it does not give steps for assigning a role, which are in [How to assign a portal role](../how-to/assign-a-portal-role.md).
+FairDM ships four portal roles. This page lists each role, the permissions it holds, who may edit a profile, how a person reaches the administration interface, and how the roles are protected. It does not explain why access is divided this way, which is in [Record access](../../users/guides/access.md), and it does not give steps for assigning a role, which are in [How to assign a portal role](../how-to/assign-a-portal-role.md).
 
 A portal role applies across the whole portal. The level a person holds on one record is a different thing, and the two add together without either changing the other.
 
@@ -74,7 +74,7 @@ Neither the Community Manager nor the Portal Administrator may change the email 
 
 ## Developer
 
-The role holds no permission. A person who holds only this role has the access of any signed-in person. The role lists them on the portal's [Team](../../users/community/team.md) page.
+The role holds no permission. A person who holds only this role has the access of any signed-in person. The role lists them on the portal's [Team](../../users/index.md) page.
 
 ## Who may edit a profile
 
@@ -121,4 +121,4 @@ A portal running in production refuses to start while a role is missing, and nam
 
 ## The Team page
 
-The portal's public [Team](../../users/community/team.md) page lists the holders of each role, in the order Portal Administrator, Data Curator, Community Manager, Developer. A role nobody holds is left out, a person with more than one role appears under each, and a deactivated account is left out.
+The portal's public [Team](../../users/index.md) page lists the holders of each role, in the order Portal Administrator, Data Curator, Community Manager, Developer. A role nobody holds is left out, a person with more than one role appears under each, and a deactivated account is left out.

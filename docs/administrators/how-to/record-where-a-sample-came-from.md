@@ -19,7 +19,7 @@ You need to be able to change samples of the child's type. See [Samples](../refe
 
 ## The result
 
-The child's page in the portal lists the parent in its **Related** card as the **Parent sample**, and the parent's page lists the child as a **Subsample**. See [The sample page](../../users/samples/sample-page.md).
+The child's page in the portal lists the parent in its **Related** card as the **Parent sample**, and the parent's page lists the child as a **Subsample**. See [The sample page](../../users/guides/samples.md).
 
 The administration interface shows the link only on the child, in its **Sample relationships** section. The parent's page there has no section for its children.
 

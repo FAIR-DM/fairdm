@@ -44,7 +44,7 @@ The example is the sediment cores portal, which has a list of the researchers wh
 
 ## The result
 
-Each new person is an active profile with the name ORCID publishes, the iD as an ORCID identifier, no email address and an unusable password. That is a ghost: it can be credited on a record and nobody can sign in as it. Someone who later signs in with that iD claims the profile through a [profile claim](../../users/account/profiles.md).
+Each new person is an active profile with the name ORCID publishes, the iD as an ORCID identifier, no email address and an unusable password. That is a ghost: it can be credited on a record and nobody can sign in as it. Someone who later signs in with that iD claims the profile through a [profile claim](../../users/guides/your-profile.md).
 
 A person the portal already holds under the iD is kept as it is, claimed or not, so running the file again changes nothing. The people appear in the people list in the administration interface, where the **Claimed Status** filter shows them as unclaimed.
 

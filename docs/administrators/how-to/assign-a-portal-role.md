@@ -19,7 +19,7 @@ To take a role away, remove it from the **Groups** field in the same way and sav
 
 ## The result
 
-The person holds the role from their next request. A person who holds a role that carries rights can sign in to the administration interface. The role also lists them on the portal's [Team](../../users/community/team.md) page, unless their account is deactivated.
+The person holds the role from their next request. A person who holds a role that carries rights can sign in to the administration interface. The role also lists them on the portal's [Team](../../users/index.md) page, unless their account is deactivated.
 
 To see who holds a role, open the **Users** list and filter it by **groups**.
 

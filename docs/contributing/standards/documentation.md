@@ -279,15 +279,18 @@ project in `example/`.
 
 | Reader | Lives in | Does | Organised by |
 |---|---|---|---|
-| Portal user | `users/` | Adds, edits and publishes research data in a portal | the site's sections |
+| Portal user | `users/` | Adds, edits and publishes research data in a portal | type |
 | Portal administrator | `administrators/` | Runs a portal: people, roles, content review and configuration checks | type |
 | Portal developer | `portal-developers/` | Builds a portal for one research community and deploys it | type |
 | Framework contributor | `framework/` | Works on FairDM itself or extends it with plugins and addons | type |
 
-The portal user's guide follows the sections a portal shows in its navigation: projects,
-datasets, samples, measurements, literature, the community pages and the API, with the account
-pages from the user menu. It opens with a numbered tutorial, and each section holds a guide and
-one screen page for each of its screens, as [`writing-style.md`](writing-style.md) describes. `CONTEXT.md` defines the portal developer
+**The portal users' section is organised by type, like the others**, and overrides the rules in
+section 3 and section 7 for an application. It opens with tutorials, its guides are named after what a
+user works on, and it has no screen guides: what a user needs to know about a screen goes in the
+guide or tutorial where they need it, and its reference holds only facts a user looks up.
+[`writing-style.md`](writing-style.md) sets out how its pages are written.
+
+`CONTEXT.md` defines the portal developer
 and the framework contributor, and the line between them.
 
 **The portal developers' section is the model for the others.** Its running example is a portal

@@ -2,7 +2,7 @@
 
 Claiming takes an unclaimed profile over for the person it names.
 
-The services, adapters, receivers, finders, invitation functions and models that do it follow, with every refusal they raise. A claim comes by one of several [routes](../guides/accounts-and-profiles.md#claiming-and-merging), and [Profiles](../../users/account/profiles.md) tells the story from the person's side.
+The services, adapters, receivers, finders, invitation functions and models that do it follow, with every refusal they raise. A claim comes by one of several [routes](../guides/accounts-and-profiles.md#claiming-and-merging), and [Your profile](../../users/guides/your-profile.md) tells the story from the person's side.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
 :language: python

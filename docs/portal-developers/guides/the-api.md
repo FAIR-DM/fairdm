@@ -16,7 +16,7 @@ The API lives under [`/api/v1/`](../../framework/reference/rest-api.md). It serv
 
 A list can be paged, ordered and filtered, with the same filters the type's listing offers. A script with the right level on a record can also create, change and delete projects, datasets, samples and measurements. People and organizations are read-only.
 
-A script signs in with a token that a person [creates on their account pages](../../users/api/api-tokens.md), lasting from 7 days to never expiring. A request made with it can do no more than that person can, and public records need no token at all. Each portal publishes an OpenAPI description of its API at `/api/v1/schema/`, with interactive documentation at `/api/v1/docs/` that works without an internet connection.
+A script signs in with a token that a person [creates on their account pages](../../users/guides/using-the-api.md), lasting from 7 days to never expiring. A request made with it can do no more than that person can, and public records need no token at all. Each portal publishes an OpenAPI description of its API at `/api/v1/schema/`, with interactive documentation at `/api/v1/docs/` that works without an internet connection.
 
 ## The fields a type returns
 
