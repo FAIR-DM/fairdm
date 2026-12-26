@@ -104,8 +104,8 @@ def remove_own_projects(names: list[str], users: dict[str, Person]) -> None:
         users: The example accounts, from :func:`example_accounts`.
     """
     projects = Project.objects.filter(name__in=names, created_by=users["super.user"])
-    # Datasets first: a project with public datasets refuses to be deleted, and a published
-    # dataset is never deleted, so the seed unpublishes its own first.
+    # Datasets first: a project with public datasets refuses to be deleted, and a
+    # published dataset is never deleted, so the seed unpublishes its own first.
     datasets = Dataset.all_objects.filter(project__in=projects)
     datasets.update(published=False)
     datasets.delete()
