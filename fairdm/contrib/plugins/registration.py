@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, NamedTuple
 
+from django.core.exceptions import FieldDoesNotExist
 from django.db.models import Model
-from django.urls import URLPattern
+from django.urls import URLPattern, include, path
+from django.utils.text import slugify as slugify_text
 from flex_menu import Menu, MenuItem, root
 
 from .access import menu_check
@@ -15,6 +17,23 @@ if TYPE_CHECKING:
 
     #: A plugin class with the keyword arguments given to ``register``.
     Registration = tuple[type[Plugin], dict[str, Any]]
+
+
+class Attachment(NamedTuple):
+    """Where the plugins registered against one model attached, or why they did not.
+
+    Attributes:
+        model: The model the plugins are registered against.
+        plugins: The names of the registered plugin classes.
+        address: The route the model's records are served beneath, such as
+            ``/stations/<str:uuid>/``, or None when it has no attachment point.
+        problem: Why the model has no attachment point, or None when it has one.
+    """
+
+    model: type[Model]
+    plugins: list[str]
+    address: str | None
+    problem: str | None
 
 
 class PluginRegistry:
@@ -41,6 +60,7 @@ class PluginRegistry:
 
     def __init__(self) -> None:
         self._addressing: dict[type[Model], tuple[str, dict[str, str]]] = {}
+        self.declared_prefixes: dict[type[Model], str] = {}
         # Each entry pairs a plugin class with the keyword arguments given to `register`.
         self._registry: dict[type[Model], list[Registration]] = {}
 
@@ -81,6 +101,7 @@ class PluginRegistry:
         model: type[Model],
         route: str,
         lookup: dict[str, str],
+        prefix: str | None = None,
     ) -> None:
         """Declare how a record of ``model`` appears in an address.
 
@@ -88,6 +109,8 @@ class PluginRegistry:
             model: The record type.
             route: The route fragment, such as ``"<str:lon>/<str:lat>"``.
             lookup: URL kwarg to model field, such as ``{"lon": "x", "lat": "y"}``.
+            prefix: The segment its records are served beneath, when it is not the
+                model's plural name.
 
         Raises:
             ValueError: A lookup name is not captured by the route.
@@ -100,6 +123,8 @@ class PluginRegistry:
             )
             raise ValueError(msg)
         self._addressing[model] = (route, dict(lookup))
+        if prefix is not None:
+            self.declared_prefixes[model] = prefix.strip("/")
 
     def get_addressing(self, model: type[Model]) -> tuple[str, dict[str, str]]:
         """Return the route fragment and lookup map for a record type.
@@ -135,6 +160,94 @@ class PluginRegistry:
             The lookup map.
         """
         return self.get_addressing(model)[1]
+
+    def prefix_for(self, model: type[Model]) -> str:
+        """Return the segment a record type's records are served beneath.
+
+        Args:
+            model: The record type.
+
+        Returns:
+            The declared prefix, or the model's plural name as a slug.
+        """
+        declared = self.declared_prefixes.get(model)
+        if declared is not None:
+            return declared
+        return slugify_text(str(model._meta.verbose_name_plural))
+
+    def attachment_problem(self, model: type[Model]) -> str | None:
+        """Say why a record type cannot be served, or None when it can.
+
+        Args:
+            model: The record type.
+
+        Returns:
+            The reason, or None.
+        """
+        if model._meta.abstract:
+            return f"{model.__name__} is abstract, so it has no records"
+        parents = list(model._meta.parents)
+        if model._meta.proxy:
+            parents = [model._meta.concrete_model]
+        if parents:
+            parent = parents[0].__name__
+            return (
+                f"{model.__name__} is served beneath {parent}'s address, so register "
+                f"the plugin against {parent}, narrowed with is_instance_of when it "
+                f"is for one type"
+            )
+        for field in self.lookup_for(model).values():
+            try:
+                model._meta.get_field(field)
+            except FieldDoesNotExist:
+                return (
+                    f"{model.__name__} has no field {field!r}, which its address "
+                    f"finds its record by"
+                )
+        return None
+
+    def attachments(self) -> list[Attachment]:
+        """Report where the plugins registered against each model attached.
+
+        Returns:
+            One entry per model with a plugin registered against it, ordered by name.
+        """
+        entries = []
+        for model, registered in self._registry.items():
+            problem = self.attachment_problem(model)
+            address = None
+            if problem is None:
+                address = f"/{self.prefix_for(model)}/{self.route_for(model)}/"
+            entries.append(
+                Attachment(
+                    model=model,
+                    plugins=[plugin_class.__name__ for plugin_class, _ in registered],
+                    address=address,
+                    problem=problem,
+                )
+            )
+        return sorted(entries, key=lambda entry: entry.model.__name__)
+
+    def mounted_urls(self) -> list[URLPattern]:
+        """Build the address of every model a plugin is registered against.
+
+        A model's records are served beneath its prefix and its route, in a namespace
+        named for the model. A model with no attachment point is left out.
+
+        Returns:
+            The patterns, for the root URL configuration to include.
+        """
+        patterns = []
+        for model in list(self._registry):
+            if self.attachment_problem(model) is not None:
+                continue
+            patterns.append(
+                path(
+                    f"{self.prefix_for(model)}/{self.route_for(model)}/",
+                    include((self.get_urls_for_model(model), model._meta.model_name)),
+                )
+            )
+        return patterns
 
     def get_plugins_for_model(self, model: type[Model]) -> list[Registration]:
         """Return the plugins registered for a model.
