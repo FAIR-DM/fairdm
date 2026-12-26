@@ -1,7 +1,5 @@
 """Models for samples and their related descriptions, dates, identifiers and relations."""
 
-import re
-
 from controlled_vocabularies.fields import ConceptField
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db.models import PointField
@@ -30,7 +28,6 @@ from ..vocabularies import (
     DATE_TYPES,
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
-    IGSN,
     SAMPLE_STATUS,
     SAMPLE_STATUS_UNKNOWN,
 )
@@ -39,20 +36,6 @@ from .managers import SampleQuerySet
 BASE_SAMPLE_ERROR = _(
     "Cannot create base Sample instances directly. Please use a specific sample type subclass."
 )
-
-# An IGSN is now an ordinary DataCite DOI with no shared prefix and no suffix grammar, so a
-# prefix-anchored regex is wrong. Normalise the common display forms, then accept any DataCite
-# DOI or the legacy pre-2023 handle. Case and the suffix are never constrained.
-IGSN_DISPLAY_PREFIXES = (
-    "https://doi.org/",
-    "http://doi.org/",
-    "https://igsn.org/",
-    "hdl.handle.net/",
-    "doi:",
-    "igsn:",
-)
-IGSN_DOI_PATTERN = re.compile(r"^10\.\d{4,9}/\S+$", re.IGNORECASE)
-IGSN_LEGACY_HANDLE_PATTERN = re.compile(r"^10273/\S+$", re.IGNORECASE)
 
 
 class Sample(BasePolymorphicModel):
@@ -360,50 +343,6 @@ class SampleIdentifier(AbstractIdentifier):
 
     class Meta(AbstractIdentifier.Meta):
         indexes = [trigram_index("value", "sample_ident_trgm_idx")]
-
-    def clean(self):
-        """Refuse an invalid IGSN."""
-        # The IGSN check runs first because it normalises `self.value`, and the uniqueness check
-        # in `super().clean()` compares it exactly. Two display variants would otherwise both pass.
-        if self.type_id == IGSN and self.value:
-            self._validate_igsn_format()
-
-        super().clean()
-
-    def _validate_igsn_format(self):
-        """Normalise and validate ``self.value`` as an IGSN.
-
-        Strips the display prefixes an IGSN is commonly pasted with, then accepts any DataCite DOI
-        or the legacy pre-2023 handle, case-insensitively.
-
-        Returns:
-            None once the value is valid.
-
-        Raises:
-            ValidationError: The value is neither a DataCite DOI nor a legacy IGSN handle.
-        """
-        normalised = self.value
-        for prefix in IGSN_DISPLAY_PREFIXES:
-            if normalised.lower().startswith(prefix.lower()):
-                normalised = normalised[len(prefix) :]
-                break
-        self.value = normalised
-
-        if IGSN_DOI_PATTERN.match(normalised) or IGSN_LEGACY_HANDLE_PATTERN.match(
-            normalised
-        ):
-            return
-
-        raise ValidationError(
-            {
-                "value": _(
-                    "'%(value)s' is not a valid IGSN. Expected a DataCite DOI "
-                    "(e.g. 10.60516/AU1101) or a legacy IGSN handle "
-                    "(e.g. 10273/BGRB5054RX05201)."
-                )
-                % {"value": self.value}
-            }
-        )
 
 
 class SampleRelation(models.Model):

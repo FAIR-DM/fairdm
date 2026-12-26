@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 import pytest
+import requests
 from bs4 import BeautifulSoup
 from django.core.management import call_command
 from django.core.signals import request_finished, request_started
@@ -428,3 +429,32 @@ def _browser_defaults(request, monkeypatch):
         "the browser test reached the network. Vendor what the page asks for "
         "(see STAND_INS in tests/conftest.py): " + ", ".join(external)
     )
+
+
+class ResolverStub:
+    """Stands in for the DOI resolver: what it answers, and the addresses asked."""
+
+    def __init__(self):
+        self.status = 302
+        self.requested = []
+
+    def head(self, address, **kwargs):
+        """Record the address, then answer with the status or raise the error."""
+        self.requested.append(address)
+        if isinstance(self.status, Exception):
+            raise self.status
+        response = requests.Response()
+        response.status_code = self.status
+        return response
+
+
+@pytest.fixture(autouse=True)
+def resolver(monkeypatch):
+    """Keep every test off the network: the DOI resolver answers as a found identifier.
+
+    A test sets ``resolver.status`` to the status the resolver answers with, or to an
+    exception it raises, and reads ``resolver.requested`` for the addresses asked.
+    """
+    stub = ResolverStub()
+    monkeypatch.setattr("fairdm.core.identifiers.requests.head", stub.head)
+    return stub

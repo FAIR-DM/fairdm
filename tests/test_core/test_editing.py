@@ -5,12 +5,13 @@ measurement of the demo portal's registered types, so a registered type is what 
 """
 
 import pytest
+import requests
 from bs4 import BeautifulSoup
 from controlled_vocabularies.models import Record
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Submit
 from django.conf import settings
-from django.contrib.messages import SUCCESS, get_messages
+from django.contrib.messages import SUCCESS, WARNING, get_messages
 from django.db import connection
 from django.shortcuts import resolve_url
 from django.test import Client, RequestFactory
@@ -748,7 +749,7 @@ class TestEditDetails:
         payload.update(
             rows_payload(
                 "identifiers",
-                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.1/stray"}],
+                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/stray"}],
             )
         )
 
@@ -990,7 +991,7 @@ class TestEditIdentifiers:
         factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/recorded",
+            value="10.5555/recorded",
         )
 
         response = browser_as(editor).get(case.url("identifiers"))
@@ -1004,7 +1005,7 @@ class TestEditIdentifiers:
         assert row_set.initial_form_count() == 1
         assert len(row_set.forms) == 1
         assert row_set.forms[0]["type"].value() == f"{IDENTIFIER_TYPES}/doi"
-        assert row_set.forms[0]["value"].value() == "10.1/recorded"
+        assert row_set.forms[0]["value"].value() == "10.5555/recorded"
 
     @pytest.mark.parametrize("kind", ["project", "measurement"])
     def test_adding_an_identifier_stores_it_and_returns_to_the_record(
@@ -1017,7 +1018,7 @@ class TestEditIdentifiers:
             case.url("identifiers"),
             rows_payload(
                 "identifiers",
-                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.1/added"}],
+                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/added"}],
             ),
         )
 
@@ -1027,7 +1028,7 @@ class TestEditIdentifiers:
         stored = case.record.identifiers.get()
         assert (stored.type_id, stored.value) == (
             f"{IDENTIFIER_TYPES}/doi",
-            "10.1/added",
+            "10.5555/added",
         )
 
     def test_changing_an_identifier_stores_the_new_value_and_removing_one_deletes_it(
@@ -1039,12 +1040,12 @@ class TestEditIdentifiers:
         kept = factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/original",
+            value="10.5555/original",
         )
         doomed = factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/grant-number",
-            value="10.1/doomed",
+            value="10.5555/doomed",
         )
 
         response = browser_as(editor).post(
@@ -1055,12 +1056,12 @@ class TestEditIdentifiers:
                     {
                         "id": kept.pk,
                         "type": f"{IDENTIFIER_TYPES}/doi",
-                        "value": "10.1/changed",
+                        "value": "10.5555/changed",
                     },
                     {
                         "id": doomed.pk,
                         "type": f"{IDENTIFIER_TYPES}/grant-number",
-                        "value": "10.1/doomed",
+                        "value": "10.5555/doomed",
                         "DELETE": "on",
                     },
                 ],
@@ -1070,7 +1071,7 @@ class TestEditIdentifiers:
 
         assert response.status_code == 302
         kept.refresh_from_db()
-        assert kept.value == "10.1/changed"
+        assert kept.value == "10.5555/changed"
         assert list(case.record.identifiers.all()) == [kept]
 
     def test_a_value_held_by_another_record_is_refused_and_stores_nothing(
@@ -1082,14 +1083,16 @@ class TestEditIdentifiers:
         other = make_case(kind)
         _model, factory = IDENTIFIERS[kind]
         factory(
-            related=other.record, type_id=f"{IDENTIFIER_TYPES}/doi", value="10.1/taken"
+            related=other.record,
+            type_id=f"{IDENTIFIER_TYPES}/doi",
+            value="10.5555/taken",
         )
 
         response = browser_as(editor).post(
             case.url("identifiers"),
             rows_payload(
                 "identifiers",
-                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.1/taken"}],
+                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/taken"}],
             ),
         )
 
@@ -1109,8 +1112,11 @@ class TestEditIdentifiers:
             rows_payload(
                 "identifiers",
                 [
-                    {"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.1/twice"},
-                    {"type": f"{IDENTIFIER_TYPES}/grant-number", "value": "10.1/twice"},
+                    {"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/twice"},
+                    {
+                        "type": f"{IDENTIFIER_TYPES}/grant-number",
+                        "value": "10.5555/twice",
+                    },
                 ],
             ),
         )
@@ -1128,7 +1134,7 @@ class TestEditIdentifiers:
             rows_payload(
                 "identifiers",
                 [
-                    {"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.1/valid"},
+                    {"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/valid"},
                     {"type": f"{IDENTIFIER_TYPES}/grant-number", "value": ""},
                 ],
             ),
@@ -1137,6 +1143,104 @@ class TestEditIdentifiers:
         assert response.status_code == 200
         assert not case.record.identifiers.exists()
 
+    @pytest.mark.parametrize(
+        ("kind", "type_name", "value", "expected"),
+        [
+            ("project", "doi", "not-a-doi", "10.<registrant>/<suffix>"),
+            ("sample", "igsn", "not-an-igsn", "10273/<suffix>"),
+        ],
+    )
+    def test_a_value_in_the_wrong_form_is_refused_naming_the_form_and_stores_nothing(
+        self, make_case, person_at, kind, type_name, value, expected
+    ):
+        case = make_case(kind)
+        editor = person_at(case, ContributionLevel.EDIT)
+
+        response = browser_as(editor).post(
+            case.url("identifiers"),
+            rows_payload(
+                "identifiers",
+                [{"type": f"{IDENTIFIER_TYPES}/{type_name}", "value": value}],
+            ),
+        )
+
+        assert response.status_code == 200
+        errors = only_row_set(response, "identifiers").forms[0].errors["value"]
+        assert expected in errors[0]
+        assert not case.record.identifiers.exists()
+
+    def test_an_identifier_that_does_not_resolve_is_stored_and_the_person_is_told(
+        self, make_case, person_at, resolver
+    ):
+        case = make_case("project")
+        editor = person_at(case, ContributionLevel.EDIT)
+        resolver.status = 404
+
+        response = browser_as(editor).post(
+            case.url("identifiers"),
+            rows_payload(
+                "identifiers",
+                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/mistyped"}],
+            ),
+        )
+
+        assert response.status_code == 302
+        messages = list(get_messages(response.wsgi_request))
+        assert [m.level for m in messages] == [SUCCESS, WARNING]
+        assert "10.5555/mistyped" in messages[1].message
+        assert resolver.requested == ["https://doi.org/10.5555/mistyped"]
+        assert case.record.identifiers.get().value == "10.5555/mistyped"
+
+    @pytest.mark.parametrize("outcome", [302, requests.ConnectionError(), 503])
+    def test_an_identifier_that_resolves_or_cannot_be_checked_draws_no_warning(
+        self, make_case, person_at, resolver, outcome
+    ):
+        case = make_case("project")
+        editor = person_at(case, ContributionLevel.EDIT)
+        resolver.status = outcome
+
+        response = browser_as(editor).post(
+            case.url("identifiers"),
+            rows_payload(
+                "identifiers",
+                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/fine"}],
+            ),
+        )
+
+        assert response.status_code == 302
+        assert [m.level for m in get_messages(response.wsgi_request)] == [SUCCESS]
+        assert resolver.requested == ["https://doi.org/10.5555/fine"]
+
+    def test_only_an_identifier_entered_or_changed_that_has_a_resolver_is_looked_up(
+        self, make_case, person_at, resolver
+    ):
+        case = make_case("project")
+        editor = person_at(case, ContributionLevel.EDIT)
+        factory = IDENTIFIERS["project"][1]
+        unchanged = factory(
+            related=case.record,
+            type_id=f"{IDENTIFIER_TYPES}/doi",
+            value="10.5555/unchanged",
+        )
+
+        browser_as(editor).post(
+            case.url("identifiers"),
+            rows_payload(
+                "identifiers",
+                [
+                    {
+                        "id": unchanged.pk,
+                        "type": f"{IDENTIFIER_TYPES}/doi",
+                        "value": "10.5555/unchanged",
+                    },
+                    {"type": f"{IDENTIFIER_TYPES}/grant-number", "value": "GR-1"},
+                ],
+                initial=1,
+            ),
+        )
+
+        assert resolver.requested == []
+
     def test_the_portal_id_is_not_among_the_rows_and_cannot_be_changed(
         self, make_case, person_at
     ):
@@ -1144,11 +1248,11 @@ class TestEditIdentifiers:
         case = make_case(kind)
         editor = person_at(case, ContributionLevel.EDIT)
         client = browser_as(editor)
-        _model, factory = IDENTIFIERS[kind]
+        factory = IDENTIFIERS[kind][1]
         recorded = factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/recorded",
+            value="10.5555/recorded",
         )
         portal_id = case.record.uuid
 
@@ -1166,7 +1270,7 @@ class TestEditIdentifiers:
                 {
                     "id": recorded.pk,
                     "type": f"{IDENTIFIER_TYPES}/doi",
-                    "value": "10.1/another",
+                    "value": "10.5555/another",
                 }
             ],
             initial=1,
