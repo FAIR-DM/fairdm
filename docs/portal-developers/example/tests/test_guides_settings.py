@@ -48,7 +48,12 @@ def example_settings(environment):
     result = subprocess.run(  # noqa: S603 - runs this module's own constant script
         [sys.executable, "-c", SETTINGS],
         cwd=REPO_ROOT,
-        env={**os.environ, "DJANGO_ENV": environment},
+        # The example schema package is installed for the framework guides.
+        env={
+            **os.environ,
+            "DJANGO_ENV": environment,
+            "FAIRDM_DISCOVER_SCHEMAS": "false",
+        },
         capture_output=True,
         text=True,
         timeout=180,

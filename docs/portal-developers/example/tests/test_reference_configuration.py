@@ -45,6 +45,8 @@ def table_rows(header):
 def run(script, environment=None, cwd=ROOT):
     """Run `script` in a fresh interpreter and return the JSON it prints last."""
     env = {key: value for key, value in os.environ.items() if key != "DJANGO_ENV"}
+    # The example schema package is installed for the framework guides.
+    env["FAIRDM_DISCOVER_SCHEMAS"] = "false"
     result = subprocess.run(  # noqa: S603 - runs this module's own constant scripts
         [sys.executable, "-c", script],
         cwd=cwd,
@@ -226,23 +228,30 @@ class TestTheAddons:
     def test_a_package_that_cannot_be_imported_is_skipped(self):
         for environment in ("production", "development"):
             with TestCase().assertLogs("fairdm.conf.addons", logging.ERROR) as logs:
-                assert load_addons(["no_such_addon_package"], environment) == []
+                assert (
+                    load_addons(
+                        ["no_such_addon_package"], environment, discover_schemas=False
+                    )
+                    == []
+                )
             assert "no_such_addon_package" in logs.output[0]
 
     def test_a_package_without_a_setup_module_attribute_is_skipped(self):
         with TestCase().assertLogs("fairdm.conf.addons", logging.WARNING) as logs:
-            assert load_addons(["json"], "production") == []
+            assert load_addons(["json"], "production", discover_schemas=False) == []
         assert "__fdm_setup_module__" in logs.output[0]
 
     def test_a_missing_setup_module_stops_production_and_skips_in_development(self):
         addon = "tests.test_conf.unloadable_addon"
 
         with pytest.raises(ImproperlyConfigured, match="unloadable_addon"):
-            load_addons([addon], "production")
-        assert load_addons([addon], "development") == []
+            load_addons([addon], "production", discover_schemas=False)
+        assert load_addons([addon], "development", discover_schemas=False) == []
 
     def test_a_working_addon_gives_its_setup_module(self):
-        found = load_addons(["tests.test_conf.dummy_addon"], "production")
+        found = load_addons(
+            ["tests.test_conf.dummy_addon"], "production", discover_schemas=False
+        )
 
         assert [name for name, _ in found] == ["tests.test_conf.dummy_addon"]
 

@@ -171,6 +171,8 @@ def load_settings(path, environment, variables=()):
                 "PATH": os.environ.get("PATH", ""),
                 "HOME": os.environ.get("HOME", "/tmp"),
                 "DJANGO_ENV": environment,
+                # The example schema package is installed for the framework guides.
+                "FAIRDM_DISCOVER_SCHEMAS": "false",
                 **dict(variables),
             },
             capture_output=True,
@@ -332,10 +334,15 @@ class TestSettingsExist:
 
     def test_every_other_setting_is_defined(self):
         for name in setting_entries():
-            if documented_absent(name) or name in {
-                "NUM_PROXIES",
-                "STATICFILES_DIRS",
-            }:
+            if (
+                documented_absent(name)
+                or name in READ_BY_SETUP
+                or name
+                in {
+                    "NUM_PROXIES",
+                    "STATICFILES_DIRS",
+                }
+            ):
                 continue
             assert defined(production(), name), name
 
@@ -352,11 +359,14 @@ class TestSettingsExist:
 #: Settings whose quoted default holds placeholders for values the variables give.
 DERIVED = {"DEFAULT_FROM_EMAIL", "SERVER_EMAIL", "EMAIL_SUBJECT_PREFIX"}
 
+#: Variables `fairdm.setup()` reads from the environment and keeps out of the settings.
+READ_BY_SETUP = {"FAIRDM_DISCOVER_SCHEMAS"}
+
 
 def literal_defaults():
     for name in setting_entries():
         # The fallbacks of settings FairDM leaves undefined are checked on their own.
-        if name in DERIVED or documented_absent(name):
+        if name in DERIVED or name in READ_BY_SETUP or documented_absent(name):
             continue
         (has_production, in_production), (has_development, in_development) = (
             quoted_defaults(fact(name, "Default"))
@@ -375,6 +385,12 @@ class TestQuotedDefaults:
         if not defined(settings, name):
             pytest.fail(f"{name} is not defined in {environment}")
         assert value_of(settings, name) == expected
+
+    def test_schema_discovery_is_read_from_the_environment_and_on_by_default(self):
+        from fairdm.conf.environment import env
+
+        assert env.scheme["FAIRDM_DISCOVER_SCHEMAS"] == (bool, True)
+        assert fact("FAIRDM_DISCOVER_SCHEMAS", "Default") == "`True`"
 
     def test_enough_defaults_are_quoted_to_be_checked(self):
         assert len(list(literal_defaults())) > 150
