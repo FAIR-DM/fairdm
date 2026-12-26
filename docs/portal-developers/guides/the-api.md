@@ -30,7 +30,7 @@ Every sample returns the fields all samples share: its addresses, `uuid`, `name`
 :dedent: 4
 ```
 
-`name` and the other shared fields are always returned, so there is no need to list them. A sediment sample returns them with the core number, depth, collection date and texture, and leaves out the image the form offers. A quantity comes back as `{"value": 1.2, "unit": "meter"}` in its base units, and a texture as its term's address.
+`name` and the other shared fields are always returned, so there is no need to list them. A sediment sample returns them with the core number, depth, collection date and texture, and leaves out the image the form offers. A quantity comes back as `{"value": 1.2, "unit": "meter"}` in its base units, and a texture as its term's label, such as `Clay`.
 
 :::{admonition} Every required field must be writable
 :class: warning
@@ -90,10 +90,13 @@ A dataset's API address now gives the summary when asked for it by key, as `?for
 
 ## How callers are limited
 
-Each caller has two limits, one over a minute that stops a burst and one over a day that stops steady heavy use. A caller over either is answered `429 Too Many Requests`, with a `Retry-After` header that says how many seconds to wait. An anonymous caller is counted by its network address and allowed 30 requests a minute and 2,000 a day. A signed-in caller is counted as the person, whatever address they use, and allowed 120 a minute and 20,000 a day. To change a rate, assign it after `fairdm.setup()`:
+Each caller has two limits, one over a minute that stops a burst and one over a day that stops steady heavy use. A caller over either is answered `429 Too Many Requests`, with a `Retry-After` header that says how many seconds to wait. An anonymous caller is counted by its network address and allowed 30 requests a minute and 2,000 a day. A signed-in caller is counted as the person, whatever address they use, and allowed 120 a minute and 20,000 a day. To change a rate, assign it after `fairdm.setup()`, as the sediment portal does to allow a signed-in caller 50,000 requests a day:
 
-```python
-REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
+```{literalinclude} ../example/config/settings.py
+:language: python
+:caption: config/settings.py
+:start-at: REST_FRAMEWORK
+:end-at: REST_FRAMEWORK
 ```
 
 The scopes are `anon_burst`, `anon_day`, `user_burst` and `user_day`. The counts are kept in the portal's cache, so every worker process shares them. A cache that can't be reached turns the limits off rather than the API, and a development portal with no Redis keeps a count for each process.

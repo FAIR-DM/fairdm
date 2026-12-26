@@ -108,6 +108,8 @@ assets/webpack-stats.json
 staticfiles
 fairdm/templates/fairdm/cards/standard_copy.html
 *.env
+# The portal developer example's environment file is a template with placeholders.
+!docs/portal-developers/example/how_to/s3.env
 !stack.development.env
 
 # Local Obsidian working notes for the domain model (not part of the package).

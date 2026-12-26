@@ -68,8 +68,9 @@ The addon's template extends the sample's page and fills `overview.manage`, the 
 
 The portal then points its sediment template at the addon's, instead of at FairDM's. This is the whole change to the template above:
 
-```django
-{% extends "loans/sample_overview.html" %}
+```{literalinclude} ../example/portal/templates/sediments/sedimentsample_overview.html
+:language: django
+:caption: portal/templates/sediments/sedimentsample_overview.html
 ```
 
 Open a sample as a signed-in person and **Request a loan** stands beside **Edit** and leads to `/samples/<uuid>/loans/request/`. Open it as a visitor and the button is gone.
@@ -84,8 +85,9 @@ Hiding an action only keeps people from a link that would refuse them. The reque
 
 An action on the whole record goes in `overview.manage`, as above. An action on one part of the record belongs on the panel that shows that part, drawn with `c-overview.panel`, which takes the address as `edit_url` and draws it as the panel's control beside **See all**. Elsewhere, `c-overview.edit` draws the same control and nothing at all when its address is empty:
 
-```django
-<c-overview.edit href="{{ loan_pages.request }}" text="Request a loan" icon="share" only />
+```{literalinclude} ../example/loans/templates/loans/request_control.html
+:language: django
+:caption: loans/templates/loans/request_control.html
 ```
 
 Pass an empty address to anyone who may not use the action, and the control is absent. The shared parts already follow this: the header's **Edit**, the keywords' **Edit**, **Manage** on People and **Delete** as the last line of the Details panel, each drawn from the [editing pages](views.md#editing-pages) the viewer may open. Each control is drawn by the [`c-overview.edit` component](../reference/components.md#c-overviewedit).
