@@ -1,6 +1,7 @@
 """schema.org JSON-LD: one writer for six kinds, and the page head carries it."""
 
 import json
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -39,6 +40,30 @@ from fairdm.factories import (
 from fairdm.utils.choices import Visibility
 
 CREATOR = f"{CONTRIBUTOR_ROLES}/creator"
+
+
+TESTS = Path(__file__).resolve().parents[3]
+SCHEMA_ORG_CONTEXT = TESTS / "fixtures" / "vendor" / "schemaorg-context.jsonld"
+
+
+@pytest.fixture
+def schema_org_context(monkeypatch):
+    """Serve schema.org's JSON-LD context from a file, and refuse any other fetch.
+
+    ``rdflib`` fetches a document's remote ``@context`` while parsing, so a test that
+    parses without this needs schema.org to be reachable. A missing file fails the
+    test.
+    """
+    from rdflib.plugins.shared.jsonld import context as rdflib_context
+
+    assert SCHEMA_ORG_CONTEXT.is_file(), f"{SCHEMA_ORG_CONTEXT} is missing"
+
+    def from_file(source, *args, **kwargs):
+        if str(source).rstrip("/") in {"https://schema.org", "http://schema.org"}:
+            return json.loads(SCHEMA_ORG_CONTEXT.read_text()), None
+        raise AssertionError(f"Parsing tried to fetch {source}")
+
+    monkeypatch.setattr(rdflib_context, "source_to_json", from_file)
 
 
 def a_request(user=None):
@@ -130,7 +155,7 @@ class TestEachKind:
             "organization": "Organization",
         }
 
-    def test_it_parses_as_json_ld(self, every_kind):
+    def test_it_parses_as_json_ld(self, every_kind, schema_org_context):
         from rdflib import Graph
 
         for record in every_kind.values():
