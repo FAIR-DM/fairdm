@@ -19,8 +19,8 @@ CATALOGUE_DIR = Path(fairdm.__file__).parent / "locale"
 PO_FILE = CATALOGUE_DIR / "de" / "LC_MESSAGES" / "django.po"
 MO_FILE = PO_FILE.with_suffix(".mo")
 
-# Everything a translation must carry over unchanged: printf and brace placeholders, template
-# variables and HTML tags or entities.
+# Everything a translation must carry over unchanged: printf and brace
+# placeholders, template variables and HTML tags or entities.
 PLACEHOLDER = re.compile(
     r"%\([^)]+\)[#0\- +]*\d*(?:\.\d+)?[a-zA-Z]|%[#0\- +]*\d*(?:\.\d+)?[sdif]"
     r"|\{\{.*?\}\}|\{[^{}]*\}|<[^>]+>|&\w+;"
@@ -29,18 +29,25 @@ PLACEHOLDER = re.compile(
 
 @pytest.fixture(scope="module")
 def msgfmt():
-    """Return the path of gettext's ``msgfmt``, installing it on CI and failing when absent."""
+    """Return the path of ``msgfmt``, installing it on CI and failing when absent."""
     path = shutil.which("msgfmt")
     if path is None and os.environ.get("CI"):
-        subprocess.run(["sudo", "apt-get", "install", "-y", "gettext"], check=False)
+        apt = shutil.which("apt-get")
+        if apt:
+            subprocess.run(  # noqa: S603 - fixed arguments
+                ["sudo", apt, "install", "-y", "gettext"],  # noqa: S607
+                check=False,
+            )
         path = shutil.which("msgfmt")
     if path is None:
-        pytest.fail("msgfmt (the gettext tools) is required to compile message catalogues")
+        pytest.fail(
+            "msgfmt (the gettext tools) is required to compile message catalogues"
+        )
     return path
 
 
 def compile_catalogue(msgfmt, source: Path, target: Path):
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603 - msgfmt is resolved with shutil.which
         [msgfmt, "--check-format", "-o", str(target), str(source)],
         capture_output=True,
         text=True,
@@ -56,7 +63,7 @@ def load(path: Path) -> dict:
 
 
 def po_pairs(path: Path):
-    """Yield ``(msgid, source, translation)`` for every string and plural form of a PO file."""
+    """Yield ``(msgid, source, translation)`` for each string and plural form."""
     fields: dict[str, str] = {}
     current = None
 
@@ -75,7 +82,9 @@ def po_pairs(path: Path):
             yield from flush()
             fields, current = {}, None
             continue
-        match = re.match(r"(msgctxt|msgid_plural|msgid|msgstr\[\d\]|msgstr) (\".*\")$", line)
+        match = re.match(
+            r"(msgctxt|msgid_plural|msgid|msgstr\[\d\]|msgstr) (\".*\")$", line
+        )
         if match:
             current = match.group(1)
             fields[current] = ast.literal_eval(match.group(2))
@@ -99,7 +108,8 @@ class TestShippedCatalogue:
         broken = [
             msgid
             for msgid, source, target in po_pairs(PO_FILE)
-            if sorted(PLACEHOLDER.findall(source)) != sorted(PLACEHOLDER.findall(target))
+            if sorted(PLACEHOLDER.findall(source))
+            != sorted(PLACEHOLDER.findall(target))
         ]
 
         assert broken == []
@@ -133,8 +143,10 @@ class TestPortalOverride:
         compile_catalogue(msgfmt, source / "django.po", source / "django.mo")
         locale_dir = str(tmp_path / "portal" / "locale")
 
-        with override_settings(LOCALE_PATHS=[locale_dir, *settings.LOCALE_PATHS]):
-            with translation.override("de"):
-                assert translation.gettext("Projects") == "Vorhaben"
-                # A string the portal leaves alone keeps FairDM's translation.
-                assert translation.gettext("Datasets") == "Datensätze"
+        with (
+            override_settings(LOCALE_PATHS=[locale_dir, *settings.LOCALE_PATHS]),
+            translation.override("de"),
+        ):
+            assert translation.gettext("Projects") == "Vorhaben"
+            # A string the portal leaves alone keeps FairDM's translation.
+            assert translation.gettext("Datasets") == "Datensätze"

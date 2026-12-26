@@ -422,6 +422,7 @@ non-mirror-paths = [
     "tests/test_portal_template/",
     "tests/test_github/",
     "tests/test_browser/",
+    "tests/test_locale/",
     "tests/test_field_labels.py",
 ]
 
