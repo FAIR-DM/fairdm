@@ -165,7 +165,9 @@ Delivered before this spec was written; described from the code in https://githu
 1. **Given** a description, profile or note written in Markdown, **When** its page renders, **Then** it is shown formatted.
 2. **Given** Markdown holding a script tag, an event-handler attribute or a `javascript:` link, **When** it renders, **Then** those are removed, and the stored text is unchanged.
 
-### US-19 — A user reads FairDM's own interface in their language
+### US-19 — A user reads FairDM's own interface in their language — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1029
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/876
 
@@ -204,8 +206,9 @@ A researcher whose portal offers French chooses French and reads FairDM's menus,
 ### Interface language
 
 - `LANGUAGE_CODE = "en"`, `USE_I18N = True`; `LANGUAGES` is Django's default unless a portal sets it. `LocaleMiddleware` chooses the language, then django-mvp's `PreferencesMiddleware` replaces it with a signed-in person's stored language. `/i18n/` serves `set_language`; the setting-up redirect lets `set_language` and `javascript-catalog` through.
+- FairDM ships a German catalogue, `fairdm/locale/de/LC_MESSAGES/django.po` with its compiled `django.mo`, found as the `fairdm` app's own `locale` directory and included in the built package. `LOCALE_PATHS` (default `project/locale/` under the portal's root) is searched first, so a portal's translation of a string replaces FairDM's. The German text is a machine draft awaiting a native speaker's read.
 - `PARLER_LANGUAGES` offers `en`, `fr` and `de` for translated fields, falling back to `en`. `fairdm.setup()` and app loading refuse a `PARLER_LANGUAGES` or `PARLER_DEFAULT_LANGUAGE_CODE` naming a code `LANGUAGES` lacks (`fairdm.E400`), because django-parler would fail before checks run.
-- `LOCALE_PATHS` is the portal's `project/locale/`. FairDM ships no message catalogues of its own, and dates and numbers do not yet follow regional conventions everywhere (R31).
+- `LOCALE_PATHS` is the portal's `project/locale/`. Dates and numbers do not yet follow regional conventions everywhere (R31).
 
 ### Pickers
 

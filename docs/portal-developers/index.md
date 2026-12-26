@@ -23,6 +23,7 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Publication addons](guides/publication-addons.md)
 - [The home page and the portal's look](guides/home-page-and-look.md)
 - [Settings](guides/settings.md)
+- [Translations](guides/translations.md)
 - [Deployment](guides/deployment.md)
 - [Developing and testing](guides/developing-and-testing.md)
 
@@ -77,6 +78,7 @@ guides/the-api
 guides/publication-addons
 guides/home-page-and-look
 guides/settings
+guides/translations
 guides/deployment
 guides/developing-and-testing
 ```
