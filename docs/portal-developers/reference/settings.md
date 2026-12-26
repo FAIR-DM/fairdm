@@ -1137,7 +1137,7 @@ ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
 ### `FAIRDM_INVITATION_ONLY_SIGNUP`
 
 - **Type**: `bool`
-- **Default**: `False`
+- **Default**: `False`, from `FAIRDM_INVITATION_ONLY_SIGNUP`
 - **What it does**: When `True`, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person who answers an invitation to a credited profile can still sign up, because the invitation confirms the address.
 - **Accepts**: `True` or `False`. The `allow_signup` django-waffle switch must also be on for any signup to open.
 
@@ -1786,8 +1786,8 @@ BACKUP_KEEP=8
 ### `DJANGO_SUPERUSER_PASSWORD`
 
 - **Type**: `str`
-- **Default**: `""`. FairDM ships no working password.
-- **What it does**: The password that Django's `createsuperuser --no-input` reads for the administrator account.
+- **Default**: Unset. FairDM ships no working password and does not read this variable itself.
+- **What it does**: The password that Django's `createsuperuser --no-input` reads from the environment for the administrator account.
 - **Accepts**: A password. Keep it out of the repository.
 
 ### `DJANGO_TIME_ZONE`
@@ -1796,6 +1796,13 @@ BACKUP_KEEP=8
 - **Default**: `"UTC"`
 - **What it does**: Sets [`TIME_ZONE`](#time_zone) and [`CELERY_TIMEZONE`](#celery_timezone).
 - **Accepts**: A name from the IANA time zone database.
+
+### `FAIRDM_INVITATION_ONLY_SIGNUP`
+
+- **Type**: `bool`
+- **Default**: `False`
+- **What it does**: Sets [`FAIRDM_INVITATION_ONLY_SIGNUP`](#fairdm_invitation_only_signup), which closes self-service signup when `True`.
+- **Accepts**: `True` or `False`. Example: `FAIRDM_INVITATION_ONLY_SIGNUP=True` in `stack.env`.
 
 ### `ORCID_BASE_DOMAIN`
 
@@ -1894,13 +1901,3 @@ BACKUP_KEEP=8
 - **Default**: `0.0`
 - **What it does**: The share of requests Sentry traces. It applies only when [`SENTRY_DSN`](#sentry_dsn) is set.
 - **Accepts**: A number from `0.0` to `1.0`.
-
-### Variables FairDM declares and does not read
-
-FairDM declares these variables when it builds the environment reader, and no setting is built from them. Setting them changes nothing.
-
-- `DJANGO_CACHE`
-- `DJANGO_READ_DOT_ENV_FILE`
-- `DJANGO_SECURE`
-- `FAIRDM_ALLOW_PUBLIC_REGISTRATION`
-- `USE_DOCKER`

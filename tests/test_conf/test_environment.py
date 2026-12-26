@@ -12,7 +12,6 @@ class TestEnv:
         unset = {
             "DJANGO_SECRET_KEY": "",
             "DJANGO_SITE_DOMAIN": "",
-            "DJANGO_SUPERUSER_PASSWORD": "",
             "DJANGO_ALLOWED_HOSTS": [],
             "DATABASE_URL": "",
             "REDIS_URL": "",

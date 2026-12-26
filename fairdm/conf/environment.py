@@ -10,18 +10,13 @@ from environ import Env
 NON_PRODUCTION_ENVIRONMENTS = frozenset({"development"})
 
 env = Env(
-    FAIRDM_ALLOW_PUBLIC_REGISTRATION=(bool, True),
+    FAIRDM_INVITATION_ONLY_SIGNUP=(bool, False),
     DJANGO_ADMIN_URL=(str, "admin/"),
     # No default: the first administrator's address is given, never a development
     # account's.
     DJANGO_SUPERUSER_EMAIL=(str, ""),
-    # No working default: an unset admin password resolves to an empty string. The
-    # production-critical checks, not this read, refuse a boot.
-    DJANGO_SUPERUSER_PASSWORD=(str, ""),
     DJANGO_ALLOWED_HOSTS=(list, []),
-    DJANGO_CACHE=(bool, True),
     DJANGO_DEBUG=(bool, False),
-    DJANGO_READ_DOT_ENV_FILE=(bool, False),
     # No working default, so no key is published in FairDM's source (fairdm.E001).
     DJANGO_SECRET_KEY=(str, ""),
     # An unset domain stays empty so ALLOWED_HOSTS composes to [] rather than [""].
@@ -30,7 +25,6 @@ env = Env(
     DJANGO_SITE_NAME=(str, "FairDM Demo"),
     DJANGO_TIME_ZONE=(str, "UTC"),
     DJANGO_ROOT_URLCONF=(str, "config.urls"),
-    DJANGO_SECURE=(bool, True),
     DJANGO_SECURE_HSTS_SECONDS=(int, 60),
     DJANGO_SECURE_HSTS_PRELOAD=(bool, False),
     DATABASE_URL=(str, ""),
@@ -63,7 +57,6 @@ env = Env(
     BACKUP_PUBLIC_KEY=(str, ""),
     BACKUP_SERVER_NAME=(str, "fairdm"),
     REDIS_URL=(str, ""),
-    USE_DOCKER=(bool, False),
     # Declared here so settings/logging.py needn't build its own Env.
     SENTRY_DSN=(str, ""),
     DJANGO_SENTRY_LOG_LEVEL=(int, logging.INFO),

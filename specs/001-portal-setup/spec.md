@@ -115,7 +115,7 @@ A layer with no module is skipped without error. A settings module with no usabl
 
 - Every value is the recommended production value, and no baseline module branches on the environment.
 - The database is always PostGIS, read from `DATABASE_URL` or the `POSTGRES_*` variables. The cache is Redis, read from `REDIS_URL`. Neither falls back to a development-grade service.
-- No security-critical variable has a working default. `DJANGO_SECRET_KEY`, `DJANGO_SITE_DOMAIN` and `DJANGO_SUPERUSER_PASSWORD` read as empty when unset, and `ALLOWED_HOSTS` is composed from non-empty values only, so an unset domain gives `[]`. The production checks refuse these values; reading them never raises.
+- No security-critical variable has a working default. `DJANGO_SECRET_KEY` and `DJANGO_SITE_DOMAIN` read as empty when unset, and `ALLOWED_HOSTS` is composed from non-empty values only, so an unset domain gives `[]`. The production checks refuse these values; reading them never raises.
 - A portal's `apps` are listed in `INSTALLED_APPS` ahead of FairDM's own apps and the third-party set, so the portal's templates and static files win. They stay behind the Django contrib apps, which must load first.
 
 ### FairDM's development override
