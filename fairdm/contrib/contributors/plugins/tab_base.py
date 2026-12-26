@@ -8,6 +8,7 @@ always agree. The changes themselves are made by ``Crediting``.
 
 import json
 
+from fairdm.contrib.contributors.choices import ContributionLevel
 from controlled_vocabularies.models import Record
 from django.http import HttpResponse
 from django.template.loader import render_to_string
@@ -116,6 +117,10 @@ class ContributorsBase(ContributionPage):
                 "cited": credit.in_citation,
                 "edit_url": self.record_url("contribution-list-edit", pk=credit.pk),
                 "remove_url": self.record_url("contribution-list-remove", pk=credit.pk),
+                # FS-008 US-10 (prototype): a level above view given to someone with no active
+                # account. The row shows it to managers only, as the tab's actions are.
+                "not_in_effect": credit.level > ContributionLevel.VIEW
+                and not credit.contributor.can_sign_in(),
             }
             for credit in people_credits
         ]

@@ -144,7 +144,10 @@ def apply_ror_record(data, organization):
     from .utils.transforms import RORTransform
 
     transform = RORTransform()
-    transform.import_location(data, organization)
+    # FS-005 US-13: a hand-corrected place is left alone while synchronisation is off.
+    # Prototype: the rebuild leaves the whole organisation untouched, as the spec says.
+    if getattr(organization, "ror_sync", True):
+        transform.import_location(data, organization)
     if not organization.name:
         organization.name = transform.display_name(data)
 

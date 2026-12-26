@@ -194,6 +194,10 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         if can_manage and not dataset.data_is_public:
             page["readiness"] = self.get_readiness(page)
         page.update(self.get_shared_context(page))
+        from . import adding, publishing
+
+        page["publication"] = publishing.page_context(self.request, dataset, can_manage)
+        page["add_menu"] = adding.add_menu(self.request, dataset)
 
         page["activity"] = recent_activity(dataset, self.request)
         page["import_chooser"] = (
@@ -760,3 +764,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             "ready": done_required == len(required),
             "missing_required": len(required) - done_required,
         }
+
+
+# Prototype: the add pages and the checked process register their own plugins on the dataset.
+from . import adding, publishing  # noqa: E402,F401

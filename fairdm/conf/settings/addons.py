@@ -197,6 +197,7 @@ EASY_ICONS = {
             "award": "bi bi-award",
             "cloud_check": "bi bi-cloud-check",
             "cloud-check": "bi bi-cloud-check",
+            "cloud-slash": "bi bi-cloud-slash",
             "database_fill": "bi bi-database-fill",
             "database-fill": "bi bi-database-fill",
             "linkedin": "bi bi-linkedin",

@@ -249,6 +249,13 @@ class Overview(FormatRedirectMixin, OverviewPlugin):
                 },
                 "hierarchy": organization.get_hierarchy(),
                 "location_text": organization.get_location_display(),
+                # FS-005 US-13: the ROR symbol and Sync with ROR, for managers of an
+                # organisation with a ROR ID only.
+                "ror_sync": (
+                    {"on": organization.ror_sync, "url": safe_reverse("contributor:organization-ror-sync", uuid=organization.uuid)}
+                    if can_manage and organization.default_identifier is not None
+                    else None
+                ),
                 "has_map": organization.location is not None,
             }
         )

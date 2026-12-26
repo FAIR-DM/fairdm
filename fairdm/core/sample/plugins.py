@@ -189,6 +189,10 @@ class Overview(TypedOverviewPlugin):
             }
         )
         context["json_ld"] = json_ld(jsonld.JsonLd(self, context).describe())
+        # FS-014 US-5: Add measurement, for someone who may change the sample's dataset (prototype).
+        from fairdm.core.dataset.adding import sample_add_menu
+
+        context["add_measurement_menu"] = sample_add_menu(self.request, sample)
         return context
 
     def get_status(self):

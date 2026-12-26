@@ -1,0 +1,18 @@
+{% extends "page_view.html" %}
+{% load i18n %}
+{% comment %}
+  Which registered type to add to a dataset, when the portal registers more than one (FS-013 US-10,
+  FS-014 US-5). Each type leads to its own form; the count says how many the dataset holds.
+  Prototype: the rows are the overview pages' `c-overview.row`, as the dashboard's dataset picker.
+{% endcomment %}
+{% block page.content %}
+  <c-overview.panel title="{% if kind == 'sample' %}{% translate 'Sample types' %}{% else %}{% translate 'Measurement types' %}{% endif %}">
+    <ul class="ov-rows">
+      {% for entry in entries %}
+        <c-overview.row kind="{{ kind }}" icon="{{ kind }}" href="{{ entry.url }}" title="{{ entry.name }}">
+          <c-slot name="meta">{% if entry.count %}{% blocktranslate count n=entry.count %}{{ n }} in this dataset{% plural %}{{ n }} in this dataset{% endblocktranslate %}{% else %}{% translate "None in this dataset yet" %}{% endif %}</c-slot>
+        </c-overview.row>
+      {% endfor %}
+    </ul>
+  </c-overview.panel>
+{% endblock page.content %}

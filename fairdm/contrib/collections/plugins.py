@@ -542,7 +542,24 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         context["holder"] = self.holder
         context["own_page"] = self.is_own_page()
         context.update(self.import_context())
+        context["add_url"] = self.add_url()
         return context
+
+    def add_url(self):
+        """Give the Add address on a dataset's tab, for the type the table shows (FS-013 US-10, FS-014 US-5).
+
+        Prototype. With no record of the kind yet, Add leads to the chooser of the kind's types.
+        """
+        from fairdm.core.dataset import adding
+
+        if self.holder != "dataset":
+            return None
+        kind = self.base_model.__name__.lower()
+        if self.chosen is None or self.chosen.unregistered:
+            if not adding.may_add(self.request, self.base_object) or not adding.registered(kind):
+                return None
+            return reverse(self.base_object, "add-chooser", kind=kind)
+        return adding.tab_add_url(self.request, self.base_object, kind, self.chosen.slug)
 
     def import_context(self):
         """Say where the Import button leads, for a person who may import here.

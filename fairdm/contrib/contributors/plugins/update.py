@@ -64,6 +64,25 @@ class Update(Plugin, FairDMUpdateView):
             return _("Edit organization")
         return self.page_title
 
+    PLACE_FIELDS = ("city", "country", "location")
+
+    def form_valid(self, form):
+        """Turn ROR synchronisation off when a manager saves a changed place (FS-005 US-13).
+
+        Prototype: the rebuild moves this rule to the model or a service, so it holds however
+        the organisation is saved.
+        """
+        organization = self.base_object
+        place_changed = organization.is_organization and any(
+            name in form.changed_data for name in self.PLACE_FIELDS
+        )
+        if place_changed and organization.default_identifier is not None and organization.ror_sync:
+            form.instance.ror_sync = False
+            self.success_message = _(
+                "Your changes were saved. The place no longer follows ROR."
+            )
+        return super().form_valid(form)
+
     def get_success_url(self):
         """Return to the contributor's own page."""
         return self.base_object.get_absolute_url()

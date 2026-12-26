@@ -302,6 +302,22 @@ class Dataset(BaseModel):
         ),
     )
 
+    class ReviewState(models.TextChoices):
+        """Where a dataset stands in the checked process that publishes it (FS-016 US-4)."""
+
+        WORKING = "working", _("Working")
+        IN_REVIEW = "in_review", _("In review")
+        PUBLISHED = "published", _("Published")
+
+    review_state = models.CharField(
+        _("review state"),
+        max_length=16,
+        choices=ReviewState.choices,
+        default=ReviewState.WORKING,
+        db_index=True,
+        help_text=_("Where the dataset stands in the process that publishes it."),
+    )
+
     contributors = GenericRelation(
         "contributors.Contribution", related_query_name="dataset"
     )
@@ -376,6 +392,7 @@ class Dataset(BaseModel):
             *CORE_PERMISSIONS,
             ("import_data", _("Can import data into dataset")),
             ("can_publish", _("Can publish dataset")),
+            ("review_dataset", _("Can review a dataset submitted for publication")),
             ("change_dataset_metadata", _("Can edit dataset metadata")),
             ("change_dataset_settings", _("Can change dataset settings")),
         ]
@@ -549,3 +566,41 @@ class DatasetIdentifier(AbstractIdentifier):
         help_text=_("The dataset this identifier belongs to."),
         on_delete=models.CASCADE,
     )
+
+
+class DatasetTransition(models.Model):
+    """One change of a dataset's review state: who made it, when, and why (FS-016 US-4).
+
+    Prototype model. The rebuild decides its name, its place and whether it shares a log with
+    the takedown request (FS-016 US-5).
+    """
+
+    class Action(models.TextChoices):
+        SUBMITTED = "submitted", _("Submitted for review")
+        REFUSED = "refused", _("Publish refused")
+        APPROVED = "approved", _("Approved and published")
+        RETURNED = "returned", _("Returned to the team")
+
+    dataset = models.ForeignKey(
+        "Dataset",
+        verbose_name=_("dataset"),
+        on_delete=models.CASCADE,
+        related_name="transitions",
+    )
+    action = models.CharField(_("action"), max_length=16, choices=Action.choices)
+    from_state = models.CharField(_("from"), max_length=16, choices=Dataset.ReviewState.choices)
+    to_state = models.CharField(_("to"), max_length=16, choices=Dataset.ReviewState.choices)
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("by"),
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="+",
+    )
+    at = models.DateTimeField(_("when"))
+    note = models.TextField(_("reasons"), blank=True)
+
+    class Meta:
+        verbose_name = _("dataset state change")
+        verbose_name_plural = _("dataset state changes")
+        ordering = ["at", "pk"]

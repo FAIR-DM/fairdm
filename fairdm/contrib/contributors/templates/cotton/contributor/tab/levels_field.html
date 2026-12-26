@@ -16,4 +16,10 @@
       </label>
     {% endfor %}
   </div>
+  {% if no_active_account %}
+    {% comment %}FS-008 US-10: the level is kept and applies once the person has an active account.{% endcomment %}
+    <c-alert variant="warning" icon="pending" soft role="status" class="mt-2">
+      <span>{% blocktranslate with name=person.name %}{{ name }} has no active account, so this access takes effect once they do.{% endblocktranslate %}</span>
+    </c-alert>
+  {% endif %}
 </fieldset>

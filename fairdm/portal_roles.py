@@ -148,12 +148,26 @@ class PortalRoles:
 
     DEVELOPER = PortalRole(name="Developer", label=_("Developer"), permissions=())
 
+    #: Prototype (FS-016 US-4): the reviewers the portal nominates for datasets submitted for
+    #: publication. They read every dataset and its records, and decide the ones in review.
+    DATA_REVIEWER = PortalRole(
+        name="Data Reviewer",
+        label=_("Data Reviewer"),
+        permissions=(
+            "dataset.view_dataset",
+            "dataset.review_dataset",
+            "sample.view_sample",
+            "measurement.view_measurement",
+        ),
+    )
+
     #: Declaration order, which every method below follows.
     ROLES: tuple[PortalRole, ...] = (
         PORTAL_ADMINISTRATOR,
         DATA_CURATOR,
         COMMUNITY_MANAGER,
         DEVELOPER,
+        DATA_REVIEWER,
     )
 
     #: Legacy `auth.Group` names mapped to the shipped role each becomes. Renamed in place

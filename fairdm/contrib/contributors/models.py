@@ -1658,6 +1658,20 @@ class Organization(Contributor):
         blank=True,
     )
 
+    ror_sync = models.BooleanField(
+        _("follows ROR"),
+        default=True,
+        help_text=_(
+            "Whether the weekly refresh keeps the city, country and map point in step with ROR. "
+            "Saving a changed place on the editing page turns it off (FS-005 US-13)."
+        ),
+    )
+
+    @property
+    def follows_ror(self) -> bool:
+        """Whether the place follows ROR: it has a ROR ID and synchronisation is on."""
+        return self.default_identifier is not None and self.ror_sync
+
     def domains(self):
         """Return the internet domains whose email addresses belong to the organization.
 

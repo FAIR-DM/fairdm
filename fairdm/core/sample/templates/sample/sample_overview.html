@@ -34,6 +34,22 @@
   {% endif %}
 {% endblock overview.badges %}
 
+{% block overview.manage %}
+  {% if add_measurement_menu %}
+    {% comment %}Add a measurement made on this sample (FS-014 US-5): one entry per registered measurement type.{% endcomment %}
+    {% if add_measurement_menu|length == 1 %}
+      <c-button href="{{ add_measurement_menu.0.url }}" text="{% translate 'Add measurement' %}" icon="add" size="sm" only />
+    {% else %}
+      <c-mvp.dropdown halign="end" text="{% translate 'Add measurement' %}" icon="add" size="sm" content_class="w-60">
+        <c-menu class="w-full">
+          {% for entry in add_measurement_menu %}<c-menu.item href="{{ entry.url }}" icon="measurement" text="{{ entry.name }}" />{% endfor %}
+        </c-menu>
+      </c-mvp.dropdown>
+    {% endif %}
+  {% endif %}
+  {{ block.super }}
+{% endblock overview.manage %}
+
 {% block overview.facts %}
   <li><span class="ov-facts__label">{% translate "Dataset" %}</span><a href="{{ sample.dataset.get_absolute_url }}">{{ sample.dataset }}</a></li>
   {% if sample.local_id %}<li><span class="ov-facts__label">{% translate "Local ID" %}</span><span class="ov-mono">{{ sample.local_id }}</span></li>{% endif %}

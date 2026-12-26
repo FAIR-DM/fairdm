@@ -9,9 +9,10 @@
 {% block page.toolbar %}{% if record_state == "listed" %}{{ block.super }}{% endif %}{% endblock page.toolbar %}
 
 {% block page.toolbar_actions %}
-  {% if export_menu or import_url or import_chooser %}
+  {% if export_menu or import_url or import_chooser or add_url %}
     <div class="ie-tools">
       <c-import.export-menu :menu="export_menu" />
+      {% if add_url %}<a class="btn btn-sm" href="{{ add_url }}"><c-icon name="add" aria-hidden="true" only /> {% translate "Add" %}</a>{% endif %}
       {% if import_url %}
         <a class="btn btn-sm btn-primary" href="{{ import_url }}"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> {% translate "Import" %}</a>
       {% elif import_chooser %}
@@ -67,10 +68,13 @@
         {% endif %}
         <div class="ie-empty-state">
           <c-mvp.page.list.empty icon="{{ kind }}" heading="{{ heading }}" message="{{ message }}" />
-          {% if import_chooser %}
-            {% if kind == "sample" %}{% translate "Import samples" as import_label %}{% else %}{% translate "Import measurements" as import_label %}{% endif %}
-            <c-import.import-menu :chooser="import_chooser" label="{{ import_label }}" />
-          {% endif %}
+          <div class="flex flex-wrap justify-center gap-2">
+            {% if import_chooser %}
+              {% if kind == "sample" %}{% translate "Import samples" as import_label %}{% else %}{% translate "Import measurements" as import_label %}{% endif %}
+              <c-import.import-menu :chooser="import_chooser" label="{{ import_label }}" />
+            {% endif %}
+            {% if add_url %}<a class="btn btn-sm" href="{{ add_url }}"><c-icon name="add" aria-hidden="true" only /> {% if kind == "sample" %}{% translate "Add a sample" %}{% else %}{% translate "Add a measurement" %}{% endif %}</a>{% endif %}
+          </div>
         </div>
     </div>
   {% endif %}

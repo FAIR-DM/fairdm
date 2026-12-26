@@ -57,6 +57,8 @@ class EditCredit(ContributorsBase):
             "levels": level_choices(self.base_object, floor=held),
             "current_level": credit.level,
             "level_source_kind": RecordAccess(source).kind if source else "",
+            # FS-008 US-10 (prototype): someone who cannot sign in holds no level yet.
+            "no_active_account": not person.can_sign_in(),
         }
 
     def post(self, request, *args, **kwargs):

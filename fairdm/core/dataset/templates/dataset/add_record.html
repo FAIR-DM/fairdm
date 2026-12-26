@@ -1,0 +1,16 @@
+{% extends "form_view.html" %}
+{% load i18n %}
+{% comment %}
+  A registered type's form for a new sample or measurement (FS-013 US-10, FS-014 US-5). The dataset
+  is set by the address and is not asked. Opened from a sample, a measurement has the sample chosen
+  and the sample's dataset chosen first. A refused save keeps everything typed and says what is
+  wrong beside each field.
+{% endcomment %}
+{% block formset %}
+  {{ block.super }}
+  {% if from_sample %}<input type="hidden" name="from_sample" value="{{ from_sample.uuid }}">{% endif %}
+{% endblock formset %}
+{% block actions %}
+  <c-button text="{{ page.title }}" type="submit" variant="primary" icon="add" only />
+  <c-button text="{% translate 'Cancel' %}" href="{{ cancel_url }}" ghost only />
+{% endblock actions %}

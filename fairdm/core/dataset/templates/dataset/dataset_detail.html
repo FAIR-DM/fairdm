@@ -17,7 +17,9 @@
 
 {% block overview.badges %}
   <span class="record-tag record-dataset"><c-icon name="dataset" aria-hidden="true" only />{% translate "Dataset" %}</span>
-  {% if access.state == "published" %}
+  {% if publication.state == "in_review" %}
+    <c-overview.status variant="warning" icon="pending">{% translate "In review" %}</c-overview.status>
+  {% elif access.state == "published" %}
     <c-overview.status variant="success">{{ access.label }}</c-overview.status>
   {% elif access.state == "public" %}
     <c-overview.status variant="info">{{ access.label }}</c-overview.status>
@@ -32,19 +34,109 @@
   {% if primary_identifier %}<li><span class="ov-facts__label">{{ primary_identifier.type }}</span><a href="{{ primary_identifier.link }}" class="ov-mono">{{ primary_identifier.value }}</a></li>{% endif %}
 {% endblock overview.facts %}
 
+{% block overview.manage %}
+  {% if add_menu %}
+    {% comment %}
+      Add a sample or a measurement (FS-013 US-10, FS-014 US-5): one entry per registered type,
+      for someone who may change the dataset. Built as the organisation page's Manage menu.
+    {% endcomment %}
+    <c-mvp.dropdown halign="end" text="{% translate 'Add' %}" icon="add" size="sm" content_class="w-60">
+      <c-menu class="w-full">
+        {% for group in add_menu.groups %}
+          <c-menu.title>{{ group.title }}</c-menu.title>
+          {% for entry in group.entries %}
+            <c-menu.item href="{{ entry.url }}" icon="{{ group.kind }}" text="{{ entry.name }}" />
+          {% endfor %}
+        {% endfor %}
+      </c-menu>
+    </c-mvp.dropdown>
+  {% endif %}
+  {{ block.super }}
+{% endblock overview.manage %}
+
 {% block overview.readiness %}
   {% if readiness %}
     <c-overview.readiness :readiness="readiness">
-      {% if can_manage and not dataset.data_is_public %}
-        {% translate "Publish" as label %}
-        {% translate "Checks the list under Ready to publish? and releases the data." as reason %}
-        <c-actions.pending label="{{ label }}" icon="upload" reason="{{ reason }}" variant="primary" size="sm" only />
+      {% if publication.state == "in_review" %}
+        <p class="text-sm text-base-content/70">{% blocktranslate with when=publication.submitted.at|date:"SHORT_DATE_FORMAT" %}Sent for review on {{ when }}. A reviewer decides whether it is published.{% endblocktranslate %}</p>
+      {% elif publication.can_publish %}
+        {% comment %}
+          Publish (FS-016 US-4). It is always available: a dataset missing a required item is
+          refused when it is chosen, and the page names what is missing.
+        {% endcomment %}
+        <c-button text="{% translate 'Publish' %}" icon="upload" variant="primary" size="sm" type="button" onclick="document.getElementById('publish-dialog').showModal()" aria-haspopup="dialog" only />
+        <c-modal id="publish-dialog" closable size="sm">
+          <c-modal.header title="{% translate 'Publish this dataset?' %}" />
+          <c-modal.body>
+            <form method="post" action="{{ publication.publish_url }}" id="publish-form">{% csrf_token %}</form>
+            <ul class="list-disc ps-5 space-y-1 text-sm">
+              <li>{% translate "A reviewer checks it before anything is released." %}</li>
+              <li>{% translate "Once approved, the dataset and all its samples and measurements are public." %}</li>
+              <li>{% translate "A published dataset can't be made private or deleted." %}</li>
+            </ul>
+          </c-modal.body>
+          <c-modal.footer>
+            <c-slot name="end">
+              <c-button text="{% translate 'Cancel' %}" type="button" ghost onclick="this.closest('dialog').close()" only />
+              <c-button text="{% translate 'Send for review' %}" type="submit" form="publish-form" variant="primary" only />
+            </c-slot>
+          </c-modal.footer>
+        </c-modal>
       {% endif %}
     </c-overview.readiness>
   {% endif %}
 {% endblock overview.readiness %}
 
 {% block overview.notices %}
+  {% if publication.refused %}
+    <c-alert variant="error" icon="warning" soft>
+      <div>
+        <p class="font-semibold">{% translate "Not sent for review. These required items are missing:" %}</p>
+        <ul class="list-disc ps-5">{% for item in publication.refused %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+    </c-alert>
+  {% endif %}
+  {% if publication.returned %}
+    <c-alert variant="warning" icon="review" soft>
+      <div>
+        <p class="font-semibold">{% blocktranslate with who=publication.returned.actor when=publication.returned.at|date:"SHORT_DATE_FORMAT" %}Returned by {{ who }} on {{ when }}{% endblocktranslate %}</p>
+        <div class="whitespace-pre-line">{{ publication.returned.note }}</div>
+      </div>
+    </c-alert>
+  {% endif %}
+  {% if publication.can_review %}
+    {% comment %}
+      A Data Reviewer's decision (FS-016 US-4): approve, which publishes it, or return it to the
+      team with reasons, which are required.
+    {% endcomment %}
+    <c-alert variant="info" icon="review" soft>
+      <span>{% blocktranslate with who=publication.submitted.actor when=publication.submitted.at|date:"SHORT_DATE_FORMAT" %}{{ who }} sent this dataset for review on {{ when }}.{% endblocktranslate %}</span>
+      <div class="flex flex-wrap gap-2">
+        <form method="post" action="{{ publication.review_url }}">{% csrf_token %}<input type="hidden" name="decision" value="approve"><c-button text="{% translate 'Approve and publish' %}" type="submit" variant="primary" size="sm" only /></form>
+        <c-button text="{% translate 'Return…' %}" type="button" size="sm" onclick="document.getElementById('return-dialog').showModal()" aria-haspopup="dialog" only />
+      </div>
+    </c-alert>
+    <c-modal id="return-dialog" closable size="md">
+      <c-modal.header title="{% translate 'Return to the team' %}" />
+      <c-modal.body>
+        <form method="post" action="{{ publication.review_url }}" id="return-form">
+          {% csrf_token %}
+          <input type="hidden" name="decision" value="return">
+          <c-form.fieldset legend="{% translate 'What needs to change' %}">
+            <c-form.textarea name="reasons" rows="5" required class="w-full{% if publication.return_error %} textarea-error{% endif %}" aria-label="{% translate 'What needs to change' %}" aria-invalid="{% if publication.return_error %}true{% else %}false{% endif %}"></c-form.textarea>
+            {% if publication.return_error %}<p class="text-error text-sm">{% translate "Say what needs to change." %}</p>{% endif %}
+          </c-form.fieldset>
+        </form>
+      </c-modal.body>
+      <c-modal.footer>
+        <c-slot name="end">
+          <c-button text="{% translate 'Cancel' %}" type="button" ghost onclick="this.closest('dialog').close()" only />
+          <c-button text="{% translate 'Return' %}" type="submit" form="return-form" variant="primary" only />
+        </c-slot>
+      </c-modal.footer>
+    </c-modal>
+    {% if publication.return_error %}<script>document.addEventListener("DOMContentLoaded", () => document.getElementById("return-dialog").showModal());</script>{% endif %}
+  {% endif %}
   {% if access.state == "private" and can_manage %}
     <c-alert variant="warning" icon="lock" soft>
       <span>{% translate "This dataset is private. Only people with access to it can open this page." %}</span>
@@ -116,16 +208,24 @@
     </c-overview.panel>
   {% endblock overview.lifecycle %}
 
+  {% if publication.history %}
+    {% comment %}Each change of the dataset's state, who made it and when (FS-016 US-4), for its team and its reviewers.{% endcomment %}
+    <c-overview.history title="{% translate 'Publication history' %}" :steps="publication.history" />
+  {% endif %}
+
   {% block overview.data %}
     {% if shows_records and not data_types %}
       <c-overview.panel title="{% translate 'What it holds' %}" id="dataset-no-records">
         <div class="ov-empty-block">
           {% if can_manage %}
             <p class="ov-empty">{% translate "This dataset holds no samples or measurements yet. Import a spreadsheet or add records by hand to start building it." %}</p>
-            {% if import_chooser %}
-              {% translate "Import data" as label %}
-              <c-import.import-menu :chooser="import_chooser" label="{{ label }}" />
-            {% endif %}
+            <div class="flex flex-wrap gap-2">
+              {% if import_chooser %}
+                {% translate "Import data" as label %}
+                <c-import.import-menu :chooser="import_chooser" label="{{ label }}" />
+              {% endif %}
+              {% if add_menu.sample_url %}<c-button href="{{ add_menu.sample_url }}" text="{% translate 'Add a sample' %}" icon="add" size="sm" only />{% endif %}
+            </div>
           {% else %}
             <p class="ov-empty">{% translate "No samples or measurements have been added to this dataset yet." %}</p>
           {% endif %}

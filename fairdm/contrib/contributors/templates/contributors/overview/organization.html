@@ -41,6 +41,21 @@
     {% if location_text %}
       <div class="flex items-center gap-1 text-base-content/70">
         <c-icon name="location" aria-hidden="true" />{{ location_text }}
+        {% if ror_sync %}
+          {% comment %}
+            Whether the place follows ROR (FS-005 US-13), for the organisation's managers only. A
+            focusable icon so the tooltip reaches the keyboard; its name says the state in words.
+          {% endcomment %}
+          {% if ror_sync.on %}
+            <c-tooltip tip="{% translate 'Follows ROR' %}" placement="bottom">
+              <span tabindex="0" class="inline-flex text-success" role="img" aria-label="{% translate 'The place follows ROR' %}"><c-icon name="cloud-check" aria-hidden="true" only /></span>
+            </c-tooltip>
+          {% else %}
+            <c-tooltip tip="{% translate 'Set by hand, not from ROR' %}" placement="bottom">
+              <span tabindex="0" class="inline-flex text-base-content/60" role="img" aria-label="{% translate 'The place was set by hand and does not follow ROR' %}"><c-icon name="cloud-slash" aria-hidden="true" only /></span>
+            </c-tooltip>
+          {% endif %}
+        {% endif %}
       </div>
     {% endif %}
     {% if languages %}
@@ -60,7 +75,10 @@
       <c-menu class="w-full">
         <c-menu.item href="{{ update_url }}" icon="edit" text="{% translate 'Edit details' %}" />
         <c-menu.item href="{% url 'onboarding:organization-people' uuid=organization.uuid %}" icon="member" text="{% translate 'Manage members' %}" />
-        <li class="menu-disabled" title="{% translate 'Coming soon' %}"><span><c-icon name="import" aria-hidden="true" />{% translate "Update from ROR" %}</span></li>
+        {% if ror_sync and not ror_sync.on %}
+          {% comment %}Sync with ROR (FS-005 US-13): puts ROR's place back and turns synchronisation on.{% endcomment %}
+          <c-menu.item type="submit" form="ror-sync-form" icon="cloud-check" text="{% translate 'Sync with ROR' %}" />
+        {% endif %}
       </c-menu>
     </c-mvp.dropdown>
   {% elif can_edit %}
@@ -73,6 +91,7 @@
 {% endblock overview.actions %}
 
 {% block overview.figures %}
+  {% if ror_sync and not ror_sync.on %}<form method="post" action="{{ ror_sync.url }}" id="ror-sync-form" hidden>{% csrf_token %}</form>{% endif %}
   <c-stats cols="1" lg="3" aria-label="{% translate 'Organization at a glance' %}">
     <c-stats.item title="{% translate 'Projects' %}" value="{{ org_counts.projects|intcomma }}" href="{{ urls.projects }}" record="project" icon="project" />
     <c-stats.item title="{% translate 'Datasets' %}" value="{{ org_counts.datasets|intcomma }}" href="{{ urls.datasets }}" record="dataset" icon="dataset" />
