@@ -129,7 +129,7 @@ class TestEveryIncludedFile:
     """Each file a guide includes exists and loads."""
 
     def test_the_guides_include_files(self):
-        assert len(PAGES) == 9
+        assert len(PAGES) == 11
         assert len(INCLUDES) > 30
 
     @pytest.mark.parametrize(("page", "path", "options"), INCLUDES, ids=IDS)
