@@ -24,7 +24,7 @@ The entries below give a project's fields, the rows it carries, its queryset met
 | `created_by` | `ForeignKey` to `contributors.Person`, related name `created_projects` | `None` | Who created the project. Emptied when that person's account is removed | Not editable |
 | `owner` | `ForeignKey` to `contributors.Organization`, related name `owned_projects` | `None` | The organization that owns the project. Deleting an organization that owns a project is refused | An organization, or nothing |
 
-`tracker` is a `FieldTracker` that tells which fields a save changed, and adds no column. The model sets `default_related_name = "projects"`, orders by `-modified`, and indexes `modified` as `project_modified_idx`, `visibility` as `project_visibility_idx` and `status` as `project_status_idx`.
+`tracker` is a `FieldTracker` that tells which fields a save changed, and adds no column. The model sets `default_related_name = "projects"`, orders by `-modified`, and indexes `modified` as `project_modified_idx`, `visibility` as `project_visibility_idx` and `status` as `project_status_idx`. The `name` and `uuid` carry trigram indexes, `project_name_trgm_idx` and `project_uuid_trgm_idx`, which the list's search reads.
 
 ### The funding value
 
