@@ -14,10 +14,10 @@ from django.urls import reverse
 from guides.registering_a_type import CORE_NUMBER_INDEX, sediment_sample_listing
 from sediments.config import SedimentSampleConfig
 from sediments.factories import SedimentSampleFactory
-from sediments.models import SedimentSample
+from sediments.models import GrainSizeMeasurement, SedimentSample
 from sediments.tables import GrainSizeMeasurementTable
 
-from fairdm.core.measurement.config import BaseMeasurementConfiguration
+from fairdm.core.measurement.config import COMMON_FIELDS, BaseMeasurementConfiguration
 from fairdm.factories import DatasetFactory, ProjectFactory
 from fairdm.registry import registry
 from fairdm.registry.exceptions import FieldValidationError
@@ -88,9 +88,14 @@ class TestFieldListsForEachPart:
         assert config.resolve_fields("form") == config.fields
         assert SedimentSampleConfig(admin_list_display=[]).resolve_fields("admin") == []
 
-    def test_the_measurement_base_declares_lists_of_its_own(self):
+    def test_the_measurement_base_starts_each_part_from_the_common_fields(self):
         for part in ("form_fields", "table_fields", "filterset_fields"):
-            assert getattr(BaseMeasurementConfiguration, part) is not None
+            assert getattr(BaseMeasurementConfiguration, part) is None
+        config = BaseMeasurementConfiguration(
+            model=GrainSizeMeasurement, fields=["method"]
+        )
+
+        assert config.resolve_fields("form") == [*COMMON_FIELDS["form"], "method"]
 
     def test_an_accessor_builds_the_class_again_on_each_call(self):
         config = registry.get_for_model(SedimentSample)
@@ -128,7 +133,7 @@ class TestSearchingMoreFields:
 
         found = filterset({"q": "C-14"}, queryset=SedimentSample.objects.all()).qs
 
-        assert [sample.core_number for sample in found] == ["C-14"]
+        assert [sample.core_number for sample in found] == ["C-14", "C-15"]
 
 
 class TestAnIndexIsYoursToAdd:

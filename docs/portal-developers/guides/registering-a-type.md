@@ -69,7 +69,7 @@ Each part looks at the fields it is given and picks what suits each one. The for
 
 The part lists are `form_fields`, `table_fields`, `filterset_fields`, `serializer_fields`, `resource_fields` for the import and export file, and `admin_list_display` for the admin changelist. An empty list is a list of no fields, while `None` means "use `fields`".
 
-`BaseMeasurementConfiguration` declares lists of its own for the form, table and filter set, and adds a type's own `fields` to each. That is why a measurement type lists only its own fields beside the base ones and still gets them in its form, table and filters.
+`BaseMeasurementConfiguration` starts a generated form, table and filter set from the fields every measurement has, and adds a type's own `fields` to each. That is why a measurement type lists only its own fields beside the base ones and still gets them in its form, table and filters. A type that supplies one component's class replaces that component only.
 
 ## Searching more fields
 
@@ -83,7 +83,7 @@ The search box above a listing matches samples and measurements by name, local I
 :dedent: 4
 ```
 
-`search_fields` adds to the default paths and never replaces them. Each entry is a path to a `CharField` or a `TextField`, and a path across a relation, such as `"dataset__name"`, works too. A path that ends anywhere else stops the portal at start-up with a `FieldValidationError`. A search keeps every record in which any word of the term appears in any of the paths, ignoring case, so `C-14` finds the samples cut from core C-14.
+`search_fields` adds to the default paths and never replaces them. Each entry is a path to a `CharField` or a `TextField`, and a path across a relation, such as `"dataset__name"`, works too. A path that ends anywhere else stops the portal at start-up with a `FieldValidationError`. A search keeps every record in which a word of the term starts like, or is close to, a word in one of the paths, ignoring case, and lists the closest first, so `C-14` lists the samples cut from core C-14 ahead of those from core C-15.
 
 :::{admonition} An index is yours to add
 :class: note

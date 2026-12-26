@@ -23,7 +23,7 @@ from sediments.models import GrainSizeMeasurement
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.core.measurement.config import BaseMeasurementConfiguration
+from fairdm.core.measurement.config import COMMON_FIELDS, BaseMeasurementConfiguration
 from fairdm.core.measurement.models import (
     EffectiveLocation,
     Measurement,
@@ -474,10 +474,21 @@ class TestMetaConfigurationAndBases:
         rows = {codes(row[0])[0]: row[1] for row in table("## Base configuration")}
         base = BaseMeasurementConfiguration
 
-        for name in ("fields", "form_fields", "table_fields", "filterset_fields"):
-            assert codes(rows[name]) == list(getattr(base, name)), name
-        assert codes(rows["display_name"]) == [base.display_name]
-        assert codes(rows["description"]) == [base.description]
+        assert list(rows) == ["fields"]
+        assert codes(rows["fields"]) == base.fields
+        common = {
+            found.group(1): codes(found.group(2))
+            for found in re.finditer(
+                r"^\| (Form|Table|Filter set) \| (.*) \|$",
+                section("## Base configuration"),
+                re.M,
+            )
+        }
+        assert common == {
+            "Form": COMMON_FIELDS["form"],
+            "Table": COMMON_FIELDS["table"],
+            "Filter set": COMMON_FIELDS["filterset"],
+        }
 
     def test_the_type_s_own_fields_follow_the_base_list(self):
         from sediments.config import GrainSizeMeasurementConfig
@@ -487,7 +498,7 @@ class TestMetaConfigurationAndBases:
         )
 
         assert config.resolve_fields("table") == [
-            *BaseMeasurementConfiguration.table_fields,
+            *COMMON_FIELDS["table"],
             "method",
         ]
         assert GrainSizeMeasurementConfig.form_fields is None

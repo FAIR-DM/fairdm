@@ -21,7 +21,7 @@ from sediments.models import SedimentSample
 
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.core.sample import models as sample_models
+from fairdm.core import identifiers
 from fairdm.core.sample.config import BaseSampleConfiguration
 from fairdm.core.sample.models import (
     Sample,
@@ -35,6 +35,7 @@ from fairdm.core.vocabularies import (
     DATE_TYPES,
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
+    IGSN,
     SAMPLE_STATUS,
 )
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
@@ -422,10 +423,11 @@ class TestDescriptionsDatesAndIdentifiers:
             if line.startswith("When an identifier")
         )
 
-        assert tuple(codes(line)[:6]) == sample_models.IGSN_DISPLAY_PREFIXES
-        assert sample_models.IGSN_LEGACY_HANDLE_PATTERN.match("10273/ABC")
-        assert sample_models.IGSN_DOI_PATTERN.match("10.1234/abc")
-        assert not sample_models.IGSN_DOI_PATTERN.match("10.123/abc")
+        assert tuple(codes(line)[:8]) == identifiers.DISPLAY_PREFIXES
+        identifiers.validate_identifier(IGSN, "10273/ABC")
+        identifiers.validate_identifier(IGSN, "10.1234/abc")
+        with pytest.raises(ValidationError):
+            identifiers.validate_identifier(IGSN, "10.123/abc")
 
     def test_the_example_validates_and_saves_a_description(self, core):
         assert examples.describe_collection(core) == 1

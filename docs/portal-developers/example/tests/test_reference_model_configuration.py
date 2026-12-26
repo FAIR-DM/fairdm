@@ -300,12 +300,25 @@ class TestTheComponents:
             build(table_class="sediments.tables.NoSuchTable")
 
     def test_a_class_and_an_inherited_field_list_are_refused_together(self):
-        class Both(BaseMeasurementConfiguration):
-            model = GrainSizeMeasurement
-            form_class = GrainSizeMeasurementForm
+        class WithAFormList(BaseSampleConfiguration):
+            form_fields = ["name"]
+
+        class Both(WithAFormList):
+            model = SedimentSample
+            form_class = SedimentSampleForm
 
         with pytest.raises(ImproperlyConfigured):
             Both()
+
+    def test_a_measurement_type_replaces_one_component_with_its_class(self):
+        class OwnForm(BaseMeasurementConfiguration):
+            model = GrainSizeMeasurement
+            form_class = GrainSizeMeasurementForm
+
+        config = OwnForm()
+
+        assert config.get_form_class() is GrainSizeMeasurementForm
+        assert "method" not in config.resolve_fields("table")
 
     def test_the_components_table_matches_the_component_rows(self):
         rows = table_rows(page(), "Component | Field list | Class | Factory")

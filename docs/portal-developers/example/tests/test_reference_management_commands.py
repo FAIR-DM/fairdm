@@ -21,6 +21,7 @@ from django.core.management.base import BaseCommand
 from licensing.models import License
 
 from fairdm.contrib.contributors.models import Person
+from fairdm.management.commands.create_dev_accounts import SEED_ACCOUNTS
 
 ROOT = Path(__file__).resolve().parents[4]
 PAGE = (
@@ -264,7 +265,8 @@ class TestTheDemoSeeds:
     def test_the_overview_seed_signs_in_through_four_accounts(self):
         source = (ROOT / "demo" / "seed" / "projects.py").read_text(encoding="utf-8")
 
-        assert "regular.user2@example.com" in source
+        assert "create_accounts(SEED_ACCOUNTS)" in source
+        assert SEED_ACCOUNTS[0][0] == "regular.user2@example.com"
         assert (
             "`regular.user`, `regular.user2`, `staff.user` and `super.user`"
             in DEMO_PART

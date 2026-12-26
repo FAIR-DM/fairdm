@@ -23,6 +23,7 @@ from fairdm.management.commands.create_dev_accounts import (
     EXAMPLE_ACCOUNT_EMAILS,
     EXAMPLE_ACCOUNTS,
     PROFILE_ACCOUNTS,
+    SEED_ACCOUNTS,
 )
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -123,7 +124,10 @@ class TestTheSeedAccounts:
         expected += [account[0] for account in EXAMPLE_ACCOUNTS[1:]]
 
         assert addresses(section("seed_overviews")) == expected
-        assert '("regular.user2@example.com", "Second", "User", False, False)' in source
+        assert SEED_ACCOUNTS == (
+            ("regular.user2@example.com", "Second", "User", False, False),
+        )
+        assert "create_accounts(SEED_ACCOUNTS)" in source
         assert EXAMPLE_ACCOUNTS[1][3:] == (True, False)
         assert EXAMPLE_ACCOUNTS[2][3:] == (True, True)
 
