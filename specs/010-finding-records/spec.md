@@ -200,7 +200,7 @@ A person sorts any list, the people and organisations lists included, by the col
 
 ### Not built yet (R17)
 
-- Search on the lists and from the header matches plain substrings and ranks nothing. The name, local ID, UUID and alternative names of samples, measurements, people and organisations carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`), which a search over fields of one table uses. Project and dataset search matches the record's own fields together with its identifier values on another table, so it uses no index and reads the rows, as does a search that reads a dataset's descriptions. Matching partial and mistyped words with the closest first (US-8) and indexes with a stated response time (US-8) are to be built. Because the header search reads each list's own search, improving a list's search improves the header search with it.
+- Search on the lists and from the header finds a word typed in part or with a letter wrong, and puts the closest matches first (US-8). Fields of the record's own table are matched with trigram operators and carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`); an identifier (local ID, UUID) matches only as a substring, as a letter wrong in one names another record. Fields on another table, such as identifier values and a dataset's descriptions, match as substrings, rank below a close match in the record's own fields, and read the rows. A stated response time for a first page is still to be built.
 
 ## Decisions
 

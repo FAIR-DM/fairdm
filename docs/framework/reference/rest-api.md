@@ -299,6 +299,7 @@ Location: /api/v1/datasets/dJhE4LCQzdJ4MebXabqAE28/?format=datacite
 | `page_size` | Every list | The number of records in a page. |
 | `ordering` | Every list | A field name, with `-` in front for descending order. |
 | `modified_after`, `modified_before` | Every list | An ISO 8601 date or date-time. |
+| `q` | Every list | Words to search for. See [Searching a list](#searching-a-list). |
 | `dataset` | Sample and measurement lists | A dataset's short identifier. |
 | `sample` | Measurement lists | A sample's short identifier. |
 | `format` | A record's address | The key of a metadata format. |
@@ -337,6 +338,19 @@ A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records, `100` by default, unless `?p
 | People | `name`, `last_name`, `added`, `modified`, `uuid` |
 | Organizations | `name`, `added`, `modified`, `uuid` |
 | A sample or measurement type | The stored fields of the type that its serializer returns, such as `name`, `added`, `modified` and the fields the type declares. |
+
+### Searching a list
+
+`q` sends the search the portal's own list runs, so the same words find the same records in the same order. A record matches when a word sent starts like, or is close to, a word in one of the fields below, which finds a word cut short or with a letter wrong. The closest matches come first, and `ordering` replaces that order. The answer holds only the records the caller may see, and `page`, `page_size` and the other filters narrow and page it.
+
+| List | Fields `q` matches |
+|---|---|
+| Projects | Name, short identifier and external identifiers. |
+| Datasets | Name, short identifier, external identifiers, descriptions and keywords. |
+| Samples, measurements | Name, local ID and short identifier, and the fields a type names in `search_fields`. |
+| People, organizations | Name and alternative names. |
+
+A short identifier and a local ID match only when they contain the words sent, so one letter wrong names no other record. Each list's entry in the interactive documentation describes `q` in the same words.
 
 ### Records of one parent
 

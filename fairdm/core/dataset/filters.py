@@ -1,12 +1,11 @@
 """Filters for the dataset list page."""
 
 from django.utils.translation import gettext_lazy as _
-from mvp.filters import SearchFilter
 
 from fairdm.contrib.autocomplete.fields import ProjectMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import BaseListFilter
-from fairdm.core.searching import SearchFields
+from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort
 
 from .models import Dataset
@@ -40,7 +39,7 @@ class DatasetFilter(BaseListFilter):
         ```
     """
 
-    q = SearchFilter(fields=SearchFields.dataset)
+    q = RankedSearchFilter(fields=SearchFields.dataset)
 
     o = record_sort(updated=True)
 

@@ -317,7 +317,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Any website may read the API and may write with a token**; a sign-in cookie is never accepted from another site.
 - **Two limits for each kind of caller, one over a minute and one over a day, and pages of 100 up to 1,000**, every figure a setting, chosen for one small server.
 - **One documentation page, the one a request can be tried from**, with sample types under one heading and measurement types under another, each in its own words.
-- **Searching a list through the API waits for the portal's search** (R17), so the two are one search.
+- **Every list takes `q`, the search the portal's lists run**, so a script and a visitor find the same records in the same order. Results pass through the caller's visibility first.
 
 ## Out of scope
 

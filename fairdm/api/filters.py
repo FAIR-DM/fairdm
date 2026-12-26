@@ -10,6 +10,7 @@ import django_filters
 from django.core.exceptions import FieldDoesNotExist
 from django.db.models import Model, Q
 from django.db.models.constants import LOOKUP_SEP
+from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 from django_filters.constants import EMPTY_VALUES
 from django_filters.filters import QuerySetRequestMixin
@@ -29,6 +30,7 @@ from fairdm.contrib.contributors.choices import (
 from fairdm.contrib.contributors.models import Affiliation, Organization, Person
 from fairdm.core.managers import no_private_project, released_to_everyone
 from fairdm.core.models import Dataset, Project, Sample
+from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.utils import get_objects_for_user
 
 if TYPE_CHECKING:
@@ -129,6 +131,29 @@ class FairDMVisibilityFilter(BaseFilterBackend):
             return (public_qs | permitted_qs).distinct()
 
         return queryset.filter(public_filter)
+
+
+def search_filter(fields, searched):
+    """Return the list's ``q`` parameter: the search the portal's own list runs.
+
+    Args:
+        fields: The paths the list is searched by, from ``SearchFields``.
+        searched: The fields in words, for the parameter's description in the API
+            documentation.
+
+    Returns:
+        The filter, which ranks the closest matches first.
+    """
+    return RankedSearchFilter(
+        fields=fields,
+        help_text=format_lazy(
+            _(
+                "Only records with a word that starts like, or is close to, each word "
+                "sent, closest first. The same search as the portal's list. It matches {fields}."
+            ),
+            fields=searched,
+        ),
+    )
 
 
 class DatasetFilterSet(django_filters.FilterSet):
@@ -344,6 +369,7 @@ class PersonFilterSet(django_filters.FilterSet):
             ),
         )
     )
+    q = search_filter(SearchFields.person, _("a person's name and alternative names"))
     identifier = IdentifierFilter(
         help_text=_(
             "Only the person holding this identifier, given as the value or as its address."
@@ -381,6 +407,9 @@ class OrganizationFilterSet(django_filters.FilterSet):
     one.
     """
 
+    q = search_filter(
+        SearchFields.organization, _("an organization's name and alternative names")
+    )
     type = django_filters.ChoiceFilter(
         choices=OrganizationType.choices,
         help_text=_("Only organizations of this type, given as the stored code."),
@@ -466,6 +495,27 @@ class ContributorRecordsFilterSet(django_filters.FilterSet):
             else contributor.datasets
         )
         return queryset.filter(pk__in=credited.get_visible().values("pk"))
+
+
+class ProjectRecordsFilterSet(ContributorRecordsFilterSet):
+    """The project list's filters: those of every contributor's records, and the search."""
+
+    q = search_filter(
+        SearchFields.project,
+        _("a project's name, short identifier and external identifiers"),
+    )
+
+
+class DatasetRecordsFilterSet(ContributorRecordsFilterSet):
+    """The dataset list's filters: those of every contributor's records, and the search."""
+
+    q = search_filter(
+        SearchFields.dataset,
+        _(
+            "a dataset's name, short identifier, external identifiers, descriptions "
+            "and keywords"
+        ),
+    )
 
 
 class FairDMFilterBackend(DjangoFilterBackend):

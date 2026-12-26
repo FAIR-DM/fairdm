@@ -7,12 +7,11 @@ from django import forms
 from django.db.models import Case, F, Value, When
 from django.utils.translation import gettext_lazy as _
 from django_countries import countries
-from mvp.filters import SearchFilter
 from mvp_forms.countries import CountrySelect
 
 from fairdm.contrib.autocomplete.fields import OrganizationMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
-from fairdm.core.searching import SearchFields
+from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort
 
 from .models import Contributor, Organization, Person
@@ -66,7 +65,7 @@ class PersonFilter(df.FilterSet):
     deactivated is for the administration interface.
     """
 
-    q = SearchFilter(fields=SearchFields.person, label=_("Contributor Name"))
+    q = RankedSearchFilter(fields=SearchFields.person, label=_("Contributor Name"))
     o = record_sort()
     city = df.CharFilter(
         label=_("City"),
@@ -96,7 +95,7 @@ class OrganizationFilter(df.FilterSet):
     organisation with no country comes last either way.
     """
 
-    q = SearchFilter(fields=SearchFields.organization, label=_("Name"))
+    q = RankedSearchFilter(fields=SearchFields.organization, label=_("Name"))
     o = record_sort(
         extra=[
             (

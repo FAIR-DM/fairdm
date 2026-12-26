@@ -4,7 +4,6 @@ import django_filters as df
 from controlled_vocabularies.models import ConceptScheme, Record
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from mvp.filters import SearchFilter
 from mvp_forms.widgets import TomSelectMultiple
 
 from fairdm.contrib.autocomplete.fields import (
@@ -13,7 +12,7 @@ from fairdm.contrib.autocomplete.fields import (
 )
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter, TagFilter
 from fairdm.core.filters import BaseListFilter
-from fairdm.core.searching import SearchFields
+from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort
 from fairdm.utils.utils import get_setting
 
@@ -29,7 +28,7 @@ class ProjectFilter(BaseListFilter):
     one over every keyword when it lists none.
     """
 
-    q = SearchFilter(fields=SearchFields.project)
+    q = RankedSearchFilter(fields=SearchFields.project)
 
     o = record_sort(updated=True)
 
