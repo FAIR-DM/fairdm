@@ -10,14 +10,13 @@ from pathlib import Path
 import pytest
 from django.test import Client
 
+from fairdm.contrib.formats.publication import publisher_schemas
 from fairdm.contrib.formats.registry import formats
 from fairdm.factories import DatasetFactory, ProjectFactory
 from fairdm.utils.choices import Visibility
 
 EXAMPLE = (
-    Path(__file__).parents[3]
-    / "docs/portal-developers/example/sediments"
-    / "apps.py"
+    Path(__file__).parents[3] / "docs/portal-developers/example/sediments" / "apps.py"
 )
 KEY = "dataset-summary"
 MEDIA_TYPE = "application/x-dataset-summary+json"
@@ -27,6 +26,7 @@ MEDIA_TYPE = "application/x-dataset-summary+json"
 def how_to_example(monkeypatch):
     """Run the API guide's example as written, on a list restored afterwards."""
     monkeypatch.setattr(formats, "by_key", dict(formats.by_key))
+    monkeypatch.setattr(publisher_schemas, "by_key", dict(publisher_schemas.by_key))
     spec = importlib.util.spec_from_file_location("how_to_example", EXAMPLE)
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, "how_to_example", module)

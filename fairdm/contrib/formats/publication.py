@@ -11,8 +11,7 @@ from dataclasses import dataclass
 
 from django.core.exceptions import ImproperlyConfigured
 
-from fairdm.contrib.formats.registry import formats
-from fairdm.contrib.formats.writers.datacite import UNAVAILABLE
+from fairdm.contrib.formats.registry import UNAVAILABLE, formats
 
 
 @dataclass(frozen=True)

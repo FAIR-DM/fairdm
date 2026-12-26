@@ -38,17 +38,33 @@ The portal shows the dataset's team the same gaps in its "Ready to publish?" che
 
 ## A schema of your own
 
-A repository with requirements of its own gets a schema of its own, built from the shipped one. The sediment core archive wants to know where the cores were taken as well. The whole file is the addon's code:
+A repository with requirements of its own gets a schema of its own, built from the shipped one. The sediment core archive wants to know where the cores were taken as well, and the app registers it from `ready()`, beside the format it registered in the API guide:
+
+```{literalinclude} ../example/sediments/apps.py
+:language: python
+:caption: sediments/apps.py
+```
+
+A `Requirement` is a key, a name for a person and a function that takes the served dictionary and says whether the element is there. A `PublisherSchema` collects them, and its `format_key` names a registered JSON format. `publisher_schemas`, a `SchemaList`, holds the schemas by key, and `what_is_missing()` returns its answers as `MissingElement` objects, each holding the dataset, the schema's key, the element's key and its name. Registering a schema with a key another schema has, or with a format that is not registered or is not JSON, stops the portal at start-up with a message that says why.
+
+The addon asks for what is missing by the schema's key:
 
 ```{literalinclude} ../example/sediments/publication.py
 :language: python
 :caption: sediments/publication.py
+:pyobject: gaps_before_submitting
 ```
 
-A `Requirement` is a key, a name for a person and a function that takes the served dictionary and says whether the element is there. A `PublisherSchema` collects them, and its `format_key` names a registered JSON format. `publisher_schemas`, a `SchemaList`, holds the schemas by key, and `what_is_missing()` returns its answers as `MissingElement` objects, each holding the dataset, the schema's key, the element's key and its name. Registering a schema with a key another schema has, or with a format that is not registered or is not JSON, stops the portal at start-up with a message that says why. The sediment app calls `register_schema()` from its `ready()`, beside the format it registered in the API guide.
-
-`gaps_before_submitting()` asks for what is missing by the schema's key. For a dataset with no abstract and no geographic location it returns `["An abstract", "Where the cores were taken"]`, in the order the schema lists them. A key that no schema has raises a `ValueError` that names the schemas that are registered.
+For a dataset with no abstract and no geographic location it returns `["An abstract", "Where the cores were taken"]`, in the order the schema lists them. A key that no schema has raises a `ValueError` that names the schemas that are registered.
 
 ## Where the DOI is kept
 
-The DOI a repository returns is recorded on the dataset's identifiers page, as an identifier of the type DOI. A dataset has at most one of each type, and the same value cannot name two records. Once it is there, the dataset's page links it, its citation points at it and its DataCite metadata uses it as the identifier in place of the address. `record_doi()` above does what a person does on that page, and returns the DOI the way DataCite writes it, such as `10.1234/example`, without the `https://doi.org/` a person may have typed in front.
+The DOI a repository returns is recorded on the dataset's identifiers page, as an identifier of the type DOI. A dataset has at most one of each type, and the same value cannot name two records. Once it is there, the dataset's page links it, its citation points at it and its DataCite metadata uses it as the identifier in place of the address. An addon records it as a person would:
+
+```{literalinclude} ../example/sediments/publication.py
+:language: python
+:caption: sediments/publication.py
+:pyobject: record_doi
+```
+
+The function returns the DOI the way DataCite writes it, such as `10.1234/example`, without the `https://doi.org/` a person may have typed in front.
