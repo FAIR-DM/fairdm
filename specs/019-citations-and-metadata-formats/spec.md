@@ -108,7 +108,9 @@ Delivered before this spec was written; described from the code in https://githu
 5. **Given** a dataset, **When** its JSON-LD is read, **Then** it names its project as a node with its own `@id`, unless the reader may not open the project. **Given** a sample or measurement, **Then** it names its dataset that way. **Given** a sample, or a measurement whose location the reader may see, **Then** the location is its `spatialCoverage`.
 6. **Given** any reader, **When** a record's schema.org description is written for them, **Then** it carries nothing they could not read on the page: no email address, credential or account detail of a person, a withheld name as the page gives it, and, on a dataset whose records the reader may not see, no variables (FS-012).
 
-### US-7 — A search engine walks a listing of a portal's public records
+### US-7 — A search engine walks a listing of a portal's public records — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1024
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/902
 
@@ -120,7 +122,9 @@ A dataset search engine finds a portal's records by crawling. The portal offers 
 2. **Given** a private record, or a sample or measurement its dataset does not release (FS-008), **When** the listing is read, **Then** the record is not in it. Where a public dataset sits in a private project is FS-008 US-18.
 3. **Given** a record in the listing, **When** a crawler opens its page, **Then** the page carries the record's schema.org description (US-6).
 
-### US-8 — A portal administrator learns what the portal tells machines
+### US-8 — A portal administrator learns what the portal tells machines — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1024
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/903
 
