@@ -221,15 +221,12 @@ Return `static(...)` from `get_meta_image()`. Setting `image = static(...)` in t
 
 ## `RecordCardListMixin`
 
-Lays out a list of record cards as the project and dataset lists are: one card per row (`grid = {"cols": 1, "gap": 4}`), `page_width = PageWidth.MEDIUM`, the filters in a panel that slides in from the end at every width, and `page_class = "record-list"`, which the list toolbar's styles select on. List it before `FairDMListView`, and set any of the four attributes on the view to change it.
+- **Signature**: `RecordCardListMixin`
+- **Default**: `grid = {"cols": 1, "gap": 4}`, `page_width = PageWidth.MEDIUM` and `page_class = "record-list"`.
+- **What it does**: Lays out a list of record cards as the project and dataset lists are: one card per row, a page one step narrower than a list's default, and the filters in a panel that slides in from the end at every width. The list toolbar's styles select on `page_class`. List it before `FairDMListView`, and set any of the attributes on the view to change it.
 
-```python
-from fairdm.core.project.models import Project
-from fairdm.views import FairDMListView
-from fairdm.views.mixins import RecordCardListMixin
-
-
-class FieldProjectList(RecordCardListMixin, FairDMListView):
-    model = Project
-    list_item_template = "projects/project_card.html"
+```{literalinclude} ../example/reference/base_views.py
+:language: python
+:caption: reference/base_views.py
+:start-at: def record_card_list_view
 ```

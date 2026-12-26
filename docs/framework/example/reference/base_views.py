@@ -68,3 +68,15 @@ def created_by_view():
         template_name = "projects/create.html"
 
     return FieldProjectCreate
+
+
+def record_card_list_view():
+    from fairdm.core.project.models import Project
+    from fairdm.views import FairDMListView
+    from fairdm.views.mixins import RecordCardListMixin
+
+    class FieldProjectList(RecordCardListMixin, FairDMListView):
+        model = Project
+        list_item_template = "projects/project_card.html"
+
+    return FieldProjectList

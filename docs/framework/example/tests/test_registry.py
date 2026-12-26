@@ -200,8 +200,9 @@ def test_the_configuration_refuses_a_bad_field_and_a_list_with_its_class():
 
 class TestRegistryReferenceImports:
     def test_the_names_the_page_imports_are_the_process_registry(self):
-        import fairdm
         from reference.registry import import_the_registry_names
+
+        import fairdm
 
         registry_class, register, registry = import_the_registry_names()
 

@@ -11,6 +11,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.http import Http404
 from django.template.loader import render_to_string
 from django.test import override_settings
+from mvp.views import PageWidth
 from reference import base_views, dashboard_page, datacite, jsonld
 from sediments.factories import SedimentSampleFactory
 
@@ -118,6 +119,15 @@ class TestBaseViews:
         assert issubclass(view, CreatedByUserMixin)
         assert view.form_class is ProjectCreateForm
         assert view.template_name == "projects/create.html"
+
+    def test_the_record_card_list_example_lays_out_one_card_per_row(self):
+        view = base_views.record_card_list_view()
+        names = [cls.__name__ for cls in view.__mro__]
+        assert names.index("RecordCardListMixin") < names.index("FairDMListView")
+        assert view.list_item_template == "projects/project_card.html"
+        assert view.grid == {"cols": 1, "gap": 4}
+        assert view.page_width == PageWidth.MEDIUM
+        assert view.page_class == "record-list"
 
 
 class TestDashboardPage:
