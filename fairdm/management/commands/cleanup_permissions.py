@@ -76,16 +76,18 @@ class Command(BaseCommand):
                 model, for_concrete_model=False
             )
 
-            for action in opts.default_permissions:
-                expected.add((content_type.id, f"{action}_{opts.model_name}"))
+            for default_action in opts.default_permissions:
+                expected.add((content_type.id, f"{default_action}_{opts.model_name}"))
 
             for codename, _ in opts.permissions:
                 expected.add((content_type.id, codename))
 
             if adminactions_installed:
                 concrete_type = ContentType.objects.get_for_model(model)
-                for action in actions:
-                    codename = get_permission_codename(action.base_permission, opts)
+                for admin_action in actions:
+                    # Each action function carries the permission it needs as an attribute.
+                    base_permission = admin_action.base_permission  # type: ignore[attr-defined]
+                    codename = get_permission_codename(base_permission, opts)
                     expected.add((concrete_type.id, codename[:100]))
 
         return expected

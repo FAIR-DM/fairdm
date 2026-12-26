@@ -179,6 +179,16 @@ pass "the runtime image has gpg"
     || fail "the runtime image carries gdal-bin's command-line tools"
 pass "the runtime image has the GDAL library and none of gdal-bin's tools"
 
+in_image "$runtime_image" '
+    test -w /app/static && test -w /app/media && test -w /var/lib/fairdm/backups &&
+    ! test -w /app && ! test -w /opt/venv && ! test -w /docker-entrypoint.d' \
+    || fail "the runtime image's user does not own exactly what it writes"
+pass "the runtime image's user writes the static files, media and backups, and not /app, /opt/venv or the start steps"
+
+in_image "$development_image" 'test -w /app && test -w /opt/venv' \
+    || fail "the development image's user cannot write /app and /opt/venv"
+pass "the development image's user can write /app and /opt/venv"
+
 for image in "$runtime_image" "$development_image"; do
     if in_image "$image" 'python -c "import fairdm"' >/dev/null 2>&1; then
         fail "$image contains FairDM"
@@ -261,12 +271,13 @@ pass "the server does not run as root"
 [ "$("$docker" exec "$web" cat /proc/1/comm)" = "tini" ] || fail "the init process is not tini" "$web"
 pass "tini is the init process"
 
-# Run as the portal's user: it writes only the collected static files, the media and the backups.
+# Run as the portal's user. A portal's own copy of /app can replace the media directory, which a
+# production portal keeps in the bucket, so only the base images are checked for it.
 "$docker" exec "$web" sh -c '
-    test -w /app/static && test -w /app/media && test -w /var/lib/fairdm/backups &&
+    test -w /app/static && test -w /var/lib/fairdm/backups &&
     ! test -w /app && ! test -w /opt/venv && ! test -w /docker-entrypoint.d' \
     || fail "the portal's user does not own exactly what it writes" "$web"
-pass "the portal's user can write the static files, media and backups, and nothing else"
+pass "the portal's user can write the static files and backups, and not its code, environment or start steps"
 
 [ -n "$("$docker" inspect --format '{{.Config.Healthcheck}}' "$web")" ] \
     || fail "the image declares no health check" "$web"
