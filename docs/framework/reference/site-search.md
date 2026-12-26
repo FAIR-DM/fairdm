@@ -183,6 +183,8 @@ A visitor who is not signed in is limited, counted by network address, under thr
 
 ## Registration
 
+FairDM registers its kinds once, when the app is ready.
+
 ### {py:func}`~fairdm.search.register_kinds`
 
 - **Signature**: `register_kinds()`

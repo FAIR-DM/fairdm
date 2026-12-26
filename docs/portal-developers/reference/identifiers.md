@@ -15,6 +15,8 @@ Every other type accepts any value.
 
 ## Functions
 
+Each function takes the address of the identifier's type and the value, and acts only on a DOI and an IGSN.
+
 ### {py:func}`~fairdm.core.identifiers.normalise_identifier`
 
 - **Signature**: `normalise_identifier(type_id, value)`
