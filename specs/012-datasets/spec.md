@@ -234,7 +234,7 @@ A reader deciding whether to reuse a dataset wants to see, field by field, what 
 ### The datasets list
 
 - `DatasetListView` at `datasets/` (`dataset-list`) lists `Dataset.objects` through `with_list_data()`, and today only those outside private projects (FS-008 US-18, https://github.com/FAIR-DM/fairdm/issues/913), as cards (`<c-dataset.card>`, `fairdm/core/dataset/templates/cotton/dataset/card.html`), one column wide, with the filters in a panel that slides in from the end. Whether a dataset is published does not change which datasets it lists. A person's levels do not add private datasets to it.
-- `DatasetFilter` searches the name, portal ID, identifiers, descriptions and keywords, sorts by date created, last update and name, and filters by licence and project (a `RecordMultipleFilter` at public scope). How lists search, sort and filter is FS-010's.
+- `DatasetFilter` searches the name, portal ID, identifiers, descriptions and keywords, sorts by name, date added and last update, and filters by licence and project (a `RecordMultipleFilter` at public scope). How lists search, sort and filter is FS-010's.
 
 ### Creating a dataset
 

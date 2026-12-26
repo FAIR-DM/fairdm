@@ -12,6 +12,7 @@ Along the top of the list are:
 
 - the heading **People**, with a count such as `12 users`
 - a search box headed **Contributor Name**, with a **Search** button
+- a **Sort** control at the end of the row, with Default order, Name (A-Z), Name (Z-A), Date added (newest first) and Date added (oldest first). Default order lists the most recently added people first. People with the same name keep one order whichever sort you choose.
 - a **City** button, which opens a box where you type part of a city's name
 - a **Country** button, which opens a list of countries with their flags that you can search
 - an **Affiliation** button, which opens a box where you type part of an organization's name and choose one or more from the list

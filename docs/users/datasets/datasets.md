@@ -7,7 +7,7 @@ The Datasets screen lists the datasets in the portal as cards, with search, sort
 A sentence under the title says what the list shows. The toolbar sits under it, on one row at every width, and has these controls:
 
 - **Search** matches the dataset's name, its portal ID, the values of its identifiers, the text of its descriptions and its keywords.
-- **Sort** orders the list. The choices are Default order, Date created (newest first), Date created (oldest first), Recently Updated, Name A-Z and Name Z-A. Default order puts the most recently updated dataset first.
+- **Sort** orders the list. The choices are Default order, Name (A-Z), Name (Z-A), Date added (newest first), Date added (oldest first) and Recently updated. Default order puts the most recently updated dataset first.
 - **Filters** opens a panel from the side of the screen with the filters.
 
 The panel holds these filters:

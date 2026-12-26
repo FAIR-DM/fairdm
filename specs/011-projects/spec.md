@@ -64,7 +64,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 1. **Given** projects of both visibilities, **When** anyone opens the projects list, signed in or not, **Then** it shows the public projects only.
 2. **Given** a project in the list, **When** its card is read, **Then** it shows the project's image or icon, its status, how many public datasets it has, its first contributors, its owning organisation, the start of its abstract, its keywords, when it was last updated and its portal ID with a way to copy it, and the whole card leads to the project's page.
-3. **Given** the list, **When** a visitor searches, sorts and filters it, **Then** the search finds a project by its name, its portal ID or an identifier it carries, the sort is by name or by date created, and the filters are status, owning organisation, contributor, tag and keywords, working as FS-010 describes.
+3. **Given** the list, **When** a visitor searches, sorts and filters it, **Then** the search finds a project by its name, its portal ID or an identifier it carries, the sort is by name, by date added or by most recent update, and the filters are status, owning organisation, contributor, tag and keywords, working as FS-010 describes.
 4. **Given** a signed-in person, **When** they open the list, **Then** it offers a way to create a project. **Given** a visitor who is not signed in, **Then** it does not.
 
 ### US-6 — A user registers a project — **delivered**

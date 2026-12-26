@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import django_filters as df
 from django import forms
+from django.db.models import Case, F, Value, When
 from django.utils.translation import gettext_lazy as _
 from django_countries import countries
 from mvp.filters import SearchFilter
@@ -12,6 +13,7 @@ from mvp_forms.countries import CountrySelect
 from fairdm.contrib.autocomplete.fields import OrganizationMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.searching import SearchFields
+from fairdm.core.sorting import record_sort
 
 from .models import Contributor, Organization, Person
 
@@ -65,6 +67,7 @@ class PersonFilter(df.FilterSet):
     """
 
     q = SearchFilter(fields=SearchFields.person, label=_("Contributor Name"))
+    o = record_sort()
     city = df.CharFilter(
         label=_("City"),
         field_name="affiliations__organization__city",
@@ -87,15 +90,46 @@ class PersonFilter(df.FilterSet):
 
 
 class OrganizationFilter(df.FilterSet):
-    """Filter organisations by name, city and country."""
+    """Filter organisations by name, city and country, and sort them by country too.
+
+    A country sorts by its name in the reader's language, not by its code, and an
+    organisation with no country comes last either way.
+    """
 
     q = SearchFilter(fields=SearchFields.organization, label=_("Name"))
+    o = record_sort(
+        extra=[
+            (
+                "country",
+                _("Country (A-Z)"),
+                [F("country_name").asc(nulls_last=True), "name", "pk"],
+            ),
+            (
+                "-country",
+                _("Country (Z-A)"),
+                [F("country_name").desc(nulls_last=True), "name", "pk"],
+            ),
+        ]
+    )
     city = df.CharFilter(lookup_expr="icontains", label=_("City"))
     country = country_filter()
 
     class Meta:
         model = Organization
         fields = ["city", "country"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.queryset is not None:
+            self.queryset = self.queryset.annotate(
+                country_name=Case(
+                    *[
+                        When(country=country.code, then=Value(str(country.name)))
+                        for country in countries
+                    ],
+                    default=None,
+                )
+            )
 
 
 class ContributorFilter(df.FilterSet):
