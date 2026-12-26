@@ -12,9 +12,11 @@ class FormatsConfig(AppConfig):
     verbose_name = _("Metadata formats")
 
     def ready(self):
-        """Register the formats the portal ships with."""
+        """Register the formats and the publisher schema the portal ships with."""
+        from .publication import DATACITE_SCHEMA, publisher_schemas
         from .registry import formats
         from .shipped import SHIPPED
 
         for shipped in SHIPPED:
             formats.register(shipped)
+        publisher_schemas.register(DATACITE_SCHEMA)
