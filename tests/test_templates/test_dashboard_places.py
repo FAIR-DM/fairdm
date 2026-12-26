@@ -289,7 +289,9 @@ class TestDashboardSettingUpPlaces:
     def test_emptying_both_blocks_removes_the_panel_from_both_columns(
         self, client, monkeypatch, child_template
     ):
-        page = self.page_of(client, monkeypatch, child_template, SETTING_UP_BOTH_EMPTIED)
+        page = self.page_of(
+            client, monkeypatch, child_template, SETTING_UP_BOTH_EMPTIED
+        )
 
         assert page.select("[data-card^='setting_up']") == []
 
