@@ -404,14 +404,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS"><code class="docutils literal notranslate"><span class="pre">COMPONENTS_ADDING_OWN_FIELDS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.COMMON_FIELDS"><code class="docutils literal notranslate"><span class="pre">COMMON_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.table_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.table_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.form_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.form_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.filterset_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.filterset_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.display_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.description"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.description</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.resolve_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.resolve_fields()</span></code></a></li>
 </ul>
 </li>
@@ -444,7 +439,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS" title="fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">COMPONENTS_ADDING_OWN_FIELDS</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.config.COMMON_FIELDS" title="fairdm.core.measurement.config.COMMON_FIELDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">COMMON_FIELDS</span></code></a></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -454,9 +449,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS">
-<span class="sig-name descname"><span class="pre">COMPONENTS_ADDING_OWN_FIELDS</span></span><a class="headerlink" aria-label="Link to this definition: COMPONENTS_ADDING_OWN_FIELDS" href="#fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS" title="Link to this definition">¶</a></dt>
-<dd><p>(‘form’, ‘table’, ‘filterset’)</p>
+<dt class="sig sig-object py" id="fairdm.core.measurement.config.COMMON_FIELDS">
+<span class="sig-name descname"><span class="pre">COMMON_FIELDS</span></span><a class="headerlink" aria-label="Link to this definition: COMMON_FIELDS" href="#fairdm.core.measurement.config.COMMON_FIELDS" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
 </dd></dl>
 
 <dl class="py class">
@@ -467,12 +462,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A subclass sets <code class="docutils literal notranslate"><span class="pre">model</span></code> and lists its own <code class="docutils literal notranslate"><span class="pre">fields</span></code>. Do not register the base
 <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> model. See docs/portal-developers/guides/measurement-types.md.</p>
 <p>Attributes:
-fields: Fields for all generated components.
-table_fields: Table columns for list views.
-form_fields: Form fields for create and edit views.
-filterset_fields: Filterset fields for search and filtering.
-display_name: The name shown for the measurement type.
-description: A one-line description of the measurement type.</p>
+fields: Fields for all generated components. A generated form, table and
+filter set carry the fields every measurement has first, then these.</p>
 <p>Example:
 ```python
 from fairdm.core.measurement.config import BaseMeasurementConfiguration
@@ -493,43 +484,15 @@ class XRFMeasurementConfig(BaseMeasurementConfiguration):
 <dd><p>[‘name’, ‘sample’, ‘dataset’, ‘image’]</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.config.BaseMeasurementConfiguration.table_fields">
-<span class="sig-name descname"><span class="pre">table_fields</span></span><a class="headerlink" aria-label="Link to this definition: table_fields" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.table_fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘name’, ‘sample’, ‘dataset’, ‘added’, ‘modified’]</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.config.BaseMeasurementConfiguration.form_fields">
-<span class="sig-name descname"><span class="pre">form_fields</span></span><a class="headerlink" aria-label="Link to this definition: form_fields" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.form_fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘name’, ‘sample’, ‘dataset’, ‘image’]</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.config.BaseMeasurementConfiguration.filterset_fields">
-<span class="sig-name descname"><span class="pre">filterset_fields</span></span><a class="headerlink" aria-label="Link to this definition: filterset_fields" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.filterset_fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘sample’, ‘dataset’, ‘added’]</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name">
-<span class="sig-name descname"><span class="pre">display_name</span></span><a class="headerlink" aria-label="Link to this definition: display_name" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name" title="Link to this definition">¶</a></dt>
-<dd><p>‘_(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.config.BaseMeasurementConfiguration.description">
-<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" aria-label="Link to this definition: description" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.description" title="Link to this definition">¶</a></dt>
-<dd><p>‘_(…)’</p>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.measurement.config.BaseMeasurementConfiguration.resolve_fields">
 <span class="sig-name descname"><span class="pre">resolve_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">component</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/core/measurement/config.html#BaseMeasurementConfiguration.resolve_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: resolve_fields" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.resolve_fields" title="Link to this definition">¶</a></dt>
 <dd><p>Return the fields every measurement has, followed by this type’s own.</p>
-<p><code class="docutils literal notranslate"><span class="pre">ModelConfiguration.resolve_fields</span></code> only falls back to <code class="docutils literal notranslate"><span class="pre">self.fields</span></code> when a component’s
-own list is undeclared, and here it always is declared. Appending the type’s own fields
-lets its form, table and filterset carry them without repeating the common list.</p>
+<p>A component whose list the type does not declare starts from
+<code class="docutils literal notranslate"><span class="pre">COMMON_FIELDS</span></code> rather than falling back to <code class="docutils literal notranslate"><span class="pre">self.fields</span></code>. Appending the
+type’s own fields lets its form, table and filterset carry them without
+repeating the common list. The common lists are not class attributes, so a
+type that supplies a component’s class declares no field list beside it.</p>
 <p>Args:
 component: The component being generated, such as <code class="docutils literal notranslate"><span class="pre">form</span></code> or <code class="docutils literal notranslate"><span class="pre">table</span></code>.</p>
 <p>Returns:
@@ -566,14 +529,9 @@ The field names for the component.</p>
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS"><code class="docutils literal notranslate"><span class="pre">COMPONENTS_ADDING_OWN_FIELDS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.COMMON_FIELDS"><code class="docutils literal notranslate"><span class="pre">COMMON_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.table_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.table_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.form_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.form_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.filterset_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.filterset_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.display_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.description"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.description</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.config.BaseMeasurementConfiguration.resolve_fields"><code class="docutils literal notranslate"><span class="pre">BaseMeasurementConfiguration.resolve_fields()</span></code></a></li>
 </ul>
 </li>

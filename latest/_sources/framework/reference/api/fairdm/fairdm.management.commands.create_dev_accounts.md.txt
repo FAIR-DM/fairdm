@@ -47,8 +47,16 @@
   - ```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.PROFILE_ACCOUNTS
     :summary:
     ```
+* - {py:obj}`SEED_ACCOUNTS <fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS>`
+  - ```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS
+    :summary:
+    ```
 * - {py:obj}`EXAMPLE_ACCOUNT_EMAILS <fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS>`
   - ```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS
+    :summary:
+    ```
+* - {py:obj}`PUBLISHED_PASSWORD_EMAILS <fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS>`
+  - ```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS
     :summary:
     ```
 ````
@@ -105,12 +113,32 @@
 
 ````
 
+````{py:data} SEED_ACCOUNTS
+:canonical: fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS
+:value: >
+   (('regular.user2@example.com', 'Second', 'User', False, False),)
+
+```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS
+```
+
+````
+
 ````{py:data} EXAMPLE_ACCOUNT_EMAILS
 :canonical: fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS
 :value: >
    'frozenset(...)'
 
 ```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS
+```
+
+````
+
+````{py:data} PUBLISHED_PASSWORD_EMAILS
+:canonical: fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS
 ```
 
 ````

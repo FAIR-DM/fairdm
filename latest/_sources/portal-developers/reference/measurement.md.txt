@@ -184,13 +184,16 @@ A measurement follows its own dataset for access, not its sample's. The visibili
 | Attribute | Value |
 |---|---|
 | `fields` | `name`, `sample`, `dataset`, `image` |
-| `form_fields` | `name`, `sample`, `dataset`, `image` |
-| `table_fields` | `name`, `sample`, `dataset`, `added`, `modified` |
-| `filterset_fields` | `sample`, `dataset`, `added` |
-| `display_name` | `Measurement` |
-| `description` | `Observation or calculation recorded from a sample` |
 
-For the form, table and filter set, the component's own list above comes first and the type's `fields` follow, minus anything in `exclude`. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. Because the base sets `form_fields`, `table_fields` and `filterset_fields`, a type that supplies `form_class`, `table_class` or `filterset_class` sets the matching field list to `None`. Without it, the registry refuses [a field list beside a class](model-configuration.md#refused-configurations).
+A generated form, table and filter set carry the fields every measurement has, then the type's own `fields`, minus anything in `exclude`:
+
+| Component | Fields every measurement has |
+|---|---|
+| Form | `name`, `sample`, `dataset`, `image` |
+| Table | `name`, `sample`, `dataset`, `added`, `modified` |
+| Filter set | `sample`, `dataset`, `added` |
+
+A type that declares `form_fields`, `table_fields` or `filterset_fields` replaces that component's list, and the type's own `fields` still follow it. A type that supplies `form_class`, `table_class` or `filterset_class` replaces only that component; the others are generated as before. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. The base declares no display name or description, so a type is named and described by its model's `verbose_name` unless it sets them.
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python

@@ -27,20 +27,20 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`COMPONENTS_ADDING_OWN_FIELDS <fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS>`
-  - ```{autodoc2-docstring} fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS
+* - {py:obj}`COMMON_FIELDS <fairdm.core.measurement.config.COMMON_FIELDS>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.config.COMMON_FIELDS
     :summary:
     ```
 ````
 
 ### API
 
-````{py:data} COMPONENTS_ADDING_OWN_FIELDS
-:canonical: fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS
+````{py:data} COMMON_FIELDS
+:canonical: fairdm.core.measurement.config.COMMON_FIELDS
 :value: >
-   ('form', 'table', 'filterset')
+   None
 
-```{autodoc2-docstring} fairdm.core.measurement.config.COMPONENTS_ADDING_OWN_FIELDS
+```{autodoc2-docstring} fairdm.core.measurement.config.COMMON_FIELDS
 ```
 
 ````
@@ -65,56 +65,6 @@ Bases: {py:obj}`fairdm.registry.config.ModelConfiguration`
    ['name', 'sample', 'dataset', 'image']
 
 ```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.fields
-```
-
-````
-
-````{py:attribute} table_fields
-:canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.table_fields
-:value: >
-   ['name', 'sample', 'dataset', 'added', 'modified']
-
-```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.table_fields
-```
-
-````
-
-````{py:attribute} form_fields
-:canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.form_fields
-:value: >
-   ['name', 'sample', 'dataset', 'image']
-
-```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.form_fields
-```
-
-````
-
-````{py:attribute} filterset_fields
-:canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.filterset_fields
-:value: >
-   ['sample', 'dataset', 'added']
-
-```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.filterset_fields
-```
-
-````
-
-````{py:attribute} display_name
-:canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name
-:value: >
-   '_(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.display_name
-```
-
-````
-
-````{py:attribute} description
-:canonical: fairdm.core.measurement.config.BaseMeasurementConfiguration.description
-:value: >
-   '_(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.config.BaseMeasurementConfiguration.description
 ```
 
 ````

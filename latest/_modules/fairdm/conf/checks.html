@@ -1177,8 +1177,7 @@ window.runMermaid = runMermaid;</script>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_user_model</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.management.commands.create_dev_accounts</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-        <span class="n">DEV_ACCOUNT_EMAILS</span><span class="p">,</span>
-        <span class="n">EXAMPLE_ACCOUNT_EMAILS</span><span class="p">,</span>
+        <span class="n">PUBLISHED_PASSWORD_EMAILS</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># `check --deploy` runs every deploy check in any environment, and these accounts</span>
@@ -1193,9 +1192,9 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="n">found</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
-            <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-                <span class="n">email__in</span><span class="o">=</span><span class="n">DEV_ACCOUNT_EMAILS</span> <span class="o">|</span> <span class="n">EXAMPLE_ACCOUNT_EMAILS</span>
-            <span class="p">)</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">email__in</span><span class="o">=</span><span class="n">PUBLISHED_PASSWORD_EMAILS</span><span class="p">)</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span>
+                <span class="s2">"email"</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
         <span class="p">)</span>
     <span class="k">except</span> <span class="n">UNREADABLE_DATABASE</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>

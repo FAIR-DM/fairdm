@@ -409,7 +409,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_EMAILS"><code class="docutils literal notranslate"><span class="pre">DEV_ACCOUNT_EMAILS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNTS"><code class="docutils literal notranslate"><span class="pre">EXAMPLE_ACCOUNTS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.PROFILE_ACCOUNTS"><code class="docutils literal notranslate"><span class="pre">PROFILE_ACCOUNTS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS"><code class="docutils literal notranslate"><span class="pre">SEED_ACCOUNTS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS"><code class="docutils literal notranslate"><span class="pre">EXAMPLE_ACCOUNT_EMAILS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS"><code class="docutils literal notranslate"><span class="pre">PUBLISHED_PASSWORD_EMAILS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.Command"><code class="docutils literal notranslate"><span class="pre">Command</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.Command.help"><code class="docutils literal notranslate"><span class="pre">Command.help</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.Command.handle"><code class="docutils literal notranslate"><span class="pre">Command.handle()</span></code></a></li>
@@ -470,7 +472,13 @@ one restored from a production database copy.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.management.commands.create_dev_accounts.PROFILE_ACCOUNTS" title="fairdm.management.commands.create_dev_accounts.PROFILE_ACCOUNTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PROFILE_ACCOUNTS</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS" title="fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EXAMPLE_ACCOUNT_EMAILS</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS" title="fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SEED_ACCOUNTS</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS" title="fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EXAMPLE_ACCOUNT_EMAILS</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS" title="fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PUBLISHED_PASSWORD_EMAILS</span></code></a></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -510,9 +518,21 @@ one restored from a production database copy.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS">
+<span class="sig-name descname"><span class="pre">SEED_ACCOUNTS</span></span><a class="headerlink" aria-label="Link to this definition: SEED_ACCOUNTS" href="#fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS" title="Link to this definition">¶</a></dt>
+<dd><p>((‘regular.user2&#64;example.com’, ‘Second’, ‘User’, False, False),)</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS">
 <span class="sig-name descname"><span class="pre">EXAMPLE_ACCOUNT_EMAILS</span></span><a class="headerlink" aria-label="Link to this definition: EXAMPLE_ACCOUNT_EMAILS" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS" title="Link to this definition">¶</a></dt>
 <dd><p>‘frozenset(…)’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS">
+<span class="sig-name descname"><span class="pre">PUBLISHED_PASSWORD_EMAILS</span></span><a class="headerlink" aria-label="Link to this definition: PUBLISHED_PASSWORD_EMAILS" href="#fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
 </dd></dl>
 
 <dl class="py class">
@@ -568,7 +588,9 @@ one restored from a production database copy.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_EMAILS"><code class="docutils literal notranslate"><span class="pre">DEV_ACCOUNT_EMAILS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNTS"><code class="docutils literal notranslate"><span class="pre">EXAMPLE_ACCOUNTS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.PROFILE_ACCOUNTS"><code class="docutils literal notranslate"><span class="pre">PROFILE_ACCOUNTS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.SEED_ACCOUNTS"><code class="docutils literal notranslate"><span class="pre">SEED_ACCOUNTS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.EXAMPLE_ACCOUNT_EMAILS"><code class="docutils literal notranslate"><span class="pre">EXAMPLE_ACCOUNT_EMAILS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.PUBLISHED_PASSWORD_EMAILS"><code class="docutils literal notranslate"><span class="pre">PUBLISHED_PASSWORD_EMAILS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.Command"><code class="docutils literal notranslate"><span class="pre">Command</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.Command.help"><code class="docutils literal notranslate"><span class="pre">Command.help</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.management.commands.create_dev_accounts.Command.handle"><code class="docutils literal notranslate"><span class="pre">Command.handle()</span></code></a></li>

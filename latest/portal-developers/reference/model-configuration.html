@@ -413,7 +413,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="display-name">
 <span id="display_name"></span><h3><code class="docutils literal notranslate"><span class="pre">display_name</span></code><a class="headerlink" aria-label="Link to this heading: display_name" href="#display-name" title="Link to this heading">¶</a></h3>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, which becomes the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> in title case when the instance is built.</p>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, which makes <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> return the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p>
 <p>A human-readable name for the type. <code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code> returns it. The portal’s own pages name a type by the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> and <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, not by this option.</p>
 <p>Accepts any string.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display_name</span> <span class="o">=</span> <span class="s2">"Sediment sample"</span>
@@ -423,7 +423,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="description">
 <h3><code class="docutils literal notranslate"><span class="pre">description</span></code><a class="headerlink" aria-label="Link to this heading: description" href="#description" title="Link to this heading">¶</a></h3>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">str</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p>
-<p>A sentence about the type. The portal shows it where it describes the type, unless <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> is set, which takes its place. <code class="docutils literal notranslate"><span class="pre">get_description()</span></code> returns <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> first, then this option, then <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">for</span> <span class="pre">&lt;ModelName&gt;</span></code>.</p>
+<p>A sentence about the type. The portal shows it where it describes the type, unless <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> is set, which takes its place. <code class="docutils literal notranslate"><span class="pre">get_description()</span></code> returns <code class="docutils literal notranslate"><span class="pre">metadata.description</span></code> first, then this option, then the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p>
 <p>Accepts any string.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">description</span> <span class="o">=</span> <span class="s2">"A slice of a sediment core, cut at a recorded depth."</span>
 </pre></div>
@@ -615,7 +615,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The framework’s own choice of field names for a model. A class method.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_display_name()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display_name</span></code>, or the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code> in title case.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display_name</span></code>, or the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_description()</span></code></p></td>
 <td><p>The description, as <code class="docutils literal notranslate"><span class="pre">description</span></code> explains.</p></td>
