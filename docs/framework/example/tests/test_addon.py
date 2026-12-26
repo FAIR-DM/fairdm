@@ -519,7 +519,7 @@ def test_a_setup_module_that_assigns_a_list_replaces_it(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr[-2000:]
-    # The installed reference schema package extends the replaced list, as it is loaded last.
+    # The reference schema package, loaded last, extends the replaced list.
     assert result.stdout.strip() == "['loans', 'fairdm_example_schema']"
 
 

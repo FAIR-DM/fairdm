@@ -13,6 +13,8 @@ from django.core.management import call_command
 from django.core.management.base import SystemCheckError
 from django.test import override_settings
 
+import fairdm.conf.addons as addons
+from fairdm.conf.checks import check_addons_stay_within_contract
 from tests.keys import BACKUP_PUBLIC_KEY
 
 
@@ -1301,3 +1303,49 @@ class TestS3BucketCheck:
             apps.get_app_config("fairdm").ready()
 
         assert "fairdm.E702" in str(exc_info.value)
+
+
+REFERENCE = "fairdm_example_schema"
+
+
+class TestAddonContractCheck:
+    def test_the_reference_package_passes_the_check(self, monkeypatch):
+        monkeypatch.setattr(addons, "loaded_addons", [REFERENCE])
+
+        assert check_addons_stay_within_contract(None) == []
+
+    def test_an_addon_outside_the_contract_is_reported_with_the_module_and_name(
+        self, monkeypatch
+    ):
+        name = "tests.test_conf.breaching_addon"
+        monkeypatch.setattr(addons, "loaded_addons", [name])
+
+        found = check_addons_stay_within_contract(None)
+
+        assert [(w.id, w.obj) for w in found] == [("fairdm.W900", name)]
+        assert "NON_PRODUCTION_ENVIRONMENTS" in found[0].msg
+        assert "fairdm.conf.environment" in found[0].msg
+        assert "Sample" not in found[0].msg
+
+    def test_the_warning_reads_as_the_schema_packages_guide_quotes_it(
+        self, monkeypatch, tmp_path
+    ):
+        package = tmp_path / "snow_extras"
+        package.mkdir()
+        (package / "__init__.py").write_text("")
+        (package / "plugins.py").write_text(
+            "from django.db import models\n\n\n"
+            "from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS\n"
+        )
+        monkeypatch.syspath_prepend(str(tmp_path))
+        monkeypatch.setattr(addons, "loaded_addons", ["snow_extras"])
+
+        [warning] = check_addons_stay_within_contract(None)
+
+        assert str(warning) == (
+            "snow_extras: (fairdm.W900) Addon 'snow_extras' imports "
+            "'NON_PRODUCTION_ENVIRONMENTS' from 'fairdm.conf.environment', which is "
+            "outside what an addon may rely on (plugins.py, line 4).\n"
+            "\tHINT: Import a name the addon contract lists, or ask for the name to be "
+            "added to it."
+        )

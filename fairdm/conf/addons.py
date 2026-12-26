@@ -23,15 +23,15 @@ SCHEMA_ENTRY_POINT_GROUP = "fairdm.schemas"
 addon_urls: list[str] = []
 
 loaded_addons: list[str] = []
-"""The packages the last call to ``load_addons`` set out to load, named first and discovered after."""
+"""The packages the last call to ``load_addons`` set out to load, in load order."""
 
 
 def discover_schema_packages() -> list[str]:
     """Find the installed packages that declare themselves a schema package.
 
-    A package declares itself by an entry point in the ``fairdm.schemas`` group whose value
-    is the name of its addon package, such as ``fairdm_example_schema``. Only the declaration
-    is read: no package is imported here.
+    A package declares itself by an entry point in the ``fairdm.schemas`` group whose
+    value is the name of its addon package, such as ``fairdm_example_schema``. Only the
+    declaration is read: no package is imported here.
 
     Returns:
         The package names, in the order of the entry points' names, each once.
@@ -161,14 +161,14 @@ def load_addons(
     """Load addon configurations and discover their URLs.
 
     This is the main entry point for addon integration. It discovers addon setup
-    modules (for settings) and addon URL configurations. The packages a portal names come
-    first, in the order it names them. The installed schema packages follow, and one that
-    the portal also names is loaded once, in the place the portal gave it.
+    modules (for settings) and addon URL configurations. The packages a portal names
+    come first, in the order it names them. The installed schema packages follow, and
+    one that the portal also names is loaded once, in the place the portal gave it.
 
     Args:
         addons: List of addon package names.
         env_profile: The resolved environment name (e.g. "production", "development").
-        discover_schemas: Whether to add the installed schema packages to ``addons``.
+        discover_schemas: Whether to add the installed schema packages.
 
     Returns:
         ``(addon_name, absolute path to its setup module file)`` pairs, as returned by

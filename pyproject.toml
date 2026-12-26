@@ -296,7 +296,7 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 # demo/tests belongs here: the reference application is shipped, so it either
 # runs on every change and stays green or it is not a suite.
-testpaths = ["tests", "demo/tests"]
+testpaths = ["tests", "demo/tests", "examples/fairdm-example-schema/tests"]
 markers = [
     "slow: Tests that take over a second or start a subprocess",
     "e2e: Tests that drive a real browser through Playwright",

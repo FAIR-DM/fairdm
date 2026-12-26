@@ -119,10 +119,10 @@ def breaches_in_source(source: str, path: Path) -> list[Breach]:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if _is_fairdm(alias.name) and not is_in_contract(alias.name):
+                if is_fairdm_module(alias.name) and not is_in_contract(alias.name):
                     found.append(Breach(alias.name, "", path, node.lineno))
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-            if not _is_fairdm(node.module):
+            if not is_fairdm_module(node.module):
                 continue
             for alias in node.names:
                 if not is_in_contract(node.module, alias.name):
@@ -166,6 +166,13 @@ def breaches_in_package(package: str) -> list[Breach]:
     return found
 
 
-def _is_fairdm(module: str) -> bool:
-    """Say whether ``module`` is ``fairdm`` or one of its submodules."""
+def is_fairdm_module(module: str) -> bool:
+    """Say whether a module is ``fairdm`` or one of its submodules.
+
+    Args:
+        module: A dotted module name.
+
+    Returns:
+        ``True`` for ``fairdm`` and every module beneath it.
+    """
     return module == "fairdm" or module.startswith("fairdm.")
