@@ -134,7 +134,9 @@ A person searching a list, or the whole portal from the header, finds what they 
 3. **Given** a portal holding many records, **When** a person searches or filters any list, **Then** the first page answers within the time the portal states as usable, because the fields that are searched and filtered are indexed.
 4. **Given** the header search and a list's search for the same text, **When** both are run, **Then** they find the same records of that type in the same order.
 
-### US-9 — A user sorts any list by the columns they expect
+### US-9 — A user sorts any list by the columns they expect — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1017
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/882
 
@@ -167,7 +169,15 @@ A person sorts any list, the people and organisations lists included, by the col
 | Organisations | `OrganizationFilter` | `name`, `alternative_names` |
 | Literature | django-literature's `ItemFilterSet` | its own search fields, with a DOI prefix removed |
 
-- The projects list sorts by name and by date created, each way; the datasets list by date created and name, each way, and by most recently updated. The people and organisations lists offer no sort. Opened with no sort chosen, projects and datasets are most recently updated first, and a table follows its table class's `order_by`.
+- Every card list draws one sort control, built once by `record_sort` (`fairdm/core/sorting.py`), in the toolbar's controls at the end of the row. Lists of the same kind of record offer the same sorts in the same order, and every sort ends with the primary key, so records that tie keep one order and a page never repeats or skips one.
+
+| List | Sorts offered, in order |
+|---|---|
+| Projects, datasets | Name (A-Z), Name (Z-A), Date added (newest first), Date added (oldest first), Recently updated |
+| People | Name (A-Z), Name (Z-A), Date added (newest first), Date added (oldest first) |
+| Organisations | the people's, then Country (A-Z), Country (Z-A) |
+
+- An organisation's country sorts by its name in the reader's language, not by its code, and an organisation with no country comes last either way. Opened with no sort chosen, projects and datasets are most recently updated first, the people list is in its own default order, and a table follows its table class's `order_by` and sorts by its column headers.
 
 ### Filtering by a related record
 
@@ -190,7 +200,7 @@ A person sorts any list, the people and organisations lists included, by the col
 
 ### Not built yet (R17)
 
-- Search on the lists and from the header matches plain substrings and ranks nothing. The name, local ID, UUID and alternative names of samples, measurements, people and organisations carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`), which a search over fields of one table uses. Project and dataset search matches the record's own fields together with its identifier values on another table, so it uses no index and reads the rows, as does a search that reads a dataset's descriptions. Matching partial and mistyped words with the closest first (US-8), indexes with a stated response time (US-8), and sorting on every list, people and organisations included, with the same sorts on lists of the same kind (US-9) are to be built. Because the header search reads each list's own search, improving a list's search improves the header search with it.
+- Search on the lists and from the header matches plain substrings and ranks nothing. The name, local ID, UUID and alternative names of samples, measurements, people and organisations carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`), which a search over fields of one table uses. Project and dataset search matches the record's own fields together with its identifier values on another table, so it uses no index and reads the rows, as does a search that reads a dataset's descriptions. Matching partial and mistyped words with the closest first (US-8) and indexes with a stated response time (US-8) are to be built. Because the header search reads each list's own search, improving a list's search improves the header search with it.
 
 ## Decisions
 

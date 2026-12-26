@@ -10,6 +10,7 @@ Along the top of the list are:
 
 - the heading **Organizations**, with a count such as `8 organizations`
 - a search box headed **Name**, with a **Search** button
+- a **Sort** control at the end of the row, with Default order, Name (A-Z), Name (Z-A), Date added (newest first), Date added (oldest first), Country (A-Z) and Country (Z-A). Countries sort by their names, not their codes, and organizations with no country come last either way. Organizations with the same name or country keep one order whichever sort you choose.
 - a **City** button, which opens a box where you type part of a city's name
 - a **Country** button, which opens a list of countries with their flags that you can search
 

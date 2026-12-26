@@ -7,7 +7,7 @@ The Projects screen lists the projects in the portal as cards, with search, sort
 A sentence under the title says what the list shows. The toolbar sits under it, on one row at every width, and has these controls:
 
 - **Search** matches the project's name, its portal ID and the values of its identifiers.
-- **Sort** orders the list. The choices are Default order, Name (A-Z), Name (Z-A), Date created (oldest first) and Date created (newest first). Default order puts the most recently updated project first.
+- **Sort** orders the list. The choices are Default order, Name (A-Z), Name (Z-A), Date added (newest first), Date added (oldest first) and Recently updated. Default order puts the most recently updated project first.
 - **Filters** opens a panel from the side of the screen with the filters.
 - **Add** opens [Create a project](create-project.md). Only signed-in people see it.
 

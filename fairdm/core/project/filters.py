@@ -4,7 +4,7 @@ import django_filters as df
 from controlled_vocabularies.models import ConceptScheme, Record
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from mvp.filters import SearchFilter, SortFilter
+from mvp.filters import SearchFilter
 from mvp_forms.widgets import TomSelectMultiple
 
 from fairdm.contrib.autocomplete.fields import (
@@ -14,6 +14,7 @@ from fairdm.contrib.autocomplete.fields import (
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter, TagFilter
 from fairdm.core.filters import BaseListFilter
 from fairdm.core.searching import SearchFields
+from fairdm.core.sorting import record_sort
 from fairdm.utils.utils import get_setting
 
 from .models import Project
@@ -22,22 +23,15 @@ from .models import Project
 class ProjectFilter(BaseListFilter):
     """Filter for the project list, by status, owner, tag, contributor and keywords.
 
-    The search matches the name, the uuid and the identifiers. The sort offers name and
-    date created. One keyword filter is created for each vocabulary address the
-    ``FAIRDM_PROJECT["keywords"]`` setting lists, and a single one over every keyword when it
-    lists none.
+    The search matches the name, the uuid and the identifiers. The sort offers name,
+    date added and most recently updated. One keyword filter is created for each
+    vocabulary address the ``FAIRDM_PROJECT["keywords"]`` setting lists, and a single
+    one over every keyword when it lists none.
     """
 
     q = SearchFilter(fields=SearchFields.project)
 
-    o = SortFilter(
-        options=[
-            ("name", _("Name (A-Z)"), "name"),
-            ("-name", _("Name (Z-A)"), "-name"),
-            ("added", _("Date created (oldest first)"), "added"),
-            ("-added", _("Date created (newest first)"), "-added"),
-        ]
-    )
+    o = record_sort(updated=True)
 
     status = df.MultipleChoiceFilter(
         choices=Project.STATUS_CHOICES,
