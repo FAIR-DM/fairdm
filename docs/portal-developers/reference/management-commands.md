@@ -82,7 +82,7 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 | `--max-measurements` | integer | 30 | The most measurements in a dataset |
 | `--people` | integer | 12 | The number of people created |
 | `--organizations` | integer | 5 | The number of organizations created |
-| `--clear` | flag | off | Deletes existing records first |
+| `--clear` | flag | off | Unpublishes every published dataset, then deletes existing records |
 
 - It builds samples and measurements with the factories named in the `FAIRDM_FACTORIES` setting, which maps a model label to a factory's dotted path. It chooses among them at random. [A factory for each type](../guides/developing-and-testing.md#a-factory-for-each-type) writes one, and [`FAIRDM_FACTORIES`](settings.md#fairdm_factories) describes the setting.
 - When no sample factory is listed, it creates no samples. When no measurement factory is listed, it creates no measurements. It never falls back to the base `Sample` or `Measurement`, which cannot be created.
@@ -93,7 +93,7 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 ```{admonition} Clearing deletes real people too
 :class: warning
 
-`--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.
+`--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. A published dataset is never deleted anywhere else, so the command unpublishes each one first, in the same transaction as the deletion. Never use it on a development database copied from a portal that holds real data.
 ```
 
 ### seed_licenses
