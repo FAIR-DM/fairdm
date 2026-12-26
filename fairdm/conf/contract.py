@@ -115,7 +115,7 @@ class AddonContract:
     """The modules and names an addon may import, and the scan for imports outside them.
 
     Attributes:
-        modules: Each public module, with the names it offers. ``"*"`` offers every name.
+        modules: Each public module, with the names it offers. ``"*"`` offers all.
     """
 
     def __init__(self, modules: dict[str, tuple[str, ...]]):
@@ -175,7 +175,7 @@ class AddonContract:
         return sorted(found, key=lambda breach: (str(breach.path), breach.line))
 
     def breaches_in_package(self, package: str) -> list[Breach]:
-        """Return every import of a package's own code that reaches outside the contract.
+        """Return the imports in a package's own code that are outside the contract.
 
         The package is found, not imported, and its migrations and tests are left out.
 
