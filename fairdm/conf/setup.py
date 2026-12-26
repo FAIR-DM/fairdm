@@ -21,8 +21,8 @@ setting in an earlier one:
 1. The production baseline — every module under ``fairdm/conf/settings/``.
 2. FairDM's own override module for the resolved environment, if it ships
    one. Only ``development.py`` today.
-3. Settings contributed by addons named in the ``addons=`` argument, then by the installed
-   schema packages, unless ``FAIRDM_DISCOVER_SCHEMAS`` is false.
+3. Settings contributed by addons named in the ``addons=`` argument, then by the
+   installed schema packages, unless ``FAIRDM_DISCOVER_SCHEMAS`` is false.
 4. The portal's own override module for the resolved environment, resolved
    beside its settings module regardless of directory name.
 5. Assignments the portal's settings module makes after ``setup()`` returns —

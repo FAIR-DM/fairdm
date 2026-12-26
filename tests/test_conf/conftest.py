@@ -94,7 +94,7 @@ def production_env(tmp_path):
 
 @pytest.fixture(autouse=True)
 def isolate_from_schema_packages(monkeypatch):
-    """Keep the schema packages installed in the test environment out of every portal a test starts.
+    """Keep the installed schema packages out of every portal a test starts.
 
     A test that exercises discovery overrides this fixture with one of its own.
     """

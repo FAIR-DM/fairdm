@@ -89,8 +89,9 @@ def is_in_contract(module: str, name: str = "") -> bool:
 
     Returns:
         ``True`` when the module is listed and the name is one of its names, or the
-        module lists every name. A submodule named in the contract is a name of its parent:
-        ``from fairdm.api import router`` passes when ``fairdm.api.router`` is listed.
+        module lists every name. A submodule named in the contract is a name of its
+        parent: ``from fairdm.api import router`` passes when ``fairdm.api.router`` is
+        listed.
     """
     if not name:
         return module in ADDON_CONTRACT
@@ -108,7 +109,8 @@ def breaches_in_source(source: str, path: Path) -> list[Breach]:
         path: Where the file is, kept on each breach.
 
     Returns:
-        The breaches, in the order the file imports them. A file that does not parse has none.
+        The breaches, in the order the file imports them. A file that does not parse
+        has none.
     """
     try:
         tree = ast.parse(source)
@@ -119,10 +121,12 @@ def breaches_in_source(source: str, path: Path) -> list[Breach]:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if is_fairdm_module(alias.name) and not is_in_contract(alias.name):
+                if alias.name.partition(".")[0] == "fairdm" and not is_in_contract(
+                    alias.name
+                ):
                     found.append(Breach(alias.name, "", path, node.lineno))
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-            if not is_fairdm_module(node.module):
+            if not node.module.partition(".")[0] == "fairdm":
                 continue
             for alias in node.names:
                 if not is_in_contract(node.module, alias.name):
@@ -164,15 +168,3 @@ def breaches_in_package(package: str) -> list[Breach]:
     for file in files:
         found.extend(breaches_in_source(file.read_text(encoding="utf-8"), file))
     return found
-
-
-def is_fairdm_module(module: str) -> bool:
-    """Say whether a module is ``fairdm`` or one of its submodules.
-
-    Args:
-        module: A dotted module name.
-
-    Returns:
-        ``True`` for ``fairdm`` and every module beneath it.
-    """
-    return module == "fairdm" or module.startswith("fairdm.")
