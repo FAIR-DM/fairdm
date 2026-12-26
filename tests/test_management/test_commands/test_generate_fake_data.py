@@ -8,8 +8,8 @@ from django.core.management.base import CommandError
 from django.test import override_settings
 
 from fairdm.contrib.contributors.models import Contribution, Person
-from fairdm.core.models import Project
-from fairdm.factories import PersonFactory, ProjectFactory
+from fairdm.core.models import Dataset, Project
+from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.management.commands.generate_fake_data import Command
 
 
@@ -68,3 +68,20 @@ class TestEnvironmentGate:
 
         assert not Person.objects.filter(pk=existing.pk).exists()
         assert Person.objects.count() == 1
+
+    def test_clear_removes_a_published_dataset(self):
+        dataset = DatasetFactory(published=True)
+
+        call_command(
+            "generate_fake_data",
+            "--clear",
+            "--projects",
+            "0",
+            "--people",
+            "0",
+            "--organizations",
+            "0",
+            stdout=StringIO(),
+        )
+
+        assert not Dataset.all_objects.filter(pk=dataset.pk).exists()
