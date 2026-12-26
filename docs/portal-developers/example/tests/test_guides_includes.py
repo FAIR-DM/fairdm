@@ -49,10 +49,7 @@ def selected_lines(spec, count):
     for part in spec.split(","):
         bounds = part.strip().split("-", 1)
         low = int(bounds[0]) if bounds[0] else 1
-        if len(bounds) == 1:
-            high = low
-        else:
-            high = int(bounds[1]) if bounds[1] else count
+        high = int(bounds[-1]) if bounds[-1] else count
         picked.extend(range(low - 1, min(high, count)))
     return picked
 
