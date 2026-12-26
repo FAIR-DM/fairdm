@@ -120,7 +120,8 @@ class OrganizationFilter(df.FilterSet):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if self.queryset is not None:
+        sort = (self.data.get("o") or "") if self.data else ""
+        if self.queryset is not None and sort.lstrip("-") == "country":
             self.queryset = self.queryset.annotate(
                 country_name=Case(
                     *[
