@@ -1,57 +1,71 @@
 # Measurements
 
-The measurements screen is a table of the measurements of one measurement type, under a row of tabs that move between the types, such as the XRF results a portal records. A portal registers its own measurement types, so it has one of these screens for each type, and all of them are built the same way. This page describes what they share. It does not describe a single measurement, which is on [The measurement page](measurement.md).
+A measurement is a result: what a method found when it was applied to a sample.
 
-## How to reach it
+An XRF reading, a grain-size curve and a pH value are measurements. A portal keeps each one with the sample it was made on, the dataset that holds it and the people credited for it.
 
-Open **Measurements** in the navigation menu. It holds one entry for each measurement type the portal has registered, named with the type's plural name. A portal that has registered no measurement types has no **Measurements** entry.
+## What a measurement holds
 
-A type's screen is at `/collections/measurements/` followed by the type's name in lowercase, for example `/collections/measurements/xrfmeasurement/`.
+Every measurement, whatever its type, carries the same core:
 
-## Which rows you see
+- a name and, optionally, an image. A measurement with no name is shown by its portal ID.
+- a **Local ID**, the identifier your own lab gives it, which only has to be meaningful inside its dataset
+- the sample it was made on
+- a location, which is optional
+- descriptions, key dates, identifiers and keywords, which [every record has](../editing-a-record/editing-a-record.md)
+- the [people and organizations credited](../contributors/contributors.md) on it
 
-The table lists the measurements held in published datasets, and it lists the same rows for every visitor, signed in or not. Your own unpublished measurements are not mixed in. You find those on the page of the dataset that holds them. The reasoning is in [Record access](../explanation/record-access.md).
+A measurement also has a **Portal ID**, which the portal gives it and never changes. The portal ID is what its permanent link is built from.
 
-## The toolbar
+## Measurement types
 
-The toolbar sits above the table.
+A portal defines the kinds of measurement its community makes. Each is a **measurement type**, and each adds the fields that describe its result, such as a value, its uncertainty and its unit, or a detection limit. A type's own fields appear in the **Result** area of the page and on the edit form, after the fields every measurement has.
 
-- A row of tabs above the table, one for each measurement type the portal has registered, each with its number of published records, most first. The tab of the type you are on is marked. Choosing a tab opens that type's table without reloading the page. A type with no published records has a tab too, with a count of 0.
-- A search box narrows the rows by the measurement's name, local ID and UUID, and by the other fields the type's registration lists for search.
-- A filter for the measurement's dataset. It offers only published datasets.
-- A filter for the sample the measurement was made on. It offers only samples in published datasets.
-- An **Export** menu, where the portal allows it.
-- A **Filters** button opens the filter panel beside the table. It shows how many filters are applied.
+You cannot add a measurement that has no type. When the portal describes a type, its badge on a measurement's page is a button headed "About" followed by the type's name, which opens a dialog with the type's description, keywords, the authority whose schema it follows and the protocol it cites. The people who build the portal [write those descriptions](../../portal-developers/guides/measurement-types.md).
 
-### The filter panel
+## Its sample and its dataset
 
-The panel holds the filters that are not in the toolbar. Every measurement type has:
+A measurement is always made on one sample, and it stays on that sample. The edit form has no sample field, and neither has the dataset field, so a measurement never moves.
 
-- **Measurement Type**, headed **Any type** when nothing is chosen.
-- **Description contains**, which searches the text of the measurement's descriptions.
-- **Date after** and **Date before**, which take a year (`2024`), a year and month (`2024-06`) or a full date (`2024-06-01`).
+A measurement and its sample can sit in different datasets. That happens when one group measures specimens that another group collected. Each dataset then [decides on its own](../datasets/access.md) who may open what it holds. A measurement in a public dataset can sit on a sample in a private one, and you see the sample only if you may open its dataset. The page says so when it applies, as in "The sample this was measured on belongs to a dataset that hasn't been published yet."
 
-A type adds one filter for each field its registration lists. A date field takes a range, a field with fixed choices takes a menu, a number field takes a range and a text field takes a text box.
+The measurement's page lists the other measurements made on the same sample. The sample's own page lists all of them.
 
-## The table
+## Finding measurements
 
-Each row is one measurement. The columns, from the left, are:
+Measurements in published datasets are listed under **Measurements** in the navigation menu, one table for each measurement type. The list shows the same rows to everyone, signed in or not. Your own unpublished measurements are found on the page of the dataset that holds them. [Searching, filtering and sorting](../lists-and-search.md) work the same on every table.
 
-- A dataset icon with no heading, which stays in view while the table scrolls sideways. It links to the measurement's dataset. When the dataset is private the icon stays and the link is left out, because a published dataset can still be private.
-- **Name**, which links to the measurement's page and also stays in view.
-- **Sample**, which links to the sample the measurement was made on. When the sample's dataset is not published the cell reads "Unpublished" and has no link.
-- The type's own fields, in the order its registration lists them.
-- **Latitude** and **Longitude**, in decimal degrees with five decimal places. They give the measurement's own location, or its sample's when the measurement has none and you may open the sample. Both are empty otherwise.
+## Adding measurements
 
-Choose a column heading to sort by it. The table shows up to 100 rows a page, with a pager beneath it.
+The portal has no form that adds one measurement at a time. Measurements arrive in a file.
 
-### When there are no rows
+You [import a file](../datasets/importing-records.md) from the dataset's measurements, and each row names the sample it was made on.
 
-The table reads "No published" followed by the type's plural name and "yet", for example "No published XRF measurements yet".
+Programs can add measurements too, through [the API](../api/changing-records.md).
 
-## What you can do here
+## Editing a measurement
 
-- Open a measurement by choosing its name. See [The measurement page](measurement.md).
-- Open the sample a measurement was made on. See [The sample page](../samples/sample.md).
-- Switch to another measurement screen with the row of tabs above the table. For samples, open **Samples** in the navigation menu. See [Samples](../samples/samples.md).
-- Narrow the rows with the search box and the filters.
+You edit a measurement from the panel that shows the part you want to change. Each opens a screen of its own:
+
+| Part | Where you start | What it changes |
+|---|---|---|
+| Name, image, **Local ID**, location and the type's own fields | **Edit** in the header, or **Edit** on the type's panel or on the location panel | [Edit details](edit-details.md) |
+| Notes, and the descriptions behind **How it was measured** | **Edit** on **Notes** | [Descriptions](../editing-a-record/descriptions.md) |
+| Keywords | **Edit** beside the keywords, or **Add keywords** | [Keywords](../editing-a-record/keywords.md) |
+| Setup and tear-down dates | **Edit** on **How it was measured** | [Key dates](../editing-a-record/key-dates.md) |
+| DOI | **Edit** beside **Identifiers** | [Identifiers](../editing-a-record/identifiers.md) |
+| Who is credited | **Manage** on **People** | [Contributors](../contributors/contributors.md) |
+
+You see an **Edit** control only when you may use its screen. You need the **Can edit** level on the measurement, or on the dataset or project above it. A field that is refused shows what is wrong beside it, and nothing is saved.
+
+## Locations
+
+A measurement's location is where it was made, as a latitude and a longitude in decimal degrees on the WGS 84 datum. Two optional extras go with it. The **elevation** is in metres above mean sea level, where a negative number is below it. The **uncertainty** is in metres, the distance within which the true place lies. Both need a location.
+
+Most measurements are made where their sample was taken, so asking for the same coordinates twice would be repetition. A measurement with no location of its own is shown at its sample's location, under the heading **Where the sample was taken**. One with a location of its own shows it under **Where it was measured**.
+
+The borrowed location is shown only to a viewer who may open the sample. Anyone else sees no location for the measurement, [because](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) a public measurement would otherwise give away where an unpublished sample was taken. The same rule decides the **Latitude** and **Longitude** in the table and how a dataset's map coverage counts the measurement.
+
+## Deleting a measurement
+
+A measurement is [deleted like any other record](../editing-a-record/editing-a-record.md#deleting-a-record), and its sample stays untouched. Nothing in the portal stops the deletion.

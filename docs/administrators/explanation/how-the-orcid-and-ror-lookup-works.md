@@ -1,6 +1,6 @@
 # How the ORCID and ROR lookup works
 
-This page explains how a portal looks a person up in ORCID or an organization up in ROR when a manager adds a contributor to a record, what the portal needs for that, and what happens when a registry cannot be reached. It does not explain how a manager uses the lookup, which is in the user guide under [How to add a person or organization](../../users/contributors/add-a-person-or-organization.md), or how a stored profile is synced afterwards, which is in [How to fix an ORCID or ROR sync that does not update](../how-to/fix-an-orcid-or-ror-sync-that-does-not-update.md).
+This page explains how a portal looks a person up in ORCID or an organization up in ROR when a manager adds a contributor to a record, what the portal needs for that, and what happens when a registry cannot be reached. It does not explain how a manager uses the lookup, which is in the user guide under [How to add a person or organization](../../users/contributors/contributors.md), or how a stored profile is synced afterwards, which is in [How to fix an ORCID or ROR sync that does not update](../how-to/fix-an-orcid-or-ror-sync-that-does-not-update.md).
 
 ## The portal's server asks, not the visitor's browser
 
@@ -45,7 +45,7 @@ If managers report that the lookup is always unavailable, check from the portal'
 
 Adding a match makes a profile from the registry's record as the portal fetched it, or as it fetched it within the last five minutes.
 
-- A person made this way has the name and the ORCID iD, is active, and has no email address, an unusable password and no account. That is a ghost. Anyone who later signs in with that ORCID iD claims the profile. See [Profile claims](../../users/explanation/profile-claims.md).
+- A person made this way has the name and the ORCID iD, is active, and has no email address, an unusable password and no account. That is a ghost. Anyone who later signs in with that ORCID iD claims the profile. See [Profile claims](../../users/account/profiles.md).
 - An organization made this way has what ROR's record gives: its name, its other names and acronyms (so a search by any of them finds it), its city and country, its links, its ROR ID and the record itself, including the internet domains ROR lists for it.
 - A person entered by hand is made the same way, without the identifier. The page does not ask for an address, so such a person cannot be reached by email until they claim the profile.
 

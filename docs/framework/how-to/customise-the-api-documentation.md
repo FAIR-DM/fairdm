@@ -2,7 +2,7 @@
 
 The API documentation at `/api/v1/docs/` is generated from the routes the portal runs, so it can say what the portal's API is for and who stands behind each type. A portal sets that text itself.
 
-You change the documentation's title, introduction and version, and the words that describe each sample or measurement type. It builds on [The REST API](../guides/the-rest-api.md#the-documentation), which explains how the schema is generated and how `under_heading` groups a viewset. A type's description comes from its registration, as [Registering a type](../../portal-developers/guides/registering-a-type.md) shows, and [people who read the API documentation](../../users/api/api-docs.md) see the result on one screen.
+You change the documentation's title, introduction and version, and the words that describe each sample or measurement type. It builds on [The REST API](../guides/the-rest-api.md#the-documentation), which explains how the schema is generated and how `under_heading` groups a viewset. A type's description comes from its registration, as [Registering a type](../../portal-developers/guides/registering-a-type.md) shows, and [people who read the API documentation](../../users/api/api-documentation.md) see the result on one screen.
 
 ## Change the title and introduction
 

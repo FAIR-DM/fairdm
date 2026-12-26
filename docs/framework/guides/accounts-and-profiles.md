@@ -2,7 +2,7 @@
 
 A person's account and their profile are one record, and FairDM moves it between four states with services you can call and hook into. Onboarding, ORCID, claiming, review and the agreement check are each a place where that record changes hands, so each is a place to extend it.
 
-A person can be named on a record long before they have an account, as a [ghost](contributors-and-credit.md#ghost-people) made by crediting or an import. This guide shows how that profile becomes theirs, and builds on the loans addon of the [plugins guide](plugins.md), whose borrowers are people. [Profile claims](../../users/explanation/profile-claims.md) tells the same story from the person's side.
+A person can be named on a record long before they have an account, as a [ghost](contributors-and-credit.md#ghost-people) made by crediting or an import. This guide shows how that profile becomes theirs, and builds on the loans addon of the [plugins guide](plugins.md), whose borrowers are people. [Profiles](../../users/account/profiles.md) tells the same story from the person's side.
 
 ```pycon
 >>> from fairdm.contrib.contributors.models import Person

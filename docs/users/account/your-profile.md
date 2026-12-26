@@ -1,8 +1,10 @@
 # Your profile
 
-A profile is the public page of one person. It is what opens when someone selects your name on a record, in a list or on the team page. This page describes the profile screen as you see it on your own profile. Everyone else sees the same screen without the parts that are for you alone, which are marked below.
+A profile is the public page of one person, the page their name on a record leads to.
 
-You reach your profile by finding your card on the [People](../community/people.md) screen and selecting your name, or by selecting your name wherever you are credited on a record. The address is `contributor/` followed by your portal ID. Your portal ID alone, after the portal's address, also opens it: `/` followed by the portal ID is your permalink. Anyone can open a profile, signed in or not. The heading is the person's name. The portal has no menu entry that goes straight to your own profile.
+It is what opens when someone selects your name on a record, in a list or on the team page. This page describes the profile as you see it on your own. Everyone else sees the same screen without the parts that are for you alone, which are marked below.
+
+You reach your profile by finding your card on the [people list](../community/people-list.md) screen and selecting your name, or by selecting your name wherever you are credited on a record. The address is `contributor/` followed by your portal ID. Your portal ID alone, after the portal's address, also opens it: `/` followed by the portal ID is your permalink. Anyone can open a profile, signed in or not. The heading is the person's name. The portal has no menu entry that goes straight to your own profile.
 
 A strip of page links near the top has **Overview**, **Projects** and **Datasets**. This page describes **Overview**. **Projects** and **Datasets** list the public projects and datasets the person is credited on. On your own profile they are headed **My Projects** and **My Datasets**. A sentence under each title says whose records they are, and on your own profile it speaks to you.
 
@@ -25,7 +27,7 @@ The header shows:
 - the organization the person is primarily affiliated with, the place of that organization and the languages the person works in, each shown only when set
 - a **Share** menu, which shares the person's permalink
 - a **Metadata** button, which opens the profile's metadata in other formats, among them JSON
-- an **Edit profile** button, which only the person themselves sees, and a Community Manager for a profile nobody can sign in to. See [Edit profile](edit-profile.md).
+- an [**Edit profile**](edit-profile.md) button, which only the person themselves sees, and a Community Manager for a profile nobody can sign in to.
 - a disabled **Contact** button, which everyone but the person sees
 
 ## The figures
@@ -62,6 +64,7 @@ Everything counted or listed on a profile is limited to what the viewer may open
 
 ## What you can do here
 
-- Change your photo, name, biography, links and languages. See [How to edit your profile](edit-your-profile.md).
-- Take over a profile that was made for you. See [How to claim your profile with ORCID](claim-your-profile-with-orcid.md).
-- Find out why a profile will not claim. See [How to fix a profile that will not claim](fix-a-profile-that-will-not-claim.md).
+- [Change your photo](profiles.md#editing-your-profile), name, biography, links and languages.
+- [Take over a profile that was made for you](profiles.md#claiming-a-profile).
+- [Find out why a profile will not claim](fix-a-profile-that-will-not-claim.md).
+- [Finish setting up your profile](profiles.md#setting-up-your-profile).

@@ -2,7 +2,7 @@
 
 What a person may do with a project, dataset, sample or measurement is decided by one number stored on their credit for it, and by the portal role they hold. Every page, list and template asks the same question of the same code, so the answers cannot disagree.
 
-This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where the sample's team sees the loans and the people who may edit the sample decide them. It explains how a level becomes a permission, what a portal role adds, how a page asks and which records a person may see at all. The people who use a portal meet the same rules as [record access](../../users/explanation/record-access.md).
+This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where the sample's team sees the loans and the people who may edit the sample decide them. It explains how a level becomes a permission, what a portal role adds, how a page asks and which records a person may see at all. The people who use a portal meet the same rules as [record access](../../users/datasets/access.md).
 
 ## A level on a credit
 

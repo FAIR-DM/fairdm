@@ -17,7 +17,7 @@ The portal answers a person who may not open a private dataset exactly as it wou
 1. Open the administration interface and choose **Datasets** under **Dataset**. See [Reaching the administration interface](../reference/portal-roles.md#reaching-the-administration-interface). Search by name, portal ID or project name, and open the dataset.
 2. Read **Visibility**. If it is **Public**, the dataset's own page is open to everyone. Check the portal ID in the address the person used against the **UUID** on the dataset's page, because the address may belong to another dataset or to one that was deleted.
 3. If it is **Private**, open the dataset in the portal and choose its **Contributors** tab. Look for the person under **People**.
-4. If the person is not listed, look at the card headed "Access from the" project. It lists people who hold a level only through the project. If they are not there either, the person holds no level on the dataset. Add them with [How to let a colleague into a private record](../../users/contributors/let-a-colleague-into-a-private-record.md), or make the dataset public with [How to make a dataset public](../../users/datasets/make-a-dataset-public.md).
+4. If the person is not listed, look at the card headed "Access from the" project. It lists people who hold a level only through the project. If they are not there either, the person holds no level on the dataset. Add them with [How to let a colleague into a private record](../../users/datasets/access.md), or make the dataset public with [How to make a dataset public](../../users/datasets/publication.md).
 5. If the person is listed with **No access**, they are credited with no level. Choose **Edit** beside them, choose a level, and save.
 6. If the person is listed with a level, open **Community**, then **Users**, search for their email address and read the **Account state**. An **Inactive** account has been deactivated and holds nothing until it is active again. A level set for a person with no account takes effect when they have one.
 
@@ -29,7 +29,7 @@ A dataset's page and the data beneath it are released by two separate flags. Vis
 2. Read **Published** in the first section. If it is not ticked, the data is hidden from everyone who holds no level.
 3. Tick **Published** only when the data is ready to be seen, and choose **Save**.
 
-See [Publication and DOIs](../../users/explanation/publication-and-dois.md).
+See [Publication and DOIs](../../users/datasets/publication.md).
 
 ## The dataset is missing from the portal's list of datasets
 
@@ -46,4 +46,4 @@ A level travels down from a project to its datasets, never up. A person listed o
 
 A superuser sees an **impersonate user** column on the **Users** list. It signs you in as the person, so you see exactly what they see. Sign out of their account when you finish.
 
-For the order in which the portal asks its questions, and what each refusal means, see [Record access](../../users/explanation/record-access.md).
+For the order in which the portal asks its questions, and what each refusal means, see [Record access](../../users/datasets/access.md).

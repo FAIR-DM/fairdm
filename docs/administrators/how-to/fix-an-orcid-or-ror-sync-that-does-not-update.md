@@ -20,7 +20,7 @@ Steps 1 to 3 need only the administration interface. Steps 4 and 5 need someone 
    - A person's identifiers are in the identifiers section of their change form. The ORCID value must be the iD alone, such as `0000-0002-1825-0097`. A value that is a web address makes the sync ask ORCID for a record that does not exist, and it gives up.
    - An organization's ROR value may be the bare ID (`04aj4c181`) or its address (`https://ror.org/04aj4c181`).
 
-   The organization form has no identifiers section. An organization without a ROR identifier is skipped by **Sync from ROR**. Add the organization again from the **Contributors** tab of a record, choosing it from the ROR search, so that the identifier is stored. See [How to add a person or organization](../../users/contributors/add-a-person-or-organization.md).
+   The organization form has no identifiers section. An organization without a ROR identifier is skipped by **Sync from ROR**. Add the organization again from the **Contributors** tab of a record, choosing it from the ROR search, so that the identifier is stored. See [How to add a person or organization](../../users/contributors/contributors.md).
 
 3. For an organization, tick it in the list, choose **Sync from ROR** in the **Action** menu and select **Go**. The message "Triggered ROR sync for 1 organization(s)" means the sync was queued, not that it finished. If the message says no organizations with ROR identifiers were found, return to step 2. People have no such action. Saving a new identifier, or correcting the value of one, queues their sync.
 

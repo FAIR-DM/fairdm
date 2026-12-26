@@ -26,7 +26,7 @@ The page is headed **Portal Administration**. It has a group headed **SEDIMENT C
 5. In **Name**, type `Core C-14 survey`. In **Project**, choose **Lake Sediment Study**.
 6. Set **Visibility** to **Public** and tick **Published**. Select **Save**.
 
-The list of datasets opens and shows **Core C-14 survey**. Anyone may see a sample or measurement only when its dataset is public and published and its project is public, which is [how a portal decides who sees a record](../../users/explanation/record-access.md).
+The list of datasets opens and shows **Core C-14 survey**. Anyone may see a sample or measurement only when its dataset is public and published and its project is public, which is [how a portal decides who sees a record](../../users/datasets/access.md).
 
 ## Add the sample
 

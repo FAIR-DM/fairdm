@@ -1,31 +1,33 @@
-# How to create a dataset
+# Create a Dataset
 
-A dataset holds a body of data together with the metadata that describes it: who made it, what it covers and how others may reuse it. Create it early, before the data exists, so that the work and the people behind it can be found.
+The Create a Dataset screen starts a dataset with the four facts every dataset needs: its name, its project, its licence and who may see it.
 
-## Before you start
+Everything else is filled in afterwards on the dataset's own screens. Open it with **Add dataset** on [a project's page](../projects/project-page.md), or with the **New dataset** tile on **Home**. The screen is at `/datasets/create/`. A visitor who isn't signed in is sent to sign in first.
 
-- You need to be [signed in](../account/sign-in.md).
-- To place the dataset in a project, you need the **Can edit** level on that project. If you have none yet, [create a project](../projects/create-a-project.md) first.
+## The form
 
-## Steps
+The form has these fields, in this order:
 
-1. On a project's page, select **Add dataset**. The [Create a Dataset](create-dataset.md) screen opens.
-2. In **Name**, type a descriptive name that says what the dataset holds. Others find the dataset by this name.
-3. In **Project**, choose the project the dataset belongs to. Leave it empty if the dataset belongs to none. You can attach it later on [Edit details](edit-details.md).
-4. In **License**, keep the portal's default or choose another licence.
-5. In **Visibility**, choose **Private** or **Public**. Public is already selected. Choose **Private** if only your team should open the dataset's page at first.
-6. Select **Save & continue**.
+- **Name** is required, up to 300 characters. The help text reads "Give your dataset a descriptive name that reflects its purpose and content. This will help others discover and understand your data."
+- **Project** is optional. The list offers the projects you hold at least the **Can edit** level on, and you type to search it. The help text reads "Select the research project this dataset belongs to. Datasets can be organized under projects for better management."
+- **Licence** is required. The portal's default licence is chosen when the screen opens, which is CC BY 4.0 unless the portal names another. The help text explains that CC BY 4.0 allows sharing and adaptation with attribution.
+- **Visibility** has two options, **Private** and **Public**. **Public** is selected when the screen opens. The help text reads "Whether this dataset's metadata may be read by anyone using the portal. The data held beneath the dataset is governed separately."
 
-## The result
+Visibility governs the dataset's page and its metadata. It doesn't release the samples and measurements the dataset holds, which stay hidden until the dataset is published. A dataset created in any other way than this form starts private, because the form and the dataset [decide their defaults separately](../../adr/0009-a-form-default-and-a-model-default-may-differ.md).
 
-You land on the new dataset's page, and a message says "Dataset successfully created." The dataset lists you on its [Contributors](../contributors/contributors-tab.md) tab with the **Can manage** level and the roles Creator, Project Member and Contact Person.
+## The buttons
 
-Visibility covers the dataset's page and metadata only. The dataset holds no data yet, and a dataset's samples and measurements stay hidden from visitors until the dataset is published. See [Publication and DOIs](../explanation/publication-and-dois.md).
+The form ends with **Save & continue** and **Save & continue editing**. Both create the dataset and open its page, where a message says "Dataset successfully created." When a field is wrong, the form stays open with the error beside the field and nothing is created.
 
-To finish the dataset:
+## What is recorded for you
 
-1. Add an abstract and the methods on [Descriptions](../editing-a-record/descriptions.md).
-2. Add the collection period on [Key dates](../editing-a-record/key-dates.md).
-3. Credit the people who made it on [Contributors](../contributors/contributors-tab.md).
+The dataset lists you as a contributor with the **Can manage** level and the roles Creator, Project Member and Contact Person. A superuser can't be credited on a record, so nothing is recorded for one.
 
-The **Ready to publish?** card on the dataset page lists what is still missing. [How to write metadata others can reuse](write-metadata-others-can-reuse.md) says what to put in each field.
+## What isn't on this screen
+
+The cover image and the data publication are on [Edit details](edit-details.md). The descriptions, keywords, dates and identifiers each have a screen reached from the panel of [the dataset page](dataset-page.md) that shows them.
+
+## What you can do here
+
+- [Create the dataset](datasets.md#create-a-dataset) by filling the fields and selecting **Save & continue**.
+- [Fill in the rest from the new dataset's page](datasets.md#write-reusable-metadata).

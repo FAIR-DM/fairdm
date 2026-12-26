@@ -1,28 +1,30 @@
-# How to create a project
+# Create a project
 
-A project groups the datasets that come from one body of research and gives them a shared name, team and set of dates. Create it early, before the data exists, so that your colleagues and other researchers can find the work.
+The Create a project screen starts a project with the three facts every project needs: its name, its status and who may see it.
 
-## Before you start
+Everything else is filled in afterwards on the project's own screens. Open it with **Add** on [the projects list](projects-list.md), or with the **New project** tile on **Home**. The screen is at `/projects/create/`. A visitor who isn't signed in is sent to sign in first.
 
-You need to be [signed in](../account/sign-in.md).
+## The form
 
-## Steps
+The form has three fields, and all three are required.
 
-1. Open [Projects](projects.md) and select **Add**. The [Create a project](create-project.md) screen opens.
-2. In **Project name**, type the project's full name. Others find the project by this name, so avoid an internal abbreviation.
-3. In **Status**, choose the stage the project is at.
-4. In **Visibility**, choose **Private** or **Public**. Public is already selected. Choose **Private** if the project should not be seen yet. You can change it later on [Edit details](edit-details.md).
-5. Select **Save & continue**.
+- **Project name** is the project's name, up to 255 characters. The help text reads "A clear, descriptive name for your project."
+- **Status** is the stage the project is at, with the help text "Current phase of the project lifecycle." The choices are Concept, Planning, In progress, Complete and Searching for collaborators. The list opens on Concept.
+- **Visibility** has two options, **Private** and **Public**, with the help text "Who can view this project?" **Public** is selected when the screen opens.
 
-## The result
+## The buttons
 
-You land on the new project's page, and a message says "Project successfully created." The project lists you on its [Contributors](../contributors/contributors-tab.md) tab with the **Can manage** level and the roles Creator, Project Member and Contact Person.
+The form ends with **Save & continue** and **Save & continue editing**. Both create the project and open its page, where a message says "Project successfully created." When a field is wrong, the form stays open with the error beside the field and nothing is created.
 
-The project is still bare. To finish it:
+## What is recorded for you
 
-1. Add an abstract on [Descriptions](../editing-a-record/descriptions.md).
-2. Add the project's start and end on [Key dates](../editing-a-record/key-dates.md).
-3. Add the project's image and owner organization on [Edit details](edit-details.md).
-4. Add its first dataset with [How to create a dataset](../datasets/create-a-dataset.md).
+The project lists you as a contributor with the **Can manage** level and the roles Creator, Project Member and Contact Person. A superuser can't be credited on a record, so nothing is recorded for one. The new project has no owner organization yet.
 
-The **Metadata readiness** card on the project page lists what is still missing.
+## What isn't on this screen
+
+The cover image and the owner organization are on [Edit details](edit-details.md). The descriptions, keywords, dates and identifiers each have a screen reached from the panel of [the project page](project-page.md) that shows them.
+
+## What you can do here
+
+- [Create the project](projects.md#create-a-project) by filling the fields and selecting **Save & continue**.
+- [Fill in the rest from the new project's page](projects.md#edit-a-project).

@@ -285,7 +285,9 @@ project in `example/`.
 | Framework contributor | `framework/` | Works on FairDM itself or extends it with plugins and addons | type |
 
 The portal user's guide follows the sections a portal shows in its navigation: projects,
-datasets, samples, measurements and the account pages. `CONTEXT.md` defines the portal developer
+datasets, samples, measurements, literature, the community pages and the API, with the account
+pages from the user menu. It opens with a numbered tutorial, and each section holds a guide and
+one screen page for each of its screens, as [`writing-style.md`](writing-style.md) describes. `CONTEXT.md` defines the portal developer
 and the framework contributor, and the line between them.
 
 **The portal developers' section is the model for the others.** Its running example is a portal

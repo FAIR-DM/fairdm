@@ -3,8 +3,8 @@
 These rules say how the documentation is written, sentence by sentence. Where pages live and what
 each type of page holds is in [Documentation standards](documentation.md). The rules under
 **Every page** apply to all the documentation. The sections after it add rules for the About
-pages and for the documentation of the people who write code with FairDM, in
-`portal-developers/` and `framework/`.
+pages, for the documentation of the people who use a portal, in `users/`, and for the
+documentation of the people who write code with FairDM, in `portal-developers/` and `framework/`.
 
 ## Every page
 
@@ -107,6 +107,29 @@ plainly.
   checked against the source itself.
 - When naming initiatives, services or repositories, say that they are examples. The pages make
   a point. They don't try to list everything.
+
+## User documentation
+
+The documentation for the people who use a portal, in `docs/users/`, is read with the portal open
+in another window. The reader looks for the screen they are on, then for the task they want to do.
+
+- **One folder for each part of the navigation.** Projects, Datasets, Samples, Measurements,
+  Literature, Community and the API each get a folder, named as the menu names it. The account
+  pages, reached from the user menu, sit in `account/`. Pages that belong to every screen, such as
+  lists and search, sit at the top of `users/`.
+- **A folder holds a guide, its screen pages, and how-to guides only where they are needed.** The
+  guide carries the subject's name, such as "Datasets", and teaches every task in it, with its
+  reasons. Each screen page is the reference for one screen.
+- **Screen pages are titled with the screen's own heading**, as the portal shows it. A list's page
+  is "The datasets list" and a record's page "The dataset page", so the guide keeps the plain name.
+- **Steps inside a guide are numbered**, one action to a step, and name each button, tab and field
+  in bold, in the portal's own words: "Select **Add contributor**".
+- **Quote the portal's words exactly.** A label, heading or message on a page is copied from the
+  English text in the code, so a reader can match it on screen.
+- **Say who sees an action when not everyone does**, in one sentence beside it: "Only the
+  dataset's managers see **Delete**".
+- **Code appears only on the API pages.** Those blocks are short scripts written inline, each with
+  its imports, and every address, field and status code in them is checked against the code.
 
 ## Developer documentation
 

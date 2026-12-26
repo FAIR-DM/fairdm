@@ -31,7 +31,7 @@ API token
 
 Claimed
     The {term}`account state` of a person who has taken over their profile and can sign in. See
-    [how a profile is claimed](../users/explanation/profile-claims.md).
+    [how a profile is claimed](../users/account/profiles.md).
 
 Community Manager
     A {term}`portal role`. It lets the holder view and change people, organizations,
@@ -45,7 +45,7 @@ Contribution level
     What a person may do on one record: Can view, Can edit or Can manage. Each level includes the
     ones before it. A person holds a level through their {term}`contribution` to the record or to
     the record above it. See
-    [how access to a record is decided](../users/explanation/record-access.md).
+    [how access to a record is decided](../users/datasets/access.md).
 
 Contributor
     A {term}`person` or an {term}`organization` that can be credited on a record.

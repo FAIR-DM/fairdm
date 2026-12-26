@@ -2,7 +2,7 @@
 
 People and organizations are records like any other, and a credit is the one row that ties one of them to a project, dataset, sample or measurement. Every change to a credit goes through a single class, `Crediting`, which refuses any change that would leave a record with nobody who can manage it.
 
-A credit does two jobs. It names who did the work, with the roles they held, and it says what each person may do on the record. Code that wrote credit rows itself would have to repeat the rules that tie those two together, so FairDM keeps them in one place. This guide builds on the [records guide](records.md) and adds to the loans addon from the [plugins guide](plugins.md): when a loan is approved, the person who approved it is credited on the sample. How a researcher sees credit on their own profile is in [Contributor credit](../../users/explanation/contributor-credit.md).
+A credit does two jobs. It names who did the work, with the roles they held, and it says what each person may do on the record. Code that wrote credit rows itself would have to repeat the rules that tie those two together, so FairDM keeps them in one place. This guide builds on the [records guide](records.md) and adds to the loans addon from the [plugins guide](plugins.md): when a loan is approved, the person who approved it is credited on the sample. How a researcher sees credit on their own profile is in [Contributors](../../users/contributors/contributors.md).
 
 ```{literalinclude} ../example/loans/credits.py
 :language: python

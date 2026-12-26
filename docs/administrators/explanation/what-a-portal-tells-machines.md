@@ -26,7 +26,7 @@ Only what a visitor who has not signed in may open is exposed. The sitemap is bu
 - a private dataset,
 - the samples and measurements of a dataset that is not yet published.
 
-A dataset is listed once it is public and no private project hides it. Its samples and measurements are listed once the dataset is also published. These are the rules that decide who may open a page, so a record that is missing from the sitemap is a record a stranger can't open either. See [Record access](../../users/explanation/record-access.md).
+A dataset is listed once it is public and no private project hides it. Its samples and measurements are listed once the dataset is also published. These are the rules that decide who may open a page, so a record that is missing from the sitemap is a record a stranger can't open either. See [Record access](../../users/datasets/access.md).
 
 The formats and the description in the head follow the same rule, because they are part of the page. A stranger who asks for a private record's format gets what the page gives them, which is not the record. No format carries an email address.
 

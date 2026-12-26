@@ -1,55 +1,100 @@
 # Samples
 
-The samples screen is a table of the samples of one sample type, under a row of tabs that move between the types, such as the rock samples a portal records. A portal registers its own sample types, so it has one of these screens for each type, and all of them are built the same way. This page describes what they share. It does not describe a single sample, which is on [The sample page](sample.md).
+A sample is the thing a research team looked at, with the facts that let someone else find it, trust it and measure it again.
 
-## How to reach it
+A rock, a sediment core, a water bottle and a tissue slice are all samples. A portal keeps them in one place, beside the measurements made on them and the dataset that holds both.
 
-Open **Samples** in the navigation menu. It holds one entry for each sample type the portal has registered, named with the type's plural name. A portal that has registered no sample types has no **Samples** entry.
+## What a sample holds
 
-A type's screen is at `/collections/samples/` followed by the type's name in lowercase, for example `/collections/samples/rocksample/`.
+Every sample, whatever its type, carries the same core:
 
-## Which rows you see
+- a name and, optionally, an image
+- a **Local ID**, the identifier your own lab gives it, which only has to be meaningful inside its dataset
+- a custody status: **Available**, **In Use**, **Stored**, **Destroyed** or **Unknown**
+- a location
+- descriptions, key dates, identifiers and keywords, which [every record has](../editing-a-record/editing-a-record.md)
+- the [people and organizations credited](../contributors/contributors.md) on it
+- links to other samples
 
-The table lists the samples held in published datasets, and it lists the same rows for every visitor, signed in or not. Your own unpublished samples are not mixed in. You find those on the page of the dataset that holds them. The reasoning is in [Record access](../explanation/record-access.md).
+Each sample also has a **Portal ID**, which the portal gives it and never changes. It is not a name and it is not a DOI or an IGSN. The portal ID is what the sample's permanent link is built from.
 
-## The toolbar
+A sample belongs to one dataset for as long as it exists. The [dataset decides who may open the sample](../datasets/access.md), so a sample in a private dataset is private too.
 
-The toolbar sits above the table.
+## Sample types
 
-- A row of tabs above the table, one for each sample type the portal has registered, each with its number of published records, most first. The tab of the type you are on is marked. Choosing a tab opens that type's table without reloading the page. A type with no published records has a tab too, with a count of 0.
-- A search box narrows the rows by the sample's name, local ID and UUID, and by the other fields the type's registration lists for search.
-- A status filter narrows the rows to one custody status. A type whose filters leave it out does not show it.
-- A filter for the sample's dataset. It offers only published datasets.
-- An **Export** menu, where the portal allows it.
-- A **Filters** button opens the filter panel beside the table. It shows how many filters are applied.
+A portal defines the kinds of sample its research community collects. A geochemistry portal may have rock samples and mineral separates, and a limnology portal may have water samples and sediment cores. Each is a **sample type**, and each adds the fields its community needs, such as a grain size, a depth or a collection method. A type's own fields appear on its samples' pages and on their edit form, after the fields every sample has.
 
-### The filter panel
+You cannot add a sample that has no type. The portal always asks which type you are adding.
 
-The panel holds the filters that are not in the toolbar. Every sample type has:
+When the portal describes a type, its badge on a sample's page is a button headed "About" followed by the type's name. It opens a dialog with the type's description, its keywords, the authority whose schema it follows and the protocol it cites. People who build the portal [write those descriptions](../../portal-developers/guides/sample-types.md).
 
-- **Description contains**, which searches the text of the sample's descriptions.
-- **Date after** and **Date before**, which take a year (`2024`), a year and month (`2024-06`) or a full date (`2024-06-01`).
-- A filter for the sample type.
+## Finding samples
 
-A type adds one filter for each field its registration lists. A date field takes a range, a field with fixed choices takes a menu, a number field takes a range and a text field takes a text box.
+Samples in published datasets are listed under **Samples** in the navigation menu, one table for each sample type. The list shows the same rows to everyone, signed in or not. Your own unpublished samples are not mixed in, so you open those from the dataset that holds them. [Searching, filtering and sorting](../lists-and-search.md) work the same on every table.
 
-## The table
+## Adding samples
 
-Each row is one sample. The columns, from the left, are:
+The portal has no form that adds one sample at a time. Samples arrive in a file, which suits the usual case of a field campaign or a lab run that produces many at once.
 
-- A dataset icon with no heading, which stays in view while the table scrolls sideways. It links to the sample's dataset. When the dataset is private the icon stays and the link is left out, because a published dataset can still be private.
-- **Name**, which links to the sample's page and also stays in view.
-- The type's own fields, in the order its registration lists them.
-- **Latitude** and **Longitude**, in decimal degrees with five decimal places. Both are empty for a sample with no location.
+You [import a file](../datasets/importing-records.md) from the dataset's samples, and the portal shows what each row would do before it writes anything. A finished import can be undone for as long as nobody has touched its records.
 
-Choose a column heading to sort by it. The table shows up to 100 rows a page, with a pager beneath it.
+Programs can add samples too, through [the API](../api/changing-records.md).
 
-### When there are no rows
+## Editing a sample
 
-The table reads "No published" followed by the type's plural name and "yet", for example "No published rock samples yet".
+You edit a sample from the panel that shows the part you want to change, on its page. Each of these opens a screen of its own:
 
-## What you can do here
+| Part | Where you start | What it changes |
+|---|---|---|
+| Name, image, **Local ID**, status, location and the type's own fields | **Edit** in the header, or **Edit** on the type's panel or on **Location** | [Edit details](edit-details.md) |
+| Notes, and the descriptions behind the **History** panel | **Edit** on **Notes** | [Descriptions](../editing-a-record/descriptions.md) |
+| Keywords | **Edit** beside the keywords, or **Add keywords** | [Keywords](../editing-a-record/keywords.md) |
+| Dates of collection, preparation, storage and the rest | **Edit** on **History** | [Key dates](../editing-a-record/key-dates.md) |
+| IGSN, DOI | **Edit** beside **Identifiers** | [Identifiers](../editing-a-record/identifiers.md) |
+| Who is credited | **Manage** on **People** | [Contributors](../contributors/contributors.md) |
 
-- Open a sample by choosing its name. See [The sample page](sample.md).
-- Switch to another sample screen with the row of tabs above the table. For measurements, open **Measurements** in the navigation menu. See [Measurements](../measurements/measurements.md).
-- Narrow the rows with the search box and the filters.
+You see an **Edit** control only when you may use its screen. You need the [**Can edit** level](../datasets/access.md#access-levels) on the sample, or on the dataset or project above it.
+
+The sample's own screen refuses a field it cannot accept and shows what is wrong beside the field. Nothing is saved until every field is accepted.
+
+A sample cannot move to another dataset, so the form has no dataset field.
+
+## Custody status
+
+The status says whether anyone can still examine the physical specimen. A sample starts as **Unknown**, which the page shows as **Status unknown** and explains as "Where the specimen is now has not been recorded." Set it when you know:
+
+- **Available** means the specimen can be requested for further study.
+- **In Use** means it is being worked on and may not be available.
+- **Stored** means it is archived and can be retrieved.
+- **Destroyed** means it no longer exists. Its data remains, and the page says "This specimen has been destroyed and can't be re-examined. Its record and measurements are kept."
+
+The **Details** panel repeats the status with a line saying what it means for anyone hoping to re-examine the specimen.
+
+## Parents and subsamples
+
+A sample can be a subsample of another, such as a thin section cut from a rock or a subsample taken from a core. The sample it was cut from is its **Parent sample**. The **Related samples** panel on each page lists both directions, labels each one as **Parent sample** or **Subsample**, and names the other sample's dataset when it is a different one from this sample's.
+
+The portal's pages show these links and do not edit them. Someone who administers the portal records them in its administration interface. A related sample in a dataset you may not open is never named. The panel counts it instead, as in "1 related sample belongs to a dataset that hasn't been published yet."
+
+A sample can't be its own parent, and two samples can't be each other's parent.
+
+## Locations
+
+A sample's location is where it was taken. It is a latitude and a longitude in decimal degrees on the WGS 84 datum, with two optional extras:
+
+- the **elevation**, in metres above mean sea level, where a negative number is below it
+- the **uncertainty**, in metres, the distance within which the true place lies
+
+Elevation and uncertainty need a location. Each sample holds its own location and does not share it with any other record. The page shows a map with the point marked, then the coordinates to five decimal places.
+
+A [measurement made on a sample](../measurements/measurements.md#locations) can borrow the sample's location.
+
+## Deleting a sample
+
+A sample is [deleted like any other record](../editing-a-record/editing-a-record.md#deleting-a-record), with one rule of its own. It cannot be deleted while measurements have been made on it, so those go first.
+
+:::{admonition} Samples without a location
+:class: note
+
+A sample with no location has an empty **Latitude** and **Longitude** in its table and is left out of its dataset's map coverage. The measurements made on it have no sample location to borrow either.
+:::

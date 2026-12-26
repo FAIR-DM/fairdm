@@ -1,19 +1,14 @@
 # Keywords
 
-The Keywords screen sets the free keywords a record is found under: words a person types, with no vocabulary behind them. Projects, datasets, samples and measurements all have it, and it is the same screen on all four.
+The Keywords screen sets the free keywords a record is found under, which are words a person types with no vocabulary behind them.
 
-## How to reach it
+Projects, datasets, samples and measurements all have it, and it is the same screen on all four.
 
-Open the record's page and choose **Edit** beside its keywords in the header, or **Add keywords** when it has none. The address is the record's own address followed by `keywords/`:
+## Where to find it
 
-| Record | Address |
-|---|---|
-| Project | `/projects/<portal ID>/keywords/` |
-| Dataset | `/datasets/<portal ID>/keywords/` |
-| Sample | `/samples/<portal ID>/keywords/` |
-| Measurement | `/measurements/<portal ID>/keywords/` |
+Open the record's page and choose **Edit** beside its keywords in the header, or **Add keywords** when it has none. The address is the record's own address followed by `keywords/`, such as `/samples/<portal ID>/keywords/`. The same pattern holds for `/projects/`, `/datasets/` and `/measurements/`.
 
-You see the entry when you may change the record. See [Record access](../explanation/record-access.md) for who that is, and for what you are told when you ask for the screen without that right.
+The control appears when you may change the record.
 
 ## The field
 
@@ -21,18 +16,18 @@ The screen has one field, **Free keywords**, with the help text "Words this reco
 
 ### When the record has none
 
-The field is empty. Saving with the field empty removes every free keyword the record carries.
+The field is empty. Saving with it empty removes every free keyword the record carries.
 
 ## Keywords from a vocabulary
 
-Keywords chosen from a controlled vocabulary are a separate set. This screen does not edit them, and saving leaves any the record already carries as they are. Those are the keywords shown as badges under the record's name on its page, so a free keyword does not appear there.
+Keywords chosen from a controlled vocabulary are a separate set. This screen does not edit them, and saving leaves any the record carries as they are. They are the badges under the record's name, so a free keyword does not appear there.
 
-## Saving
+## The buttons
 
-Choose **Save & continue** or **Save & continue editing**. Saving replaces the record's free keywords with what is in the field. You arrive on the record's page, which shows "Saved" followed by the record's name.
+The screen ends with **Save & continue** and **Save & continue editing**. Both replace the record's free keywords with what is in the field and open the record's page, which shows "Saved" followed by the record's name.
 
 ## What you can do here
 
-- Add, remove or clear free keywords, then save.
+- [Add, remove or clear free keywords](editing-a-record.md#keywords).
 - Leave without saving by going back to the record's page.
-- Change the record's other details: [Descriptions](descriptions.md), [Key dates](key-dates.md) and [Identifiers](identifiers.md).
+- Change the record's other details, starting from [Editing a record](editing-a-record.md).

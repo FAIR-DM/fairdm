@@ -1,140 +1,61 @@
 # Users
 
-This section is for you if you add, edit and publish research data in a FairDM portal. It
-follows the sections a portal shows in its navigation. Each section has a page for every screen,
-named after the screen's heading, and a guide for every task you can do there. If you are new,
-start with the tutorial.
+A FairDM portal is where your research data gets described, credited and shared with the people who can reuse it.
+
+This part of the documentation is for researchers who add, edit and publish data in a portal through its web pages. It follows the portal's own menus, so the help for a screen sits under the name you see in the navigation. Each part opens with a guide that teaches what you can do there, followed by one page for each of its screens, which says what every part of the screen shows. If the portal is new to you, the tutorial takes you from a new account to a public dataset.
 
 ## Getting started
 
-- [Create your first dataset](tutorial.md)
-- [Home](home.md)
-- [How to set up your profile](set-up-your-profile.md)
-- [Collections](collections.md)
-- [How to read a record's metadata in another format](read-a-records-metadata-in-another-format.md)
+[Your first dataset](tutorial/index.md) is a tutorial in seven parts. It follows one researcher through a portal for sediment cores, from creating an account to opening a dataset to the public. [Home](home.md) describes the page every visit starts on. [Lists and search](lists-and-search.md) explains how every list in the portal is searched, filtered and sorted, and [Metadata formats](metadata-formats.md) shows how to read a record's description in the formats other services use.
 
 ## Your account
 
-- [Sign up](account/sign-up.md)
-- [Sign in](account/sign-in.md)
-- [Account Center](account/account-centre.md)
-- [Your identity](your-identity.md)
-- [Your profile](account/your-profile.md)
-- [Edit profile](account/edit-profile.md)
-- [Organization](account/organization.md)
-- [Edit organization](account/edit-organization.md)
-- [API tokens](account/api-tokens.md)
-- [How to create an account](account/create-an-account.md)
-- [How to claim your profile with ORCID](account/claim-your-profile-with-orcid.md)
-- [How to fix a profile that will not claim](account/fix-a-profile-that-will-not-claim.md)
-- [How to edit your profile](account/edit-your-profile.md)
-- [How to edit an organization's profile](account/edit-an-organizations-profile.md)
+The account pages are reached from the user menu. [Your account](account/your-account.md) covers signing up, signing in and the Account Center. [Profiles](account/profiles.md) covers the public page that credits your work, and how to claim a profile someone else created for you.
 
-## Projects
+## Projects and datasets
 
-- [Projects](projects/projects.md)
-- [The project page](projects/project.md)
-- [Create a project](projects/create-project.md)
-- [Edit details](projects/edit-details.md)
-- [How to create a project](projects/create-a-project.md)
-- [How to delete a project](projects/delete-a-project.md)
+A project gathers the datasets of one piece of research. [Projects](projects/projects.md) and [Datasets](datasets/datasets.md) teach how to create and describe them. [Importing records](datasets/importing-records.md) adds samples and measurements to a dataset from a file. [Access](datasets/access.md) explains who can see and change a record, and [Publication](datasets/publication.md) explains how a dataset is opened to the public and what changes once it is.
 
-## Datasets
+## Samples and measurements
 
-- [Datasets](datasets/datasets.md)
-- [The dataset page](datasets/dataset.md)
-- [Create a Dataset](datasets/create-dataset.md)
-- [Edit details](datasets/edit-details.md)
-- [Browse samples and measurements](datasets/browse-samples-and-measurements.md)
-- [How to create a dataset](datasets/create-a-dataset.md)
-- [How to delete a dataset](datasets/delete-a-dataset.md)
-- [How to restrict a dataset to specific people](datasets/restrict-a-dataset-to-specific-people.md)
-- [How to make a dataset public](datasets/make-a-dataset-public.md)
-- [How to remove someone's access to a dataset](datasets/remove-someones-access-to-a-dataset.md)
-- [How to write metadata others can reuse](datasets/write-metadata-others-can-reuse.md)
+[Samples](samples/samples.md) covers the physical things a dataset describes, and [Measurements](measurements/measurements.md) covers the values recorded on them.
 
-## Samples
+## Editing and credit
 
-- [Samples](samples/samples.md)
-- [The sample page](samples/sample.md)
-- [Edit details](samples/edit-details.md)
-- [How to delete a sample](samples/delete-a-sample.md)
+Every project, dataset, sample and measurement is edited through the same set of pages, which [Editing a record](editing-a-record/editing-a-record.md) describes, together with deleting a record. [Contributors](contributors/contributors.md) teaches how to credit the people and organizations behind a record, with the roles listed in [Contributor roles](contributors/contributor-roles.md).
 
-## Measurements
+## Literature and community
 
-- [Measurements](measurements/measurements.md)
-- [The measurement page](measurements/measurement.md)
-- [Edit details](measurements/edit-details.md)
-- [How to delete a measurement](measurements/delete-a-measurement.md)
-
-## Editing a record
-
-Projects, datasets, samples and measurements share these screens.
-
-- [Descriptions](editing-a-record/descriptions.md)
-- [Keywords](editing-a-record/keywords.md)
-- [Key dates](editing-a-record/key-dates.md)
-- [Identifiers](editing-a-record/identifiers.md)
-- [Delete](editing-a-record/delete.md)
-
-## Contributors
-
-- [Contributors](contributors/contributors-tab.md)
-- [How to let a colleague into a private record](contributors/let-a-colleague-into-a-private-record.md)
-- [How to add a person or organization](contributors/add-a-person-or-organization.md)
-- [How to set a contributor's roles](contributors/set-a-contributors-roles.md)
-- [How to put contributors in order](contributors/put-contributors-in-order.md)
-- [How to remove a contributor](contributors/remove-a-contributor.md)
-- [How to change the organization a person is credited from](contributors/change-the-organization-a-person-is-credited-from.md)
-
-## Community
-
-- [People](community/people.md)
-- [Organizations](community/organizations.md)
-- [Portal Team](community/team.md)
-- [Reviewing requests as a community manager](community/review-requests.md)
+[Literature](literature/literature.md) covers the portal's catalogue of publications. The community pages list the people and organizations in the portal, and [Organizations](community/organizations.md) teaches how to keep an organization's profile and members up to date.
 
 ## Working with a script
 
-- [API documentation](api/api-docs.md)
-- [How to get an API token](api/get-an-api-token.md)
-- [How to revoke an API token](api/revoke-an-api-token.md)
-- [How to read a dataset's samples with a script](api/read-a-datasets-samples-with-a-script.md)
-- [How to read only what changed](api/read-only-what-changed.md)
-- [How to read a record in another metadata format](api/read-a-record-in-another-format.md)
-- [How to create a record with the API](api/create-a-record-with-the-api.md)
-- [How to change a record with the API](api/change-a-record-with-the-api.md)
-- [How to delete a record with the API](api/delete-a-record-with-the-api.md)
+The portal's data can be read and changed from your own scripts. [API tokens](api/api-tokens.md) gives a script permission to act for you, [Reading records](api/reading-records.md) fetches data, and [Changing records](api/changing-records.md) creates, changes and deletes it.
 
 ```{toctree}
 :hidden:
 :caption: Getting started
 
-tutorial
+tutorial/index
 home
-set-up-your-profile
-collections
-read-a-records-metadata-in-another-format
+lists-and-search
+metadata-formats
 ```
 
 ```{toctree}
 :hidden:
 :caption: Your account
 
-account/sign-up
+account/your-account
+account/profiles
+account/fix-a-profile-that-will-not-claim
+account/create-your-account
 account/sign-in
-account/account-centre
-your-identity
+account/account-center
+account/your-identity
 account/your-profile
 account/edit-profile
-account/organization
-account/edit-organization
-account/api-tokens
-account/create-an-account
-account/claim-your-profile-with-orcid
-account/fix-a-profile-that-will-not-claim
-account/edit-your-profile
-account/edit-an-organizations-profile
+account/api-tokens-page
 ```
 
 ```{toctree}
@@ -142,11 +63,10 @@ account/edit-an-organizations-profile
 :caption: Projects
 
 projects/projects
-projects/project
-projects/create-project
-projects/edit-details
+projects/projects-list
+projects/project-page
 projects/create-a-project
-projects/delete-a-project
+projects/edit-details
 ```
 
 ```{toctree}
@@ -154,16 +74,14 @@ projects/delete-a-project
 :caption: Datasets
 
 datasets/datasets
-datasets/dataset
-datasets/create-dataset
+datasets/importing-records
+datasets/access
+datasets/publication
+datasets/datasets-list
+datasets/dataset-page
+datasets/create-a-dataset
 datasets/edit-details
 datasets/browse-samples-and-measurements
-datasets/create-a-dataset
-datasets/delete-a-dataset
-datasets/restrict-a-dataset-to-specific-people
-datasets/make-a-dataset-public
-datasets/remove-someones-access-to-a-dataset
-datasets/write-metadata-others-can-reuse
 ```
 
 ```{toctree}
@@ -171,9 +89,9 @@ datasets/write-metadata-others-can-reuse
 :caption: Samples
 
 samples/samples
-samples/sample
+samples/samples-list
+samples/sample-page
 samples/edit-details
-samples/delete-a-sample
 ```
 
 ```{toctree}
@@ -181,15 +99,16 @@ samples/delete-a-sample
 :caption: Measurements
 
 measurements/measurements
-measurements/measurement
+measurements/measurements-list
+measurements/measurement-page
 measurements/edit-details
-measurements/delete-a-measurement
 ```
 
 ```{toctree}
 :hidden:
 :caption: Editing a record
 
+editing-a-record/editing-a-record
 editing-a-record/descriptions
 editing-a-record/keywords
 editing-a-record/key-dates
@@ -201,54 +120,41 @@ editing-a-record/delete
 :hidden:
 :caption: Contributors
 
+contributors/contributors
+contributors/contributor-roles
 contributors/contributors-tab
-contributors/let-a-colleague-into-a-private-record
-contributors/add-a-person-or-organization
-contributors/set-a-contributors-roles
-contributors/put-contributors-in-order
-contributors/remove-a-contributor
-contributors/change-the-organization-a-person-is-credited-from
+```
+
+```{toctree}
+:hidden:
+:caption: Literature
+
+literature/literature
+literature/publications-list
+literature/publication-page
 ```
 
 ```{toctree}
 :hidden:
 :caption: Community
 
-community/people
 community/organizations
+community/people-list
+community/organizations-list
+community/organization-page
+community/people-page
+community/edit-organization
 community/team
-community/review-requests
+community/manage-an-organisation
+community/requests-to-review
 ```
 
 ```{toctree}
 :hidden:
 :caption: Working with a script
 
-api/api-docs
-api/get-an-api-token
-api/revoke-an-api-token
-api/read-a-datasets-samples-with-a-script
-api/read-only-what-changed
-api/read-a-record-in-another-format
-api/create-a-record-with-the-api
-api/change-a-record-with-the-api
-api/delete-a-record-with-the-api
-```
-
-```{toctree}
-:hidden:
-:caption: Explanation
-
-explanation/record-access
-explanation/contributor-credit
-explanation/complete-metadata
-explanation/publication-and-dois
-explanation/profile-claims
-```
-
-```{toctree}
-:hidden:
-:caption: Reference
-
-reference/contributor-roles
+api/api-tokens
+api/reading-records
+api/changing-records
+api/api-documentation
 ```

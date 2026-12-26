@@ -1,8 +1,8 @@
 # Edit profile
 
-The Edit profile screen is where you change what your public profile says about you: your name, photo, biography, links and languages.
+The Edit profile screen is where you change what your public profile says about you.
 
-You reach it in any of these ways:
+It holds your name, photo, biography, links and languages. You reach it in any of these ways:
 
 - Select **Edit profile** in the header of [your profile](your-profile.md).
 - Select **Fix** beside the photo, biography or links item of the **Your profile** checklist on your profile. You arrive at the field the item asks for.
@@ -14,7 +14,7 @@ The screen is headed **Edit profile**.
 
 ## The notice
 
-On your own profile, a notice above the form reads **Your email address, password and connected sign-ins are managed in your account centre.** The words *account centre* link to the [Account Center](account-centre.md). The notice is not shown to a Community Manager editing someone else's profile.
+On your own profile, a notice above the form reads **Your email address, password and connected sign-ins are managed in your account centre.** followed by a sentence saying that the organizations you work at are managed in the where you work step. The first link opens the [Account Center](account-center.md), and the second opens that step. A Community Manager editing someone else's profile does not see the notice.
 
 ## The form
 
@@ -22,7 +22,7 @@ The first group of fields has no heading:
 
 | Field | What it holds |
 |---|---|
-| **Given name** and **Family name** | The two parts of your name, side by side. The help text says they are used with each other in citations. |
+| **Given name** and **Family name** | The two parts of your name, side by side. They are used together in citations. |
 | **Display name** | The name you are publicly known by, as it appears on your credits. It is required. |
 | **Alternative names** | Other names you publish under, one per line. |
 
@@ -30,14 +30,14 @@ A second group is headed **About you**:
 
 | Field | What it holds |
 |---|---|
-| **Photo** | A JPEG, PNG or WebP image. The help text names the size limit. Ticking the clear box removes the photo, and your initials show instead. |
+| **Photo** | A JPEG, PNG or WebP image. Ticking the clear box removes the photo, and your initials show instead. |
 | **Biography** | A few lines about your research. Markdown is supported. |
 | **Languages** | The languages you work in. Choose as many as you need. |
 | **Links** | Web addresses of your other profiles, one per line. Each must begin with `https://`. At most three, unless more were already stored. |
 
-Blank lines are dropped, and an entry typed twice is kept once. A line that is not a web address is refused with the line quoted: `“…” is not valid. Use the https:// address. Links on profiles must be secure.`
+Blank lines are dropped, and an entry typed twice is kept once. A line that is not a web address is refused with the line quoted, and a reminder that links on profiles must be secure.
 
-The form changes nothing else about you. Your email address, password and connected sign-ins are in the [Account Center](account-centre.md). Your ORCID iD is added by signing in with ORCID. Your affiliations and portal roles are set by the people who run the portal.
+The form changes nothing else about you. Your email address, password and connected sign-ins are in the Account Center. Your ORCID iD is added by signing in with ORCID. You set your organizations in the where you work step, and the people who run the portal set your portal roles.
 
 A portal can add fields to the form or take some away, [through a profile form of its own](../../framework/guides/accounts-and-profiles.md#the-profile-form).
 
@@ -46,9 +46,12 @@ A portal can add fields to the form or take some away, [through a profile form o
 - **Save** saves the changes and returns you to the profile, with the message **Your changes were saved.**
 - **Cancel** returns you to the profile and changes nothing.
 
-When a field cannot be saved, nothing is saved. The field says what is wrong, and everything else you typed stays in the form.
+## When it is empty
+
+The screen has no empty state. A field with nothing in it is left blank.
 
 ## What you can do here
 
-- Change your profile. See [How to edit your profile](edit-your-profile.md).
-- See how the profile reads to others. See [Your profile](your-profile.md).
+- [Change your profile](profiles.md#editing-your-profile).
+- [See how the profile reads to others](your-profile.md).
+- [Link your ORCID iD](your-account.md#linking-your-identity).

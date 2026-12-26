@@ -22,7 +22,7 @@ settings.INSTALLED_APPS  # noqa: B018 - loads the settings module
 logging.disable(logging.NOTSET)
 
 
-from fairdm_docs.conf import *  # type: ignore  # noqa: F403, E402
+from fairdm_docs.conf import *  # type: ignore  # noqa: E402
 
 # Theme options: https://samueljennings.github.io/sphinx-daisyui/reference/options.html
 html_show_sphinx = False
@@ -77,6 +77,7 @@ extensions = [
     "sphinxcontrib.mermaid",
     "sphinxcontrib.bibtex",
     "builtin_annotations",
+    "redirects",
 ]
 
 # The About pages cite their sources author-year in round brackets, as a paper does, and share
@@ -190,3 +191,60 @@ epub_title = "FairDM Documentation"
 epub_author = "FAIR-DM"
 epub_publisher = "FAIR-DM"
 epub_copyright = "2023, FAIR-DM"
+
+# Old addresses of moved or removed pages forward to the page that holds their content now,
+# so links from search results and other sites keep working. See docs/_ext/redirects.py.
+redirects = {
+    # docs/users/
+    "users/tutorial": "users/tutorial/index",
+    "users/collections": "users/lists-and-search",
+    "users/read-a-records-metadata-in-another-format": "users/metadata-formats",
+    "users/set-up-your-profile": "users/account/profiles",
+    "users/your-identity": "users/account/your-identity",
+    "users/account/account-centre": "users/account/account-center",
+    "users/account/sign-up": "users/account/create-your-account",
+    "users/account/create-an-account": "users/account/your-account",
+    "users/account/claim-your-profile-with-orcid": "users/account/profiles",
+    "users/account/edit-your-profile": "users/account/profiles",
+    "users/account/edit-an-organizations-profile": "users/community/organizations",
+    "users/account/edit-organization": "users/community/edit-organization",
+    "users/account/organization": "users/community/organization-page",
+    "users/community/people": "users/community/people-list",
+    "users/community/review-requests": "users/community/requests-to-review",
+    "users/api/api-docs": "users/api/api-documentation",
+    "users/api/get-an-api-token": "users/api/api-tokens",
+    "users/api/revoke-an-api-token": "users/api/api-tokens",
+    "users/api/read-a-datasets-samples-with-a-script": "users/api/reading-records",
+    "users/api/read-only-what-changed": "users/api/reading-records",
+    "users/api/read-a-record-in-another-format": "users/api/reading-records",
+    "users/api/create-a-record-with-the-api": "users/api/changing-records",
+    "users/api/change-a-record-with-the-api": "users/api/changing-records",
+    "users/api/delete-a-record-with-the-api": "users/api/changing-records",
+    "users/contributors/add-a-person-or-organization": "users/contributors/contributors",
+    "users/contributors/set-a-contributors-roles": "users/contributors/contributors",
+    "users/contributors/put-contributors-in-order": "users/contributors/contributors",
+    "users/contributors/remove-a-contributor": "users/contributors/contributors",
+    "users/contributors/change-the-organization-a-person-is-credited-from": "users/contributors/contributors",
+    "users/contributors/let-a-colleague-into-a-private-record": "users/datasets/access",
+    "users/explanation/complete-metadata": "users/datasets/datasets",
+    "users/explanation/contributor-credit": "users/contributors/contributors",
+    "users/explanation/profile-claims": "users/account/profiles",
+    "users/explanation/publication-and-dois": "users/datasets/publication",
+    "users/explanation/record-access": "users/datasets/access",
+    "users/reference/contributor-roles": "users/contributors/contributor-roles",
+    "users/projects/project": "users/projects/project-page",
+    "users/projects/create-project": "users/projects/create-a-project",
+    "users/projects/delete-a-project": "users/editing-a-record/editing-a-record",
+    "users/datasets/dataset": "users/datasets/dataset-page",
+    "users/datasets/create-dataset": "users/datasets/create-a-dataset",
+    "users/datasets/delete-a-dataset": "users/editing-a-record/editing-a-record",
+    "users/datasets/make-a-dataset-public": "users/datasets/publication",
+    "users/datasets/restrict-a-dataset-to-specific-people": "users/datasets/access",
+    "users/datasets/remove-someones-access-to-a-dataset": "users/datasets/access",
+    "users/datasets/write-metadata-others-can-reuse": "users/datasets/datasets",
+    "users/samples/sample": "users/samples/sample-page",
+    "users/samples/delete-a-sample": "users/editing-a-record/editing-a-record",
+    "users/measurements/measurement": "users/measurements/measurement-page",
+    "users/measurements/delete-a-measurement": "users/editing-a-record/editing-a-record",
+    "users/account/api-tokens": "users/account/api-tokens-page",
+}
