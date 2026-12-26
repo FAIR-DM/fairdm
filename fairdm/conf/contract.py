@@ -126,7 +126,7 @@ def breaches_in_source(source: str, path: Path) -> list[Breach]:
                 ):
                     found.append(Breach(alias.name, "", path, node.lineno))
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-            if not node.module.partition(".")[0] == "fairdm":
+            if node.module.partition(".")[0] != "fairdm":
                 continue
             for alias in node.names:
                 if not is_in_contract(node.module, alias.name):
