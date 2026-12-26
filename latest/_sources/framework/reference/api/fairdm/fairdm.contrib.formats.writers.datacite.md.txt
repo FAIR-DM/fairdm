@@ -67,10 +67,6 @@
   - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.CONTRIBUTOR_TYPES
     :summary:
     ```
-* - {py:obj}`UNAVAILABLE <fairdm.contrib.formats.writers.datacite.UNAVAILABLE>`
-  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.UNAVAILABLE
-    :summary:
-    ```
 ````
 
 ### API
@@ -121,16 +117,6 @@
    'frozenset(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.CONTRIBUTOR_TYPES
-```
-
-````
-
-````{py:data} UNAVAILABLE
-:canonical: fairdm.contrib.formats.writers.datacite.UNAVAILABLE
-:value: >
-   '(:unav)'
-
-```{autodoc2-docstring} fairdm.contrib.formats.writers.datacite.UNAVAILABLE
 ```
 
 ````

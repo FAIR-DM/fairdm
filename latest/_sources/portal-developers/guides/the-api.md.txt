@@ -77,7 +77,7 @@ Changing `verbose_name_plural` moves the type to a new address, and the old one 
 
 ## A format of its own
 
-A record can be written in several metadata formats, such as JSON, DataCite XML or BibTeX. A portal adds one when its community reads a standard the shipped formats don't cover. The sediment portal registers a short JSON summary of a dataset from its app's `ready()`:
+A record can be written in several metadata formats, such as JSON, DataCite XML or BibTeX. A portal adds one when its community reads a standard the shipped formats don't cover. The sediment portal registers a short JSON summary of a dataset from its app's `ready()`, and the schema its publication addon asks about:
 
 ```{literalinclude} ../example/sediments/apps.py
 :language: python

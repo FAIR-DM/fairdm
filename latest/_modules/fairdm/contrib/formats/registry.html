@@ -548,6 +548,8 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImproperlyConfigured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
+<span class="c1">#: DataCite's own value for a required property the record cannot give.</span>
+<span class="n">UNAVAILABLE</span> <span class="o">=</span> <span class="s2">"(:unav)"</span>
 <span class="n">FAMILIES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"xml"</span><span class="p">,</span> <span class="s2">"citation"</span><span class="p">)</span>
 <span class="n">KINDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"project"</span><span class="p">,</span> <span class="s2">"dataset"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"measurement"</span><span class="p">,</span> <span class="s2">"person"</span><span class="p">,</span> <span class="s2">"organization"</span><span class="p">)</span>
 <span class="n">KIND_NAMES</span> <span class="o">=</span> <span class="p">{</span>

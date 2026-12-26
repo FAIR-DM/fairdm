@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="The home page and the portal’s look" href="home-page-and-look.html" />
+    <link rel="next" title="Publication addons" href="publication-addons.html" />
     <link rel="prev" title="Forms, tables, filters and the admin" href="forms-tables-filters-and-the-admin.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -190,6 +190,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="registering-a-type.html">Registering a type</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="forms-tables-filters-and-the-admin.html">Forms, tables, filters and the admin</a></li>
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">The API</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="publication-addons.html">Publication addons</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="home-page-and-look.html">The home page and the portal’s look</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="settings.html">Settings</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="deployment.html">Deployment</a></li>
@@ -377,14 +378,34 @@ accept the required field 'core_number', so no record of this type can be create
 </section>
 <section id="a-format-of-its-own">
 <h2>A format of its own<a class="headerlink" aria-label="Link to this heading: A format of its own" href="#a-format-of-its-own" title="Link to this heading">¶</a></h2>
-<p>A record can be written in several metadata formats, such as JSON, DataCite XML or BibTeX. A portal adds one when its community reads a standard the shipped formats don’t cover. The sediment portal registers a short JSON summary of a dataset from its app’s <code class="docutils literal notranslate"><span class="pre">ready()</span></code>:</p>
+<p>A record can be written in several metadata formats, such as JSON, DataCite XML or BibTeX. A portal adds one when its community reads a standard the shipped formats don’t cover. The sediment portal registers a short JSON summary of a dataset from its app’s <code class="docutils literal notranslate"><span class="pre">ready()</span></code>, and the schema its publication addon asks about:</p>
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">sediments/apps.py</span><a class="headerlink" aria-label="Link to this code: sediments/apps.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppConfig</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.publication</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DATACITE_SCHEMA</span><span class="p">,</span>
+    <span class="n">PublisherSchema</span><span class="p">,</span>
+    <span class="n">Requirement</span><span class="p">,</span>
+    <span class="n">publisher_schemas</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.formats.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetadataFormat</span><span class="p">,</span> <span class="n">formats</span>
+
+<span class="n">CORE_ARCHIVE</span> <span class="o">=</span> <span class="n">PublisherSchema</span><span class="p">(</span>
+    <span class="n">key</span><span class="o">=</span><span class="s2">"core-archive"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Sediment core archive"</span><span class="p">,</span>
+    <span class="n">format_key</span><span class="o">=</span><span class="s2">"datacite"</span><span class="p">,</span>
+    <span class="n">requirements</span><span class="o">=</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">DATACITE_SCHEMA</span><span class="o">.</span><span class="n">requirements</span><span class="p">,</span>
+        <span class="n">Requirement</span><span class="p">(</span>
+            <span class="s2">"geoLocations"</span><span class="p">,</span>
+            <span class="s2">"Where the cores were taken"</span><span class="p">,</span>
+            <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"geoLocations"</span><span class="p">)),</span>
+        <span class="p">),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_summary</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
@@ -409,6 +430,7 @@ accept the required field 'core_number', so no record of this type can be create
                 <span class="n">writer</span><span class="o">=</span><span class="n">write_dataset_summary</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="p">)</span>
+        <span class="n">publisher_schemas</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">CORE_ARCHIVE</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -437,8 +459,8 @@ accept the required field 'core_number', so no record of this type can be create
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Forms, tables, filters and the admin</span></span>
               </a>
-              <a href="home-page-and-look.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">The home page and the portal’s look</span></span>
+              <a href="publication-addons.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Publication addons</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>

@@ -43,6 +43,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`UNAVAILABLE <fairdm.contrib.formats.registry.UNAVAILABLE>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.registry.UNAVAILABLE
+    :summary:
+    ```
 * - {py:obj}`FAMILIES <fairdm.contrib.formats.registry.FAMILIES>`
   - ```{autodoc2-docstring} fairdm.contrib.formats.registry.FAMILIES
     :summary:
@@ -62,6 +66,16 @@
 ````
 
 ### API
+
+````{py:data} UNAVAILABLE
+:canonical: fairdm.contrib.formats.registry.UNAVAILABLE
+:value: >
+   '(:unav)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.registry.UNAVAILABLE
+```
+
+````
 
 ````{py:data} FAMILIES
 :canonical: fairdm.contrib.formats.registry.FAMILIES

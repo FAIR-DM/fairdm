@@ -1,0 +1,277 @@
+# {py:mod}`fairdm.contrib.formats.publication`
+
+```{py:module} fairdm.contrib.formats.publication
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Requirement <fairdm.contrib.formats.publication.Requirement>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.Requirement
+    :summary:
+    ```
+* - {py:obj}`PublisherSchema <fairdm.contrib.formats.publication.PublisherSchema>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.PublisherSchema
+    :summary:
+    ```
+* - {py:obj}`MissingElement <fairdm.contrib.formats.publication.MissingElement>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.MissingElement
+    :summary:
+    ```
+* - {py:obj}`SchemaList <fairdm.contrib.formats.publication.SchemaList>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.SchemaList
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`unmet <fairdm.contrib.formats.publication.unmet>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.unmet
+    :summary:
+    ```
+* - {py:obj}`what_is_missing <fairdm.contrib.formats.publication.what_is_missing>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.what_is_missing
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`publisher_schemas <fairdm.contrib.formats.publication.publisher_schemas>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.publisher_schemas
+    :summary:
+    ```
+* - {py:obj}`DATACITE_SCHEMA <fairdm.contrib.formats.publication.DATACITE_SCHEMA>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.publication.DATACITE_SCHEMA
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Requirement
+:canonical: fairdm.contrib.formats.publication.Requirement
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.Requirement
+```
+
+````{py:attribute} key
+:canonical: fairdm.contrib.formats.publication.Requirement.key
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.Requirement.key
+```
+
+````
+
+````{py:attribute} name
+:canonical: fairdm.contrib.formats.publication.Requirement.name
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.Requirement.name
+```
+
+````
+
+````{py:attribute} present
+:canonical: fairdm.contrib.formats.publication.Requirement.present
+:type: collections.abc.Callable[[dict], bool]
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.Requirement.present
+```
+
+````
+
+`````
+
+`````{py:class} PublisherSchema
+:canonical: fairdm.contrib.formats.publication.PublisherSchema
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.PublisherSchema
+```
+
+````{py:attribute} key
+:canonical: fairdm.contrib.formats.publication.PublisherSchema.key
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.PublisherSchema.key
+```
+
+````
+
+````{py:attribute} name
+:canonical: fairdm.contrib.formats.publication.PublisherSchema.name
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.PublisherSchema.name
+```
+
+````
+
+````{py:attribute} format_key
+:canonical: fairdm.contrib.formats.publication.PublisherSchema.format_key
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.PublisherSchema.format_key
+```
+
+````
+
+````{py:attribute} requirements
+:canonical: fairdm.contrib.formats.publication.PublisherSchema.requirements
+:type: tuple[fairdm.contrib.formats.publication.Requirement, ...]
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.PublisherSchema.requirements
+```
+
+````
+
+`````
+
+`````{py:class} MissingElement
+:canonical: fairdm.contrib.formats.publication.MissingElement
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.MissingElement
+```
+
+````{py:attribute} dataset
+:canonical: fairdm.contrib.formats.publication.MissingElement.dataset
+:type: object
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.MissingElement.dataset
+```
+
+````
+
+````{py:attribute} schema
+:canonical: fairdm.contrib.formats.publication.MissingElement.schema
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.MissingElement.schema
+```
+
+````
+
+````{py:attribute} element
+:canonical: fairdm.contrib.formats.publication.MissingElement.element
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.MissingElement.element
+```
+
+````
+
+````{py:attribute} name
+:canonical: fairdm.contrib.formats.publication.MissingElement.name
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.MissingElement.name
+```
+
+````
+
+`````
+
+`````{py:class} SchemaList()
+:canonical: fairdm.contrib.formats.publication.SchemaList
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.SchemaList
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.SchemaList.__init__
+```
+
+````{py:method} register(schema: fairdm.contrib.formats.publication.PublisherSchema) -> fairdm.contrib.formats.publication.PublisherSchema
+:canonical: fairdm.contrib.formats.publication.SchemaList.register
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.SchemaList.register
+```
+
+````
+
+````{py:method} get(key: str) -> fairdm.contrib.formats.publication.PublisherSchema | None
+:canonical: fairdm.contrib.formats.publication.SchemaList.get
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.SchemaList.get
+```
+
+````
+
+`````
+
+````{py:data} publisher_schemas
+:canonical: fairdm.contrib.formats.publication.publisher_schemas
+:value: >
+   'SchemaList(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.publisher_schemas
+```
+
+````
+
+````{py:data} DATACITE_SCHEMA
+:canonical: fairdm.contrib.formats.publication.DATACITE_SCHEMA
+:value: >
+   'PublisherSchema(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.DATACITE_SCHEMA
+```
+
+````
+
+````{py:function} unmet(schema, data) -> list[fairdm.contrib.formats.publication.Requirement]
+:canonical: fairdm.contrib.formats.publication.unmet
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.unmet
+```
+````
+
+````{py:function} what_is_missing(dataset, schema, request) -> list[fairdm.contrib.formats.publication.MissingElement]
+:canonical: fairdm.contrib.formats.publication.what_is_missing
+
+```{autodoc2-docstring} fairdm.contrib.formats.publication.what_is_missing
+```
+````
