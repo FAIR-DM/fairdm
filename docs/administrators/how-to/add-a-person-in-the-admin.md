@@ -24,9 +24,9 @@ A person with no email address is added as a [ghost person](../../framework/guid
 
 ## The result
 
-The person exists and appears in the **Users** list. Their account state is **Invited**, because the profile has an email address and has not been claimed. The profile is active, so the person can claim it. See [Profile claims](../../users/explanation/profile-claims.md).
+The person exists and appears in the **Users** list. Their account state is **Invited**, because the profile has an email address and has not been claimed. The profile is active, so the person can claim it. See [Profile claims](../../users/guides/your-profile.md).
 
-The person is not listed on any record yet. A manager credits them from a record's **Contributors** tab. See [How to add a person or organization](../../users/contributors/add-a-person-or-organization.md).
+The person is not listed on any record yet. A manager credits them from a record's **Contributors** tab. See [How to add a person or organization](../../users/guides/contributors.md).
 
 Saving an ORCID identifier queues a background sync with ORCID. The sync fills in the stored ORCID record and needs a worker. If **Last synced** stays empty, see [How to fix an ORCID or ROR sync that does not update](fix-an-orcid-or-ror-sync-that-does-not-update.md).
 

@@ -17,7 +17,7 @@ A profile with an active account that has been claimed or used belongs to its ow
 
 2. Select **Edit profile** in the page header.
 
-3. Change the fields. The page offers the same fields the person would get. They are listed in [Edit profile](../../users/account/edit-profile.md).
+3. Change the fields. The page offers the same fields the person would get. They are listed in [Edit profile](../../users/guides/your-profile.md).
 
 4. Select **Save**.
 

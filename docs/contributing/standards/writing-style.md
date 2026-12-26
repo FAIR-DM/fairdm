@@ -3,8 +3,8 @@
 These rules say how the documentation is written, sentence by sentence. Where pages live and what
 each type of page holds is in [Documentation standards](documentation.md). The rules under
 **Every page** apply to all the documentation. The sections after it add rules for the About
-pages and for the documentation of the people who write code with FairDM, in
-`portal-developers/` and `framework/`.
+pages, for the documentation of the people who use a portal, in `users/`, and for the
+documentation of the people who write code with FairDM, in `portal-developers/` and `framework/`.
 
 ## Every page
 
@@ -107,6 +107,53 @@ plainly.
   checked against the source itself.
 - When naming initiatives, services or repositories, say that they are examples. The pages make
   a point. They don't try to list everything.
+
+## User documentation
+
+The documentation for the people who use a portal, in `docs/users/`, is written for a researcher
+with a job to do: start a project, share a dataset, credit a colleague. They aren't interested in
+how the portal is built or what is on each screen. They want to get their work done and to
+understand what happens to it.
+
+- **Talk to the user about their work.** Every sentence, from the lead on, is about what you want
+  to do, what you do and what you will see. Write "Once you've signed in, Home shows your projects
+  and anything waiting for you", never "The first page of a portal shows a visitor what the portal
+  holds". A sentence whose subject is the portal, a screen or a feature is usually written for a
+  developer. Turn it round so its subject is the reader.
+- **Every page answers a question a user actually asks.** Before writing a page, name that
+  question: "How do I let a colleague edit my dataset?", "Why can't I delete this dataset?". A page
+  that only lists what a screen contains, or describes each part of a page in turn, answers no one's
+  question and is not written. What a user needs to know about a screen goes into the guide or
+  tutorial at the moment they need it.
+- **Tutorials come first**, as in every other section. Each takes a newcomer through one real job
+  from start to finish.
+- **Guides are named after what the user works on**, such as "Datasets" or "Contributors", and
+  teach every task in it with the reasons a user needs.
+- **Reference holds only facts a user looks up**, such as the contributor roles, the access levels
+  or the columns an import file takes. Never an inventory of screens.
+- **Steps are numbered**, one action to a step, and name each button, tab and field in bold, in the
+  portal's own words: "Select **Add contributor**".
+- **After a step, say where the reader lands**: "You're taken to the dataset's page, with the
+  message **Dataset created**", never "The page opens with…".
+- **Quote the portal's words exactly, in bold.** Buttons, fields, headings, messages and notices
+  are copied from the English text in the code and set in bold, never in quotation marks, so the
+  reader can match them on screen. A message with a placeholder is given filled in. Keep the
+  portal's spelling even where the prose spells a word differently, such as **Find your
+  organisation**.
+- **Bold only what the reader selects or reads on screen in that step.** Role names, access levels
+  used as ideas, and vocabulary values in running text stay plain.
+- **Write a refusal as what you can't do**: "You can't delete a sample while…", never "The portal
+  refuses…".
+- **Say what the reader can rely on, not what produced it**: "Its **Portal ID** never changes",
+  not "is given by the portal and never changes".
+- **When another guide holds the steps, link the action**: "You delete a dataset the same way as any
+  other record", with the link on "delete a dataset", never "The steps are in the guide to…".
+- **A summary never claims more than the page it sums up.** An index entry or the end of a
+  tutorial promises only what the page delivers.
+- **Say who sees an action when not everyone does**, in one sentence beside it: "Only the
+  dataset's managers see **Delete**".
+- **Code appears only on the API pages.** Those blocks are short scripts written inline, each with
+  its imports, and every address, field and status code in them is checked against the code.
 
 ## Developer documentation
 
