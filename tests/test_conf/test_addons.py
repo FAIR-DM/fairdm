@@ -285,13 +285,10 @@ def point(name, value):
 
 
 class TestSchemaPackageDiscovery:
-    @pytest.fixture(autouse=True)
-    def isolate_from_schema_packages(self):
-        """Let these tests see the schema packages installed in the test environment."""
-
     @pytest.fixture
-    def development(self, production_env):
+    def development(self, production_env, monkeypatch):
         os.environ["DJANGO_ENV"] = "development"
+        monkeypatch.setenv("FAIRDM_DISCOVER_SCHEMAS", "true")
 
     def test_the_installed_reference_package_is_found(self):
         assert REFERENCE in discover_schema_packages()

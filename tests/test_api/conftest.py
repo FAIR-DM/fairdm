@@ -109,17 +109,13 @@ def url_of():
 @pytest.fixture
 def make_record():
     """Return a function building a record of a registered sample or measurement type."""
-    from importlib import import_module
-
+    import demo.factories as demo_factories
     from demo.factories import RockSampleFactory
     from fairdm.core.models import Measurement
 
     def make_record(model, dataset, **kwargs):
-        app_module = model.__module__.rpartition(".")[0]
-        factories = import_module(f"{app_module}.factories")
-        factory = getattr(factories, f"{model.__name__}Factory")
-        has_sample = "sample" in factory._meta.pre_declarations.as_dict()
-        if issubclass(model, Measurement) and "sample" not in kwargs and not has_sample:
+        factory = getattr(demo_factories, f"{model.__name__}Factory")
+        if issubclass(model, Measurement) and "sample" not in kwargs:
             kwargs["sample"] = RockSampleFactory(dataset=dataset)
         return factory(dataset=dataset, **kwargs)
 
