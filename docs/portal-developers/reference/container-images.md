@@ -13,11 +13,11 @@ Both images are built from `docker/Dockerfile` in the FairDM repository. Neither
 | Dockerfile target | `runtime` | `development` |
 | Registry name | `ghcr.io/fair-dm/fairdm:<image version>` | `ghcr.io/fair-dm/fairdm:<image version>-dev` |
 | Built from | `python:3.13-slim` | The runtime image |
-| Added system packages | `gdal-bin`, `gnupg`, `libpq5`, `postgresql-client-17` | `build-essential`, `libpq-dev`, `git` |
+| Added system packages | `gnupg`, `libgdal36`, `libpq5`, `postgresql-client-17`, `tini` | `build-essential`, `libpq-dev`, `git` |
 | `DJANGO_ENV` | `production` | `development` |
 | Used for | Running a portal | Installing a portal's dependencies, and running a portal on your own machine |
 
-Both images are published for `linux/amd64`. GDAL, GEOS and PROJ come with `gdal-bin` and are found without `GDAL_LIBRARY_PATH` or `GEOS_LIBRARY_PATH`.
+Both images are published for `linux/amd64`. GDAL, GEOS and PROJ come with `libgdal36`, the library without the command-line tools, and are found without `GDAL_LIBRARY_PATH` or `GEOS_LIBRARY_PATH`.
 
 `<image version>` is a three-part version such as `1.0.0`. It is the version of the images and not of FairDM. There is no `latest` tag, and a published tag is never replaced. A release is also recorded as the Git tag and GitHub release `image-v<image version>`.
 
@@ -28,11 +28,13 @@ Both images are published for `linux/amd64`. GDAL, GEOS and PROJ come with `gdal
 | Working directory | `/app` |
 | Python environment | `/opt/venv`, first on `PATH` |
 | User | `fairdm`, user id 1000, group id 1000 |
-| Directories created | `/app/static`, `/app/media`, `/opt/venv`, `/docker-entrypoint.d` and `/var/lib/fairdm/backups`, all owned by `fairdm` |
+| Directories created | `/app/static`, `/app/media` and `/var/lib/fairdm/backups`, owned by `fairdm`, and `/opt/venv` and `/docker-entrypoint.d`, owned by root |
+| Ownership | `fairdm` owns only what a running portal writes: the collected static files, the uploaded media and the backups. `/app`, `/opt/venv` and `/docker-entrypoint.d` belong to root, so the running portal cannot change its own code, environment or start steps. The development image gives `/app` and `/opt/venv` to `fairdm`, because `uv sync` installs into them |
+| Health check | Requests `/` on `$PORT` every 30 seconds, with `DJANGO_SITE_DOMAIN` as the host name and `X-Forwarded-Proto: https`. It is meaningful for the `web` command only. A container that runs `worker` or `beat` disables it with `healthcheck: {disable: true}`, as the compose files do |
 | Backup tools | `pg_dump` and `pg_restore` of PostgreSQL 17, which write and read the database backups, and `gpg`, which encrypts them to `BACKUP_PUBLIC_KEY` |
 | Package manager | uv 0.11, copied from `ghcr.io/astral-sh/uv:0.11` |
 | Exposed port | `8000` |
-| Entrypoint | `fairdm-entrypoint` |
+| Entrypoint | `tini -- fairdm-entrypoint`. `tini` is the init process, so it reaps the processes the portal leaves behind and passes stop signals on |
 | Default command | `web` |
 
 The images carry these OCI labels: `org.opencontainers.image.title`, `description`, `source`, `licenses` (`MIT`) and `version`. The `version` label takes the `VERSION` build argument, which defaults to `dev`.

@@ -20,7 +20,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and the G
    docker compose up -d postgres redis
    ```
 
-   `stack.development.env` already points a development portal at them, on `localhost:5432` and `localhost:6379`. To use a PostGIS server of your own, set `DATABASE_URL` or the `POSTGRES_*` variables, which take precedence over the file.
+   `stack.development.env` already points a development portal at them, on `localhost:5432` and `localhost:6379`, which the compose file publishes on this machine only. To use a PostGIS server of your own, set `DATABASE_URL` or the `POSTGRES_*` variables, which take precedence over the file.
 
 3. Name the development environment, so `manage.py` applies the development settings and reads `stack.development.env`. `manage.py` does not choose an environment, and without this it runs as production:
 
