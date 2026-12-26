@@ -54,7 +54,8 @@ class Command(BaseCommand):
         """
         value = getattr(settings, name, None)
         cleansed = SafeExceptionReporterFilter().cleanse_setting(name, value)
-        # The django-stubs `Settings` type omits `is_overridden`, which `LazySettings` has.
+        # The django-stubs `Settings` type omits `is_overridden`, which `LazySettings`
+        # has.
         explicitly_set = settings.is_overridden(name)  # type: ignore[misc]
         if record.changed_after_setup(name, value, explicitly_set):
             layer_name = "portal settings module"

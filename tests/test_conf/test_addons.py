@@ -218,11 +218,13 @@ class TestProductionFailsClosedOnAnAddon:
     def test_a_failure_the_loader_did_not_expect_stops_the_start(self):
         from fairdm.conf.addons import discover_addon_setup_modules
 
-        with mock.patch(
-            "fairdm.conf.addons.import_module", side_effect=RuntimeError("boom")
+        with (
+            mock.patch(
+                "fairdm.conf.addons.import_module", side_effect=RuntimeError("boom")
+            ),
+            pytest.raises(ImproperlyConfigured, match="some_addon"),
         ):
-            with pytest.raises(ImproperlyConfigured, match="some_addon"):
-                discover_addon_setup_modules(["some_addon"], "production")
+            discover_addon_setup_modules(["some_addon"], "production")
 
     def test_a_failure_the_loader_did_not_expect_is_skipped_in_development(self):
         from fairdm.conf.addons import discover_addon_setup_modules
@@ -240,9 +242,9 @@ class TestProductionFailsClosedOnAnAddon:
             mock.patch(
                 "fairdm.conf.addons.get_module_path", side_effect=ValueError("package")
             ),
+            pytest.raises(ImproperlyConfigured, match="tests.test_conf.dummy_addon"),
         ):
-            with pytest.raises(ImproperlyConfigured, match="tests.test_conf.dummy_addon"):
-                discover_addon_setup_modules(["tests.test_conf.dummy_addon"], "production")
+            discover_addon_setup_modules(["tests.test_conf.dummy_addon"], "production")
 
 
 class TestAddonPartialFailure:

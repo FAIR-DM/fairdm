@@ -57,7 +57,8 @@ env = Env(
     BACKUP_PUBLIC_KEY=(str, ""),
     BACKUP_SERVER_NAME=(str, "fairdm"),
     REDIS_URL=(str, ""),
-    # Replace the broker and result backend that are otherwise REDIS_URL on databases 1 and 2.
+    # Replace the broker and result backend that are otherwise REDIS_URL on databases 1
+    # and 2.
     CELERY_BROKER_URL=(str, ""),
     CELERY_RESULT_BACKEND=(str, ""),
     # Declared here so settings/logging.py needn't build its own Env.

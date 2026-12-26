@@ -54,10 +54,10 @@ def discover_addon_setup_modules(
         path so a later failure applying that file can still name the addon.
 
     Raises:
-        ImproperlyConfigured: On the production baseline, an addon cannot be imported, has no
-            ``__fdm_setup_module__``, has a setup module that cannot be located, or fails
-            unexpectedly. Under ``development`` each of these is logged as a warning and the
-            addon is skipped.
+        ImproperlyConfigured: On the production baseline, an addon cannot be imported,
+            has no ``__fdm_setup_module__``, has a setup module that cannot be located,
+            or fails unexpectedly. Under ``development`` each of these is logged as a
+            warning and the addon is skipped.
     """
     from .checks import validate_addon_module
     from .environment import NON_PRODUCTION_ENVIRONMENTS
@@ -80,7 +80,8 @@ def discover_addon_setup_modules(
             if setup_module_path is None:
                 unusable(
                     addon_name,
-                    "does not define '__fdm_setup_module__', so no settings can be loaded from it.",
+                    "does not define '__fdm_setup_module__', "
+                    "so no settings can be loaded from it.",
                 )
                 continue
 

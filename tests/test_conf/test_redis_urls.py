@@ -1,4 +1,4 @@
-"""Tests for ``fairdm.conf.redis_urls``, which gives each Redis use its own database (FS-023)."""
+"""Tests for ``fairdm.conf.redis_urls``: each Redis use has its own database."""
 
 import pytest
 

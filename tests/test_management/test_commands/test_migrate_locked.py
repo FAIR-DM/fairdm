@@ -41,11 +41,13 @@ class TestMigrateLocked:
         assert not lock_is_held()
 
     def test_the_lock_is_released_when_migrate_fails(self):
-        with mock.patch(
-            "fairdm.management.commands.migrate_locked.call_command",
-            side_effect=RuntimeError("migration failed"),
+        with (
+            mock.patch(
+                "fairdm.management.commands.migrate_locked.call_command",
+                side_effect=RuntimeError("migration failed"),
+            ),
+            pytest.raises(RuntimeError, match="migration failed"),
         ):
-            with pytest.raises(RuntimeError, match="migration failed"):
-                call_command("migrate_locked")
+            call_command("migrate_locked")
 
         assert not lock_is_held()

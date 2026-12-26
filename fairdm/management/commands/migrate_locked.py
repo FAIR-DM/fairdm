@@ -2,8 +2,8 @@
 
 Every web container of a portal migrates the database as it starts. Two that start at
 once, as an update to a service with several replicas does, would otherwise run the same
-migrations at the same time. With the lock, the second waits until the first has finished
-and then finds nothing left to apply.
+migrations at the same time. With the lock, the second waits until the first has
+finished and then finds nothing left to apply.
 
 Usage::
 
@@ -14,8 +14,9 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import connection
 
-#: The key of the advisory lock, the bytes of ``fairdm`` read as one number. Every portal
-#: database has its own locks, so the key only has to be the same in every container.
+#: The key of the advisory lock, the bytes of ``fairdm`` read as one number. Every
+#: portal database has its own locks, so the key only has to be the same in every
+#: container.
 MIGRATION_LOCK_ID = int.from_bytes(b"fairdm", "big")
 
 
@@ -28,7 +29,7 @@ class Command(BaseCommand):
     )
 
     def handle(self, *args, **options) -> None:
-        """Take the lock, migrate, then release the lock even when the migration fails."""
+        """Take the lock, migrate, and release the lock even if the migration fails."""
         with connection.cursor() as cursor:
             cursor.execute("SELECT pg_advisory_lock(%s)", [MIGRATION_LOCK_ID])
             try:

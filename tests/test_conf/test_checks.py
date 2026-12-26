@@ -1,6 +1,7 @@
 """Integration tests for fairdm.conf configuration checks."""
 
 import asyncio
+import contextlib
 import io
 import sys
 from unittest import mock
@@ -1125,11 +1126,10 @@ class TestProductionGate:
         with (
             mock.patch("fairdm.backups.keys.BackupKey") as backup_key,
             django_assert_num_queries(0),
+            # The test settings fail other checks. Only the work done matters.
+            contextlib.suppress(SystemCheckError),
         ):
-            try:
-                apps.get_app_config("fairdm")._check_production_configuration()
-            except SystemCheckError:
-                pass  # The test settings fail other checks. Only the work done matters.
+            apps.get_app_config("fairdm")._check_production_configuration()
 
         backup_key.assert_not_called()
 

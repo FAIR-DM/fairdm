@@ -206,8 +206,8 @@ def setup(
 
     caller_globals = inspect.stack()[1][0].f_globals
 
-    # A settings module with no usable `__file__` (generated, or imported from an archive)
-    # cannot be anchored, so the portal override lookup is skipped.
+    # A settings module with no usable `__file__` (generated, or imported from an
+    # archive) cannot be anchored, so the portal override lookup is skipped.
     portal_settings_dir: Path | None = None
     caller_file = caller_globals.get("__file__")
     if caller_file:

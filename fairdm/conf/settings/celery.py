@@ -1,7 +1,7 @@
 """Celery settings: the Redis broker and result backend, on databases of their own.
 
-The broker and the result backend are ``REDIS_URL`` with its database replaced by 1 and 2, so
-flushing the cache, which uses the URL's own database, never empties the queue.
+The broker and the result backend are ``REDIS_URL`` with its database replaced by 1 and
+2, so flushing the cache, which uses the URL's own database, never empties the queue.
 ``CELERY_BROKER_URL`` and ``CELERY_RESULT_BACKEND`` replace them when set.
 
 Owns the background-task settings. A portal supplies task-specific time limits and the beat

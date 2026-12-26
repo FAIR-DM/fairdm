@@ -26,9 +26,10 @@ class DeployTags(Tags):
     #: checks, since a portal may run without a worker.
     production_critical = "production_critical"
     #: Checks that read the database or run ``gpg``. They stay deployment checks, so
-    #: ``check --deploy`` runs them, but ``FairDMConfig.ready()`` leaves them out of every
-    #: process's start. The image's web start runs them once with ``check --deploy --tag
-    #: web_start``, and a portal that does not use the image runs ``check --deploy`` itself.
+    #: ``check --deploy`` runs them, but ``FairDMConfig.ready()`` leaves them out of
+    #: every process's start. The image's web start runs them once with ``check --deploy
+    #: --tag web_start``, and a portal that does not use the image runs ``check
+    #: --deploy`` itself.
     web_start = "web_start"
 
 
@@ -271,12 +272,12 @@ CONTROL_ROOM_SETTINGS = {
 
 @register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
 def check_control_room_access(app_configs, **kwargs):
-    """Report fairdm.E802 for an installed control-room package open to every staff account.
+    """Report fairdm.E802 for an installed control-room package open to all staff.
 
     A package opens its panel to every staff account unless its dictionary requires a
-    superuser or names the groups that may open it. A portal changes the rule by assigning a
-    whole dictionary, so one that leaves out ``REQUIRE_SUPERUSER`` loses FairDM's rule
-    without any warning.
+    superuser or names the groups that may open it. A portal changes the rule by
+    assigning a whole dictionary, so one that leaves out ``REQUIRE_SUPERUSER`` loses
+    FairDM's rule without any warning.
     """
     errors = []
     for name, app in CONTROL_ROOM_SETTINGS.items():
@@ -292,9 +293,10 @@ def check_control_room_access(app_configs, **kwargs):
                 f"{name} neither requires a superuser nor names the groups that may "
                 f"open the {app} panel, so every staff account can open it.",
                 hint=(
-                    "Set 'REQUIRE_SUPERUSER': True in the dictionary, or name the groups "
-                    "that may open it in 'ALLOWED_GROUPS'. A dictionary assigned after "
-                    "fairdm.setup() replaces FairDM's, so repeat 'REQUIRE_SUPERUSER'."
+                    "Set 'REQUIRE_SUPERUSER': True in the dictionary, or name the "
+                    "groups that may open it in 'ALLOWED_GROUPS'. A dictionary "
+                    "assigned after fairdm.setup() replaces FairDM's, so repeat "
+                    "'REQUIRE_SUPERUSER'."
                 ),
                 id="fairdm.E802",
             )

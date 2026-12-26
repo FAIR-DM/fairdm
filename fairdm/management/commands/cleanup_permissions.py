@@ -55,11 +55,12 @@ class Command(BaseCommand):
 
     @staticmethod
     def _expected_permissions() -> set[tuple[int, str]]:
-        """Return the ``(content type id, codename)`` of every permission that should exist.
+        """Return ``(content type id, codename)`` for each permission that should exist.
 
-        Django gives a proxy model its own content type, so each model is looked up under
-        its own, not its concrete model's. django-adminactions adds one permission per
-        action to the concrete model's content type, without declaring it in any ``Meta``.
+        Django gives a proxy model its own content type, so each model is looked up
+        under its own, not its concrete model's. django-adminactions adds one permission
+        per action to the concrete model's content type, without declaring it in any
+        ``Meta``.
 
         Returns:
             The permissions the installed models and packages create.
@@ -85,9 +86,10 @@ class Command(BaseCommand):
             if adminactions_installed:
                 concrete_type = ContentType.objects.get_for_model(model)
                 for admin_action in actions:
-                    # Each action function carries the permission it needs as an attribute.
-                    base_permission = admin_action.base_permission  # type: ignore[attr-defined]
-                    codename = get_permission_codename(base_permission, opts)
+                    # Each action function carries the permission it needs as an
+                    # attribute, which the stubs do not declare.
+                    perm = admin_action.base_permission  # type: ignore[attr-defined]
+                    codename = get_permission_codename(perm, opts)
                     expected.add((concrete_type.id, codename[:100]))
 
         return expected
