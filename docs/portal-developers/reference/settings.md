@@ -752,7 +752,7 @@ The Celery settings use the `CELERY_` prefix, which FairDM's Celery application 
 REDIS_URL=redis://redis:6379/0
 ```
 
-The broker and the result backend follow `REDIS_URL`, each on a database of its own, unless `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` is set. The cache keeps the database in `REDIS_URL`, or `0` when it names none, the broker uses database `1` and the results database `2`. Clearing the cache then never clears the task queue.
+The broker and the result backend follow `REDIS_URL`, each on a database of its own, unless `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` is set. A `REDIS_URL` whose scheme is not `redis` or `rediss`, such as a `unix://` socket or a `redis+sentinel://` address, is left as written and not split into databases, so set `CELERY_BROKER_URL` and `CELERY_RESULT_BACKEND` yourself. The cache keeps the database in `REDIS_URL`, or `0` when it names none, the broker uses database `1` and the results database `2`. Clearing the cache then never clears the task queue.
 
 ```text
 REDIS_URL=redis://redis:6379/0

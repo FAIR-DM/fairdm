@@ -15,12 +15,13 @@ def with_database(url: str, database: int) -> str:
 
     Returns:
         The URL with ``/<database>`` as its path. An empty ``url`` is returned
-        unchanged, and so is a ``unix://`` socket URL, which names its database in the
-        query string.
+        unchanged, and so is any URL whose scheme is not ``redis`` or ``rediss``, such
+        as a ``unix://`` socket or ``redis+sentinel://`` URL, which name their
+        database in the query string or the path.
     """
     if not url:
         return url
     parts = urlsplit(url)
-    if parts.scheme == "unix":
+    if parts.scheme not in ("redis", "rediss"):
         return url
     return urlunsplit(parts._replace(path=f"/{database}"))

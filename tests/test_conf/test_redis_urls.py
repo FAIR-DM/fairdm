@@ -30,6 +30,11 @@ class TestWithDatabase:
     def test_an_unset_url_stays_unset(self):
         assert with_database("", 1) == ""
 
+    def test_a_sentinel_url_is_left_as_it_is(self):
+        url = "redis+sentinel://one:26379,two:26379/mymaster/0"
+
+        assert with_database(url, 1) == url
+
     def test_a_unix_socket_url_is_left_as_it_is(self):
         url = "unix:///run/redis/redis.sock?db=3"
 
