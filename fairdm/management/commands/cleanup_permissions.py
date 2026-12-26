@@ -26,7 +26,7 @@ class Command(BaseCommand):
         """Find the stale permissions, and delete them unless this is a dry run."""
         self.stdout.write(self.style.WARNING("Scanning for unused permissions..."))
 
-        expected = self._expected_permissions()
+        expected = self.expected_permissions()
         stale_perms = [
             perm
             for perm in Permission.objects.select_related("content_type")
@@ -54,7 +54,7 @@ class Command(BaseCommand):
         )
 
     @staticmethod
-    def _expected_permissions() -> set[tuple[int, str]]:
+    def expected_permissions() -> set[tuple[int, str]]:
         """Return ``(content type id, codename)`` for each permission that should exist.
 
         Django gives a proxy model its own content type, so each model is looked up

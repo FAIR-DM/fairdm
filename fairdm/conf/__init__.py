@@ -44,12 +44,12 @@ class Provenance:
 
     def __init__(self) -> None:
         self._layers: list[Layer] = []
-        self._composed: dict | None = None
+        self.composed: dict | None = None
 
     def reset(self) -> None:
         """Clear the record so a second ``setup()`` call replaces it rather than appends."""
         self._layers = []
-        self._composed = None
+        self.composed = None
 
     def add_layer(self, name: str, path: str | None, found: bool, settings) -> None:
         """Append one layer's outcome, in the order ``setup()`` applied it.
@@ -97,7 +97,7 @@ class Provenance:
             composed: The uppercase settings as ``setup()`` leaves them. Held in memory
                 only for ``changed_after_setup`` and never printed.
         """
-        self._composed = composed
+        self.composed = composed
 
     def changed_after_setup(self, setting: str, value, explicitly_set: bool) -> bool:
         """Return whether the settings module changed ``setting`` after ``setup()``.
@@ -116,14 +116,14 @@ class Provenance:
         Returns:
             ``False`` when no ``setup()`` has run since the record was last reset.
         """
-        if self._composed is None:
+        if self.composed is None:
             return False
-        if setting not in self._composed:
+        if setting not in self.composed:
             return explicitly_set
 
         from .setup import _written_keys
 
-        return bool(_written_keys({setting: self._composed[setting]}, {setting: value}))
+        return bool(_written_keys({setting: self.composed[setting]}, {setting: value}))
 
     def replace(self, layers) -> None:
         """Restore a previously captured layer list, discarding the current one.
@@ -135,7 +135,7 @@ class Provenance:
             layers: The layers to restore, in application order.
         """
         self._layers = list(layers)
-        self._composed = None
+        self.composed = None
 
 
 #: One instance per process. A settings module executes once, so ``setup()``

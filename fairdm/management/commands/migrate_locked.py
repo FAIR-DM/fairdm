@@ -44,10 +44,10 @@ class Command(BaseCommand):
                     stderr=self.stderr,
                 )
             finally:
-                self._unlock(cursor)
+                self.unlock(cursor)
 
     @staticmethod
-    def _unlock(cursor) -> None:
+    def unlock(cursor) -> None:
         """Release the lock, logging a failure so it never hides the migrate error."""
         try:
             cursor.execute("SELECT pg_advisory_unlock(%s)", [MIGRATION_LOCK_ID])
