@@ -10,8 +10,8 @@ from fairdm.core.searching import SEARCH_SIMILARITY
 def set_search_similarity(sender, connection, **kwargs):
     """Tell PostgreSQL how alike two words must be for the search to match them.
 
-    The trigram operators the search uses read their threshold from this session setting,
-    and PostgreSQL's own default is stricter than a mistyped word needs.
+    The trigram operators the search uses read their threshold from this session
+    setting, and PostgreSQL's own default is stricter than a mistyped word needs.
 
     Args:
         sender: The database backend class.

@@ -149,7 +149,8 @@ def search_filter(fields, searched):
         help_text=format_lazy(
             _(
                 "Only records with a word that starts like, or is close to, each word "
-                "sent, closest first. The same search as the portal's list. It matches {fields}."
+                "sent, closest first. The same search as the portal's list. "
+                "It matches {fields}."
             ),
             fields=searched,
         ),
@@ -498,7 +499,7 @@ class ContributorRecordsFilterSet(django_filters.FilterSet):
 
 
 class ProjectRecordsFilterSet(ContributorRecordsFilterSet):
-    """The project list's filters: those of every contributor's records, and the search."""
+    """The project list's filters: a contributor's records, and the search."""
 
     q = search_filter(
         SearchFields.project,
@@ -507,7 +508,7 @@ class ProjectRecordsFilterSet(ContributorRecordsFilterSet):
 
 
 class DatasetRecordsFilterSet(ContributorRecordsFilterSet):
-    """The dataset list's filters: those of every contributor's records, and the search."""
+    """The dataset list's filters: a contributor's records, and the search."""
 
     q = search_filter(
         SearchFields.dataset,

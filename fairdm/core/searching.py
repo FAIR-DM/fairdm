@@ -1,10 +1,10 @@
 """The fields each kind of record is searched by, and the one search that reads them.
 
-A list's search box, the pickers that choose a record, the site search, the API's lists
-and a registered type's own search fields all read the fields from here, so a record found
-on one surface is found on the others. :class:`RankedSearchFilter` is the search itself:
-every list and the site search run it, so the same text finds the same records in the same
-order everywhere.
+A list's search box, the pickers that choose a record, the site search, the API's
+lists and a registered type's own search fields all read the fields from here, so a
+record found on one surface is found on the others. :class:`RankedSearchFilter` is the
+search itself: every list and the site search run it, so the same text finds the same
+records in the same order everywhere.
 """
 
 from functools import reduce
@@ -16,14 +16,15 @@ from django.db.models.constants import LOOKUP_SEP
 from django.db.models.functions import Cast, Greatest, Upper
 from mvp.filters import SearchFilter
 
-#: How alike a word and a word of a field must be to match, from 0 (nothing in common) to 1
-#: (the same). ``pg_trgm`` reads it from its ``word_similarity_threshold`` setting, which the
-#: database connection is given when it opens (``fairdm.db.signals``). A typed word that is
-#: only the start of a word scores the share of its letter triples the word holds.
+#: How alike a word and a word of a field must be to match, from 0 (nothing in common)
+#: to 1 (the same). ``pg_trgm`` reads it from its ``word_similarity_threshold``
+#: setting, which each database connection is given when it opens
+#: (``fairdm.db.signals``). A typed word that is only the start of a word scores the
+#: share of its letter triples the word holds.
 SEARCH_SIMILARITY = 0.4
 
-#: The rank a record scores for a word found only in a field of another table, which holds no
-#: similarity score. It sits below a close match in the record's own fields.
+#: The rank a record scores for a word found only in a field of another table, which
+#: holds no similarity score. It sits below a close match in the record's own fields.
 JOINED_RANK = 0.3
 
 #: Fields that hold an identifier. A mistyped identifier names another record, so these
@@ -76,15 +77,15 @@ class SearchFields:
 class RankedSearchFilter(SearchFilter):
     """Match each typed word to the words of the searched fields, closest first.
 
-    A record matches when any typed word appears inside a field, or is close to a word of
-    one: the start of the word, or the word with a letter wrong. Fields of the record's
+    A record matches when any typed word appears inside a field, or is close to a
+    word of one: the start of the word, or the word with a letter wrong. Fields of the record's
     own table are matched with the trigram operators ``pg_trgm`` indexes
     (``fairdm.db.indexes.trigram_index``) and ranked by how close the best word comes.
     A field reached through a relation matches as a plain substring and ranks below a
     close match, so a record is never repeated for each row it matches.
 
-    The result is ordered closest first, then by ``ordering``, which ends with the primary
-    key so that a page of results is stable. A sort the person chooses is applied after
+    The result is ordered closest first, then by ``ordering``, which ends with the
+    primary key so that a page of results is stable. A sort the person chooses is applied after
     the search and replaces this order.
 
     Args:

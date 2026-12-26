@@ -350,6 +350,8 @@ A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records, `100` by default, unless `?p
 | Samples, measurements | Name, local ID and short identifier, and the fields a type names in `search_fields`. |
 | People, organizations | Name and alternative names. |
 
+The portal's filter sets define it once: `search_filter` in `fairdm.api.filters` builds the parameter, `ProjectRecordsFilterSet` and `DatasetRecordsFilterSet` carry it on the project and dataset lists, and the people and organization filter sets carry it too.
+
 A short identifier and a local ID match only when they contain the words sent, so one letter wrong names no other record. Each list's entry in the interactive documentation describes `q` in the same words.
 
 ### Records of one parent
