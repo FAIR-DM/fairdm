@@ -34,10 +34,12 @@ def msgfmt():
     if path is None and os.environ.get("CI"):
         apt = shutil.which("apt-get")
         if apt:
-            subprocess.run(  # noqa: S603 - fixed arguments
-                ["sudo", apt, "install", "-y", "gettext"],  # noqa: S607
-                check=False,
-            )
+            prefix = [] if os.geteuid() == 0 else ["sudo"]
+            for arguments in (["update"], ["install", "-y", "gettext"]):
+                subprocess.run(  # noqa: S603 - fixed arguments
+                    [*prefix, apt, *arguments],
+                    check=False,
+                )
         path = shutil.which("msgfmt")
     if path is None:
         pytest.fail(
