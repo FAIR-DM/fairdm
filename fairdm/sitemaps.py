@@ -1,8 +1,8 @@
 """The listing of a portal's public records that a search engine's crawler walks.
 
-The listing is a sitemap index at ``/sitemap.xml`` that leads to one sitemap for each kind of
-record. It lists only what a visitor who has not signed in may open, using the same rule the
-record pages use, so a private record is never named in it.
+The listing is a sitemap index at ``/sitemap.xml`` that leads to one sitemap for each
+kind of record. It lists only what a visitor who has not signed in may open, using the
+same rule the record pages use, so a private record is never named in it.
 """
 
 from dataclasses import dataclass
@@ -82,8 +82,15 @@ class IndexEntry:
     last_mod: object = None
 
 
-def _stop_indexing(response):
-    """Keep the listing itself out of search results, as it is not a page to read."""
+def keep_out_of_search_results(response):
+    """Mark a response so that search engines read it but never list it as a page.
+
+    Args:
+        response: The sitemap response.
+
+    Returns:
+        The same response, with its ``X-Robots-Tag`` header set.
+    """
     response.headers["X-Robots-Tag"] = "noindex, noodp, noarchive"
     return response
 
@@ -92,7 +99,8 @@ def _stop_indexing(response):
 def index(request):
     """Answer with the sitemap index: one entry for each page of each kind of record.
 
-    Addresses are written with the host the crawler asked, so a portal needs no site domain set.
+    Addresses are written with the host the crawler asked, so a portal needs no site
+    domain set.
 
     Args:
         request: The request.
@@ -111,7 +119,7 @@ def index(request):
             IndexEntry(f"{address}?p={page}", last_mod)
             for page in range(2, sitemap.paginator.num_pages + 1)
         )
-    return _stop_indexing(
+    return keep_out_of_search_results(
         TemplateResponse(
             request,
             "sitemap_index.xml",
@@ -145,7 +153,7 @@ def records(request, section):
         )
     except (EmptyPage, PageNotAnInteger) as error:
         raise Http404("No such page of the sitemap") from error
-    return _stop_indexing(
+    return keep_out_of_search_results(
         TemplateResponse(
             request,
             "sitemap.xml",
