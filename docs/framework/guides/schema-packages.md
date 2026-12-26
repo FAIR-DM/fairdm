@@ -76,6 +76,20 @@ snow_extras: (fairdm.W900) Addon 'snow_extras' imports 'NON_PRODUCTION_ENVIRONME
 
 The warning names the module, the name and the line. Move to a name the contract lists, or ask for yours to be added. FairDM's own tests run the check over the snow schema, so the package shows what the contract allows.
 
+## Checking it yourself
+
+The check is built from functions you can call while you write a package. `is_in_contract` answers for one name, and `breaches_in_package` reads a whole installed package:
+
+```pycon
+>>> from fairdm.conf.contract import breaches_in_package, is_in_contract
+>>> is_in_contract("fairdm.registry", "register")
+True
+>>> breaches_in_package("fairdm_example_schema")
+[]
+```
+
+Each breach it finds is a `Breach` with the `module` and `name` imported, the `path` of the file and the `line`. `breaches_in_source` does the same for the text of one file. `discover_schema_packages` returns the names of the installed schema packages, and `loaded_addons` in `fairdm.conf.addons` holds every package that `fairdm.setup()` set out to load, which is what the check reads.
+
 ## Publishing the package
 
 A schema package is published like any Python package, with the build backend its `pyproject.toml` names. It depends on `fairdm`, and a portal that installs it brings its own FairDM:
@@ -99,12 +113,10 @@ docker compose exec django python manage.py migrate
 
 Nothing else is written. The portal's types list, its sample and measurement pages and the snow profile page now include the package's.
 
-Loading code from an installed package when the portal starts is a decision the portal makes by installing it, so install only packages you trust. A portal that wants to load only the addons it names switches discovery off:
+Loading code from an installed package when the portal starts is a decision the portal makes by installing it, so install only packages you trust. A portal that wants to load only the addons it names switches discovery off with one environment variable, in its `stack.env` or wherever it sets its environment:
 
-```python
-import fairdm
-
-fairdm.setup(apps=["sediments"], addons=["loans"], discover_schemas=False)
+```text
+FAIRDM_DISCOVER_SCHEMAS=false
 ```
 
 `show_config` then lists only the packages named in `addons`.

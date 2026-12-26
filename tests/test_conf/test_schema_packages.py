@@ -56,8 +56,12 @@ class TestDiscovery:
         assert REFERENCE in module.INSTALLED_APPS
         assert "django.contrib.auth" in module.INSTALLED_APPS
 
-    def test_a_portal_can_switch_discovery_off(self, development, settings_module):
-        module = settings_module(setup_call="fairdm.setup(discover_schemas=False)")
+    def test_a_portal_can_switch_discovery_off(
+        self, development, settings_module, monkeypatch
+    ):
+        monkeypatch.setenv("FAIRDM_DISCOVER_SCHEMAS", "false")
+
+        module = settings_module(setup_call="fairdm.setup()")
 
         assert REFERENCE not in module.INSTALLED_APPS
 

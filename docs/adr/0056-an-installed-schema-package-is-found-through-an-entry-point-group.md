@@ -8,7 +8,8 @@ A package that holds a community's schema declares itself in the `fairdm.schemas
 group of its `pyproject.toml`, naming its addon package. `fairdm.setup()` reads that group and
 loads every package it finds as an addon, after the addons the portal names in `addons=`. A
 package that both is named and declares itself is loaded once, where the portal named it. A
-portal that wants only what it names passes `discover_schemas=False` to `fairdm.setup()`.
+portal that wants only what it names sets the environment variable `FAIRDM_DISCOVER_SCHEMAS` to
+`false`.
 
 What an addon may rely on is written down once, in `fairdm.conf.contract.ADDON_CONTRACT`: a
 list of public modules and the names each one offers. A start-up system check, `fairdm.W900`,
@@ -28,7 +29,7 @@ be listed.
 
 Loading code from an installed package at start-up is a trust decision. Anyone who can install
 a package into the portal's environment could already run code in it, so discovery adds no new
-privilege, and `discover_schemas=False` is the way to decline it.
+privilege, and that variable is the way to decline it.
 
 ## Revisit if
 

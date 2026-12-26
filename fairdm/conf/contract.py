@@ -167,4 +167,5 @@ def breaches_in_package(package: str) -> list[Breach]:
 
 
 def _is_fairdm(module: str) -> bool:
+    """Say whether ``module`` is ``fairdm`` or one of its submodules."""
     return module == "fairdm" or module.startswith("fairdm.")

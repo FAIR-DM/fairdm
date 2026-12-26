@@ -22,7 +22,7 @@ setting in an earlier one:
 2. FairDM's own override module for the resolved environment, if it ships
    one. Only ``development.py`` today.
 3. Settings contributed by addons named in the ``addons=`` argument, then by the installed
-   schema packages.
+   schema packages, unless ``FAIRDM_DISCOVER_SCHEMAS`` is false.
 4. The portal's own override module for the resolved environment, resolved
    beside its settings module regardless of directory name.
 5. Assignments the portal's settings module makes after ``setup()`` returns —
@@ -44,7 +44,7 @@ from django.core.exceptions import ImproperlyConfigured
 from split_settings.tools import include
 
 from . import record
-from .addons import load_addons
+from .addons import DISCOVER_SCHEMAS_VARIABLE, load_addons
 
 logger = logging.getLogger(__name__)
 
@@ -175,7 +175,6 @@ def setup(
     addons: list[str] | None = None,
     base_dir: Path | None = None,
     env_file: str | None = None,
-    discover_schemas: bool = True,
 ) -> None:
     """Initialize FairDM configuration with environment-specific settings.
 
@@ -188,9 +187,6 @@ def setup(
         addons: List of FairDM addon packages to enable.
         base_dir: Project base directory (auto-detected if not provided).
         env_file: Optional path to .env file to load.
-        discover_schemas: Whether to load the installed schema packages, those that join
-            the ``fairdm.schemas`` entry point group, after the addons named in
-            ``addons``. Pass ``False`` for a portal that loads only what it names.
 
     Raises:
         ImproperlyConfigured: An addon's setup module fails while applying in production.
@@ -317,7 +313,9 @@ def setup(
     # found.
     applied_addon_modules: list[str] = []
     before = _snapshot_scope(caller_globals)
-    for addon_name, module_path in load_addons(addons, env_profile, discover_schemas):
+    for addon_name, module_path in load_addons(
+        addons, env_profile, env.bool(DISCOVER_SCHEMAS_VARIABLE, default=True)
+    ):
         scratch = _scratch_scope(caller_globals)
         try:
             include(module_path, scope=scratch)

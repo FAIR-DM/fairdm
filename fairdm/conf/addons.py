@@ -14,6 +14,9 @@ from django.core.exceptions import ImproperlyConfigured
 
 logger = logging.getLogger(__name__)
 
+DISCOVER_SCHEMAS_VARIABLE = "FAIRDM_DISCOVER_SCHEMAS"
+"""The environment variable that switches discovery of installed schema packages off."""
+
 SCHEMA_ENTRY_POINT_GROUP = "fairdm.schemas"
 """The entry point group an installed schema package joins to be found at start-up."""
 
