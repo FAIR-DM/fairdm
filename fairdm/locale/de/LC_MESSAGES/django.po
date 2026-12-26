@@ -40,8 +40,8 @@ msgid ""
 "Only people with a verified affiliation to this organization that has not "
 "ended."
 msgstr ""
-"Nur Personen mit einer bestätigten Zugehörigkeit zu dieser Organisation, die"
-" nicht beendet ist."
+"Nur Personen mit einer bestätigten Zugehörigkeit zu dieser Organisation, die "
+"nicht beendet ist."
 
 #: api/filters.py
 msgid "a person's name and alternative names"
@@ -83,13 +83,13 @@ msgid ""
 "Only the organization holding this identifier, given as the value or as its "
 "address."
 msgstr ""
-"Nur die Organisation, die diese Kennung besitzt, angegeben als Wert oder als"
-" Adresse."
+"Nur die Organisation, die diese Kennung besitzt, angegeben als Wert oder als "
+"Adresse."
 
 #: api/filters.py
 msgid ""
-"Only the public records this person or organization is credited on, given as"
-" its short identifier."
+"Only the public records this person or organization is credited on, given as "
+"its short identifier."
 msgstr ""
 "Nur die öffentlichen Einträge, in denen diese Person oder Organisation "
 "genannt wird, angegeben als Kurzkennung."
@@ -114,8 +114,7 @@ msgstr ""
 #: api/schema.py
 msgid "The measurement types this portal holds, each with its own endpoints."
 msgstr ""
-"Die Messungstypen, die dieses Portal enthält, jeweils mit eigenen "
-"Endpunkten."
+"Die Messungstypen, die dieses Portal enthält, jeweils mit eigenen Endpunkten."
 
 #: api/schema.py
 msgid "list"
@@ -168,8 +167,7 @@ msgstr "Die Einheit muss eine der folgenden sein: {units}."
 
 #: api/viewsets.py
 msgid "This record cannot be deleted in its present state."
-msgstr ""
-"Dieser Eintrag kann in seinem aktuellen Zustand nicht gelöscht werden."
+msgstr "Dieser Eintrag kann in seinem aktuellen Zustand nicht gelöscht werden."
 
 #: api/viewsets.py
 msgid "A published dataset cannot be deleted."
@@ -322,8 +320,8 @@ msgstr "Autovervollständigung"
 msgid "Private record"
 msgstr "Privater Eintrag"
 
-#: contrib/autocomplete/fields.py core/dataset/forms.py
-#: core/dataset/plugins.py core/dataset/templates/dataset/dataset_detail.html
+#: contrib/autocomplete/fields.py core/dataset/forms.py core/dataset/plugins.py
+#: core/dataset/templates/dataset/dataset_detail.html
 #: core/measurement/plugins.py core/project/apps.py
 #: core/project/templates/cotton/project/card.html
 #: core/project/templates/project/project_detail.html core/sample/plugins.py
@@ -608,21 +606,21 @@ msgid ""
 "another, or give someone the “Can manage” level on it first."
 msgstr ""
 "Niemand, der sich anmelden kann, könnte dort diese(n) %(kind)s verwalten. "
-"Wählen Sie eine andere Option oder geben Sie zuerst jemandem die Stufe „Kann"
-" verwalten“ dafür."
+"Wählen Sie eine andere Option oder geben Sie zuerst jemandem die Stufe „Kann "
+"verwalten“ dafür."
 
 #: contrib/contributors/adapters.py
 msgid ""
-"Another ORCID iD is already linked to your account. Unlink it before linking"
-" this one."
+"Another ORCID iD is already linked to your account. Unlink it before linking "
+"this one."
 msgstr ""
 "Mit Ihrem Konto ist bereits eine andere ORCID iD verknüpft. Heben Sie diese "
 "Verknüpfung auf, bevor Sie diese verknüpfen."
 
 #: contrib/contributors/adapters.py
 msgid ""
-"This ORCID iD is already held by another profile on this portal. Contact the"
-" portal's staff if it is yours."
+"This ORCID iD is already held by another profile on this portal. Contact the "
+"portal's staff if it is yours."
 msgstr ""
 "Diese ORCID iD gehört bereits zu einem anderen Profil auf diesem Portal. "
 "Wenden Sie sich an die Mitarbeitenden des Portals, falls es Ihre ist."
@@ -642,8 +640,8 @@ msgid ""
 "You do not have permission to change this Admin or Owner affiliation with "
 "%(organization)s."
 msgstr ""
-"Sie haben nicht die Berechtigung, diese Admin- oder Eigentümer-Zugehörigkeit"
-" zu %(organization)s zu ändern."
+"Sie haben nicht die Berechtigung, diese Admin- oder Eigentümer-Zugehörigkeit "
+"zu %(organization)s zu ändern."
 
 #: contrib/contributors/admin.py
 msgid "Claimed Status"
@@ -842,8 +840,8 @@ msgstr "ORCID iD"
 
 #: contrib/contributors/forms/contribution.py
 msgid ""
-"Enter the ORCID iD to automatically retrieve contributor information. Search"
-" for ORCIDs at https://orcid.org/orcid-search/search"
+"Enter the ORCID iD to automatically retrieve contributor information. Search "
+"for ORCIDs at https://orcid.org/orcid-search/search"
 msgstr ""
 "Geben Sie die ORCID iD ein, um die Angaben zu den Beitragenden automatisch "
 "abzurufen. ORCIDs finden Sie unter https://orcid.org/orcid-search/search"
@@ -871,8 +869,8 @@ msgstr "Deaktivieren, wenn dies eine frühere Zugehörigkeit ist."
 
 #: contrib/contributors/forms/contribution.py
 msgid ""
-"Full name as it should appear in citations. If blank, will be generated from"
-" first and last name."
+"Full name as it should appear in citations. If blank, will be generated from "
+"first and last name."
 msgstr ""
 "Vollständiger Name, wie er in Zitierungen erscheinen soll. Wenn leer, wird "
 "er aus Vor- und Nachname erzeugt."
@@ -1023,8 +1021,8 @@ msgid ""
 "Select the Person record that should survive the merge. The current record "
 "will be deleted."
 msgstr ""
-"Wählen Sie den Personeneintrag aus, der die Zusammenführung überdauern soll."
-" Der aktuelle Eintrag wird gelöscht."
+"Wählen Sie den Personeneintrag aus, der die Zusammenführung überdauern soll. "
+"Der aktuelle Eintrag wird gelöscht."
 
 #: contrib/contributors/forms/person.py
 msgid "A person cannot be merged into themselves."
@@ -1167,8 +1165,7 @@ msgstr "Der Name, unter dem die Organisation öffentlich bekannt ist."
 #: contrib/contributors/forms/profile.py
 msgid "A few lines about what the organization does. Markdown is supported."
 msgstr ""
-"Ein paar Zeilen darüber, was die Organisation tut. Markdown wird "
-"unterstützt."
+"Ein paar Zeilen darüber, was die Organisation tut. Markdown wird unterstützt."
 
 #: contrib/contributors/forms/profile.py
 msgid "Online"
@@ -1262,8 +1259,8 @@ msgstr "Synchronisierungsstatus"
 
 #: contrib/contributors/models.py
 msgid ""
-"Whether the last fetch from the external provider succeeded. Blank until one"
-" is tried."
+"Whether the last fetch from the external provider succeeded. Blank until one "
+"is tried."
 msgstr ""
 "Ob der letzte Abruf vom externen Anbieter erfolgreich war. Leer, bis einer "
 "versucht wurde."
@@ -1282,8 +1279,8 @@ msgstr "Konfiguration"
 
 #: contrib/contributors/models.py
 msgid ""
-"Extra settings for this contributor, stored as JSON. Leave it empty unless a"
-" site extension tells you what to put here."
+"Extra settings for this contributor, stored as JSON. Leave it empty unless a "
+"site extension tells you what to put here."
 msgstr ""
 "Zusätzliche Einstellungen für diese beitragende Person, als JSON "
 "gespeichert. Lassen Sie das Feld leer, sofern Ihnen keine Erweiterung der "
@@ -1436,8 +1433,8 @@ msgstr "Enddatum"
 #: contrib/contributors/models.py
 msgid ""
 "When the affiliation ended. Leave blank for active affiliations. Setting an "
-"end date ends any rights the affiliation's type would otherwise confer, such"
-" as manage_organization for an owner."
+"end date ends any rights the affiliation's type would otherwise confer, such "
+"as manage_organization for an owner."
 msgstr ""
 "Wann die Zugehörigkeit endete. Für aktive Zugehörigkeiten leer lassen. Mit "
 "einem Enddatum enden alle Rechte, die der Typ der Zugehörigkeit sonst "
@@ -1669,8 +1666,7 @@ msgstr "Die Zugehörigkeit von %(person)s zu %(organization)s ist beendet."
 #: contrib/contributors/models.py
 #, python-format
 msgid ""
-"%(person)s's affiliation with %(organization)s is still pending "
-"verification."
+"%(person)s's affiliation with %(organization)s is still pending verification."
 msgstr ""
 "Die Zugehörigkeit von %(person)s zu %(organization)s wartet noch auf "
 "Bestätigung."
@@ -1708,8 +1704,7 @@ msgstr "Die ID des Objekts, dem dieser Beitrag zugeordnet ist."
 #: contrib/contributors/models.py
 msgid "The person or organisation that contributed to the project or dataset."
 msgstr ""
-"Die Person oder Organisation, die zum Projekt oder Datensatz beigetragen "
-"hat."
+"Die Person oder Organisation, die zum Projekt oder Datensatz beigetragen hat."
 
 #: contrib/contributors/models.py
 msgid "The roles assigned to the contributor for this contribution."
@@ -1760,8 +1755,8 @@ msgstr "Beiträge"
 
 #: contrib/contributors/models.py
 msgid ""
-"Superusers cannot be contributors. Please remove the superuser status or use"
-" a different account."
+"Superusers cannot be contributors. Please remove the superuser status or use "
+"a different account."
 msgstr ""
 "Superuser können keine Beitragenden sein. Bitte entfernen Sie den Superuser-"
 "Status oder verwenden Sie ein anderes Konto."
@@ -1789,8 +1784,8 @@ msgstr "Details"
 
 #: contrib/contributors/models.py
 msgid ""
-"The values the profile held before they were withheld. They name the person,"
-" so they are never shown."
+"The values the profile held before they were withheld. They name the person, "
+"so they are never shown."
 msgstr ""
 "Die Werte, die das Profil vor dem Zurückhalten enthielt. Sie nennen die "
 "Person und werden daher nie angezeigt."
@@ -1895,8 +1890,7 @@ msgstr "Fehlergrund"
 
 #: contrib/contributors/models.py
 msgid "Why the claim was refused, when it failed."
-msgstr ""
-"Warum die Beanspruchung abgelehnt wurde, falls sie fehlgeschlagen ist."
+msgstr "Warum die Beanspruchung abgelehnt wurde, falls sie fehlgeschlagen ist."
 
 #: contrib/contributors/models.py
 msgid "Further details of the attempt, kept for the record."
@@ -1931,8 +1925,8 @@ msgstr "Übersicht"
 #: contrib/contributors/plugins/overview.py
 #: contrib/contributors/templates/cotton/contributor/tab/region.html
 #: contrib/contributors/views/organization.py menus.py search.py
-#: templates/cotton/landing/community.html
-#: templates/cotton/landing/footer.html views/generic.py
+#: templates/cotton/landing/community.html templates/cotton/landing/footer.html
+#: views/generic.py
 msgid "Organizations"
 msgstr "Organisationen"
 
@@ -1977,8 +1971,8 @@ msgstr "Ihr Profil"
 
 #: contrib/contributors/plugins/overview.py
 msgid ""
-"A complete profile is how other researchers recognise your work and tell you"
-" apart from someone with the same name."
+"A complete profile is how other researchers recognise your work and tell you "
+"apart from someone with the same name."
 msgstr ""
 "Ein vollständiges Profil hilft anderen Forschenden, Ihre Arbeit zu erkennen "
 "und Sie von jemandem mit demselben Namen zu unterscheiden."
@@ -2074,8 +2068,8 @@ msgstr "Meine Datensätze"
 msgid ""
 "The public datasets you're credited on, as others see them on your profile."
 msgstr ""
-"Die öffentlichen Datensätze, in denen Sie genannt sind, so wie andere sie in"
-" Ihrem Profil sehen."
+"Die öffentlichen Datensätze, in denen Sie genannt sind, so wie andere sie in "
+"Ihrem Profil sehen."
 
 #: contrib/contributors/plugins/person.py
 #, python-format
@@ -2325,8 +2319,7 @@ msgstr ""
 #: contrib/contributors/services/crediting.py
 #, python-format
 msgid ""
-"They hold “%(level)s” from the %(kind)s above, and it cannot be lowered "
-"here."
+"They hold “%(level)s” from the %(kind)s above, and it cannot be lowered here."
 msgstr ""
 "Die Person hat „%(level)s“ von oben (%(kind)s), und das kann hier nicht "
 "herabgesetzt werden."
@@ -2389,8 +2382,7 @@ msgstr "Der Eigentümer von %(organization)s kann hier nicht geändert werden."
 
 #: contrib/contributors/services/managing.py
 msgid "That change conflicts with one made at the same time."
-msgstr ""
-"Diese Änderung steht im Konflikt mit einer gleichzeitig vorgenommenen."
+msgstr "Diese Änderung steht im Konflikt mit einer gleichzeitig vorgenommenen."
 
 #: contrib/contributors/services/managing.py
 msgid "That person is not waiting."
@@ -2416,8 +2408,8 @@ msgstr "Nur ein Verwalter kann zum Mitglied gemacht werden."
 #: contrib/contributors/services/managing.py
 msgid "Only a member can be removed. Make a manager a member first."
 msgstr ""
-"Nur ein Mitglied kann entfernt werden. Machen Sie einen Verwalter zuerst zum"
-" Mitglied."
+"Nur ein Mitglied kann entfernt werden. Machen Sie einen Verwalter zuerst zum "
+"Mitglied."
 
 #: contrib/contributors/services/managing.py
 msgid "Only the owner can hand over ownership."
@@ -2453,8 +2445,8 @@ msgid ""
 "Someone can sign in to %(person)s, so only a superuser may merge it into "
 "another person."
 msgstr ""
-"Jemand kann sich bei %(person)s anmelden, daher darf nur ein Superuser diese"
-" Person mit einer anderen zusammenführen."
+"Jemand kann sich bei %(person)s anmelden, daher darf nur ein Superuser diese "
+"Person mit einer anderen zusammenführen."
 
 #: contrib/contributors/services/merge.py
 #, python-format
@@ -2463,16 +2455,16 @@ msgid ""
 "not lost or given to someone else by the merge."
 msgstr ""
 "%(person)s hat eine Portalrolle. Entziehen Sie die Rolle vor dem "
-"Zusammenführen, damit sie nicht verloren geht oder durch die Zusammenführung"
-" an jemand anderen vergeben wird."
+"Zusammenführen, damit sie nicht verloren geht oder durch die Zusammenführung "
+"an jemand anderen vergeben wird."
 
 #: contrib/contributors/services/merge.py
 #, python-format
 msgid ""
 "%(person)s has an organisation request waiting. Decide it before merging."
 msgstr ""
-"Für %(person)s wartet eine Organisationsanfrage. Entscheiden Sie darüber vor"
-" dem Zusammenführen."
+"Für %(person)s wartet eine Organisationsanfrage. Entscheiden Sie darüber vor "
+"dem Zusammenführen."
 
 #: contrib/contributors/services/registries.py
 msgid "No current employment listed"
@@ -2607,8 +2599,7 @@ msgstr "Dieses Profil wurde an diesem Datum erstmals zum Portal hinzugefügt."
 #: contrib/contributors/templates/contributors/organization_detail.html
 msgid "The number of community members associated with this organization."
 msgstr ""
-"Die Anzahl der Community-Mitglieder, die dieser Organisation zugeordnet "
-"sind."
+"Die Anzahl der Community-Mitglieder, die dieser Organisation zugeordnet sind."
 
 #: contrib/contributors/templates/contributors/organization_detail.html
 #: contrib/contributors/templates/cotton/person_card.html
@@ -2672,8 +2663,8 @@ msgstr "Beitritt anfragen"
 
 #: contrib/contributors/templates/contributors/overview/organization.html
 msgid ""
-"Ask the organization's administrators to add you as a member, so it shows as"
-" your affiliation."
+"Ask the organization's administrators to add you as a member, so it shows as "
+"your affiliation."
 msgstr ""
 "Bitten Sie die Administratoren der Organisation, Sie als Mitglied "
 "hinzuzufügen, damit sie als Ihre Zugehörigkeit angezeigt wird."
@@ -2836,8 +2827,8 @@ msgid ""
 "Send a message through the portal, without either of you sharing an email "
 "address."
 msgstr ""
-"Senden Sie eine Nachricht über das Portal, ohne dass einer von Ihnen eine "
-"E-Mail-Adresse preisgibt."
+"Senden Sie eine Nachricht über das Portal, ohne dass einer von Ihnen eine E-"
+"Mail-Adresse preisgibt."
 
 #: contrib/contributors/templates/contributors/overview/person.html
 msgid "Profile at a glance"
@@ -2856,8 +2847,8 @@ msgid ""
 "You haven't written a biography yet. A few lines on your research help "
 "visitors recognise your work and see why your data matters."
 msgstr ""
-"Sie haben noch keine Biografie verfasst. Ein paar Zeilen über Ihre Forschung"
-" helfen Besuchern, Ihre Arbeit zu erkennen und zu sehen, warum Ihre Daten "
+"Sie haben noch keine Biografie verfasst. Ein paar Zeilen über Ihre Forschung "
+"helfen Besuchern, Ihre Arbeit zu erkennen und zu sehen, warum Ihre Daten "
 "wichtig sind."
 
 #: contrib/contributors/templates/contributors/overview/person.html
@@ -2885,8 +2876,8 @@ msgid ""
 "You aren't credited on any public dataset yet. Credits are added by the "
 "people who manage each dataset."
 msgstr ""
-"Sie sind bei keinem öffentlichen Datensatz genannt. Die Nennungen werden von"
-" den Personen hinzugefügt, die den jeweiligen Datensatz verwalten."
+"Sie sind bei keinem öffentlichen Datensatz genannt. Die Nennungen werden von "
+"den Personen hinzugefügt, die den jeweiligen Datensatz verwalten."
 
 #: contrib/contributors/templates/contributors/overview/person.html
 msgid "Not credited on any public dataset yet."
@@ -2929,15 +2920,14 @@ msgstr ""
 msgid ""
 "Your email address, password and connected sign-ins are managed in your <a "
 "href=\"%(account_centre_url)s\" class=\"link\">account centre</a>. The "
-"organizations you work at are managed in <a "
-"href=\"%(affiliations_url)s?next=profile\" class=\"link\">the where you work"
-" step</a>."
+"organizations you work at are managed in <a href=\"%(affiliations_url)s?"
+"next=profile\" class=\"link\">the where you work step</a>."
 msgstr ""
 "Ihre E-Mail-Adresse, Ihr Passwort und verbundene Anmeldungen verwalten Sie "
-"in Ihrer <a href=\"%(account_centre_url)s\" "
-"class=\"link\">Kontozentrale</a>. Die Organisationen, bei denen Sie "
-"arbeiten, verwalten Sie im <a href=\"%(affiliations_url)s?next=profile\" "
-"class=\"link\">Schritt „Wo Sie arbeiten“</a>."
+"in Ihrer <a href=\"%(account_centre_url)s\" class=\"link\">Kontozentrale</"
+"a>. Die Organisationen, bei denen Sie arbeiten, verwalten Sie im <a "
+"href=\"%(affiliations_url)s?next=profile\" class=\"link\">Schritt „Wo Sie "
+"arbeiten“</a>."
 
 #: contrib/contributors/templates/contributors/tab/head.html
 #: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
@@ -3005,8 +2995,8 @@ msgstr "Organisationshierarchie"
 
 #: contrib/contributors/templates/cotton/card/hierarchy.html
 msgid ""
-"No parent organization and no institutes, departments or groups are recorded"
-" for this organization."
+"No parent organization and no institutes, departments or groups are recorded "
+"for this organization."
 msgstr ""
 "Für diese Organisation sind weder eine übergeordnete Organisation noch "
 "Institute, Abteilungen oder Gruppen erfasst."
@@ -3050,8 +3040,8 @@ msgstr[1] "%(counter)s Einträge"
 
 #: contrib/contributors/templates/cotton/card/roles.html
 msgid ""
-"No roles recorded yet. Roles appear here once a credit says how the work was"
-" done."
+"No roles recorded yet. Roles appear here once a credit says how the work was "
+"done."
 msgstr ""
 "Noch keine Rollen erfasst. Rollen erscheinen hier, sobald eine Nennung "
 "angibt, wie die Arbeit erfolgte."
@@ -3328,8 +3318,8 @@ msgstr "Rückgängig machen"
 #, python-format
 msgid "Roles say how this organization is credited on this %(kind)s."
 msgstr ""
-"Rollen geben an, wie diese Organisation bei diesem Objekt (%(kind)s) genannt"
-" wird."
+"Rollen geben an, wie diese Organisation bei diesem Objekt (%(kind)s) genannt "
+"wird."
 
 #: contrib/contributors/templates/cotton/contributor/tab/roles_field.html
 #, python-format
@@ -3457,8 +3447,7 @@ msgstr ""
 
 #: contrib/formats/shipped.py
 msgid "The citation, for LaTeX and most reference managers."
-msgstr ""
-"Die Zitierung für LaTeX und die meisten Literaturverwaltungsprogramme."
+msgstr "Die Zitierung für LaTeX und die meisten Literaturverwaltungsprogramme."
 
 #: contrib/formats/shipped.py
 msgid "The citation, for EndNote, Zotero and Mendeley."
@@ -3469,8 +3458,8 @@ msgid ""
 "Upload logos and icons for light and dark themes, as PNG, JPEG or ICO. SVG "
 "is not accepted."
 msgstr ""
-"Laden Sie Logos und Symbole für helle und dunkle Designs hoch, als PNG, JPEG"
-" oder ICO. SVG wird nicht akzeptiert."
+"Laden Sie Logos und Symbole für helle und dunkle Designs hoch, als PNG, JPEG "
+"oder ICO. SVG wird nicht akzeptiert."
 
 #: contrib/identity/apps.py contrib/onboarding/menus.py
 msgid "Identity"
@@ -3741,8 +3730,7 @@ msgstr "Keine Spalte der Datei ist einem Feld zugeordnet."
 #: contrib/import_export/matching.py
 #, python-format
 msgid "Two columns are matched to %(column)s. Match only one of them."
-msgstr ""
-"Zwei Spalten sind %(column)s zugeordnet. Ordnen Sie nur eine davon zu."
+msgstr "Zwei Spalten sind %(column)s zugeordnet. Ordnen Sie nur eine davon zu."
 
 #: contrib/import_export/matching.py
 #, python-format
@@ -3758,8 +3746,8 @@ msgstr "Neue Einträge benötigen %(columns)s, und keine davon ist zugeordnet."
 #: contrib/import_export/matching.py
 msgid "Updating needs a Portal ID or Local ID column to find each record."
 msgstr ""
-"Zum Aktualisieren wird eine Spalte „Portal-ID“ oder „Lokale ID“ benötigt, um"
-" jeden Eintrag zu finden."
+"Zum Aktualisieren wird eine Spalte „Portal-ID“ oder „Lokale ID“ benötigt, um "
+"jeden Eintrag zu finden."
 
 #: contrib/import_export/matching.py
 msgid ""
@@ -4214,8 +4202,7 @@ msgstr "Spalten von %(file)s zuordnen"
 
 #: contrib/import_export/plugins.py
 #, python-format
-msgid ""
-"Each column of your file fills one field of a %(type)s, or is left out."
+msgid "Each column of your file fills one field of a %(type)s, or is left out."
 msgstr ""
 "Jede Spalte Ihrer Datei füllt ein Feld von %(type)s oder wird ausgelassen."
 
@@ -4304,8 +4291,7 @@ msgstr "Die Datei ist keine Excel-Arbeitsmappe, die diese Seite öffnen kann."
 
 #: contrib/import_export/reader.py
 msgid "The file is not an OpenDocument spreadsheet this page can open."
-msgstr ""
-"Die Datei ist keine OpenDocument-Tabelle, die diese Seite öffnen kann."
+msgstr "Die Datei ist keine OpenDocument-Tabelle, die diese Seite öffnen kann."
 
 #: contrib/import_export/reader.py
 msgid "Unknown format."
@@ -4354,11 +4340,11 @@ msgstr ""
 
 #: contrib/import_export/resources.py
 msgid ""
-"Several records in this dataset have this Local ID. Add the portal ID to say"
-" which."
+"Several records in this dataset have this Local ID. Add the portal ID to say "
+"which."
 msgstr ""
-"Mehrere Einträge in diesem Datensatz haben diese lokale ID. Ergänzen Sie die"
-" Portal-ID, um anzugeben, welcher gemeint ist."
+"Mehrere Einträge in diesem Datensatz haben diese lokale ID. Ergänzen Sie die "
+"Portal-ID, um anzugeben, welcher gemeint ist."
 
 #: contrib/import_export/resources.py
 #, python-format
@@ -4391,8 +4377,8 @@ msgstr "Eine andere Zeile dieser Datei betrifft denselben Eintrag."
 
 #: contrib/import_export/runner.py
 msgid ""
-"The dataset changed since the check, so nothing was imported. Review the new"
-" check and import again."
+"The dataset changed since the check, so nothing was imported. Review the new "
+"check and import again."
 msgstr ""
 "Der Datensatz hat sich seit der Prüfung geändert, daher wurde nichts "
 "importiert. Sehen Sie sich die neue Prüfung an und importieren Sie erneut."
@@ -4563,8 +4549,8 @@ msgstr ""
 
 #: contrib/import_export/schema.py
 msgid ""
-"The sample the measurement was made on: its portal ID, or its Local ID if it"
-" is in this dataset."
+"The sample the measurement was made on: its portal ID, or its Local ID if it "
+"is in this dataset."
 msgstr ""
 "Die Probe, an der die Messung vorgenommen wurde: ihre Portal-ID oder ihre "
 "lokale ID, wenn sie in diesem Datensatz ist."
@@ -4623,8 +4609,8 @@ msgid ""
 "The distance in metres within which the true place lies. Needs a latitude "
 "and longitude."
 msgstr ""
-"Der Abstand in Metern, innerhalb dessen der tatsächliche Ort liegt. Benötigt"
-" einen Breiten- und einen Längengrad."
+"Der Abstand in Metern, innerhalb dessen der tatsächliche Ort liegt. Benötigt "
+"einen Breiten- und einen Längengrad."
 
 #: contrib/import_export/tasks.py
 msgid "The check took too long and was stopped."
@@ -4643,14 +4629,13 @@ msgstr ""
 
 #: contrib/import_export/tasks.py
 msgid "The import failed unexpectedly. Nothing was written."
-msgstr ""
-"Der Import ist unerwartet fehlgeschlagen. Es wurde nichts geschrieben."
+msgstr "Der Import ist unerwartet fehlgeschlagen. Es wurde nichts geschrieben."
 
 #: contrib/import_export/tasks.py
 msgid "The undo took too long and was stopped. Nothing was changed."
 msgstr ""
-"Das Rückgängigmachen dauerte zu lange und wurde abgebrochen. Es wurde nichts"
-" geändert."
+"Das Rückgängigmachen dauerte zu lange und wurde abgebrochen. Es wurde nichts "
+"geändert."
 
 #: contrib/import_export/tasks.py
 msgid "The undo failed. Nothing was changed."
@@ -4754,8 +4739,8 @@ msgid ""
 "The undo runs in the background. You can leave this page; the undo carries "
 "on and the import is listed under Past imports."
 msgstr ""
-"Das Rückgängigmachen läuft im Hintergrund. Sie können diese Seite verlassen;"
-" es läuft weiter, und der Import steht unter „Frühere Importe“."
+"Das Rückgängigmachen läuft im Hintergrund. Sie können diese Seite verlassen; "
+"es läuft weiter, und der Import steht unter „Frühere Importe“."
 
 #: contrib/import_export/templates/import_export/import_job.html
 msgid ""
@@ -4785,8 +4770,8 @@ msgstr[1] ""
 #: contrib/import_export/templates/import_export/import_job.html
 msgid ""
 "A file goes in whole or not at all, so nothing has been written. Download "
-"the file with each problem written beside its row, correct it, and upload it"
-" again."
+"the file with each problem written beside its row, correct it, and upload it "
+"again."
 msgstr ""
 "Eine Datei wird ganz oder gar nicht importiert, daher wurde nichts "
 "geschrieben. Laden Sie die Datei mit jedem Problem neben seiner Zeile "
@@ -4921,8 +4906,8 @@ msgstr[1] ""
 #: contrib/import_export/templates/import_export/import_job.html
 msgid "The import stays listed under Past imports, marked as undone."
 msgstr ""
-"Der Import bleibt unter „Frühere Importe“ aufgeführt, als rückgängig gemacht"
-" markiert."
+"Der Import bleibt unter „Frühere Importe“ aufgeführt, als rückgängig gemacht "
+"markiert."
 
 #: contrib/import_export/templates/import_export/import_job.html
 msgid "Keep it"
@@ -4940,8 +4925,8 @@ msgstr "Schließen"
 #: contrib/import_export/templates/import_export/import_job.html
 msgid ""
 "The undo did not go through and nothing was changed. A record the import "
-"added or changed may have been edited or deleted since, or a sample it added"
-" may now have measurements; undoing would lose that work."
+"added or changed may have been edited or deleted since, or a sample it added "
+"may now have measurements; undoing would lose that work."
 msgstr ""
 "Das Rückgängigmachen ist nicht durchgegangen, und es wurde nichts geändert. "
 "Ein vom Import hinzugefügter oder geänderter Eintrag wurde seitdem "
@@ -5038,8 +5023,8 @@ msgstr "Kein Eintrag passt, daher wird einer hinzugefügt."
 #: contrib/import_export/templates/import_export/import_job.html
 msgid "Its record is updated. Each changed value is shown, old and new."
 msgstr ""
-"Ihr Eintrag wird aktualisiert. Jeder geänderte Wert wird mit altem und neuem"
-" Wert angezeigt."
+"Ihr Eintrag wird aktualisiert. Jeder geänderte Wert wird mit altem und neuem "
+"Wert angezeigt."
 
 #: contrib/import_export/templates/import_export/import_job.html
 msgid "Its record already holds these values."
@@ -5047,8 +5032,7 @@ msgstr "Ihr Eintrag enthält diese Werte bereits."
 
 #: contrib/import_export/templates/import_export/import_job.html
 msgid ""
-"The options you chose leave it out, or its record belongs to another "
-"dataset."
+"The options you chose leave it out, or its record belongs to another dataset."
 msgstr ""
 "Die gewählten Optionen lassen sie aus, oder ihr Eintrag gehört zu einem "
 "anderen Datensatz."
@@ -5109,8 +5093,7 @@ msgstr "die Spalten als Table Schema"
 
 #: contrib/import_export/templates/import_export/import_start.html
 msgid "updates the record it names, which must be in this dataset."
-msgstr ""
-"aktualisiert den genannten Eintrag, der in diesem Datensatz sein muss."
+msgstr "aktualisiert den genannten Eintrag, der in diesem Datensatz sein muss."
 
 #: contrib/import_export/templates/import_export/import_start.html
 #: core/measurement/models.py core/sample/models.py
@@ -5159,9 +5142,9 @@ msgid ""
 "required. Headings are matched without regard to case, spaces or "
 "underscores, and each label below works as a heading too."
 msgstr ""
-"Schreiben Sie die Überschriften in die erste Zeile, danach einen Eintrag pro"
-" Zeile. Spalten dürfen in beliebiger Reihenfolge stehen, und eine Datei darf"
-" jede nicht erforderliche Spalte weglassen. Überschriften werden ohne "
+"Schreiben Sie die Überschriften in die erste Zeile, danach einen Eintrag pro "
+"Zeile. Spalten dürfen in beliebiger Reihenfolge stehen, und eine Datei darf "
+"jede nicht erforderliche Spalte weglassen. Überschriften werden ohne "
 "Beachtung von Groß- und Kleinschreibung, Leerzeichen oder Unterstrichen "
 "abgeglichen, und jede Bezeichnung unten funktioniert ebenfalls als "
 "Überschrift."
@@ -5342,8 +5325,7 @@ msgstr "Profilbild"
 
 #: contrib/onboarding/forms.py
 msgid "Shown on your profile and beside your name across the portal."
-msgstr ""
-"Wird in Ihrem Profil und neben Ihrem Namen im ganzen Portal angezeigt."
+msgstr "Wird in Ihrem Profil und neben Ihrem Namen im ganzen Portal angezeigt."
 
 #: contrib/onboarding/forms.py
 #: contrib/onboarding/templates/onboarding/welcome/confirm.html
@@ -5793,8 +5775,8 @@ msgstr "Zum Beispiel eine Mitarbeitendenseite, auf der Sie aufgeführt sind"
 
 #: contrib/onboarding/organization_forms.py
 msgid ""
-"Its parent's email domains show who works there, so members can be confirmed"
-" by their email."
+"Its parent's email domains show who works there, so members can be confirmed "
+"by their email."
 msgstr ""
 "Die E-Mail-Domains der übergeordneten Organisation zeigen, wer dort "
 "arbeitet, sodass Mitglieder anhand ihrer E-Mail-Adresse bestätigt werden "
@@ -5832,8 +5814,8 @@ msgstr "Eine Organisation verwalten"
 
 #: contrib/onboarding/organization_views.py
 msgid ""
-"For a research group, lab or organisation the Research Organization Registry"
-" doesn't list."
+"For a research group, lab or organisation the Research Organization Registry "
+"doesn't list."
 msgstr ""
 "Für eine Forschungsgruppe, ein Labor oder eine Organisation, die das "
 "Research Organization Registry nicht aufführt."
@@ -6008,8 +5990,8 @@ msgid ""
 "organisation nobody manages yet, or not to be listed."
 msgstr ""
 "Personen, die einem Profil beitreten möchten, das nur dem Namen nach "
-"übereinstimmt, die eine noch nicht verwaltete Organisation verwalten möchten"
-" oder nicht aufgeführt werden möchten."
+"übereinstimmt, die eine noch nicht verwaltete Organisation verwalten möchten "
+"oder nicht aufgeführt werden möchten."
 
 #: contrib/onboarding/review_views.py menus.py
 msgid "Requests to review"
@@ -6178,8 +6160,8 @@ msgstr ""
 #: contrib/onboarding/templates/cotton/onboarding/orcid_body.html
 #, python-format
 msgid ""
-"Proved by signing in to ORCID on %(date)s. It goes on every DOI that credits"
-" you, and you can sign in with it."
+"Proved by signing in to ORCID on %(date)s. It goes on every DOI that credits "
+"you, and you can sign in with it."
 msgstr ""
 "Nachgewiesen durch die Anmeldung bei ORCID am %(date)s. Sie wird bei jedem "
 "DOI angegeben, der Sie nennt, und Sie können sich damit anmelden."
@@ -6327,8 +6309,8 @@ msgid ""
 "%(inviter)s has credited you on %(n)s record in %(portal)s, a research data "
 "portal:"
 msgid_plural ""
-"%(inviter)s has credited you on %(n)s records in %(portal)s, a research data"
-" portal:"
+"%(inviter)s has credited you on %(n)s records in %(portal)s, a research data "
+"portal:"
 msgstr[0] ""
 "%(inviter)s hat Sie bei %(n)s Eintrag in %(portal)s, einem "
 "Forschungsdatenportal, genannt:"
@@ -6519,8 +6501,8 @@ msgid_plural ""
 "<strong>%(inviter)s</strong> credited <strong>%(name)s</strong> on %(n)s "
 "records:"
 msgstr[0] ""
-"<strong>%(inviter)s</strong> hat <strong>%(name)s</strong> bei %(n)s Eintrag"
-" genannt:"
+"<strong>%(inviter)s</strong> hat <strong>%(name)s</strong> bei %(n)s Eintrag "
+"genannt:"
 msgstr[1] ""
 "<strong>%(inviter)s</strong> hat <strong>%(name)s</strong> bei %(n)s "
 "Einträgen genannt:"
@@ -6599,9 +6581,9 @@ msgstr "Nicht aufführen"
 
 #: contrib/onboarding/templates/onboarding/join/invitation.html
 msgid ""
-"A community manager will hide your name on the portal's pages. A record that"
-" already has a DOI keeps its published credit, because a DOI's metadata "
-"can't be withdrawn. We'll tell you what was done."
+"A community manager will hide your name on the portal's pages. A record that "
+"already has a DOI keeps its published credit, because a DOI's metadata can't "
+"be withdrawn. We'll tell you what was done."
 msgstr ""
 "Ein Community-Manager blendet Ihren Namen auf den Seiten des Portals aus. "
 "Ein Eintrag, der bereits einen DOI hat, behält seine veröffentlichte "
@@ -6633,8 +6615,8 @@ msgid ""
 "We'll tell %(inviter)s the email reached the wrong person, so they can "
 "correct the credit. We won't email you about it again."
 msgstr ""
-"Wir teilen %(inviter)s mit, dass die E-Mail die falsche Person erreicht hat,"
-" damit die Nennung korrigiert werden kann. Wir schreiben Ihnen dazu nicht "
+"Wir teilen %(inviter)s mit, dass die E-Mail die falsche Person erreicht hat, "
+"damit die Nennung korrigiert werden kann. Wir schreiben Ihnen dazu nicht "
 "noch einmal."
 
 #: contrib/onboarding/templates/onboarding/join/invitation_answered.html
@@ -6643,14 +6625,13 @@ msgid ""
 "A community manager will hide your name on the portal's pages and email you "
 "at %(email)s when it's done, usually within a week."
 msgstr ""
-"Ein Community-Manager blendet Ihren Namen auf den Seiten des Portals aus und"
-" schreibt Ihnen an %(email)s, sobald es erledigt ist, in der Regel innerhalb"
-" einer Woche."
+"Ein Community-Manager blendet Ihren Namen auf den Seiten des Portals aus und "
+"schreibt Ihnen an %(email)s, sobald es erledigt ist, in der Regel innerhalb "
+"einer Woche."
 
 #: contrib/onboarding/templates/onboarding/join/invitation_answered.html
 msgid ""
-"If one of the records already has a DOI, its published credit stays as it "
-"is."
+"If one of the records already has a DOI, its published credit stays as it is."
 msgstr ""
 "Wenn einer der Einträge bereits einen DOI hat, bleibt seine veröffentlichte "
 "Nennung unverändert."
@@ -6665,9 +6646,9 @@ msgstr "Diese Einladung ist geschlossen"
 
 #: contrib/onboarding/templates/onboarding/join/invitation_closed.html
 msgid ""
-"It was answered, it has expired, or the profile it was for now belongs to an"
-" account. If you want to set up an account, sign up with this email address,"
-" or write to the portal's staff."
+"It was answered, it has expired, or the profile it was for now belongs to an "
+"account. If you want to set up an account, sign up with this email address, "
+"or write to the portal's staff."
 msgstr ""
 "Sie wurde beantwortet, ist abgelaufen, oder das zugehörige Profil gehört "
 "inzwischen zu einem Konto. Wenn Sie ein Konto einrichten möchten, "
@@ -6732,8 +6713,8 @@ msgstr "Eine E-Mail-Adresse in einer ihrer Domains"
 
 #: contrib/onboarding/templates/onboarding/organizations/manage.html
 msgid ""
-"If nobody manages it yet and you've confirmed an email at a domain ROR lists"
-" for it, it's yours straight away."
+"If nobody manages it yet and you've confirmed an email at a domain ROR lists "
+"for it, it's yours straight away."
 msgstr ""
 "Wenn sie noch niemand verwaltet und Sie eine E-Mail-Adresse in einer Domain "
 "bestätigt haben, die ROR für sie aufführt, gehört sie sofort Ihnen."
@@ -6770,8 +6751,8 @@ msgstr "ROR um Aufnahme bitten"
 #: contrib/onboarding/templates/onboarding/organizations/new.html
 msgid "Add it here meanwhile, and link it to ROR once it's there."
 msgstr ""
-"Fügen Sie sie in der Zwischenzeit hier hinzu und verknüpfen Sie sie mit ROR,"
-" sobald sie dort steht."
+"Fügen Sie sie in der Zwischenzeit hier hinzu und verknüpfen Sie sie mit ROR, "
+"sobald sie dort steht."
 
 #: contrib/onboarding/templates/onboarding/organizations/new.html
 msgid "You'll manage its page, and can add other managers."
@@ -6863,8 +6844,8 @@ msgstr "Ist dem Portal nicht beigetreten"
 #: contrib/onboarding/templates/onboarding/organizations/people.html
 #, python-format
 msgid ""
-"Nobody else is listed yet. People who add %(name)s as where they work appear"
-" here, straight away if their email is at its domain."
+"Nobody else is listed yet. People who add %(name)s as where they work appear "
+"here, straight away if their email is at its domain."
 msgstr ""
 "Bisher ist niemand sonst aufgeführt. Personen, die %(name)s als ihre "
 "Arbeitsstelle angeben, erscheinen hier, sofort, wenn ihre E-Mail-Adresse in "
@@ -6894,9 +6875,9 @@ msgstr "Ihre E-Mail-Adresse zeigt, dass Sie hier arbeiten"
 #: contrib/onboarding/templates/onboarding/organizations/take_control.html
 #, python-format
 msgid ""
-"Nobody manages %(name)s's page yet, and <span class=\"ob-"
-"mono\">%(email)s</span> is at one of its domains (%(domains)s). You can "
-"manage it straight away."
+"Nobody manages %(name)s's page yet, and <span class=\"ob-mono\">%(email)s</"
+"span> is at one of its domains (%(domains)s). You can manage it straight "
+"away."
 msgstr ""
 "Niemand verwaltet bisher die Seite von %(name)s, und <span class=\"ob-"
 "mono\">%(email)s</span> liegt in einer ihrer Domains (%(domains)s). Sie "
@@ -7220,8 +7201,8 @@ msgstr ""
 #: contrib/onboarding/templates/onboarding/welcome/identifiers.html
 msgid "Published beside your ORCID iD. Add one only if you already have it."
 msgstr ""
-"Wird neben Ihrer ORCID iD veröffentlicht. Fügen Sie nur eine hinzu, wenn Sie"
-" sie bereits haben."
+"Wird neben Ihrer ORCID iD veröffentlicht. Fügen Sie nur eine hinzu, wenn Sie "
+"sie bereits haben."
 
 #: contrib/onboarding/templates/onboarding/welcome/name.html
 msgid "What's your name?"
@@ -7242,9 +7223,8 @@ msgid ""
 "A citation needs your name in parts: the family name first, then your "
 "initials. Lena Hoffmann is cited as <strong>Hoffmann, L.</strong>"
 msgstr ""
-"Eine Zitierung braucht Ihren Namen in Teilen: zuerst den Familiennamen, dann"
-" Ihre Initialen. Lena Hoffmann wird als <strong>Hoffmann, L.</strong> "
-"zitiert"
+"Eine Zitierung braucht Ihren Namen in Teilen: zuerst den Familiennamen, dann "
+"Ihre Initialen. Lena Hoffmann wird als <strong>Hoffmann, L.</strong> zitiert"
 
 #: contrib/onboarding/templates/onboarding/welcome/name.html
 msgid "In a citation"
@@ -7264,8 +7244,8 @@ msgstr "Weitere Namen, unter denen Sie veröffentlicht haben"
 
 #: contrib/onboarding/templates/onboarding/welcome/name.html
 msgid ""
-"Such as a maiden name or another spelling. They help the portal find records"
-" credited to you before you joined."
+"Such as a maiden name or another spelling. They help the portal find records "
+"credited to you before you joined."
 msgstr ""
 "Zum Beispiel ein Geburtsname oder eine andere Schreibweise. Sie helfen dem "
 "Portal, Einträge zu finden, bei denen Sie vor Ihrem Beitritt genannt wurden."
@@ -7288,12 +7268,12 @@ msgstr "Gehört hier schon etwas Ihnen?"
 
 #: contrib/onboarding/templates/onboarding/welcome/profiles.html
 msgid ""
-"We found some unclaimed profiles in the portal that might be you. Select any"
-" profiles that belong to you and we'll have a community manager verify and "
+"We found some unclaimed profiles in the portal that might be you. Select any "
+"profiles that belong to you and we'll have a community manager verify and "
 "associate these profiles with your account."
 msgstr ""
-"Wir haben im Portal einige nicht beanspruchte Profile gefunden, die Sie sein"
-" könnten. Wählen Sie die Profile aus, die Ihnen gehören, und ein Community-"
+"Wir haben im Portal einige nicht beanspruchte Profile gefunden, die Sie sein "
+"könnten. Wählen Sie die Profile aus, die Ihnen gehören, und ein Community-"
 "Manager prüft sie und verbindet sie mit Ihrem Konto."
 
 #: contrib/onboarding/templates/onboarding/welcome/profiles.html
@@ -7317,11 +7297,11 @@ msgstr ""
 
 #: contrib/onboarding/templates/onboarding/welcome/profiles.html
 msgid ""
-"People are often credited on a record before they join. Joining that profile"
-" to yours makes the credits yours, so there is one of you in the portal."
+"People are often credited on a record before they join. Joining that profile "
+"to yours makes the credits yours, so there is one of you in the portal."
 msgstr ""
-"Personen werden oft bei einem Eintrag genannt, bevor sie beitreten. Wenn Sie"
-" dieses Profil mit Ihrem verbinden, gehören die Nennungen Ihnen, sodass es "
+"Personen werden oft bei einem Eintrag genannt, bevor sie beitreten. Wenn Sie "
+"dieses Profil mit Ihrem verbinden, gehören die Nennungen Ihnen, sodass es "
 "Sie im Portal nur einmal gibt."
 
 #: contrib/onboarding/templates/onboarding/welcome/profiles.html
@@ -7353,8 +7333,8 @@ msgstr ""
 
 #: contrib/onboarding/templates/onboarding/welcome/profiles.html
 msgid ""
-"We looked for your ORCID iD, email and your name. Credits found later appear"
-" on your home page."
+"We looked for your ORCID iD, email and your name. Credits found later appear "
+"on your home page."
 msgstr ""
 "Wir haben nach Ihrer ORCID iD, E-Mail-Adresse und Ihrem Namen gesucht. "
 "Später gefundene Nennungen erscheinen auf Ihrer Startseite."
@@ -7415,8 +7395,7 @@ msgstr "%(name)s kann nicht mehr mit Ihrem Profil verbunden werden."
 #: contrib/onboarding/views.py
 #, python-format
 msgid "%(count)d profile joined to yours. Its credits are now yours."
-msgid_plural ""
-"%(count)d profiles joined to yours. Their credits are now yours."
+msgid_plural "%(count)d profiles joined to yours. Their credits are now yours."
 msgstr[0] ""
 "%(count)d Profil mit Ihrem verbunden. Seine Nennungen gehören jetzt Ihnen."
 msgstr[1] ""
@@ -7456,8 +7435,8 @@ msgid ""
 "Your profile is saved as it is. Pick up where you left off from your home "
 "page."
 msgstr ""
-"Ihr Profil wurde so gespeichert, wie es ist. Machen Sie auf Ihrer Startseite"
-" dort weiter, wo Sie aufgehört haben."
+"Ihr Profil wurde so gespeichert, wie es ist. Machen Sie auf Ihrer Startseite "
+"dort weiter, wo Sie aufgehört haben."
 
 #: contrib/plugins/apps.py
 msgid "Plugins"
@@ -7599,8 +7578,8 @@ msgstr "DOI"
 #: core/dataset/admin.py
 msgid ""
 "Warning: This dataset has an assigned DOI. Changing the license may require "
-"updating the DOI metadata in external registries (e.g., DataCite, Crossref)."
-" Please ensure all published metadata is updated to reflect the new license "
+"updating the DOI metadata in external registries (e.g., DataCite, Crossref). "
+"Please ensure all published metadata is updated to reflect the new license "
 "terms."
 msgstr ""
 "Warnung: Diesem Datensatz ist ein DOI zugewiesen. Wenn Sie die Lizenz "
@@ -7621,8 +7600,8 @@ msgid ""
 "Give your dataset a descriptive name that reflects its purpose and content. "
 "This will help others discover and understand your data."
 msgstr ""
-"Geben Sie Ihrem Datensatz einen aussagekräftigen Namen, der seinen Zweck und"
-" Inhalt widerspiegelt. Das hilft anderen, Ihre Daten zu finden und zu "
+"Geben Sie Ihrem Datensatz einen aussagekräftigen Namen, der seinen Zweck und "
+"Inhalt widerspiegelt. Das hilft anderen, Ihre Daten zu finden und zu "
 "verstehen."
 
 #: core/dataset/forms.py
@@ -7631,8 +7610,7 @@ msgid ""
 "organized under projects for better management."
 msgstr ""
 "Wählen Sie das Forschungsprojekt aus, zu dem dieser Datensatz gehört. "
-"Datensätze können zur besseren Verwaltung unter Projekten organisiert "
-"werden."
+"Datensätze können zur besseren Verwaltung unter Projekten organisiert werden."
 
 #: core/dataset/forms.py core/dataset/templates/dataset/dataset_detail.html
 #: core/plugins.py
@@ -7658,8 +7636,8 @@ msgid ""
 "Link to the primary data publication (paper, report, or other literature) "
 "that describes this dataset."
 msgstr ""
-"Link zur primären Datenpublikation (Aufsatz, Bericht oder andere Literatur),"
-" die diesen Datensatz beschreibt."
+"Link zur primären Datenpublikation (Aufsatz, Bericht oder andere Literatur), "
+"die diesen Datensatz beschreibt."
 
 #: core/dataset/forms.py core/project/forms.py
 msgid "Visibility"
@@ -7670,9 +7648,8 @@ msgid ""
 "Whether this dataset's metadata may be read by anyone using the portal. The "
 "data held beneath the dataset is governed separately."
 msgstr ""
-"Ob die Metadaten dieses Datensatzes von allen gelesen werden dürfen, die das"
-" Portal nutzen. Die Daten unterhalb des Datensatzes werden gesondert "
-"geregelt."
+"Ob die Metadaten dieses Datensatzes von allen gelesen werden dürfen, die das "
+"Portal nutzen. Die Daten unterhalb des Datensatzes werden gesondert geregelt."
 
 #: core/dataset/models.py
 msgid "Is Cited By"
@@ -7876,8 +7853,8 @@ msgid ""
 "The user who created this dataset. Left unset if that user's account has "
 "since been removed."
 msgstr ""
-"Der Benutzer, der diesen Datensatz erstellt hat. Bleibt leer, wenn das Konto"
-" dieses Benutzers inzwischen entfernt wurde."
+"Der Benutzer, der diesen Datensatz erstellt hat. Bleibt leer, wenn das Konto "
+"dieses Benutzers inzwischen entfernt wurde."
 
 #: core/dataset/models.py
 msgid "The project associated with the dataset."
@@ -7980,16 +7957,15 @@ msgstr "Urheber"
 
 #: core/dataset/plugins.py
 msgid "Cite the data publication above rather than this page."
-msgstr ""
-"Zitieren Sie die oben genannte Datenpublikation und nicht diese Seite."
+msgstr "Zitieren Sie die oben genannte Datenpublikation und nicht diese Seite."
 
 #: core/dataset/plugins.py
 msgid ""
 "This dataset has no DOI yet, so the citation points at this page. It will "
 "use the DOI once one is recorded on the dataset's identifiers page."
 msgstr ""
-"Dieser Datensatz hat noch keinen DOI, daher verweist die Zitierung auf diese"
-" Seite. Sie verwendet den DOI, sobald einer auf der Kennungsseite des "
+"Dieser Datensatz hat noch keinen DOI, daher verweist die Zitierung auf diese "
+"Seite. Sie verwendet den DOI, sobald einer auf der Kennungsseite des "
 "Datensatzes erfasst ist."
 
 #: core/dataset/plugins.py
@@ -8012,8 +7988,8 @@ msgid ""
 "What a data repository needs before it can publish this dataset and give it "
 "a DOI."
 msgstr ""
-"Was ein Datenrepositorium braucht, bevor es diesen Datensatz veröffentlichen"
-" und ihm einen DOI geben kann."
+"Was ein Datenrepositorium braucht, bevor es diesen Datensatz veröffentlichen "
+"und ihm einen DOI geben kann."
 
 #: core/dataset/plugins.py
 #, python-format
@@ -8211,8 +8187,7 @@ msgstr "Veröffentlichen"
 #: core/dataset/templates/dataset/dataset_detail.html
 msgid "Checks the list under Ready to publish? and releases the data."
 msgstr ""
-"Prüft die Liste unter „Bereit zur Veröffentlichung?“ und gibt die Daten "
-"frei."
+"Prüft die Liste unter „Bereit zur Veröffentlichung?“ und gibt die Daten frei."
 
 #: core/dataset/templates/dataset/dataset_detail.html
 msgid ""
@@ -8240,9 +8215,9 @@ msgid ""
 "description now, and the records open to everyone once the dataset is "
 "published."
 msgstr ""
-"Die Daten in diesem Datensatz sind noch nicht veröffentlicht. Sie können die"
-" Beschreibung jetzt lesen, und die Einträge sind für alle zugänglich, sobald"
-" der Datensatz veröffentlicht ist."
+"Die Daten in diesem Datensatz sind noch nicht veröffentlicht. Sie können die "
+"Beschreibung jetzt lesen, und die Einträge sind für alle zugänglich, sobald "
+"der Datensatz veröffentlicht ist."
 
 #: core/dataset/templates/dataset/dataset_detail.html
 #, python-format
@@ -8263,8 +8238,8 @@ msgstr "Zugehörige Veröffentlichungen"
 
 #: core/dataset/templates/dataset/dataset_detail.html
 msgid ""
-"Nobody has described this dataset yet. An abstract and a methods section are"
-" what a reuser reads first, and both are needed before it can be published."
+"Nobody has described this dataset yet. An abstract and a methods section are "
+"what a reuser reads first, and both are needed before it can be published."
 msgstr ""
 "Bisher hat niemand diesen Datensatz beschrieben. Eine Zusammenfassung und "
 "ein Methodenabschnitt sind das, was Nachnutzende zuerst lesen, und beides "
@@ -8400,9 +8375,9 @@ msgid ""
 "not match the 3:2 ratio will be centre-cropped on display."
 msgstr ""
 "Laden Sie ein repräsentatives Bild hoch (empfohlen im Seitenverhältnis 3:2, "
-"z. B. 1200x800 px). Zulässige Formate: JPEG, PNG, WebP. Maximale Dateigröße:"
-" 5 MB. Bilder, die nicht dem Seitenverhältnis 3:2 entsprechen, werden bei "
-"der Anzeige mittig zugeschnitten."
+"z. B. 1200x800 px). Zulässige Formate: JPEG, PNG, WebP. Maximale Dateigröße: "
+"5 MB. Bilder, die nicht dem Seitenverhältnis 3:2 entsprechen, werden bei der "
+"Anzeige mittig zugeschnitten."
 
 #: core/image_utils.py
 #, python-format
@@ -8518,8 +8493,7 @@ msgstr "„%(type)s“ ist kein gültiger Typ für Messung %(noun)s."
 #: core/measurement/models.py
 msgid "What the description covers, from the measurement description types."
 msgstr ""
-"Worauf sich die Beschreibung bezieht, aus den Beschreibungstypen der "
-"Messung."
+"Worauf sich die Beschreibung bezieht, aus den Beschreibungstypen der Messung."
 
 #: core/measurement/models.py
 msgid "The measurement this description belongs to."
@@ -8580,8 +8554,8 @@ msgstr "Gemessen am"
 
 #: core/measurement/templates/measurement/measurement_overview.html
 msgid ""
-"Only people with access to this dataset can see this measurement until it is"
-" published."
+"Only people with access to this dataset can see this measurement until it is "
+"published."
 msgstr ""
 "Nur Personen mit Zugriff auf diesen Datensatz können diese Messung sehen, "
 "bis er veröffentlicht ist."
@@ -8667,8 +8641,8 @@ msgstr "Für die Probe wurde kein Ort erfasst."
 
 #: core/measurement/templates/measurement/measurement_overview.html
 msgid ""
-"The sample belongs to a dataset that has not been published, so its location"
-" is not shown."
+"The sample belongs to a dataset that has not been published, so its location "
+"is not shown."
 msgstr ""
 "Die Probe gehört zu einem Datensatz, der nicht veröffentlicht ist, daher "
 "wird ihr Ort nicht angezeigt."
@@ -8900,8 +8874,7 @@ msgstr "Das Projekt, zu dem dieses Datum gehört."
 #: core/project/models.py
 #, python-format
 msgid ""
-"The project's end date (%(end)s) cannot be before its start date "
-"(%(start)s)."
+"The project's end date (%(end)s) cannot be before its start date (%(start)s)."
 msgstr ""
 "Das Enddatum des Projekts (%(end)s) darf nicht vor seinem Startdatum "
 "(%(start)s) liegen."
@@ -8960,8 +8933,8 @@ msgstr "Vollständigkeit der Metadaten"
 
 #: core/project/plugins.py
 msgid ""
-"What search engines, data repositories and other researchers look for before"
-" they trust and reuse a project."
+"What search engines, data repositories and other researchers look for before "
+"they trust and reuse a project."
 msgstr ""
 "Wonach Suchmaschinen, Datenrepositorien und andere Forschende suchen, bevor "
 "sie einem Projekt vertrauen und es nachnutzen."
@@ -9109,8 +9082,8 @@ msgstr "Projekt auf einen Blick"
 #: core/project/templates/project/project_detail.html
 msgid ""
 "Nobody has described this project yet. An abstract is the first thing "
-"visitors and search engines read, and the first thing a data repository asks"
-" for."
+"visitors and search engines read, and the first thing a data repository asks "
+"for."
 msgstr ""
 "Bisher hat niemand dieses Projekt beschrieben. Eine Zusammenfassung ist das "
 "Erste, was Besucher und Suchmaschinen lesen, und das Erste, was ein "
@@ -9148,9 +9121,9 @@ msgid ""
 "Datasets hold this project's samples and measurements, and are what other "
 "researchers cite and reuse. Add the first one to start sharing data."
 msgstr ""
-"Datensätze enthalten die Proben und Messungen dieses Projekts und werden von"
-" anderen Forschenden zitiert und nachgenutzt. Fügen Sie den ersten hinzu, um"
-" Daten zu teilen."
+"Datensätze enthalten die Proben und Messungen dieses Projekts und werden von "
+"anderen Forschenden zitiert und nachgenutzt. Fügen Sie den ersten hinzu, um "
+"Daten zu teilen."
 
 #: core/project/templates/project/project_detail.html
 msgid "No datasets have been shared from this project yet."
@@ -9175,11 +9148,11 @@ msgstr "Die Förderung muss eine Liste von Förderangabe-Objekten sein."
 #: core/project/validators.py
 #, python-format
 msgid ""
-"'%(keys)s' is not a recognised funding reference field. Accepted fields are:"
-" %(accepted)s."
+"'%(keys)s' is not a recognised funding reference field. Accepted fields are: "
+"%(accepted)s."
 msgstr ""
-"„%(keys)s“ ist kein erkanntes Feld für Förderangaben. Zulässige Felder sind:"
-" %(accepted)s."
+"„%(keys)s“ ist kein erkanntes Feld für Förderangaben. Zulässige Felder sind: "
+"%(accepted)s."
 
 #: core/project/validators.py
 msgid "Every funding reference must name a funder."
@@ -9279,8 +9252,8 @@ msgid ""
 "An alphanumeric identifier used by the creator/s to identify the sample "
 "within the context of a specific dataset"
 msgstr ""
-"Eine alphanumerische Kennung, mit der die Urheber die Probe im Kontext eines"
-" bestimmten Datensatzes identifizieren"
+"Eine alphanumerische Kennung, mit der die Urheber die Probe im Kontext eines "
+"bestimmten Datensatzes identifizieren"
 
 #: core/sample/models.py
 msgid "The current custody status of the physical specimen."
@@ -9292,8 +9265,7 @@ msgstr "verwandte Proben"
 
 #: core/sample/models.py
 msgid "The samples this sample is related to, such as its parent."
-msgstr ""
-"Die Proben, mit denen diese Probe verwandt ist, etwa ihre Elternprobe."
+msgstr "Die Proben, mit denen diese Probe verwandt ist, etwa ihre Elternprobe."
 
 #: core/sample/models.py
 msgid "Can import sample data"
@@ -9327,8 +9299,8 @@ msgstr "Die Probe, zu der diese Kennung gehört."
 #: core/sample/models.py
 #, python-format
 msgid ""
-"'%(value)s' is not a valid IGSN. Expected a DataCite DOI (e.g. "
-"10.60516/AU1101) or a legacy IGSN handle (e.g. 10273/BGRB5054RX05201)."
+"'%(value)s' is not a valid IGSN. Expected a DataCite DOI (e.g. 10.60516/"
+"AU1101) or a legacy IGSN handle (e.g. 10273/BGRB5054RX05201)."
 msgstr ""
 "„%(value)s“ ist keine gültige IGSN. Erwartet wird ein DataCite-DOI (z. B. "
 "10.60516/AU1101) oder ein älteres IGSN-Handle (z. B. 10273/BGRB5054RX05201)."
@@ -9470,8 +9442,8 @@ msgid ""
 "This specimen has been destroyed and can't be re-examined. Its record and "
 "measurements are kept."
 msgstr ""
-"Dieses Exemplar wurde zerstört und kann nicht erneut untersucht werden. Sein"
-" Eintrag und seine Messungen bleiben erhalten."
+"Dieses Exemplar wurde zerstört und kann nicht erneut untersucht werden. Sein "
+"Eintrag und seine Messungen bleiben erhalten."
 
 #: core/sample/templates/sample/sample_overview.html
 msgid ""
@@ -9496,12 +9468,12 @@ msgstr "Genannte Personen"
 #: core/sample/templates/sample/sample_overview.html
 msgid ""
 "Nothing is recorded about how this specimen was collected, prepared or "
-"stored. Those dates and notes are what lets someone else trust and reuse its"
-" measurements."
+"stored. Those dates and notes are what lets someone else trust and reuse its "
+"measurements."
 msgstr ""
 "Zur Entnahme, Aufbereitung oder Lagerung dieses Exemplars ist nichts "
-"erfasst. Diese Daten und Notizen ermöglichen es anderen, seinen Messungen zu"
-" vertrauen und sie nachzunutzen."
+"erfasst. Diese Daten und Notizen ermöglichen es anderen, seinen Messungen zu "
+"vertrauen und sie nachzunutzen."
 
 #: core/sample/templates/sample/sample_overview.html
 msgid "No history has been recorded for this specimen."
@@ -9767,8 +9739,8 @@ msgstr "Details anzeigen"
 
 #: templates/cotton/dashboard/organizations.html
 msgid ""
-"Name the organization you work for, so your credit carries it and colleagues"
-" find you."
+"Name the organization you work for, so your credit carries it and colleagues "
+"find you."
 msgstr ""
 "Nennen Sie die Organisation, für die Sie arbeiten, damit Ihre Nennung sie "
 "enthält und Kolleginnen und Kollegen Sie finden."
@@ -9959,8 +9931,8 @@ msgstr "Ihre zuletzt geänderten Projekte"
 
 #: templates/cotton/dashboard/work.html
 msgid ""
-"A project gathers the datasets of one grant or collaboration under one name,"
-" with its team and funding. You don't need one to share a dataset."
+"A project gathers the datasets of one grant or collaboration under one name, "
+"with its team and funding. You don't need one to share a dataset."
 msgstr ""
 "Ein Projekt bündelt die Datensätze eines Förderantrags oder einer "
 "Zusammenarbeit unter einem Namen, mit seinem Team und seiner Förderung. Sie "
@@ -10004,8 +9976,8 @@ msgid ""
 "Files keep each record's portal ID, so an edited file imports back into the "
 "same records."
 msgstr ""
-"Dateien behalten die Portal-ID jedes Eintrags, sodass eine bearbeitete Datei"
-" wieder in dieselben Einträge importiert wird."
+"Dateien behalten die Portal-ID jedes Eintrags, sodass eine bearbeitete Datei "
+"wieder in dieselben Einträge importiert wird."
 
 #: templates/cotton/import/guide.html
 msgid "Finds the record"
@@ -10171,8 +10143,8 @@ msgstr "Zugänglich."
 msgid ""
 "Public records open without an account, in the browser or through the API."
 msgstr ""
-"Öffentliche Einträge lassen sich ohne Konto öffnen, im Browser oder über die"
-" API."
+"Öffentliche Einträge lassen sich ohne Konto öffnen, im Browser oder über die "
+"API."
 
 #: templates/cotton/landing/about.html
 msgid "Interoperable."
@@ -10220,8 +10192,8 @@ msgstr "Eine Beispielanfrage an die API"
 
 #: templates/cotton/landing/community.html
 msgid ""
-"Everyone who worked on a record is credited on it by name, with a profile of"
-" their own."
+"Everyone who worked on a record is credited on it by name, with a profile of "
+"their own."
 msgstr ""
 "Alle, die an einem Eintrag mitgearbeitet haben, werden dort namentlich "
 "genannt, mit einem eigenen Profil."
@@ -10249,8 +10221,8 @@ msgstr "Neueste Datensätze"
 #: templates/cotton/landing/datasets.html
 msgid "Explore the latest datasets published through this portal."
 msgstr ""
-"Entdecken Sie die neuesten Datensätze, die über dieses Portal veröffentlicht"
-" wurden."
+"Entdecken Sie die neuesten Datensätze, die über dieses Portal veröffentlicht "
+"wurden."
 
 #: templates/cotton/landing/datasets.html templates/cotton/landing/hero.html
 msgid "Browse datasets"
@@ -10572,8 +10544,8 @@ msgid ""
 "One more published dataset you do not have access to also stops this "
 "deletion, and cannot be deleted."
 msgid_plural ""
-"%(counter)s more published datasets you do not have access to also stop this"
-" deletion, and cannot be deleted."
+"%(counter)s more published datasets you do not have access to also stop this "
+"deletion, and cannot be deleted."
 msgstr[0] ""
 "Ein weiterer veröffentlichter Datensatz, auf den Sie keinen Zugriff haben, "
 "verhindert ebenfalls diese Löschung und kann nicht gelöscht werden."
@@ -10589,8 +10561,8 @@ msgid_plural ""
 "%(counter)s more measurements you do not have access to also stop this "
 "deletion."
 msgstr[0] ""
-"Eine weitere Messung, auf die Sie keinen Zugriff haben, verhindert ebenfalls"
-" diese Löschung."
+"Eine weitere Messung, auf die Sie keinen Zugriff haben, verhindert ebenfalls "
+"diese Löschung."
 msgstr[1] ""
 "%(counter)s weitere Messungen, auf die Sie keinen Zugriff haben, verhindern "
 "ebenfalls diese Löschung."
@@ -10675,8 +10647,8 @@ msgstr "Keine Proben in diesem Projekt"
 
 #: templates/record_lists/records.html
 msgid ""
-"Samples in the project's datasets will be listed here, in one table for each"
-" sample type."
+"Samples in the project's datasets will be listed here, in one table for each "
+"sample type."
 msgstr ""
 "Proben in den Datensätzen des Projekts werden hier aufgelistet, in einer "
 "Tabelle je Probentyp."
@@ -10702,8 +10674,8 @@ msgid ""
 "Published samples this contributor is credited on, or that are in their "
 "datasets and projects, will be listed here."
 msgstr ""
-"Veröffentlichte Proben, bei denen diese beitragende Person genannt wird oder"
-" die in ihren Datensätzen und Projekten liegen, werden hier aufgelistet."
+"Veröffentlichte Proben, bei denen diese beitragende Person genannt wird oder "
+"die in ihren Datensätzen und Projekten liegen, werden hier aufgelistet."
 
 #: templates/record_lists/records.html
 msgid "This dataset has no measurements"
@@ -10711,8 +10683,8 @@ msgstr "Dieser Datensatz hat keine Messungen"
 
 #: templates/record_lists/records.html
 msgid ""
-"Measurements added to the dataset will be listed here, in one table for each"
-" measurement type."
+"Measurements added to the dataset will be listed here, in one table for each "
+"measurement type."
 msgstr ""
 "Dem Datensatz hinzugefügte Messungen werden hier aufgelistet, in einer "
 "Tabelle je Messungstyp."
@@ -10723,8 +10695,8 @@ msgstr "Keine Messungen in diesem Projekt"
 
 #: templates/record_lists/records.html
 msgid ""
-"Measurements in the project's datasets will be listed here, in one table for"
-" each measurement type."
+"Measurements in the project's datasets will be listed here, in one table for "
+"each measurement type."
 msgstr ""
 "Messungen in den Datensätzen des Projekts werden hier aufgelistet, in einer "
 "Tabelle je Messungstyp."
@@ -10747,8 +10719,8 @@ msgstr "Keine veröffentlichten Messungen"
 
 #: templates/record_lists/records.html
 msgid ""
-"Published measurements this contributor is credited on, or that are in their"
-" datasets and projects, will be listed here."
+"Published measurements this contributor is credited on, or that are in their "
+"datasets and projects, will be listed here."
 msgstr ""
 "Veröffentlichte Messungen, bei denen diese beitragende Person genannt wird "
 "oder die in ihren Datensätzen und Projekten liegen, werden hier aufgelistet."
@@ -11523,8 +11495,7 @@ msgstr "Zulu"
 
 #: utils/location/forms.py
 msgid "Enter the coordinates the elevation and uncertainty belong to."
-msgstr ""
-"Geben Sie die Koordinaten ein, zu denen Höhe und Unsicherheit gehören."
+msgstr "Geben Sie die Koordinaten ein, zu denen Höhe und Unsicherheit gehören."
 
 #: utils/location/forms.py
 msgid "Enter both coordinates, or neither."

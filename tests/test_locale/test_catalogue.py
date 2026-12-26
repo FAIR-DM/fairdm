@@ -131,6 +131,17 @@ class TestChoosingGerman:
             assert translation.gettext("Projects") == "Projects"
 
 
+@pytest.mark.django_db
+class TestPageInGerman:
+    def test_a_visitor_who_chooses_german_reads_fairdms_text_in_it(self, client):
+        client.cookies[settings.LANGUAGE_COOKIE_NAME] = "de"
+
+        response = client.get("/datasets/")
+
+        assert response["Content-Language"] == "de"
+        assert "Datensätze" in response.content.decode()
+
+
 class TestPortalOverride:
     def test_a_portals_own_catalogue_wins_over_fairdms(self, msgfmt, tmp_path):
         source = tmp_path / "portal" / "locale" / "de" / "LC_MESSAGES"
