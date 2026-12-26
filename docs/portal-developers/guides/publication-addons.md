@@ -34,7 +34,7 @@ The `datacite` schema asks for DataCite's mandatory properties and for what a re
 | `rights` | A licence |
 | `collected` | A collection period |
 
-The portal shows the dataset's team the same gaps in its "Ready to publish?" checklist, so an addon and a person are told the same thing. The checklist also asks for samples or measurements and recommends keywords and a related publication, which DataCite does not require, so an addon does not hear of them.
+The portal shows the dataset's team the same gaps in its "Ready to publish?" checklist, which reads these requirements for the items they share: creators, abstract, methods, contact, licence and collection period. An addon and a person are told the same thing. The checklist also asks for samples or measurements and recommends keywords and a related publication, which DataCite does not require, so an addon does not hear of them.
 
 ## A schema of your own
 

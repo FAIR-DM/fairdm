@@ -174,6 +174,19 @@ DATACITE_SCHEMA = PublisherSchema(
 )
 
 
+def unmet(schema, data) -> list[Requirement]:
+    """List the requirements of a schema that the served metadata does not meet.
+
+    Args:
+        schema: A :class:`PublisherSchema`.
+        data: The metadata dictionary the schema's format serves.
+
+    Returns:
+        The unmet requirements, in the schema's order.
+    """
+    return [r for r in schema.requirements if not r.present(data)]
+
+
 def what_is_missing(dataset, schema, request) -> list[MissingElement]:
     """List each element a publisher's schema requires that a dataset lacks.
 
@@ -201,6 +214,5 @@ def what_is_missing(dataset, schema, request) -> list[MissingElement]:
     served = json.loads(formats.get(schema.format_key).writer(dataset, request))
     return [
         MissingElement(dataset, schema.key, requirement.key, requirement.name)
-        for requirement in schema.requirements
-        if not requirement.present(served)
+        for requirement in unmet(schema, served)
     ]
