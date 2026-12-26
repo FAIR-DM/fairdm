@@ -59,4 +59,4 @@ def delete(project):
         project.delete()
     except PublicDatasetsProtect as error:
         return str(error)
-    # "Cannot delete project: 1 public dataset(s) must be made private or deleted first."
+    # "Cannot delete project: 1 public dataset must be made private or deleted first."

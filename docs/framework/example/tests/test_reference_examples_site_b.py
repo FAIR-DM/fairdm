@@ -142,7 +142,7 @@ class TestProjectExamples:
         DatasetFactory(project=project, visibility=Visibility.PUBLIC)
 
         assert project_examples.delete(project) == (
-            "Cannot delete project: 1 public dataset(s) must be made private "
+            "Cannot delete project: 1 public dataset must be made private "
             "or deleted first."
         )
 
