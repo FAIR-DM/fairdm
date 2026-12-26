@@ -2,7 +2,7 @@
 
 A portal can credit researchers who haven't signed up, by making a profile for each of their ORCID iDs. Imported data can then be attributed to people you know only by iD.
 
-You write an import that reads a file of iDs and makes a profile for each. It builds on [Contributors and credit](../guides/contributors-and-credit.md), which explains the profiles a record can credit and how an unclaimed one is made. To import a spreadsheet of names and affiliations instead, use the **Import** button on the [people list](../../administrators/reference/people.md).
+You write an import that reads a file of iDs and makes a profile for each. It builds on [Contributors and credit](../guides/contributors-and-credit.md), which explains the profiles a record can credit and how an unclaimed one is made. To import a spreadsheet of names and affiliations instead, use the **Import** button on the [Users list](../../administrators/guides/people-and-profiles.md#importing-a-spreadsheet).
 
 The example is the sediment cores portal, which has a list of the researchers who cut its cores.
 

@@ -1,24 +1,36 @@
-# How to delete a person or organization who is credited on records
+# Delete a credited person or organization
 
-The portal refuses to delete a person or an organization while they are credited on a project, dataset, sample or measurement. A credit feeds the record's citation and its published metadata, so deleting the contributor would leave the record crediting nobody. The administration interface says so on the delete screen and lists the credits in the way.
+You can't delete a person or an organization while they are credited on a project, dataset, sample or measurement, because the credit feeds the record's citation and published metadata. To delete one, you take them off every record first.
 
-Usually you do not need to delete at all:
+You rarely need to delete. When the same researcher appears twice, merge the two, as [Duplicates and merging](../guides/duplicates-and-merging.md) describes, and the credits move onto the record you keep. When a person has asked not to be named, a Community Manager withholds their name and the credits stay, as [People and profiles](../guides/people-and-profiles.md#withholding-a-name) describes. This guide is for what is left: a profile that never should have existed, such as a test entry, or an organization made by mistake.
 
-- **The same person appears twice.** Merge the two records. The merge moves the credits onto the record you keep. See [How to merge two person records](merge-two-person-records.md).
-- **The person asked not to be named.** A Community Manager can withhold their name instead. Their credits stay, and every page shows "Name withheld".
+You need a superuser account to delete a person or an organization. To remove a contributor from a record, you need the **Can manage** level on it, or the Data Curator role.
 
-## Before you start
+## Find the records
 
-You need to be able to delete people or organizations in the administration interface. Only a superuser can delete a person. To change a record's contributors you need the manage level on the record, or the Data Curator role.
+In the administration interface, open the person under **Community**, then **Users**, or the organization under **Organizations**, and choose **Delete**. The page lists the credits that stop the deletion, under a heading that says deleting would require deleting protected related objects. Note the records they belong to.
 
-## Steps
+## Remove the person's credits
 
-1. In the administration interface, open the person or organization and choose **Delete**. The screen lists every credit that stops the deletion. Note the records.
-2. Open each record's page in the portal and choose its **Contributors** tab.
-3. For a person, choose **Remove** beside them.
-4. For an organization, first choose **Edit** beside each person credited from it, pick another organization or none, and choose **Save**. Then choose **Remove** beside the organization. The portal refuses to remove it while anyone on the record is still credited from it, and names them.
-5. When no record lists them, go back to the administration interface and delete the person or organization.
+1. Open the record's page in the portal and choose **Contributors**.
+2. Choose **Remove** beside the person, and confirm.
 
-## The result
+You can't remove the last person who can manage a record: the portal refuses. Give someone else **Can manage** first.
 
-The person or organization is deleted. The records that credited them no longer name them, and their citations are built from the remaining contributors.
+## Remove the organization's credits
+
+An organization can be credited on a record itself, and people on the record can be credited from it. Both have to go.
+
+1. Open the record's page in the portal and choose **Contributors**.
+2. For each person credited from the organization, choose **Edit**, pick another organization or none, and choose **Save**.
+3. Choose **Remove** beside the organization, and confirm.
+
+If you remove the organization while someone is still credited from it, the portal refuses with a message that names them, such as "University of Bergen cannot be removed while Ingrid Halvorsen, Tomas Berg are credited from it."
+
+You can't delete an organization that owns a project either. Open the project under **Project**, then **Projects**, and clear its **Owner** in the **Access & Visibility** section, or choose another.
+
+## Delete
+
+When no record lists them, return to the administration interface, choose **Delete** again and confirm.
+
+The person or organization is gone, and you'll see that the records that credited them no longer name them. Their citations are built from the contributors that remain. A person's affiliations and email addresses go with them, and an organization's members lose that affiliation.

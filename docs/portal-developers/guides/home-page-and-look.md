@@ -108,7 +108,7 @@ The layout itself, with the pane on the other side or another background, comes 
 
 ## Links to legal documents
 
-A portal's privacy policy, terms of use and impressum are pages under `/legal/`, [written and published in the administration pages](../../administrators/how-to/write-and-publish-a-legal-document.md). FairDM can't know which documents a portal has, so it links to none of them. Link to each from where visitors look for it, such as a footer, with the document's slug:
+A portal's privacy policy, terms of use and impressum are pages under `/legal/`, [written and published in the administration pages](../../administrators/guides/legal-documents.md). FairDM can't know which documents a portal has, so it links to none of them. Link to each from where visitors look for it, such as a footer, with the document's slug:
 
 ```django
 <a class="link" href="{% url 'mvp_compliance:document' 'terms-of-use' %}">Terms of use</a>

@@ -49,7 +49,7 @@ The database stores each upload as its path within the file storage, such as `pr
    docker compose exec django python manage.py check --deploy
    ```
 
-   They report neither [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket) nor [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk).
+   They report neither [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702) nor [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700).
 
 A record's image now opens from the bucket, and thumbnails are made again there the first time a page asks for each. `docker compose exec django python manage.py listbackups` lists the copied backups beside the new ones, and [restoring a portal](restore-a-portal-from-a-backup.md) restores any of them.
 

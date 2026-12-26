@@ -1,114 +1,97 @@
 # Administrators
 
-This section is for you if you run a FairDM portal that already exists: you look after its people
-and roles, review its content and keep its configuration sound, mostly through the administration
-interface. Each page is one of three kinds. How-to guides take you through one task, reference pages
-describe an administration screen or a set of rules, and the explanation covers how a part of the
-portal behaves.
+Run a FairDM portal for your community: look after its people and their roles, step in for the records whose teams cannot, and keep its configuration sound.
 
-## How-to guides
+This section is for you if you run a portal that already exists, as its superuser or as the holder of one of its roles. You do most of the work in your portal's administration interface, and a little on its own pages. Every page uses the sediment cores portal that the portal developers' section builds, so the names in one example carry over to the next.
 
-- [How to add a measurement in the administration interface](how-to/add-a-measurement-in-the-admin.md)
-- [How to add a member to an organization](how-to/add-a-member-to-an-organization.md)
-- [How to add a person in the administration interface](how-to/add-a-person-in-the-admin.md)
-- [How to add a sample in the administration interface](how-to/add-a-sample-in-the-admin.md)
-- [How to approve a pending affiliation](how-to/approve-a-pending-affiliation.md)
-- [How to assign a portal role](how-to/assign-a-portal-role.md)
-- [How to change the status of several projects](how-to/change-the-status-of-several-projects.md)
-- [How to check the portal's services in the control room](how-to/check-the-portals-services-in-the-control-room.md)
-- [How to close self-service signup](how-to/close-self-service-signup.md)
-- [How to correct a profile that nobody has claimed](how-to/correct-an-unclaimed-profile.md)
-- [How to create a user account](how-to/create-a-user-account.md)
-- [How to delete a person or organization who is credited on records](how-to/delete-a-credited-person-or-organization.md)
-- [How to end someone's affiliation](how-to/end-someones-affiliation.md)
-- [How to export projects as JSON or DataCite JSON](how-to/export-projects.md)
-- [How to find why a user can edit data they should not](how-to/find-why-a-user-can-edit-data-they-should-not.md)
-- [How to find why a user cannot see a dataset](how-to/find-why-a-user-cannot-see-a-dataset.md)
-- [How to fix a portal that refuses to start in production](how-to/fix-a-portal-that-refuses-to-start-in-production.md)
-- [How to fix an ORCID or ROR sync that does not update](how-to/fix-an-orcid-or-ror-sync-that-does-not-update.md)
-- [How to give a record a manager when its only manager has left](how-to/give-a-record-a-manager-again.md)
-- [How to make a project public](how-to/make-a-project-public.md)
-- [How to merge two person records](how-to/merge-two-person-records.md)
-- [How to reactivate a deactivated profile](how-to/reactivate-a-deactivated-profile.md)
-- [How to record a measurement against a sample in another dataset](how-to/record-a-measurement-against-a-sample-in-another-dataset.md)
-- [How to record that a sample came from another sample](how-to/record-where-a-sample-came-from.md)
-- [How to run the configuration checks](how-to/run-the-configuration-checks.md)
-- [How to silence a configuration check](how-to/silence-a-configuration-check.md)
-- [How to transfer ownership of an organization](how-to/transfer-ownership-of-an-organization.md)
-- [How to write and publish a legal document](how-to/write-and-publish-a-legal-document.md)
+## Tutorial
+
+The tutorial takes you from a newly deployed portal to one that is ready for its community, one numbered part at a time.
+
+- [Run your new portal](tutorial/index.md)
+
+## Guides
+
+Each guide covers one part of running your portal from end to end: what it is, how you do it and what to watch for.
+
+- [The administration interface](guides/the-administration-interface.md)
+- [Portal roles](guides/portal-roles.md)
+- [Portal identity](guides/portal-identity.md)
+- [Accounts and signup](guides/accounts-and-signup.md)
+- [People and profiles](guides/people-and-profiles.md)
+- [Requests to review](guides/requests-to-review.md)
+- [Duplicates and merging](guides/duplicates-and-merging.md)
+- [Organizations and affiliations](guides/organizations-and-affiliations.md)
+- [ORCID and ROR](guides/orcid-and-ror.md)
+- [Projects and datasets](guides/projects-and-datasets.md)
+- [Samples and measurements](guides/samples-and-measurements.md)
+- [Access to records](guides/access-to-records.md)
+- [Legal documents](guides/legal-documents.md)
+- [Configuration checks](guides/configuration-checks.md)
+- [The control room](guides/control-room.md)
+- [Search engines and harvesters](guides/search-engines-and-harvesters.md)
+
+## How to
+
+The how-to guides help you fix what has gone wrong, each problem headed by what you see, and cover one task the guides leave out.
+
+- [Fix a portal that will not start](how-to/fix-a-portal-that-will-not-start.md)
+- [Fix access problems](how-to/fix-access-problems.md)
+- [Fix an ORCID or ROR sync](how-to/fix-an-orcid-or-ror-sync.md)
+- [Delete a credited person or organization](how-to/delete-a-credited-person-or-organization.md)
 
 ## Reference
 
-- [Affiliations](reference/affiliations.md)
-- [Claiming audit logs](reference/claiming-audit-log.md)
+In the reference you look up what a role may do, what an entry in the claiming audit log means and what each configuration check reports.
+
+- [Role permissions](reference/role-permissions.md)
+- [Claiming audit logs](reference/claiming-audit-logs.md)
 - [Configuration checks](reference/configuration-checks.md)
-- [Measurements](reference/measurements.md)
-- [Organizations](reference/organizations.md)
-- [People](reference/people.md)
-- [Portal roles](reference/portal-roles.md)
-- [Projects](reference/projects.md)
-- [Samples](reference/samples.md)
-
-## Explanation
-
-- [How the ORCID and ROR lookup works](explanation/how-the-orcid-and-ror-lookup-works.md)
-- [What a portal tells machines](explanation/what-a-portal-tells-machines.md)
 
 ```{toctree}
 :hidden:
-:caption: How-to guides
+:caption: Tutorial
 
-how-to/add-a-measurement-in-the-admin
-how-to/add-a-member-to-an-organization
-how-to/add-a-person-in-the-admin
-how-to/add-a-sample-in-the-admin
-how-to/approve-a-pending-affiliation
-how-to/assign-a-portal-role
-how-to/change-the-status-of-several-projects
-how-to/check-the-portals-services-in-the-control-room
-how-to/close-self-service-signup
-how-to/correct-an-unclaimed-profile
-how-to/create-a-user-account
+tutorial/index
+```
+
+```{toctree}
+:hidden:
+:caption: Guides
+
+guides/the-administration-interface
+guides/portal-roles
+guides/portal-identity
+guides/accounts-and-signup
+guides/people-and-profiles
+guides/requests-to-review
+guides/duplicates-and-merging
+guides/organizations-and-affiliations
+guides/orcid-and-ror
+guides/projects-and-datasets
+guides/samples-and-measurements
+guides/access-to-records
+guides/legal-documents
+guides/configuration-checks
+guides/control-room
+guides/search-engines-and-harvesters
+```
+
+```{toctree}
+:hidden:
+:caption: How to
+
+how-to/fix-a-portal-that-will-not-start
+how-to/fix-access-problems
+how-to/fix-an-orcid-or-ror-sync
 how-to/delete-a-credited-person-or-organization
-how-to/end-someones-affiliation
-how-to/export-projects
-how-to/find-why-a-user-can-edit-data-they-should-not
-how-to/find-why-a-user-cannot-see-a-dataset
-how-to/fix-a-portal-that-refuses-to-start-in-production
-how-to/fix-an-orcid-or-ror-sync-that-does-not-update
-how-to/give-a-record-a-manager-again
-how-to/make-a-project-public
-how-to/merge-two-person-records
-how-to/reactivate-a-deactivated-profile
-how-to/record-a-measurement-against-a-sample-in-another-dataset
-how-to/record-where-a-sample-came-from
-how-to/run-the-configuration-checks
-how-to/silence-a-configuration-check
-how-to/transfer-ownership-of-an-organization
-how-to/write-and-publish-a-legal-document
 ```
 
 ```{toctree}
 :hidden:
 :caption: Reference
 
-reference/affiliations
-reference/claiming-audit-log
+reference/role-permissions
+reference/claiming-audit-logs
 reference/configuration-checks
-reference/measurements
-reference/organizations
-reference/people
-reference/portal-roles
-reference/projects
-reference/samples
-```
-
-```{toctree}
-:hidden:
-:caption: Explanation
-
-explanation/accounts-and-credits
-explanation/legal-agreements
-explanation/what-a-portal-tells-machines
-explanation/how-the-orcid-and-ror-lookup-works
 ```

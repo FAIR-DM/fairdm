@@ -1358,7 +1358,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it. They now store it against the record's real type.
 - **ORCID and ROR answers are kept for five minutes.** Repeating a search or opening a record
   just searched for sends no second request to the registry. The period is fixed. See
-  [How the ORCID and ROR lookup works](docs/administrators/explanation/how-the-orcid-and-ror-lookup-works.md).
+  [ORCID and ROR](docs/administrators/guides/orcid-and-ror.md).
 - **A person's card and list row no longer name an organization from a pending or ended primary
   affiliation.** `Person.primary_affiliation()` and `Person.primary_organization` now give `None`
   unless the primary affiliation is verified (member or above) and has no end date, the rule the
@@ -1712,7 +1712,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A model-level permission held through one of the four portal roles below now applies to
   every instance of that model**, not only the record it was granted for. A permission granted
   any other way — directly to a person, or through a group the portal made up itself — is
-  unchanged from before. See [Portal roles](docs/administrators/reference/portal-roles.md).
+  unchanged from before. See [Portal roles](docs/administrators/guides/portal-roles.md).
 - **The `has_permission` template tag no longer treats membership in a group named directly
   in a template as authorization on its own.** It now asks Django's ordinary permission check
   for each permission string passed to it, so a template using the bare codename spelling its
@@ -1806,7 +1806,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Orcid` and `Ror` in `fairdm.contrib.contributors.services.registries` search, fetch and make
   the profiles, and raise `RegistryUnavailable`. The portal's server needs to reach
   `pub.orcid.org` and `api.ror.org`. See [Contributor credit](docs/users/guides/contributors.md)
-  and [How the ORCID and ROR lookup works](docs/administrators/explanation/how-the-orcid-and-ror-lookup-works.md).
+  and [ORCID and ROR](docs/administrators/guides/orcid-and-ror.md).
 - The organization a person is credited from on a record is chosen when the person is added and on
   the edit page: one of their affiliations with the primary one selected, another organization by
   name, or none. It is kept with the record, listed among the record's organizations once, and
@@ -1835,7 +1835,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and is refused what anyone is refused: removing or lowering the last person who counts as able to
   manage it, and removing an organization people are credited from. The other roles gain nothing
   here, and no role holds a permission it did not hold before. See
-  [Portal roles](docs/administrators/reference/portal-roles.md#data-curator).
+  [Portal roles](docs/administrators/guides/portal-roles.md#data-curator).
 - `manage.py seed_contributors` loads every state of the Contributors tab, including a private
   dataset the seeded Data Curator account (`data.curator@fairdm.org`) is not listed on and whose
   only manager cannot sign in. `--keep-records` adds what a newer version needs to an earlier run's
@@ -1982,7 +1982,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Data Curator, Community Manager and Developer, each declared with an exact, named permission
   set and installed into every portal automatically, every time its database is brought up to
   date. Editing a role's permissions by hand no longer sticks — the next update restores the
-  declared set. See [Portal roles](docs/administrators/reference/portal-roles.md).
+  declared set. See [Portal roles](docs/administrators/guides/portal-roles.md).
 
 #### Portal configuration via `fairdm.setup()` (Feature 001)
 

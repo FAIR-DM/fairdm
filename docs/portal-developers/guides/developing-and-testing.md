@@ -66,7 +66,7 @@ The `django` service migrates the database as it starts, which installs the role
 | `portal.developer@example.com` | Developer |
 | `regular.user@example.com` | None |
 
-Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks that each of the [portal roles](../../administrators/reference/portal-roles.md) exists for.
+Running the command again creates no duplicates. Try a private dataset as the Data Curator, the people list as the Community Manager, and the administration pages as each role. Use these accounts rather than a superuser, which skips the checks that each of the [portal roles](../../administrators/guides/portal-roles.md) exists for.
 
 :::{admonition} The accounts refuse to leave development
 :class: warning
