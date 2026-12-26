@@ -40,15 +40,17 @@ A value can name only one record in the whole portal, whatever its kind. A value
 
 The table has no rows and shows only **Add row**.
 
-## How kinds differ
+## What the portal checks
 
-A sample's **IGSN** is checked. You may paste it with a common prefix such as `https://doi.org/`, `https://igsn.org/`, `doi:` or `igsn:`, and the portal removes the prefix. What is left must be a DataCite DOI such as `10.60516/AU1101` or a legacy IGSN handle such as `10273/BGRB5054RX05201`. Anything else is refused with a message that gives both examples.
+A **DOI** must have the form `10.<registrant>/<suffix>`, such as `10.5555/example`. An **IGSN** must be a DataCite DOI in that form, such as `10.60516/AU1101`, or a legacy IGSN handle in the form `10273/<suffix>`, such as `10273/BGRB5054RX05201`. You may paste either with a common prefix such as `https://doi.org/`, `https://igsn.org/`, `doi:` or `igsn:`, and the portal removes the prefix. A value in any other form is refused with a message that gives the form expected, and nothing is saved.
+
+When you save a DOI, or an IGSN in its DOI form, that you added or changed, the portal asks doi.org whether it knows the identifier. If it says it does not, the page you arrive on shows a warning with the identifier. The identifier is still saved, because a registry can be slow to learn a new identifier. If doi.org cannot be reached, you are told nothing.
 
 No other identifier type is checked for its form.
 
 ## Where the identifiers appear
 
-The record's page lists every identifier in its **Identifiers** card. A DOI, or an IGSN that starts with `10.`, links to doi.org. The same card shows the record's **Local ID**, when it has one, and its **Portal ID**, with a button that copies it. Beneath the Portal ID, the **Permalink** row shows the record's permanent link, the portal's address followed by the portal ID, with a button that copies the whole link. The Share menu and the citation of a record with no DOI or IGSN use the same permalink. A sample's citation uses its IGSN, and a measurement's uses its DOI. See [The sample page](../samples/sample.md) and [The measurement page](../measurements/measurement.md). For a project and a dataset, see [The project page](../projects/project.md) and [The dataset page](../datasets/dataset.md).
+The record's page lists every identifier in its **Identifiers** card. A DOI, or an IGSN in its DOI form, links to doi.org, and a legacy IGSN handle is shown without a link. The button beside each identifier copies its link where it has one and its value otherwise. The same card shows the record's **Local ID**, when it has one, and its **Portal ID**, with a button that copies it. Beneath the Portal ID, the **Permalink** row shows the record's permanent link, the portal's address followed by the portal ID, with a button that copies the whole link. The Share menu and the citation of a record with no DOI or IGSN use the same permalink. A sample's citation uses its IGSN, and a measurement's uses its DOI. See [The sample page](../samples/sample.md) and [The measurement page](../measurements/measurement.md). For a project and a dataset, see [The project page](../projects/project.md) and [The dataset page](../datasets/dataset.md).
 
 ## Saving
 

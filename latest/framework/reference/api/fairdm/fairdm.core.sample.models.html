@@ -408,9 +408,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.BASE_SAMPLE_ERROR"><code class="docutils literal notranslate"><span class="pre">BASE_SAMPLE_ERROR</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES"><code class="docutils literal notranslate"><span class="pre">IGSN_DISPLAY_PREFIXES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.IGSN_DOI_PATTERN"><code class="docutils literal notranslate"><span class="pre">IGSN_DOI_PATTERN</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN"><code class="docutils literal notranslate"><span class="pre">IGSN_LEGACY_HANDLE_PATTERN</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample"><code class="docutils literal notranslate"><span class="pre">Sample</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Sample.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.DATE_TYPES</span></code></a></li>
@@ -464,7 +461,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.SampleIdentifier.Meta.indexes"><code class="docutils literal notranslate"><span class="pre">SampleIdentifier.Meta.indexes</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.SampleIdentifier.clean"><code class="docutils literal notranslate"><span class="pre">SampleIdentifier.clean()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.SampleRelation"><code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -538,15 +534,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.models.BASE_SAMPLE_ERROR" title="fairdm.core.sample.models.BASE_SAMPLE_ERROR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BASE_SAMPLE_ERROR</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES" title="fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IGSN_DISPLAY_PREFIXES</span></code></a></p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.models.IGSN_DOI_PATTERN" title="fairdm.core.sample.models.IGSN_DOI_PATTERN"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IGSN_DOI_PATTERN</span></code></a></p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN" title="fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IGSN_LEGACY_HANDLE_PATTERN</span></code></a></p></td>
-<td></td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -557,24 +544,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.core.sample.models.BASE_SAMPLE_ERROR">
 <span class="sig-name descname"><span class="pre">BASE_SAMPLE_ERROR</span></span><a class="headerlink" aria-label="Link to this definition: BASE_SAMPLE_ERROR" href="#fairdm.core.sample.models.BASE_SAMPLE_ERROR" title="Link to this definition">¶</a></dt>
 <dd><p>‘_(…)’</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES">
-<span class="sig-name descname"><span class="pre">IGSN_DISPLAY_PREFIXES</span></span><a class="headerlink" aria-label="Link to this definition: IGSN_DISPLAY_PREFIXES" href="#fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES" title="Link to this definition">¶</a></dt>
-<dd><p>(‘https://doi.org/’, ‘http://doi.org/’, ‘https://igsn.org/’, ‘hdl.handle.net/’, ‘doi:’, ‘igsn:’)</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.IGSN_DOI_PATTERN">
-<span class="sig-name descname"><span class="pre">IGSN_DOI_PATTERN</span></span><a class="headerlink" aria-label="Link to this definition: IGSN_DOI_PATTERN" href="#fairdm.core.sample.models.IGSN_DOI_PATTERN" title="Link to this definition">¶</a></dt>
-<dd><p>‘compile(…)’</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN">
-<span class="sig-name descname"><span class="pre">IGSN_LEGACY_HANDLE_PATTERN</span></span><a class="headerlink" aria-label="Link to this definition: IGSN_LEGACY_HANDLE_PATTERN" href="#fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN" title="Link to this definition">¶</a></dt>
-<dd><p>‘compile(…)’</p>
 </dd></dl>
 
 <dl class="py class">
@@ -889,12 +858,6 @@ ValidationError: Always, since a bare <code class="docutils literal notranslate"
 
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.SampleIdentifier.clean">
-<span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.core.sample.models.SampleIdentifier.clean" title="Link to this definition">¶</a></dt>
-<dd><p>Refuse an invalid IGSN.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
@@ -1015,9 +978,6 @@ modified: Unused, as the model records no modification time.</p>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.BASE_SAMPLE_ERROR"><code class="docutils literal notranslate"><span class="pre">BASE_SAMPLE_ERROR</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES"><code class="docutils literal notranslate"><span class="pre">IGSN_DISPLAY_PREFIXES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.IGSN_DOI_PATTERN"><code class="docutils literal notranslate"><span class="pre">IGSN_DOI_PATTERN</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN"><code class="docutils literal notranslate"><span class="pre">IGSN_LEGACY_HANDLE_PATTERN</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample"><code class="docutils literal notranslate"><span class="pre">Sample</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Sample.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.DATE_TYPES</span></code></a></li>
@@ -1071,7 +1031,6 @@ modified: Unused, as the model records no modification time.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.SampleIdentifier.Meta.indexes"><code class="docutils literal notranslate"><span class="pre">SampleIdentifier.Meta.indexes</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.SampleIdentifier.clean"><code class="docutils literal notranslate"><span class="pre">SampleIdentifier.clean()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.SampleRelation"><code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

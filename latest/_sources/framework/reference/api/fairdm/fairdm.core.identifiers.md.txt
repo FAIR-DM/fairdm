@@ -1,0 +1,156 @@
+# {py:mod}`fairdm.core.identifiers`
+
+```{py:module} fairdm.core.identifiers
+```
+
+```{autodoc2-docstring} fairdm.core.identifiers
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`normalise_identifier <fairdm.core.identifiers.normalise_identifier>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.normalise_identifier
+    :summary:
+    ```
+* - {py:obj}`validate_identifier <fairdm.core.identifiers.validate_identifier>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.validate_identifier
+    :summary:
+    ```
+* - {py:obj}`resolver_link <fairdm.core.identifiers.resolver_link>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.resolver_link
+    :summary:
+    ```
+* - {py:obj}`does_not_resolve <fairdm.core.identifiers.does_not_resolve>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.does_not_resolve
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`RESOLVER <fairdm.core.identifiers.RESOLVER>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.RESOLVER
+    :summary:
+    ```
+* - {py:obj}`LOOKUP_TIMEOUT <fairdm.core.identifiers.LOOKUP_TIMEOUT>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.LOOKUP_TIMEOUT
+    :summary:
+    ```
+* - {py:obj}`DISPLAY_PREFIXES <fairdm.core.identifiers.DISPLAY_PREFIXES>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.DISPLAY_PREFIXES
+    :summary:
+    ```
+* - {py:obj}`LEGACY_IGSN_PATTERN <fairdm.core.identifiers.LEGACY_IGSN_PATTERN>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.LEGACY_IGSN_PATTERN
+    :summary:
+    ```
+* - {py:obj}`DOI_MESSAGE <fairdm.core.identifiers.DOI_MESSAGE>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.DOI_MESSAGE
+    :summary:
+    ```
+* - {py:obj}`IGSN_MESSAGE <fairdm.core.identifiers.IGSN_MESSAGE>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.IGSN_MESSAGE
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} RESOLVER
+:canonical: fairdm.core.identifiers.RESOLVER
+:value: >
+   'https://doi.org/'
+
+```{autodoc2-docstring} fairdm.core.identifiers.RESOLVER
+```
+
+````
+
+````{py:data} LOOKUP_TIMEOUT
+:canonical: fairdm.core.identifiers.LOOKUP_TIMEOUT
+:value: >
+   3
+
+```{autodoc2-docstring} fairdm.core.identifiers.LOOKUP_TIMEOUT
+```
+
+````
+
+````{py:data} DISPLAY_PREFIXES
+:canonical: fairdm.core.identifiers.DISPLAY_PREFIXES
+:value: >
+   ('https://doi.org/', 'http://doi.org/', 'https://dx.doi.org/', 'http://dx.doi.org/', 'https://igsn.o...
+
+```{autodoc2-docstring} fairdm.core.identifiers.DISPLAY_PREFIXES
+```
+
+````
+
+````{py:data} LEGACY_IGSN_PATTERN
+:canonical: fairdm.core.identifiers.LEGACY_IGSN_PATTERN
+:value: >
+   'compile(...)'
+
+```{autodoc2-docstring} fairdm.core.identifiers.LEGACY_IGSN_PATTERN
+```
+
+````
+
+````{py:data} DOI_MESSAGE
+:canonical: fairdm.core.identifiers.DOI_MESSAGE
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.identifiers.DOI_MESSAGE
+```
+
+````
+
+````{py:data} IGSN_MESSAGE
+:canonical: fairdm.core.identifiers.IGSN_MESSAGE
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.identifiers.IGSN_MESSAGE
+```
+
+````
+
+````{py:function} normalise_identifier(type_id, value)
+:canonical: fairdm.core.identifiers.normalise_identifier
+
+```{autodoc2-docstring} fairdm.core.identifiers.normalise_identifier
+```
+````
+
+````{py:function} validate_identifier(type_id, value)
+:canonical: fairdm.core.identifiers.validate_identifier
+
+```{autodoc2-docstring} fairdm.core.identifiers.validate_identifier
+```
+````
+
+````{py:function} resolver_link(type_id, value)
+:canonical: fairdm.core.identifiers.resolver_link
+
+```{autodoc2-docstring} fairdm.core.identifiers.resolver_link
+```
+````
+
+````{py:function} does_not_resolve(type_id, value)
+:canonical: fairdm.core.identifiers.does_not_resolve
+
+```{autodoc2-docstring} fairdm.core.identifiers.does_not_resolve
+```
+````

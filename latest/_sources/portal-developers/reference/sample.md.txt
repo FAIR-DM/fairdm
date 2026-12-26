@@ -112,7 +112,7 @@ SedimentSample.DESCRIPTION_TYPES  # "https://w3id.org/fairdm/vocabularies/descri
 | `SampleDate` | `created`, `destroyed`, `collected`, `returned`, `prepared`, `archival`, `restored` | A [partial date](model-fields.md#partialdatefield). |
 | `SampleIdentifier` | `igsn`, `doi` | Text of at most 255 characters, unique across every kind of record. |
 
-When an identifier is validated, a common display prefix is removed first: `https://doi.org/`, `http://doi.org/`, `https://igsn.org/`, `hdl.handle.net/`, `doi:` or `igsn:`. An IGSN must then be a DataCite DOI (`10.` followed by four to nine digits, a slash and a suffix) or a legacy handle beginning `10273/`. The match ignores case.
+When an identifier is validated, a common display prefix is removed first: `https://doi.org/`, `http://doi.org/`, `https://igsn.org/`, `hdl.handle.net/`, `doi:` or `igsn:`. A DOI must then have the form `10.<registrant>/<suffix>`. An IGSN must be a DataCite DOI in that form or a legacy handle beginning `10273/`. The same check applies to every kind of record's DOI and runs in `AbstractIdentifier.clean()`, so a model form, the editing page and `full_clean()` all refuse a wrong form. `fairdm.core.identifiers.validate_identifier()` is the check for code that stores an identifier some other way. A type other than DOI and IGSN is not checked.
 
 The roles a person or organization can hold on a sample, by identifier, are `collection`, `preparation`, `storage`, `destruction` and `restoration`.
 

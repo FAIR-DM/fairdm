@@ -478,6 +478,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.template_name"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.template_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.INLINES"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.INLINES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.get_inlines"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.get_inlines()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.form_valid"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.form_valid()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.entered_identifiers"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.entered_identifiers()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.DeleteRecord"><code class="docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -1019,6 +1021,25 @@ keyword arguments, and other things.</p>
 <dd><p>List the row set of this kind of record’s identifiers.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.editing.EditIdentifiers.form_valid">
+<span class="sig-name descname"><span class="pre">form_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: form_valid" href="#fairdm.core.editing.EditIdentifiers.form_valid" title="Link to this definition">¶</a></dt>
+<dd><p>Save the rows, then warn about each identifier its registry does not know.</p>
+<p>Only identifiers entered or changed are asked about. The notice is a warning
+and the identifier is kept: a registry that does not yet know an identifier, or
+cannot be reached, says nothing about whether it is right.</p>
+<p>Args:
+form: The page’s own form, which holds no fields.</p>
+<p>Returns:
+The redirect to the record, or the page again when a row was refused.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.editing.EditIdentifiers.entered_identifiers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">entered_identifiers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">formset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: entered_identifiers" href="#fairdm.core.editing.EditIdentifiers.entered_identifiers" title="Link to this definition">¶</a></dt>
+<dd><p>List the identifiers a saved row set added or whose value it changed.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1276,6 +1297,8 @@ record: A project, dataset, sample or measurement, of any registered type.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.template_name"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.template_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.INLINES"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.INLINES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.get_inlines"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.get_inlines()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.form_valid"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.form_valid()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.EditIdentifiers.entered_identifiers"><code class="docutils literal notranslate"><span class="pre">EditIdentifiers.entered_identifiers()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.DeleteRecord"><code class="docutils literal notranslate"><span class="pre">DeleteRecord</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

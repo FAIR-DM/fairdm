@@ -41,6 +41,7 @@ fairdm.core.sorting
 fairdm.core.related_records
 fairdm.core.managers
 fairdm.core.models
+fairdm.core.identifiers
 fairdm.core.citation
 fairdm.core.descriptions
 fairdm.core.filters

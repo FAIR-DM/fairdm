@@ -43,6 +43,7 @@ The reference lists every option of what you write, with an example for each.
 
 - [Model fields](reference/model-fields.md)
 - [Sample](reference/sample.md)
+- [Identifiers](reference/identifiers.md)
 - [Measurement](reference/measurement.md)
 - [Model configuration](reference/model-configuration.md)
 - [Form and filter mixins](reference/form-and-filter-mixins.md)
@@ -97,6 +98,7 @@ how-to/add-a-start-step-to-a-container
 
 reference/model-fields
 reference/sample
+reference/identifiers
 reference/measurement
 reference/model-configuration
 reference/form-and-filter-mixins

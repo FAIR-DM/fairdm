@@ -59,18 +59,6 @@
   - ```{autodoc2-docstring} fairdm.core.sample.models.BASE_SAMPLE_ERROR
     :summary:
     ```
-* - {py:obj}`IGSN_DISPLAY_PREFIXES <fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES>`
-  - ```{autodoc2-docstring} fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES
-    :summary:
-    ```
-* - {py:obj}`IGSN_DOI_PATTERN <fairdm.core.sample.models.IGSN_DOI_PATTERN>`
-  - ```{autodoc2-docstring} fairdm.core.sample.models.IGSN_DOI_PATTERN
-    :summary:
-    ```
-* - {py:obj}`IGSN_LEGACY_HANDLE_PATTERN <fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN>`
-  - ```{autodoc2-docstring} fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN
-    :summary:
-    ```
 ````
 
 ### API
@@ -81,36 +69,6 @@
    '_(...)'
 
 ```{autodoc2-docstring} fairdm.core.sample.models.BASE_SAMPLE_ERROR
-```
-
-````
-
-````{py:data} IGSN_DISPLAY_PREFIXES
-:canonical: fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES
-:value: >
-   ('https://doi.org/', 'http://doi.org/', 'https://igsn.org/', 'hdl.handle.net/', 'doi:', 'igsn:')
-
-```{autodoc2-docstring} fairdm.core.sample.models.IGSN_DISPLAY_PREFIXES
-```
-
-````
-
-````{py:data} IGSN_DOI_PATTERN
-:canonical: fairdm.core.sample.models.IGSN_DOI_PATTERN
-:value: >
-   'compile(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.IGSN_DOI_PATTERN
-```
-
-````
-
-````{py:data} IGSN_LEGACY_HANDLE_PATTERN
-:canonical: fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN
-:value: >
-   'compile(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.IGSN_LEGACY_HANDLE_PATTERN
 ```
 
 ````
@@ -543,14 +501,6 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier.Meta`
 ````
 
 `````
-
-````{py:method} clean()
-:canonical: fairdm.core.sample.models.SampleIdentifier.clean
-
-```{autodoc2-docstring} fairdm.core.sample.models.SampleIdentifier.clean
-```
-
-````
 
 ``````
 

@@ -699,6 +699,23 @@ Bases: {py:obj}`fairdm.core.editing.RecordEditingPage`, {py:obj}`fairdm.views.Fa
 
 ````
 
+````{py:method} form_valid(form)
+:canonical: fairdm.core.editing.EditIdentifiers.form_valid
+
+```{autodoc2-docstring} fairdm.core.editing.EditIdentifiers.form_valid
+```
+
+````
+
+````{py:method} entered_identifiers(formset)
+:canonical: fairdm.core.editing.EditIdentifiers.entered_identifiers
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.editing.EditIdentifiers.entered_identifiers
+```
+
+````
+
 `````
 
 `````{py:class} DeleteRecord(**kwargs)
