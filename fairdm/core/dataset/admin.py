@@ -160,7 +160,15 @@ class DatasetAdmin(admin.ModelAdmin):
 
     @admin.display(boolean=True, description=_("Abstract"))
     def has_delete_permission(self, request, obj=None):
-        """Refuse deleting a published dataset, so the admin answers as the portal does."""
+        """Refuse deleting a published dataset, so the admin answers as the portal does.
+
+        Args:
+            request: The request.
+            obj: The dataset, or ``None`` on a page about datasets in general.
+
+        Returns:
+            Whether the user may delete.
+        """
         if obj is not None and obj.published:
             return False
         return super().has_delete_permission(request, obj)

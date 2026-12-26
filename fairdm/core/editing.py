@@ -499,9 +499,7 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
             if public:
                 context["protected_objects"] = public
             published = Dataset.all_objects.filter(project=record, published=True)
-            context["published_objects"] = list(
-                published.visible_to(self.request.user)
-            )
+            context["published_objects"] = list(published.visible_to(self.request.user))
             context["published_unlisted"] = published.count() - len(
                 context["published_objects"]
             )
