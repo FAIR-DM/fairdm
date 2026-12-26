@@ -136,5 +136,5 @@ The `c-import.export-menu` component draws the `export_menu` of the context, and
 ```{literalinclude} ../example/reference/templates/reference/records_export.html
 :language: django
 :caption: reference/templates/reference/records_export.html
-:start-at: {# example: export-menu #}
+:start-at: "{# example: export-menu #}"
 ```

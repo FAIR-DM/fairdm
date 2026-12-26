@@ -72,8 +72,8 @@ A portal ID is the record's `uuid`, and the first letter says which kind of reco
 ```{literalinclude} ../example/reference/templates/reference/permalinks.html
 :language: django
 :caption: reference/templates/reference/permalinks.html
-:start-at: {# example: permalink-tag #}
-:end-before: {# end of example #}
+:start-at: "{# example: permalink-tag #}"
+:end-before: "{# end of example #}"
 ```
 
 ### `<c-card.identifiers>`

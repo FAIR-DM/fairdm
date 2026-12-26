@@ -114,6 +114,13 @@ autodoc2_hidden_objects = ["private", "dunder", "inherited"]
 # headings, so section labels repeat on that page by design.
 suppress_warnings = [
     "autosectionlabel.changelog",
+    # These reference pages give each class's methods an entry of their own, and
+    # classes on one page share method names, such as each overview's get_details.
+    "autosectionlabel.framework/reference/contribution-levels-and-record-access",
+    "autosectionlabel.framework/reference/contributor",
+    "autosectionlabel.framework/reference/overview-plugins",
+    "autosectionlabel.framework/reference/plugins",
+    "autosectionlabel.framework/reference/table-schema",
     # autodoc2 reads an attribute declared twice in a class body, such as a
     # lookup Django registers on a field class, as a duplicate entry.
     "autodoc2.dup_item",

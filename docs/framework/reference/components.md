@@ -18,8 +18,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-app.dock #}
-:end-before: {# example:
+:start-after: "{# example: c-app.dock #}"
+:end-before: "{# example:"
 ```
 
 ### `c-app.dock-item`
@@ -40,8 +40,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-app.dock-item #}
-:end-before: {# example:
+:start-after: "{# example: c-app.dock-item #}"
+:end-before: "{# example:"
 ```
 
 ### `c-app.sidebar.footer`
@@ -55,8 +55,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-app.sidebar.footer #}
-:end-before: {# example:
+:start-after: "{# example: c-app.sidebar.footer #}"
+:end-before: "{# example:"
 ```
 
 ### `c-nav.link`
@@ -78,8 +78,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-nav.link #}
-:end-before: {# example:
+:start-after: "{# example: c-nav.link #}"
+:end-before: "{# example:"
 ```
 
 ## Overview components
@@ -101,8 +101,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.coverage #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.coverage #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.descriptions`
@@ -122,8 +122,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.descriptions #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.descriptions #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.edit`
@@ -140,8 +140,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.edit #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.edit #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.figure`
@@ -159,8 +159,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.figure #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.figure #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.formats`
@@ -178,8 +178,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.formats #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.formats #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.formats-dialog`
@@ -195,8 +195,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.formats-dialog #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.formats-dialog #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.history`
@@ -213,8 +213,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.history #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.history #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.location`
@@ -235,8 +235,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.location #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.location #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.mix`
@@ -250,8 +250,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.mix #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.mix #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.panel`
@@ -281,8 +281,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.panel #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.panel #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.people`
@@ -300,8 +300,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.people #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.people #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.prop`
@@ -322,8 +322,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.prop #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.prop #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.props`
@@ -342,8 +342,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.props #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.props #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.readiness`
@@ -361,8 +361,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.readiness #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.readiness #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.result`
@@ -382,8 +382,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.result #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.result #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.row`
@@ -406,8 +406,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.row #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.sheet`
@@ -433,8 +433,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.sheet #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.sheet #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.status`
@@ -454,8 +454,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.status #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.status #}"
+:end-before: "{# example:"
 ```
 
 ### Maps and filters in `js/overview.js`
@@ -472,8 +472,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: html
 :caption: reference/templates/reference/components.html
-:start-after: {# example: js/overview.js #}
-:end-before: {# example:
+:start-after: "{# example: js/overview.js #}"
+:end-before: "{# example:"
 ```
 
 ## Record cards
@@ -495,8 +495,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.identifiers #}
-:end-before: {# example:
+:start-after: "{# example: c-card.identifiers #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.location`
@@ -516,8 +516,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.location #}
-:end-before: {# example:
+:start-after: "{# example: c-card.location #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.people`
@@ -535,8 +535,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.people #}
-:end-before: {# example:
+:start-after: "{# example: c-card.people #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.placeholder`
@@ -554,8 +554,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.placeholder #}
-:end-before: {# example:
+:start-after: "{# example: c-card.placeholder #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.readiness`
@@ -574,8 +574,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.readiness #}
-:end-before: {# example:
+:start-after: "{# example: c-card.readiness #}"
+:end-before: "{# example:"
 ```
 
 ## Dashboard
@@ -593,8 +593,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dashboard.organizations #}
-:end-before: {# example:
+:start-after: "{# example: c-dashboard.organizations #}"
+:end-before: "{# example:"
 ```
 
 ### `c-dashboard.setting-up`
@@ -609,8 +609,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dashboard.setting-up #}
-:end-before: {# example:
+:start-after: "{# example: c-dashboard.setting-up #}"
+:end-before: "{# example:"
 ```
 
 ### `c-dashboard.start`
@@ -624,8 +624,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dashboard.start #}
-:end-before: {# example:
+:start-after: "{# example: c-dashboard.start #}"
+:end-before: "{# example:"
 ```
 
 ### `c-dashboard.tile-title`
@@ -644,8 +644,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dashboard.tile-title #}
-:end-before: {# example:
+:start-after: "{# example: c-dashboard.tile-title #}"
+:end-before: "{# example:"
 ```
 
 ### `c-dashboard.tools`
@@ -659,8 +659,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dashboard.tools #}
-:end-before: {# example:
+:start-after: "{# example: c-dashboard.tools #}"
+:end-before: "{# example:"
 ```
 
 ### `c-dashboard.work`
@@ -675,8 +675,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dashboard.work #}
-:end-before: {# example:
+:start-after: "{# example: c-dashboard.work #}"
+:end-before: "{# example:"
 ```
 
 ## Import and export
@@ -698,8 +698,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.alert #}
-:end-before: {# example:
+:start-after: "{# example: c-import.alert #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.choice`
@@ -714,8 +714,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.choice #}
-:end-before: {# example:
+:start-after: "{# example: c-import.choice #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.downloads`
@@ -729,8 +729,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.downloads #}
-:end-before: {# example:
+:start-after: "{# example: c-import.downloads #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.export-menu`
@@ -744,8 +744,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.export-menu #}
-:end-before: {# example:
+:start-after: "{# example: c-import.export-menu #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.guide`
@@ -759,8 +759,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.guide #}
-:end-before: {# example:
+:start-after: "{# example: c-import.guide #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.import-menu`
@@ -775,8 +775,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.import-menu #}
-:end-before: {# example:
+:start-after: "{# example: c-import.import-menu #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.job-list`
@@ -791,8 +791,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.job-list #}
-:end-before: {# example:
+:start-after: "{# example: c-import.job-list #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.outcome-badge`
@@ -807,8 +807,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.outcome-badge #}
-:end-before: {# example:
+:start-after: "{# example: c-import.outcome-badge #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.panel`
@@ -832,8 +832,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.panel #}
-:end-before: {# example:
+:start-after: "{# example: c-import.panel #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.progress`
@@ -852,8 +852,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.progress #}
-:end-before: {# example:
+:start-after: "{# example: c-import.progress #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.steps`
@@ -868,8 +868,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.steps #}
-:end-before: {# example:
+:start-after: "{# example: c-import.steps #}"
+:end-before: "{# example:"
 ```
 
 ### `c-import.tag`
@@ -887,8 +887,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-import.tag #}
-:end-before: {# example:
+:start-after: "{# example: c-import.tag #}"
+:end-before: "{# example:"
 ```
 
 ## Landing page
@@ -910,8 +910,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.about #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.about #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.api`
@@ -925,8 +925,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.api #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.api #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.community`
@@ -942,8 +942,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.community #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.community #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.datasets`
@@ -957,8 +957,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.datasets #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.datasets #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.footer`
@@ -974,8 +974,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.footer #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.footer #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.hero`
@@ -998,8 +998,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.hero #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.hero #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.join`
@@ -1014,8 +1014,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.join #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.join #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.projects`
@@ -1029,8 +1029,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.projects #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.projects #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.stats`
@@ -1044,8 +1044,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.stats #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.stats #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.type-list`
@@ -1062,8 +1062,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.type-list #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.type-list #}"
+:end-before: "{# example:"
 ```
 
 ### `c-landing.types`
@@ -1078,8 +1078,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-landing.types #}
-:end-before: {# example:
+:start-after: "{# example: c-landing.types #}"
+:end-before: "{# example:"
 ```
 
 ## Entrance pages
@@ -1100,8 +1100,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-entrance.aside #}
-:end-before: {# example:
+:start-after: "{# example: c-entrance.aside #}"
+:end-before: "{# example:"
 ```
 
 ## General components
@@ -1123,8 +1123,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-actions.pending #}
-:end-before: {# example:
+:start-after: "{# example: c-actions.pending #}"
+:end-before: "{# example:"
 ```
 
 ### `c-components.object-card`
@@ -1134,8 +1134,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-components.object-card #}
-:end-before: {# example:
+:start-after: "{# example: c-components.object-card #}"
+:end-before: "{# example:"
 ```
 
 ### `c-date`
@@ -1150,8 +1150,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-date #}
-:end-before: {# example:
+:start-after: "{# example: c-date #}"
+:end-before: "{# example:"
 ```
 
 ### `c-icons.orcid`
@@ -1161,8 +1161,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-icons.orcid #}
-:end-before: {# example:
+:start-after: "{# example: c-icons.orcid #}"
+:end-before: "{# example:"
 ```
 
 ### `c-link`
@@ -1183,8 +1183,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-link #}
-:end-before: {# example:
+:start-after: "{# example: c-link #}"
+:end-before: "{# example:"
 ```
 
 ### `c-list`
@@ -1200,8 +1200,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-list #}
-:end-before: {# example:
+:start-after: "{# example: c-list #}"
+:end-before: "{# example:"
 ```
 
 ### `c-list.row`
@@ -1215,8 +1215,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-list.row #}
-:end-before: {# example:
+:start-after: "{# example: c-list.row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-list.type-tabs`
@@ -1231,8 +1231,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-list.type-tabs #}
-:end-before: {# example:
+:start-after: "{# example: c-list.type-tabs #}"
+:end-before: "{# example:"
 ```
 
 ### `c-missing`
@@ -1246,8 +1246,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-missing #}
-:end-before: {# example:
+:start-after: "{# example: c-missing #}"
+:end-before: "{# example:"
 ```
 
 ### `c-more-link`
@@ -1263,8 +1263,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-more-link #}
-:end-before: {# example:
+:start-after: "{# example: c-more-link #}"
+:end-before: "{# example:"
 ```
 
 ### `c-progress`
@@ -1282,8 +1282,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-progress #}
-:end-before: {# example:
+:start-after: "{# example: c-progress #}"
+:end-before: "{# example:"
 ```
 
 ### `c-stats`
@@ -1299,8 +1299,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-stats #}
-:end-before: {# example:
+:start-after: "{# example: c-stats #}"
+:end-before: "{# example:"
 ```
 
 ### `c-stats.item`
@@ -1321,8 +1321,8 @@ Components with no attribute table read what they need from the page's template 
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-stats.item #}
-:end-before: {# example:
+:start-after: "{# example: c-stats.item #}"
+:end-before: "{# example:"
 ```
 
 ## Listing cards
@@ -1340,8 +1340,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-dataset.card #}
-:end-before: {# example:
+:start-after: "{# example: c-dataset.card #}"
+:end-before: "{# example:"
 ```
 
 ### `c-project.card`
@@ -1355,8 +1355,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-project.card #}
-:end-before: {# example:
+:start-after: "{# example: c-project.card #}"
+:end-before: "{# example:"
 ```
 
 ### `c-project.create-button`
@@ -1370,8 +1370,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-project.create-button #}
-:end-before: {# example:
+:start-after: "{# example: c-project.create-button #}"
+:end-before: "{# example:"
 ```
 
 ### `c-sample.card`
@@ -1385,8 +1385,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-sample.card #}
-:end-before: {# example:
+:start-after: "{# example: c-sample.card #}"
+:end-before: "{# example:"
 ```
 
 ## Activity
@@ -1404,8 +1404,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-mvp-community.activity.entry #}
-:end-before: {# example:
+:start-after: "{# example: c-mvp-community.activity.entry #}"
+:end-before: "{# example:"
 ```
 
 ### `c-overview.activity`
@@ -1420,8 +1420,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-overview.activity #}
-:end-before: {# example:
+:start-after: "{# example: c-overview.activity #}"
+:end-before: "{# example:"
 ```
 
 ## Contributor page cards
@@ -1440,8 +1440,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.affiliations #}
-:end-before: {# example:
+:start-after: "{# example: c-card.affiliations #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.affiliations.row`
@@ -1455,8 +1455,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.affiliations.row #}
-:end-before: {# example:
+:start-after: "{# example: c-card.affiliations.row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.hierarchy`
@@ -1472,8 +1472,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.hierarchy #}
-:end-before: {# example:
+:start-after: "{# example: c-card.hierarchy #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.hierarchy.node`
@@ -1488,8 +1488,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.hierarchy.node #}
-:end-before: {# example:
+:start-after: "{# example: c-card.hierarchy.node #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.links`
@@ -1504,8 +1504,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.links #}
-:end-before: {# example:
+:start-after: "{# example: c-card.links #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.records`
@@ -1524,8 +1524,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.records #}
-:end-before: {# example:
+:start-after: "{# example: c-card.records #}"
+:end-before: "{# example:"
 ```
 
 ### `c-card.roles`
@@ -1540,8 +1540,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-card.roles #}
-:end-before: {# example:
+:start-after: "{# example: c-card.roles #}"
+:end-before: "{# example:"
 ```
 
 ## Contributor components
@@ -1555,8 +1555,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor-card #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor-card #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.affiliation`
@@ -1571,8 +1571,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.affiliation #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.affiliation #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.avatar`
@@ -1590,8 +1590,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.avatar #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.avatar #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.byline`
@@ -1612,8 +1612,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.byline #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.byline #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.card`
@@ -1628,8 +1628,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.card #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.card #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.card.organization`
@@ -1644,8 +1644,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.card.organization #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.card.organization #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.card.person`
@@ -1660,8 +1660,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.card.person #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.card.person #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.card.person-alt`
@@ -1676,8 +1676,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.card.person-alt #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.card.person-alt #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.icon`
@@ -1687,8 +1687,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.icon #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.icon #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.item`
@@ -1706,8 +1706,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.item #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.item #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.name`
@@ -1725,8 +1725,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.name #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.name #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.names`
@@ -1748,8 +1748,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.names #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.names #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.person.affiliation`
@@ -1763,8 +1763,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.person.affiliation #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.person.affiliation #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.person.affiliations`
@@ -1778,8 +1778,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.person.affiliations #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.person.affiliations #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.person.identifier`
@@ -1789,8 +1789,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.person.identifier #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.person.identifier #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.row`
@@ -1809,8 +1809,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.row #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.stack`
@@ -1829,8 +1829,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.stack #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.stack #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.summary`
@@ -1850,8 +1850,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.summary #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.summary #}"
+:end-before: "{# example:"
 ```
 
 ### `c-org.avatar`
@@ -1867,8 +1867,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-org.avatar #}
-:end-before: {# example:
+:start-after: "{# example: c-org.avatar #}"
+:end-before: "{# example:"
 ```
 
 ### `c-organization-card`
@@ -1878,8 +1878,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-organization-card #}
-:end-before: {# example:
+:start-after: "{# example: c-organization-card #}"
+:end-before: "{# example:"
 ```
 
 ### `c-person-card`
@@ -1898,8 +1898,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-person-card #}
-:end-before: {# example:
+:start-after: "{# example: c-person-card #}"
+:end-before: "{# example:"
 ```
 
 ## Contributors tab steps
@@ -1913,8 +1913,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.access-row #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.access-row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.affiliation-results`
@@ -1924,8 +1924,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.affiliation-results #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.affiliation-results #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.foot`
@@ -1935,8 +1935,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.foot #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.foot #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.levels-field`
@@ -1946,8 +1946,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.levels-field #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.levels-field #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.new-row`
@@ -1957,8 +1957,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.new-row #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.new-row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.orcid-match-list`
@@ -1968,8 +1968,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.orcid-match-list #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.orcid-match-list #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.organization-form`
@@ -1979,8 +1979,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.organization-form #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.organization-form #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.organization-results`
@@ -1990,8 +1990,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.organization-results #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.organization-results #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.organization-row`
@@ -2001,8 +2001,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.organization-row #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.organization-row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.organization-search`
@@ -2012,8 +2012,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.organization-search #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.organization-search #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.person-form`
@@ -2023,8 +2023,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.person-form #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.person-form #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.person-results`
@@ -2034,8 +2034,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.person-results #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.person-results #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.person-roles`
@@ -2045,8 +2045,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.person-roles #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.person-roles #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.person-row`
@@ -2056,8 +2056,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.person-row #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.person-row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.person-search`
@@ -2067,8 +2067,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.person-search #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.person-search #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.pick`
@@ -2093,8 +2093,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.pick #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.pick #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.region`
@@ -2104,8 +2104,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.region #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.region #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.roles-field`
@@ -2115,8 +2115,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.roles-field #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.roles-field #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.ror-match-list`
@@ -2126,8 +2126,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.ror-match-list #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.ror-match-list #}"
+:end-before: "{# example:"
 ```
 
 ### `c-contributor.tab.sheet`
@@ -2141,8 +2141,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-contributor.tab.sheet #}
-:end-before: {# example:
+:start-after: "{# example: c-contributor.tab.sheet #}"
+:end-before: "{# example:"
 ```
 
 ## Onboarding
@@ -2156,8 +2156,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.affiliation-details #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.affiliation-details #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.affiliation-search`
@@ -2174,8 +2174,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.affiliation-search #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.affiliation-search #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.claim-side`
@@ -2197,8 +2197,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.claim-side #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.claim-side #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.credit-list`
@@ -2214,8 +2214,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.credit-list #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.credit-list #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.evidence-alert`
@@ -2231,8 +2231,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.evidence-alert #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.evidence-alert #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.orcid-body`
@@ -2246,8 +2246,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.orcid-body #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.orcid-body #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.orcid-panel`
@@ -2261,8 +2261,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.orcid-panel #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.orcid-panel #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.organization-results`
@@ -2272,8 +2272,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.organization-results #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.organization-results #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.organization-row`
@@ -2294,8 +2294,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.organization-row #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.organization-row #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.parent-chosen`
@@ -2305,8 +2305,8 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.parent-chosen #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.parent-chosen #}"
+:end-before: "{# example:"
 ```
 
 ### `c-onboarding.person-row`
@@ -2328,6 +2328,6 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 ```{literalinclude} ../example/reference/templates/reference/components.html
 :language: django
 :caption: reference/templates/reference/components.html
-:start-after: {# example: c-onboarding.person-row #}
-:end-before: {# example:
+:start-after: "{# example: c-onboarding.person-row #}"
+:end-before: "{# example:"
 ```

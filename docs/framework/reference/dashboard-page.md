@@ -40,7 +40,7 @@ The set-up panel exists twice, so it sits first in the side column from `lg` up 
 :language: django
 :caption: reference/dashboard_page.html
 :start-at: {% extends "fairdm/dashboard.html" %}
-:end-before: {# example: work-component #}
+:end-before: "{# example: work-component #}"
 ```
 
 The stylesheet places each direct child of a column as a whole. A block filled with `{{ block.super }}` plus content of its own therefore puts both inside one element of its own.

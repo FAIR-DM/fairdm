@@ -766,7 +766,7 @@ The receivers live in `fairdm.contrib.contributors.signals`.
 :language: python
 :caption: reference/profile_claiming.py
 :start-at: def wrapped_orcid_view(
-:end-before: def orcid_addresses(
+:end-before: def waiting_claims(
 ```
 
 ## What waits for a manager

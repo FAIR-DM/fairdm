@@ -147,5 +147,5 @@ All are in `fairdm.registry.exceptions`.
 ```{literalinclude} ../example/reference/templates/reference/registry.html
 :language: django
 :caption: reference/templates/reference/registry.html
-:start-at: {# example: get-registry-info #}
+:start-at: "{# example: get-registry-info #}"
 ```

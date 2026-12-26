@@ -6,8 +6,8 @@ The `fairdm` library holds the general tags, `plugin_tags` the plugin addresses 
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: load #}
-:end-before: {# example: is-active #}
+:start-at: "{# example: load #}"
+:end-before: "{# example: is-active #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -26,8 +26,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: is-active #}
-:end-before: {# example: notation #}
+:start-at: "{# example: is-active #}"
+:end-before: "{# example: notation #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -39,8 +39,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: notation #}
-:end-before: {# example: unit #}
+:start-at: "{# example: notation #}"
+:end-before: "{# example: unit #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -53,8 +53,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: unit #}
-:end-before: {# example: get-registry-info #}
+:start-at: "{# example: unit #}"
+:end-before: "{# example: get-registry-info #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -66,8 +66,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: get-registry-info #}
-:end-before: {# example: display-url #}
+:start-at: "{# example: get-registry-info #}"
+:end-before: "{# example: display-url #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -79,8 +79,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: display-url #}
-:end-before: {# example: get-field #}
+:start-at: "{# example: display-url #}"
+:end-before: "{# example: get-field #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -92,8 +92,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: get-field #}
-:end-before: {# example: get-field-and-value #}
+:start-at: "{# example: get-field #}"
+:end-before: "{# example: get-field-and-value #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -106,8 +106,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: get-field-and-value #}
-:end-before: {# example: get-fields #}
+:start-at: "{# example: get-field-and-value #}"
+:end-before: "{# example: get-fields #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -120,8 +120,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: get-fields #}
-:end-before: {# example: edit-url #}
+:start-at: "{# example: get-fields #}"
+:end-before: "{# example: edit-url #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -134,8 +134,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: edit-url #}
-:end-before: {# example: avatar-url #}
+:start-at: "{# example: edit-url #}"
+:end-before: "{# example: avatar-url #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -147,8 +147,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: avatar-url #}
-:end-before: {# example: thumbnail-url #}
+:start-at: "{# example: avatar-url #}"
+:end-before: "{# example: thumbnail-url #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -162,8 +162,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: thumbnail-url #}
-:end-before: {# example: plugin-url-deprecated #}
+:start-at: "{# example: thumbnail-url #}"
+:end-before: "{# example: plugin-url-deprecated #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -174,8 +174,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: plugin-url-deprecated #}
-:end-before: {# example: safe-markdown #}
+:start-at: "{# example: plugin-url-deprecated #}"
+:end-before: "{# example: safe-markdown #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -187,8 +187,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: safe-markdown #}
-:end-before: {# example: has-perms #}
+:start-at: "{# example: safe-markdown #}"
+:end-before: "{# example: has-perms #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -200,8 +200,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: has-perms #}
-:end-before: {# example: has-permission #}
+:start-at: "{# example: has-perms #}"
+:end-before: "{# example: has-permission #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -213,8 +213,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: has-permission #}
-:end-before: {# example: get-related-field #}
+:start-at: "{# example: has-permission #}"
+:end-before: "{# example: get-related-field #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -227,8 +227,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: get-related-field #}
-:end-before: {# example: permalink #}
+:start-at: "{# example: get-related-field #}"
+:end-before: "{# example: permalink #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -241,8 +241,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: permalink #}
-:end-before: {# example: on-own-profile #}
+:start-at: "{# example: permalink #}"
+:end-before: "{# example: on-own-profile #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -254,8 +254,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: on-own-profile #}
-:end-before: {# example: on-menu-page #}
+:start-at: "{# example: on-own-profile #}"
+:end-before: "{# example: on-menu-page #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -267,8 +267,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: on-menu-page #}
-:end-before: {# example: plugin-url #}
+:start-at: "{# example: on-menu-page #}"
+:end-before: "{# example: plugin-url #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -286,8 +286,8 @@ Entries are in the order of {py:mod}`fairdm.contrib.plugins.templatetags.plugin_
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: plugin-url #}
-:end-before: {# example: holds-level #}
+:start-at: "{# example: plugin-url #}"
+:end-before: "{# example: holds-level #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -303,8 +303,8 @@ The levels are defined in [Contribution levels and record access](contribution-l
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: holds-level #}
-:end-before: {# example: by-role #}
+:start-at: "{# example: holds-level #}"
+:end-before: "{# example: by-role #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -320,8 +320,8 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: by-role #}
-:end-before: {# example: has-role #}
+:start-at: "{# example: by-role #}"
+:end-before: "{# example: has-role #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -333,8 +333,8 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: has-role #}
-:end-before: {# example: as-contributor #}
+:start-at: "{# example: has-role #}"
+:end-before: "{# example: as-contributor #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -346,8 +346,8 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: as-contributor #}
-:end-before: {# example: as-contributors #}
+:start-at: "{# example: as-contributor #}"
+:end-before: "{# example: as-contributors #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -359,8 +359,8 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: as-contributors #}
-:end-before: {# example: contributor-name #}
+:start-at: "{# example: as-contributors #}"
+:end-before: "{# example: contributor-name #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -372,8 +372,8 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: contributor-name #}
-:end-before: {# example: split-contributors #}
+:start-at: "{# example: contributor-name #}"
+:end-before: "{# example: split-contributors #}"
 :caption: reference/templates/reference/tags.html
 ```
 
@@ -385,6 +385,6 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
-:start-at: {# example: split-contributors #}
+:start-at: "{# example: split-contributors #}"
 :caption: reference/templates/reference/tags.html
 ```
