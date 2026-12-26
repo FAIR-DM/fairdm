@@ -136,6 +136,19 @@ The three fields together are unique, and `relationship_type` is indexed. `DATAC
 'Is Documented By'
 ```
 
+## Deleting a dataset
+
+A published dataset cannot be deleted. A `pre_delete` receiver, {py:func}`~fairdm.core.dataset.models.prevent_published_dataset_deletion`, raises {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset. It fires for `dataset.delete()`, for a queryset's `delete()` and for the deletion of the project that holds the dataset, so the delete page, the REST API and the administration interface refuse it alike. An unpublished dataset is deleted, public or private.
+
+```pycon
+>>> from fairdm.core.dataset.models import PublishedDatasetProtect
+>>> try:
+...     dataset.delete()
+... except PublishedDatasetProtect as error:
+...     print(error)
+A published dataset cannot be deleted: other people may cite it.
+```
+
 ## Permissions
 
 A dataset declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `import_data`, `can_publish`, `change_dataset_metadata` and `change_dataset_settings`, beside Django's four. A person holds each one through the level they have on the dataset, as the [permissions guide](../guides/permissions.md) sets out.

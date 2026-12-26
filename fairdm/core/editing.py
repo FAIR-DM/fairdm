@@ -601,7 +601,7 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         return groups
 
     def form_valid(self, form):
-        """Draw the page again in its protected state when a dataset blocks the deletion."""
+        """Draw the page again in its protected state when a dataset blocks deleting."""
         try:
             return super().form_valid(form)
         except PublishedDatasetProtect:

@@ -468,8 +468,8 @@ class PublishedDatasetProtect(Exception):
 def prevent_published_dataset_deletion(sender, instance, **kwargs):
     """Block deleting a published dataset, however the deletion is reached.
 
-    The signal fires for a single delete, a queryset delete and a cascade from a project, so the
-    portal's pages and the API share this one rule.
+    The signal fires for a single delete, a queryset delete and a cascade from a project, so
+    the portal's pages and the API share this one rule.
 
     Args:
         sender: The Dataset model class.
