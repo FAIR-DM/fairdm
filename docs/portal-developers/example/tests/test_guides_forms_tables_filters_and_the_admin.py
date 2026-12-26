@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 from django.contrib import admin
+from guides.card_sort import o as card_sort
 from guides.forms_tables_filters_and_the_admin import GrainSizeSearchFilter
 from sediments.admin import GrainSizeMeasurementAdmin
 from sediments.config import SedimentSampleConfig
@@ -20,6 +21,7 @@ from sediments.models import GrainSizeMeasurement, SedimentSample
 from sediments.tables import GrainSizeMeasurementTable
 
 from fairdm.core.measurement.admin import MeasurementChildAdmin
+from fairdm.core.sorting import record_sort
 from fairdm.core.vocabularies import SAMPLE_STATUS_UNKNOWN
 from fairdm.registry import registry
 from fairdm.templatetags.fairdm import ureg
@@ -196,3 +198,24 @@ class TestTheAdminPage:
         titles = [title for title, _ in GrainSizeMeasurementAdmin.fieldsets]
 
         assert titles == [None, "Grain size", "Location"]
+
+
+class TestSortingAListOfCards:
+    """The sort control the note builds offers the shared sorts, then its own."""
+
+    def test_the_shared_sorts_come_first_and_the_extra_one_last(self):
+        assert [option[0] for option in card_sort.options] == [
+            "name",
+            "-name",
+            "-added",
+            "added",
+            "-depth",
+        ]
+
+    def test_updated_adds_most_recently_updated_first(self):
+        keys = [option[0] for option in record_sort(updated=True).options]
+
+        assert "-modified" in keys
+
+    def test_each_sort_ends_with_the_primary_key(self):
+        assert all(option[2][-1] == "pk" for option in card_sort.options)
