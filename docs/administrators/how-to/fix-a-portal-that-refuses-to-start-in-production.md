@@ -60,6 +60,12 @@ Set `DJANGO_DEBUG=False`, or remove the variable, and remove any `DEBUG = True` 
 
 Remove the assignment. FairDM's production default is `"mandatory"`, and a production portal accepts no other value. To let people in while the mail server is not ready, fix the mail server instead (fairdm.E801).
 
+## The message names fairdm.E802, or says a control-room panel is open to every staff account
+
+A settings dictionary for a control-room panel, such as `DJ_CACHE_PANEL_SETTINGS`, is assigned in your settings without `REQUIRE_SUPERUSER`.
+
+Add `"REQUIRE_SUPERUSER": True` to the dictionary the message names. To let one group open a panel instead, name the group in `ALLOWED_GROUPS`, as [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md) describes.
+
 ## The message names fairdm.E801, or says the portal cannot send email
 
 `EMAIL_HOST` is empty, or `EMAIL_BACKEND` is a backend that delivers no email, such as the console backend.

@@ -5,6 +5,7 @@ Provides fail-fast validation for production and graceful degradation for develo
 
 import logging
 
+from django.apps import apps
 from django.conf import settings
 from django.core.checks import Error, Tags, register
 from django.core.checks import Warning as CheckWarning
@@ -249,6 +250,51 @@ def check_email_verification_mandatory(app_configs, **kwargs):
             id="fairdm.E800",
         )
     ]
+
+
+#: The settings dictionary of each control-room package, by the app that reads it.
+CONTROL_ROOM_SETTINGS = {
+    "DJ_CONTROL_ROOM_SETTINGS": "dj_control_room",
+    "DJ_CONTROL_ROOM_BASE_SETTINGS": "dj_control_room_base",
+    "DJ_REDIS_PANEL_SETTINGS": "dj_redis_panel",
+    "DJ_CACHE_PANEL_SETTINGS": "dj_cache_panel",
+    "DJ_CELERY_PANEL_SETTINGS": "dj_celery_panel",
+    "DJ_URLS_PANEL_SETTINGS": "dj_urls_panel",
+    "DJ_SIGNALS_PANEL_SETTINGS": "dj_signals_panel",
+}
+
+
+@register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+def check_control_room_access(app_configs, **kwargs):
+    """Report fairdm.E802 for an installed control-room package open to every staff account.
+
+    A package opens its panel to every staff account unless its dictionary requires a
+    superuser or names the groups that may open it. A portal changes the rule by assigning a
+    whole dictionary, so one that leaves out ``REQUIRE_SUPERUSER`` loses FairDM's rule
+    without any warning.
+    """
+    errors = []
+    for name, app in CONTROL_ROOM_SETTINGS.items():
+        if not apps.is_installed(app):
+            continue
+        panel_settings = getattr(settings, name, None) or {}
+        if panel_settings.get("REQUIRE_SUPERUSER") is True:
+            continue
+        if panel_settings.get("ALLOWED_GROUPS"):
+            continue
+        errors.append(
+            Error(
+                f"{name} neither requires a superuser nor names the groups that may "
+                f"open the {app} panel, so every staff account can open it.",
+                hint=(
+                    "Set 'REQUIRE_SUPERUSER': True in the dictionary, or name the groups "
+                    "that may open it in 'ALLOWED_GROUPS'. A dictionary assigned after "
+                    "fairdm.setup() replaces FairDM's, so repeat 'REQUIRE_SUPERUSER'."
+                ),
+                id="fairdm.E802",
+            )
+        )
+    return errors
 
 
 #: Django's email backends that never deliver a message to anyone.

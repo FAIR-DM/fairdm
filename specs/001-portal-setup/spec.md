@@ -137,6 +137,7 @@ Production-critical checks are Django system checks registered with `deploy=True
 | `fairdm.E005` | `DEBUG` on |
 | `fairdm.E800` | `ACCOUNT_EMAIL_VERIFICATION` other than `"mandatory"` |
 | `fairdm.E801` | An email backend that cannot deliver: SMTP with no `EMAIL_HOST`, or Django's console, dummy, file or in-memory backend |
+| `fairdm.E802` | An installed control-room package whose settings dictionary neither requires a superuser nor names `ALLOWED_GROUPS` (FS-023) |
 | `fairdm.E601` | No whole-number count of the proxies in front of the portal in `REST_FRAMEWORK["NUM_PROXIES"]` (FS-020) |
 
 Other features add their own production-critical checks to the same tag: the portal roles (FS-003), the development accounts (FS-024), and backups and file storage (FS-023). Celery checks are on demand only, since a portal may run without a worker. `manage.py check --deploy` runs the whole set in any environment. There is no second validation path beside the check framework.

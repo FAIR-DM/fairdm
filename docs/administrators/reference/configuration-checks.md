@@ -44,6 +44,7 @@ A check registered as a deployment check runs only when you pass `--deploy`. A c
 | `fairdm.W700` | Warning | No | Yes |
 | `fairdm.E800` | Error | Yes | No |
 | `fairdm.E801` | Error | Yes | No |
+| `fairdm.E802` | Error | Yes | No |
 | `fairdm.E600` | Error | No | Yes |
 | `fairdm.E601` | Error | Yes | No |
 
@@ -251,6 +252,13 @@ EMAIL_HOST=smtp.example.org
 EMAIL_HOST_USER=portal@example.org
 EMAIL_HOST_PASSWORD=<password>
 ```
+
+## fairdm.E802: a control-room panel is open to every staff account
+
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: An installed control-room package (`DJ_CONTROL_ROOM_SETTINGS`, `DJ_CONTROL_ROOM_BASE_SETTINGS`, `DJ_REDIS_PANEL_SETTINGS`, `DJ_CACHE_PANEL_SETTINGS`, `DJ_CELERY_PANEL_SETTINGS`, `DJ_URLS_PANEL_SETTINGS` or `DJ_SIGNALS_PANEL_SETTINGS`) whose dictionary neither sets `REQUIRE_SUPERUSER` to `True` nor names groups in `ALLOWED_GROUPS`. The control-room package's own default is `REQUIRE_SUPERUSER: False` and `ALLOWED_GROUPS: []`, which lets every staff account in. A dictionary a portal assigns after `fairdm.setup()` replaces FairDM's, so leaving out `REQUIRE_SUPERUSER` drops FairDM's rule.
+- **Fix**: Add `"REQUIRE_SUPERUSER": True` to the dictionary the message names, or name the groups that may open the panel in `ALLOWED_GROUPS`. See [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md).
 
 ## What you can do with the checks
 

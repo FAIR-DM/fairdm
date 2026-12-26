@@ -895,6 +895,98 @@ class TestApiProxyCountCheck:
         assert "fairdm.E601" in [message.id for message in found]
 
 
+class TestControlRoomAccessCheck:
+    PANEL_SETTINGS = {
+        "DJ_CONTROL_ROOM_SETTINGS": "dj_control_room",
+        "DJ_CONTROL_ROOM_BASE_SETTINGS": "dj_control_room_base",
+        "DJ_REDIS_PANEL_SETTINGS": "dj_redis_panel",
+        "DJ_CACHE_PANEL_SETTINGS": "dj_cache_panel",
+        "DJ_CELERY_PANEL_SETTINGS": "dj_celery_panel",
+        "DJ_URLS_PANEL_SETTINGS": "dj_urls_panel",
+        "DJ_SIGNALS_PANEL_SETTINGS": "dj_signals_panel",
+    }
+
+    @pytest.fixture
+    def every_panel_installed(self):
+        from django.apps import apps
+
+        with mock.patch.object(apps, "is_installed", return_value=True):
+            yield
+
+    def test_the_shipped_settings_pass(self, every_panel_installed):
+        from fairdm.conf.checks import check_control_room_access
+
+        assert check_control_room_access(app_configs=None) == []
+
+    @pytest.mark.parametrize("name", PANEL_SETTINGS)
+    def test_a_replaced_dictionary_that_drops_the_rule_is_an_error(
+        self, settings, every_panel_installed, name
+    ):
+        from fairdm.conf.checks import check_control_room_access
+
+        setattr(settings, name, {"ENABLE_TESTING": False})
+
+        found = check_control_room_access(app_configs=None)
+
+        assert [(type(item), item.id) for item in found] == [(Error, "fairdm.E802")]
+        assert name in found[0].msg
+
+    def test_a_removed_dictionary_is_an_error(self, settings, every_panel_installed):
+        from fairdm.conf.checks import check_control_room_access
+
+        del settings.DJ_CACHE_PANEL_SETTINGS
+
+        found = check_control_room_access(app_configs=None)
+
+        assert [item.id for item in found] == ["fairdm.E802"]
+
+    def test_a_panel_opened_to_a_group_passes(self, settings, every_panel_installed):
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {"ALLOWED_GROUPS": ["Portal Administrator"]}
+
+        assert check_control_room_access(app_configs=None) == []
+
+    def test_an_empty_group_list_does_not_open_a_panel(
+        self, settings, every_panel_installed
+    ):
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {
+            "REQUIRE_SUPERUSER": False,
+            "ALLOWED_GROUPS": [],
+        }
+
+        assert [item.id for item in check_control_room_access(app_configs=None)] == [
+            "fairdm.E802"
+        ]
+
+    def test_a_panel_that_is_not_installed_is_not_checked(self, settings):
+        from django.apps import apps
+
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_REDIS_PANEL_SETTINGS = {}
+
+        with mock.patch.object(
+            apps, "is_installed", side_effect=lambda name: name != "dj_redis_panel"
+        ):
+            assert check_control_room_access(app_configs=None) == []
+
+    def test_the_check_stops_a_production_boot(self, settings, every_panel_installed):
+        from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import DeployTags
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {}
+
+        found = registry.run_checks(
+            tags=[DeployTags.production_critical], include_deployment_checks=True
+        )
+
+        assert "fairdm.E802" in [message.id for message in found]
+
+
 class TestEmailVerificationCheck:
     @pytest.mark.parametrize("value", ["none", "optional"])
     def test_verification_other_than_mandatory_is_an_error(self, value):
