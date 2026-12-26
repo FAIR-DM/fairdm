@@ -27,9 +27,10 @@ from rest_framework.permissions import AllowAny
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
 from fairdm.api.filters import (
-    ContributorRecordsFilterSet,
+    DatasetRecordsFilterSet,
     OrganizationFilterSet,
     PersonFilterSet,
+    ProjectRecordsFilterSet,
 )
 from fairdm.api.schema import CORE_HEADINGS
 from fairdm.api.serializers import (
@@ -138,7 +139,7 @@ class ProjectViewSet(BaseViewSet):
     """
 
     serializer_class = ProjectSerializer
-    filterset_class = ContributorRecordsFilterSet
+    filterset_class = ProjectRecordsFilterSet
     ordering_fields = ("name", "added", "modified", "status", "uuid")
 
     def get_queryset(self):
@@ -163,7 +164,7 @@ class DatasetViewSet(BaseViewSet):
     """
 
     serializer_class = DatasetSerializer
-    filterset_class = ContributorRecordsFilterSet
+    filterset_class = DatasetRecordsFilterSet
     ordering_fields = ("name", "added", "modified", "uuid")
 
     def get_queryset(self):

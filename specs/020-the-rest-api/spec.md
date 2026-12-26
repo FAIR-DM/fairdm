@@ -222,7 +222,9 @@ A research group runs its portal on one modest server. Out of the box a crawler 
 5. **Given** a list of several hundred records with their descriptions, dates, identifiers, keywords and credits, or a page of people or organizations, **When** it is requested, **Then** the number of database queries does not grow with the number of records on the page.
 6. **Given** a portal checked for deployment whose settings do not say how many proxies stand in front of it, **When** the deployment checks run, **Then** the operator is warned that the limits may count callers wrongly, and the portal still starts.
 
-### US-15 — A developer's script searches a list through the API
+### US-15 — A developer's script searches a list through the API — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1014
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/905
 
@@ -317,7 +319,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Any website may read the API and may write with a token**; a sign-in cookie is never accepted from another site.
 - **Two limits for each kind of caller, one over a minute and one over a day, and pages of 100 up to 1,000**, every figure a setting, chosen for one small server.
 - **One documentation page, the one a request can be tried from**, with sample types under one heading and measurement types under another, each in its own words.
-- **Searching a list through the API waits for the portal's search** (R17), so the two are one search.
+- **Every list takes `q`, the search the portal's lists run**, so a script and a visitor find the same records in the same order. Results pass through the caller's visibility first.
 
 ## Out of scope
 

@@ -25,7 +25,7 @@ The entries below give its fields, the two managers that decide which datasets a
 | `related_literature` | `ManyToManyField` to `literature.Item` through `DatasetLiteratureRelation`, related name `related_datasets` | Empty | Literature related to the dataset | Literature items |
 | `license` | `LicenseField` | The licence named by `FAIRDM_DEFAULT_LICENSE` | The licence the data is published under | A licence, or nothing |
 
-`default` for `license` is {py:func}`~fairdm.core.dataset.models.get_default_license_pk`. It reads the setting when a dataset is created and falls back to `CC BY 4.0` where the portal sets none. It answers `None` while the portal has not loaded its licences. `tracker` is a `FieldTracker` that adds no column. The model sets `default_related_name = "datasets"`, orders by `-modified` and indexes `modified` as `dataset_modified_idx`.
+`default` for `license` is {py:func}`~fairdm.core.dataset.models.get_default_license_pk`. It reads the setting when a dataset is created and falls back to `CC BY 4.0` where the portal sets none. It answers `None` while the portal has not loaded its licences. `tracker` is a `FieldTracker` that adds no column. The model sets `default_related_name = "datasets"`, orders by `-modified` and indexes `modified` as `dataset_modified_idx`. The `name` and `uuid` carry trigram indexes, `dataset_name_trgm_idx` and `dataset_uuid_trgm_idx`, which the list's search reads.
 
 ## Class attributes
 

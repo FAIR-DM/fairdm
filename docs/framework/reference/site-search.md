@@ -2,7 +2,7 @@
 
 FairDM registers seven kinds of result with django-mvp's search, so the header field, the dialog and the search page at `/search/` find projects, datasets, samples, measurements, people, organizations and literature. A kind finds records by running the list page's own `q` filter over the records the person may open.
 
-django-mvp draws the screens. FairDM mounts them under `search/` with django-mvp's URL names, `mvp-search` for the page and `mvp-search-panel` for the dialog's panel, in views that [limit visitors](#limits). FairDM supplies what they find, in {py:mod}`fairdm.search`. A kind's list page and the pickers that choose a record of that kind search the same fields, from {py:class}`~fairdm.core.searching.SearchFields`.
+django-mvp draws the screens. FairDM mounts them under `search/` with django-mvp's URL names, `mvp-search` for the page and `mvp-search-panel` for the dialog's panel, in views that [limit visitors](#limits). FairDM supplies what they find, in {py:mod}`fairdm.search`. The list's `q` filter is {py:class}`~fairdm.core.searching.RankedSearchFilter`, which finds a word cut short or with a letter wrong and orders the closest matches first, so the header, every list and the API's `q` parameter return the same records in the same order. A kind's list page and the pickers that choose a record of that kind search the same fields, from {py:class}`~fairdm.core.searching.SearchFields`.
 
 ## `RecordKind`
 
@@ -17,7 +17,7 @@ django-mvp draws the screens. FairDM mounts them under `search/` with django-mvp
 |---|---|---|
 | {py:meth}`~fairdm.search.RecordKind.records` `(user)` | The queryset of records the person may open. | Must define it. |
 | {py:meth}`~fairdm.search.RecordKind.describe` `(item)` | A `(where, passage)` pair of strings, the line under a result's title. | Must define it. |
-| {py:meth}`~fairdm.search.RecordKind.find` `(query, request)` | `records(request.user)` filtered by the filter set's `q` filter and ordered by `ordering`. | May override it. |
+| {py:meth}`~fairdm.search.RecordKind.find` `(query, request)` | `records(request.user)` filtered by the filter set's `q` filter, closest first, with `ordering` deciding ties. | May override it. |
 | {py:meth}`~fairdm.search.RecordKind.result` `(item)` | A `Result` titled `str(item)` that links to `item.get_absolute_url()`, with the line from `describe`. | Rarely. |
 
 `records` and `describe` raise `NotImplementedError` until a subclass defines them. Nothing is indexed, so the header and the list page agree on what matches.
