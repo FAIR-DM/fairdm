@@ -39,9 +39,12 @@ The command needs `pg_dump` for the database backup. The [container images](cont
 
 ```bash
 docker compose exec django python manage.py cleanup_permissions
+docker compose exec django python manage.py cleanup_permissions --dry-run
 ```
 
-Takes no arguments. Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. Prints the stale permission rows it finds, deletes them, and prints how many it deleted. There is no dry run.
+Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. A proxy model counts under its own content type, and the permissions django-adminactions creates for each model count as declared. Prints the stale permission rows it finds, deletes them, and prints how many it deleted.
+
+`--dry-run` prints the stale permission rows and deletes nothing. Run it first on a portal with data you care about.
 
 :::{admonition} Deleting a permission takes it from everyone
 :class: warning
