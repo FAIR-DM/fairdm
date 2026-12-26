@@ -222,7 +222,9 @@ A research group runs its portal on one modest server. Out of the box a crawler 
 5. **Given** a list of several hundred records with their descriptions, dates, identifiers, keywords and credits, or a page of people or organizations, **When** it is requested, **Then** the number of database queries does not grow with the number of records on the page.
 6. **Given** a portal checked for deployment whose settings do not say how many proxies stand in front of it, **When** the deployment checks run, **Then** the operator is warned that the limits may count callers wrongly, and the portal still starts.
 
-### US-15 — A developer's script searches a list through the API
+### US-15 — A developer's script searches a list through the API — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1014
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/905
 
