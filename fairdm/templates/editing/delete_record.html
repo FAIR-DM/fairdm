@@ -6,18 +6,39 @@
     <c-alert variant="error" icon="error">
       <div>
         <strong>{% translate "This record cannot be deleted." %}</strong>
-        <c-mvp.text>
-          {% if protected_kind == "measurements" %}
-            {% translate "It is referenced by the following measurements, which must be removed or updated first:" %}
-          {% elif protected_kind == "datasets" %}
-            {% translate "It holds the following public datasets, which must be removed or made private first:" %}
-          {% else %}
-            {% translate "It is referenced by the following records, which must be removed or updated first:" %}
+        {% if protected_kind == "published" %}
+          <c-mvp.text>
+            {% translate "A published dataset cannot be deleted, because other people may cite it and reuse its data." %}
+          </c-mvp.text>
+        {% else %}
+          {% if protected_objects %}
+            <c-mvp.text>
+              {% if protected_kind == "measurements" %}
+                {% translate "It is referenced by the following measurements, which must be removed or updated first:" %}
+              {% elif protected_kind == "datasets" %}
+                {% translate "It holds the following public datasets, which must be removed or made private first:" %}
+              {% else %}
+                {% translate "It is referenced by the following records, which must be removed or updated first:" %}
+              {% endif %}
+            </c-mvp.text>
+            <ul class="list-disc ms-4">
+              {% for obj in protected_objects %}<li>{{ obj }}</li>{% endfor %}
+            </ul>
           {% endif %}
-        </c-mvp.text>
-        <ul class="list-disc ms-4">
-          {% for obj in protected_objects %}<li>{{ obj }}</li>{% endfor %}
-        </ul>
+          {% if published_objects %}
+            <c-mvp.text>
+              {% translate "It holds the following published datasets, which cannot be deleted:" %}
+            </c-mvp.text>
+            <ul class="list-disc ms-4">
+              {% for obj in published_objects %}<li>{{ obj }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+          {% if published_unlisted %}
+            <c-mvp.text>
+              {% blocktranslate count counter=published_unlisted %}One more published dataset you do not have access to also stops this deletion, and cannot be deleted.{% plural %}{{ counter }} more published datasets you do not have access to also stop this deletion, and cannot be deleted.{% endblocktranslate %}
+            </c-mvp.text>
+          {% endif %}
+        {% endif %}
         {% if protected_unlisted %}
           <c-mvp.text>
             {% blocktranslate count counter=protected_unlisted %}One more measurement you do not have access to also stops this deletion.{% plural %}{{ counter }} more measurements you do not have access to also stop this deletion.{% endblocktranslate %}

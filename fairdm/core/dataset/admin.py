@@ -159,6 +159,12 @@ class DatasetAdmin(admin.ModelAdmin):
         )
 
     @admin.display(boolean=True, description=_("Abstract"))
+    def has_delete_permission(self, request, obj=None):
+        """Refuse deleting a published dataset, so the admin answers as the portal does."""
+        if obj is not None and obj.published:
+            return False
+        return super().has_delete_permission(request, obj)
+
     def has_abstract(self, obj):
         """Return whether the dataset carries an abstract description."""
         return obj._has_abstract

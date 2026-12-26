@@ -3027,6 +3027,46 @@ class TestDeleting:
         assert Project.objects.filter(pk=project.pk).exists()
         assert Dataset.all_objects.filter(pk=dataset.pk).exists()
 
+    def test_a_published_dataset_is_refused_with_a_reason(
+        self, url_of, member_at, signed_in
+    ):
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        client = signed_in(member_at(dataset, ContributionLevel.MANAGE))
+
+        response = client.delete(url_of(dataset))
+
+        assert response.status_code == 409
+        assert "published" in response.json()["detail"]
+        assert Dataset.all_objects.filter(pk=dataset.pk).exists()
+
+    @pytest.mark.parametrize("visibility", [Visibility.PUBLIC, Visibility.PRIVATE])
+    def test_an_unpublished_dataset_is_deleted(
+        self, url_of, member_at, signed_in, visibility
+    ):
+        dataset = DatasetFactory(visibility=visibility, published=False)
+        client = signed_in(member_at(dataset, ContributionLevel.MANAGE))
+
+        response = client.delete(url_of(dataset))
+
+        assert response.status_code == 204
+        assert not Dataset.all_objects.filter(pk=dataset.pk).exists()
+
+    def test_a_project_holding_a_published_dataset_is_refused_with_a_reason(
+        self, url_of, member_at, signed_in
+    ):
+        project = ProjectFactory(visibility=Visibility.PRIVATE)
+        dataset = DatasetFactory(
+            project=project, visibility=Visibility.PRIVATE, published=True
+        )
+        client = signed_in(member_at(project, ContributionLevel.MANAGE))
+
+        response = client.delete(url_of(project))
+
+        assert response.status_code == 409
+        assert response.json()["detail"]
+        assert Project.objects.filter(pk=project.pk).exists()
+        assert Dataset.all_objects.filter(pk=dataset.pk).exists()
+
     def test_a_sample_with_measurements_is_refused_with_a_reason(
         self, url_of, member_at, signed_in
     ):

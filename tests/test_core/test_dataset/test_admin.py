@@ -72,6 +72,29 @@ class TestDatasetAdminPublished:
 
 
 @pytest.mark.django_db
+class TestDatasetAdminDeletePublished:
+    def test_a_published_dataset_is_not_deleted_and_an_unpublished_one_is(
+        self, admin_client
+    ):
+        published = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        unpublished = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
+
+        refused = admin_client.post(
+            reverse("admin:dataset_dataset_delete", args=[published.pk]),
+            {"post": "yes"},
+        )
+        allowed = admin_client.post(
+            reverse("admin:dataset_dataset_delete", args=[unpublished.pk]),
+            {"post": "yes"},
+        )
+
+        assert refused.status_code == 403
+        assert allowed.status_code == 302
+        assert Dataset.all_objects.filter(pk=published.pk).exists()
+        assert not Dataset.all_objects.filter(pk=unpublished.pk).exists()
+
+
+@pytest.mark.django_db
 class TestAdminChangelistIncludesPrivateDatasets:
     # The admin must reach private records, since that is where portal data gets
     # repaired.

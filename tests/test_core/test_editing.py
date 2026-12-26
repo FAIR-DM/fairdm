@@ -1566,6 +1566,61 @@ class TestDeleteRecord:
         assert response.status_code == 200
         assert Project.objects.filter(pk=case.record.pk).exists()
 
+    def test_a_published_dataset_says_it_cannot_be_deleted_and_offers_no_confirmation(
+        self, make_case, person_at
+    ):
+        case = make_case("dataset", public=True)
+        manager = person_at(case, ContributionLevel.MANAGE)
+        client = browser_as(manager)
+
+        response = client.get(case.url("delete"))
+
+        assert response.status_code == 200
+        assert response.context["is_protected"] is True
+        assert response.context["protected_kind"] == "published"
+        assert response.context["form"] is None
+        assert 'name="confirmation"' not in response.content.decode()
+
+        response = client.post(case.url("delete"), {"confirmation": case.record.name})
+
+        assert response.status_code == 200
+        assert still_exists(case.record)
+
+    def test_a_dataset_published_after_the_page_was_opened_is_not_deleted(
+        self, make_case, person_at
+    ):
+        case = make_case("dataset", public=False)
+        manager = person_at(case, ContributionLevel.MANAGE)
+        client = browser_as(manager)
+        assert client.get(case.url("delete")).context["is_protected"] is False
+
+        Dataset.all_objects.filter(pk=case.record.pk).update(published=True)
+        response = client.post(case.url("delete"), {"confirmation": case.record.name})
+
+        assert response.status_code == 200
+        assert response.context["is_protected"] is True
+        assert still_exists(case.record)
+
+    def test_a_project_holding_a_published_private_dataset_names_it_and_is_not_deleted(
+        self, make_case, person_at
+    ):
+        case = make_case("project", public=False)
+        dataset = Dataset.all_objects.get(project=case.record)
+        Dataset.all_objects.filter(pk=dataset.pk).update(published=True)
+        manager = person_at(case, ContributionLevel.MANAGE)
+        client = browser_as(manager)
+
+        response = client.get(case.url("delete"))
+
+        assert response.context["is_protected"] is True
+        assert dataset in response.context["published_objects"]
+        assert response.context["form"] is None
+
+        response = client.post(case.url("delete"), {"confirmation": case.record.name})
+
+        assert response.status_code == 200
+        assert Project.objects.filter(pk=case.record.pk).exists()
+
     def test_a_sample_with_measurements_names_those_the_viewer_may_see_and_counts_the_rest(
         self, make_case, person_at
     ):
