@@ -6,7 +6,7 @@ The entries below give the attribute, helper or error a plugin needs. They use t
 
 ## Record types
 
-FairDM mounts the plugin addresses of five record types. A plugin registered against any other model is never reachable.
+FairDM serves the plugins of every model they are registered against, beneath the model's plural name, and lists where each attached when the portal starts.
 
 | Record type | Address prefix | URL namespace |
 |---|---|---|
@@ -97,7 +97,7 @@ class Analysis(Plugin, FairDMTemplateView):
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_urls` | `get_urls(menu_class=None, model=None)` (class method) | The URL patterns of the plugin and each page in `extra_views` |
 | {py:attr}`~fairdm.contrib.plugins.base.Plugin.base_object` | cached property | The record, or `None` on a page mounted on no model. A missing record answers 404, and any other error in the lookup propagates |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_base_object` | `get_base_object()` | The record the address names, found through the model's `all_objects` manager when it has one. Raises `ValueError` when the mount has no model or the address has none of the model's lookup keywords |
-| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset` | `get_queryset()` | The served model's `all_objects`, unless the view sets `queryset`. A plugin reads through the model it is registered against, so a list narrows it |
+| {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset` | `get_queryset()` | The view's own resolution when it sets `queryset` or names a `model` other than the one it is mounted on. Otherwise the served model's `all_objects`, so a plugin reads through the model it is registered against |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.has_permission` | `has_permission()` | The answer of {py:func}`~fairdm.contrib.plugins.access.can_open` for the class, the request and the record. A mount whose record is not found answers 404 |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.handle_no_permission` | `handle_no_permission()` | Raises 404 when the reader may not see the record, otherwise refuses as Django does: sign in for a visitor, 403 for a signed-in person |
 | {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_breadcrumbs` | `get_breadcrumbs()` | The trail: the plural name of the record's own type linked to its list, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and has no first step when neither exists |
@@ -137,22 +137,13 @@ A page's name is its class name slugified unless it sets `name`: `LoanRequest` b
 
 ### Mounting a record type
 
-A record type accepts plugins when a URL configuration includes its patterns. FairDM does so for the five above. For a portal's own record type, include the registry's patterns under the route it gives, after registering the plugins:
+A record type accepts plugins as soon as one is registered against it. Its records are served beneath `<prefix>/<route>/`, with the prefix the model's plural name as a slug and the route `<str:uuid>` unless the model declares another, in a namespace named for the model lowercased. `Station` is served at `/stations/<uuid>/` in the `station` namespace, with no URL configuration written. FairDM's own five record types keep the addresses in the table above, with `Contributor` declaring the prefix `contributor`.
 
-```python
-from django.urls import include, path
+A model with no attachment point is not served: an abstract model, a model with a field missing that its address finds its record by, and a model that has a parent model, such as a sample type or a proxy, which is served beneath the parent's address. Register the plugin against the parent and narrow it with `is_instance_of`.
 
-from fairdm.plugins import registry
+### The start-up report
 
-urlpatterns = [
-    path(
-        f"stations/{registry.route_for(Station)}/",
-        include((registry.get_urls_for_model(Station), "station")),
-    ),
-]
-```
-
-The namespace is the lowercase model name. `get_urls_for_model` also builds the record type's menu.
+`manage.py check`, and so `runserver`, prints two information messages. `fairdm.I400` lists each model a plugin is registered against, the address it is served beneath and the plugins attached to it. `fairdm.I401` names each registration that attached nowhere, with the reason, and is absent when every registration attached. Both come from {py:func}`~fairdm.contrib.plugins.report.report_messages`, which the system check {py:func}`~fairdm.contrib.plugins.report.check_plugin_report` runs under the tag `plugin_report`.
 
 ## `registry`
 
@@ -161,9 +152,13 @@ The namespace is the lowercase model name. `get_urls_for_model` also builds the 
 | Name | Signature | Returns |
 |---|---|---|
 | `register` | `register(*models, **kwargs)` | The decorator, also `plugins.register` |
-| `declare_addressing` | `declare_addressing(model, route, lookup)` | `None`. Raises `ValueError` when a name in `lookup` is not captured by `route` |
+| `declare_addressing` | `declare_addressing(model, route, lookup, prefix=None)` | `None`. Raises `ValueError` when a name in `lookup` is not captured by `route`. `prefix` is the segment the records are served beneath when it is not the model's plural name |
 | `get_addressing` | `get_addressing(model)` | The declared `(route, lookup)` pair, or the defaults |
 | `route_for` | `route_for(model)` | The route fragment the record's plugins are mounted beneath |
+| `prefix_for` | `prefix_for(model)` | The segment before the route: the declared prefix, or the model's plural name as a slug |
+| `attachment_problem` | `attachment_problem(model)` | Why the model cannot be served, or `None` |
+| `attachments` | `attachments()` | One `Attachment` for each model a plugin is registered against: `model`, `plugins` (class names), `address` and `problem`. Exactly one of the last two is `None` |
+| `mounted_urls` | `mounted_urls()` | The patterns of every model that can be served, which `fairdm.conf.urls` includes |
 | `lookup_for` | `lookup_for(model)` | The map from URL keyword to model field |
 | `get_plugins_for_model` | `get_plugins_for_model(model)` | The registered `(plugin class, options)` pairs, empty when there are none |
 | `get_urls_for_model` | `get_urls_for_model(model)` | The URL patterns of every plugin registered for `model`. It rebuilds the model's menu, so calling it twice adds no tab twice |
@@ -225,7 +220,7 @@ class DatasetNotes(PrivateRecordNotFoundMixin, Plugin, FairDMTemplateView): ...
 | A value that is not a model class | `expected a Django model, got <type>` |
 | A `check` that is neither bool nor callable | `check is a <type>, which cannot be called. …` |
 | A `url_path` Django rejects | `url_path '<segment>' is not a valid route (…)` |
-| Another plugin with the same name | `another plugin already uses the name '<name>'` |
+| Another plugin with the same name | `<Other> already uses the name '<name>'`, with the plugin's module in front of `<Other>` when both classes share a name |
 | Another plugin with the same segment | `<Other> already serves the segment '<segment>'` |
 | A URL name another plugin generates | `would generate the address name '<name>', which <Other> already generates` |
 | An `extra_views` entry that is not a `Plugin` | `extra_views contains <value>, which is not a Plugin subclass` |

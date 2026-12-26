@@ -239,7 +239,8 @@ def test_the_same_name_the_same_segment_and_a_shared_url_name_are_refused():
     fresh.register(Sample)(notes)
 
     assert refused(fresh, Sample, notes) == (
-        "Notes registered against Sample: another plugin already uses the name 'notes'"
+        "Notes registered against Sample: test_reference_pages.Notes already uses the "
+        "name 'notes'"
     )
 
     other = type("Other", (Plugin,), {"url_path": "notes"})

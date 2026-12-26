@@ -1,5 +1,7 @@
 """Concrete Sample and Measurement subclasses for the registry test suite."""
 
+import uuid
+
 from django.db import models
 from polymorphic.managers import PolymorphicManager
 
@@ -55,3 +57,18 @@ class PlainProxyMeasurement(ConcreteMeasurement):
         proxy = True
         app_label = "registry_models"
         verbose_name = "plain proxy measurement"
+
+
+class Station(models.Model):
+    """A record type of a portal's own, which no URL configuration mounts."""
+
+    uuid = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    name = models.CharField(max_length=100)
+
+    class Meta:
+        app_label = "registry_models"
+        verbose_name = "station"
+        verbose_name_plural = "stations"
+
+    def __str__(self):
+        return self.name

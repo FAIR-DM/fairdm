@@ -8,6 +8,7 @@ from django.views.i18n import JavaScriptCatalog
 from mvp.views.account import AccountCenterView
 
 from fairdm.contrib.contributors.views.orcid import orcid_callback, orcid_login
+from fairdm.plugins import registry
 from fairdm.views import search
 from fairdm.views.generic import FairDMHomeView
 from fairdm.views.permalink import PORTAL_ID_PATTERN, PermalinkView
@@ -52,6 +53,10 @@ if addon_urls:
         urlpatterns += [
             path("", include(addon_url)),
         ]
+
+# Every record type a plugin is registered against is served here, so an addon's own
+# record type needs no URL configuration. After every page declared above, which win.
+urlpatterns += [path("", include(registry.mounted_urls()))]
 
 # Last, so that every page the portal or an addon declares wins over a permanent link.
 urlpatterns += [

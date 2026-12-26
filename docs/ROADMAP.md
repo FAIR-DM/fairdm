@@ -204,16 +204,14 @@ Serves G9. Out of scope: searching across portals, which is R29.
 
 ### R18 — Plugins attach to any registered model
 
-*feature · advances G3*
+*delivered in [#887](https://github.com/FAIR-DM/fairdm/issues/887) · advances G3*
 
-Extension points are fixed in advance rather than derived from what is registered, so a model a portal or an addon defines has nowhere to attach. A record type gains plugin pages only when someone edits a URL configuration by hand, which an addon cannot do.
-
-Measurements were previously named here as the live example. That was wrong: a measurement is a component of the sample page rather than a record with a page of its own, so it has no attachment point by design. The five plugins registered against it have been removed, and registering a plugin incorrectly now fails at registration rather than doing nothing.
+A plugin registered against any model is served beneath that model's records, so a model a portal or an addon defines has somewhere to attach without anyone editing a URL configuration.
 
 **Deliverables:**
 
 - Attachment points follow from a model being registered, including models defined by a portal or an addon.
-- A startup report lists every registered plugin and where it attached, so an addon author can see the result. A registration against a record with no mounted attachment point is reported as such — this cannot be caught at registration, because no URL configuration exists when the decorator runs.
+- A startup report lists every registered plugin and where it attached, so an addon author can see the result. A registration against a record with no attachment point is reported as such.
 
 Serves G3. Out of scope: removing the code that this defect left stranded, which is R20.
 
