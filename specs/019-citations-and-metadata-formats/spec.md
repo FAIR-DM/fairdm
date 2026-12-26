@@ -212,7 +212,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 - `/sitemap.xml` is a sitemap index (`fairdm/sitemaps.py`) leading to `/sitemap-projects.xml`, `/sitemap-datasets.xml`, `/sitemap-samples.xml` and `/sitemap-measurements.xml`, each paged at 50,000 addresses. Every entry carries the record's `get_absolute_url()` and its `modified` time. Addresses are written with the host the crawler asked, so a portal needs no site domain.
 - Each list reads what a visitor who has not signed in may open, through the same queries the record pages use: public projects, `Dataset.all_objects.visible_to(None)`, and `visible_to(None)` on samples and measurements, which releases them once their own dataset is public and published (FS-008). No second filter exists. People and organisations are not listed. A portal serves no `robots.txt`, so the sitemap is not named in one.
-- The administrators' documentation explains what a portal exposes to machines and how to check it (`docs/administrators/explanation/what-a-portal-tells-machines.md`).
+- The administrators' documentation explains what a portal exposes to machines and how to check it (`docs/administrators/guides/search-engines-and-harvesters.md`).
 
 ## Decisions
 

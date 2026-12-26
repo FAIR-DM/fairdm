@@ -39,7 +39,7 @@ docker compose exec django python manage.py backup
 
 ## Encrypt the backups
 
-A production portal encrypts every backup to a public key, and refuses to start without one, with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set) or [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). The portal holds only the public key, so a stolen backup can't be read, and the server can't decrypt its own backups.
+A production portal encrypts every backup to a public key, and refuses to start without one, with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700) or [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701). The portal holds only the public key, so a stolen backup can't be read, and the server can't decrypt its own backups.
 
 1. Create a key pair on your own computer, never on the portal's server, and give it a passphrase when gpg asks:
 
@@ -76,7 +76,7 @@ A portal can send backups somewhere other than the bucket by assigning `STORAGES
 :start-at: STORAGES
 ```
 
-A production portal that keeps them on its own disk reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server. django-dbbackup 5 refuses the two storage settings of its 4.x series, so `STORAGES["dbbackup"]` is the only way to choose.
+A production portal that keeps them on its own disk reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700), because backups kept there are lost with the server. django-dbbackup 5 refuses the two storage settings of its 4.x series, so `STORAGES["dbbackup"]` is the only way to choose.
 
 ## The result
 

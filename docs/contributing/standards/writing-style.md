@@ -3,8 +3,9 @@
 These rules say how the documentation is written, sentence by sentence. Where pages live and what
 each type of page holds is in [Documentation standards](documentation.md). The rules under
 **Every page** apply to all the documentation. The sections after it add rules for the About
-pages, for the documentation of the people who use a portal, in `users/`, and for the
-documentation of the people who write code with FairDM, in `portal-developers/` and `framework/`.
+pages, for the documentation of the people who use a portal, in `users/`, for the documentation of
+the people who write code with FairDM, in `portal-developers/` and `framework/`, and for the
+documentation of the people who run a portal, in `administrators/`.
 
 ## Every page
 
@@ -186,3 +187,58 @@ code in front of you.
 - **A run of short paragraphs can each open with a bold phrase** that names its point, such as
   the reasons for a design or the cases a rule covers. They read as a list with room for
   context, so each can be one or two sentences.
+
+## Administrator documentation
+
+The documentation for the people who run a portal, in `docs/administrators/`, is read by someone
+with the administration interface open in another window and a job to do: give a colleague a role,
+merge two profiles, find out why a portal will not start. It reads like a colleague who has run a
+portal before, telling you where to click and what will happen.
+
+- **Speak to the administrator, from the first sentence to the last.** Every sentence is about
+  what you want to do, what you do and what you will see, in "you" and "your portal": "You give
+  each person who helps run your portal a role", never "A portal role gives a person one job". A
+  sentence whose subject is the portal, a screen or a feature is usually written for a developer.
+  Turn it round so its subject is the reader. A sentence about someone else, such as a visitor or
+  a claimant, stays about them.
+- **Every page answers a question an administrator actually asks.** Before writing a page, name
+  that question: "How do I close signup?", "Why can't this Community Manager merge that person?".
+  A page that only walks through a screen's columns, filters and fields answers no one's question
+  and is not written. What you need to know about a screen goes into the guide at the moment you
+  need it.
+- **Reference holds only facts an administrator looks up**, such as the permissions of each role,
+  what a claiming audit log entry means or what a configuration check reports. Never an inventory
+  of screens.
+- **Name what is on the screen, exactly.** A section, screen, field, button, filter, column or
+  action is written in bold, in the words and the case the screen uses: **Community**, **Users**,
+  **Merge selected Person into another**, **By groups**. A way through the screens is written as
+  a sentence, "Open **Community**, then **Users**", never with arrows.
+- **Call it the administration interface.** Not "the admin", "the Django admin" or "the back
+  end". The portal's own pages are "the portal's pages", and a page of the portal is named by its
+  heading.
+- **Say who can do it.** A guide says near its start which role, or the superuser, does what it
+  describes, and a section that needs a different role says so in its first lines.
+- **Quote what the portal says.** A message, a page heading or a refusal is quoted in double
+  quotes, word for word, with the running example's names filled in: "Triggered ROR sync for 1
+  organization(s)."
+- **Use the running example.** Examples are taken from the sediment cores portal at
+  `cores.example.org`, with its people, such as Ingrid Halvorsen, Tomas Berg and the Community
+  Manager Kari Lund, and its organizations, such as the University of Bergen. A form filled in
+  for an example is shown as a `text` block of field names and values.
+- **A setting belongs to the portal developers.** An administrator page names a setting, says
+  that whoever deploys the portal changes it, and links to its entry in the portal developers'
+  settings reference. It never describes a setting's type, default and values itself. A command
+  is given as the portal developers' pages give it, run in the portal's `django` container.
+- **A portal page described in the user guide is not described again.** When the user guide
+  already covers a page of the portal, the administrator's guide links to it and covers what to
+  decide and what each choice does.
+- **Troubleshooting entries are headed by the symptom, briefly.** The heading is the symptom in
+  four or five words, quoting the start of the message or the check's id when there is one,
+  such as `"Production configuration is invalid"` or `The secret key, fairdm.E001`. The cause in
+  one sentence follows, then the fix.
+- **A moved page moves.** Removing or renaming a page leaves no redirect behind. Every link to it
+  inside the documentation, the changelog and the specifications is pointed at its new home in
+  the same change.
+
+A review of administrator pages checks each page against these rules, and against **Every page**
+above, one by one.

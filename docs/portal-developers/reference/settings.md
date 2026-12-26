@@ -487,7 +487,7 @@ DATABASE_URL=postgis://portal:secret@db:5432/sediments
 
 - **Type**: `str`
 - **Default**: `""`, from the environment variable of the same name
-- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
+- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
 - **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. [Backing up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups) makes the key pair and writes the key on one line.
 
 ### `DATABASES`
@@ -695,7 +695,7 @@ S3_ENDPOINT_URL=https://s3.example.org
 - **Type**: `dict`
 - **Default**: Production: `default` is `storages.backends.s3boto3.S3Boto3Storage` in the bucket `S3_BUCKET_NAME`, `dbbackup` is `S3Boto3Storage` in the same bucket under the location `backups`, or in `BACKUP_S3_BUCKET_NAME` when that is set, and `staticfiles` is `whitenoise.storage.CompressedManifestStaticFilesStorage`. Development: `default` and `staticfiles` are Django's plain file storage, and `dbbackup` is `FileSystemStorage` at the directory in `BACKUP_DIR`, or at `BASE_DIR / "backups"` when `BACKUP_DIR` is empty. Development uses no S3, whatever the `S3_*` variables say.
 - **What it does**: The storage for uploaded files (`default`), collected static files (`staticfiles`) and backups (`dbbackup`). In production, `collectstatic` writes each static file under a name that carries a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, with a compressed copy beside it, and `{% static %}` gives that name. A changed file gets a new address on every deploy, so browsers never keep a stale stylesheet or script, and WhiteNoise lets them cache each file for good. The names come from the manifest `collectstatic` writes, so `{% static %}` and `static()` must name a file that exists, and must not run as a module is imported. A path to a missing file stops the page with an error, and a `static()` call at import time stops `collectstatic`. A stylesheet whose `url()` points at a missing file stops `collectstatic` too. Development uses plain storage, so a test needs no collected files.
-- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk) for them.
+- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700) for them.
 
 ### `THUMBNAIL_ALIASES`
 
@@ -1024,7 +1024,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 - **Type**: `bool`
 - **Default**: `True`
 - **What it does**: Whether the portal offers account creation. When `False`, the home page drops its create-account links and asks visitors to sign in. FairDM passes it to templates as `config.allow_registration`.
-- **Accepts**: `True` or `False`. Closing self-service signup for good takes [`FAIRDM_INVITATION_ONLY_SIGNUP`](#fairdm_invitation_only_signup), which [closing self-service signup](../../administrators/how-to/close-self-service-signup.md) turns on.
+- **Accepts**: `True` or `False`. Closing self-service signup for good takes [`FAIRDM_INVITATION_ONLY_SIGNUP`](#fairdm_invitation_only_signup), as [the administrators' guide to signup](../../administrators/guides/accounts-and-signup.md#who-may-sign-up) describes.
 
 ### `ACCOUNT_CONFIRM_EMAIL_ON_GET`
 
@@ -1458,7 +1458,7 @@ These settings configure the REST framework, the API documentation and CORS. A p
 
 ## Legal documents
 
-django-mvp-compliance reads these settings, which decide who is asked to agree to the [legal documents](../../framework/reference/legal-documents.md) a portal publishes, under the rules of [legal agreements](../../administrators/explanation/legal-agreements.md). FairDM sets one of them. A portal adds an address that needs no agreement after `fairdm.setup()`:
+django-mvp-compliance reads these settings, which decide who is asked to agree to the [legal documents](../../framework/reference/legal-documents.md) a portal publishes, under the rules of [legal agreements](../../administrators/guides/legal-documents.md). FairDM sets one of them. A portal adds an address that needs no agreement after `fairdm.setup()`:
 
 ```{literalinclude} ../example/reference/settings.py
 :language: python
@@ -1869,7 +1869,7 @@ BACKUP_KEEP=8
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket)).
+- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702)).
 - **Accepts**: A bucket name.
 
 ### `S3_ENDPOINT_URL`
