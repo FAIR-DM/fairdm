@@ -12,7 +12,7 @@ from django.contrib.auth.models import AnonymousUser, Group
 from django.contrib.gis.geos import Point
 from django.template.loader import get_template, render_to_string
 from django.test import RequestFactory, override_settings
-from loans import borrowing, claiming, places, records, uncrediting
+from guide_examples import borrowing, claiming, places, records, uncrediting
 from loans.forms import BorrowForm
 from loans.models import Loan
 from portal import guarded_permissions

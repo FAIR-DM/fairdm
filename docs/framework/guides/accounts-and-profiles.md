@@ -63,9 +63,9 @@ A profile is claimed by three routes, and each has a service:
 
 `join_profile` keeps the account and deletes the profile, so everything the profile held has to move. `merge_persons` does the moving: credits, identifiers, affiliations, email addresses and sign-ins. Where both people are credited on one record the kept credit takes the higher level and the roles of both. A refusal is a `ClaimingError`, whose message is safe to show:
 
-```{literalinclude} ../example/loans/claiming.py
+```{literalinclude} ../example/guide_examples/claiming.py
 :language: python
-:caption: loans/claiming.py
+:caption: guide_examples/claiming.py
 :start-at: def join(
 :end-before: def approve_the_waiting_claim
 ```
@@ -95,9 +95,9 @@ A match by name, a request to manage an organization nobody manages, and an answ
 
 `Reviewing(by)` carries the decisions, and the page is a thin layer over it. Each decision locks the row, reads its status again inside the lock and refuses a second decision, so two managers deciding at once get one answer:
 
-```{literalinclude} ../example/loans/claiming.py
+```{literalinclude} ../example/guide_examples/claiming.py
 :language: python
-:caption: loans/claiming.py
+:caption: guide_examples/claiming.py
 :start-at: def approve_the_waiting_claim
 ```
 

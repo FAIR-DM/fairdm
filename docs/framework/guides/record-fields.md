@@ -17,9 +17,9 @@ FairDM has a [single and a multiple field](../reference/record-fields.md) for ea
 
 The field finds the person through the form's `request` attribute, as FairDM's own record forms have one, so `BorrowForm` takes the request and keeps it. A view builds the form inside the request, and the cleaned values are records:
 
-```{literalinclude} ../example/loans/borrowing.py
+```{literalinclude} ../example/guide_examples/borrowing.py
 :language: python
-:caption: loans/borrowing.py
+:caption: guide_examples/borrowing.py
 :start-at: def borrow
 :end-before: def projects_of
 ```
@@ -42,9 +42,9 @@ Each scope has an address of its own, so a request can't ask for more than its a
 
 A page that lists one person's records gives its field that person as `owner`, which can't be given with a `scope`. It offers their private records to them and public records to everyone else. Create the field when the page is built, because the person belongs to the page:
 
-```{literalinclude} ../example/loans/borrowing.py
+```{literalinclude} ../example/guide_examples/borrowing.py
 :language: python
-:caption: loans/borrowing.py
+:caption: guide_examples/borrowing.py
 :start-at: def projects_of
 ```
 

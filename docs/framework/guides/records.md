@@ -72,9 +72,9 @@ A measurement's `value` and `uncertainty`, and how `get_value()` presents them, 
 
 A record's manager decides which rows a bare query reaches. `Sample.objects` and `Measurement.objects` return every row. `Project.objects` does too. `Dataset.objects` is different. It leaves out private datasets, and `Dataset.all_objects` is the manager that reaches all of them:
 
-```{literalinclude} ../example/loans/records.py
+```{literalinclude} ../example/guide_examples/records.py
 :language: python
-:caption: loans/records.py
+:caption: guide_examples/records.py
 :start-at: def public_and_every_dataset
 :end-before: def relate
 ```
@@ -107,9 +107,9 @@ A private project hides what is public beneath it. A public, published dataset i
 
 A sample can come from another, such as a section cut from a core. `SampleRelation` records it with the child as `source` and the parent as `target`. `child_of` is its only type:
 
-```{literalinclude} ../example/loans/records.py
+```{literalinclude} ../example/guide_examples/records.py
 :language: python
-:caption: loans/records.py
+:caption: guide_examples/records.py
 :start-at: def relate
 ```
 

@@ -10,6 +10,10 @@ pages is code that runs. Everything here builds on the sediment cores portal in
   `docs/portal-developers/example/`. It holds what that portal writes against the framework, and
   imports `SedimentSample` from `sediments`: an import definition, a portal role, forms and queries
   for its own types.
+- `guide_examples/` holds the code the guides show that is not part of the addon: claiming and
+  crediting people, borrowing forms, records and places. It reaches into FairDM further than an
+  addon may.
+- `reference/` holds one module for each reference page, with the examples that page includes.
 - `portal/` holds the portal's settings with the addon installed, the settings fragments the
   how-to guides change, and the templates and views that replace FairDM's on that portal.
 - `tests/` checks that the code works with the current FairDM and that every value a page quotes

@@ -63,9 +63,9 @@ Every refusal is a `ValidationError` with a code, and nothing is saved when one 
 
 A page attaches the error to a field, and a test asserts on the code:
 
-```{literalinclude} ../example/loans/uncrediting.py
+```{literalinclude} ../example/guide_examples/uncrediting.py
 :language: python
-:caption: loans/uncrediting.py
+:caption: guide_examples/uncrediting.py
 :start-at: def refusal_codes
 :end-before: def affiliate
 ```
@@ -90,9 +90,9 @@ A person's affiliations say where they work, and a credit can name the organizat
 
 `Affiliating(person)` is the one place a person's affiliations change. `affiliate` adds an organization as a member when the person has a verified email address at its domains or nobody manages it, and as pending otherwise, for its managers to decide. It makes the person's first affiliation primary. `end`, `remove` and `make_primary` change one affiliation, and `create_organization` makes an organization the portal doesn't hold together with its owner's affiliation. Each refusal is an `AffiliationRefused` whose message the person can read as it is. An owner is never ended or removed.
 
-```{literalinclude} ../example/loans/uncrediting.py
+```{literalinclude} ../example/guide_examples/uncrediting.py
 :language: python
-:caption: loans/uncrediting.py
+:caption: guide_examples/uncrediting.py
 :start-at: def affiliate
 ```
 

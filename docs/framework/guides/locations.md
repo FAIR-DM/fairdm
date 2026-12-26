@@ -4,9 +4,9 @@ A sample, a measurement and an organization hold their place as a value of their
 
 Where a core was cut matters to everyone who later uses it, and a portal's records are only as findable by place as their coordinates are trustworthy. This guide builds on [records](records.md) and on [the fields guide](../../portal-developers/guides/fields.md#a-place-on-the-map), which sets a place from a form. It places two sediment cores, finds them by area and distance, and follows the place into a file and the API. A place is [a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md) and not a row of its own.
 
-```{literalinclude} ../example/loans/places.py
+```{literalinclude} ../example/guide_examples/places.py
 :language: python
-:caption: loans/places.py
+:caption: guide_examples/places.py
 :start-at: def place_a_core
 :end-before: def cores_in_an_area
 ```
@@ -23,9 +23,9 @@ The database holds the rules, so no code path can break them. An elevation or an
 
 `Sample.objects` and `Organization.objects` carry three lookups from `LocatedQuerySet`. Each returns a queryset, so it combines with other filters in either order. The examples use a core at Karlsruhe, one at Zurich and one with no place:
 
-```{literalinclude} ../example/loans/places.py
+```{literalinclude} ../example/guide_examples/places.py
 :language: python
-:caption: loans/places.py
+:caption: guide_examples/places.py
 :start-at: def cores_in_an_area
 :end-before: def cores_by_distance
 ```
@@ -34,9 +34,9 @@ The database holds the rules, so no code path can break them. An elevation or an
 
 `nearest` orders by distance and gives each record a `distance`, a `D`. Records with no place come last, with `None`:
 
-```{literalinclude} ../example/loans/places.py
+```{literalinclude} ../example/guide_examples/places.py
 :language: python
-:caption: loans/places.py
+:caption: guide_examples/places.py
 :start-at: def cores_by_distance
 :end-before: def where_a_measurement
 ```
@@ -53,9 +53,9 @@ The first line prints `C-14` and a distance of about 635 m, the second `C-15` an
 
 A measurement may have a place of its own, such as a probe moved along a transect, and otherwise it is where its sample is. The sample's place [counts only for a viewer who may open the sample](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md), so a measurement can't give away the place of a sample that is private. A measurement is therefore found by its effective location for a viewer, and its lookups take that viewer:
 
-```{literalinclude} ../example/loans/places.py
+```{literalinclude} ../example/guide_examples/places.py
 :language: python
-:caption: loans/places.py
+:caption: guide_examples/places.py
 :start-at: def where_a_measurement
 :end-before: def the_box_around
 ```
@@ -64,9 +64,9 @@ A measurement may have a place of its own, such as a probe moved along a transec
 
 A dataset or project says where its records are as a `Coverage`, the smallest box that holds the places the viewer may see:
 
-```{literalinclude} ../example/loans/places.py
+```{literalinclude} ../example/guide_examples/places.py
 :language: python
-:caption: loans/places.py
+:caption: guide_examples/places.py
 :start-at: def the_box_around
 ```
 
