@@ -10,6 +10,8 @@ A production-critical check failed, so the guard stopped the portal before it se
 
 Look up each id in [Configuration checks](../reference/configuration-checks.md), apply its fix and restart. The sections below cover the common ones. Every management command stops with the same message while the fault remains, `check --deploy` included.
 
+Three checks do not stop the portal this way: `fairdm.E500`, `fairdm.E501` and `fairdm.E701`. They read the database or run `gpg`, so they run once, when the web service starts, and in `check --deploy`. You meet them in the web container's start log, not in a worker or a management command, and `SILENCED_SYSTEM_CHECKS` does not silence them.
+
 ## The portal stops on a machine you treat as a development machine
 
 Only a `DJANGO_ENV` of exactly `development` stands the guard down, so `Development`, an empty value or a typo is treated as production.
@@ -139,4 +141,4 @@ Install the addon package in the portal's environment, or correct the module its
 
 ## What to do next
 
-Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset. See [How to run the configuration checks](run-the-configuration-checks.md). The reason for the guard is in [Settings](../../portal-developers/guides/settings.md).
+Run the checks again once the portal starts, because the start-up guard covers only the production-critical subset, and the web service's start checks run the three that read the database or run `gpg`. See [How to run the configuration checks](run-the-configuration-checks.md). The reason for the guard is in [Settings](../../portal-developers/guides/settings.md).

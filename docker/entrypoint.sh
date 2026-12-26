@@ -1,8 +1,8 @@
 #!/bin/sh
 # Start sequence of the FairDM base images.
 #
-#   web (default)  migrate, run the start checks, collect static files, run the start steps, then
-#                  serve with gunicorn
+#   web (default)  migrate, run the start checks (fairdm_start_checks), collect static
+#                  files, run the start steps, then serve with gunicorn
 #   worker [args]  run a Celery worker; extra arguments go to Celery
 #   beat [args]    run Celery beat, the scheduler; extra arguments go to Celery. Run one per portal
 #   anything else  run as given
@@ -19,7 +19,7 @@ case "${1:-web}" in
     # Takes a database lock, so web containers that start together migrate one at a time.
     python manage.py migrate_locked
     # Reads the database and runs gpg, so it runs once here and not in every process (ADR 0056).
-    python manage.py check --deploy --tag web_start --fail-level ERROR
+    python manage.py fairdm_start_checks
     python manage.py collectstatic --noinput
     for step in "$start_dir"/*; do
       [ -f "$step" ] || continue

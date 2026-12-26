@@ -120,24 +120,37 @@ class FairDMConfig(AppConfig):
         Raises:
             SystemCheckError: A production-critical deployment check reported a serious issue.
         """
-        if self.resolved_environment() in NON_PRODUCTION_ENVIRONMENTS:
-            return
-
-        from django.core.checks.registry import registry
-        from django.core.management.base import SystemCheckError
-
         from fairdm.conf.checks import DeployTags
 
-        errors = [
-            issue
-            for issue in registry.run_checks(
-                tags=[DeployTags.production_critical],
-                include_deployment_checks=True,
-            )
-            if issue.is_serious()
-        ]
-        if errors:
-            raise SystemCheckError(
-                "FairDM production configuration is invalid:\n\n"
-                + "\n\n".join(str(error) for error in errors)
-            )
+        run_serious_checks(DeployTags.production_critical)
+
+
+def run_serious_checks(tag: str) -> None:
+    """Run the deployment checks carrying ``tag`` and stop on a serious issue.
+
+    ``SILENCED_SYSTEM_CHECKS`` is not read, so a portal in production cannot silence
+    a check that guards it. A development environment is exempt.
+
+    Args:
+        tag: The check tag to run, ``production_critical`` or ``web_start``.
+
+    Raises:
+        SystemCheckError: A check reported an error or worse; one error names them all.
+    """
+    from django.conf import settings
+    from django.core.checks.registry import registry
+    from django.core.management.base import SystemCheckError
+
+    if getattr(settings, "DJANGO_ENV", "production") in NON_PRODUCTION_ENVIRONMENTS:
+        return
+
+    errors = [
+        issue
+        for issue in registry.run_checks(tags=[tag], include_deployment_checks=True)
+        if issue.is_serious()
+    ]
+    if errors:
+        raise SystemCheckError(
+            "FairDM production configuration is invalid:\n\n"
+            + "\n\n".join(str(error) for error in errors)
+        )

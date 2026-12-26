@@ -283,10 +283,14 @@ def check_control_room_access(app_configs, **kwargs):
     for name, app in CONTROL_ROOM_SETTINGS.items():
         if not apps.is_installed(app):
             continue
-        panel_settings = getattr(settings, name, None) or {}
+        panel_settings = getattr(settings, name, None)
+        if not isinstance(panel_settings, dict):
+            panel_settings = {}
         if panel_settings.get("REQUIRE_SUPERUSER") is True:
             continue
-        if panel_settings.get("ALLOWED_GROUPS"):
+        # The package ignores a group name that is not in a list or tuple.
+        groups = panel_settings.get("ALLOWED_GROUPS")
+        if isinstance(groups, (list, tuple)) and groups:
             continue
         errors.append(
             Error(

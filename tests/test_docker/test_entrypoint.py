@@ -6,7 +6,7 @@ pytestmark = pytest.mark.slow
 
 WEB_STEPS = [
     "python manage.py migrate_locked",
-    "python manage.py check --deploy --tag web_start --fail-level ERROR",
+    "python manage.py fairdm_start_checks",
     "python manage.py collectstatic --noinput",
 ]
 

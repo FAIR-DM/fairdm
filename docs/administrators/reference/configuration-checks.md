@@ -17,7 +17,7 @@ Every check carries the tags shown in its entry. You pass a tag to `manage.py ch
 | `email` | The email settings. |
 | `deploy` | A FairDM check that runs only with `--deploy`. |
 | `production_critical` | A check that reads only the configuration and also runs at start-up, in every process, when the settings in force are the production baseline. A failing one stops the portal from starting. |
-| `web_start` | A check that reads the database or runs `gpg`. It runs once, when the container image starts the `web` service, with `manage.py check --deploy --tag web_start`, and a failing one stops that start. A portal that does not use the image runs `manage.py check --deploy` before it starts serving. |
+| `web_start` | A check that reads the database or runs `gpg`. It runs once, when the container image starts the `web` service, with `manage.py fairdm_start_checks`, which ignores `SILENCED_SYSTEM_CHECKS`, and a failing one stops that start. `manage.py check --deploy --tag web_start` runs the same checks on demand. A portal that does not use the image runs `manage.py fairdm_start_checks` before it starts serving. |
 
 A check registered as a deployment check runs only when you pass `--deploy`. A check without that registration runs on plain `manage.py check`, at `runserver` and at `migrate`.
 

@@ -28,6 +28,6 @@ Look the check up in [Configuration checks](../reference/configuration-checks.md
 
 The silenced id no longer appears in the report. The command counts it only in the "silenced" total on its last line.
 
-The check itself still runs in two places. The start-up guard runs the production-critical checks without reading `SILENCED_SYSTEM_CHECKS`, so a portal in production still stops for a failing one. The language check `fairdm.E400` is raised while the settings load and cannot be silenced at all.
+The check itself still runs in two places. The start-up guard runs the production-critical checks without reading `SILENCED_SYSTEM_CHECKS`, so a portal in production still stops for a failing one. The web start does the same for the three checks that read the database or run `gpg` (`fairdm.E500`, `fairdm.E501` and `fairdm.E701`), so they cannot be silenced either. The language check `fairdm.E400` is raised while the settings load and cannot be silenced at all.
 
 Silence a check only when you understand what it protects. A silenced `fairdm.E006` leaves the cookie fault in place, and a silenced `fairdm.W700` hides that the backups are kept on the machine they protect.

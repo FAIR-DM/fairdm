@@ -36,6 +36,8 @@ You need a shell on the machine or container that runs the portal, set up with t
    python manage.py check --deploy --tag web_start
    ```
 
+   The image's start runs `python manage.py fairdm_start_checks` instead, which ignores `SILENCED_SYSTEM_CHECKS`. Run it yourself to see what the start would decide.
+
 4. To use the checks in a deployment pipeline, run the command in a step that has the production environment variables. The command exits with a non-zero status when it finds an error, which fails the step. To fail on warnings too, add `--fail-level WARNING`.
 
    ```bash

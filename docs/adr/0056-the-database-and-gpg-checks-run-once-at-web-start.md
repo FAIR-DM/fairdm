@@ -13,11 +13,18 @@ production baseline. They stay deployment checks, so `manage.py check --deploy` 
 The web start of FairDM's image runs them once, after `migrate` and before `collectstatic`:
 
 ```bash
-python manage.py check --deploy --tag web_start --fail-level ERROR
+python manage.py fairdm_start_checks
 ```
 
-A failing check stops the start with the check's message. A portal that does not use the image runs
-`manage.py check --deploy` before it starts serving.
+The command runs the `web_start` checks through the same function as the guard in `ready()`.
+Neither reads `SILENCED_SYSTEM_CHECKS`, so these three checks cannot be silenced, as before they
+moved. A failing check stops the start with the check's message. `manage.py check --deploy --tag
+web_start` stays available to run them on demand, and it does honour a silenced id.
+
+Only the image's `web` command runs the start checks. A container started with another command, such
+as `gunicorn` or `uvicorn` given directly, or a hosting platform that bypasses the entrypoint, runs
+none of the start sequence. It must run `python manage.py fairdm_start_checks` itself, after
+`migrate`, before it serves. A portal that does not use the image does the same.
 
 The configuration-only checks stay in `production_critical` and keep running in every process, as
 [ADR 0002](0002-configuration-checks-run-in-production-only.md) decided.

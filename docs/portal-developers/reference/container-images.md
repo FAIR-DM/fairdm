@@ -92,7 +92,7 @@ The first argument of `docker run` after the image name selects what the contain
 | `web` (the default) | The [start sequence](#start-sequence), ending in gunicorn |
 | `worker [arguments]` | `celery --app $CELERY_APP worker` with the arguments you give. It runs no migration and no start step. |
 | `beat [arguments]` | `celery --app $CELERY_APP beat` with the arguments you give. It runs no migration and no start step. Run one beat for each portal. It sends the scheduled tasks, such as the weekly backups, to the workers. |
-| Anything else | The command as given, with no start sequence. `python manage.py shell` and a Compose `command:` line work without a wrapper. |
+| Anything else | The command as given, with no start sequence and no start checks. `python manage.py shell` and a Compose `command:` line work without a wrapper. A container that serves the portal with another command, such as `gunicorn` or `uvicorn` given directly, must run `python manage.py fairdm_start_checks` itself after `migrate` and before it serves. |
 
 The portal template's production stack runs the worker and the scheduler from the portal's own image:
 
@@ -108,7 +108,7 @@ The portal template's production stack runs the worker and the scheduler from th
 The `web` command runs these steps in this order. It stops at the first one that fails and exits with that step's status, and gunicorn does not start.
 
 1. `python manage.py migrate_locked`, which runs `migrate --noinput` while holding a PostgreSQL advisory lock, so web containers that start together migrate one at a time
-2. `python manage.py check --deploy --tag web_start --fail-level ERROR`, the [start checks](../../administrators/reference/configuration-checks.md) that read the database or run `gpg`
+2. `python manage.py fairdm_start_checks`, the [start checks](../../administrators/reference/configuration-checks.md) that read the database or run `gpg`
 3. `python manage.py collectstatic --noinput`
 4. Each [start step](#start-steps), one at a time
 5. `gunicorn $WSGI_APP`, started with `exec`

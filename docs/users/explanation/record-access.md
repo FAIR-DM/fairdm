@@ -78,7 +78,7 @@ A superuser holds every permission, and is a flag for whoever deploys the portal
 
 ### Roles are protected
 
-The four roles cannot be deleted or renamed through the portal. If one goes missing anyway, bringing the database up to date installs it again with its rights. A portal in production refuses to start while a role is missing and names which one. The reasoning, including why a single hard refusal could not work, is in [ADR 0020](../../adr/0020-a-missing-role-is-answered-four-ways.md).
+The four roles cannot be deleted or renamed through the portal. If one goes missing anyway, bringing the database up to date installs it again with its rights. A portal in production refuses to start its web service while a role is missing and names which one. The reasoning, including why a single hard refusal could not work, is in [ADR 0020](../../adr/0020-a-missing-role-is-answered-four-ways.md).
 
 ### Profiles and claims
 

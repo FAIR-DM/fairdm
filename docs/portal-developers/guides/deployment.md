@@ -72,7 +72,7 @@ Compose reads `$` in `.env` as the start of a variable. Write `$$` for each `$` 
 
 A step that should run on every start becomes a [start step](../how-to/add-a-start-step-to-a-container.md) instead.
 
-The start checks are `python manage.py check --deploy --tag web_start`. They read the database and run `gpg`, so the image runs them once, after `migrate`. A portal that does not start from FairDM's image runs `python manage.py check --deploy` after `migrate` and before it starts serving, and stops the start when it reports an error.
+The start checks are `python manage.py fairdm_start_checks`. They read the database and run `gpg`, so the image runs them once, after `migrate`, and they ignore `SILENCED_SYSTEM_CHECKS`. A portal that does not start from FairDM's image runs the same command after `migrate` and before it starts serving. `python manage.py check --deploy --tag web_start` runs them on demand.
 
 ## Files and backups
 

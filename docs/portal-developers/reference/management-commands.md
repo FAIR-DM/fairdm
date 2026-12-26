@@ -4,7 +4,7 @@ FairDM adds management commands for backups, permissions, licences, vocabularies
 
 The sections below give each `manage.py` command FairDM adds to a portal, with the arguments it takes, what it does and when it refuses to run. Commands from Django and other packages are not among them. The accounts that the account commands create are in [Development accounts](development-accounts.md).
 
-FairDM adds eight commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.
+FairDM adds nine commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.
 
 | Command | Does |
 |---|---|
@@ -19,7 +19,7 @@ FairDM adds eight commands to every portal. The demo project in the FairDM repos
 
 ## FairDM commands
 
-The eight commands below ship in the `fairdm` package, so every portal has them.
+The nine commands below ship in the `fairdm` package, so every portal has them.
 
 ### backup
 
@@ -44,7 +44,7 @@ docker compose exec django python manage.py cleanup_permissions --dry-run
 
 Scans every installed model for the permissions it declares, in `default_permissions` and `Meta.permissions`. A proxy model counts under its own content type, and the permissions django-adminactions creates for each model count as declared. Prints the stale permission rows it finds, deletes them, and prints how many it deleted.
 
-`--dry-run` prints the stale permission rows and deletes nothing. Run it first on a portal with data you care about.
+`--dry-run` prints the stale permission rows and deletes nothing. Looking up a model's permissions can still create a content type the database lacks, so a dry run is not read-only. Run it first on a portal with data you care about.
 
 :::{admonition} Deleting a permission takes it from everyone
 :class: warning
@@ -65,7 +65,7 @@ Takes no arguments. Creates five accounts: one for each of the four portal roles
 - Running it again creates no duplicates. An account that already exists with the same name is left unchanged, and its role and confirmed email are applied again.
 - An address that already belongs to a person with a different name is refused with an error. The command does not take that account over.
 
-The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs at start-up. [Development accounts](development-accounts.md) lists the accounts with their roles and password, and [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) signs in as each one.
+The check `fairdm.E501` reports these accounts on a portal that is not in development. It is one of the [configuration checks](../../administrators/reference/configuration-checks.md) a production portal runs when its web service starts. [Development accounts](development-accounts.md) lists the accounts with their roles and password, and [Signing in as each role](../guides/developing-and-testing.md#signing-in-as-each-role) signs in as each one.
 
 ### generate_fake_data
 
@@ -100,6 +100,14 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 `--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.
 ```
 
+### fairdm_start_checks
+
+```bash
+docker compose exec django python manage.py fairdm_start_checks
+```
+
+Takes no arguments. Runs the checks that read the database or run `gpg` (`fairdm.E500`, `fairdm.E501` and `fairdm.E701`) and stops with one error naming every one that fails. It ignores `SILENCED_SYSTEM_CHECKS`, and does nothing when `DJANGO_ENV` is `development`. The container image's `web` command runs it after `migrate_locked`. A container started with another command, or a portal that does not use the image, runs it before it serves. See [Container images](container-images.md#start-sequence).
+
 ### migrate_locked
 
 ```bash
@@ -107,6 +115,10 @@ docker compose exec django python manage.py migrate_locked
 ```
 
 Takes no arguments. It takes a PostgreSQL advisory lock on the default database, runs `migrate` without prompting, and releases the lock when `migrate` ends, whether it succeeded or not. A second `migrate_locked` that starts meanwhile waits for the lock, then finds no migration left to apply.
+
+The lock belongs to one database session, so the command needs a direct connection to PostgreSQL. Behind a connection pooler in transaction mode, such as PgBouncer, each statement can reach another session and the lock holds nothing, so point `DATABASE_URL` at the database itself for this command.
+
+If the lock cannot be released after a failed `migrate`, the command logs a warning and the migration error is the one you see.
 
 The container image's `web` command runs it in place of `migrate --noinput`, so several web containers that start together do not run the same migrations at once. See [Container images](container-images.md#start-sequence).
 
