@@ -73,7 +73,9 @@ A published dataset cannot be deleted (FS-012 US-13). When one has to come down,
 4. **Given** a takedown request the data assessors refuse, **When** the decision is recorded, **Then** the dataset stays published, and the person who asked is told the decision and its reason.
 5. **Given** a takedown request that has been decided, **When** the dataset's history is read, **Then** the request, the decision, who made it and when remain on record.
 
-### US-6 — A developer learns what a dataset lacks before a publication addon submits it
+### US-6 — A developer learns what a dataset lacks before a publication addon submits it — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1026
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/909
 
