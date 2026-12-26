@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/reference/configuration-checks.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="This page lists every configuration check FairDM adds to Django’s check framework. Each entry gives the check’s id, its severity, its tags, what it reports and how to fix it. It does not explain wh..." />
-<meta name="description" content="This page lists every configuration check FairDM adds to Django’s check framework. Each entry gives the check’s id, its severity, its tags, what it reports and how to fix it. It does not explain wh..." />
+<meta property="og:description" content="These are the checks FairDM runs on your portal’s configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints. You run th..." />
+<meta name="description" content="These are the checks FairDM runs on your portal’s configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints. You run th..." />
 
     <title>Configuration checks &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Measurements" href="measurements.html" />
-    <link rel="prev" title="Claiming audit logs" href="claiming-audit-log.html" /> 
+    <link rel="next" title="Portal developers" href="../../portal-developers/index.html" />
+    <link rel="prev" title="Claiming audit logs" href="claiming-audit-logs.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -169,55 +169,48 @@ commentsRunWhenDOMLoaded(addUtterances);
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
           
 <nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
-<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-measurement-in-the-admin.html">How to add a measurement in the administration interface</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-member-to-an-organization.html">How to add a member to an organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-person-in-the-admin.html">How to add a person in the administration interface</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/add-a-sample-in-the-admin.html">How to add a sample in the administration interface</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/approve-a-pending-affiliation.html">How to approve a pending affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/assign-a-portal-role.html">How to assign a portal role</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/change-the-status-of-several-projects.html">How to change the status of several projects</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/check-the-portals-services-in-the-control-room.html">How to check the portal’s services in the control room</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/close-self-service-signup.html">How to close self-service signup</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/correct-an-unclaimed-profile.html">How to correct a profile that nobody has claimed</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/create-a-user-account.html">How to create a user account</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/delete-a-credited-person-or-organization.html">How to delete a person or organization who is credited on records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/end-someones-affiliation.html">How to end someone’s affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/export-projects.html">How to export projects as JSON or DataCite JSON</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/find-why-a-user-can-edit-data-they-should-not.html">How to find why a user can edit data they should not</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/find-why-a-user-cannot-see-a-dataset.html">How to find why a user cannot see a dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-portal-that-refuses-to-start-in-production.html">How to fix a portal that refuses to start in production</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-an-orcid-or-ror-sync-that-does-not-update.html">How to fix an ORCID or ROR sync that does not update</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/give-a-record-a-manager-again.html">How to give a record a manager when its only manager has left</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/make-a-project-public.html">How to make a project public</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/merge-two-person-records.html">How to merge two person records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/reactivate-a-deactivated-profile.html">How to reactivate a deactivated profile</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/record-a-measurement-against-a-sample-in-another-dataset.html">How to record a measurement against a sample in another dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/record-where-a-sample-came-from.html">How to record that a sample came from another sample</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/run-the-configuration-checks.html">How to run the configuration checks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/silence-a-configuration-check.html">How to silence a configuration check</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/transfer-ownership-of-an-organization.html">How to transfer ownership of an organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/write-and-publish-a-legal-document.html">How to write and publish a legal document</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Run your new portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Run your new portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-sign-in-and-name-the-portal.html">1. Sign in and name the portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-open-the-portal-to-sign-ups.html">2. Open the portal to sign-ups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-give-your-team-their-roles.html">3. Give your team their roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-publish-the-terms-of-use.html">4. Publish the terms of use</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-check-the-configuration.html">5. Check the configuration</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/the-administration-interface.html">The administration interface</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/portal-roles.html">Portal roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/portal-identity.html">Portal identity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/accounts-and-signup.html">Accounts and signup</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/people-and-profiles.html">People and profiles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/requests-to-review.html">Requests to review</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/duplicates-and-merging.html">Duplicates and merging</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/organizations-and-affiliations.html">Organizations and affiliations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/orcid-and-ror.html">ORCID and ROR</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/projects-and-datasets.html">Projects and datasets</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/samples-and-measurements.html">Samples and measurements</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/access-to-records.html">Access to records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/configuration-checks.html">Configuration checks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/control-room.html">The control room</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/search-engines-and-harvesters.html">Search engines and harvesters</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-a-portal-that-will-not-start.html">Fix a portal that will not start</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-access-problems.html">Fix access problems</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/fix-an-orcid-or-ror-sync.html">Fix an ORCID or ROR sync</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../how-to/delete-a-credited-person-or-organization.html">Delete a credited person or organization</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="affiliations.html">Affiliations</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="claiming-audit-log.html">Claiming audit logs</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="role-permissions.html">Role permissions</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="claiming-audit-logs.html">Claiming audit logs</a></li>
 <li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Configuration checks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="measurements.html">Measurements</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="organizations.html">Organizations</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="people.html">People</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="portal-roles.html">Portal roles</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="projects.html">Projects</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="samples.html">Samples</a></li>
-</ul>
-<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
-<ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/accounts-and-credits.html">Accounts and credits</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/legal-agreements.html">Legal agreements</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/what-a-portal-tells-machines.html">What a portal tells machines</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/how-the-orcid-and-ror-lookup-works.html">How the ORCID and ROR lookup works</a></li>
 </ul>
 </div>
 </nav>
@@ -246,77 +239,99 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#tags">Tags</a></li>
 <li><a class="daisy-toc-link reference internal" href="#summary">Summary</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e001-the-secret-key-is-empty-insecure-or-too-short">fairdm.E001: the secret key is empty, insecure or too short</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e003-the-allowed-hosts-list-is-empty">fairdm.E003: the allowed hosts list is empty</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e004-the-allowed-hosts-list-contains-a-wildcard">fairdm.E004: the allowed hosts list contains a wildcard</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e005-debug-mode-is-on">fairdm.E005: debug mode is on</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e006-a-cookie-name-has-a-prefix-the-browser-will-not-accept">fairdm.E006: a cookie name has a prefix the browser will not accept</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e100-no-default-database-is-configured">fairdm.E100: no default database is configured</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e101-the-database-is-not-postgresql-with-postgis">fairdm.E101: the database is not PostgreSQL with PostGIS</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e102-the-database-has-no-name">fairdm.E102: the database has no name</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e200-the-cache-is-not-shared">fairdm.E200: the cache is not shared</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e300-no-celery-broker-is-configured">fairdm.E300: no Celery broker is configured</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e301-celery-tasks-run-in-the-web-process">fairdm.E301: Celery tasks run in the web process</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e400-the-language-settings-disagree">fairdm.E400: the language settings disagree</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e500-a-portal-role-is-missing">fairdm.E500: a portal role is missing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e501-development-accounts-exist-outside-development">fairdm.E501: development accounts exist outside development</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e600-a-registered-type-cannot-be-created-through-the-api">fairdm.E600: a registered type cannot be created through the API</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.E601: the number of proxies in front of the API is not set</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e700-no-backup-public-key-is-set">fairdm.E700: no backup public key is set</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-w700-backups-are-kept-on-the-local-disk">fairdm.W700: backups are kept on the local disk</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e800-email-verification-is-not-mandatory">fairdm.E800: email verification is not mandatory</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e801-the-portal-cannot-send-email">fairdm.E801: the portal cannot send email</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-you-can-do-with-the-checks">What you can do with the checks</a></li>
+<li><a class="daisy-toc-link reference internal" href="#security">Security</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e001"><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e003"><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e004"><code class="docutils literal notranslate"><span class="pre">fairdm.E004</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e005"><code class="docutils literal notranslate"><span class="pre">fairdm.E005</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e006"><code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e601"><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e700"><code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e701"><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-w700"><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e800"><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#database-cache-and-files">Database, cache and files</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e100"><code class="docutils literal notranslate"><span class="pre">fairdm.E100</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e101"><code class="docutils literal notranslate"><span class="pre">fairdm.E101</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e102"><code class="docutils literal notranslate"><span class="pre">fairdm.E102</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e200"><code class="docutils literal notranslate"><span class="pre">fairdm.E200</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e702"><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#email-and-background-tasks">Email and background tasks</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e801"><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e300"><code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e301"><code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#roles-and-accounts">Roles and accounts</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e500"><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e501"><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#languages-types-and-addons">Languages, types and addons</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e400"><code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e600"><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-w900"><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-i400-and-fairdm-i401"><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="configuration-checks">
 <h1>Configuration checks<a class="headerlink" aria-label="Link to this heading: Configuration checks" href="#configuration-checks" title="Link to this heading">¶</a></h1>
-<p>This page lists every configuration check FairDM adds to Django’s check framework. Each entry gives the check’s id, its severity, its tags, what it reports and how to fix it. It does not explain why the portal refuses to start in production, which is in <a class="reference internal" href="../../portal-developers/guides/settings.html"><span class="std std-doc">Settings</span></a>, and it does not list the checks Django itself provides.</p>
+<p>These are the checks FairDM runs on your portal’s configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints.</p>
+<p>You run the checks with <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code>, and your portal runs the production-critical ones each time it starts in production. How you run them, what the start-up guard does and how you silence one are in <a class="reference internal" href="../guides/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a>. Checks from Django and the other packages your portal installs are not listed here.</p>
 <section id="tags">
 <h2>Tags<a class="headerlink" aria-label="Link to this heading: Tags" href="#tags" title="Link to this heading">¶</a></h2>
-<p>Every check carries the tags shown in its entry. You pass a tag to <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--tag</span></code> to run only the checks that carry it.</p>
+<p>When you pass a tag to <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--tag</span></code>, only the checks that carry it run.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Tag</p></th>
-<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Covers</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">database</span></code></p></td>
-<td><p>The database settings.</p></td>
+<td><p>The database settings</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">caches</span></code></p></td>
-<td><p>The cache settings.</p></td>
+<td><p>The cache settings</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">files</span></code></p></td>
-<td><p>Where uploaded files and backups are stored.</p></td>
+<td><p>Where uploaded files and backups are stored</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">security</span></code></p></td>
-<td><p>Secrets, hosts, debug mode and cookies.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">translation</span></code></p></td>
-<td><p>The language settings.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">models</span></code></p></td>
-<td><p>The portal’s registered sample and measurement types.</p></td>
+<td><p>Secrets, hosts, debug mode, cookies and backups</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">email</span></code></p></td>
-<td><p>The email settings.</p></td>
+<td><p>The email settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">translation</span></code></p></td>
+<td><p>The language settings</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models</span></code></p></td>
+<td><p>The portal’s registered sample and measurement types</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compatibility</span></code></p></td>
+<td><p>What the portal’s addons import from FairDM</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_report</span></code></p></td>
+<td><p>Where each registered plugin attached</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
-<td><p>A FairDM check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code>.</p></td>
+<td><p>A FairDM check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
-<td><p>A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting.</p></td>
+<td><p>A check the start-up guard also runs. A failing one stops a production portal</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A check registered as a deployment check runs only when you pass <code class="docutils literal notranslate"><span class="pre">--deploy</span></code>. A check without that registration runs on plain <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code>, at <code class="docutils literal notranslate"><span class="pre">runserver</span></code> and at <code class="docutils literal notranslate"><span class="pre">migrate</span></code>.</p>
 </section>
 <section id="summary">
 <h2>Summary<a class="headerlink" aria-label="Link to this heading: Summary" href="#summary" title="Link to this heading">¶</a></h2>
@@ -324,398 +339,412 @@ commentsRunWhenDOMLoaded(addUtterances);
 <thead>
 <tr class="row-odd"><th class="head"><p>Id</p></th>
 <th class="head"><p>Severity</p></th>
+<th class="head"><p>Runs</p></th>
 <th class="head"><p>Stops a production start</p></th>
-<th class="head"><p>Runs without <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E004</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E005</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>Always</p></td>
 <td><p>No</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E100</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E101</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E102</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E200</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code></p></td>
 <td><p>Error</p></td>
-<td><p>No</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code></p></td>
 <td><p>Error</p></td>
-<td><p>No</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>Always, and while the settings load</p></td>
 <td><p>Yes, in every environment</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code></p></td>
-<td><p>Error</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></p></td>
-<td><p>Error</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></p></td>
-<td><p>Error</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></p></td>
-<td><p>Warning</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></p></td>
-<td><p>Error</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code></p></td>
-<td><p>Error</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>Always</p></td>
 <td><p>No</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code></p></td>
 <td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 <td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></p></td>
+<td><p>Warning</p></td>
+<td><p>Always</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code></p></td>
+<td><p>Error</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code></p></td>
+<td><p>Warning</p></td>
+<td><p>Always</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code></p></td>
+<td><p>Information</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--tag</span> <span class="pre">plugin_report</span></code></p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code></p></td>
+<td><p>Information</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">--tag</span> <span class="pre">plugin_report</span></code></p></td>
 <td><p>No</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>A check that runs always runs on plain <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code>, and before <code class="docutils literal notranslate"><span class="pre">migrate</span></code> and <code class="docutils literal notranslate"><span class="pre">runserver</span></code>.</p>
 </section>
-<section id="fairdm-e001-the-secret-key-is-empty-insecure-or-too-short">
-<span id="fairdme001-the-secret-key-is-empty-insecure-or-too-short"></span><h2>fairdm.E001: the secret key is empty, insecure or too short<a class="headerlink" aria-label="Link to this heading: fairdm.E001: the secret key is empty, insecure or too short" href="#fairdm-e001-the-secret-key-is-empty-insecure-or-too-short" title="Link to this heading">¶</a></h2>
+<section id="security">
+<h2>Security<a class="headerlink" aria-label="Link to this heading: Security" href="#security" title="Link to this heading">¶</a></h2>
+<p>These checks guard the secrets, hosts, cookies and backups that keep a live portal safe.</p>
+<section id="fairdm-e001">
+<span id="fairdme001"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E001" href="#fairdm-e001" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: One of three conditions.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> is empty.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> starts with <code class="docutils literal notranslate"><span class="pre">django-insecure-</span></code>, the prefix of a published development key. FairDM’s own development fallback carries it.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> is shorter than 50 characters.</p></li>
+<li><p><strong>Reports</strong>: The secret key is empty, starts with <code class="docutils literal notranslate"><span class="pre">django-insecure-</span></code>, the prefix of a published development key, or is shorter than 50 characters.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code> to a private, random value of 50 characters or more. <code class="docutils literal notranslate"><span class="pre">django.core.management.utils.get_random_secret_key()</span></code> makes one.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span> <span class="pre">carries</span> <span class="pre">an</span> <span class="pre">insecure,</span> <span class="pre">published</span> <span class="pre">value.</span></code></p></li>
 </ul>
-</li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code> to a private, randomly generated value of 50 characters or more.</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'</span>
-</pre></div>
-</div>
 </section>
-<section id="fairdm-e003-the-allowed-hosts-list-is-empty">
-<span id="fairdme003-the-allowed-hosts-list-is-empty"></span><h2>fairdm.E003: the allowed hosts list is empty<a class="headerlink" aria-label="Link to this heading: fairdm.E003: the allowed hosts list is empty" href="#fairdm-e003-the-allowed-hosts-list-is-empty" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e003">
+<span id="fairdme003"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E003" href="#fairdm-e003" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code> is empty. FairDM builds it from <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code> and <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code>, so the check fires when both are unset.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code> is empty. FairDM builds it from <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code> and <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code>, so both are unset.</p></li>
 <li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code>, or set <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code> to a comma-separated list of host names.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span> <span class="pre">is</span> <span class="pre">empty.</span></code></p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DJANGO_ALLOWED_HOSTS</span><span class="o">=</span>example.com,www.example.com
-</pre></div>
-</div>
 </section>
-<section id="fairdm-e004-the-allowed-hosts-list-contains-a-wildcard">
-<span id="fairdme004-the-allowed-hosts-list-contains-a-wildcard"></span><h2>fairdm.E004: the allowed hosts list contains a wildcard<a class="headerlink" aria-label="Link to this heading: fairdm.E004: the allowed hosts list contains a wildcard" href="#fairdm-e004-the-allowed-hosts-list-contains-a-wildcard" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e004">
+<span id="fairdme004"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E004</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E004" href="#fairdm-e004" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
 <li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code> contains <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Name each host. Remove <code class="docutils literal notranslate"><span class="pre">*</span></code> from <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code> and from any assignment in your settings.</p></li>
+<li><p><strong>Fix</strong>: Name each host, and remove <code class="docutils literal notranslate"><span class="pre">*</span></code> from <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code> and from the settings module.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span> <span class="pre">contains</span> <span class="pre">wildcard</span> <span class="pre">'*'</span> <span class="pre">-</span> <span class="pre">this</span> <span class="pre">is</span> <span class="pre">insecure</span> <span class="pre">for</span> <span class="pre">production.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e005-debug-mode-is-on">
-<span id="fairdme005-debug-mode-is-on"></span><h2>fairdm.E005: debug mode is on<a class="headerlink" aria-label="Link to this heading: fairdm.E005: debug mode is on" href="#fairdm-e005-debug-mode-is-on" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e005">
+<span id="fairdme005"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E005</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E005" href="#fairdm-e005" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
 <li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG=False</span></code>, or remove the variable. The default is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Remove <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG</span></code>, or set it to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and remove any <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">True</span></code> from the settings module.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">is</span> <span class="pre">True</span> <span class="pre">-</span> <span class="pre">this</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">False</span> <span class="pre">in</span> <span class="pre">production.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e006-a-cookie-name-has-a-prefix-the-browser-will-not-accept">
-<span id="fairdme006-a-cookie-name-has-a-prefix-the-browser-will-not-accept"></span><h2>fairdm.E006: a cookie name has a prefix the browser will not accept<a class="headerlink" aria-label="Link to this heading: fairdm.E006: a cookie name has a prefix the browser will not accept" href="#fairdm-e006-a-cookie-name-has-a-prefix-the-browser-will-not-accept" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e006">
+<span id="fairdme006"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E006" href="#fairdm-e006" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>. This is not a deployment check.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">SESSION_COOKIE_NAME</span></code> or <code class="docutils literal notranslate"><span class="pre">LANGUAGE_COOKIE_NAME</span></code> starts with <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> while its own <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> setting is <code class="docutils literal notranslate"><span class="pre">False</span></code>. A browser discards such a cookie, so every sign-in post fails with “CSRF verification failed. Request aborted.” The check reports one error for each cookie.</p></li>
-<li><p><strong>Fix</strong>: Set the matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> setting to <code class="docutils literal notranslate"><span class="pre">True</span></code>, or remove the prefix from the cookie name for an environment served over plain HTTP.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">CSRF_COOKIE_NAME</span> <span class="o">=</span> <span class="s2">"csrftoken"</span>
-<span class="n">SESSION_COOKIE_NAME</span> <span class="o">=</span> <span class="s2">"sessionid"</span>
-</pre></div>
-</div>
-</section>
-<section id="fairdm-e100-no-default-database-is-configured">
-<span id="fairdme100-no-default-database-is-configured"></span><h2>fairdm.E100: no default database is configured<a class="headerlink" aria-label="Link to this heading: fairdm.E100: no default database is configured" href="#fairdm-e100-no-default-database-is-configured" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES[&quot;default&quot;]</span></code> is missing or empty. FairDM’s baseline always fills it, so this appears only when your own settings remove or empty it.</p></li>
-<li><p><strong>Fix</strong>: Leave <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> to FairDM and set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>.</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DATABASE_URL</span><span class="o">=</span>postgresql://user:password@localhost:5432/dbname
-</pre></div>
-</div>
-</section>
-<section id="fairdm-e101-the-database-is-not-postgresql-with-postgis">
-<span id="fairdme101-the-database-is-not-postgresql-with-postgis"></span><h2>fairdm.E101: the database is not PostgreSQL with PostGIS<a class="headerlink" aria-label="Link to this heading: fairdm.E101: the database is not PostgreSQL with PostGIS" href="#fairdm-e101-the-database-is-not-postgresql-with-postgis" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The <code class="docutils literal notranslate"><span class="pre">ENGINE</span></code> of <code class="docutils literal notranslate"><span class="pre">DATABASES[&quot;default&quot;]</span></code> is not <code class="docutils literal notranslate"><span class="pre">django.contrib.gis.db.backends.postgis</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Leave <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> to FairDM and set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>. FairDM opens it with the PostGIS backend whatever scheme it names. A portal that sets <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> itself sets <code class="docutils literal notranslate"><span class="pre">ENGINE</span></code> to the PostGIS backend. The database needs the PostGIS extension, and the server needs the GDAL, GEOS and PROJ libraries.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">SESSION_COOKIE_NAME</span></code> or <code class="docutils literal notranslate"><span class="pre">LANGUAGE_COOKIE_NAME</span></code> starts with <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> while its matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> setting is <code class="docutils literal notranslate"><span class="pre">False</span></code>. A browser throws such a cookie away, so every form post, signing in included, fails with “CSRF verification failed. Request aborted.” It reports one error for each cookie.</p></li>
+<li><p><strong>Fix</strong>: Set the matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code>, or drop the prefix from the cookie’s name where the portal is served over plain HTTP.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_NAME</span> <span class="pre">is</span> <span class="pre">'__Host-csrftoken'</span> <span class="pre">while</span> <span class="pre">CSRF_COOKIE_SECURE</span> <span class="pre">is</span> <span class="pre">False.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e102-the-database-has-no-name">
-<span id="fairdme102-the-database-has-no-name"></span><h2>fairdm.E102: the database has no name<a class="headerlink" aria-label="Link to this heading: fairdm.E102: the database has no name" href="#fairdm-e102-the-database-has-no-name" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES[&quot;default&quot;]</span></code> has no <code class="docutils literal notranslate"><span class="pre">NAME</span></code>. This is what an unset or malformed <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> leaves, for example <code class="docutils literal notranslate"><span class="pre">postgresql://</span></code> with nothing after the scheme.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> to a complete PostgreSQL connection string, or set <code class="docutils literal notranslate"><span class="pre">POSTGRES_DB</span></code> with <code class="docutils literal notranslate"><span class="pre">POSTGRES_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">POSTGRES_PASSWORD</span></code>, <code class="docutils literal notranslate"><span class="pre">POSTGRES_HOST</span></code> and <code class="docutils literal notranslate"><span class="pre">POSTGRES_PORT</span></code>.</p></li>
-</ul>
-</section>
-<section id="fairdm-e200-the-cache-is-not-shared">
-<span id="fairdme200-the-cache-is-not-shared"></span><h2>fairdm.E200: the cache is not shared<a class="headerlink" aria-label="Link to this heading: fairdm.E200: the cache is not shared" href="#fairdm-e200-the-cache-is-not-shared" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">caches</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The <code class="docutils literal notranslate"><span class="pre">default</span></code> cache is not one of these backends, or it is the placeholder FairDM uses when <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is unset.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">django_redis.cache.RedisCache</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">django.core.cache.backends.memcached.PyMemcacheCache</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">django.core.cache.backends.memcached.PyLibMCCache</span></code></p></li>
-</ul>
-</li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> to a Redis instance. The cache settings read no other variable.</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">REDIS_URL</span><span class="o">=</span>redis://localhost:6379/1
-</pre></div>
-</div>
-</section>
-<section id="fairdm-e300-no-celery-broker-is-configured">
-<span id="fairdme300-no-celery-broker-is-configured"></span><h2>fairdm.E300: no Celery broker is configured<a class="headerlink" aria-label="Link to this heading: fairdm.E300: no Celery broker is configured" href="#fairdm-e300-no-celery-broker-is-configured" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>. Not part of the start-up guard.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> is empty. FairDM fills it from <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
-</ul>
-</section>
-<section id="fairdm-e301-celery-tasks-run-in-the-web-process">
-<span id="fairdme301-celery-tasks-run-in-the-web-process"></span><h2>fairdm.E301: Celery tasks run in the web process<a class="headerlink" aria-label="Link to this heading: fairdm.E301: Celery tasks run in the web process" href="#fairdm-e301-celery-tasks-run-in-the-web-process" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>. Not part of the start-up guard.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_TASK_ALWAYS_EAGER</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, so background tasks run synchronously. FairDM sets it to <code class="docutils literal notranslate"><span class="pre">True</span></code> itself when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code> and <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is unset.</p></li>
-<li><p><strong>Fix</strong>: Remove the assignment in your settings that sets it to <code class="docutils literal notranslate"><span class="pre">True</span></code>. For a development portal, set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> to run tasks on a worker.</p></li>
-</ul>
-</section>
-<section id="fairdm-e400-the-language-settings-disagree">
-<span id="fairdme400-the-language-settings-disagree"></span><h2>fairdm.E400: the language settings disagree<a class="headerlink" aria-label="Link to this heading: fairdm.E400: the language settings disagree" href="#fairdm-e400-the-language-settings-disagree" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">translation</span></code>. This is not a deployment check.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> names a language code that <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> does not include. A code such as <code class="docutils literal notranslate"><span class="pre">fr-ca</span></code> is accepted when <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> has <code class="docutils literal notranslate"><span class="pre">fr</span></code>. The <code class="docutils literal notranslate"><span class="pre">code</span></code> under the <code class="docutils literal notranslate"><span class="pre">default</span></code> key and <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code> are checked too. The same rule runs when the settings load and again when the portal’s models load, in every environment, so the portal stops before any command runs.</p></li>
-<li><p><strong>Fix</strong>: Add the missing codes to <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code>, or remove them from <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>.</p></li>
-</ul>
-</section>
-<section id="fairdm-e500-a-portal-role-is-missing">
-<span id="fairdme500-a-portal-role-is-missing"></span><h2>fairdm.E500: a portal role is missing<a class="headerlink" aria-label="Link to this heading: fairdm.E500: a portal role is missing" href="#fairdm-e500-a-portal-role-is-missing" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: One or more of the four shipped roles is not in the database: Portal Administrator, Data Curator, Community Manager, Developer. The message names each missing role. The check stands down while <code class="docutils literal notranslate"><span class="pre">migrate</span></code> runs, and while <code class="docutils literal notranslate"><span class="pre">upgrade_literature</span></code>, <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code> or <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs, because the upgrade guides run those before <code class="docutils literal notranslate"><span class="pre">migrate</span></code>. It reports nothing when the group table cannot be read.</p></li>
-<li><p><strong>Fix</strong>: Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">migrate</span></code>, which installs the roles.</p></li>
-</ul>
-</section>
-<section id="fairdm-e501-development-accounts-exist-outside-development">
-<span id="fairdme501-development-accounts-exist-outside-development"></span><h2>fairdm.E501: development accounts exist outside development<a class="headerlink" aria-label="Link to this heading: fairdm.E501: development accounts exist outside development" href="#fairdm-e501-development-accounts-exist-outside-development" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: A person holds one of the email addresses of FairDM’s development accounts, which share a published password. The check stands down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. The addresses are:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">portal.administrator&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">data.curator&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">community.manager&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">portal.developer&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">regular.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">staff.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">super.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">admin.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">member.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">former-admin.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">community-manager.user&#64;example.com</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">data-curator.user&#64;example.com</span></code></p></li>
-</ul>
-</li>
-<li><p><strong>Fix</strong>: Remove the accounts the message names. If the portal is a development portal, set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code>.</p></li>
-</ul>
-</section>
-<section id="fairdm-e600-a-registered-type-cannot-be-created-through-the-api">
-<span id="fairdme600-a-registered-type-cannot-be-created-through-the-api"></span><h2>fairdm.E600: a registered type cannot be created through the API<a class="headerlink" aria-label="Link to this heading: fairdm.E600: a registered type cannot be created through the API" href="#fairdm-e600-a-registered-type-cannot-be-created-through-the-api" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">models</span></code>. This is not a deployment check.</p></li>
-<li><p><strong>Reports</strong>: The API serializer of a registered sample or measurement type has no writable field for a field the model requires. A field is required when it is editable, has no default and may be neither blank nor null. A field the serializer marks read-only counts as left out. The message names the type and the field, and no record of the type can be created through the API.</p></li>
-<li><p><strong>Fix</strong>: Add the field to <code class="docutils literal notranslate"><span class="pre">serializer_fields</span></code> or <code class="docutils literal notranslate"><span class="pre">fields</span></code> in the type’s registration, or to the serializer the registration names. See <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a>.</p></li>
-</ul>
-</section>
-<section id="fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set">
-<span id="fairdme601-the-number-of-proxies-in-front-of-the-api-is-not-set"></span><h2>fairdm.E601: the number of proxies in front of the API is not set<a class="headerlink" aria-label="Link to this heading: fairdm.E601: the number of proxies in front of the API is not set" href="#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e601">
+<span id="fairdme601"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E601" href="#fairdm-e601" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;NUM_PROXIES&quot;]</span></code> is not a whole number of zero or more: the key is absent, or it is <code class="docutils literal notranslate"><span class="pre">None</span></code>, a negative number or not a number. The API and the search boxes then take a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes, so a caller who changes the header on every request is never limited. <code class="docutils literal notranslate"><span class="pre">None</span></code> is Django REST framework’s own default and reads the whole header, so it is refused as well.</p></li>
-<li><p><strong>Fix</strong>: Set the <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> environment variable to the number of proxies between the visitor and the portal, or <code class="docutils literal notranslate"><span class="pre">0</span></code> when there is none. See <a class="reference internal" href="../../portal-developers/how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">Count API callers behind a proxy</span></a>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;NUM_PROXIES&quot;]</span></code> is not a whole number of zero or more. The API and the search boxes would then take a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes, so a caller could avoid every limit. <code class="docutils literal notranslate"><span class="pre">None</span></code>, Django REST framework’s own default, is refused too.</p></li>
+<li><p><strong>Fix</strong>: Set the <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> environment variable to the number of proxies between a visitor and the portal, or <code class="docutils literal notranslate"><span class="pre">0</span></code>, as <a class="reference internal" href="../../portal-developers/how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">Count API callers behind a proxy</span></a> describes.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK['NUM_PROXIES']</span> <span class="pre">is</span> <span class="pre">None</span> <span class="pre">-</span> <span class="pre">the</span> <span class="pre">request</span> <span class="pre">limits</span> <span class="pre">would</span> <span class="pre">count</span> <span class="pre">callers</span> <span class="pre">by</span> <span class="pre">a</span> <span class="pre">header</span> <span class="pre">the</span> <span class="pre">caller</span> <span class="pre">controls.</span></code></p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">NUM_PROXIES</span><span class="o">=</span><span class="m">1</span>
-</pre></div>
-</div>
 </section>
-<section id="fairdm-e700-no-backup-public-key-is-set">
-<span id="fairdme700-no-backup-public-key-is-set"></span><h2>fairdm.E700: no backup public key is set<a class="headerlink" aria-label="Link to this heading: fairdm.E700: no backup public key is set" href="#fairdm-e700-no-backup-public-key-is-set" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e700">
+<span id="fairdme700"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E700" href="#fairdm-e700" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is empty. A production portal does not write unencrypted backups, so it does not start.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> to an armoured OpenPGP public key. See <a class="reference internal" href="../../portal-developers/how-to/back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">Back up a portal</span></a>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is empty. A production portal writes only encrypted backups.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> to an armoured OpenPGP public key, as <a class="reference internal" href="../../portal-developers/how-to/back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">Back up a portal</span></a> describes.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">-</span> <span class="pre">production</span> <span class="pre">backups</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">encrypted.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e701-the-backup-public-key-cannot-be-used">
-<span id="fairdme701-the-backup-public-key-cannot-be-used"></span><h2>fairdm.E701: the backup public key cannot be used<a class="headerlink" aria-label="Link to this heading: fairdm.E701: the backup public key cannot be used" href="#fairdm-e701-the-backup-public-key-cannot-be-used" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e701">
+<span id="fairdme701"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E701" href="#fairdm-e701" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: One of these. <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is not an armoured public key. The key cannot encrypt, as with a key that only signs. The value holds a private key, which the portal refuses so that it never holds the key that decrypts its backups. Or <code class="docutils literal notranslate"><span class="pre">gpg</span></code> is not installed, as in a custom image without <code class="docutils literal notranslate"><span class="pre">gnupg</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Export the public key with <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code>, and set <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> to its text. Remove a private key from the environment. In a custom image, install <code class="docutils literal notranslate"><span class="pre">gnupg</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is not an armoured public key that can encrypt, it holds a private key, or <code class="docutils literal notranslate"><span class="pre">gpg</span></code> is missing from the image.</p></li>
+<li><p><strong>Fix</strong>: Set the text <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code> prints for the public key, remove any private key, and install <code class="docutils literal notranslate"><span class="pre">gnupg</span></code> in a custom image.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">an</span> <span class="pre">armoured</span> <span class="pre">public</span> <span class="pre">key</span> <span class="pre">that</span> <span class="pre">can</span> <span class="pre">encrypt.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e702-a-file-storage-on-s3-names-no-bucket">
-<span id="fairdme702-a-file-storage-on-s3-names-no-bucket"></span><h2>fairdm.E702: a file storage on S3 names no bucket<a class="headerlink" aria-label="Link to this heading: fairdm.E702: a file storage on S3 names no bucket" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The media storage (<code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;default&quot;]</span></code>) or the backup storage (<code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.</p></li>
-<li><p><strong>Fix</strong>: Set <a class="reference internal" href="../../portal-developers/reference/settings.html#s3-bucket-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code></span></a>, <a class="reference internal" href="../../portal-developers/reference/settings.html#s3-access-key-id"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_ACCESS_KEY_ID</span></code></span></a> and <a class="reference internal" href="../../portal-developers/reference/settings.html#s3-secret-access-key"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code></span></a>, and <a class="reference internal" href="../../portal-developers/reference/settings.html#s3-endpoint-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code></span></a> for a provider other than AWS. To keep the files somewhere else, assign <a class="reference internal" href="../../portal-developers/reference/settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a> in the portal’s settings. A portal that kept its media on the server’s disk moves it with <a class="reference internal" href="../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">Move a portal’s files and backups to S3</span></a>.</p></li>
-</ul>
-</section>
-<section id="fairdm-w700-backups-are-kept-on-the-local-disk">
-<span id="fairdmw700-backups-are-kept-on-the-local-disk"></span><h2>fairdm.W700: backups are kept on the local disk<a class="headerlink" aria-label="Link to this heading: fairdm.W700: backups are kept on the local disk" href="#fairdm-w700-backups-are-kept-on-the-local-disk" title="Link to this heading">¶</a></h2>
+<section id="fairdm-w700">
+<span id="fairdmw700"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.W700" href="#fairdm-w700" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Warning.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The <code class="docutils literal notranslate"><span class="pre">dbbackup</span></code> storage in <code class="docutils literal notranslate"><span class="pre">STORAGES</span></code> is a <code class="docutils literal notranslate"><span class="pre">FileSystemStorage</span></code> and the portal runs in production. FairDM’s production settings put backups in the S3 bucket, so the warning comes from a portal whose own settings assign <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>. Backups on the server’s own disk are lost with the server. The check does not stop the portal starting, and <code class="docutils literal notranslate"><span class="pre">migrate</span></code> prints it.</p></li>
-<li><p><strong>Fix</strong>: Remove the portal’s own <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>, so backups go to the S3 bucket under <code class="docutils literal notranslate"><span class="pre">backups/</span></code>, or assign it a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code> to <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>.</p></li>
+<li><p><strong>Reports</strong>: A production portal writes its backups to <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> on the server’s own disk, where they are lost with the server. FairDM’s production settings put backups in the S3 bucket, so the portal’s own settings changed it.</p></li>
+<li><p><strong>Fix</strong>: Remove the portal’s own <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>, or point it at storage off the server. To keep local backups on purpose, silence the check.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Backups</span> <span class="pre">are</span> <span class="pre">written</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">local</span> <span class="pre">disk,</span> <span class="pre">so</span> <span class="pre">they</span> <span class="pre">are</span> <span class="pre">lost</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">server.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e800-email-verification-is-not-mandatory">
-<span id="fairdme800-email-verification-is-not-mandatory"></span><h2>fairdm.E800: email verification is not mandatory<a class="headerlink" aria-label="Link to this heading: fairdm.E800: email verification is not mandatory" href="#fairdm-e800-email-verification-is-not-mandatory" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e800">
+<span id="fairdme800"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E800" href="#fairdm-e800" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is anything other than <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A person who signs up with the address of a profile nobody has claimed becomes that profile, and only a confirmed address proves the address is theirs. The development settings set <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, so a development portal never sees this check unless you run <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Remove the assignment from your settings. FairDM’s production default is <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A sign-up with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. The development settings set <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Remove the assignment from the settings module.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span> <span class="pre">is</span> <span class="pre">'none'</span> <span class="pre">-</span> <span class="pre">production</span> <span class="pre">requires</span> <span class="pre">'mandatory'.</span></code></p></li>
 </ul>
 </section>
-<section id="fairdm-e801-the-portal-cannot-send-email">
-<span id="fairdme801-the-portal-cannot-send-email"></span><h2>fairdm.E801: the portal cannot send email<a class="headerlink" aria-label="Link to this heading: fairdm.E801: the portal cannot send email" href="#fairdm-e801-the-portal-cannot-send-email" title="Link to this heading">¶</a></h2>
+</section>
+<section id="database-cache-and-files">
+<h2>Database, cache and files<a class="headerlink" aria-label="Link to this heading: Database, cache and files" href="#database-cache-and-files" title="Link to this heading">¶</a></h2>
+<p>These checks confirm the portal has the database, cache and storage a live portal needs.</p>
+<section id="fairdm-e100">
+<span id="fairdme100"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E100</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E100" href="#fairdm-e100" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES[&quot;default&quot;]</span></code> is missing or empty, which happens only when the portal’s settings remove it.</p></li>
+<li><p><strong>Fix</strong>: Leave <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> to FairDM and set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES['default']</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">configured.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e101">
+<span id="fairdme101"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E101</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E101" href="#fairdm-e101" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The database engine is not PostgreSQL with PostGIS.</p></li>
+<li><p><strong>Fix</strong>: Leave <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> to FairDM and set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>, which FairDM opens with PostGIS whatever its scheme. A portal that sets <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> itself uses <code class="docutils literal notranslate"><span class="pre">django.contrib.gis.db.backends.postgis</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">needs</span> <span class="pre">PostgreSQL</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">PostGIS</span> <span class="pre">extension.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e102">
+<span id="fairdme102"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E102</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E102" href="#fairdm-e102" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The database has no name, which is what a malformed <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> leaves.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> to a complete connection string, or set <code class="docutils literal notranslate"><span class="pre">POSTGRES_DB</span></code> with <code class="docutils literal notranslate"><span class="pre">POSTGRES_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">POSTGRES_PASSWORD</span></code>, <code class="docutils literal notranslate"><span class="pre">POSTGRES_HOST</span></code> and <code class="docutils literal notranslate"><span class="pre">POSTGRES_PORT</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES['default']</span> <span class="pre">is</span> <span class="pre">configured</span> <span class="pre">but</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">NAME</span> <span class="pre">—</span> <span class="pre">DATABASE_URL</span> <span class="pre">is</span> <span class="pre">likely</span> <span class="pre">malformed.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e200">
+<span id="fairdme200"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E200</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E200" href="#fairdm-e200" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">caches</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The default cache is not shared by every process, or it is the placeholder FairDM uses while <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is unset. Redis and the two memcached backends pass.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Cache</span> <span class="pre">backend</span> <span class="pre">'django_redis.cache.RedisCache'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">a</span> <span class="pre">shared</span> <span class="pre">cache</span> <span class="pre">suitable</span> <span class="pre">for</span> <span class="pre">production.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e702">
+<span id="fairdme702"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E702" href="#fairdm-e702" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The storage for uploaded files or for backups is on S3 and names no bucket.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">S3_ACCESS_KEY_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code>, and <code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code> for a provider other than AWS, or assign <code class="docutils literal notranslate"><span class="pre">STORAGES</span></code> in the settings module to keep files elsewhere.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">S3</span> <span class="pre">bucket</span> <span class="pre">is</span> <span class="pre">named</span> <span class="pre">for</span> <span class="pre">STORAGES['default']</span> <span class="pre">or</span> <span class="pre">STORAGES['dbbackup'].</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="email-and-background-tasks">
+<h2>Email and background tasks<a class="headerlink" aria-label="Link to this heading: Email and background tasks" href="#email-and-background-tasks" title="Link to this heading">¶</a></h2>
+<p>These checks confirm the portal can send email and run work in the background.</p>
+<section id="fairdm-e801">
+<span id="fairdme801"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E801" href="#fairdm-e801" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Severity</strong>: Error.</p></li>
 <li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">email</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: One of two conditions. Sign-up, address confirmation, password reset and invitations all send email, so a portal that cannot send it lets nobody in.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> is the SMTP backend, the default, and <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code> is empty.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> is one of Django’s backends that deliver nothing: the console, dummy, file or in-memory backend.</p></li>
+<li><p><strong>Reports</strong>: The email backend delivers nothing, such as the console backend, or it is the SMTP backend with no <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>. Sign-up, confirmation, password resets and invitations all send email. A backend that sends through a service’s API passes.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>, with <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> as the server needs, and remove a development <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set,</span> <span class="pre">so</span> <span class="pre">the</span> <span class="pre">portal</span> <span class="pre">cannot</span> <span class="pre">send</span> <span class="pre">email.</span></code></p></li>
 </ul>
-</li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code> to your mail server, with <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> as the server needs. A backend that sends through a delivery service’s API, such as one from django-anymail, needs no host and passes.</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">EMAIL_HOST</span><span class="o">=</span>smtp.example.org
-<span class="nv">EMAIL_HOST_USER</span><span class="o">=</span>portal@example.org
-<span class="nv">EMAIL_HOST_PASSWORD</span><span class="o">=</span>&lt;password&gt;
-</pre></div>
-</div>
 </section>
-<section id="what-you-can-do-with-the-checks">
-<h2>What you can do with the checks<a class="headerlink" aria-label="Link to this heading: What you can do with the checks" href="#what-you-can-do-with-the-checks" title="Link to this heading">¶</a></h2>
+<section id="fairdm-e300">
+<span id="fairdme300"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E300" href="#fairdm-e300" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Run them. See <a class="reference internal" href="../how-to/run-the-configuration-checks.html"><span class="std std-doc">How to run the configuration checks</span></a>.</p></li>
-<li><p>Hide one from the report. See <a class="reference internal" href="../how-to/silence-a-configuration-check.html"><span class="std std-doc">How to silence a configuration check</span></a>.</p></li>
-<li><p>Fix a portal that stops at start-up. See <a class="reference internal" href="../how-to/fix-a-portal-that-refuses-to-start-in-production.html"><span class="std std-doc">How to fix a portal that refuses to start in production</span></a>.</p></li>
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> is empty, so background tasks have no queue. FairDM fills it from <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">configured.</span></code></p></li>
 </ul>
+</section>
+<section id="fairdm-e301">
+<span id="fairdme301"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E301" href="#fairdm-e301" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_TASK_ALWAYS_EAGER</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, so background tasks run inside the web request. FairDM sets it itself on a development portal with no <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Remove the assignment from the settings module, or set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> on a development portal.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_TASK_ALWAYS_EAGER</span> <span class="pre">is</span> <span class="pre">True</span> <span class="pre">-</span> <span class="pre">tasks</span> <span class="pre">will</span> <span class="pre">run</span> <span class="pre">synchronously.</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="roles-and-accounts">
+<h2>Roles and accounts<a class="headerlink" aria-label="Link to this heading: Roles and accounts" href="#roles-and-accounts" title="Link to this heading">¶</a></h2>
+<p>These checks look in the database for the roles a portal needs and the accounts it must not have.</p>
+<section id="fairdm-e500">
+<span id="fairdme500"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E500" href="#fairdm-e500" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: One or more of the four portal roles is missing from the database. It stands down while <code class="docutils literal notranslate"><span class="pre">migrate</span></code> runs, and while <code class="docutils literal notranslate"><span class="pre">upgrade_literature</span></code>, <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code> or <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs before it, and reports nothing while the database cannot be read.</p></li>
+<li><p><strong>Fix</strong>: Run <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, which installs the roles.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">role(s)</span> <span class="pre">missing</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">database:</span> <span class="pre">Data</span> <span class="pre">Curator.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e501">
+<span id="fairdme501"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E501" href="#fairdm-e501" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
+<li><p><strong>Reports</strong>: A person holds the email address of one of FairDM’s development accounts, whose shared password is published. It stands down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. The addresses are listed under <a class="reference internal" href="../../portal-developers/reference/development-accounts.html"><span class="std std-doc">Development accounts</span></a>.</p></li>
+<li><p><strong>Fix</strong>: Delete the accounts it names, or set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> on a development portal.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Development</span> <span class="pre">account(s)</span> <span class="pre">present</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">portal</span> <span class="pre">outside</span> <span class="pre">development:</span> <span class="pre">data.curator&#64;example.com.</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="languages-types-and-addons">
+<h2>Languages, types and addons<a class="headerlink" aria-label="Link to this heading: Languages, types and addons" href="#languages-types-and-addons" title="Link to this heading">¶</a></h2>
+<p>These checks look at what the portal and its addons are built from.</p>
+<section id="fairdm-e400">
+<span id="fairdme400"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E400" href="#fairdm-e400" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">translation</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code>, or <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>, names a language <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> does not include. A regional code such as <code class="docutils literal notranslate"><span class="pre">fr-ca</span></code> passes when <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> has <code class="docutils literal notranslate"><span class="pre">fr</span></code>. The same rule runs while the settings load, so the portal stops in every environment before any command runs, with “FairDM configuration is invalid”. It cannot be silenced.</p></li>
+<li><p><strong>Fix</strong>: Add the codes to <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code>, or remove them from <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span> <span class="pre">names</span> <span class="pre">language</span> <span class="pre">code(s)</span> <span class="pre">LANGUAGES</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">include:</span> <span class="pre">es.</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-e600">
+<span id="fairdme600"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E600" href="#fairdm-e600" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Error.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">models</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The API cannot create records of a registered sample or measurement type, because its serializer leaves out a field the model requires. It names the type and the field.</p></li>
+<li><p><strong>Fix</strong>: Add the field to the type’s registration, as <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a> describes.</p></li>
+<li><p><strong>Example</strong>: The message names the type and its missing field.</p></li>
+</ul>
+</section>
+<section id="fairdm-w900">
+<span id="fairdmw900"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.W900" href="#fairdm-w900" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Warning.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">compatibility</span></code>.</p></li>
+<li><p><strong>Reports</strong>: An addon the portal loads, a schema package included, imports a FairDM name outside what an addon may rely on, so a later FairDM release may break it. It reads the addon’s files and runs none of them, and reports each import with its file and line.</p></li>
+<li><p><strong>Fix</strong>: Ask the addon’s maintainers to import a name the addon contract lists, or to ask for the name to be added to it.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Addon</span> <span class="pre">'cores'</span> <span class="pre">imports</span> <span class="pre">'merge_persons'</span> <span class="pre">from</span> <span class="pre">'fairdm.contrib.contributors.services.merge',</span> <span class="pre">which</span> <span class="pre">is</span> <span class="pre">outside</span> <span class="pre">what</span> <span class="pre">an</span> <span class="pre">addon</span> <span class="pre">may</span> <span class="pre">rely</span> <span class="pre">on</span> <span class="pre">(merging.py,</span> <span class="pre">line</span> <span class="pre">3).</span></code></p></li>
+</ul>
+</section>
+<section id="fairdm-i400-and-fairdm-i401">
+<span id="fairdmi400-and-fairdmi401"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.I400 and fairdm.I401" href="#fairdm-i400-and-fairdm-i401" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Severity</strong>: Information.</p></li>
+<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">plugin_report</span></code>.</p></li>
+<li><p><strong>Reports</strong>: Where each registered plugin attached, and, as <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code>, the plugins registered against a model with no attachment point, which are never served.</p></li>
+<li><p><strong>Fix</strong>: <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code> is for the portal’s developer, who registers the plugin against a model that has pages.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Plugins</span> <span class="pre">attached</span> <span class="pre">to</span> <span class="pre">each</span> <span class="pre">model:</span></code></p></li>
+</ul>
+</section>
 </section>
 </section>
 
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="claiming-audit-log.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="claiming-audit-logs.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Claiming audit logs</span></span>
               </a>
-              <a href="measurements.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Measurements</span></span>
+              <a href="../../portal-developers/index.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Portal developers</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -729,29 +758,45 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#tags">Tags</a></li>
 <li><a class="daisy-toc-link reference internal" href="#summary">Summary</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e001-the-secret-key-is-empty-insecure-or-too-short">fairdm.E001: the secret key is empty, insecure or too short</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e003-the-allowed-hosts-list-is-empty">fairdm.E003: the allowed hosts list is empty</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e004-the-allowed-hosts-list-contains-a-wildcard">fairdm.E004: the allowed hosts list contains a wildcard</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e005-debug-mode-is-on">fairdm.E005: debug mode is on</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e006-a-cookie-name-has-a-prefix-the-browser-will-not-accept">fairdm.E006: a cookie name has a prefix the browser will not accept</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e100-no-default-database-is-configured">fairdm.E100: no default database is configured</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e101-the-database-is-not-postgresql-with-postgis">fairdm.E101: the database is not PostgreSQL with PostGIS</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e102-the-database-has-no-name">fairdm.E102: the database has no name</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e200-the-cache-is-not-shared">fairdm.E200: the cache is not shared</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e300-no-celery-broker-is-configured">fairdm.E300: no Celery broker is configured</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e301-celery-tasks-run-in-the-web-process">fairdm.E301: Celery tasks run in the web process</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e400-the-language-settings-disagree">fairdm.E400: the language settings disagree</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e500-a-portal-role-is-missing">fairdm.E500: a portal role is missing</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e501-development-accounts-exist-outside-development">fairdm.E501: development accounts exist outside development</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e600-a-registered-type-cannot-be-created-through-the-api">fairdm.E600: a registered type cannot be created through the API</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e601-the-number-of-proxies-in-front-of-the-api-is-not-set">fairdm.E601: the number of proxies in front of the API is not set</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e700-no-backup-public-key-is-set">fairdm.E700: no backup public key is set</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e701-the-backup-public-key-cannot-be-used">fairdm.E701: the backup public key cannot be used</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e702-a-file-storage-on-s3-names-no-bucket">fairdm.E702: a file storage on S3 names no bucket</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-w700-backups-are-kept-on-the-local-disk">fairdm.W700: backups are kept on the local disk</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e800-email-verification-is-not-mandatory">fairdm.E800: email verification is not mandatory</a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm-e801-the-portal-cannot-send-email">fairdm.E801: the portal cannot send email</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-you-can-do-with-the-checks">What you can do with the checks</a></li>
+<li><a class="daisy-toc-link reference internal" href="#security">Security</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e001"><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e003"><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e004"><code class="docutils literal notranslate"><span class="pre">fairdm.E004</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e005"><code class="docutils literal notranslate"><span class="pre">fairdm.E005</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e006"><code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e601"><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e700"><code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e701"><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-w700"><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e800"><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#database-cache-and-files">Database, cache and files</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e100"><code class="docutils literal notranslate"><span class="pre">fairdm.E100</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e101"><code class="docutils literal notranslate"><span class="pre">fairdm.E101</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e102"><code class="docutils literal notranslate"><span class="pre">fairdm.E102</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e200"><code class="docutils literal notranslate"><span class="pre">fairdm.E200</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e702"><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#email-and-background-tasks">Email and background tasks</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e801"><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e300"><code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e301"><code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#roles-and-accounts">Roles and accounts</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e500"><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e501"><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#languages-types-and-addons">Languages, types and addons</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e400"><code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-e600"><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-w900"><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-i400-and-fairdm-i401"><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

@@ -423,7 +423,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="links-to-legal-documents">
 <h2>Links to legal documents<a class="headerlink" aria-label="Link to this heading: Links to legal documents" href="#links-to-legal-documents" title="Link to this heading">¶</a></h2>
-<p>A portal’s privacy policy, terms of use and impressum are pages under <code class="docutils literal notranslate"><span class="pre">/legal/</span></code>, <a class="reference internal" href="../../administrators/how-to/write-and-publish-a-legal-document.html"><span class="std std-doc">written and published in the administration pages</span></a>. FairDM can’t know which documents a portal has, so it links to none of them. Link to each from where visitors look for it, such as a footer, with the document’s slug:</p>
+<p>A portal’s privacy policy, terms of use and impressum are pages under <code class="docutils literal notranslate"><span class="pre">/legal/</span></code>, <a class="reference internal" href="../../administrators/guides/legal-documents.html"><span class="std std-doc">written and published in the administration pages</span></a>. FairDM can’t know which documents a portal has, so it links to none of them. Link to each from where visitors look for it, such as a footer, with the document’s slug:</p>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;a class="link" href="</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">'mvp_compliance:document'</span> <span class="s1">'terms-of-use'</span> <span class="cp">%}</span><span class="x">"&gt;Terms of use&lt;/a&gt;</span>
 </pre></div>
 </div>

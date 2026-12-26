@@ -31,7 +31,7 @@ This guide sets that number, which a production portal needs before it will star
    docker compose exec django python manage.py check --deploy
    ```
 
-   [`fairdm.E601`](../../administrators/reference/configuration-checks.md#fairdme601-the-number-of-proxies-in-front-of-the-api-is-not-set) no longer appears.
+   [`fairdm.E601`](../../administrators/reference/configuration-checks.md#fairdme601) no longer appears.
 
 The API now takes the caller's address from the entry of `X-Forwarded-For` that many places from the right, the one your own proxy wrote. The limits on the search boxes in forms count callers the same way.
 

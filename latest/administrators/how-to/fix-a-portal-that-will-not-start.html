@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Fix a portal that will not start" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="administrators/how-to/fix-a-portal-that-will-not-start.html" />
+<meta property="og:site_name" content="fairdm" />
+<meta property="og:description" content="When your portal refuses to start in production, it names every failing check in one message. Find what you see below, read the cause in one sentence, and apply the fix. You’ll find the checks and ..." />
+<meta name="description" content="When your portal refuses to start in production, it names every failing check in one message. Find what you see below, read the cause in one sentence, and apply the fix. You’ll find the checks and ..." />
+
+    <title>Fix a portal that will not start &#8212; fairdm 0.11.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/landing.css?v=7aa4e8fc" />
+    <script src="../../_static/documentation_options.js?v=ee747494"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script kind="utterances">
+
+    var commentsRunWhenDOMLoaded = cb => {
+    if (document.readyState != 'loading') {
+        cb()
+    } else if (document.addEventListener) {
+        document.addEventListener('DOMContentLoaded', cb)
+    } else {
+        document.attachEvent('onreadystatechange', function() {
+        if (document.readyState == 'complete') cb()
+        })
+    }
+}
+
+var addUtterances = () => {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://utteranc.es/client.js";
+    script.async = "async";
+
+    script.setAttribute("repo", "FAIR-DM/fairdm");
+    script.setAttribute("issue-term", "pathname");
+    script.setAttribute("theme", "preferred-color-scheme");
+    script.setAttribute("label", "documentation");
+    script.setAttribute("crossorigin", "anonymous");
+
+    sections = document.querySelectorAll("div.section");
+    if (sections !== null) {
+        section = sections[sections.length-1];
+        section.appendChild(script);
+    }
+}
+commentsRunWhenDOMLoaded(addUtterances);
+</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Fix access problems" href="fix-access-problems.html" />
+    <link rel="prev" title="Search engines and harvesters" href="../guides/search-engines-and-harvesters.html" /> 
+  <meta name="color-scheme" content="light dark">
+  <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
+  <script defer src="../../_static/scripts/keys.js"></script>
+  <script defer src="../../_static/scripts/page-address.js"></script>
+  <script defer src="../../_static/scripts/versions.js"></script>
+  <script defer src="../../_static/scripts/search.js"></script>
+  <script defer src="../../_static/scripts/frame.js"></script>
+  <script defer src="../../_static/scripts/back-to-top.js"></script>
+  <script defer src="../../_static/scripts/announcement.js"></script>
+  <script defer src="../../_static/scripts/navigation.js"></script>
+  <script defer src="../../_static/scripts/theme-menu.js"></script>
+  <script defer src="../../_static/scripts/page-toc.js"></script>
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="administrators/how-to/fix-a-portal-that-will-not-start">
+  <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
+  <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
+    <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
+
+    <header class="daisy-area-header daisy-navbar bg-base-100/90 backdrop-blur supports-[backdrop-filter]:bg-base-100/75">
+      <div class="navbar min-h-16 gap-2 px-3 sm:px-4">
+        <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-open class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Open the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></label>
+        <div class="flex min-w-0 items-center gap-2">
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+        </div>
+        <div class="hidden min-w-0 flex-1 items-center lg:flex" data-navbar-align="left">
+<nav aria-label="Sections" class="min-w-0">
+  <ul class="flex items-center gap-1">
+      <li><a href="../../about/index.html" class="btn btn-ghost btn-sm font-medium">About</a></li>
+      <li><a href="../../users/index.html" class="btn btn-ghost btn-sm font-medium">Users</a></li>
+      <li><a href="../index.html" class="btn btn-ghost btn-sm font-medium btn-active text-primary" aria-current="true">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html" class="btn btn-ghost btn-sm font-medium">Portal developers</a></li>
+      <li><a href="../../framework/index.html" class="btn btn-ghost btn-sm font-medium">Framework</a></li><li class="daisy-dropdown dropdown dropdown-end">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm font-medium">More<svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <ul tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg menu w-56">
+            <li><a href="../../changelog.html">Changelog</a></li>
+            <li><a href="../../reference/glossary.html">Glossary</a></li></ul>
+  </li>
+  </ul>
+</nav></div>
+        <div class="ms-auto flex items-center gap-1">
+          
+<button type="button" class="daisy-search-open daisy-muted btn btn-sm h-9 gap-2 border-base-300 bg-base-200/70 font-normal shadow-none hover:bg-base-200 md:w-56 md:justify-start" aria-label="Search" aria-haspopup="dialog">
+  <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+  <span class="hidden md:inline">Search the docs</span>
+  <span class="ms-auto hidden items-center gap-0.5 md:flex"><kbd class="kbd kbd-xs" data-daisy-mod>Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+</button>
+          <div class="hidden items-center gap-1 sm:flex" data-daisy-navbar-end><div class="daisy-dropdown dropdown dropdown-end" data-daisy-json-url="https://docs.fairdm.org/switcher.json" data-daisy-version-match="latest" data-text-preferred="Preferred" data-text-current="Current version">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm gap-1 font-medium" aria-label="Choose a version">
+      <svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg><span data-daisy-version-label>latest</span><svg class="size-3.5 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-52">
+      <ul class="menu w-full p-0" data-daisy-version-list></ul></div>
+  </div><div class="daisy-dropdown dropdown dropdown-end" data-daisy-mode-names="Match the system|Light|Dark">
+    <div tabindex="0" role="button" aria-haspopup="menu" class="btn btn-ghost btn-sm btn-square" aria-label="Choose the colour theme">
+    <span data-daisy-mode-icon="auto"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></span>
+    <span data-daisy-mode-icon="light"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span>
+    <span data-daisy-mode-icon="dark"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span>
+    <span data-daisy-mode-icon="theme"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span>
+    <span class="sr-only" data-daisy-mode-current></span></div>
+    <div tabindex="-1" class="dropdown-content z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg w-60">
+    <ul class="menu menu-sm w-full p-0">
+      <li><button type="button" data-daisy-set-mode="auto" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg>Match the system</button></li>
+      <li><button type="button" data-daisy-set-mode="light" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>Light</button></li>
+      <li><button type="button" data-daisy-set-mode="dark" aria-pressed="false"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Dark</button></li>
+    </ul></div>
+  </div>
+<ul class="flex items-center" aria-label="Icon links">
+    <li><a href="https://github.com/FAIR-DM/fairdm/" class="btn btn-ghost btn-sm btn-square tooltip tooltip-bottom" data-tip="GitHub" aria-label="GitHub"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+</ul></div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="daisy-area-primary" aria-label="Site navigation">
+      <div class="daisy-primary-inner">
+        <div class="daisy-drawer-head">
+          <div class="flex items-center gap-2 border-b border-base-300 p-3 lg:hidden">
+            
+<a href="../../index.html" class="daisy-brand flex min-w-0 items-center gap-2.5 rounded-field px-1 py-1 font-semibold hover:opacity-85">
+    <img src="../../_static/fairdm_light.svg" alt="fairdm" class="daisy-logo-light h-8 w-auto">
+    <img src="../../_static/fairdm_dark.svg" alt="fairdm" class="daisy-logo-dark h-8 w-auto">
+</a>
+            <label for="daisy-drawer" role="button" tabindex="0" data-daisy-drawer-close class="btn btn-ghost btn-sm btn-square ms-auto" aria-label="Close the navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 border-b border-base-300 p-3 sm:hidden empty:hidden" data-daisy-navbar-end-slot></div>
+        </div>
+<nav class="border-b border-base-300 p-3 lg:hidden" aria-label="Sections">
+  <ul class="menu menu-sm w-full p-0">
+      <li><a href="../../about/index.html">About</a></li>
+      <li><a href="../../users/index.html">Users</a></li>
+      <li><a href="../index.html" class="menu-active" aria-current="true">Administrators</a></li>
+      <li><a href="../../portal-developers/index.html">Portal developers</a></li>
+      <li><a href="../../framework/index.html">Framework</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+      <li><a href="../../changelog.html">Changelog</a></li>
+      <li><a href="../../reference/glossary.html">Glossary</a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+</nav>
+        <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
+          
+<nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Run your new portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Run your new portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-sign-in-and-name-the-portal.html">1. Sign in and name the portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-open-the-portal-to-sign-ups.html">2. Open the portal to sign-ups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-give-your-team-their-roles.html">3. Give your team their roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-publish-the-terms-of-use.html">4. Publish the terms of use</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-check-the-configuration.html">5. Check the configuration</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/the-administration-interface.html">The administration interface</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/portal-roles.html">Portal roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/portal-identity.html">Portal identity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/accounts-and-signup.html">Accounts and signup</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/people-and-profiles.html">People and profiles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/requests-to-review.html">Requests to review</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/duplicates-and-merging.html">Duplicates and merging</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/organizations-and-affiliations.html">Organizations and affiliations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/orcid-and-ror.html">ORCID and ROR</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/projects-and-datasets.html">Projects and datasets</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/samples-and-measurements.html">Samples and measurements</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/access-to-records.html">Access to records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/configuration-checks.html">Configuration checks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/control-room.html">The control room</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/search-engines-and-harvesters.html">Search engines and harvesters</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Fix a portal that will not start</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-access-problems.html">Fix access problems</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-an-orcid-or-ror-sync.html">Fix an ORCID or ROR sync</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="delete-a-credited-person-or-organization.html">Delete a credited person or organization</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/role-permissions.html">Role permissions</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/claiming-audit-logs.html">Claiming audit logs</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/configuration-checks.html">Configuration checks</a></li>
+</ul>
+</div>
+</nav>
+          
+        </div>
+      </div>
+    </aside>
+    <label for="daisy-drawer" class="daisy-drawer-overlay" aria-label="Close the navigation"></label>
+    <main id="main-content" role="main" class="daisy-area-main min-w-0 px-4 sm:px-6 lg:px-10" tabindex="-1">
+      <div class="mx-auto max-w-(--daisy-content-width) pt-6 pb-10">
+          <div class="daisy-article-header flex min-h-8 items-center gap-3">
+            <div class="min-w-0 flex-1">
+<nav class="breadcrumbs daisy-breadcrumbs py-0 text-sm" aria-label="Breadcrumb">
+  <ul>
+    <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
+    <li><a href="../index.html">Administrators</a></li>
+    <li aria-current="page"><span class="truncate">Fix a portal that will not start</span></li>
+  </ul>
+</nav></div>
+            <div class="flex shrink-0 items-center gap-1">
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/administrators/how-to/fix-a-portal-that-will-not-start.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+            </div>
+          </div>
+          <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
+            <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
+            <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#production-configuration-is-invalid">“Production configuration is invalid”</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-development-machine-refuses">A development machine refuses</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-secret-key-fairdm-e001">The secret key, fairdm.E001</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-database-fairdm-e100-to-e102">The database, fairdm.E100 to E102</a></li>
+<li><a class="daisy-toc-link reference internal" href="#allowed-hosts-fairdm-e003-or-e004">Allowed hosts, fairdm.E003 or E004</a></li>
+<li><a class="daisy-toc-link reference internal" href="#debug-mode-fairdm-e005">Debug mode, fairdm.E005</a></li>
+<li><a class="daisy-toc-link reference internal" href="#email-verification-fairdm-e800">Email verification, fairdm.E800</a></li>
+<li><a class="daisy-toc-link reference internal" href="#sending-email-fairdm-e801">Sending email, fairdm.E801</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-cache-fairdm-e200">The cache, fairdm.E200</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-portal-role-is-missing">A portal role is missing</a></li>
+<li><a class="daisy-toc-link reference internal" href="#development-accounts-fairdm-e501">Development accounts, fairdm.E501</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-proxy-count-fairdm-e601">The proxy count, fairdm.E601</a></li>
+<li><a class="daisy-toc-link reference internal" href="#backup-key-fairdm-e700-or-e701">Backup key, fairdm.E700 or E701</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-storage-bucket-fairdm-e702">The storage bucket, fairdm.E702</a></li>
+<li><a class="daisy-toc-link reference internal" href="#configuration-is-invalid-fairdm-e400">“Configuration is invalid”, fairdm.E400</a></li>
+<li><a class="daisy-toc-link reference internal" href="#an-addon-cannot-be-loaded">An addon cannot be loaded</a></li>
+</ul>
+</nav>
+          </details>
+        <article class="daisy-sphinx-content">
+          <section id="fix-a-portal-that-will-not-start">
+<h1>Fix a portal that will not start<a class="headerlink" aria-label="Link to this heading: Fix a portal that will not start" href="#fix-a-portal-that-will-not-start" title="Link to this heading">¶</a></h1>
+<p>When your portal refuses to start in production, it names every failing check in one message. Find what you see below, read the cause in one sentence, and apply the fix.</p>
+<p>You’ll find the checks and the guard that runs them explained in <a class="reference internal" href="../guides/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a>, and every id listed on the <a class="reference internal" href="../reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a> reference page. Most fixes set an environment variable. Set it in your portal’s environment, or in the <code class="docutils literal notranslate"><span class="pre">stack.env</span></code> or <code class="docutils literal notranslate"><span class="pre">stack.production.env</span></code> file beside its settings, and restart the portal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</pre></div>
+</div>
+<p><a class="reference internal" href="../../portal-developers/reference/configuration.html#environment-files"><span class="std std-ref">Configuration</span></a> gives the order in which the files are read, for whoever deploys the portal.</p>
+<section id="production-configuration-is-invalid">
+<h2>“Production configuration is invalid”<a class="headerlink" aria-label="Link to this heading: “Production configuration is invalid”" href="#production-configuration-is-invalid" title="Link to this heading">¶</a></h2>
+<p>The portal stopped with “FairDM production configuration is invalid” because one or more production-critical checks failed. Every management command stops with the same message while the faults remain.</p>
+<p>Read the ids the message lists, find each below or on the reference page, fix them all and restart. Then run the checks again, because the guard covers only part of them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
+</pre></div>
+</div>
+</section>
+<section id="a-development-machine-refuses">
+<h2>A development machine refuses<a class="headerlink" aria-label="Link to this heading: A development machine refuses" href="#a-development-machine-refuses" title="Link to this heading">¶</a></h2>
+<p>A machine you treat as a development machine stops with the same message, because only a <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> of exactly <code class="docutils literal notranslate"><span class="pre">development</span></code> stands the guard down. <code class="docutils literal notranslate"><span class="pre">Development</span></code>, an empty value and an unset variable are all treated as production.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code>. Never set it on a portal that real people use, because it relaxes every production setting.</p>
+</section>
+<section id="the-secret-key-fairdm-e001">
+<span id="the-secret-key-fairdme001"></span><h2>The secret key, fairdm.E001<a class="headerlink" aria-label="Link to this heading: The secret key, fairdm.E001" href="#the-secret-key-fairdm-e001" title="Link to this heading">¶</a></h2>
+<p>The secret key is empty, starts with <code class="docutils literal notranslate"><span class="pre">django-insecure-</span></code>, the prefix of a published key, or is shorter than 50 characters.</p>
+<p>Generate a new key and set it as <code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</span>
+</pre></div>
+</div>
+<p>Changing the key signs everyone out, and password reset links already sent stop working.</p>
+</section>
+<section id="the-database-fairdm-e100-to-e102">
+<span id="the-database-fairdme100-to-e102"></span><h2>The database, fairdm.E100 to E102<a class="headerlink" aria-label="Link to this heading: The database, fairdm.E100 to E102" href="#the-database-fairdm-e100-to-e102" title="Link to this heading">¶</a></h2>
+<p>The database setting is missing, uses an engine other than PostgreSQL with PostGIS, or has no database name, which is what a malformed <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> leaves behind.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> to a complete connection string. FairDM opens it with the PostGIS backend whatever its scheme says:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DATABASE_URL=postgres://portal:secret@db:5432/cores
+</pre></div>
+</div>
+<p>The database needs the PostGIS extension. FairDM’s container images carry the GDAL, GEOS and PROJ libraries the portal needs beside it.</p>
+</section>
+<section id="allowed-hosts-fairdm-e003-or-e004">
+<span id="allowed-hosts-fairdme003-or-e004"></span><h2>Allowed hosts, fairdm.E003 or E004<a class="headerlink" aria-label="Link to this heading: Allowed hosts, fairdm.E003 or E004" href="#allowed-hosts-fairdm-e003-or-e004" title="Link to this heading">¶</a></h2>
+<p>The list of host names the portal answers to is empty, or contains <code class="docutils literal notranslate"><span class="pre">*</span></code>, which would let it answer to any name.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code> to the portal’s address, or set <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code> to a comma-separated list of names, without <code class="docutils literal notranslate"><span class="pre">*</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DJANGO_ALLOWED_HOSTS=cores.example.org,www.cores.example.org
+</pre></div>
+</div>
+</section>
+<section id="debug-mode-fairdm-e005">
+<span id="debug-mode-fairdme005"></span><h2>Debug mode, fairdm.E005<a class="headerlink" aria-label="Link to this heading: Debug mode, fairdm.E005" href="#debug-mode-fairdm-e005" title="Link to this heading">¶</a></h2>
+<p>Debug mode is on, which shows the portal’s code and settings to anyone who causes an error.</p>
+<p>Remove <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG</span></code> from the environment, or set it to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and remove any <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">True</span></code> from the settings module.</p>
+</section>
+<section id="email-verification-fairdm-e800">
+<span id="email-verification-fairdme800"></span><h2>Email verification, fairdm.E800<a class="headerlink" aria-label="Link to this heading: Email verification, fairdm.E800" href="#email-verification-fairdm-e800" title="Link to this heading">¶</a></h2>
+<p>The settings make confirming an email address optional or switch it off. A production portal needs it, because a sign-up with the address of an unclaimed profile takes that profile over.</p>
+<p>Remove the <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> assignment from the settings module. To let people in while the mail server is not ready, fix the mail server instead.</p>
+</section>
+<section id="sending-email-fairdm-e801">
+<span id="sending-email-fairdme801"></span><h2>Sending email, fairdm.E801<a class="headerlink" aria-label="Link to this heading: Sending email, fairdm.E801" href="#sending-email-fairdm-e801" title="Link to this heading">¶</a></h2>
+<p>The portal cannot send email, because no mail server is set or the email backend is one that delivers nothing, such as the console. Sign-up, address confirmation, password resets and invitations all need it.</p>
+<p>Set the mail server and its account, and remove any <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code> that points at a development backend:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>EMAIL_HOST=smtp.example.org
+EMAIL_PORT=587
+EMAIL_HOST_USER=cores@example.org
+EMAIL_HOST_PASSWORD=...
+EMAIL_USE_TLS=True
+</pre></div>
+</div>
+</section>
+<section id="the-cache-fairdm-e200">
+<span id="the-cache-fairdme200"></span><h2>The cache, fairdm.E200<a class="headerlink" aria-label="Link to this heading: The cache, fairdm.E200" href="#the-cache-fairdm-e200" title="Link to this heading">¶</a></h2>
+<p>The cache is not one every process of the portal shares, usually because <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is not set.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> to the portal’s Redis:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>REDIS_URL=redis://redis:6379/0
+</pre></div>
+</div>
+</section>
+<section id="a-portal-role-is-missing">
+<h2>A portal role is missing<a class="headerlink" aria-label="Link to this heading: A portal role is missing" href="#a-portal-role-is-missing" title="Link to this heading">¶</a></h2>
+<p>The message names <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code> and a role, such as “FairDM role(s) missing from the database: Data Curator.”, because one of the four roles is no longer in the database and everyone who held it has lost its rights.</p>
+<p>Bring the database up to date, which installs the missing role. The command is allowed to run while a role is missing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+</pre></div>
+</div>
+<p>People who held the role have to be given it again, because the role that went missing took its members with it.</p>
+</section>
+<section id="development-accounts-fairdm-e501">
+<span id="development-accounts-fairdme501"></span><h2>Development accounts, fairdm.E501<a class="headerlink" aria-label="Link to this heading: Development accounts, fairdm.E501" href="#development-accounts-fairdm-e501" title="Link to this heading">¶</a></h2>
+<p>A person holds the email address of one of FairDM’s development accounts, such as <code class="docutils literal notranslate"><span class="pre">data.curator&#64;example.com</span></code>, whose password is published in the documentation.</p>
+<p>A superuser deletes the accounts the message names, under <strong>Community</strong>, then <strong>Users</strong>. If the portal really is a development portal, set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> instead.</p>
+</section>
+<section id="the-proxy-count-fairdm-e601">
+<span id="the-proxy-count-fairdme601"></span><h2>The proxy count, fairdm.E601<a class="headerlink" aria-label="Link to this heading: The proxy count, fairdm.E601" href="#the-proxy-count-fairdm-e601" title="Link to this heading">¶</a></h2>
+<p>The portal has not been told how many proxies stand in front of it, so its limits on the API and the search boxes would count callers by a header the callers write themselves.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> to the number of proxies between a visitor and the portal, counting a reverse proxy, a load balancer and a content delivery network as one each, or <code class="docutils literal notranslate"><span class="pre">0</span></code> when there is none:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NUM_PROXIES=1
+</pre></div>
+</div>
+<p><a class="reference internal" href="../../portal-developers/how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">Count API callers behind a proxy</span></a> explains how to count them.</p>
+</section>
+<section id="backup-key-fairdm-e700-or-e701">
+<span id="backup-key-fairdme700-or-e701"></span><h2>Backup key, fairdm.E700 or E701<a class="headerlink" aria-label="Link to this heading: Backup key, fairdm.E700 or E701" href="#backup-key-fairdm-e700-or-e701" title="Link to this heading">¶</a></h2>
+<p>A production portal encrypts its backups, and no public key is set to encrypt them to, the key set cannot be used, or the image the portal runs from has no <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. A private key is refused, so the portal never holds what decrypts its own backups.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> to an armoured OpenPGP public key, the text that <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code> prints. <a class="reference internal" href="../../portal-developers/how-to/back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">Back up a portal</span></a> describes making one.</p>
+</section>
+<section id="the-storage-bucket-fairdm-e702">
+<span id="the-storage-bucket-fairdme702"></span><h2>The storage bucket, fairdm.E702<a class="headerlink" aria-label="Link to this heading: The storage bucket, fairdm.E702" href="#the-storage-bucket-fairdm-e702" title="Link to this heading">¶</a></h2>
+<p>A production portal keeps its uploaded files and its backups in an S3 bucket, and none is named.</p>
+<p>Set the bucket and its keys, and the provider’s address when it is not AWS:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>S3_BUCKET_NAME=cores-files
+S3_ACCESS_KEY_ID=...
+S3_SECRET_ACCESS_KEY=...
+S3_ENDPOINT_URL=https://s3.example.org
+</pre></div>
+</div>
+<p>A portal that kept its files on the server’s disk copies them into the bucket first, as <a class="reference internal" href="../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.html"><span class="std std-doc">Move a portal’s files and backups to S3</span></a> describes.</p>
+</section>
+<section id="configuration-is-invalid-fairdm-e400">
+<span id="configuration-is-invalid-fairdme400"></span><h2>“Configuration is invalid”, fairdm.E400<a class="headerlink" aria-label="Link to this heading: “Configuration is invalid”, fairdm.E400" href="#configuration-is-invalid-fairdm-e400" title="Link to this heading">¶</a></h2>
+<p>The portal stopped with “FairDM configuration is invalid” in every environment, development included, because the languages its translated content may use include one the portal does not offer.</p>
+<p>Whoever maintains the settings adds the missing language codes to <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code>, or removes them from <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>.</p>
+</section>
+<section id="an-addon-cannot-be-loaded">
+<h2>An addon cannot be loaded<a class="headerlink" aria-label="Link to this heading: An addon cannot be loaded" href="#an-addon-cannot-be-loaded" title="Link to this heading">¶</a></h2>
+<p>The portal stopped with a message that names an addon and says its setup module could not be found, or failed while it ran. A package listed among the portal’s addons is not installed, names a setup module that does not exist, or raised an error while its settings applied.</p>
+<p>Install the addon in the portal’s image, or remove it from the portal’s addons, or fix the error the message quotes. In <code class="docutils literal notranslate"><span class="pre">development</span></code> the portal skips such an addon with a warning instead of stopping.</p>
+</section>
+</section>
+
+        </article>
+        
+          <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
+              <a href="../guides/search-engines-and-harvesters.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Search engines and harvesters</span></span>
+              </a>
+              <a href="fix-access-problems.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Fix access problems</span></span>
+                <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+              </a>
+          </nav>
+        
+      </div>
+    </main>
+      <aside class="daisy-area-secondary" aria-label="Page tools">
+        <div class="daisy-secondary daisy-secondary-inner">
+<nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
+  <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
+  <ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#production-configuration-is-invalid">“Production configuration is invalid”</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-development-machine-refuses">A development machine refuses</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-secret-key-fairdm-e001">The secret key, fairdm.E001</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-database-fairdm-e100-to-e102">The database, fairdm.E100 to E102</a></li>
+<li><a class="daisy-toc-link reference internal" href="#allowed-hosts-fairdm-e003-or-e004">Allowed hosts, fairdm.E003 or E004</a></li>
+<li><a class="daisy-toc-link reference internal" href="#debug-mode-fairdm-e005">Debug mode, fairdm.E005</a></li>
+<li><a class="daisy-toc-link reference internal" href="#email-verification-fairdm-e800">Email verification, fairdm.E800</a></li>
+<li><a class="daisy-toc-link reference internal" href="#sending-email-fairdm-e801">Sending email, fairdm.E801</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-cache-fairdm-e200">The cache, fairdm.E200</a></li>
+<li><a class="daisy-toc-link reference internal" href="#a-portal-role-is-missing">A portal role is missing</a></li>
+<li><a class="daisy-toc-link reference internal" href="#development-accounts-fairdm-e501">Development accounts, fairdm.E501</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-proxy-count-fairdm-e601">The proxy count, fairdm.E601</a></li>
+<li><a class="daisy-toc-link reference internal" href="#backup-key-fairdm-e700-or-e701">Backup key, fairdm.E700 or E701</a></li>
+<li><a class="daisy-toc-link reference internal" href="#the-storage-bucket-fairdm-e702">The storage bucket, fairdm.E702</a></li>
+<li><a class="daisy-toc-link reference internal" href="#configuration-is-invalid-fairdm-e400">“Configuration is invalid”, fairdm.E400</a></li>
+<li><a class="daisy-toc-link reference internal" href="#an-addon-cannot-be-loaded">An addon cannot be loaded</a></li>
+</ul>
+
+</nav></div>
+      </aside>
+
+    <footer class="daisy-area-footer daisy-footer border-t border-base-300 bg-base-100 px-4 py-8 text-sm sm:px-6 lg:px-10">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-1"><p>&copy; 2026, Samuel Jennings</p></div>
+        <div class="flex flex-col gap-1"></div>
+        <div class="flex flex-col gap-2 md:items-end"><p>Theme: <a class="link link-hover" href="https://github.com/SamuelJennings/sphinx-daisyui">sphinx-daisyui</a> 0.6.0.</p></div>
+      </div>
+    </footer>
+  </div>
+    <button type="button" class="daisy-back-to-top btn btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2 gap-1 rounded-full shadow-lg" hidden><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>Back to top</button><dialog id="daisy-search" class="modal modal-top sm:modal-middle" aria-label="Search the documentation"
+  data-daisy-language-data="../../_static/language_data.js"
+  data-daisy-searchtools="../../_static/searchtools.js"
+  data-daisy-searchindex="../../searchindex.js"
+  data-daisy-prompt="Type to search pages, sections and API names."
+  data-daisy-nothing="Nothing matches %(query)s."
+  data-daisy-unavailable="Search is not available here."
+  data-daisy-page="Page"
+  data-daisy-section="Section"
+  data-daisy-as-you-type="true">
+  <div class="modal-box flex max-h-[min(40rem,85dvh)] max-w-2xl flex-col gap-0 p-0 sm:rounded-box">
+    <form action="../../search.html" method="get" class="flex items-center gap-3 border-b border-base-300 px-4 py-3" role="search">
+      <svg class="size-5 shrink-0 opacity-60" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+      <input type="search" name="q" class="daisy-search-input min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="Search the docs" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="daisy-search-results" aria-autocomplete="list" aria-expanded="false">
+      <kbd class="kbd kbd-sm hidden sm:inline-flex">Esc</kbd>
+      <span class="sm:hidden"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Close search" data-daisy-search-close=""><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></span>
+    </form>
+    <div class="min-h-0 flex-1 overflow-y-auto p-2">
+      <p class="daisy-search-status daisy-muted px-3 py-6 text-center text-sm" aria-live="polite">Type to search pages, sections and API names.</p>
+      <ul id="daisy-search-results" class="daisy-search-results menu w-full gap-0.5 p-0" role="listbox"></ul>
+    </div>
+    <div class="daisy-muted hidden items-center gap-4 border-t border-base-300 px-4 py-2 text-xs sm:flex">
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↑</kbd><kbd class="kbd kbd-xs">↓</kbd> to move</span>
+      <span class="flex items-center gap-1"><kbd class="kbd kbd-xs">↵</kbd> to open</span>
+      <span class="ms-auto">Enter with nothing chosen opens the full results.</span>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">close</button></form>
+</dialog>
+  </body>
+</html>

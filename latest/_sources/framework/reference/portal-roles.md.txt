@@ -2,7 +2,7 @@
 
 One declaration of four roles gives every portal the same groups, rights and guard against deleting them.
 
-The four portal roles are declared once in `fairdm.portal_roles`, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend. Portal-wide rights belong to a role for [a recorded reason](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md), and what each role may do is written for [administrators](../../administrators/reference/portal-roles.md). Roles sit beside [record-level access](../guides/permissions.md#portal-roles), and a development portal has a [sign-in for each role](../../portal-developers/reference/development-accounts.md).
+The four portal roles are declared once in `fairdm.portal_roles`, installed into every portal when it migrates, guarded against deletion and renaming, and turned into object-level rights by one authentication backend. Portal-wide rights belong to a role for [a recorded reason](../../adr/0019-a-portal-role-is-the-unit-of-portal-wide-rights.md), and what each role may do is written for [administrators](../../administrators/guides/portal-roles.md). Roles sit beside [record-level access](../guides/permissions.md#portal-roles), and a development portal has a [sign-in for each role](../../portal-developers/reference/development-accounts.md).
 
 ## The role type
 

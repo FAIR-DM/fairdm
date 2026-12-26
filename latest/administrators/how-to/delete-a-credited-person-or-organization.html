@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="How to delete a person or organization who is credited on records" />
+<meta property="og:title" content="Delete a credited person or organization" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/how-to/delete-a-credited-person-or-organization.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The portal refuses to delete a person or an organization while they are credited on a project, dataset, sample or measurement. A credit feeds the record’s citation and its published metadata, so de..." />
-<meta name="description" content="The portal refuses to delete a person or an organization while they are credited on a project, dataset, sample or measurement. A credit feeds the record’s citation and its published metadata, so de..." />
+<meta property="og:description" content="You can’t delete a person or an organization while they are credited on a project, dataset, sample or measurement, because the credit feeds the record’s citation and published metadata. To delete o..." />
+<meta name="description" content="You can’t delete a person or an organization while they are credited on a project, dataset, sample or measurement, because the credit feeds the record’s citation and published metadata. To delete o..." />
 
-    <title>How to delete a person or organization who is credited on records &#8212; fairdm 0.11.0 documentation</title>
+    <title>Delete a credited person or organization &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="How to end someone’s affiliation" href="end-someones-affiliation.html" />
-    <link rel="prev" title="How to create a user account" href="create-a-user-account.html" /> 
+    <link rel="next" title="Role permissions" href="../reference/role-permissions.html" />
+    <link rel="prev" title="Fix an ORCID or ROR sync" href="fix-an-orcid-or-ror-sync.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../_static/scripts/keys.js"></script>
@@ -169,55 +169,48 @@ commentsRunWhenDOMLoaded(addUtterances);
         <div class="daisy-sidebar-scroll px-3 py-4 lg:py-8 lg:ps-4 lg:pe-2">
           
 <nav class="daisy-nav" aria-label="Documentation"><div class="daisy-nav-groups docutils container">
-<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How-to guides</span></p>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Tutorial</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-a-measurement-in-the-admin.html">How to add a measurement in the administration interface</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-a-member-to-an-organization.html">How to add a member to an organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-a-person-in-the-admin.html">How to add a person in the administration interface</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="add-a-sample-in-the-admin.html">How to add a sample in the administration interface</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="approve-a-pending-affiliation.html">How to approve a pending affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="assign-a-portal-role.html">How to assign a portal role</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="change-the-status-of-several-projects.html">How to change the status of several projects</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="check-the-portals-services-in-the-control-room.html">How to check the portal’s services in the control room</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="close-self-service-signup.html">How to close self-service signup</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="correct-an-unclaimed-profile.html">How to correct a profile that nobody has claimed</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="create-a-user-account.html">How to create a user account</a></li>
-<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">How to delete a person or organization who is credited on records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="end-someones-affiliation.html">How to end someone’s affiliation</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="export-projects.html">How to export projects as JSON or DataCite JSON</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="find-why-a-user-can-edit-data-they-should-not.html">How to find why a user can edit data they should not</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="find-why-a-user-cannot-see-a-dataset.html">How to find why a user cannot see a dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-a-portal-that-refuses-to-start-in-production.html">How to fix a portal that refuses to start in production</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-an-orcid-or-ror-sync-that-does-not-update.html">How to fix an ORCID or ROR sync that does not update</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="give-a-record-a-manager-again.html">How to give a record a manager when its only manager has left</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="make-a-project-public.html">How to make a project public</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="merge-two-person-records.html">How to merge two person records</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="reactivate-a-deactivated-profile.html">How to reactivate a deactivated profile</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-a-measurement-against-a-sample-in-another-dataset.html">How to record a measurement against a sample in another dataset</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="record-where-a-sample-came-from.html">How to record that a sample came from another sample</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="run-the-configuration-checks.html">How to run the configuration checks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="silence-a-configuration-check.html">How to silence a configuration check</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="transfer-ownership-of-an-organization.html">How to transfer ownership of an organization</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="write-and-publish-a-legal-document.html">How to write and publish a legal document</a></li>
+<li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../tutorial/index.html">Run your new portal</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Run your new portal"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/1-sign-in-and-name-the-portal.html">1. Sign in and name the portal</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/2-open-the-portal-to-sign-ups.html">2. Open the portal to sign-ups</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/3-give-your-team-their-roles.html">3. Give your team their roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/4-publish-the-terms-of-use.html">4. Publish the terms of use</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../tutorial/5-check-the-configuration.html">5. Check the configuration</a></li>
+</ul>
+</li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/the-administration-interface.html">The administration interface</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/portal-roles.html">Portal roles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/portal-identity.html">Portal identity</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/accounts-and-signup.html">Accounts and signup</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/people-and-profiles.html">People and profiles</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/requests-to-review.html">Requests to review</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/duplicates-and-merging.html">Duplicates and merging</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/organizations-and-affiliations.html">Organizations and affiliations</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/orcid-and-ror.html">ORCID and ROR</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/projects-and-datasets.html">Projects and datasets</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/samples-and-measurements.html">Samples and measurements</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/access-to-records.html">Access to records</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/legal-documents.html">Legal documents</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/configuration-checks.html">Configuration checks</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/control-room.html">The control room</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../guides/search-engines-and-harvesters.html">Search engines and harvesters</a></li>
+</ul>
+<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-a-portal-that-will-not-start.html">Fix a portal that will not start</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-access-problems.html">Fix access problems</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fix-an-orcid-or-ror-sync.html">Fix an ORCID or ROR sync</a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#">Delete a credited person or organization</a></li>
 </ul>
 <p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/affiliations.html">Affiliations</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/claiming-audit-log.html">Claiming audit logs</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/role-permissions.html">Role permissions</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/claiming-audit-logs.html">Claiming audit logs</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/configuration-checks.html">Configuration checks</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/measurements.html">Measurements</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/organizations.html">Organizations</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/people.html">People</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/portal-roles.html">Portal roles</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/projects.html">Projects</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/samples.html">Samples</a></li>
-</ul>
-<p class="daisy-section-label daisy-nav-caption caption" role="heading"><span class="caption-text">Explanation</span></p>
-<ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/accounts-and-credits.html">Accounts and credits</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/legal-agreements.html">Legal agreements</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/what-a-portal-tells-machines.html">What a portal tells machines</a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../explanation/how-the-orcid-and-ror-lookup-works.html">How the ORCID and ROR lookup works</a></li>
 </ul>
 </div>
 </nav>
@@ -234,7 +227,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul>
     <li><a href="../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../index.html">Administrators</a></li>
-    <li aria-current="page"><span class="truncate">How to delete a person or organization who is credited on records</span></li>
+    <li aria-current="page"><span class="truncate">Delete a credited person or organization</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
@@ -244,50 +237,58 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="daisy-toc-link reference internal" href="#steps">Steps</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
+<li><a class="daisy-toc-link reference internal" href="#find-the-records">Find the records</a></li>
+<li><a class="daisy-toc-link reference internal" href="#remove-the-persons-credits">Remove the person’s credits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#remove-the-organizations-credits">Remove the organization’s credits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#delete">Delete</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="how-to-delete-a-person-or-organization-who-is-credited-on-records">
-<h1>How to delete a person or organization who is credited on records<a class="headerlink" aria-label="Link to this heading: How to delete a person or organization who is credited on records" href="#how-to-delete-a-person-or-organization-who-is-credited-on-records" title="Link to this heading">¶</a></h1>
-<p>The portal refuses to delete a person or an organization while they are credited on a project, dataset, sample or measurement. A credit feeds the record’s citation and its published metadata, so deleting the contributor would leave the record crediting nobody. The administration interface says so on the delete screen and lists the credits in the way.</p>
-<p>Usually you do not need to delete at all:</p>
-<ul class="simple">
-<li><p><strong>The same person appears twice.</strong> Merge the two records. The merge moves the credits onto the record you keep. See <a class="reference internal" href="merge-two-person-records.html"><span class="std std-doc">How to merge two person records</span></a>.</p></li>
-<li><p><strong>The person asked not to be named.</strong> A Community Manager can withhold their name instead. Their credits stay, and every page shows “Name withheld”.</p></li>
-</ul>
-<section id="before-you-start">
-<h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
-<p>You need to be able to delete people or organizations in the administration interface. Only a superuser can delete a person. To change a record’s contributors you need the manage level on the record, or the Data Curator role.</p>
+          <section id="delete-a-credited-person-or-organization">
+<h1>Delete a credited person or organization<a class="headerlink" aria-label="Link to this heading: Delete a credited person or organization" href="#delete-a-credited-person-or-organization" title="Link to this heading">¶</a></h1>
+<p>You can’t delete a person or an organization while they are credited on a project, dataset, sample or measurement, because the credit feeds the record’s citation and published metadata. To delete one, you take them off every record first.</p>
+<p>You rarely need to delete. When the same researcher appears twice, merge the two, as <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes, and the credits move onto the record you keep. When a person has asked not to be named, a Community Manager withholds their name and the credits stay, as <a class="reference internal" href="../guides/people-and-profiles.html#withholding-a-name"><span class="std std-ref">People and profiles</span></a> describes. This guide is for what is left: a profile that never should have existed, such as a test entry, or an organization made by mistake.</p>
+<p>You need a superuser account to delete a person or an organization. To remove a contributor from a record, you need the <strong>Can manage</strong> level on it, or the Data Curator role.</p>
+<section id="find-the-records">
+<h2>Find the records<a class="headerlink" aria-label="Link to this heading: Find the records" href="#find-the-records" title="Link to this heading">¶</a></h2>
+<p>In the administration interface, open the person under <strong>Community</strong>, then <strong>Users</strong>, or the organization under <strong>Organizations</strong>, and choose <strong>Delete</strong>. The page lists the credits that stop the deletion, under a heading that says deleting would require deleting protected related objects. Note the records they belong to.</p>
 </section>
-<section id="steps">
-<h2>Steps<a class="headerlink" aria-label="Link to this heading: Steps" href="#steps" title="Link to this heading">¶</a></h2>
+<section id="remove-the-persons-credits">
+<h2>Remove the person’s credits<a class="headerlink" aria-label="Link to this heading: Remove the person’s credits" href="#remove-the-persons-credits" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>In the administration interface, open the person or organization and choose <strong>Delete</strong>. The screen lists every credit that stops the deletion. Note the records.</p></li>
-<li><p>Open each record’s page in the portal and choose its <strong>Contributors</strong> tab.</p></li>
-<li><p>For a person, choose <strong>Remove</strong> beside them.</p></li>
-<li><p>For an organization, first choose <strong>Edit</strong> beside each person credited from it, pick another organization or none, and choose <strong>Save</strong>. Then choose <strong>Remove</strong> beside the organization. The portal refuses to remove it while anyone on the record is still credited from it, and names them.</p></li>
-<li><p>When no record lists them, go back to the administration interface and delete the person or organization.</p></li>
+<li><p>Open the record’s page in the portal and choose <strong>Contributors</strong>.</p></li>
+<li><p>Choose <strong>Remove</strong> beside the person, and confirm.</p></li>
 </ol>
+<p>You can’t remove the last person who can manage a record: the portal refuses. Give someone else <strong>Can manage</strong> first.</p>
 </section>
-<section id="the-result">
-<h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
-<p>The person or organization is deleted. The records that credited them no longer name them, and their citations are built from the remaining contributors.</p>
+<section id="remove-the-organizations-credits">
+<h2>Remove the organization’s credits<a class="headerlink" aria-label="Link to this heading: Remove the organization’s credits" href="#remove-the-organizations-credits" title="Link to this heading">¶</a></h2>
+<p>An organization can be credited on a record itself, and people on the record can be credited from it. Both have to go.</p>
+<ol class="arabic simple">
+<li><p>Open the record’s page in the portal and choose <strong>Contributors</strong>.</p></li>
+<li><p>For each person credited from the organization, choose <strong>Edit</strong>, pick another organization or none, and choose <strong>Save</strong>.</p></li>
+<li><p>Choose <strong>Remove</strong> beside the organization, and confirm.</p></li>
+</ol>
+<p>If you remove the organization while someone is still credited from it, the portal refuses with a message that names them, such as “University of Bergen cannot be removed while Ingrid Halvorsen, Tomas Berg are credited from it.”</p>
+<p>You can’t delete an organization that owns a project either. Open the project under <strong>Project</strong>, then <strong>Projects</strong>, and clear its <strong>Owner</strong> in the <strong>Access &amp; Visibility</strong> section, or choose another.</p>
+</section>
+<section id="delete">
+<h2>Delete<a class="headerlink" aria-label="Link to this heading: Delete" href="#delete" title="Link to this heading">¶</a></h2>
+<p>When no record lists them, return to the administration interface, choose <strong>Delete</strong> again and confirm.</p>
+<p>The person or organization is gone, and you’ll see that the records that credited them no longer name them. Their citations are built from the contributors that remain. A person’s affiliations and email addresses go with them, and an organization’s members lose that affiliation.</p>
 </section>
 </section>
 
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="create-a-user-account.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fix-an-orcid-or-ror-sync.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">How to create a user account</span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium">Fix an ORCID or ROR sync</span></span>
               </a>
-              <a href="end-someones-affiliation.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">How to end someone’s affiliation</span></span>
+              <a href="../reference/role-permissions.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium">Role permissions</span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -299,9 +300,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#before-you-start">Before you start</a></li>
-<li><a class="daisy-toc-link reference internal" href="#steps">Steps</a></li>
-<li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
+<li><a class="daisy-toc-link reference internal" href="#find-the-records">Find the records</a></li>
+<li><a class="daisy-toc-link reference internal" href="#remove-the-persons-credits">Remove the person’s credits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#remove-the-organizations-credits">Remove the organization’s credits</a></li>
+<li><a class="daisy-toc-link reference internal" href="#delete">Delete</a></li>
 </ul>
 
 </nav></div>

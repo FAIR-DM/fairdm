@@ -1,259 +1,267 @@
 # Configuration checks
 
-This page lists every configuration check FairDM adds to Django's check framework. Each entry gives the check's id, its severity, its tags, what it reports and how to fix it. It does not explain why the portal refuses to start in production, which is in [Settings](../../portal-developers/guides/settings.md), and it does not list the checks Django itself provides.
+These are the checks FairDM runs on your portal's configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints.
+
+You run the checks with `manage.py check`, and your portal runs the production-critical ones each time it starts in production. How you run them, what the start-up guard does and how you silence one are in [Configuration checks](../guides/configuration-checks.md). Checks from Django and the other packages your portal installs are not listed here.
 
 ## Tags
 
-Every check carries the tags shown in its entry. You pass a tag to `manage.py check --tag` to run only the checks that carry it.
+When you pass a tag to `manage.py check --tag`, only the checks that carry it run.
 
-| Tag | Meaning |
+| Tag | Covers |
 |---|---|
-| `database` | The database settings. |
-| `caches` | The cache settings. |
-| `files` | Where uploaded files and backups are stored. |
-| `security` | Secrets, hosts, debug mode and cookies. |
-| `translation` | The language settings. |
-| `models` | The portal's registered sample and measurement types. |
-| `email` | The email settings. |
-| `deploy` | A FairDM check that runs only with `--deploy`. |
-| `production_critical` | A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting. |
-
-A check registered as a deployment check runs only when you pass `--deploy`. A check without that registration runs on plain `manage.py check`, at `runserver` and at `migrate`.
+| `database` | The database settings |
+| `caches` | The cache settings |
+| `files` | Where uploaded files and backups are stored |
+| `security` | Secrets, hosts, debug mode, cookies and backups |
+| `email` | The email settings |
+| `translation` | The language settings |
+| `models` | The portal's registered sample and measurement types |
+| `compatibility` | What the portal's addons import from FairDM |
+| `plugin_report` | Where each registered plugin attached |
+| `deploy` | A FairDM check that runs only with `--deploy` |
+| `production_critical` | A check the start-up guard also runs. A failing one stops a production portal |
 
 ## Summary
 
-| Id | Severity | Stops a production start | Runs without `--deploy` |
+| Id | Severity | Runs | Stops a production start |
 |---|---|---|---|
-| `fairdm.E001` | Error | Yes | No |
-| `fairdm.E003` | Error | Yes | No |
-| `fairdm.E004` | Error | Yes | No |
-| `fairdm.E005` | Error | Yes | No |
-| `fairdm.E006` | Error | No | Yes |
-| `fairdm.E100` | Error | Yes | No |
-| `fairdm.E101` | Error | Yes | No |
-| `fairdm.E102` | Error | Yes | No |
-| `fairdm.E200` | Error | Yes | No |
-| `fairdm.E300` | Error | No | No |
-| `fairdm.E301` | Error | No | No |
-| `fairdm.E400` | Error | Yes, in every environment | Yes |
-| `fairdm.E500` | Error | Yes | No |
-| `fairdm.E501` | Error | Yes | No |
-| `fairdm.E700` | Error | Yes | No |
-| `fairdm.E701` | Error | Yes | No |
-| `fairdm.E702` | Error | Yes | No |
-| `fairdm.W700` | Warning | No | Yes |
-| `fairdm.E800` | Error | Yes | No |
-| `fairdm.E801` | Error | Yes | No |
-| `fairdm.E600` | Error | No | Yes |
-| `fairdm.E601` | Error | Yes | No |
+| `fairdm.E001` | Error | With `--deploy` | Yes |
+| `fairdm.E003` | Error | With `--deploy` | Yes |
+| `fairdm.E004` | Error | With `--deploy` | Yes |
+| `fairdm.E005` | Error | With `--deploy` | Yes |
+| `fairdm.E006` | Error | Always | No |
+| `fairdm.E100` | Error | With `--deploy` | Yes |
+| `fairdm.E101` | Error | With `--deploy` | Yes |
+| `fairdm.E102` | Error | With `--deploy` | Yes |
+| `fairdm.E200` | Error | With `--deploy` | Yes |
+| `fairdm.E300` | Error | With `--deploy` | No |
+| `fairdm.E301` | Error | With `--deploy` | No |
+| `fairdm.E400` | Error | Always, and while the settings load | Yes, in every environment |
+| `fairdm.E500` | Error | With `--deploy` | Yes |
+| `fairdm.E501` | Error | With `--deploy` | Yes |
+| `fairdm.E600` | Error | Always | No |
+| `fairdm.E601` | Error | With `--deploy` | Yes |
+| `fairdm.E700` | Error | With `--deploy` | Yes |
+| `fairdm.E701` | Error | With `--deploy` | Yes |
+| `fairdm.E702` | Error | With `--deploy` | Yes |
+| `fairdm.W700` | Warning | Always | No |
+| `fairdm.E800` | Error | With `--deploy` | Yes |
+| `fairdm.E801` | Error | With `--deploy` | Yes |
+| `fairdm.W900` | Warning | Always | No |
+| `fairdm.I400` | Information | With `--tag plugin_report` | No |
+| `fairdm.I401` | Information | With `--tag plugin_report` | No |
 
-## fairdm.E001: the secret key is empty, insecure or too short
+A check that runs always runs on plain `manage.py check`, and before `migrate` and `runserver`.
 
-- **Severity**: Error.
-- **Tags**: `security`, `deploy`, `production_critical`.
-- **Reports**: One of three conditions.
-  - `SECRET_KEY` is empty.
-  - `SECRET_KEY` starts with `django-insecure-`, the prefix of a published development key. FairDM's own development fallback carries it.
-  - `SECRET_KEY` is shorter than 50 characters.
-- **Fix**: Set `DJANGO_SECRET_KEY` to a private, randomly generated value of 50 characters or more.
+## Security
 
-```bash
-python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
-```
+These checks guard the secrets, hosts, cookies and backups that keep a live portal safe.
 
-## fairdm.E003: the allowed hosts list is empty
+### `fairdm.E001`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
-- **Reports**: `ALLOWED_HOSTS` is empty. FairDM builds it from `DJANGO_SITE_DOMAIN` and `DJANGO_ALLOWED_HOSTS`, so the check fires when both are unset.
+- **Reports**: The secret key is empty, starts with `django-insecure-`, the prefix of a published development key, or is shorter than 50 characters.
+- **Fix**: Set `DJANGO_SECRET_KEY` to a private, random value of 50 characters or more. `django.core.management.utils.get_random_secret_key()` makes one.
+- **Example**: `SECRET_KEY carries an insecure, published value.`
+
+### `fairdm.E003`
+
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: `ALLOWED_HOSTS` is empty. FairDM builds it from `DJANGO_SITE_DOMAIN` and `DJANGO_ALLOWED_HOSTS`, so both are unset.
 - **Fix**: Set `DJANGO_SITE_DOMAIN`, or set `DJANGO_ALLOWED_HOSTS` to a comma-separated list of host names.
+- **Example**: `ALLOWED_HOSTS is empty.`
 
-```bash
-DJANGO_ALLOWED_HOSTS=example.com,www.example.com
-```
-
-## fairdm.E004: the allowed hosts list contains a wildcard
+### `fairdm.E004`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
 - **Reports**: `ALLOWED_HOSTS` contains `*`.
-- **Fix**: Name each host. Remove `*` from `DJANGO_ALLOWED_HOSTS` and from any assignment in your settings.
+- **Fix**: Name each host, and remove `*` from `DJANGO_ALLOWED_HOSTS` and from the settings module.
+- **Example**: `ALLOWED_HOSTS contains wildcard '*' - this is insecure for production.`
 
-## fairdm.E005: debug mode is on
+### `fairdm.E005`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
 - **Reports**: `DEBUG` is `True`.
-- **Fix**: Set `DJANGO_DEBUG=False`, or remove the variable. The default is `False`.
+- **Fix**: Remove `DJANGO_DEBUG`, or set it to `False`, and remove any `DEBUG = True` from the settings module.
+- **Example**: `DEBUG is True - this must be False in production.`
 
-## fairdm.E006: a cookie name has a prefix the browser will not accept
-
-- **Severity**: Error.
-- **Tags**: `security`. This is not a deployment check.
-- **Reports**: `CSRF_COOKIE_NAME`, `SESSION_COOKIE_NAME` or `LANGUAGE_COOKIE_NAME` starts with `__Secure-` or `__Host-` while its own `*_COOKIE_SECURE` setting is `False`. A browser discards such a cookie, so every sign-in post fails with "CSRF verification failed. Request aborted." The check reports one error for each cookie.
-- **Fix**: Set the matching `*_COOKIE_SECURE` setting to `True`, or remove the prefix from the cookie name for an environment served over plain HTTP.
-
-```python
-CSRF_COOKIE_NAME = "csrftoken"
-SESSION_COOKIE_NAME = "sessionid"
-```
-
-## fairdm.E100: no default database is configured
+### `fairdm.E006`
 
 - **Severity**: Error.
-- **Tags**: `database`, `deploy`, `production_critical`.
-- **Reports**: `DATABASES["default"]` is missing or empty. FairDM's baseline always fills it, so this appears only when your own settings remove or empty it.
-- **Fix**: Leave `DATABASES` to FairDM and set `DATABASE_URL`.
+- **Tags**: `security`.
+- **Reports**: `CSRF_COOKIE_NAME`, `SESSION_COOKIE_NAME` or `LANGUAGE_COOKIE_NAME` starts with `__Secure-` or `__Host-` while its matching `*_COOKIE_SECURE` setting is `False`. A browser throws such a cookie away, so every form post, signing in included, fails with "CSRF verification failed. Request aborted." It reports one error for each cookie.
+- **Fix**: Set the matching `*_COOKIE_SECURE` to `True`, or drop the prefix from the cookie's name where the portal is served over plain HTTP.
+- **Example**: `CSRF_COOKIE_NAME is '__Host-csrftoken' while CSRF_COOKIE_SECURE is False.`
 
-```bash
-DATABASE_URL=postgresql://user:password@localhost:5432/dbname
-```
-
-## fairdm.E101: the database is not PostgreSQL with PostGIS
-
-- **Severity**: Error.
-- **Tags**: `database`, `deploy`, `production_critical`.
-- **Reports**: The `ENGINE` of `DATABASES["default"]` is not `django.contrib.gis.db.backends.postgis`.
-- **Fix**: Leave `DATABASES` to FairDM and set `DATABASE_URL`. FairDM opens it with the PostGIS backend whatever scheme it names. A portal that sets `DATABASES` itself sets `ENGINE` to the PostGIS backend. The database needs the PostGIS extension, and the server needs the GDAL, GEOS and PROJ libraries.
-
-## fairdm.E102: the database has no name
-
-- **Severity**: Error.
-- **Tags**: `database`, `deploy`, `production_critical`.
-- **Reports**: `DATABASES["default"]` has no `NAME`. This is what an unset or malformed `DATABASE_URL` leaves, for example `postgresql://` with nothing after the scheme.
-- **Fix**: Set `DATABASE_URL` to a complete PostgreSQL connection string, or set `POSTGRES_DB` with `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT`.
-
-## fairdm.E200: the cache is not shared
-
-- **Severity**: Error.
-- **Tags**: `caches`, `deploy`, `production_critical`.
-- **Reports**: The `default` cache is not one of these backends, or it is the placeholder FairDM uses when `REDIS_URL` is unset.
-  - `django_redis.cache.RedisCache`
-  - `django.core.cache.backends.memcached.PyMemcacheCache`
-  - `django.core.cache.backends.memcached.PyLibMCCache`
-- **Fix**: Set `REDIS_URL` to a Redis instance. The cache settings read no other variable.
-
-```bash
-REDIS_URL=redis://localhost:6379/1
-```
-
-## fairdm.E300: no Celery broker is configured
-
-- **Severity**: Error.
-- **Tags**: `deploy`. Not part of the start-up guard.
-- **Reports**: `CELERY_BROKER_URL` is empty. FairDM fills it from `REDIS_URL`.
-- **Fix**: Set `REDIS_URL`.
-
-## fairdm.E301: Celery tasks run in the web process
-
-- **Severity**: Error.
-- **Tags**: `deploy`. Not part of the start-up guard.
-- **Reports**: `CELERY_TASK_ALWAYS_EAGER` is `True`, so background tasks run synchronously. FairDM sets it to `True` itself when `DJANGO_ENV` is `development` and `REDIS_URL` is unset.
-- **Fix**: Remove the assignment in your settings that sets it to `True`. For a development portal, set `REDIS_URL` to run tasks on a worker.
-
-## fairdm.E400: the language settings disagree
-
-- **Severity**: Error.
-- **Tags**: `translation`. This is not a deployment check.
-- **Reports**: `PARLER_LANGUAGES` names a language code that `LANGUAGES` does not include. A code such as `fr-ca` is accepted when `LANGUAGES` has `fr`. The `code` under the `default` key and `PARLER_DEFAULT_LANGUAGE_CODE` are checked too. The same rule runs when the settings load and again when the portal's models load, in every environment, so the portal stops before any command runs.
-- **Fix**: Add the missing codes to `LANGUAGES`, or remove them from `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE`.
-
-## fairdm.E500: a portal role is missing
-
-- **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
-- **Reports**: One or more of the four shipped roles is not in the database: Portal Administrator, Data Curator, Community Manager, Developer. The message names each missing role. The check stands down while `migrate` runs, and while `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs, because the upgrade guides run those before `migrate`. It reports nothing when the group table cannot be read.
-- **Fix**: Run `python manage.py migrate`, which installs the roles.
-
-## fairdm.E501: development accounts exist outside development
-
-- **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
-- **Reports**: A person holds one of the email addresses of FairDM's development accounts, which share a published password. The check stands down when `DJANGO_ENV` is `development`. The addresses are:
-  - `portal.administrator@example.com`
-  - `data.curator@example.com`
-  - `community.manager@example.com`
-  - `portal.developer@example.com`
-  - `regular.user@example.com`
-  - `staff.user@example.com`
-  - `super.user@example.com`
-  - `admin.user@example.com`
-  - `member.user@example.com`
-  - `former-admin.user@example.com`
-  - `community-manager.user@example.com`
-  - `data-curator.user@example.com`
-- **Fix**: Remove the accounts the message names. If the portal is a development portal, set `DJANGO_ENV=development`.
-
-## fairdm.E600: a registered type cannot be created through the API
-
-- **Severity**: Error.
-- **Tags**: `models`. This is not a deployment check.
-- **Reports**: The API serializer of a registered sample or measurement type has no writable field for a field the model requires. A field is required when it is editable, has no default and may be neither blank nor null. A field the serializer marks read-only counts as left out. The message names the type and the field, and no record of the type can be created through the API.
-- **Fix**: Add the field to `serializer_fields` or `fields` in the type's registration, or to the serializer the registration names. See [Model configuration](../../portal-developers/reference/model-configuration.md).
-
-## fairdm.E601: the number of proxies in front of the API is not set
+### `fairdm.E601`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
-- **Reports**: `REST_FRAMEWORK["NUM_PROXIES"]` is not a whole number of zero or more: the key is absent, or it is `None`, a negative number or not a number. The API and the search boxes then take a caller's address from the `X-Forwarded-For` header, which the caller writes, so a caller who changes the header on every request is never limited. `None` is Django REST framework's own default and reads the whole header, so it is refused as well.
-- **Fix**: Set the `NUM_PROXIES` environment variable to the number of proxies between the visitor and the portal, or `0` when there is none. See [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md).
+- **Reports**: `REST_FRAMEWORK["NUM_PROXIES"]` is not a whole number of zero or more. The API and the search boxes would then take a caller's address from the `X-Forwarded-For` header, which the caller writes, so a caller could avoid every limit. `None`, Django REST framework's own default, is refused too.
+- **Fix**: Set the `NUM_PROXIES` environment variable to the number of proxies between a visitor and the portal, or `0`, as [Count API callers behind a proxy](../../portal-developers/how-to/count-api-callers-behind-a-proxy.md) describes.
+- **Example**: `REST_FRAMEWORK['NUM_PROXIES'] is None - the request limits would count callers by a header the caller controls.`
 
-```bash
-NUM_PROXIES=1
-```
-
-## fairdm.E700: no backup public key is set
+### `fairdm.E700`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
-- **Reports**: `BACKUP_PUBLIC_KEY` is empty. A production portal does not write unencrypted backups, so it does not start.
-- **Fix**: Set `BACKUP_PUBLIC_KEY` to an armoured OpenPGP public key. See [Back up a portal](../../portal-developers/how-to/back-up-a-portal.md#encrypt-the-backups).
+- **Reports**: `BACKUP_PUBLIC_KEY` is empty. A production portal writes only encrypted backups.
+- **Fix**: Set `BACKUP_PUBLIC_KEY` to an armoured OpenPGP public key, as [Back up a portal](../../portal-developers/how-to/back-up-a-portal.md#encrypt-the-backups) describes.
+- **Example**: `BACKUP_PUBLIC_KEY is not set - production backups must be encrypted.`
 
-## fairdm.E701: the backup public key cannot be used
+### `fairdm.E701`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
-- **Reports**: One of these. `BACKUP_PUBLIC_KEY` is not an armoured public key. The key cannot encrypt, as with a key that only signs. The value holds a private key, which the portal refuses so that it never holds the key that decrypts its backups. Or `gpg` is not installed, as in a custom image without `gnupg`.
-- **Fix**: Export the public key with `gpg --armor --export`, and set `BACKUP_PUBLIC_KEY` to its text. Remove a private key from the environment. In a custom image, install `gnupg`.
+- **Reports**: `BACKUP_PUBLIC_KEY` is not an armoured public key that can encrypt, it holds a private key, or `gpg` is missing from the image.
+- **Fix**: Set the text `gpg --armor --export` prints for the public key, remove any private key, and install `gnupg` in a custom image.
+- **Example**: `BACKUP_PUBLIC_KEY is not an armoured public key that can encrypt.`
 
-## fairdm.E702: a file storage on S3 names no bucket
-
-- **Severity**: Error.
-- **Tags**: `files`, `deploy`, `production_critical`.
-- **Reports**: The media storage (`STORAGES["default"]`) or the backup storage (`STORAGES["dbbackup"]`) is an S3 storage with no bucket. A production portal keeps its media and its backups in S3, so without a bucket every upload and every backup would fail. The message names each storage that has none.
-- **Fix**: Set [`S3_BUCKET_NAME`](../../portal-developers/reference/settings.md#s3_bucket_name), [`S3_ACCESS_KEY_ID`](../../portal-developers/reference/settings.md#s3_access_key_id) and [`S3_SECRET_ACCESS_KEY`](../../portal-developers/reference/settings.md#s3_secret_access_key), and [`S3_ENDPOINT_URL`](../../portal-developers/reference/settings.md#s3_endpoint_url) for a provider other than AWS. To keep the files somewhere else, assign [`STORAGES`](../../portal-developers/reference/settings.md#storages) in the portal's settings. A portal that kept its media on the server's disk moves it with [Move a portal's files and backups to S3](../../portal-developers/how-to/move-a-portals-files-and-backups-to-s3.md).
-
-## fairdm.W700: backups are kept on the local disk
+### `fairdm.W700`
 
 - **Severity**: Warning.
 - **Tags**: `security`.
-- **Reports**: The `dbbackup` storage in `STORAGES` is a `FileSystemStorage` and the portal runs in production. FairDM's production settings put backups in the S3 bucket, so the warning comes from a portal whose own settings assign `STORAGES["dbbackup"]`. Backups on the server's own disk are lost with the server. The check does not stop the portal starting, and `migrate` prints it.
-- **Fix**: Remove the portal's own `STORAGES["dbbackup"]`, so backups go to the S3 bucket under `backups/`, or assign it a storage that is off the server. To keep local backups on purpose, for example on a volume that is itself backed up, add `fairdm.W700` to `SILENCED_SYSTEM_CHECKS`.
+- **Reports**: A production portal writes its backups to `STORAGES["dbbackup"]` on the server's own disk, where they are lost with the server. FairDM's production settings put backups in the S3 bucket, so the portal's own settings changed it.
+- **Fix**: Remove the portal's own `STORAGES["dbbackup"]`, or point it at storage off the server. To keep local backups on purpose, silence the check.
+- **Example**: `Backups are written to the local disk, so they are lost with the server.`
 
-## fairdm.E800: email verification is not mandatory
+### `fairdm.E800`
 
 - **Severity**: Error.
 - **Tags**: `security`, `deploy`, `production_critical`.
-- **Reports**: `ACCOUNT_EMAIL_VERIFICATION` is anything other than `"mandatory"`. A person who signs up with the address of a profile nobody has claimed becomes that profile, and only a confirmed address proves the address is theirs. The development settings set `"none"`, so a development portal never sees this check unless you run `check --deploy`.
-- **Fix**: Remove the assignment from your settings. FairDM's production default is `"mandatory"`.
+- **Reports**: `ACCOUNT_EMAIL_VERIFICATION` is not `"mandatory"`. A sign-up with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. The development settings set `"none"`.
+- **Fix**: Remove the assignment from the settings module.
+- **Example**: `ACCOUNT_EMAIL_VERIFICATION is 'none' - production requires 'mandatory'.`
 
-## fairdm.E801: the portal cannot send email
+## Database, cache and files
+
+These checks confirm the portal has the database, cache and storage a live portal needs.
+
+### `fairdm.E100`
+
+- **Severity**: Error.
+- **Tags**: `database`, `deploy`, `production_critical`.
+- **Reports**: `DATABASES["default"]` is missing or empty, which happens only when the portal's settings remove it.
+- **Fix**: Leave `DATABASES` to FairDM and set `DATABASE_URL`.
+- **Example**: `DATABASES['default'] is not configured.`
+
+### `fairdm.E101`
+
+- **Severity**: Error.
+- **Tags**: `database`, `deploy`, `production_critical`.
+- **Reports**: The database engine is not PostgreSQL with PostGIS.
+- **Fix**: Leave `DATABASES` to FairDM and set `DATABASE_URL`, which FairDM opens with PostGIS whatever its scheme. A portal that sets `DATABASES` itself uses `django.contrib.gis.db.backends.postgis`.
+- **Example**: `FairDM needs PostgreSQL with the PostGIS extension.`
+
+### `fairdm.E102`
+
+- **Severity**: Error.
+- **Tags**: `database`, `deploy`, `production_critical`.
+- **Reports**: The database has no name, which is what a malformed `DATABASE_URL` leaves.
+- **Fix**: Set `DATABASE_URL` to a complete connection string, or set `POSTGRES_DB` with `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT`.
+- **Example**: `DATABASES['default'] is configured but has no NAME — DATABASE_URL is likely malformed.`
+
+### `fairdm.E200`
+
+- **Severity**: Error.
+- **Tags**: `caches`, `deploy`, `production_critical`.
+- **Reports**: The default cache is not shared by every process, or it is the placeholder FairDM uses while `REDIS_URL` is unset. Redis and the two memcached backends pass.
+- **Fix**: Set `REDIS_URL`.
+- **Example**: `Cache backend 'django_redis.cache.RedisCache' is not a shared cache suitable for production.`
+
+### `fairdm.E702`
+
+- **Severity**: Error.
+- **Tags**: `files`, `deploy`, `production_critical`.
+- **Reports**: The storage for uploaded files or for backups is on S3 and names no bucket.
+- **Fix**: Set `S3_BUCKET_NAME`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`, and `S3_ENDPOINT_URL` for a provider other than AWS, or assign `STORAGES` in the settings module to keep files elsewhere.
+- **Example**: `No S3 bucket is named for STORAGES['default'] or STORAGES['dbbackup'].`
+
+## Email and background tasks
+
+These checks confirm the portal can send email and run work in the background.
+
+### `fairdm.E801`
 
 - **Severity**: Error.
 - **Tags**: `email`, `deploy`, `production_critical`.
-- **Reports**: One of two conditions. Sign-up, address confirmation, password reset and invitations all send email, so a portal that cannot send it lets nobody in.
-  - `EMAIL_BACKEND` is the SMTP backend, the default, and `EMAIL_HOST` is empty.
-  - `EMAIL_BACKEND` is one of Django's backends that deliver nothing: the console, dummy, file or in-memory backend.
-- **Fix**: Set `EMAIL_HOST` to your mail server, with `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `EMAIL_USE_TLS` as the server needs. A backend that sends through a delivery service's API, such as one from django-anymail, needs no host and passes.
+- **Reports**: The email backend delivers nothing, such as the console backend, or it is the SMTP backend with no `EMAIL_HOST`. Sign-up, confirmation, password resets and invitations all send email. A backend that sends through a service's API passes.
+- **Fix**: Set `EMAIL_HOST`, with `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `EMAIL_USE_TLS` as the server needs, and remove a development `EMAIL_BACKEND`.
+- **Example**: `EMAIL_HOST is not set, so the portal cannot send email.`
 
-```bash
-EMAIL_HOST=smtp.example.org
-EMAIL_HOST_USER=portal@example.org
-EMAIL_HOST_PASSWORD=<password>
-```
+### `fairdm.E300`
 
-## What you can do with the checks
+- **Severity**: Error.
+- **Tags**: `deploy`.
+- **Reports**: `CELERY_BROKER_URL` is empty, so background tasks have no queue. FairDM fills it from `REDIS_URL`.
+- **Fix**: Set `REDIS_URL`.
+- **Example**: `CELERY_BROKER_URL is not configured.`
 
-- Run them. See [How to run the configuration checks](../how-to/run-the-configuration-checks.md).
-- Hide one from the report. See [How to silence a configuration check](../how-to/silence-a-configuration-check.md).
-- Fix a portal that stops at start-up. See [How to fix a portal that refuses to start in production](../how-to/fix-a-portal-that-refuses-to-start-in-production.md).
+### `fairdm.E301`
+
+- **Severity**: Error.
+- **Tags**: `deploy`.
+- **Reports**: `CELERY_TASK_ALWAYS_EAGER` is `True`, so background tasks run inside the web request. FairDM sets it itself on a development portal with no `REDIS_URL`.
+- **Fix**: Remove the assignment from the settings module, or set `REDIS_URL` on a development portal.
+- **Example**: `CELERY_TASK_ALWAYS_EAGER is True - tasks will run synchronously.`
+
+## Roles and accounts
+
+These checks look in the database for the roles a portal needs and the accounts it must not have.
+
+### `fairdm.E500`
+
+- **Severity**: Error.
+- **Tags**: `deploy`, `production_critical`.
+- **Reports**: One or more of the four portal roles is missing from the database. It stands down while `migrate` runs, and while `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs before it, and reports nothing while the database cannot be read.
+- **Fix**: Run `migrate`, which installs the roles.
+- **Example**: `FairDM role(s) missing from the database: Data Curator.`
+
+### `fairdm.E501`
+
+- **Severity**: Error.
+- **Tags**: `deploy`, `production_critical`.
+- **Reports**: A person holds the email address of one of FairDM's development accounts, whose shared password is published. It stands down when `DJANGO_ENV` is `development`. The addresses are listed under [Development accounts](../../portal-developers/reference/development-accounts.md).
+- **Fix**: Delete the accounts it names, or set `DJANGO_ENV=development` on a development portal.
+- **Example**: `Development account(s) present on a portal outside development: data.curator@example.com.`
+
+## Languages, types and addons
+
+These checks look at what the portal and its addons are built from.
+
+### `fairdm.E400`
+
+- **Severity**: Error.
+- **Tags**: `translation`.
+- **Reports**: `PARLER_LANGUAGES`, or `PARLER_DEFAULT_LANGUAGE_CODE`, names a language `LANGUAGES` does not include. A regional code such as `fr-ca` passes when `LANGUAGES` has `fr`. The same rule runs while the settings load, so the portal stops in every environment before any command runs, with "FairDM configuration is invalid". It cannot be silenced.
+- **Fix**: Add the codes to `LANGUAGES`, or remove them from `PARLER_LANGUAGES` and `PARLER_DEFAULT_LANGUAGE_CODE`.
+- **Example**: `PARLER_LANGUAGES names language code(s) LANGUAGES does not include: es.`
+
+### `fairdm.E600`
+
+- **Severity**: Error.
+- **Tags**: `models`.
+- **Reports**: The API cannot create records of a registered sample or measurement type, because its serializer leaves out a field the model requires. It names the type and the field.
+- **Fix**: Add the field to the type's registration, as [Model configuration](../../portal-developers/reference/model-configuration.md) describes.
+- **Example**: The message names the type and its missing field.
+
+### `fairdm.W900`
+
+- **Severity**: Warning.
+- **Tags**: `compatibility`.
+- **Reports**: An addon the portal loads, a schema package included, imports a FairDM name outside what an addon may rely on, so a later FairDM release may break it. It reads the addon's files and runs none of them, and reports each import with its file and line.
+- **Fix**: Ask the addon's maintainers to import a name the addon contract lists, or to ask for the name to be added to it.
+- **Example**: `Addon 'cores' imports 'merge_persons' from 'fairdm.contrib.contributors.services.merge', which is outside what an addon may rely on (merging.py, line 3).`
+
+### `fairdm.I400` and `fairdm.I401`
+
+- **Severity**: Information.
+- **Tags**: `plugin_report`.
+- **Reports**: Where each registered plugin attached, and, as `fairdm.I401`, the plugins registered against a model with no attachment point, which are never served.
+- **Fix**: `fairdm.I401` is for the portal's developer, who registers the plugin against a model that has pages.
+- **Example**: `Plugins attached to each model:`
