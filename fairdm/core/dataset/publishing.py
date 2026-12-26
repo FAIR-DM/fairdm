@@ -124,6 +124,21 @@ def record(dataset, action, from_state, to_state, actor, note=""):
     )
 
 
+def mark_published_today(dataset):
+    """Record today as the dataset's published date, which its Timeline shows."""
+    from partial_dates import PartialDate
+
+    from fairdm.core.vocabularies import DATE_TYPES
+
+    from .models import DatasetDate
+
+    DatasetDate.objects.update_or_create(
+        related=dataset,
+        type_id=f"{DATE_TYPES}/published",
+        defaults={"value": PartialDate.fromisoformat(timezone.localdate().isoformat())},
+    )
+
+
 def reviewers():
     """Return the active people holding the Data Reviewer role."""
     return get_user_model().objects.filter(
@@ -274,6 +289,7 @@ class ReviewDataset(plugins.Plugin, PostOnly):
                 dataset.visibility = Visibility.PUBLIC
                 dataset.save(update_fields=["review_state", "published", "visibility"])
                 record(dataset, Action.APPROVED, State.IN_REVIEW, State.PUBLISHED, request.user)
+                mark_published_today(dataset)
             messages.success(request, gettext("Published. The dataset and its data are public."))
         elif decision == "return":
             reasons = request.POST.get("reasons", "").strip()

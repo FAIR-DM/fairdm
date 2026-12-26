@@ -172,6 +172,11 @@ class Command(BaseCommand):
         Dataset.all_objects.filter(pk=published.pk).update(
             published=True, visibility=Visibility.PUBLIC
         )
+        DatasetDate.objects.create(
+            related=published,
+            type_id=f"{DATE_TYPES}/published",
+            value=PartialDate.fromisoformat((now - timedelta(days=28)).date().isoformat()),
+        )
 
         synced = self.organization(
             ORG_SYNCED, "Rostock", "DE", (12.0817, 54.1797), "03xh9nq73", regular, sync=True

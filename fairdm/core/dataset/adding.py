@@ -63,7 +63,7 @@ def registered(kind):
             {
                 "model": model,
                 "slug": config.get_slug(),
-                "name": str(config.get_verbose_name()).capitalize(),
+                "name": (lambda n: n[:1].upper() + n[1:])(str(config.get_verbose_name())),
             }
         )
     return sorted(entries, key=lambda e: e["name"])

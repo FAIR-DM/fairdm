@@ -6,6 +6,7 @@
   Prototype: the rows are the overview pages' `c-overview.row`, as the dashboard's dataset picker.
 {% endcomment %}
 {% block page.content %}
+  <div class="ov">
   <c-overview.panel title="{% if kind == 'sample' %}{% translate 'Sample types' %}{% else %}{% translate 'Measurement types' %}{% endif %}">
     <ul class="ov-rows">
       {% for entry in entries %}
@@ -15,4 +16,5 @@
       {% endfor %}
     </ul>
   </c-overview.panel>
+  </div>
 {% endblock page.content %}

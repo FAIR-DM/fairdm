@@ -40,7 +40,7 @@
     {% if add_measurement_menu|length == 1 %}
       <c-button href="{{ add_measurement_menu.0.url }}" text="{% translate 'Add measurement' %}" icon="add" size="sm" only />
     {% else %}
-      <c-mvp.dropdown halign="end" text="{% translate 'Add measurement' %}" icon="add" size="sm" content_class="w-60">
+      <c-mvp.dropdown halign="end" text="{% translate 'Add measurement' %}" icon="add" size="sm" content_class="w-56">
         <c-menu class="w-full">
           {% for entry in add_measurement_menu %}<c-menu.item href="{{ entry.url }}" icon="measurement" text="{{ entry.name }}" />{% endfor %}
         </c-menu>

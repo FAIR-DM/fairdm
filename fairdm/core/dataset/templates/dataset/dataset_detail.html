@@ -17,14 +17,15 @@
 
 {% block overview.badges %}
   <span class="record-tag record-dataset"><c-icon name="dataset" aria-hidden="true" only />{% translate "Dataset" %}</span>
-  {% if publication.state == "in_review" %}
-    <c-overview.status variant="warning" icon="pending">{% translate "In review" %}</c-overview.status>
-  {% elif access.state == "published" %}
+  {% if access.state == "published" %}
     <c-overview.status variant="success">{{ access.label }}</c-overview.status>
   {% elif access.state == "public" %}
     <c-overview.status variant="info">{{ access.label }}</c-overview.status>
   {% else %}
     <c-overview.status icon="lock">{{ access.label }}</c-overview.status>
+  {% endif %}
+  {% if publication.state == "in_review" %}
+    <c-overview.status variant="warning" icon="pending">{% translate "In review" %}</c-overview.status>
   {% endif %}
 {% endblock overview.badges %}
 
@@ -40,7 +41,7 @@
       Add a sample or a measurement (FS-013 US-10, FS-014 US-5): one entry per registered type,
       for someone who may change the dataset. Built as the organisation page's Manage menu.
     {% endcomment %}
-    <c-mvp.dropdown halign="end" text="{% translate 'Add' %}" icon="add" size="sm" content_class="w-60">
+    <c-mvp.dropdown halign="end" text="{% translate 'Add' %}" icon="add" size="sm" content_class="w-56">
       <c-menu class="w-full">
         {% for group in add_menu.groups %}
           <c-menu.title>{{ group.title }}</c-menu.title>
@@ -69,7 +70,7 @@
           <c-modal.header title="{% translate 'Publish this dataset?' %}" />
           <c-modal.body>
             <form method="post" action="{{ publication.publish_url }}" id="publish-form">{% csrf_token %}</form>
-            <ul class="list-disc ps-5 space-y-1 text-sm">
+            <ul class="list-disc ps-5 text-sm">
               <li>{% translate "A reviewer checks it before anything is released." %}</li>
               <li>{% translate "Once approved, the dataset and all its samples and measurements are public." %}</li>
               <li>{% translate "A published dataset can't be made private or deleted." %}</li>
@@ -100,7 +101,7 @@
     <c-alert variant="warning" icon="review" soft>
       <div>
         <p class="font-semibold">{% blocktranslate with who=publication.returned.actor when=publication.returned.at|date:"SHORT_DATE_FORMAT" %}Returned by {{ who }} on {{ when }}{% endblocktranslate %}</p>
-        <div class="whitespace-pre-line">{{ publication.returned.note }}</div>
+        <p>{{ publication.returned.note|linebreaksbr }}</p>
       </div>
     </c-alert>
   {% endif %}
@@ -109,7 +110,7 @@
       A Data Reviewer's decision (FS-016 US-4): approve, which publishes it, or return it to the
       team with reasons, which are required.
     {% endcomment %}
-    <c-alert variant="info" icon="review" soft>
+    <c-alert variant="info" icon="review" soft vertical horizontal="sm">
       <span>{% blocktranslate with who=publication.submitted.actor when=publication.submitted.at|date:"SHORT_DATE_FORMAT" %}{{ who }} sent this dataset for review on {{ when }}.{% endblocktranslate %}</span>
       <div class="flex flex-wrap gap-2">
         <form method="post" action="{{ publication.review_url }}">{% csrf_token %}<input type="hidden" name="decision" value="approve"><c-button text="{% translate 'Approve and publish' %}" type="submit" variant="primary" size="sm" only /></form>
