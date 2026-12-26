@@ -528,9 +528,9 @@ class AbstractIdentifier(GenericModel):
         default_related_name = "identifiers"
 
     def clean(self):
-        """Refuse a value in the wrong form for its type, or one already used by any identifier."""
-        # The value is normalised before the uniqueness check, which compares it exactly: two
-        # display variants of one identifier would otherwise both pass.
+        """Refuse a value in the wrong form for its type, or one already in use."""
+        # The value is normalised before the uniqueness check, which compares it
+        # exactly: two display variants of one identifier would otherwise both pass.
         if self.type_id and self.value:
             self.value = normalise_identifier(self.type_id, self.value)
             try:

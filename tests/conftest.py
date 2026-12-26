@@ -439,7 +439,7 @@ class ResolverStub:
         self.requested = []
 
     def head(self, address, **kwargs):
-        """Record the address and answer with the status, or raise it when it is an error."""
+        """Record the address, then answer with the status or raise the error."""
         self.requested.append(address)
         if isinstance(self.status, Exception):
             raise self.status

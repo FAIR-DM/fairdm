@@ -1083,7 +1083,9 @@ class TestEditIdentifiers:
         other = make_case(kind)
         _model, factory = IDENTIFIERS[kind]
         factory(
-            related=other.record, type_id=f"{IDENTIFIER_TYPES}/doi", value="10.5555/taken"
+            related=other.record,
+            type_id=f"{IDENTIFIER_TYPES}/doi",
+            value="10.5555/taken",
         )
 
         response = browser_as(editor).post(
@@ -1111,7 +1113,10 @@ class TestEditIdentifiers:
                 "identifiers",
                 [
                     {"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/twice"},
-                    {"type": f"{IDENTIFIER_TYPES}/grant-number", "value": "10.5555/twice"},
+                    {
+                        "type": f"{IDENTIFIER_TYPES}/grant-number",
+                        "value": "10.5555/twice",
+                    },
                 ],
             ),
         )

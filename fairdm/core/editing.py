@@ -388,8 +388,15 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
     def form_valid(self, form):
         """Save the rows, then warn about each identifier its registry does not know.
 
-        Only identifiers entered or changed are asked about. The notice is a warning: the identifier is kept, because a registry that does not yet know
-        an identifier, or cannot be reached, says nothing about whether it is right.
+        Only identifiers entered or changed are asked about. The notice is a warning
+        and the identifier is kept: a registry that does not yet know an identifier, or
+        cannot be reached, says nothing about whether it is right.
+
+        Args:
+            form: The page's own form, which holds no fields.
+
+        Returns:
+            The redirect to the record, or the page again when a row was refused.
         """
         response = super().form_valid(form)
         if response.status_code == 302:
@@ -399,8 +406,8 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
                         messages.warning(
                             self.request,
                             _(
-                                "'%(value)s' was saved, but it did not resolve at doi.org. "
-                                "Check that it is typed correctly."
+                                "'%(value)s' was saved, but it did not resolve at "
+                                "doi.org. Check that it is typed correctly."
                             )
                             % {"value": identifier.value},
                         )
@@ -408,7 +415,7 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
 
     @staticmethod
     def entered_identifiers(formset):
-        """List the identifiers a saved row set added or whose type or value it changed."""
+        """List the identifiers a saved row set added or whose value it changed."""
         changed = [
             row
             for row, fields in formset.changed_objects
