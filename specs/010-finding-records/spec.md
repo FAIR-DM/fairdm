@@ -121,9 +121,9 @@ Anyone, signed in or not, types part of a record's name or one of its identifier
 13. **Given** a dataset whose project the person may not open, or a measurement whose sample they may not open, **When** it is found, **Then** its result line does not name that project or sample.
 14. **Given** a visitor who is not signed in and has searched more often than the portal allows in a minute or a day, **When** they search again from the results page or the dialog, **Then** the request is refused without searching and the answer says when to try again. **Given** another visitor searching at that moment, or a signed-in person, **Then** their search is answered as normal.
 
-### US-8 — A user finds the closest matches first, even with a word mistyped or cut short — **delivered**
+### US-8 — A user finds the closest matches first, even with a word mistyped or cut short — **delivered, except scenario 3**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1014
+Scenarios 1 and 2 delivered in https://github.com/FAIR-DM/fairdm/pull/1014; scenario 3 is tracked in https://github.com/FAIR-DM/fairdm/issues/1021
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/881
 
@@ -202,7 +202,7 @@ A person sorts any list, the people and organisations lists included, by the col
 
 ### Not built yet (R17)
 
-- Search on the lists and from the header finds a word typed in part or with a letter wrong, and puts the closest matches first (US-8). Fields of the record's own table are matched with trigram operators and carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`); an identifier (local ID, UUID) matches only as a substring, as a letter wrong in one names another record. Fields on another table, such as identifier values and a dataset's descriptions, match as substrings, rank below a close match in the record's own fields, and read the rows. A stated response time for a first page is still to be built.
+- Search on the lists and from the header finds a word typed in part or with a letter wrong, and puts the closest matches first (US-8). Fields of the record's own table are matched with trigram operators and carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`); an identifier (local ID, UUID) matches only as a substring, as a letter wrong in one names another record. Fields on another table, such as identifier values and a dataset's descriptions, match as substrings, rank below a close match in the record's own fields, and read the rows. A stated response time for a first page, and a check against it, are tracked in https://github.com/FAIR-DM/fairdm/issues/1021.
 
 ## Decisions
 
