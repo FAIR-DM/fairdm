@@ -749,7 +749,7 @@ class TestEditDetails:
         payload.update(
             rows_payload(
                 "identifiers",
-                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.1/stray"}],
+                [{"type": f"{IDENTIFIER_TYPES}/doi", "value": "10.5555/stray"}],
             )
         )
 
@@ -991,7 +991,7 @@ class TestEditIdentifiers:
         factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/recorded",
+            value="10.5555/recorded",
         )
 
         response = browser_as(editor).get(case.url("identifiers"))
@@ -1005,7 +1005,7 @@ class TestEditIdentifiers:
         assert row_set.initial_form_count() == 1
         assert len(row_set.forms) == 1
         assert row_set.forms[0]["type"].value() == f"{IDENTIFIER_TYPES}/doi"
-        assert row_set.forms[0]["value"].value() == "10.1/recorded"
+        assert row_set.forms[0]["value"].value() == "10.5555/recorded"
 
     @pytest.mark.parametrize("kind", ["project", "measurement"])
     def test_adding_an_identifier_stores_it_and_returns_to_the_record(
@@ -1040,12 +1040,12 @@ class TestEditIdentifiers:
         kept = factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/original",
+            value="10.5555/original",
         )
         doomed = factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/grant-number",
-            value="10.1/doomed",
+            value="10.5555/doomed",
         )
 
         response = browser_as(editor).post(
@@ -1061,7 +1061,7 @@ class TestEditIdentifiers:
                     {
                         "id": doomed.pk,
                         "type": f"{IDENTIFIER_TYPES}/grant-number",
-                        "value": "10.1/doomed",
+                        "value": "10.5555/doomed",
                         "DELETE": "on",
                     },
                 ],
@@ -1252,7 +1252,7 @@ class TestEditIdentifiers:
         recorded = factory(
             related=case.record,
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/recorded",
+            value="10.5555/recorded",
         )
         portal_id = case.record.uuid
 
