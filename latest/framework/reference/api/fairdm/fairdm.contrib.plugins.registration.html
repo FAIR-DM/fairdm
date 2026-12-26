@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Plugin registry for managing plugin/model associations. Module Contents: Classes:,, PluginRegistry, Track which plugins are registered for each model and how records are addressed.,,,, Data:,, regi..." />
-<meta name="description" content="Plugin registry for managing plugin/model associations. Module Contents: Classes:,, PluginRegistry, Track which plugins are registered for each model and how records are addressed.,,,, Data:,, regi..." />
+<meta property="og:description" content="Plugin registry for managing plugin/model associations. Module Contents: Classes:,, Attachment, Where the plugins registered against one model attached, or why they did not.,, PluginRegistry, Track..." />
+<meta name="description" content="Plugin registry for managing plugin/model associations. Module Contents: Classes:,, Attachment, Where the plugins registered against one model attached, or why they did not.,, PluginRegistry, Track..." />
 
     <title>fairdm.contrib.plugins.registration &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contrib.plugins.apps" href="fairdm.contrib.plugins.apps.html" />
-    <link rel="prev" title="fairdm.contrib.plugins.checks" href="fairdm.contrib.plugins.checks.html" /> 
+    <link rel="next" title="fairdm.contrib.plugins.base" href="fairdm.contrib.plugins.base.html" />
+    <link rel="prev" title="fairdm.contrib.plugins.apps" href="fairdm.contrib.plugins.apps.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -258,28 +258,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../site-search.html">Site search</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -404,6 +404,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment"><code class="docutils literal notranslate"><span class="pre">Attachment</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.model"><code class="docutils literal notranslate"><span class="pre">Attachment.model</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.plugins"><code class="docutils literal notranslate"><span class="pre">Attachment.plugins</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.address"><code class="docutils literal notranslate"><span class="pre">Attachment.address</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.problem"><code class="docutils literal notranslate"><span class="pre">Attachment.problem</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry"><code class="docutils literal notranslate"><span class="pre">PluginRegistry</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.DEFAULT_ROUTE"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.DEFAULT_ROUTE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.DEFAULT_LOOKUP"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.DEFAULT_LOOKUP</span></code></a></li>
@@ -412,6 +419,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_addressing"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_addressing()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.route_for"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.route_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.lookup_for"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.lookup_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.prefix_for"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.prefix_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.attachment_problem()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.attachments"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.attachments()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.mounted_urls()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_plugins_for_model()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_plugin_menu_for_model"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_plugin_menu_for_model()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_urls_for_model"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_urls_for_model()</span></code></a></li>
@@ -437,7 +448,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry" title="fairdm.contrib.plugins.registration.PluginRegistry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PluginRegistry</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.plugins.registration.Attachment" title="fairdm.contrib.plugins.registration.Attachment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Attachment</span></code></a></p></td>
+<td><p>Where the plugins registered against one model attached, or why they did not.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry" title="fairdm.contrib.plugins.registration.PluginRegistry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PluginRegistry</span></code></a></p></td>
 <td><p>Track which plugins are registered for each model and how records are addressed.</p></td>
 </tr>
 </tbody>
@@ -457,6 +471,43 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.Attachment">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Attachment</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#Attachment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: Attachment" href="#fairdm.contrib.plugins.registration.Attachment" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">typing.NamedTuple</span></code></p>
+<p>Where the plugins registered against one model attached, or why they did not.</p>
+<p>Attributes:
+model: The model the plugins are registered against.
+plugins: The names of the registered plugin classes.
+address: The route the model’s records are served beneath, such as
+<code class="docutils literal notranslate"><span class="pre">/stations/&lt;str:uuid&gt;/</span></code>, or None when it has no attachment point.
+problem: Why the model has no attachment point, or None when it has one.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.Attachment.model">
+<span class="sig-name descname"><span class="pre">model</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.contrib.plugins.registration.Attachment.model" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.Attachment.plugins">
+<span class="sig-name descname"><span class="pre">plugins</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: plugins" href="#fairdm.contrib.plugins.registration.Attachment.plugins" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.Attachment.address">
+<span class="sig-name descname"><span class="pre">address</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" aria-label="Link to this definition: address" href="#fairdm.contrib.plugins.registration.Attachment.address" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.Attachment.problem">
+<span class="sig-name descname"><span class="pre">problem</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" aria-label="Link to this definition: problem" href="#fairdm.contrib.plugins.registration.Attachment.problem" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.PluginRegistry">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PluginRegistry</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: PluginRegistry" href="#fairdm.contrib.plugins.registration.PluginRegistry" title="Link to this definition">¶</a></dt>
@@ -508,12 +559,14 @@ Restrict a plugin to one subtype::</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing">
-<span class="sig-name descname"><span class="pre">declare_addressing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lookup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry.declare_addressing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: declare_addressing" href="#fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">declare_addressing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lookup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry.declare_addressing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: declare_addressing" href="#fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing" title="Link to this definition">¶</a></dt>
 <dd><p>Declare how a record of <code class="docutils literal notranslate"><span class="pre">model</span></code> appears in an address.</p>
 <p>Args:
 model: The record type.
 route: The route fragment, such as <code class="docutils literal notranslate"><span class="pre">&quot;&lt;str:lon&gt;/&lt;str:lat&gt;&quot;</span></code>.
-lookup: URL kwarg to model field, such as <code class="docutils literal notranslate"><span class="pre">{&quot;lon&quot;:</span> <span class="pre">&quot;x&quot;,</span> <span class="pre">&quot;lat&quot;:</span> <span class="pre">&quot;y&quot;}</span></code>.</p>
+lookup: URL kwarg to model field, such as <code class="docutils literal notranslate"><span class="pre">{&quot;lon&quot;:</span> <span class="pre">&quot;x&quot;,</span> <span class="pre">&quot;lat&quot;:</span> <span class="pre">&quot;y&quot;}</span></code>.
+prefix: The segment its records are served beneath, when it is not the
+model’s plural name.</p>
 <p>Raises:
 ValueError: A lookup name is not captured by the route.</p>
 </dd></dl>
@@ -546,6 +599,44 @@ The route fragment.</p>
 model: The record type.</p>
 <p>Returns:
 The lookup map.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.PluginRegistry.prefix_for">
+<span class="sig-name descname"><span class="pre">prefix_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry.prefix_for"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: prefix_for" href="#fairdm.contrib.plugins.registration.PluginRegistry.prefix_for" title="Link to this definition">¶</a></dt>
+<dd><p>Return the segment a record type’s records are served beneath.</p>
+<p>Args:
+model: The record type.</p>
+<p>Returns:
+The declared prefix, or the model’s plural name as a slug.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem">
+<span class="sig-name descname"><span class="pre">attachment_problem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry.attachment_problem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: attachment_problem" href="#fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem" title="Link to this definition">¶</a></dt>
+<dd><p>Say why a record type cannot be served, or None when it can.</p>
+<p>Args:
+model: The record type.</p>
+<p>Returns:
+The reason, or None.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.PluginRegistry.attachments">
+<span class="sig-name descname"><span class="pre">attachments</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fairdm.contrib.plugins.registration.Attachment" title="fairdm.contrib.plugins.registration.Attachment"><span class="pre">fairdm.contrib.plugins.registration.Attachment</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry.attachments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: attachments" href="#fairdm.contrib.plugins.registration.PluginRegistry.attachments" title="Link to this definition">¶</a></dt>
+<dd><p>Report where the plugins registered against each model attached.</p>
+<p>Returns:
+One entry per model with a plugin registered against it, ordered by name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls">
+<span class="sig-name descname"><span class="pre">mounted_urls</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">django.urls.URLPattern</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/plugins/registration.html#PluginRegistry.mounted_urls"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: mounted_urls" href="#fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls" title="Link to this definition">¶</a></dt>
+<dd><p>Build the address of every model a plugin is registered against.</p>
+<p>A model’s records are served beneath its prefix and its route, in a namespace
+named for the model. A model with no attachment point is left out.</p>
+<p>Returns:
+The patterns, for the root URL configuration to include.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -613,12 +704,12 @@ menu: The menu to sort in place.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contrib.plugins.checks.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.contrib.plugins.apps.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.checks</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.apps</span></code></span></span>
               </a>
-              <a href="fairdm.contrib.plugins.apps.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.apps</span></code></span></span>
+              <a href="fairdm.contrib.plugins.base.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.base</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -634,6 +725,13 @@ menu: The menu to sort in place.</p>
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment"><code class="docutils literal notranslate"><span class="pre">Attachment</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.model"><code class="docutils literal notranslate"><span class="pre">Attachment.model</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.plugins"><code class="docutils literal notranslate"><span class="pre">Attachment.plugins</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.address"><code class="docutils literal notranslate"><span class="pre">Attachment.address</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.Attachment.problem"><code class="docutils literal notranslate"><span class="pre">Attachment.problem</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry"><code class="docutils literal notranslate"><span class="pre">PluginRegistry</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.DEFAULT_ROUTE"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.DEFAULT_ROUTE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.DEFAULT_LOOKUP"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.DEFAULT_LOOKUP</span></code></a></li>
@@ -642,6 +740,10 @@ menu: The menu to sort in place.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_addressing"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_addressing()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.route_for"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.route_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.lookup_for"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.lookup_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.prefix_for"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.prefix_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.attachment_problem()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.attachments"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.attachments()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.mounted_urls()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_plugins_for_model"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_plugins_for_model()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_plugin_menu_for_model"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_plugin_menu_for_model()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.plugins.registration.PluginRegistry.get_urls_for_model"><code class="docutils literal notranslate"><span class="pre">PluginRegistry.get_urls_for_model()</span></code></a></li>

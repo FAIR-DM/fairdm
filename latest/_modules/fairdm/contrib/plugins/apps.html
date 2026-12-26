@@ -554,7 +554,14 @@ window.runMermaid = runMermaid;</script>
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"fairdm.contrib.plugins"</span>
     <span class="n">label</span> <span class="o">=</span> <span class="s2">"plugins"</span>
     <span class="n">verbose_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Plugins"</span><span class="p">)</span>
-    <span class="n">default_auto_field</span> <span class="o">=</span> <span class="s2">"django.db.models.BigAutoField"</span></div>
+    <span class="n">default_auto_field</span> <span class="o">=</span> <span class="s2">"django.db.models.BigAutoField"</span>
+
+<div class="viewcode-block" id="PluginsConfig.ready">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.apps.html#fairdm.contrib.plugins.apps.PluginsConfig.ready">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Register the start-up report of where each plugin attached."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">report</span>  <span class="c1"># noqa: F401</span></div>
+</div>
 
 </pre></div>
         </article>

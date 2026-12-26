@@ -15,6 +15,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`Attachment <fairdm.contrib.plugins.registration.Attachment>`
+  - ```{autodoc2-docstring} fairdm.contrib.plugins.registration.Attachment
+    :summary:
+    ```
 * - {py:obj}`PluginRegistry <fairdm.contrib.plugins.registration.PluginRegistry>`
   - ```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry
     :summary:
@@ -34,6 +38,60 @@
 ````
 
 ### API
+
+`````{py:class} Attachment
+:canonical: fairdm.contrib.plugins.registration.Attachment
+
+Bases: {py:obj}`typing.NamedTuple`
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.Attachment
+```
+
+````{py:attribute} model
+:canonical: fairdm.contrib.plugins.registration.Attachment.model
+:type: type[django.db.models.Model]
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.Attachment.model
+```
+
+````
+
+````{py:attribute} plugins
+:canonical: fairdm.contrib.plugins.registration.Attachment.plugins
+:type: list[str]
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.Attachment.plugins
+```
+
+````
+
+````{py:attribute} address
+:canonical: fairdm.contrib.plugins.registration.Attachment.address
+:type: str | None
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.Attachment.address
+```
+
+````
+
+````{py:attribute} problem
+:canonical: fairdm.contrib.plugins.registration.Attachment.problem
+:type: str | None
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.Attachment.problem
+```
+
+````
+
+`````
 
 `````{py:class} PluginRegistry()
 :canonical: fairdm.contrib.plugins.registration.PluginRegistry
@@ -76,7 +134,7 @@
 
 ````
 
-````{py:method} declare_addressing(model: type[django.db.models.Model], route: str, lookup: dict[str, str]) -> None
+````{py:method} declare_addressing(model: type[django.db.models.Model], route: str, lookup: dict[str, str], prefix: str | None = None) -> None
 :canonical: fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing
 
 ```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.declare_addressing
@@ -104,6 +162,38 @@
 :canonical: fairdm.contrib.plugins.registration.PluginRegistry.lookup_for
 
 ```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.lookup_for
+```
+
+````
+
+````{py:method} prefix_for(model: type[django.db.models.Model]) -> str
+:canonical: fairdm.contrib.plugins.registration.PluginRegistry.prefix_for
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.prefix_for
+```
+
+````
+
+````{py:method} attachment_problem(model: type[django.db.models.Model]) -> str | None
+:canonical: fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem
+```
+
+````
+
+````{py:method} attachments() -> list[fairdm.contrib.plugins.registration.Attachment]
+:canonical: fairdm.contrib.plugins.registration.PluginRegistry.attachments
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.attachments
+```
+
+````
+
+````{py:method} mounted_urls() -> list[django.urls.URLPattern]
+:canonical: fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls
+
+```{autodoc2-docstring} fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls
 ```
 
 ````

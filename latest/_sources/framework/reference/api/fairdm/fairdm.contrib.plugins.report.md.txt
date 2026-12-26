@@ -1,0 +1,53 @@
+# {py:mod}`fairdm.contrib.plugins.report`
+
+```{py:module} fairdm.contrib.plugins.report
+```
+
+```{autodoc2-docstring} fairdm.contrib.plugins.report
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`report_messages <fairdm.contrib.plugins.report.report_messages>`
+  - ```{autodoc2-docstring} fairdm.contrib.plugins.report.report_messages
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PLUGIN_REPORT_TAG <fairdm.contrib.plugins.report.PLUGIN_REPORT_TAG>`
+  - ```{autodoc2-docstring} fairdm.contrib.plugins.report.PLUGIN_REPORT_TAG
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} PLUGIN_REPORT_TAG
+:canonical: fairdm.contrib.plugins.report.PLUGIN_REPORT_TAG
+:value: >
+   'plugin_report'
+
+```{autodoc2-docstring} fairdm.contrib.plugins.report.PLUGIN_REPORT_TAG
+```
+
+````
+
+````{py:function} report_messages() -> list[django.core.checks.Info]
+:canonical: fairdm.contrib.plugins.report.report_messages
+
+```{autodoc2-docstring} fairdm.contrib.plugins.report.report_messages
+```
+````

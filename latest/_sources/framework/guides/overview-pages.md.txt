@@ -36,7 +36,7 @@ It builds each card from the same components FairDM's pages use, `c-card` with i
 The loans addon wants a button on the overview of every sample, whatever its type. It has two obvious routes and both are closed. A second `Overview` plugin on `Sample` is refused, because the name `overview` is taken:
 
 ```text
-fairdm.contrib.plugins.checks.PluginRegistrationError: Overview registered against Sample: another plugin already uses the name 'overview'
+fairdm.contrib.plugins.checks.PluginRegistrationError: Overview registered against Sample: fairdm.core.sample.plugins.Overview already uses the name 'overview'
 ```
 
 A template of the addon's own at `sample/sample_overview.html` is never found. A portal that names an addon in `fairdm.setup(addons=...)` gets its app added to `INSTALLED_APPS` after FairDM's, as `loans/fdm_setup.py` does, and Django returns the first template of a name it finds. A portal's own apps are placed ahead of FairDM's by [ADR 0004](../../adr/0004-portal-apps-precede-framework-apps.md), so a portal can shadow a FairDM template and an addon can't.

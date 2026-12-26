@@ -544,10 +544,12 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">NamedTuple</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldDoesNotExist</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">URLPattern</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">URLPattern</span><span class="p">,</span> <span class="n">include</span><span class="p">,</span> <span class="n">path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">slugify</span> <span class="k">as</span> <span class="n">slugify_text</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">flex_menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">Menu</span><span class="p">,</span> <span class="n">MenuItem</span><span class="p">,</span> <span class="n">root</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">menu_check</span>
@@ -557,6 +559,26 @@ window.runMermaid = runMermaid;</script>
 
     <span class="c1">#: A plugin class with the keyword arguments given to ``register``.</span>
     <span class="n">Registration</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Plugin</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+
+
+<div class="viewcode-block" id="Attachment">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.Attachment">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Attachment</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Where the plugins registered against one model attached, or why they did not.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        model: The model the plugins are registered against.</span>
+<span class="sd">        plugins: The names of the registered plugin classes.</span>
+<span class="sd">        address: The route the model's records are served beneath, such as</span>
+<span class="sd">            ``/stations/&lt;str:uuid&gt;/``, or None when it has no attachment point.</span>
+<span class="sd">        problem: Why the model has no attachment point, or None when it has one.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">]</span>
+    <span class="n">plugins</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">problem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
+
 
 
 <div class="viewcode-block" id="PluginRegistry">
@@ -585,6 +607,7 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_addressing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">declared_prefixes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="c1"># Each entry pairs a plugin class with the keyword arguments given to `register`.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">Registration</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
 
@@ -630,6 +653,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">],</span>
         <span class="n">route</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lookup</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+        <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Declare how a record of ``model`` appears in an address.</span>
 
@@ -637,6 +661,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            model: The record type.</span>
 <span class="sd">            route: The route fragment, such as ``"&lt;str:lon&gt;/&lt;str:lat&gt;"``.</span>
 <span class="sd">            lookup: URL kwarg to model field, such as ``{"lon": "x", "lat": "y"}``.</span>
+<span class="sd">            prefix: The segment its records are served beneath, when it is not the</span>
+<span class="sd">                model's plural name.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: A lookup name is not captured by the route.</span>
@@ -648,7 +674,9 @@ window.runMermaid = runMermaid;</script>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">route</span><span class="si">!r}</span><span class="s2"> does not capture"</span>
             <span class="p">)</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_addressing</span><span class="p">[</span><span class="n">model</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">lookup</span><span class="p">))</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_addressing</span><span class="p">[</span><span class="n">model</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">lookup</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">prefix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">declared_prefixes</span><span class="p">[</span><span class="n">model</span><span class="p">]</span> <span class="o">=</span> <span class="n">prefix</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PluginRegistry.get_addressing">
@@ -693,6 +721,106 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            The lookup map.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_addressing</span><span class="p">(</span><span class="n">model</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="PluginRegistry.prefix_for">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.prefix_for">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prefix_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the segment a record type's records are served beneath.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            model: The record type.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The declared prefix, or the model's plural name as a slug.</span>
+<span class="sd">        """</span>
+        <span class="n">declared</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">declared_prefixes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">declared</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">declared</span>
+        <span class="k">return</span> <span class="n">slugify_text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">verbose_name_plural</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PluginRegistry.attachment_problem">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.attachment_problem">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">attachment_problem</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Model</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Say why a record type cannot be served, or None when it can.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            model: The record type.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The reason, or None.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">abstract</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is abstract, so it has no records"</span>
+        <span class="n">parents</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">proxy</span><span class="p">:</span>
+            <span class="n">parents</span> <span class="o">=</span> <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">concrete_model</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">parents</span><span class="p">:</span>
+            <span class="n">parent</span> <span class="o">=</span> <span class="n">parents</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="vm">__name__</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is served beneath </span><span class="si">{</span><span class="n">parent</span><span class="si">}</span><span class="s2">'s address, so register "</span>
+                <span class="sa">f</span><span class="s2">"the plugin against </span><span class="si">{</span><span class="n">parent</span><span class="si">}</span><span class="s2">, narrowed with is_instance_of when it "</span>
+                <span class="sa">f</span><span class="s2">"is for one type"</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lookup_for</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">get_field</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">FieldDoesNotExist</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has no field </span><span class="si">{</span><span class="n">field</span><span class="si">!r}</span><span class="s2">, which its address "</span>
+                    <span class="sa">f</span><span class="s2">"finds its record by"</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="PluginRegistry.attachments">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.attachments">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">attachments</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Attachment</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Report where the plugins registered against each model attached.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            One entry per model with a plugin registered against it, ordered by name.</span>
+<span class="sd">        """</span>
+        <span class="n">entries</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">model</span><span class="p">,</span> <span class="n">registered</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">problem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attachment_problem</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+            <span class="n">address</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">address</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix_for</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">route_for</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="si">}</span><span class="s2">/"</span>
+            <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">Attachment</span><span class="p">(</span>
+                    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+                    <span class="n">plugins</span><span class="o">=</span><span class="p">[</span><span class="n">plugin_class</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">plugin_class</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">registered</span><span class="p">],</span>
+                    <span class="n">address</span><span class="o">=</span><span class="n">address</span><span class="p">,</span>
+                    <span class="n">problem</span><span class="o">=</span><span class="n">problem</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PluginRegistry.mounted_urls">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.plugins.registration.html#fairdm.contrib.plugins.registration.PluginRegistry.mounted_urls">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mounted_urls</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">URLPattern</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Build the address of every model a plugin is registered against.</span>
+
+<span class="sd">        A model's records are served beneath its prefix and its route, in a namespace</span>
+<span class="sd">        named for the model. A model with no attachment point is left out.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The patterns, for the root URL configuration to include.</span>
+<span class="sd">        """</span>
+        <span class="n">patterns</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">attachment_problem</span><span class="p">(</span><span class="n">model</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">patterns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">path</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix_for</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">route_for</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="si">}</span><span class="s2">/"</span><span class="p">,</span>
+                    <span class="n">include</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">get_urls_for_model</span><span class="p">(</span><span class="n">model</span><span class="p">),</span> <span class="n">model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">model_name</span><span class="p">)),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">patterns</span></div>
 
 
 <div class="viewcode-block" id="PluginRegistry.get_plugins_for_model">
