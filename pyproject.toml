@@ -346,6 +346,8 @@ skip_covered = false
 extend_exclude = [
     "tasks.py",
     "docs",
+    # Each example package declares its own dependencies in its own pyproject.toml.
+    "examples",
     "scripts",
     ".*tests",
     "tests/",
@@ -422,6 +424,7 @@ non-mirror-paths = [
     "tests/test_portal_template/",
     "tests/test_github/",
     "tests/test_browser/",
+    "tests/test_locale/",
     "tests/test_field_labels.py",
 ]
 

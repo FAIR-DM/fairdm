@@ -2,15 +2,7 @@
 
 The JSON-LD writer describes a project, dataset, sample, measurement, person or organization as schema.org, which search engines and Google Dataset Search read.
 
-The entries below give what each kind carries, the functions that write it and the class to subclass to describe a kind differently.
-
 The `jsonld` format of the [metadata format list](../guides/the-rest-api.md) calls {py:func}`~fairdm.contrib.formats.writers.jsonld.write`, and so does the head of every record page: the page's `json_ld` context entry is {py:class}`~fairdm.contrib.formats.writers.jsonld.JsonLd` output, so the script in the page and the downloaded file are the same description. The format is served as `application/ld+json` with the profile `https://schema.org/`. The `json` format, `application/json`, is registered beside it and is the API's own serializer. The writer is in `fairdm.contrib.formats.writers.jsonld`, and `CONTEXT` there is `https://schema.org/`.
-
-```python
-from fairdm.contrib.formats.writers import jsonld
-
-text = jsonld.write(sample, request)
-```
 
 ## What each kind gives
 
@@ -28,18 +20,63 @@ No kind carries an email address. A dataset names its variables only to a viewer
 
 ## Functions
 
-| Function | Returns |
-|---|---|
-| {py:func}`~fairdm.contrib.formats.writers.jsonld.write` `(record, request)` | The indented JSON text, the writer of the `jsonld` format |
-| {py:func}`~fairdm.contrib.formats.writers.jsonld.project_data` `(project, request)` | The `ResearchProject` dictionary, which the project admin's JSON export writes |
-| {py:func}`~fairdm.contrib.formats.writers.jsonld.contributor_data` `(contributor, request)` | The `Person` or `Organization` dictionary, with its context and the address of its page, and no email address |
-| {py:func}`~fairdm.contrib.formats.writers.jsonld.people_of` `(contributors)` | A `Person` or `Organization` for each contributor, as `to_public_schema_org()` gives it |
-| {py:func}`~fairdm.contrib.formats.writers.jsonld.address_of` `(record, request)` | The absolute address of a record's page |
-| {py:func}`~fairdm.contrib.formats.writers.overview_of` `(record, request)` | The overview plugin of a project, dataset, sample or measurement, set up for the request. The DataCite and JSON-LD writers read the record's page through it |
+Six functions write and gather the descriptions.
 
-## JsonLd
+### {py:func}`~fairdm.contrib.formats.writers.jsonld.write`
 
-`JsonLd(overview, page)` describes a project, dataset, sample or measurement from its overview plugin and the page context gathered so far. The page head and the format both build one, and a subclass overrides `describe`, `dataset_data` or `thing_data` to change how a kind is described.
+- **Signature**: `write(record, request)`
+- **What it does**: Is the writer of the `jsonld` format.
+- **Returns**: The indented JSON text.
+
+```{literalinclude} ../example/reference/jsonld.py
+:language: python
+:caption: reference/jsonld.py
+:start-at: def write_text
+:end-before: def kind_functions
+```
+
+### {py:func}`~fairdm.contrib.formats.writers.jsonld.project_data`
+
+- **Signature**: `project_data(project, request)`
+- **What it does**: Describes a project. The project admin's JSON export writes it.
+- **Returns**: The `ResearchProject` dictionary.
+
+### {py:func}`~fairdm.contrib.formats.writers.jsonld.contributor_data`
+
+- **Signature**: `contributor_data(contributor, request)`
+- **Returns**: The `Person` or `Organization` dictionary, with its context and the address of its page, and no email address.
+
+### {py:func}`~fairdm.contrib.formats.writers.jsonld.people_of`
+
+- **Signature**: `people_of(contributors)`
+- **Returns**: A `Person` or `Organization` for each contributor, as `to_public_schema_org()` gives it.
+
+### {py:func}`~fairdm.contrib.formats.writers.jsonld.address_of`
+
+- **Signature**: `address_of(record, request)`
+- **Returns**: The absolute address of a record's page.
+
+### {py:func}`~fairdm.contrib.formats.writers.overview_of`
+
+- **Signature**: `overview_of(record, request)`
+- **What it does**: Sets up the overview plugin for the request. The DataCite and JSON-LD writers read the record's page through it.
+- **Accepts**: A project, dataset, sample or measurement.
+- **Returns**: The record's overview plugin.
+
+One example uses the five functions that describe a record or its page.
+
+```{literalinclude} ../example/reference/jsonld.py
+:language: python
+:caption: reference/jsonld.py
+:start-at: def kind_functions
+:end-before: def describe_sample
+```
+
+## {py:class}`~fairdm.contrib.formats.writers.jsonld.JsonLd`
+
+- **Signature**: `JsonLd(overview, page)`
+- **What it does**: Describes a project, dataset, sample or measurement from its overview plugin and the page context gathered so far. The page head and the format both build one, and a subclass overrides `describe`, `dataset_data` or `thing_data` to change how a kind is described.
+- **Accepts**: The record's overview plugin and the page context.
 
 | Attribute | Holds |
 |---|---|
@@ -57,10 +94,17 @@ No kind carries an email address. A dataset names its variables only to a viewer
 | `variables_of()` | The labels of the fields of the records of the dataset the viewer may see |
 | `add_people(data, creators)` | Adds the creators and the other contributors to `data` |
 
-```python
-from fairdm.contrib.formats.writers import overview_of
-from fairdm.contrib.formats.writers.jsonld import JsonLd
+```{literalinclude} ../example/reference/jsonld.py
+:language: python
+:caption: reference/jsonld.py
+:start-at: def describe_sample
+:end-before: def subclassed_description
+```
 
-overview = overview_of(sample, request)
-JsonLd(overview, overview.get_context_data()).describe()["@type"]  # "Thing"
+A subclass changes how a kind is described by overriding `describe`.
+
+```{literalinclude} ../example/reference/jsonld.py
+:language: python
+:caption: reference/jsonld.py
+:start-at: def subclassed_description
 ```

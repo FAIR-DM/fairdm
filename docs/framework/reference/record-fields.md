@@ -1,8 +1,8 @@
 # Record fields
 
-Record fields are form fields that choose a project, dataset, sample, measurement, person or organization by searching, and that offer a person only the records they may reach. Three more fields in the same module choose a publication, tags or a ROR entry.
+A record field lets a person choose a record by searching, and offers only the records they may reach.
 
-All of them are in {py:mod}`fairdm.contrib.autocomplete.fields`, and each sends its searches to an address FairDM provides. A field offers only what the person may reach, for the reasons the [record fields guide](../guides/record-fields.md) gives.
+The record fields are in {py:mod}`fairdm.contrib.autocomplete.fields`, with three more fields that choose a publication, tags or a ROR entry. Each sends its searches to an address FairDM provides, and the [record fields guide](../guides/record-fields.md) gives the reasons a field offers only what a person may reach.
 
 ## The fields
 
@@ -17,73 +17,176 @@ Each kind of record has a single field and a multiple field, both made by {py:fu
 | `PersonChoiceField` | `PersonMultipleChoiceField` | A person | `public` | `public` |
 | `OrganizationChoiceField` | `OrganizationMultipleChoiceField` | An organization | `public` | `public` |
 
-```python
-from django import forms
-
-from fairdm.contrib.autocomplete.fields import (
-    DatasetChoiceField,
-    OrganizationMultipleChoiceField,
-    PersonChoiceField,
-    ProjectMultipleChoiceField,
-    SampleChoiceField,
-)
-from sediments.models import SedimentSample
-
-
-class CoreForm(forms.Form):
-    dataset = DatasetChoiceField(scope="edit")
-    projects = ProjectMultipleChoiceField(scope="public")
-    core = SampleChoiceField(type=SedimentSample, depends_on="dataset")
-    person = PersonChoiceField()
-    organizations = OrganizationMultipleChoiceField()
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def core_form(
+:end-before: def refused_scope(
 ```
 
 ## Arguments
 
-A record field takes the arguments of Django's `ModelChoiceField` or `ModelMultipleChoiceField`, except `queryset`, and these five. They come from {py:class}`~fairdm.contrib.autocomplete.fields.RecordFieldMixin`.
+A record field takes the arguments of Django's `ModelChoiceField` or `ModelMultipleChoiceField`, except `queryset`, and the five below. They come from {py:class}`~fairdm.contrib.autocomplete.fields.RecordFieldMixin`.
 
-| Argument | Type | Default | What it does | What it accepts |
-|---|---|---|---|---|
-| `scope` | string | The field's `default_scope` | What the person must be able to do with a record for the field to offer it. | `"public"`, `"view"` or `"edit"`. A person or organization field accepts `"public"` only. |
-| `owner` | `Person` or primary key | None | Offers the records that person is credited on, and their private ones only when they are the person using the field. | A person or a person's primary key. Never with `scope`, and never for people or organizations. |
-| `type` | model class | None | Offers and accepts that type only. | A subclass of the kind's model, for samples and measurements. |
-| `depends_on` | string | None | Offers only the records that belong to the value chosen in the named field of the same form. | `"dataset"` or `"polymorphic_ctype"`, for samples and measurements. |
-| `prefer` | string | None | Lists the records that belong to the named field's value first, in a group of their own. It narrows nothing. | The names `depends_on` accepts. |
+### `scope`
+
+- **Type**: string
+- **Default**: The field's `default_scope`.
+- **What it does**: Sets what the person must be able to do with a record for the field to offer it.
+- **Accepts**: `"public"`, `"view"` or `"edit"`. A person or organization field accepts `"public"` only.
+
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def scope_argument(
+:end-before: def owner_argument(
+```
+
+### `owner`
+
+- **Type**: `Person` or primary key
+- **Default**: None.
+- **What it does**: Offers the records that person is credited on, and their private ones only when they are the person using the field.
+- **Accepts**: A person or a person's primary key. Never with `scope`, and never for people or organizations.
+
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def owner_argument(
+:end-before: def type_argument(
+```
+
+### `type`
+
+- **Type**: model class
+- **Default**: None.
+- **What it does**: Offers and accepts that type only.
+- **Accepts**: A subclass of the kind's model, for samples and measurements.
+
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def type_argument(
+:end-before: def depends_on_argument(
+```
+
+### `depends_on`
+
+- **Type**: string
+- **Default**: None.
+- **What it does**: Offers only the records that belong to the value chosen in the named field of the same form.
+- **Accepts**: `"dataset"` or `"polymorphic_ctype"`, for samples and measurements.
+
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def depends_on_argument(
+:end-before: def prefer_argument(
+```
+
+### `prefer`
+
+- **Type**: string
+- **Default**: None.
+- **What it does**: Lists the records that belong to the named field's value first, in a group of their own. It narrows nothing.
+- **Accepts**: The names `depends_on` accepts.
+
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def prefer_argument(
+:end-before: def core_field_class(
+```
 
 A field raises `ValueError` when it is created if `scope` is not one the kind offers, if `owner` is given with `scope` or to a person or organization field, if `depends_on` or `prefer` names a field the kind's address does not allow, or if `type` is not a subclass of the kind's model or the kind is a project, dataset, person or organization.
 
-```python
-from fairdm.contrib.autocomplete.fields import SampleChoiceField
-
-SampleChoiceField(scope="owner")
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def refused_scope(
+:end-before: def scope_argument(
 ```
 
 ```pytb
 ValueError: scope must be one of public, view, edit, not 'owner'
 ```
 
-### Class attributes
-
-A subclass of a field, or a field made by `record_fields`, sets these.
-
-| Attribute | Type | Default | What it sets |
-|---|---|---|---|
-| `view_class` | view class | None | The record view that decides what is offered. |
-| `kind` | string | `""` | The kind of record, as it appears in the view's address. |
-| `scopes` | tuple | `("public", "view", "edit")` | The scopes the kind offers. |
-| `default_scope` | string | `"view"`, or the first scope when the kind has none | The scope used when none is given. |
-| `multiple` | boolean | `False` | Whether the field chooses several records. |
-| `label` | string | `""` | The label when none is given. |
-| `placeholder` | string | `""` | The text shown before anything is chosen. |
-| `count_text` | string | `""` | The plural word shown beside the number of records chosen. |
-| `search_in_list` | boolean | `True` | Whether the open list carries a search box. A field drawn where the control itself is the search sets `False`, and the box then names the chosen records instead of counting them. |
-| `given_request` | request | None | A request for a field whose form carries none, such as a filter's. |
-
-### Dependent and preferred fields
+## Dependent and preferred fields
 
 With `depends_on`, the browser searches only the records of the value chosen in the other field and clears its own choice when that value changes. On submit the field reads the other field's value from the form's own data and refuses any record outside it with `invalid_choice`. The page's address plays no part. With no value in the other field, the field is not narrowed.
 
 With `prefer`, the records of the other field's value are listed first under a heading of their own, such as "Samples in this dataset". The field accepts the same records whatever the other field holds.
+
+## Class attributes
+
+A subclass of a field, or a field made by `record_fields`, sets these.
+
+### `view_class`
+
+- **Type**: view class
+- **Default**: None.
+- **What it does**: Names the record view that decides what is offered.
+
+### `kind`
+
+- **Type**: string
+- **Default**: `""`
+- **What it does**: Names the kind of record, as it appears in the view's address.
+
+### `scopes`
+
+- **Type**: tuple
+- **Default**: `("public", "view", "edit")`
+- **What it does**: Lists the scopes the kind offers.
+
+### `default_scope`
+
+- **Type**: string
+- **Default**: `"view"`, or the first scope when the kind has none.
+- **What it does**: Sets the scope used when none is given.
+
+### `multiple`
+
+- **Type**: boolean
+- **Default**: `False`
+- **What it does**: Sets whether the field chooses several records.
+
+### `label`
+
+- **Type**: string
+- **Default**: `""`
+- **What it does**: Sets the label when none is given.
+
+### `placeholder`
+
+- **Type**: string
+- **Default**: `""`
+- **What it does**: Sets the text shown before anything is chosen.
+
+### `count_text`
+
+- **Type**: string
+- **Default**: `""`
+- **What it does**: Sets the plural word shown beside the number of records chosen.
+
+### `search_in_list`
+
+- **Type**: boolean
+- **Default**: `True`
+- **What it does**: Sets whether the open list carries a search box. A field drawn where the control itself is the search sets `False`, and the box then names the chosen records instead of counting them.
+
+### `given_request`
+
+- **Type**: request
+- **Default**: None.
+- **What it does**: Gives a request to a field whose form carries none, such as a filter's.
+
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def core_field_class(
+:end-before: def publication_form(
+```
 
 ## Scopes
 
@@ -115,99 +218,105 @@ A person and an organization are public information, so these fields offer them 
 
 A part of an identifier finds nothing. Superusers and the anonymous placeholder account are never offered, and an email address is never searched or part of a result. A person's row shows their picture or initials, their primary affiliation and their ORCID iD, and marks a person nobody has claimed. An organization's row shows its city and country and no identifier.
 
-## `PublicationChoiceField`
+## Other fields
 
-{py:class}`~fairdm.contrib.autocomplete.fields.PublicationChoiceField` chooses one publication from the portal's literature. It takes Django's `ModelChoiceField` arguments except `queryset`, and has no `scope` because a publication carries no visibility. `label` defaults to "Publication", and the address is `autocomplete:publication`.
+Three fields choose something other than a record. They share the module of the record fields.
 
-It accepts any publication that exists. A publication is found by part of its title, by part of an author's name or by its DOI typed exactly, and a DOI typed with a `doi:` prefix or as an address finds the same publication.
+### {py:class}`~fairdm.contrib.autocomplete.fields.PublicationChoiceField`
 
-```python
-from django import forms
+- **Signature**: `PublicationChoiceField(**kwargs)`
+- **Default**: `label` is "Publication", and the address is `autocomplete:publication`.
+- **What it does**: Chooses one publication from the portal's literature. A publication is found by part of its title, by part of an author's name or by its DOI typed exactly, and a DOI typed with a `doi:` prefix or as an address finds the same publication.
+- **Accepts**: Any publication that exists, and the arguments of Django's `ModelChoiceField` except `queryset`. It has no `scope` because a publication carries no visibility.
 
-from fairdm.contrib.autocomplete.fields import PublicationChoiceField
-
-
-class CoreSourceForm(forms.Form):
-    publication = PublicationChoiceField(required=False)
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def publication_form(
+:end-before: def tags_form(
 ```
 
-## `TagsField`
+### {py:class}`~fairdm.contrib.autocomplete.fields.TagsField`
 
-{py:class}`~fairdm.contrib.autocomplete.fields.TagsField` chooses tags, which are words and not records, drawn as chips with a button to remove each one. It cleans to a list of strings with the spaces around each removed, empty entries dropped and repeats kept once, in the order given. {py:class}`~fairdm.contrib.autocomplete.fields.TagsWidget` draws it.
+- **Signature**: `TagsField(*, scope="view", allow_new=False, **kwargs)`
+- **Default**: `label` is "Tags".
+- **What it does**: Chooses tags, which are words and not records, drawn as chips with a button to remove each one by {py:class}`~fairdm.contrib.autocomplete.fields.TagsWidget`. A tag is offered when it is in use on a project, dataset, sample or measurement that the record fields of the same scope would offer.
+- **Accepts**: The two arguments below, and the arguments of Django's `Field`.
+- **Returns**: A list of strings with the spaces around each removed, empty entries dropped and repeats kept once, in the order given.
 
-| Argument | Type | Default | What it does | What it accepts |
-|---|---|---|---|---|
-| `scope` | string | `"view"` | Which tags are offered. | `"view"` offers the tags in use on records the person may view. `"public"` offers only the tags in use on public records. Anything else raises `ValueError`. |
-| `allow_new` | boolean | `False` | Lets the person type a tag nobody has used. | With `True`, any tag that is not empty. With `False`, only a tag in use on the records its scope offers, and any other is refused with `invalid_choice`. |
+The `scope` argument sets which tags are offered. It accepts `"view"`, which offers the tags in use on records the person may view, and `"public"`, which offers only the tags in use on public records. Anything else raises `ValueError`.
 
-A tag is offered when it is in use on a project, dataset, sample or measurement that the record fields of the same scope would offer. `label` defaults to "Tags".
+The `allow_new` argument lets the person type a tag nobody has used. With `True` it accepts any tag that is not empty. With `False` it accepts only a tag in use on the records its scope offers, and refuses any other with `invalid_choice`.
 
-```python
-from django import forms
-
-from fairdm.contrib.autocomplete.fields import TagsField
-
-
-class CoreTagsForm(forms.Form):
-    tags = TagsField(scope="public", allow_new=True)
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def tags_form(
+:end-before: def lab_form(
 ```
 
-## `RorChoiceField`
+### {py:class}`~fairdm.contrib.autocomplete.fields.RorChoiceField`
 
-{py:class}`~fairdm.contrib.autocomplete.fields.RorChoiceField` looks an organization up in the Research Organization Registry by name and chooses one entry. Its value is the ROR ID or the ROR address, as the person chose it. It takes Django's `ChoiceField` arguments, and `label` defaults to "ROR ID".
+- **Signature**: `RorChoiceField(**kwargs)`
+- **Default**: `label` is "ROR ID".
+- **What it does**: Looks an organization up in the Research Organization Registry by name and chooses one entry. Its value is the ROR ID or the ROR address, as the person chose it. The search starts at three characters, shows nothing for an empty search and lists at most ten active organizations, so there is one page. When ROR does not answer, the address replies with status 503 and an empty list.
+- **Accepts**: Any value in the form of a ROR ID or its address, without asking ROR to check it, so a form saves while ROR does not answer. A field that is not required accepts an empty value. It takes the arguments of Django's `ChoiceField`.
+- **Raises**: `invalid_choice` for a value not in that form, with the message "Enter a ROR ID, such as https://ror.org/04z8jg394.".
 
-- It accepts any value in the form of a ROR ID or its address and never asks ROR to check it, so a form saves while ROR does not answer.
-- A value not in that form is refused with `invalid_choice` and the message "Enter a ROR ID, such as https://ror.org/04z8jg394.".
-- A field that is not required accepts an empty value.
-- The search starts at three characters, shows nothing for an empty search and lists at most ten active organizations, so there is one page.
-- When ROR does not answer, the address replies with status 503 and an empty list.
-
-```python
-from django import forms
-
-from fairdm.contrib.autocomplete.fields import RorChoiceField
-
-
-class LabForm(forms.Form):
-    ror = RorChoiceField(required=False)
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def lab_form(
+:end-before: def core_filter(
 ```
 
 ## Filters
 
 Both filters are in {py:mod}`fairdm.contrib.autocomplete.filters`. Choosing several records or tags keeps the rows that point at any of them, and a filter set must be built with the request or the filter offers and accepts nothing.
 
-| Filter | Arguments | Draws | Default scope |
-|---|---|---|---|
-| {py:class}`~fairdm.contrib.autocomplete.filters.RecordMultipleFilter` | The multiple field class, `scope`, and the arguments of django-filter's `ModelMultipleChoiceFilter` except `queryset`. | The multiple field of one kind. Its control starts as soon as it is drawn, so a list that redraws its filters in place keeps the records chosen in them. | `"public"` |
-| {py:class}`~fairdm.contrib.autocomplete.filters.TagFilter` | `scope`, and the arguments of django-filter's `Filter`. `field_name` names the tag's name, such as `"tags__name"`. | `TagsField` with no way to add a tag. | `"public"` |
+### {py:class}`~fairdm.contrib.autocomplete.filters.RecordMultipleFilter`
 
-{py:meth}`~fairdm.contrib.autocomplete.filters.RecordMultipleFilter.for_api` returns the plain `ModelMultipleChoiceFilter` the REST API uses in its place, over the records the filter offers at its scope.
+- **Signature**: `RecordMultipleFilter(field_class, *, scope="public", **kwargs)`
+- **Default**: `scope` is `"public"`.
+- **What it does**: Draws the multiple field of one kind. Its control starts as soon as it is drawn, so a list that redraws its filters in place keeps the records chosen in them.
+- **Accepts**: The multiple field class, `scope`, and the arguments of django-filter's `ModelMultipleChoiceFilter` except `queryset`.
 
-```python
-import django_filters
+### {py:meth}`~fairdm.contrib.autocomplete.filters.RecordMultipleFilter.for_api`
 
-from fairdm.contrib.autocomplete.fields import DatasetMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter, TagFilter
-from sediments.models import SedimentSample
+- **Signature**: `for_api()`
+- **What it does**: Returns the plain `ModelMultipleChoiceFilter` the REST API uses in its place, over the records the filter offers at its scope.
+- **Returns**: A `ModelMultipleChoiceFilter`.
 
+### {py:class}`~fairdm.contrib.autocomplete.filters.TagFilter`
 
-class CoreFilter(django_filters.FilterSet):
-    dataset = RecordMultipleFilter(DatasetMultipleChoiceField, field_name="dataset")
-    tags = TagFilter(field_name="tags__name")
+- **Signature**: `TagFilter(*, scope="public", **kwargs)`
+- **Default**: `scope` is `"public"`.
+- **What it does**: Draws `TagsField` with no way to add a tag.
+- **Accepts**: `scope`, and the arguments of django-filter's `Filter`. `field_name` names the tag's name, such as `"tags__name"`.
 
-    class Meta:
-        model = SedimentSample
-        fields = ["dataset", "tags"]
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def core_filter(
+:end-before: def sample_edit_address(
 ```
 
 FairDM's list filters use these: the dataset list's project filter, the sample list's dataset filter, the measurement list's dataset and sample filters, and the project list's owner, contributor and tag filters. A filter generated for a registered type's relation to a project, dataset, sample or measurement is a `RecordMultipleFilter`.
 
-{py:mod}`fairdm.contrib.contributors.filters` adds two pieces for the People and Organizations lists.
+The People and Organizations lists get two more pieces from {py:mod}`fairdm.contrib.contributors.filters`.
 
-| Name | What it is | Use |
-|---|---|---|
-| {py:class}`~fairdm.contrib.contributors.filters.OrganizationByUuidField` | An `OrganizationMultipleChoiceField` whose values are each organization's `uuid`, with `search_in_list = False`. | Give it to a `RecordMultipleFilter` whose `field_name` ends in `__uuid`, so a list's address names organizations the way their pages do. |
-| {py:func}`~fairdm.contrib.contributors.filters.country_filter` `(**kwargs)` | A `ChoiceFilter` over django-countries' list, drawn with django-mvp-forms' `CountrySelect`, a searchable list with each country's flag. | Pass `field_name` and any other `ChoiceFilter` argument. |
+### {py:class}`~fairdm.contrib.contributors.filters.OrganizationByUuidField`
+
+- **Signature**: `OrganizationByUuidField`
+- **What it does**: An `OrganizationMultipleChoiceField` whose values are each organization's `uuid`, with `search_in_list = False`.
+- **Accepts**: Give it to a `RecordMultipleFilter` whose `field_name` ends in `__uuid`, so a list's address names organizations the way their pages do.
+
+### {py:func}`~fairdm.contrib.contributors.filters.country_filter`
+
+- **Signature**: `country_filter(**kwargs)`
+- **What it does**: Returns a `ChoiceFilter` over django-countries' list, drawn with django-mvp-forms' `CountrySelect`, a searchable list with each country's flag.
+- **Accepts**: `field_name` and any other `ChoiceFilter` argument.
+- **Returns**: A `ChoiceFilter`.
 
 ## Results
 
@@ -266,10 +375,17 @@ The addresses are under the `autocomplete` namespace and the `autocomplete/` pat
 | `autocomplete:tag-public`, `autocomplete:tag-view` | `tags/<scope>/` | Tags. |
 | `autocomplete:ror` | `ror/` | ROR entries. |
 
-```pycon
->>> from django.urls import reverse
->>> reverse("autocomplete:sample-edit")
-'/autocomplete/records/sample/edit/'
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def sample_edit_address(
+:end-before: def scoped_urlpatterns(
+```
+
+The address of the samples a person may edit resolves to this path.
+
+```text
+/autocomplete/records/sample/edit/
 ```
 
 ## Limits
@@ -318,17 +434,20 @@ A field needs none of these to work. They matter to a portal that builds a field
 | `TagAutocompleteView` | Tags in use on records the requester may see. |
 | `RorAutocompleteView` | The ROR registry. |
 
-{py:func}`~fairdm.contrib.autocomplete.views.scoped_view` `(view_class, scope)` returns the subclass of a record view that serves one scope, and `for_scope(scope)` on a view built on `ScopedAutocompleteMixin` does the same. On every other view `for_scope` returns the view itself, which serves every scope alike. Each scope is its own class because django-tomselect rebuilds a view without the arguments given to `as_view()` when it validates a value, as [ADR 0038](../../adr/0038-each-autocomplete-scope-is-its-own-view.md) records.
+### {py:func}`~fairdm.contrib.autocomplete.views.scoped_view`
 
-```python
-from django.urls import path
+- **Signature**: `scoped_view(view_class, scope)`
+- **What it does**: Returns the subclass of a record view that serves one scope. `for_scope(scope)` on a view built on `ScopedAutocompleteMixin` does the same, and on every other view it returns the view itself, which serves every scope alike. Each scope is its own class because django-tomselect rebuilds a view without the arguments given to `as_view()` when it validates a value, as [ADR 0038](../../adr/0038-each-autocomplete-scope-is-its-own-view.md) records.
+- **Accepts**: A record view class and one of its scopes.
+- **Returns**: A subclass of the view.
 
-from fairdm.contrib.autocomplete.views import SampleAutocompleteView, scoped_view
-
-urlpatterns = [
-    path("samples/edit/", scoped_view(SampleAutocompleteView, "edit").as_view()),
-]
+```{literalinclude} ../example/reference/record_fields.py
+:language: python
+:caption: reference/record_fields.py
+:start-at: def scoped_urlpatterns(
 ```
+
+These names in `fairdm.contrib.autocomplete.fields` stand behind the fields.
 
 | Name in `fairdm.contrib.autocomplete.fields` | Is |
 |---|---|

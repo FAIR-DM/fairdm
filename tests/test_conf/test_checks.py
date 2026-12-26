@@ -14,6 +14,8 @@ from django.core.management import call_command
 from django.core.management.base import SystemCheckError
 from django.test import override_settings
 
+import fairdm.conf.addons as addons
+from fairdm.conf.checks import check_addons_stay_within_contract
 from tests.keys import BACKUP_PUBLIC_KEY
 
 
@@ -813,6 +815,28 @@ class TestDevAccountsAbsent:
         assert [email for email in emails if email not in errors[0].msg] == []
 
     @override_settings(DJANGO_ENV="production")
+    def test_every_account_the_demo_seed_creates_with_the_password_is_named(self, db):
+        from fairdm.conf.checks import check_dev_accounts_absent
+        from fairdm.management.commands.create_dev_accounts import SEED_ACCOUNTS
+
+        for account in SEED_ACCOUNTS:
+            get_user_model().objects.create_user(email=account[0], password="x")
+
+        errors = check_dev_accounts_absent(app_configs=None)
+
+        assert len(errors) == 1
+        assert "regular.user2@example.com" in errors[0].msg
+
+    def test_a_development_portal_holding_the_seed_accounts_reports_nothing(self, db):
+        from fairdm.conf.checks import check_dev_accounts_absent
+
+        get_user_model().objects.create_user(
+            email="regular.user2@example.com", password="x"
+        )
+
+        assert check_dev_accounts_absent(app_configs=None) == []
+
+    @override_settings(DJANGO_ENV="production")
     def test_a_missing_user_table_returns_nothing(self, db):
         from django.db import connection
 
@@ -1484,3 +1508,25 @@ class TestS3BucketCheck:
             apps.get_app_config("fairdm").ready()
 
         assert "fairdm.E702" in str(exc_info.value)
+
+
+REFERENCE = "fairdm_example_schema"
+
+
+class TestAddonContractCheck:
+    def test_the_reference_package_passes_the_check(self, monkeypatch):
+        monkeypatch.setattr(addons, "loaded_addons", [REFERENCE])
+
+        assert check_addons_stay_within_contract(None) == []
+
+    def test_an_addon_outside_the_contract_is_reported_with_the_module_and_name(
+        self, monkeypatch
+    ):
+        name = "tests.test_conf.breaching_addon"
+        monkeypatch.setattr(addons, "loaded_addons", [name])
+
+        found = check_addons_stay_within_contract(None)
+
+        assert [(w.id, w.obj) for w in found] == [("fairdm.W900", name)]
+        assert "NON_PRODUCTION_ENVIRONMENTS" in found[0].msg
+        assert "fairdm.conf.environment" in found[0].msg

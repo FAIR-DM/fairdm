@@ -7,9 +7,12 @@ from django.views.generic import TemplateView
 from demo.factories import RockSampleFactory
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contrib.contributors.models import Contributor
 from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.core.dataset.models import Dataset
+from fairdm.core.measurement.models import Measurement
+from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,
@@ -18,6 +21,9 @@ from fairdm.factories import (
     UserFactory,
 )
 from fairdm.utils.choices import Visibility
+from tests.registry_models.models import Station
+
+registry = plugins.registry
 
 
 class TestBasicRegistration:
@@ -183,3 +189,48 @@ class TestAnAddonCanExtendARecordItDoesNotOwn:
         # Re-mount so the new registration is routed, as it would be at startup.
         patterns = plugins.registry.get_urls_for_model(Sample)
         assert "addon-page" in [p.name for p in patterns]
+
+
+@pytest.mark.django_db
+class TestServing:
+    def test_a_model_no_url_configuration_mounts_is_served(self, client):
+        station = Station.objects.create(name="Alpha")
+
+        response = client.get(f"/stations/{station.uuid}/station-readings/")
+
+        assert response.status_code == 200
+        assert response.context["base_object"] == station
+
+    def test_its_address_reverses_from_the_record(self):
+        station = Station.objects.create(name="Alpha")
+
+        assert plugins.reverse(station, "station-readings") == (
+            f"/stations/{station.uuid}/station-readings/"
+        )
+
+    def test_a_mounted_page_keeps_its_own_rule(self, client):
+        station = Station.objects.create(name="Alpha")
+
+        response = client.get(f"/stations/{station.uuid}/station-staff-only/")
+
+        assert response.status_code in (302, 403, 404)
+
+    def test_a_record_that_does_not_exist_answers_404(self, client):
+        response = client.get(
+            "/stations/00000000-0000-0000-0000-000000000000/station-readings/"
+        )
+
+        assert response.status_code == 404
+
+    @pytest.mark.parametrize(
+        ("model", "prefix"),
+        [
+            (Project, "projects"),
+            (Dataset, "datasets"),
+            (Sample, "samples"),
+            (Measurement, "measurements"),
+            (Contributor, "contributor"),
+        ],
+    )
+    def test_the_core_record_types_keep_their_addresses(self, model, prefix):
+        assert registry.prefix_for(model) == prefix

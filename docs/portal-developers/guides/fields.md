@@ -16,30 +16,27 @@ A depth of 1.2 means nothing without its unit. A quantity field stores the numbe
 :dedent: 4
 ```
 
-The value is stored in metres. A value given in another unit is converted when it is saved, and a plain number is taken to be in metres. The form shows a number box with a unit list beside it. Pass `unit_choices`, such as `["centimeter", "foot"]`, to offer more units there:
+The value is stored in metres. A value given in another unit is converted when it is saved, and a plain number is taken to be in metres. The form shows a number box with a unit list beside it. Pass `unit_choices`, such as `["centimeter", "foot"]`, to offer more units there. A depth given as 120 centimetres reads back as 1.2 metres:
 
-```python
-from quantityfield.units import ureg
-
-sample.depth = 120 * ureg.centimeter
-sample.save()
-sample.refresh_from_db()
-sample.depth  # 1.2 meter
+```{literalinclude} ../example/guides/fields.py
+:language: python
+:start-at: from quantityfield.units import ureg
+:end-before: from sediments.models import SedimentSample
 ```
 
 Validators such as `MinValueValidator(0)` compare the number in the base units. The API returns `{"value": 1.2, "unit": "meter"}`. The grain size measurement uses a decimal quantity field, and FairDM has [five quantity fields](../reference/model-fields.md#quantity-fields) in all, for floats, decimals and integers.
 
 ## Dates known in part
 
-Field records often hold "1987" or "June 1987" and nothing more. A `PartialDateField` stores a date at the precision it was given:
+Field records often hold "1987" or "June 1987" and nothing more. A `PartialDateField` stores a date at the precision it was given, whether a year, a year and month, or a full date:
 
-```python
-sample.collected_on = "1987"        # a year
-sample.collected_on = "1987-06"     # a year and month
-sample.collected_on = "1987-06-14"  # a full date
+```{literalinclude} ../example/guides/fields.py
+:language: python
+:start-at: from sediments.models import SedimentSample
+:end-before: from sediments.models import SEDIMENT_TEXTURE
 ```
 
-Nothing is stored that was not entered, so a year never turns into the first of January. The value reads back as a `PartialDate` with its `year`, `month`, `day` and `precision`, and filters take the same strings, as in `SedimentSample.objects.filter(collected_on__gte="1990")`. A `datetime.date` is refused, so give a string or a `PartialDate`.
+Nothing is stored that was not entered, so a year never turns into the first of January. The value reads back as a `PartialDate` with its `year`, `month`, `day` and `precision`, and filters take the same strings, as `samples_collected_since_1990()` does. A `datetime.date` is refused, so give a string or a `PartialDate`.
 
 ## Terms from a vocabulary
 
@@ -72,6 +69,7 @@ The terms themselves live in the database. Keep a copy of the vocabulary with th
 :language: python
 :caption: config/settings.py
 :start-at: CONTROLLED_VOCABULARIES
+:end-before: PORTAL_DESCRIPTION
 ```
 
 The file is SKOS in Turtle, RDF/XML or JSON-LD. Each term has an address under the scheme's and a label:
@@ -95,19 +93,12 @@ The migration records the vocabulary's address and nothing about where it is rea
 
 ### Reading a term
 
-The form shows a search box that offers the terms by name, and `full_clean()` refuses a term from any other vocabulary. In code, set a term by its address, and read its address or its label back:
+The form shows a search box that offers the terms by name, and `full_clean()` refuses a term from any other vocabulary. In code, set a term by its address, read its address or its label back, and filter by its address:
 
-```python
-from sediments.models import SEDIMENT_TEXTURE, SedimentSample
-
-sample = SedimentSample.objects.first()
-sample.texture_id = f"{SEDIMENT_TEXTURE}/clay"
-sample.save()
-
-sample.get_texture_uri()    # "https://vocab.example.org/sediment-texture/clay"
-sample.get_texture_label()  # "Clay"
-
-SedimentSample.objects.filter(texture=f"{SEDIMENT_TEXTURE}/clay")
+```{literalinclude} ../example/guides/fields.py
+:language: python
+:start-at: from sediments.models import SEDIMENT_TEXTURE
+:end-before: from django.contrib.gis.geos import Point
 ```
 
 To offer only some of the terms, pass `collection` with the address of one of the vocabulary's collections, or `branch` with the address of a term to offer it and every term below it. A field that holds several terms is a [`MultiConceptField`](../reference/model-fields.md#multiconceptfield).
@@ -122,13 +113,10 @@ Use a vocabulary your community already publishes where one exists. If you write
 
 Every sample and measurement already has a location, so there is no field to add. `location` is a point in WGS 84, `location_elevation` is in metres above mean sea level, and `location_uncertainty` is the radius in metres within which the true place lies. Set them in code with the longitude first:
 
-```python
-from django.contrib.gis.geos import Point
-
-sample.location = Point(8.4115, 49.0094, srid=4326)
-sample.location_elevation = 112
-sample.location_uncertainty = 5
-sample.save()
+```{literalinclude} ../example/guides/fields.py
+:language: python
+:start-at: from django.contrib.gis.geos import Point
+:end-before: from sediments.models import GrainSizeMeasurement
 ```
 
 All three are optional, but the database refuses an elevation or an uncertainty without a point, and a negative uncertainty. `BaseSampleConfiguration.fields` includes `location`, so the sediment sample's form already shows a location input with a latitude, a longitude, an elevation and an uncertainty. The input is FairDM's [location input](../../framework/reference/location.md), which reads signed decimal degrees and refuses anything else with a message.
@@ -139,10 +127,10 @@ Each record keeps its own copy of where it is. Two samples taken at the same coo
 
 Most measurements are made where their sample was taken. A measurement with no location of its own takes its sample's on its page, in the lookups and in a dataset's coverage. To let a measurement type record its own, such as a reading taken in the field some way from the core, add `location` to its configuration's `fields`:
 
-```python
-from fairdm.core.measurement.config import BaseMeasurementConfiguration
-
-fields = [*BaseMeasurementConfiguration.fields, "location", "method", "value"]
+```{literalinclude} ../example/guides/fields.py
+:language: python
+:start-at: from sediments.models import GrainSizeMeasurement
+:end-at: fields = [*BaseMeasurementConfiguration.fields, "location"
 ```
 
 :::{admonition} A sample's location stays private
@@ -155,15 +143,9 @@ A measurement takes its sample's location only for a viewer who may open the sam
 
 Samples and measurements can be found inside a box, within a distance or nearest a point. Distances are measured on the ground, and each lookup uses a spatial index:
 
-```python
-from django.contrib.gis.geos import Point
-from django.contrib.gis.measure import D
-from sediments.models import GrainSizeMeasurement, SedimentSample
-
-site = Point(8.4037, 49.0069, srid=4326)
-SedimentSample.objects.within_distance(site, D(km=5))
-SedimentSample.objects.inside((8.0, 47.0, 9.0, 48.0))  # west, south, east, north
-GrainSizeMeasurement.objects.nearest(site, user=request.user)
+```{literalinclude} ../example/guides/fields.py
+:language: python
+:lines: 77-
 ```
 
 A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. To search a box that [crosses the 180th meridian](../../framework/guides/locations.md#finding-records-by-place), give `inside` a `west` greater than its `east`.

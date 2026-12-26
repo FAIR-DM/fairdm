@@ -21,7 +21,7 @@ The portal's apps are [installed ahead of FairDM's own](../../adr/0004-portal-ap
 
 ## Changing a setting
 
-Assign a setting after the call. The sediment portal declares its vocabulary, describes itself, sets its theme and logs its own app:
+Assign a setting after the call. The sediment portal declares its vocabulary, describes itself, sets its theme, logs its own app and raises one of the API's limits:
 
 ```{literalinclude} ../example/config/settings.py
 :language: python

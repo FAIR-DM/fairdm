@@ -25,35 +25,116 @@ The header carries the record's badges, its name, the people behind it, a line o
 
 The side column draws, in order: the readiness checklist, how to cite the record, one fact sheet (details, identifiers, funding and how a machine reaches it), the key dates where a record shows them there, the people credited, then what is particular to the record.
 
-Each part of the record is edited from the panel that shows it, through the `edit` links on [Record editing pages](record-editing-pages.md#the-edit-links), and a control is drawn only for someone who may use its page.
+Each part of the record is edited from the panel that shows it, through the `edit` links on [Record editing pages](record-editing-pages.md#edit-links), and a control is drawn only for someone who may use its page.
 
 ## Blocks of `overview/page.html`
 
-The blocks are listed in page order. An indented block sits inside the block above it.
+The blocks are listed in page order.
 
-| Block | Holds |
-|---|---|
-| `overview.notices` | Alerts above the header, so they are read first. |
-| `overview.image` | Header: the record's icon, drawn when the record has no image. A record with an image shows the image instead and draws no `overview.image`. |
-| `overview.badges` | Header: the type, status and access badges. |
-| `overview.name` | Header: the name inside the heading. Defaults to `record_title`, else `record.name`. |
-| `overview.byline` | Header: the people behind the record, from `header_people`, each linked to their page. The first four are named and the rest counted. |
-| `overview.facts` | Header: a line of key facts, each an `<li>` with a label and a value. Empty on the shared page. |
-| `overview.keywords` | Header: the record's keywords, with their Edit, or Add keywords when there are none and the viewer may add them. |
-| `overview.actions` | Header: the buttons. Metadata and Share, then `overview.manage`. The Metadata button and the viewer it opens are [`c-overview.formats`](components.md#c-overviewformats), fed by `record_formats`; a record with no API address has neither. The Share menu is given the record's [permalink](permalinks.md) from the `permalink` tag, so a block that replaces this one without `{{ block.super }}` has to call the tag itself. |
-| `overview.manage` | Inside the actions: the header's Edit, which opens the record's details. |
-| `overview.figures` | The foot of the header: the headline figures, drawn with [`c-overview.figure`](components.md#c-overviewfigure). Empty on the shared page. |
-| `overview.main` | The wide column. Empty on the shared page. |
-| `overview.side` | The side column, which holds the blocks below. |
-| `overview.readiness` | [`c-overview.readiness`](components.md#c-overviewreadiness), drawn when `readiness` is set. |
-| `overview.cite` | Empty on the shared page, since the citation is in the Metadata viewer. A template that fills it draws what it writes. |
-| `overview.details` | [`c-overview.sheet`](components.md#c-overviewsheet), fed by `details`, `edit`, `record_kind`, `identifiers`, `record.uuid`, `record.local_id`, the record's [permalink](permalinks.md) from the `permalink` tag, `funding` and `can_manage`. A block that replaces it without `{{ block.super }}` loses the Permalink row unless it calls the tag. |
-| `overview.details_extra` | Inside the fact sheet: rows a record adds to the details, each written as `<div><dt>…</dt><dd>…</dd></div>`. |
-| `overview.timeline` | Key dates, where a record shows them in the side column. Empty on the shared page. |
-| `overview.people` | [`c-overview.people`](components.md#c-overviewpeople), fed by `people` and `people_url`, with Manage for the team. |
-| `overview.record_facts` | Panels particular to the record. Empty on the shared page. |
-| `overview.chart_library` | The ECharts script, loaded only when `has_charts` is true. Replace it to serve ECharts yourself. |
-| `overview.map_library` | MapLibre's script and stylesheet, loaded only when `has_map` is true. Replace it to serve MapLibre yourself. |
+### `overview.notices`
+
+- **Signature**: `{% block overview.notices %}`
+- **What it does**: Alerts above the header, so they are read first.
+
+### `overview.image`
+
+- **Signature**: `{% block overview.image %}`
+- **What it does**: Header: the record's icon, drawn when the record has no image. A record with an image shows the image instead and draws no `overview.image`.
+
+### `overview.badges`
+
+- **Signature**: `{% block overview.badges %}`
+- **What it does**: Header: the type, status and access badges.
+
+### `overview.name`
+
+- **Signature**: `{% block overview.name %}`
+- **What it does**: Header: the name inside the heading. Defaults to `record_title`, else `record.name`.
+
+### `overview.byline`
+
+- **Signature**: `{% block overview.byline %}`
+- **What it does**: Header: the people behind the record, from `header_people`, each linked to their page. The first four are named and the rest counted.
+
+### `overview.facts`
+
+- **Signature**: `{% block overview.facts %}`
+- **What it does**: Header: a line of key facts, each an `<li>` with a label and a value. Empty on the shared page.
+
+### `overview.keywords`
+
+- **Signature**: `{% block overview.keywords %}`
+- **What it does**: Header: the record's keywords, with their Edit, or Add keywords when there are none and the viewer may add them.
+
+### `overview.actions`
+
+- **Signature**: `{% block overview.actions %}`
+- **What it does**: Header: the buttons. Metadata and Share, then `overview.manage`. The Metadata button and the viewer it opens are [`c-overview.formats`](components.md#c-overviewformats), fed by `record_formats`. A record with no API address has neither. The Share menu is given the record's [permalink](permalinks.md) from the `permalink` tag, so a block that replaces this one without `{{ block.super }}` has to call the tag itself.
+
+### `overview.manage`
+
+- **Signature**: `{% block overview.manage %}`
+- **What it does**: Inside the actions: the header's Edit, which opens the record's details.
+
+### `overview.figures`
+
+- **Signature**: `{% block overview.figures %}`
+- **What it does**: The foot of the header: the headline figures, drawn with [`c-overview.figure`](components.md#c-overviewfigure). Empty on the shared page.
+
+### `overview.main`
+
+- **Signature**: `{% block overview.main %}`
+- **What it does**: The wide column. Empty on the shared page.
+
+### `overview.side`
+
+- **Signature**: `{% block overview.side %}`
+- **What it does**: The side column, which holds the blocks below.
+
+### `overview.readiness`
+
+- **Signature**: `{% block overview.readiness %}`
+- **What it does**: [`c-overview.readiness`](components.md#c-overviewreadiness), drawn when `readiness` is set.
+
+### `overview.cite`
+
+- **Signature**: `{% block overview.cite %}`
+- **What it does**: Empty on the shared page, since the citation is in the Metadata viewer. A template that fills it draws what it writes.
+
+### `overview.details`
+
+- **Signature**: `{% block overview.details %}`
+- **What it does**: [`c-overview.sheet`](components.md#c-overviewsheet), fed by `details`, `edit`, `record_kind`, `identifiers`, `record.uuid`, `record.local_id`, the record's [permalink](permalinks.md) from the `permalink` tag, `funding` and `can_manage`. A block that replaces it without `{{ block.super }}` loses the Permalink row unless it calls the tag.
+
+### `overview.details_extra`
+
+- **Signature**: `{% block overview.details_extra %}`
+- **What it does**: Inside the fact sheet: rows a record adds to the details, each written as `<div><dt>…</dt><dd>…</dd></div>`.
+
+### `overview.timeline`
+
+- **Signature**: `{% block overview.timeline %}`
+- **What it does**: Key dates, where a record shows them in the side column. Empty on the shared page.
+
+### `overview.people`
+
+- **Signature**: `{% block overview.people %}`
+- **What it does**: [`c-overview.people`](components.md#c-overviewpeople), fed by `people` and `people_url`, with Manage for the team.
+
+### `overview.record_facts`
+
+- **Signature**: `{% block overview.record_facts %}`
+- **What it does**: Panels particular to the record. Empty on the shared page.
+
+### `overview.chart_library`
+
+- **Signature**: `{% block overview.chart_library %}`
+- **What it does**: The ECharts script, loaded only when `has_charts` is true. Replace it to serve ECharts yourself.
+
+### `overview.map_library`
+
+- **Signature**: `{% block overview.map_library %}`
+- **What it does**: MapLibre's script and stylesheet, loaded only when `has_map` is true. Replace it to serve MapLibre yourself.
 
 The template also fills the shell's `head`, `page.title`, `page.content` and `extra_js` blocks, with `overview.notices` to `overview.figures` inside `page.title` and the columns inside `page.content`: `head` carries the schema.org description from `json_ld`, and `extra_js` loads `js/overview.js`, which runs the description tabs, folds long text, copies identifiers and the citation, opens the image at full size, filters a list by type and draws the maps (see [Maps and filters](components.md#maps-and-filters-in-jsoverviewjs)).
 

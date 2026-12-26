@@ -2,14 +2,6 @@
 
 {py:class}`~fairdm.contrib.contributors.models.Person` is an individual contributor who can also sign in. It is the portal's user model, so one row serves as a credit, a profile and an account.
 
-```python
-from fairdm.contrib.contributors.models import Person
-
-borrower = Person.objects.get(name="Ada Lovelace")
-borrower.account_state  # AccountState.CLAIMED
-borrower.loans.count()  # her requests in the loans addon
-```
-
 A person is credited on records through {py:class}`~fairdm.contrib.contributors.models.Contribution` and can borrow a sample as the `borrower` of a `Loan`. `Person` extends [Contributor](contributor.md) and Django's `AbstractUser`, so every member of both applies. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches how the states and rights fit together.
 
 ## Fields
@@ -24,11 +16,11 @@ A person is credited on records through {py:class}`~fairdm.contrib.contributors.
 
 From `AbstractUser` a person keeps `password`, `last_login`, `is_superuser`, `first_name`, `last_name`, `is_staff`, `is_active`, `date_joined`, `groups` and `user_permissions`, unchanged. A database constraint, `unique_person_email_ci`, makes the email unique without regard to case among the people who have one. Its message is "A person with this email address already exists."
 
-```python
-from fairdm.contrib.contributors.models import Person
-
-Person.USERNAME_FIELD  # "email"
-Person.username  # None
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def sign_in_field(
+:end-before: def ghost_account(
 ```
 
 ## Account state
@@ -42,50 +34,71 @@ A person is in one of four states. `account_state` derives it and never stores i
 | Claimed | `CLAIMED`, `"claimed"` | Active and claimed |
 | Inactive | `INACTIVE`, `"inactive"` | Not active, whatever else is true. It takes precedence |
 
-The members that answer questions about the account are these.
+The members below answer questions about the account.
 
-| Member | Returns | What it does |
-|---|---|---|
-| `account_state` | Property, `AccountState` | The state in the table above |
-| `can_sign_in()` | `bool` | True when the account is active and the person has claimed it or has signed in. An account made by `createsuperuser` is in use without being marked claimed, and this method counts it |
-| `holds_an_account()` | `bool` | True for a superuser, a staff member, a claimed person, one who has signed in, one with a usable password and one with a connected sign-in such as ORCID. Deactivating does not change the answer |
-| `can_reset_password()` | `bool` | True when `can_sign_in()` is true or the person has a usable password set. A profile nobody has claimed gets no reset, because a reset would give it a password without a claim |
+### {py:attr}`~fairdm.contrib.contributors.models.Person.account_state`
 
-```python
-from fairdm.contrib.contributors.models import Person
+- **Signature**: `account_state`, a property.
+- **What it does**: Derives the state in the table above.
+- **Returns**: An `AccountState`.
 
-ghost = Person.objects.create_unclaimed("Ada", "Lovelace")
-ghost.account_state  # AccountState.GHOST
-ghost.can_sign_in()  # False
-ghost.can_reset_password()  # False
+### `can_sign_in()`
+
+- **Signature**: `can_sign_in()`
+- **What it does**: Answers whether the person can sign in. An account made by `createsuperuser` is in use without being marked claimed, and this method counts it.
+- **Returns**: `True` when the account is active and the person has claimed it or has signed in.
+
+### {py:meth}`~fairdm.contrib.contributors.models.Person.holds_an_account`
+
+- **Signature**: `holds_an_account()`
+- **What it does**: Answers whether the person has an account of any kind. Deactivating does not change the answer.
+- **Returns**: `True` for a superuser, a staff member, a claimed person, one who has signed in, one with a usable password and one with a connected sign-in such as ORCID.
+
+### `can_reset_password()`
+
+- **Signature**: `can_reset_password()`
+- **What it does**: Answers whether a password reset may be sent. A profile nobody has claimed gets no reset, because a reset would give it a password without a claim.
+- **Returns**: `True` when `can_sign_in()` is true or the person has a usable password set.
+
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def ghost_account(
+:end-before: def who_may_edit(
 ```
-
-The generated entries are {py:attr}`~fairdm.contrib.contributors.models.Person.account_state` and {py:meth}`~fairdm.contrib.contributors.models.Person.holds_an_account`.
 
 ## Who may edit a profile
 
-{py:meth}`~fairdm.contrib.contributors.models.Person.is_editable_by` takes a user or an `AnonymousUser` and answers whether that user may open and save the profile editing page. The answer is true for the person's own active account. It is also true for an active community manager, but only while nobody can sign in to the profile, as `can_sign_in()` says. A superuser, an administrator or the holder of any other portal role gets no right from that alone.
+One method decides who may open and save the profile editing page.
 
-```python
-from django.contrib.auth.models import AnonymousUser
+### {py:meth}`~fairdm.contrib.contributors.models.Person.is_editable_by`
 
-from fairdm.contrib.contributors.models import Person
+- **Signature**: `is_editable_by(user)`
+- **What it does**: Answers whether `user` may open and save the profile editing page. The answer is true for the person's own active account. It is also true for an active community manager, but only while nobody can sign in to the profile, as `can_sign_in()` says. A superuser, an administrator or the holder of any other portal role gets no right from that alone.
+- **Accepts**: A user or an `AnonymousUser`.
+- **Returns**: A `bool`.
 
-ghost = Person.objects.create_unclaimed("Ada", "Lovelace")
-ghost.is_editable_by(AnonymousUser())  # False
-ghost.is_editable_by(community_manager)  # True
-ada = Person.objects.get(name="Ada Lovelace")
-ada.is_editable_by(community_manager)  # False, because she can sign in
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def who_may_edit(
+:end-before: def claimed_without_email(
 ```
 
 ## Saving and validation
 
-| Member | What it does |
-|---|---|
-| `save()` | Fills a blank `name` from `first_name` and `last_name`, then saves |
-| `clean()` | Turns `""` in `email` into `None`. Lowercases the email. Refuses a claimed person with no email, an invalid email, a link `URLValidator` refuses and an ORCID identifier that does not match `0000-0000-0000-0000` |
+The two methods below keep a person's data consistent.
 
-The errors are keyed by field. `clean()` raises these messages.
+### `save()`
+
+- **Signature**: `save(*args, **kwargs)`
+- **What it does**: Fills a blank `name` from `first_name` and `last_name`, then saves.
+
+### `clean()`
+
+- **Signature**: `clean()`
+- **What it does**: Turns `""` in `email` into `None` and lowercases the email. It refuses a claimed person with no email, an invalid email, a link `URLValidator` refuses and an ORCID identifier that does not match `0000-0000-0000-0000`.
+- **Raises**: A `ValidationError` keyed by field, with the messages below.
 
 | Field | Message |
 |---|---|
@@ -94,107 +107,235 @@ The errors are keyed by field. `clean()` raises these messages.
 | `links` | Invalid URL: *the link* |
 | `identifiers` | Invalid ORCID format: *the value*. Expected format: 0000-0000-0000-0000 |
 
-```python
-from django.core.exceptions import ValidationError
-
-from fairdm.contrib.contributors.models import Person
-
-ada = Person.objects.get(name="Ada Lovelace")
-ada.email = None
-try:
-    ada.clean()
-except ValidationError as error:
-    error.message_dict  # {"email": ["Claimed users cannot remove their email address."]}
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def claimed_without_email(
+:end-before: def name_forms(
 ```
 
 ## Names
 
-| Member | Takes | Returns | What it does |
-|---|---|---|---|
-| `__str__()` | | `str` | The `name` |
-| `given` | | Property | `first_name` |
-| `family` | | Property | `last_name` |
-| `get_full_name_display(name_format="given_family")` | `name_format`, one of `given_family`, `family_given`, `family_initial` or `initials_family` | `str` | The name written in that form. Any other value is treated as `given_family`. With no first and last name it returns `name` |
-| `get_initials()` | | `str` | The first letters of `first_name` and `last_name`, and of `name` when both are empty |
+Four members give a person's name in the forms a page needs.
 
-```python
-from fairdm.contrib.contributors.models import Person
+### `__str__()`
 
-ada = Person(name="Ada L.", first_name="Ada", last_name="Lovelace")
-ada.get_full_name_display("family_given")  # "Lovelace, Ada"
-ada.get_full_name_display("family_initial")  # "Lovelace, A."
-ada.get_full_name_display("initials_family")  # "A. Lovelace"
+- **Signature**: `__str__()`
+- **Returns**: The `name`.
+
+### `given`
+
+- **Signature**: `given`, a property.
+- **Returns**: `first_name`.
+
+### `family`
+
+- **Signature**: `family`, a property.
+- **Returns**: `last_name`.
+
+### `get_full_name_display()`
+
+- **Signature**: `get_full_name_display(name_format="given_family")`
+- **Default**: `name_format` is `"given_family"`.
+- **What it does**: Writes the name in that form. Any other value is treated as `given_family`. With no first and last name it returns `name`.
+- **Accepts**: `name_format`, one of `given_family`, `family_given`, `family_initial` or `initials_family`.
+- **Returns**: A `str`.
+
+### `get_initials()`
+
+- **Signature**: `get_initials()`
+- **What it does**: Takes the first letters of `first_name` and `last_name`, and of `name` when both are empty.
+- **Returns**: A `str`.
+
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def name_forms(
+:end-before: def affiliations(
 ```
 
 ## Affiliations
 
 The members read the person's `affiliations`, so a queryset that prefetches `affiliations__organization` costs no query per person. Only an affiliation of type member or above counts as verified, and only one without an end date counts as current.
 
-| Member | Returns | What it does |
-|---|---|---|
-| `primary_affiliation()` | {py:class}`~fairdm.contrib.contributors.models.Affiliation` or `None` | The primary affiliation when it is verified and current |
-| `primary_organization` | Property, `Organization` or `None` | The organisation of that affiliation |
-| `current_affiliations()` | Queryset | The verified affiliations with no end date, with the organisation loaded |
-| `get_affiliation_history()` | `dict` | `current`, the primary affiliation first and the rest by organisation name, and `past`, the most recently ended first |
-| `get_location_display()` | `str` or `None` | The city and country of the primary organisation, an empty string when it has neither, and `None` when there is no primary affiliation |
-| `as_geojson()` | `str` or `None` | A GeoJSON feature at the primary organisation's location, or `None` when it has none |
+### `primary_affiliation()`
 
-```python
-from fairdm.contrib.contributors.models import Person
+- **Signature**: `primary_affiliation()`
+- **What it does**: Finds the primary affiliation when it is verified and current.
+- **Returns**: An {py:class}`~fairdm.contrib.contributors.models.Affiliation` or `None`.
 
-ada = Person.objects.prefetch_related("affiliations__organization").get(
-    name="Ada Lovelace"
-)
-ada.primary_organization  # <Organization: GFZ Helmholtz Centre>
-ada.get_location_display()  # "Potsdam, Germany"
+### `primary_organization`
+
+- **Signature**: `primary_organization`, a property.
+- **What it does**: Gives the organisation of the primary affiliation.
+- **Returns**: An `Organization` or `None`.
+
+### `current_affiliations()`
+
+- **Signature**: `current_affiliations()`
+- **What it does**: Lists the verified affiliations with no end date, with the organisation loaded.
+- **Returns**: A queryset.
+
+### `get_affiliation_history()`
+
+- **Signature**: `get_affiliation_history()`
+- **What it does**: Splits the affiliations into `current`, the primary affiliation first and the rest by organisation name, and `past`, the most recently ended first.
+- **Returns**: A `dict`.
+
+### `get_location_display()`
+
+- **Signature**: `get_location_display()`
+- **What it does**: Writes the city and country of the primary organisation. It gives an empty string when the organisation has neither, and `None` when there is no primary affiliation.
+- **Returns**: A `str` or `None`.
+
+### `as_geojson()`
+
+- **Signature**: `as_geojson()`
+- **What it does**: Builds a GeoJSON feature at the primary organisation's location.
+- **Returns**: A `str`, or `None` when it has no location.
+
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def affiliations(
+:end-before: def profile_completeness(
 ```
 
 ## Profile
 
-| Member | Returns | What it does |
-|---|---|---|
-| `orcid()` | `ContributorIdentifier` or `None` | The ORCID identifier |
-| `orcid_is_authenticated` | Property, `bool` | Whether the person has signed in with ORCID. It reads `socialaccount_set.all()` |
-| `icon()` | `str` | `"orcid"` when it is authenticated, else `"orcid_unauthenticated"` |
-| `get_provider(provider)` | Social account or `None` | The person's social account for an allauth provider id such as `"orcid"` |
-| `portal_roles` | Property, `list` of `str` | The labels of the portal roles the person holds, in declaration order. An inactive person holds none |
-| `member_since` | Property | `date_joined` for a claimed person, else `None` |
-| `get_profile_completeness()` | `dict` | A flag for each of `image`, `orcid`, `profile`, `primary_affiliation` and `links` |
-| `from_orcid(orcid_id)` | `Person` | A class method. Creates or updates a person from ORCID data. A new identifier queues its own sync |
+The members below read what a profile page shows. The ORCID lookup is in [ORCID and ROR lookups](orcid-and-ror-lookups.md).
 
-```python
-from fairdm.contrib.contributors.models import Person
+### `orcid()`
 
-ada = Person.objects.get(name="Ada Lovelace")
-ada.get_profile_completeness()
-# {"image": False, "orcid": False, "profile": True,
-#  "primary_affiliation": True, "links": False}
+- **Signature**: `orcid()`
+- **What it does**: Finds the ORCID identifier.
+- **Returns**: A `ContributorIdentifier` or `None`.
+
+### `orcid_is_authenticated`
+
+- **Signature**: `orcid_is_authenticated`, a property.
+- **What it does**: Tells whether the person has signed in with ORCID. It reads `socialaccount_set.all()`.
+- **Returns**: A `bool`.
+
+### `icon()`
+
+- **Signature**: `icon()`
+- **What it does**: Names the icon of the ORCID state.
+- **Returns**: `"orcid"` when the person is authenticated, else `"orcid_unauthenticated"`.
+
+### `get_provider()`
+
+- **Signature**: `get_provider(provider)`
+- **What it does**: Finds the person's social account for one provider.
+- **Accepts**: An allauth provider id such as `"orcid"`.
+- **Returns**: A social account or `None`.
+
+### `portal_roles`
+
+- **Signature**: `portal_roles`, a property.
+- **What it does**: Lists the labels of the portal roles the person holds, in declaration order. An inactive person holds none.
+- **Returns**: A `list` of `str`.
+
+### `member_since`
+
+- **Signature**: `member_since`, a property.
+- **What it does**: Gives `date_joined` for a claimed person, else `None`.
+
+### `get_profile_completeness()`
+
+- **Signature**: `get_profile_completeness()`
+- **What it does**: Flags which parts of the profile are filled in: `image`, `orcid`, `profile`, `primary_affiliation` and `links`.
+- **Returns**: A `dict` with a flag for each.
+
+### `from_orcid()`
+
+- **Signature**: `from_orcid(orcid_id)`
+- **What it does**: Creates or updates a person from ORCID data. A new identifier queues its own sync.
+- **Returns**: A `Person`. It is a class method.
+
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def profile_completeness(
+:end-before: def queries(
 ```
-
-The ORCID lookup is in [ORCID and ROR lookups](orcid-and-ror-lookups.md).
 
 ## Manager and queryset
 
 `Person.objects` is a `UserManager`, which builds on {py:class}`~fairdm.contrib.contributors.managers.PersonQuerySet`. Every method of the queryset is also on the manager.
 
-| Method | Returns | What it does |
-|---|---|---|
-| `real()` | Queryset | Excludes superusers and the guardian anonymous user, whose email is `AnonymousUser` |
-| `active()` | Queryset | People with `is_active` true |
-| `inactive()` | Queryset | People with `is_active` false |
-| `claimed()` | Queryset | Active people who have claimed their account |
-| `unclaimed()` | Queryset | People who have not claimed, ghosts and invited alike |
-| `ghost()` | Queryset | Active, unclaimed people with no email |
-| `invited()` | Queryset | Active, unclaimed people with an email |
-| `for_cards()` | Queryset | Prefetches `identifiers`, `socialaccount_set`, `affiliations__organization` and `groups`, which is everything a person card reads |
-| `create_user(email, password=None, **extra_fields)` | `Person` | Creates a person who is not staff. It normalises the email and raises `ValueError("The given email must be set")` for an empty one |
-| `create_superuser(email, password=None, **extra_fields)` | `Person` | Creates a staff superuser. It raises `ValueError("Superuser must have is_staff=True.")` or `ValueError("Superuser must have is_superuser=True.")` when passed false |
-| `create_unclaimed(first_name, last_name, **extra_fields)` | `Person` | Creates a ghost: active, not claimed, no email and an unusable password. `name` defaults to the two names joined |
+### `real()`
 
-```python
-from fairdm.contrib.contributors.models import Person
+- **Signature**: `real()`
+- **What it does**: Excludes superusers and the guardian anonymous user, whose email is `AnonymousUser`.
+- **Returns**: A queryset.
 
-Person.objects.real().ghost()  # profiles made for credit alone
-Person.objects.for_cards()  # a listing that costs no query per person
-Person.objects.create_unclaimed("Grace", "Hopper").name  # "Grace Hopper"
+### `active()`
+
+- **Signature**: `active()`
+- **What it does**: Keeps people with `is_active` true.
+- **Returns**: A queryset.
+
+### `inactive()`
+
+- **Signature**: `inactive()`
+- **What it does**: Keeps people with `is_active` false.
+- **Returns**: A queryset.
+
+### `claimed()`
+
+- **Signature**: `claimed()`
+- **What it does**: Keeps active people who have claimed their account.
+- **Returns**: A queryset.
+
+### `unclaimed()`
+
+- **Signature**: `unclaimed()`
+- **What it does**: Keeps people who have not claimed, ghosts and invited alike.
+- **Returns**: A queryset.
+
+### `ghost()`
+
+- **Signature**: `ghost()`
+- **What it does**: Keeps active, unclaimed people with no email.
+- **Returns**: A queryset.
+
+### `invited()`
+
+- **Signature**: `invited()`
+- **What it does**: Keeps active, unclaimed people with an email.
+- **Returns**: A queryset.
+
+### `for_cards()`
+
+- **Signature**: `for_cards()`
+- **What it does**: Prefetches `identifiers`, `socialaccount_set`, `affiliations__organization` and `groups`, which is everything a person card reads.
+- **Returns**: A queryset.
+
+### `create_user()`
+
+- **Signature**: `create_user(email, password=None, **extra_fields)`
+- **Default**: `password` is `None`.
+- **What it does**: Creates a person who is not staff. It normalises the email.
+- **Returns**: A `Person`.
+- **Raises**: `ValueError("The given email must be set")` for an empty email.
+
+### `create_superuser()`
+
+- **Signature**: `create_superuser(email, password=None, **extra_fields)`
+- **Default**: `password` is `None`.
+- **What it does**: Creates a staff superuser.
+- **Returns**: A `Person`.
+- **Raises**: `ValueError("Superuser must have is_staff=True.")` or `ValueError("Superuser must have is_superuser=True.")` when passed false.
+
+### `create_unclaimed()`
+
+- **Signature**: `create_unclaimed(first_name, last_name, **extra_fields)`
+- **What it does**: Creates a ghost: active, not claimed, no email and an unusable password. `name` defaults to the two names joined.
+- **Returns**: A `Person`.
+
+```{literalinclude} ../example/reference/person.py
+:language: python
+:caption: reference/person.py
+:start-at: def queries(
 ```

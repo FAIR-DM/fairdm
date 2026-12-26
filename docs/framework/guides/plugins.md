@@ -22,7 +22,7 @@ The tab is a view combined with `Plugin`, and registered against the record type
 
 List `Plugin` first, so its permission check runs before the view's own `dispatch`. After it stands one of FairDM's base views, configured as it would be anywhere else. `Loans` is a [`FairDMListView`](../reference/base-views.md#fairdmlistview), so it already draws the page's title, the list, its pager and the message for an empty list. The tab sets the model, the title and that message, and writes no page template of its own. A list view can also be configured with a search, a sort and filters.
 
-FairDM imports the `plugins` module of every installed app when the portal starts, so `loans/plugins.py` is all the registration there is. Registering against `Sample` puts the tab on every sample of every type, the sediment samples of the sediment cores portal included. FairDM mounts the plugins of five record types:
+FairDM imports the `plugins` module of every installed app when the portal starts, so `loans/plugins.py` is all the registration there is. Registering against `Sample` puts the tab on every sample of every type, the sediment samples of the sediment cores portal included. FairDM serves the plugins of every model they are registered against. Its own five record types are served here:
 
 | Record type | Address | URL namespace |
 |---|---|---|
@@ -32,9 +32,9 @@ FairDM imports the `plugins` module of every installed app when the portal start
 | `Measurement` | `/measurements/<uuid>/` | `measurement` |
 | `Contributor` | `/contributor/<uuid>/` | `contributor` |
 
-A plugin registered against any other model is never reachable, because nothing mounts its addresses. To give `register` several record types, list each one: the Contributors tab is registered against all four core records with one decorator.
+A model of your own is served the same way, with no URL configuration to write: a plugin registered against `Station` is served at `/stations/<uuid>/<page>/`, beneath the model's plural name, in the `station` namespace. A model whose records are found by something other than `uuid` declares it with `registry.declare_addressing(Station, route="<str:code>", lookup={"code": "code"})`, which also takes a `prefix` when the plural name is not the address you want. A sample or measurement type has no address of its own and is served beneath `Sample` or `Measurement`, so register against that and narrow the plugin with `is_instance_of`. When the portal starts, `manage.py check` and `runserver` list where each plugin attached and name any registration that attached nowhere. To give `register` several record types, list each one: the Contributors tab is registered against all four core records with one decorator.
 
-In the view, the record is `self.base_object`. It is fetched once for each request, as its own type, so on a sediment sample it is a `SedimentSample`. `get_queryset` narrows the list to the sample's own loans, and it has to: a plugin reads through the model it is registered against, so without it the list would read samples. Each loan also carries `can_decide`, from the same `can_edit` rule the decision page applies, because the template that draws one loan is given the loan alone.
+In the view, the record is `self.base_object`. It is fetched once for each request, as its own type, so on a sediment sample it is a `SedimentSample`. `get_queryset` narrows the list to the sample's own loans, and it has to: the view names `Loan`, so without it the list would read every loan of every sample. Each loan also carries `can_decide`, from the same `can_edit` rule the decision page applies, because the template that draws one loan is given the loan alone.
 
 That template is the one thing the tab writes besides its view. A list view draws each item with `<app_label>/<model_name>_list_item.html`, so the view finds this one without a setting:
 
@@ -138,7 +138,7 @@ The loans pages show what that makes possible. The request page checks `signed_i
 A registration that can't work is refused when its module is imported, with a `PluginRegistrationError` that names the plugin, the record type and the problem. FairDM imports every `plugins` module at start-up, so the portal doesn't start, in development and in production alike. A second plugin on samples whose name is already taken, for example, is refused like this:
 
 ```text
-fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: another plugin already uses the name 'measurements'
+fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: SampleMeasurements already uses the name 'measurements'
 ```
 
 [`PluginRegistrationError`](../reference/plugins.md#pluginregistrationerror) subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own.

@@ -19,7 +19,7 @@ The pane is the [`c-entrance.aside`](../../framework/reference/components.md#c-e
 | Eyebrow | The fixed text "Research data portal". |
 | Name | The name saved in the portal identity, else `PAGE_CONFIG["brand"]["text"]`, which is `SITE_NAME` unless a portal changes it. Drawn as a paragraph, not a heading. |
 | Description | The description saved in the portal identity, else the `PORTAL_DESCRIPTION` setting. Left out when there is neither. |
-| Run by | The name of the `Authority` saved in the portal identity (`fairdm.contrib.identity`), linked when it has an address. Left out when it has no name. |
+| Run by | The name of the {py:class}`~fairdm.contrib.identity.models.Authority` saved in the portal identity, linked when it has an address. Left out when it has no name. |
 
 The identity and the authority are edited in the administration interface. The fallbacks are the `PAGE_CONFIG` and `PORTAL_DESCRIPTION` settings, and a portal sets them as [Settings](settings.md) shows.
 

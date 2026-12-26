@@ -1,0 +1,9 @@
+{# example: fill-block #}
+{% extends "fairdm/dashboard.html" %}
+
+{% block dashboard.work %}
+  {{ block.super }}
+  <c-missing>No loans are waiting for you.</c-missing>
+{% endblock dashboard.work %}
+{# example: work-component #}
+<c-dashboard.work :work="dash.work" :start="dash.start" />

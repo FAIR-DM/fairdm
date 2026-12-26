@@ -62,5 +62,7 @@ do not restate earlier ones, only build past them.
 0053-a-production-portal-keeps-its-files-and-backups-on-s3
 0054-every-metadata-format-is-defined-once-in-the-format-list
 0055-no-page-opens-a-record-its-reader-may-not-see
-0056-the-database-and-gpg-checks-run-once-at-web-start
+0056-an-installed-schema-package-is-found-through-an-entry-point-group
+0057-the-setting-up-panel-has-a-place-in-each-column
+0058-the-database-and-gpg-checks-run-once-at-web-start
 ```

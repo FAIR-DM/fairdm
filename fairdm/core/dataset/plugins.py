@@ -11,7 +11,9 @@ from partial_dates import Precision
 
 from fairdm import plugins
 from fairdm.contrib.activity.lines import recent_activity
+from fairdm.contrib.formats.publication import DATACITE_SCHEMA, unmet
 from fairdm.contrib.formats.writers import jsonld
+from fairdm.contrib.formats.writers.datacite import DataCite
 from fairdm.contrib.import_export.plugins import can_import, import_chooser
 from fairdm.contrib.plugins.access import has_perm
 from fairdm.contrib.plugins.mixins import (
@@ -29,11 +31,9 @@ from fairdm.core.overview import (
 from fairdm.core.plugins import RecordOverviewPlugin, SamplePoints
 from fairdm.core.sample.models import Sample
 from fairdm.core.vocabularies import (
-    ABSTRACT,
     CONTACT_PERSON,
     CREATOR,
     DATE_TYPES,
-    DESCRIPTION_TYPES,
     DOI,
 )
 from fairdm.registry import registry
@@ -683,35 +683,37 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         """
         dataset = self.base_object
         urls = page["urls"]
-        described = {d["type"] for d in page["descriptions"]}
+        served = DataCite(dataset, self.request)
+        served.page = page
+        gaps = {r.key for r in unmet(DATACITE_SCHEMA, served.data)}
         items = [
             (
                 gettext("An abstract describes the data"),
-                ABSTRACT in described,
+                "abstract" not in gaps,
                 urls["descriptions"],
                 True,
             ),
             (
                 gettext("The methods are described"),
-                f"{DESCRIPTION_TYPES}/methods" in described,
+                "methods" not in gaps,
                 urls["descriptions"],
                 True,
             ),
             (
                 gettext("At least one creator is credited"),
-                bool(page["team"]["creators"]),
+                "creators" not in gaps,
                 None,
                 True,
             ),
             (
                 gettext("Someone is named as the contact"),
-                page["team"]["has_contact"],
+                "contact" not in gaps,
                 None,
                 True,
             ),
             (
                 gettext("A licence is chosen"),
-                dataset.license_id is not None,
+                "rights" not in gaps,
                 urls["update"],
                 True,
             ),
@@ -723,7 +725,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             ),
             (
                 gettext("The collection period is recorded"),
-                page["dates"]["collection_start"] is not None,
+                "collected" not in gaps,
                 urls["key_dates"],
                 True,
             ),

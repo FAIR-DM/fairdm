@@ -26,6 +26,7 @@ from fairdm.contrib.formats.writers.citation import written
 from fairdm.contrib.plugins import Plugin
 from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.core.citation import Citation, CitedName
+from fairdm.core.identifiers import resolver_link
 from fairdm.core.overview import (
     describe_coverage,
     format_authors,
@@ -309,9 +310,8 @@ class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
             {
                 "type": identifier.type,
                 "value": identifier.value,
-                "link": f"https://doi.org/{identifier.value}"
+                "link": resolver_link(identifier.type_id, identifier.value)
                 if identifier.type_id in self.resolvable_identifier_types
-                and str(identifier.value).startswith("10.")
                 else None,
             }
             for identifier in self.base_object.identifiers.select_related("type")

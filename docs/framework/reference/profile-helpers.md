@@ -1,120 +1,94 @@
 # Profile helpers
 
-The module {py:mod}`fairdm.contrib.contributors.profiles` holds the pure functions behind a profile page. None reads the database or a request, so each can be called with plain values in a test or in a template tag.
+A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request.
 
-The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to [overview pages](../guides/overview-pages.md) teaches for any block.
+The module {py:mod}`fairdm.contrib.contributors.profiles` holds the pure functions behind a profile page. None reads the database or a request. The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to [overview pages](../guides/overview-pages.md) teaches for any block.
 
-## link_host
+## Functions
 
-{py:func}`~fairdm.contrib.contributors.profiles.link_host` `(url)` names a link by the site it points at.
+Each function takes plain values and returns a new one, and leaves what it was given as it was.
 
-| Argument | Type | Default | What it accepts |
-|---|---|---|---|
-| `url` | `str` | None, required | A link |
+### {py:func}`~fairdm.contrib.contributors.profiles.link_host`
 
-It returns the host without a leading `www.`, or the link as written when it has no host. `Contributor.get_links_display()` uses it.
+- **Signature**: `link_host(url)`
+- **What it does**: Names a link by the site it points at. `Contributor.get_links_display()` uses it.
+- **Accepts**: `url`, a `str`, required: a link.
+- **Returns**: A `str`: the host without a leading `www.`, or the link as written when it has no host.
 
-```python
-from fairdm.contrib.contributors.profiles import link_host
-
-link_host("https://www.github.com/someone")  # "github.com"
-link_host("mailto:ada")  # "mailto:ada"
+```{literalinclude} ../example/reference/profile_helpers.py
+:language: python
+:caption: reference/profile_helpers.py
+:start-at: def link_host(
+:end-before: def language_names(
 ```
 
-## language_names
+### {py:func}`~fairdm.contrib.contributors.profiles.language_names`
 
-{py:func}`~fairdm.contrib.contributors.profiles.language_names` `(codes)` names each ISO 639-1 code in the active language.
+- **Signature**: `language_names(codes)`
+- **What it does**: Names each ISO 639-1 code in the active language. `Contributor.get_language_names()` uses it.
+- **Accepts**: `codes`, an iterable of `str` or `None`: language codes.
+- **Returns**: A `list` with one name per code, in the order given. A code Django does not know is kept as written, and `None` gives an empty list.
 
-| Argument | Type | Default | What it accepts |
-|---|---|---|---|
-| `codes` | An iterable of `str`, or `None` | None, required | Language codes |
-
-It returns a `list` with one name per code, in the order given. A code Django does not know is kept as written, and `None` gives an empty list. `Contributor.get_language_names()` uses it.
-
-```python
-from fairdm.contrib.contributors.profiles import language_names
-
-language_names(["en", "de", "xx"])  # ["English", "German", "xx"]
+```{literalinclude} ../example/reference/profile_helpers.py
+:language: python
+:caption: reference/profile_helpers.py
+:start-at: def language_names(
+:end-before: def ranked_shares(
 ```
 
-## ranked_shares
+### {py:func}`~fairdm.contrib.contributors.profiles.ranked_shares`
 
-{py:func}`~fairdm.contrib.contributors.profiles.ranked_shares` `(counts)` ranks counts, largest first, each with its share of the largest.
+- **Signature**: `ranked_shares(counts)`
+- **What it does**: Ranks counts, largest first, each with its share of the largest. Pair it with `Contributor.get_role_counts()` to draw the roles a person holds.
+- **Accepts**: `counts`, a mapping of `str` to `int`, required: a count for each label.
+- **Returns**: A `list` of `{"label", "count", "percent"}` entries in which the largest count is 100. An empty mapping gives an empty list.
 
-| Argument | Type | Default | What it accepts |
-|---|---|---|---|
-| `counts` | A mapping of `str` to `int` | None, required | A count for each label |
-
-It returns a `list` of `{"label", "count", "percent"}` entries in which the largest count is 100. An empty mapping gives an empty list. Pair it with `Contributor.get_role_counts()` to draw the roles a person holds.
-
-```python
-from fairdm.contrib.contributors.profiles import ranked_shares
-
-ranked_shares({"Collector": 4, "Preparer": 2})
-# [{"label": "Collector", "count": 4, "percent": 100},
-#  {"label": "Preparer", "count": 2, "percent": 50}]
+```{literalinclude} ../example/reference/profile_helpers.py
+:language: python
+:caption: reference/profile_helpers.py
+:start-at: def ranked_shares(
+:end-before: def fill_slots(
 ```
 
-## fill_slots
+### {py:func}`~fairdm.contrib.contributors.profiles.fill_slots`
 
-{py:func}`~fairdm.contrib.contributors.profiles.fill_slots` `(items, slots, reserve=False)` fits a list into a fixed number of places.
+- **Signature**: `fill_slots(items, slots, reserve=False)`
+- **Default**: `reserve` is `False`.
+- **What it does**: Fits a list into a fixed number of places.
+- **Accepts**: `items`, a sequence, required: everything there is to show, in order. `slots`, an `int`, required: how many places there are. `reserve`, a `bool`: keeps the last place for a "+n more" entry when the items do not all fit, so the list never takes more than `slots` places.
+- **Returns**: A `dict` with `shown` (the items that fit), `more` (how many do not) and `total`.
 
-| Argument | Type | Default | What it accepts |
-|---|---|---|---|
-| `items` | A sequence | None, required | Everything there is to show, in order |
-| `slots` | `int` | None, required | How many places there are |
-| `reserve` | `bool` | `False` | Keeps the last place for a "+n more" entry when the items do not all fit, so the list never takes more than `slots` places |
-
-It returns a `dict` with `shown` (the items that fit), `more` (how many do not) and `total`.
-
-```python
-from fairdm.contrib.contributors.profiles import fill_slots
-
-fill_slots(list(range(12)), 10, reserve=True)
-# {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8], "more": 3, "total": 12}
-fill_slots(list(range(12)), 10)
-# {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "more": 2, "total": 12}
+```{literalinclude} ../example/reference/profile_helpers.py
+:language: python
+:caption: reference/profile_helpers.py
+:start-at: def fill_slots(
+:end-before: def active_then_recent(
 ```
 
-## active_then_recent
+### {py:func}`~fairdm.contrib.contributors.profiles.active_then_recent`
 
-{py:func}`~fairdm.contrib.contributors.profiles.active_then_recent` `(items, modified, active=None)` orders items with the active ones first, each group most recently updated first.
+- **Signature**: `active_then_recent(items, modified, active=None)`
+- **Default**: `active` is `None`.
+- **What it does**: Orders items with the active ones first, each group most recently updated first.
+- **Accepts**: `items`, an iterable, required: the items to order. `modified`, a callable, required: takes one item and returns when it was last updated. `active`, a callable or `None`: takes one item and says whether it is active. `None` means the items have no such state, and only the date orders them.
+- **Returns**: A `list`.
 
-| Argument | Type | Default | What it accepts |
-|---|---|---|---|
-| `items` | An iterable | None, required | The items to order |
-| `modified` | A callable | None, required | Takes one item and returns when it was last updated |
-| `active` | A callable or `None` | `None` | Takes one item and says whether it is active. `None` means the items have no such state, and only the date orders them |
-
-It returns a `list`.
-
-```python
-from fairdm.contrib.contributors.profiles import active_then_recent
-
-loans = [
-    {"sample": "C-12", "returned": 1, "open": True},
-    {"sample": "C-13", "returned": 3, "open": False},
-    {"sample": "C-14", "returned": 2, "open": True},
-]
-[loan["sample"] for loan in active_then_recent(
-    loans, lambda loan: loan["returned"], lambda loan: loan["open"]
-)]
-# ["C-14", "C-12", "C-13"]
+```{literalinclude} ../example/reference/profile_helpers.py
+:language: python
+:caption: reference/profile_helpers.py
+:start-at: def active_then_recent(
+:end-before: def checklist(
 ```
 
-## checklist
+### {py:func}`~fairdm.contrib.contributors.profiles.checklist`
 
-{py:func}`~fairdm.contrib.contributors.profiles.checklist` `(items)` sums up a checklist.
+- **Signature**: `checklist(items)`
+- **What it does**: Sums up a checklist.
+- **Accepts**: `items`, a sequence of mappings, required: items that each carry a `done` flag.
+- **Returns**: A `dict` with `items`, `done` (how many are done), `total` and `ready` (whether all of them are). An empty list is ready.
 
-| Argument | Type | Default | What it accepts |
-|---|---|---|---|
-| `items` | A sequence of mappings | None, required | Items that each carry a `done` flag |
-
-It returns a `dict` with `items`, `done` (how many are done), `total` and `ready` (whether all of them are). An empty list is ready.
-
-```python
-from fairdm.contrib.contributors.profiles import checklist
-
-checklist([{"label": "Photo", "done": True}, {"label": "Biography", "done": False}])
-# {"items": [...], "done": 1, "total": 2, "ready": False}
+```{literalinclude} ../example/reference/profile_helpers.py
+:language: python
+:caption: reference/profile_helpers.py
+:start-at: def checklist(
 ```

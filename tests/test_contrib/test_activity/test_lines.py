@@ -455,6 +455,9 @@ class TestActivityLinesRemoval:
         Crediting(dataset).add(PersonFactory())
         dataset.published = True
         dataset.save()
+        # A published dataset is never deleted, so it is unpublished without a line.
+        type(dataset).all_objects.filter(pk=dataset.pk).update(published=False)
+        dataset.published = False
 
         dataset.delete()
 

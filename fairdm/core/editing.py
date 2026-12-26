@@ -10,6 +10,7 @@ import inspect
 from collections import Counter
 from typing import ClassVar
 
+from django.contrib import messages
 from django.forms import modelform_factory
 from django.http import Http404
 from django.urls import reverse
@@ -24,9 +25,14 @@ from fairdm.contrib.plugins import registry as plugin_registry
 from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.contrib.plugins.access import can_open, has_perm
 from fairdm.core.dataset.forms import DatasetForm
-from fairdm.core.dataset.models import Dataset, DatasetDescription
+from fairdm.core.dataset.models import (
+    Dataset,
+    DatasetDescription,
+    PublishedDatasetProtect,
+)
 from fairdm.core.descriptions import VocabularyDescriptionsForm
 from fairdm.core.forms import KeywordForm
+from fairdm.core.identifiers import does_not_resolve
 from fairdm.core.measurement.models import Measurement, MeasurementDescription
 from fairdm.core.project.forms import ProjectForm
 from fairdm.core.project.models import (
@@ -379,6 +385,44 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
         """List the row set of this kind of record's identifiers."""
         return list(self.INLINES[RecordAccess(self.base_object).model])
 
+    def form_valid(self, form):
+        """Save the rows, then warn about each identifier its registry does not know.
+
+        Only identifiers entered or changed are asked about. The notice is a warning
+        and the identifier is kept: a registry that does not yet know an identifier, or
+        cannot be reached, says nothing about whether it is right.
+
+        Args:
+            form: The page's own form, which holds no fields.
+
+        Returns:
+            The redirect to the record, or the page again when a row was refused.
+        """
+        response = super().form_valid(form)
+        if response.status_code == 302:
+            for formset in self.construct_inlines():
+                for identifier in self.entered_identifiers(formset):
+                    if does_not_resolve(identifier.type_id, identifier.value):
+                        messages.warning(
+                            self.request,
+                            _(
+                                "'%(value)s' was saved, but it did not resolve at "
+                                "doi.org. Check that it is typed correctly."
+                            )
+                            % {"value": identifier.value},
+                        )
+        return response
+
+    @staticmethod
+    def entered_identifiers(formset):
+        """List the identifiers a saved row set added or whose value it changed."""
+        changed = [
+            row
+            for row, fields in formset.changed_objects
+            if {"type", "value"} & set(fields)
+        ]
+        return [*formset.new_objects, *changed]
+
 
 @plugin_registry.register(Project, Dataset, Sample, Measurement, menu=False)
 class DeleteRecord(RecordEditingPage, FairDMDeleteView):
@@ -488,15 +532,30 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         model = RecordAccess(record).model
         context["protected_unlisted"] = 0
         context["related_unlisted"] = 0
+        context["published_objects"] = []
+        context["published_unlisted"] = 0
         if model is Project:
             public = list(record.datasets.filter(visibility=Visibility.PUBLIC))
             if public:
                 context["protected_objects"] = public
-        if context["protected_objects"]:
+            published = Dataset.all_objects.filter(project=record, published=True)
+            context["published_objects"] = list(published.visible_to(self.request.user))
+            context["published_unlisted"] = published.count() - len(
+                context["published_objects"]
+            )
+        elif model is Dataset and record.published:
+            context["protected_objects"] = [record]
+        if (
+            context["protected_objects"]
+            or context["published_objects"]
+            or context["published_unlisted"]
+        ):
             context["is_protected"] = True
             context["form"] = None
-            context["protected_kind"] = self.protected_kind(
-                context["protected_objects"]
+            context["protected_kind"] = (
+                "published"
+                if model is Dataset
+                else self.protected_kind(context["protected_objects"])
             )
             listed, unlisted = self.split_protected(context["protected_objects"])
             context["protected_objects"] = listed
@@ -582,9 +641,16 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         return groups
 
     def form_valid(self, form):
-        """Draw the page again in its protected state when a public dataset blocks the deletion."""
+        """Draw the page again in its protected state when a dataset blocks deleting."""
         try:
             return super().form_valid(form)
+        except PublishedDatasetProtect:
+            # The dataset may have been published after this request read it.
+            if isinstance(self.base_object, Dataset):
+                self.base_object.refresh_from_db(fields=["published"])
+            return self.render_to_response(
+                self.get_context_data(object=self.base_object)
+            )
         except PublicDatasetsProtect:
             return self.render_to_response(
                 self.get_context_data(object=self.base_object)

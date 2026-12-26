@@ -836,3 +836,36 @@ class TestGetTableSchema:
         headings = Trimmed().get_table_schema().headings
         assert "status" not in headings
         assert "rock_type" in headings
+
+
+class TestNameAndDescription:
+    def test_a_type_declaring_neither_is_named_and_described_by_its_model(self):
+        from fairdm.core.sample.config import BaseSampleConfiguration
+
+        class Config(BaseSampleConfiguration):
+            model = RockSample
+
+        config = Config()
+
+        assert config.get_display_name() == str(RockSample._meta.verbose_name)
+        assert config.get_description() == str(RockSample._meta.verbose_name)
+
+    def test_a_measurement_type_on_the_base_is_not_named_measurement(self):
+        from demo.models import XRFMeasurement
+        from fairdm.core.measurement.config import BaseMeasurementConfiguration
+
+        class Config(BaseMeasurementConfiguration):
+            model = XRFMeasurement
+
+        config = Config()
+
+        assert config.get_display_name() == str(XRFMeasurement._meta.verbose_name)
+        assert config.get_description() == str(XRFMeasurement._meta.verbose_name)
+
+    def test_a_declared_name_and_description_are_returned(self):
+        config = ModelConfiguration(
+            RockSample, display_name="Rocks", description="Hard things"
+        )
+
+        assert config.get_display_name() == "Rocks"
+        assert config.get_description() == "Hard things"

@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
 
+#: DataCite's own value for a required property the record cannot give.
+UNAVAILABLE = "(:unav)"
 FAMILIES = ("json", "xml", "citation")
 KINDS = ("project", "dataset", "sample", "measurement", "person", "organization")
 KIND_NAMES = {

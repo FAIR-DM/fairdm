@@ -7,7 +7,9 @@ from django.views import defaults as default_views
 from django.views.i18n import JavaScriptCatalog
 from mvp.views.account import AccountCenterView
 
+from fairdm import sitemaps
 from fairdm.contrib.contributors.views.orcid import orcid_callback, orcid_login
+from fairdm.plugins import registry
 from fairdm.views import search
 from fairdm.views.generic import FairDMHomeView
 from fairdm.views.permalink import PORTAL_ID_PATTERN, PermalinkView
@@ -24,6 +26,8 @@ urlpatterns = [
     # The search behind every concept field's form control.
     path("vocabularies/", include("controlled_vocabularies.urls")),
     path("", FairDMHomeView.as_view(), name="home"),
+    path("sitemap.xml", sitemaps.index, name="sitemap"),
+    path("sitemap-<section>.xml", sitemaps.records, name="sitemap-section"),
     path("", include("fairdm.contrib.onboarding.urls")),
     path("", include("fairdm.core.urls")),
     path("", include("fairdm.contrib.collections.urls")),
@@ -52,6 +56,10 @@ if addon_urls:
         urlpatterns += [
             path("", include(addon_url)),
         ]
+
+# Every record type a plugin is registered against is served here, so an addon's own
+# record type needs no URL configuration. After every page declared above, which win.
+urlpatterns += [path("", include(registry.mounted_urls()))]
 
 # Last, so that every page the portal or an addon declares wins over a permanent link.
 urlpatterns += [

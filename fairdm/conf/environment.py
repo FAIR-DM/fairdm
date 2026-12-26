@@ -11,6 +11,7 @@ NON_PRODUCTION_ENVIRONMENTS = frozenset({"development"})
 
 env = Env(
     FAIRDM_INVITATION_ONLY_SIGNUP=(bool, False),
+    FAIRDM_DISCOVER_SCHEMAS=(bool, True),
     DJANGO_ADMIN_URL=(str, "admin/"),
     # No default: the first administrator's address is given, never a development
     # account's.

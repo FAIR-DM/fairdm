@@ -150,7 +150,7 @@ A contributor working on a page of the demo portal runs one seed command and can
 
 - It refuses with a `CommandError`, and creates nothing, when the environment `FairDMConfig.resolved_environment()` gives is not in `NON_PRODUCTION_ENVIRONMENTS` (`fairdm/conf/environment.py`), which holds `development`. The environment is `DJANGO_ENV`, which defaults to `production` (FS-001).
 - It runs in one transaction. An address already used by a person with the same first and last name is that account from an earlier run: it is left unchanged, given its role and its address confirmed again. An address used by a person with a different name stops the command with a `CommandError`, and nothing is created. `regular.user@example.com` is also the account the demo's seed commands sign in through, so whichever runs first creates it.
-- `fairdm.E501` (`check_dev_accounts_absent` in `fairdm/conf/checks.py`) is a deploy check tagged `web_start`, so a portal outside development that fails it refuses to start its `web` service (FS-001, ADR 0056). It reports every address it finds among the accounts the development commands create with the published password: `DEV_ACCOUNT_EMAILS` and `EXAMPLE_ACCOUNT_EMAILS`, the demo's example and profile accounts. It resolves the environment itself and returns nothing in development, before any query, so `manage.py check --deploy` on a development portal is clean. On a database it cannot read, it reports nothing.
+- `fairdm.E501` (`check_dev_accounts_absent` in `fairdm/conf/checks.py`) is a deploy check tagged `web_start`, so a portal outside development that fails it refuses to start its `web` service (FS-001, ADR 0058). It reports every address it finds among the accounts the development commands create with the published password: `DEV_ACCOUNT_EMAILS` and `EXAMPLE_ACCOUNT_EMAILS`, the demo's example and profile accounts. It resolves the environment itself and returns nothing in development, before any query, so `manage.py check --deploy` on a development portal is clean. On a database it cannot read, it reports nothing.
 - What each role may do is FS-003's. The accounts are for testing a portal's roles; a superuser bypasses the workflows a role goes through.
 
 ### Fake data
@@ -226,7 +226,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/management/commands/create_dev_accounts.py` (`DEV_ACCOUNTS`, `DEV_ACCOUNT_PASSWORD`, `DEV_ACCOUNT_EMAILS`, `EXAMPLE_ACCOUNTS`, `PROFILE_ACCOUNTS`, `EXAMPLE_ACCOUNT_EMAILS`); `fairdm/conf/checks.py` (`check_dev_accounts_absent`, `fairdm.E501`); `fairdm/conf/environment.py` (`NON_PRODUCTION_ENVIRONMENTS`)
+- `fairdm/management/commands/create_dev_accounts.py` (`DEV_ACCOUNTS`, `DEV_ACCOUNT_PASSWORD`, `DEV_ACCOUNT_EMAILS`, `EXAMPLE_ACCOUNTS`, `PROFILE_ACCOUNTS`, `SEED_ACCOUNTS`, `EXAMPLE_ACCOUNT_EMAILS`, `PUBLISHED_PASSWORD_EMAILS`); `fairdm/conf/checks.py` (`check_dev_accounts_absent`, `fairdm.E501`); `fairdm/conf/environment.py` (`NON_PRODUCTION_ENVIRONMENTS`)
 - `fairdm/management/commands/generate_fake_data.py`; `fairdm/management/commands/seed_licenses.py`; `fairdm/apps.py` (`FairDMConfig.load_celery_app`), `fairdm/conf/celery.py`
 - `fairdm/factories/` (`__init__.py`, `core.py`, `contributors.py`, `onboarding.py`, `utils.py` with `FairDMProvider`)
 - `copier.yml`, `template/` (the portal template); `docker/Dockerfile` (the `development` target); `docker-compose.yml`; `.github/workflows/test-suite.yml`; `pyproject.toml` (`[tool.fairdm.platform]`)

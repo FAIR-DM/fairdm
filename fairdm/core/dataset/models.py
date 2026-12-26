@@ -5,14 +5,18 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericRelation
 from django.core.exceptions import ValidationError
 from django.db.models import Count
+from django.db.models.signals import pre_delete
+from django.dispatch import receiver
 from django.urls import reverse
 from django.utils.functional import cached_property
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from licensing.fields import LicenseField
 from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.db import models
+from fairdm.db.indexes import trigram_index
 from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
@@ -371,6 +375,8 @@ class Dataset(BaseModel):
         ordering = ["-modified"]
         indexes = [
             models.Index(fields=["modified"], name="dataset_modified_idx"),
+            trigram_index("name", "dataset_name_trgm_idx"),
+            trigram_index("uuid", "dataset_uuid_trgm_idx"),
         ]
         permissions = [
             *CORE_PERMISSIONS,
@@ -445,6 +451,39 @@ class Dataset(BaseModel):
         return spatial_coverage(
             (samples, "location"), (measurements, "effective_location")
         )
+
+
+class PublishedDatasetProtect(Exception):
+    """Raised before a dataset is deleted while its ``published`` flag is set.
+
+    Args:
+        dataset: The published dataset that blocks the deletion.
+    """
+
+    def __init__(self, dataset):
+        self.dataset = dataset
+        super().__init__(
+            gettext("A published dataset cannot be deleted: other people may cite it.")
+        )
+
+
+@receiver(pre_delete, sender=Dataset)
+def prevent_published_dataset_deletion(sender, instance, **kwargs):
+    """Block deleting a published dataset, however the deletion is reached.
+
+    The signal fires for a single delete, a queryset delete and a cascade from a
+    project, so the portal's pages and the API share this one rule.
+
+    Args:
+        sender: The Dataset model class.
+        instance: The dataset being deleted.
+        **kwargs: Additional signal arguments.
+
+    Raises:
+        PublishedDatasetProtect: The dataset is published.
+    """
+    if instance.published:
+        raise PublishedDatasetProtect(instance)
 
 
 class DatasetDescription(AbstractDescription):
@@ -549,3 +588,6 @@ class DatasetIdentifier(AbstractIdentifier):
         help_text=_("The dataset this identifier belongs to."),
         on_delete=models.CASCADE,
     )
+
+    class Meta(AbstractIdentifier.Meta):
+        indexes = [trigram_index("value", "dataset_ident_trgm_idx")]

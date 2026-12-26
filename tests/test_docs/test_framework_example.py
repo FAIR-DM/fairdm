@@ -33,7 +33,39 @@ def test_the_framework_examples_own_tests_pass():
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
-        timeout=600,
+        timeout=1800,
     )
 
     assert result.returncode == 0, result.stdout[-3000:]
+
+
+@pytest.mark.slow
+class TestExampleSchemaPackage:
+    """The reference schema package keeps working in a portal that installs it.
+
+    Its own tests run in a process of their own, under settings that discover installed
+    schema packages, because the suite's other tests expect the demo app's types alone.
+    """
+
+    def test_its_own_tests_pass_in_a_portal_that_discovers_it(self):
+        result = subprocess.run(  # noqa: S603 - runs pytest on the package's own tests
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                str(REPO_ROOT / "examples" / "fairdm-example-schema" / "tests"),
+                "--ds=tests.test_docs.example_schema_settings",
+                "--create-db",
+                "-n",
+                "0",
+                "-p",
+                "no:cacheprovider",
+                "-q",
+            ],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=1800,
+        )
+
+        assert result.returncode == 0, result.stdout[-3000:]

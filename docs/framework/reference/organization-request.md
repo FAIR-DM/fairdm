@@ -1,19 +1,15 @@
 # OrganizationRequest
 
-{py:class}`~fairdm.contrib.contributors.models.OrganizationRequest` is one person's request to manage one organization. It waits until the people it goes to decide it and stays afterwards as the record of what was decided.
+A request to manage an organization waits for its decision and stays afterwards as the record of what was decided.
 
-```python
-from fairdm.contrib.contributors.models import Organization, OrganizationRequest, Person
+{py:class}`~fairdm.contrib.contributors.models.OrganizationRequest` is one person's request to manage one organization. The row holds only the request. The [managing service](managing.md) creates, routes and decides it, and [review requests](review-requests.md) show it to reviewers. The model has no admin listing. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches the whole flow.
 
-OrganizationRequest.objects.create(
-    person=Person.objects.get(name="Ada Lovelace"),
-    organization=Organization.objects.get(name="GFZ Helmholtz Centre"),
-    evidence=OrganizationRequest.Evidence.WORD,
-    goes_to=OrganizationRequest.GoesTo.MANAGERS,
-)
+```{literalinclude} ../example/reference/organization_request.py
+:language: python
+:caption: reference/organization_request.py
+:start-at: def ask_to_manage(
+:end-before: def pending_requests(
 ```
-
-The row holds only the request. Creating, routing and deciding it are done by the [managing service](managing.md) and shown to reviewers through [review requests](review-requests.md). The model has no admin listing. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches the whole flow.
 
 ## Fields
 
@@ -35,16 +31,16 @@ The row holds only the request. Creating, routing and deciding it are done by th
 
 `Meta` names the model "organization request" and orders rows by `-added`, newest first. `__str__()` returns the person and the organization joined by ` - `.
 
-```python
-from fairdm.contrib.contributors.models import Person
-
-ada = Person.objects.get(name="Ada Lovelace")
-ada.organization_requests.filter(status="pending")
+```{literalinclude} ../example/reference/organization_request.py
+:language: python
+:caption: reference/organization_request.py
+:start-at: def pending_requests(
+:end-before: def read_the_choices(
 ```
 
 ## Choices
 
-Each is a `TextChoices` nested in the model.
+Each choice class is a `TextChoices` nested in the model.
 
 | Class | Value | Label |
 |---|---|---|
@@ -57,11 +53,11 @@ Each is a `TextChoices` nested in the model.
 | `Status` | `approved` | Approved |
 | `Status` | `declined` | Declined |
 
-```python
-from fairdm.contrib.contributors.models import OrganizationRequest
-
-OrganizationRequest.Status.PENDING.value  # "pending"
-OrganizationRequest.GoesTo.DOMAIN.label  # "The owner of the email domain"
+```{literalinclude} ../example/reference/organization_request.py
+:language: python
+:caption: reference/organization_request.py
+:start-at: def read_the_choices(
+:end-before: def ask_twice(
 ```
 
 ## Constraints and index
@@ -73,16 +69,26 @@ OrganizationRequest.GoesTo.DOMAIN.label  # "The owner of the email domain"
 
 A second pending request for the same pair raises an `IntegrityError`.
 
+```{literalinclude} ../example/reference/organization_request.py
+:language: python
+:caption: reference/organization_request.py
+:start-at: def ask_twice(
+:end-before: def waiting_for_managers(
+```
+
 ## Manager
 
 `OrganizationRequest.objects` is an {py:class}`~fairdm.contrib.contributors.managers.OrganizationRequestManager`.
 
-| Method | Takes | Returns | What it does |
-|---|---|---|---|
-| {py:meth}`waiting_for(decider) <fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for>` | `decider`, a value of `GoesTo` | Queryset | The pending requests that go to that decider, oldest first, with `person` and `organization` fetched |
+### {py:meth}`~fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for`
 
-```python
-from fairdm.contrib.contributors.models import OrganizationRequest
+- **Signature**: `waiting_for(decider)`
+- **What it does**: Lists the pending requests that go to that decider, oldest first, with `person` and `organization` fetched.
+- **Accepts**: `decider`, a value of `GoesTo`.
+- **Returns**: A queryset.
 
-OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.MANAGERS)
+```{literalinclude} ../example/reference/organization_request.py
+:language: python
+:caption: reference/organization_request.py
+:start-at: def waiting_for_managers(
 ```

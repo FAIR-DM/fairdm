@@ -69,7 +69,7 @@ Each part looks at the fields it is given and picks what suits each one. The for
 
 The part lists are `form_fields`, `table_fields`, `filterset_fields`, `serializer_fields`, `resource_fields` for the import and export file, and `admin_list_display` for the admin changelist. An empty list is a list of no fields, while `None` means "use `fields`".
 
-`BaseMeasurementConfiguration` declares lists of its own for the form, table and filter set, and adds a type's own `fields` to each. That is why a measurement type lists only its own fields beside the base ones and still gets them in its form, table and filters.
+`BaseMeasurementConfiguration` starts a generated form, table and filter set from the fields every measurement has, and adds a type's own `fields` to each. That is why a measurement type lists only its own fields beside the base ones and still gets them in its form, table and filters. A type that supplies one component's class replaces that component only.
 
 ## Searching more fields
 
@@ -83,25 +83,20 @@ The search box above a listing matches samples and measurements by name, local I
 :dedent: 4
 ```
 
-`search_fields` adds to the default paths and never replaces them. Each entry is a path to a `CharField` or a `TextField`, and a path across a relation, such as `"dataset__name"`, works too. A path that ends anywhere else stops the portal at start-up with a `FieldValidationError`. A search keeps every record in which any word of the term appears in any of the paths, ignoring case, so `C-14` finds the samples cut from core C-14.
+`search_fields` adds to the default paths and never replaces them. Each entry is a path to a `CharField` or a `TextField`, and a path across a relation, such as `"dataset__name"`, works too. A path that ends anywhere else stops the portal at start-up with a `FieldValidationError`. A search keeps every record in which a word of the term starts like, or is close to, a word in one of the paths, ignoring case, and lists the closest first, so `C-14` lists the samples cut from core C-14 ahead of those from core C-15.
 
 :::{admonition} An index is yours to add
 :class: note
 
 FairDM [indexes](../../adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md) the name, local ID and UUID that every sample and measurement is searched by, and no other field. On a large table, a search over a field you add reads every row unless you give the field a trigram index in your model's `Meta`. A plain `db_index=True` does not help, because a search for part of a word cannot use it.
 
-```python
-from fairdm.core.sample.models import Sample
-from fairdm.db import models
-from fairdm.db.indexes import trigram_index
-
-
-class SedimentSample(Sample):
-    core_number = models.CharField(max_length=50)
-
-    class Meta:
-        indexes = [trigram_index("core_number", "sediment_core_trgm_idx")]
+```{literalinclude} ../example/guides/registering_a_type.py
+:language: python
+:start-at: from fairdm.db.indexes
+:end-before: from sediments.models
 ```
+
+List the index in the model's `Meta`, as `indexes = [CORE_NUMBER_INDEX]`.
 
 The index needs PostgreSQL's `pg_trgm` extension, which FairDM's own migrations install. The migration `makemigrations` writes for your model depends on FairDM's latest sample or measurement migration, which runs after the one that installs the extension. A migration you write by hand must list a dependency on one of those too.
 :::
@@ -125,14 +120,9 @@ Registration is where a portal starts, not a limit. When a field list can't say 
 
 Each part is reached through an accessor, such as `get_form_class()`, which every page and endpoint calls. An accessor builds the class again on each call and nothing is cached, so overriding one changes what the whole portal receives:
 
-```python
-from sediments.models import SedimentSample
-
-from fairdm.registry import registry
-
-config = registry.get_for_model(SedimentSample)
-config.get_table_class()  # the table the listing draws
-config.resolve_fields("table")  # ["name", "core_number", "depth", "texture", "dataset"]
+```{literalinclude} ../example/guides/registering_a_type.py
+:language: python
+:start-at: from sediments.models
 ```
 
 A part can't have both its own field list and its own class, because the list would never take effect. The registry refuses the pair at start-up, as it refuses every [configuration it cannot build](../reference/model-configuration.md).

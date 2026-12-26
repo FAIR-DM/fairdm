@@ -31,8 +31,10 @@ class RecordKind(Kind):
     Attributes:
         filterset_class: The list's filter set. Only its ``q`` filter is used, and it
             is never instantiated.
-        ordering: Field names the results are ordered by. Ends with ``"pk"``, because
-            the results page pages through them and one column is not a total order.
+        ordering: Field names a search that ranks nothing orders its results by. Ends
+            with ``"pk"``, because the results page pages through them and one column is
+            not a total order. A ranked search orders closest first, then by its own
+            ``ordering``, which every kind that ranks sets the same.
     """
 
     filterset_class: type[FilterSet] | None = None
@@ -79,6 +81,8 @@ class RecordKind(Kind):
         matching = self.filterset_class.base_filters["q"].filter(
             self.records(request.user), query
         )
+        if "search_rank" in matching.query.annotations:
+            return matching
         return matching.order_by(*self.ordering)
 
     def result(self, item):

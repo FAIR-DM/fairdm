@@ -2,28 +2,42 @@
 
 The DataCite writer describes a project, dataset, sample, measurement, person or organization as DataCite metadata, the form a DOI is registered with and repositories harvest.
 
-The entries below give where each DataCite property comes from and the two functions that write the formats. The `datacite` and `datacite-xml` formats of the [metadata format list](../guides/the-rest-api.md) call {py:func}`~fairdm.contrib.formats.writers.datacite.write_json` and {py:func}`~fairdm.contrib.formats.writers.datacite.write_xml`.
-
-```python
-from fairdm.contrib.formats.writers.datacite import DataCite
-
-writer = DataCite(dataset, request)
-writer.data["publisher"]  # the current site's name
-writer.to_xml()
-```
+The `datacite` and `datacite-xml` formats of the [metadata format list](../guides/the-rest-api.md) call the two functions below, and the class beneath them gives where each DataCite property comes from.
 
 ## Formats
+
+Two formats write DataCite metadata, each with its own function.
 
 | Key | Media type | Extension | Kinds | Writer |
 |---|---|---|---|---|
 | `datacite` | `application/vnd.datacite.datacite+json` | `json` | Every kind, a person and an organization included | `write_json(record, request)` |
 | `datacite-xml` | `application/vnd.datacite.datacite+xml` | `xml` | Project, dataset, sample, measurement | `write_xml(record, request)` |
 
-Both functions take what a format's `writer` takes and return the text.
+### {py:func}`~fairdm.contrib.formats.writers.datacite.write_json`
 
-## DataCite
+- **Signature**: `write_json(record, request)`
+- **What it does**: Writes the `datacite` format.
+- **Accepts**: A record of any kind, a person and an organization included, and the request.
+- **Returns**: The record's DataCite JSON, as text.
 
-{py:class}`~fairdm.contrib.formats.writers.datacite.DataCite` `(record, request)` describes one record. The record's creators, year and publisher are the ones its citation gives, read from its overview plugin set up for the request, so the request needs a user and a site. The XML is written from the dictionary `data` holds, so the two formats never differ.
+### {py:func}`~fairdm.contrib.formats.writers.datacite.write_xml`
+
+- **Signature**: `write_xml(record, request)`
+- **What it does**: Writes the `datacite-xml` format.
+- **Accepts**: A project, dataset, sample or measurement, and the request.
+- **Returns**: The record's DataCite XML, as text.
+
+```{literalinclude} ../example/reference/datacite.py
+:language: python
+:caption: reference/datacite.py
+:start-at: def write_both
+```
+
+## {py:class}`~fairdm.contrib.formats.writers.datacite.DataCite`
+
+- **Signature**: `DataCite(record, request)`
+- **What it does**: Describes one record. The record's creators, year and publisher are the ones its citation gives, read from its overview plugin set up for the request. The XML is written from the dictionary `data` holds, so the two formats never differ.
+- **Accepts**: A project, dataset, sample, measurement, person or organization, and a request that has a user and a site.
 
 | Member | Returns | Does |
 |---|---|---|
@@ -63,7 +77,16 @@ A measurement never takes its sample's place, since the reader may not be allowe
 | Dataset, measurement | `Dataset` |
 | Sample | `PhysicalObject` |
 
+```{literalinclude} ../example/reference/datacite.py
+:language: python
+:caption: reference/datacite.py
+:start-at: def describe
+:end-before: def write_both
+```
+
 ## Constants
+
+The module defines these constants.
 
 | Name | Value |
 |---|---|

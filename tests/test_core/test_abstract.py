@@ -276,12 +276,12 @@ class TestIdentifierUniqueness:
         ProjectIdentifierFactory(
             related=ProjectFactory(),
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/shared",
+            value="10.5555/shared",
         )
         taken = DatasetIdentifierFactory.build(
             related=DatasetFactory(),
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/shared",
+            value="10.5555/shared",
         )
 
         with pytest.raises(ValidationError) as excinfo:
@@ -293,7 +293,7 @@ class TestIdentifierUniqueness:
         stored = ProjectIdentifierFactory(
             related=ProjectFactory(),
             type_id=f"{IDENTIFIER_TYPES}/doi",
-            value="10.1/mine",
+            value="10.5555/mine",
         )
 
         stored.clean()

@@ -4,13 +4,14 @@ A registered sample or measurement type knows the columns of its import and expo
 
 The entries below give a column's kind, role and group, the order the columns come in, the widget that reads each kind of cell and the public address of the Frictionless Table Schema. The same schema decides the columns of [Records export](records-export.md) and [Records import](records-import.md), including the four location columns of [Location](location.md#columns-in-a-file). The formats a portal reads are set by [`IMPORT_FORMATS`](../../portal-developers/reference/settings.md#import_formats).
 
-```pycon
->>> from fairdm.registry import registry
->>> from sediments.models import SedimentSample
->>> schema = registry.get_for_model(SedimentSample).get_table_schema()
->>> schema.headings[:3]
-['portal_id', 'local_id', 'name']
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def schema_headings
+:end-before: def schema_methods
+:caption: reference/table_schema.py
 ```
+
+The three headings are `portal_id`, `local_id` and `name`.
 
 ## TableSchema
 
@@ -29,11 +30,27 @@ The entries below give a column's kind, role and group, the order the columns co
 | `required` | property | The columns a new record needs a value in |
 | `headings` | property | The name of every column |
 
-| Method | Returns |
-|---|---|
-| `get(name)` | The column with a heading, or `None` |
-| `as_frictionless()` | The [Frictionless descriptor](#the-table-schema-address) of the file |
-| `groups()` | A `(key, title, columns)` triple for each of `ids`, `own` and `shared` that has columns |
+### `get`
+
+- **Signature**: `get(name)`
+- **Returns**: The column with a heading, or `None`
+
+### `as_frictionless`
+
+- **Signature**: `as_frictionless()`
+- **Returns**: The [Frictionless descriptor](#the-table-schema-address) of the file
+
+### `groups`
+
+- **Signature**: `groups()`
+- **Returns**: A `(key, title, columns)` triple for each of `ids`, `own` and `shared` that has columns
+
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def schema_methods
+:end-before: def column_members
+:caption: reference/table_schema.py
+```
 
 ## Column
 
@@ -58,14 +75,38 @@ The entries below give a column's kind, role and group, the order the columns co
 | `aliases` | `[]` | Other headings the column is recognised by |
 | `group` | `"own"` | `ids`, `own` or `shared` |
 
-| Property or method | Returns |
-|---|---|
-| `widget(dataset=None, user=None)` | The widget that reads and writes the column's cells, from `widget_for` |
-| `as_frictionless()` | The column's field of the Frictionless descriptor |
-| `kind_label` | What the kind is called on screen |
-| `importable` | `False` for a column written on export only |
-| `shown_aliases` | The aliases, without repeats and without the heading or label, ignoring case |
-| `format_hint` | How a cell is written, in a few words and the active language |
+### `widget`
+
+- **Signature**: `widget(dataset=None, user=None)`
+- **Returns**: The widget that reads and writes the column's cells, from `widget_for`
+
+### `as_frictionless`
+
+- **Signature**: `as_frictionless()`
+- **Returns**: The column's field of the Frictionless descriptor
+
+### `kind_label`
+
+- **Returns**: What the kind is called on screen
+
+### `importable`
+
+- **Returns**: `False` for a column written on export only
+
+### `shown_aliases`
+
+- **Returns**: The aliases, without repeats and without the heading or label, ignoring case
+
+### `format_hint`
+
+- **Returns**: How a cell is written, in a few words and the active language
+
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def column_members
+:end-before: def builder_functions
+:caption: reference/table_schema.py
+```
 
 ### Kinds
 
@@ -113,28 +154,88 @@ The entries below give a column's kind, role and group, the order the columns co
 
 The `resource_fields` of the configuration narrow the schema. An optional field it leaves out gets no column. A field a new record cannot be saved without keeps its column, and so do the identifiers. `exclude` removes optional fields the same way. `status` and the location columns appear when `resource_fields` is empty or names them.
 
-| Function | Builds |
-|---|---|
-| {py:func}`~fairdm.contrib.import_export.schema.build_table_schema` `(config)` | The whole schema, walking the order above |
-| {py:func}`~fairdm.contrib.import_export.schema.identifier_columns` `(model, is_measurement)` | The first group |
-| {py:func}`~fairdm.contrib.import_export.schema.field_column` `(model_field, role="field", group="own", description=None, aliases=())` | The column of one model field |
-| {py:func}`~fairdm.contrib.import_export.schema.kind_of` `(model_field)` | The field's kind, or an empty string for a reference to another model |
-| {py:func}`~fairdm.contrib.import_export.schema.is_required` `(model_field)` | `False` for a blank field, a nullable field that is not a `CharField`, a field with a default and a `BooleanField` |
-| {py:func}`~fairdm.contrib.import_export.schema.stored_range` `(model_field)` | The `(minimum, maximum)` the field's validators and, for a decimal field, its digits allow |
-| {py:func}`~fairdm.contrib.import_export.schema.concept_choices` `(model_field)` | A `(preferred label, definition)` pair for each concept the field allows |
-| {py:func}`~fairdm.contrib.import_export.schema.concept_definition` `(record)` | A concept's definition, or an empty string |
-| {py:func}`~fairdm.contrib.import_export.schema.location_columns` `(is_measurement, declared)` | The four location columns, or the named ones with the coordinates they need |
-| {py:func}`~fairdm.contrib.import_export.schema.example_for` `(column)` | An example from the column's kind and constraints, never from a stored record |
-| {py:func}`~fairdm.contrib.import_export.schema.number_example` `(column)` | An example number inside the column's range and decimal places |
+### {py:func}`~fairdm.contrib.import_export.schema.build_table_schema`
+
+- **Signature**: `build_table_schema(config)`
+- **Returns**: The whole schema, walking the order above
+
+### {py:func}`~fairdm.contrib.import_export.schema.identifier_columns`
+
+- **Signature**: `identifier_columns(model, is_measurement)`
+- **Returns**: The first group
+
+### {py:func}`~fairdm.contrib.import_export.schema.field_column`
+
+- **Signature**: `field_column(model_field, role="field", group="own", description=None, aliases=())`
+- **Returns**: The column of one model field
+
+### {py:func}`~fairdm.contrib.import_export.schema.kind_of`
+
+- **Signature**: `kind_of(model_field)`
+- **Returns**: The field's kind, or an empty string for a reference to another model
+
+### {py:func}`~fairdm.contrib.import_export.schema.is_required`
+
+- **Signature**: `is_required(model_field)`
+- **Returns**: `False` for a blank field, a nullable field that is not a `CharField`, a field with a default and a `BooleanField`
+
+### {py:func}`~fairdm.contrib.import_export.schema.stored_range`
+
+- **Signature**: `stored_range(model_field)`
+- **Returns**: The `(minimum, maximum)` the field's validators and, for a decimal field, its digits allow
+
+### {py:func}`~fairdm.contrib.import_export.schema.concept_choices`
+
+- **Signature**: `concept_choices(model_field)`
+- **Returns**: A `(preferred label, definition)` pair for each concept the field allows
+
+### {py:func}`~fairdm.contrib.import_export.schema.concept_definition`
+
+- **Signature**: `concept_definition(record)`
+- **Returns**: A concept's definition, or an empty string
+
+### {py:func}`~fairdm.contrib.import_export.schema.location_columns`
+
+- **Signature**: `location_columns(is_measurement, declared)`
+- **Returns**: The four location columns, or the named ones with the coordinates they need
+
+### {py:func}`~fairdm.contrib.import_export.schema.example_for`
+
+- **Signature**: `example_for(column)`
+- **Returns**: An example from the column's kind and constraints, never from a stored record
+
+### {py:func}`~fairdm.contrib.import_export.schema.number_example`
+
+- **Signature**: `number_example(column)`
+- **Returns**: An example number inside the column's range and decimal places
+
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def builder_functions
+:end-before: def widget_functions
+:caption: reference/table_schema.py
+```
 
 ## Widgets
 
 A widget reads a cell into the value a model field stores and writes a stored value back as a cell, and a value it writes reads back as the same value. A cell it cannot read is refused with a message that names the problem. Every widget subclasses {py:class}`~fairdm.contrib.import_export.widgets.CellWidget`, and a kind with no widget gets {py:class}`~fairdm.contrib.import_export.widgets.TextCellWidget`.
 
-| Function | Returns |
-|---|---|
-| {py:func}`~fairdm.contrib.import_export.widgets.widget_for` `(column, dataset=None, user=None)` | The widget of a column. A `sample` column gets a `SampleCellWidget` of the dataset and user |
-| {py:func}`~fairdm.contrib.import_export.widgets.render_cell` `(column, instance)` | The cell of a record: its portal ID for `portal_id`, the sample's name for `sample_name`, a point's latitude or longitude for those columns, and otherwise the attribute written by the widget |
+### {py:func}`~fairdm.contrib.import_export.widgets.widget_for`
+
+- **Signature**: `widget_for(column, dataset=None, user=None)`
+- **Returns**: The widget of a column. A `sample` column gets a `SampleCellWidget` of the dataset and user
+
+### {py:func}`~fairdm.contrib.import_export.widgets.render_cell`
+
+- **Signature**: `render_cell(column, instance)`
+- **Returns**: The cell of a record: its portal ID for `portal_id`, the sample's name for `sample_name`, a point's latitude or longitude for those columns, and otherwise the attribute written by the widget
+
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def widget_functions
+:end-before: def clean_yes
+:caption: reference/table_schema.py
+```
 
 `WIDGETS` maps each kind but `sample` to its class.
 
@@ -151,12 +252,14 @@ A widget reads a cell into the value a model field stores and writes a stored va
 
 A spreadsheet's own date or time cell reads the same as its text, and an empty cell reads as `None`. A number is written with a point for decimals, and `12,5` is refused with a message that says so, since a comma could also be a thousands separator. A number is refused too with more decimal places than the column allows or outside its `minimum` and `maximum`. A `sample` cell never reveals a sample the person importing may not see: a portal ID or Local ID that matches nothing visible is refused in the same words as one that does not exist.
 
-```pycon
->>> from fairdm.contrib.import_export.widgets import BooleanCellWidget
->>> column = schema.get("local_id")
->>> BooleanCellWidget(column).clean("ja")
-True
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def clean_yes
+:end-before: def definition_methods
+:caption: reference/table_schema.py
 ```
+
+The widget reads `"ja"` as `True`.
 
 ## The column guide
 
@@ -166,8 +269,9 @@ True
 |---|---|---|
 | `schema` | `TableSchema` | The type's table schema |
 
-```html
-<c-import.guide :schema="schema" />
+```{literalinclude} ../example/reference/templates/reference/table_schema.html
+:language: html
+:caption: reference/templates/reference/table_schema.html
 ```
 
 ## Import definitions
@@ -181,20 +285,55 @@ An {py:class}`~fairdm.contrib.import_export.definitions.ImportDefinition` names 
 | `formats` | The names of the file formats it is offered in |
 | `kind` | `sample` or `measurement` |
 
-| Method | Returns |
-|---|---|
-| `table_schema()` | The type's schema, from its configuration |
-| `resource(dataset, **options)` | The resource that imports a file of the type into a dataset, with `mode`, `empty`, `user` and `columns` as `build_resource` takes them |
+### `table_schema`
+
+- **Signature**: `table_schema()`
+- **Returns**: The type's schema, from its configuration
+
+### `resource`
+
+- **Signature**: `resource(dataset, **options)`
+- **Returns**: The resource that imports a file of the type into a dataset, with `mode`, `empty`, `user` and `columns` as `build_resource` takes them
+
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def definition_methods
+:end-before: def registry_methods
+:caption: reference/table_schema.py
+```
 
 {py:class}`~fairdm.contrib.import_export.definitions.ImportDefinitions` holds a portal's definitions in `import_definitions`, and `register` and `get_definition` in the same module are its methods of those names.
 
-| Method | Returns or does |
-|---|---|
-| `format_names()` | The lower-case title of each format in `IMPORT_FORMATS` that can import, such as `csv` and `xlsx` |
-| `built_in()` | One definition for each registered type, samples first |
-| `register(definition)` | Adds a definition of your own. Raises `ValueError` when the name is known or the model is not registered |
-| `all(kind=None)` | The built-in definitions then the added ones, limited to `sample` or `measurement` when `kind` is given |
-| `get(name)` | The definition with a name, or `None` |
+### `format_names`
+
+- **Signature**: `format_names()`
+- **What it does**: The lower-case title of each format in `IMPORT_FORMATS` that can import, such as `csv` and `xlsx`
+
+### `built_in`
+
+- **Signature**: `built_in()`
+- **What it does**: One definition for each registered type, samples first
+
+### `register`
+
+- **Signature**: `register(definition)`
+- **What it does**: Adds a definition of your own. Raises `ValueError` when the name is known or the model is not registered
+
+### `all`
+
+- **Signature**: `all(kind=None)`
+- **What it does**: The built-in definitions then the added ones, limited to `sample` or `measurement` when `kind` is given
+
+### `get`
+
+- **Signature**: `get(name)`
+- **What it does**: The definition with a name, or `None`
+
+```{literalinclude} ../example/reference/table_schema.py
+:language: python
+:start-at: def registry_methods
+:caption: reference/table_schema.py
+```
 
 ## The Table Schema address
 

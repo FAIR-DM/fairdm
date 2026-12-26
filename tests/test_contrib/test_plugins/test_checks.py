@@ -58,6 +58,23 @@ class TestUniqueness:
             class Beta(Plugin, TemplateView):
                 name = "collide"
 
+    def test_a_name_clash_names_the_plugin_that_holds_the_name(self):
+        @plugins.register(Sample)
+        class Holder(Plugin, TemplateView):
+            name = "held"
+
+        with pytest.raises(
+            PluginRegistrationError,
+            match=(
+                r"Claimant registered against Sample: "
+                r"Holder already uses the name 'held'"
+            ),
+        ):
+
+            @plugins.register(Sample)
+            class Claimant(Plugin, TemplateView):
+                name = "held"
+
     def test_the_same_name_on_different_records_is_allowed(self):
         @plugins.register(Sample)
         class OnSample(Plugin, TemplateView):
@@ -79,7 +96,8 @@ class TestUniqueness:
             PluginRegistrationError,
             match=(
                 r"Twice registered against Sample: "
-                r"another plugin already uses the name 'twice'"
+                r"tests\.test_contrib\.test_plugins\.test_checks\.[\w.<>]*Twice "
+                r"already uses the name 'twice'"
             ),
         ):
             plugins.register(Sample)(Twice)

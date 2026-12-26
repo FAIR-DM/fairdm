@@ -1,0 +1,5 @@
+{# example: permalink-tag #}
+{% load fairdm %}
+{% permalink record as permalink %}
+<c-card.identifiers :identifiers="identifiers" portal_id="{{ record.uuid }}" permalink="{{ permalink }}" />
+{# end of example #}

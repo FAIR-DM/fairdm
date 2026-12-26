@@ -2,128 +2,166 @@
 
 `Identifying` reads a person's ORCID iD and the other identifiers they hold, and keeps the profile's ORCID identifier in step with the ORCID account they signed in with.
 
-```python
-from allauth.socialaccount.models import SocialAccount
-
-from fairdm.contrib.contributors.services.identifying import Identifying
-
-account = SocialAccount.objects.get(user=ada, provider="orcid")
-Identifying(ada).link_orcid(account)
-Identifying(ada).orcid()  # "0000-0002-1825-0097"
-```
-
 An iD counts only when the person [signed in with it](../guides/accounts-and-profiles.md#orcid-identity). Each identifier is a [`ContributorIdentifier`](contributor-identifier.md) row, and the [identifiers step](onboarding-steps.md#identifiersstepview) draws them.
+
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def start(
+:end-before: def formats(
+```
 
 ## The Identifying class
 
 {py:class}`Identifying(person) <fairdm.contrib.contributors.services.identifying.Identifying>` takes the person whose identifiers it reads and changes, and holds them as `person`.
 
-| Member | Kind | Returns |
-|---|---|---|
-| `FORMATS` | class attribute | For each offered type, its `label`, `pattern` and `example` |
-| `normalise(type_, value)` | classmethod | The stored form, or `None` |
-| `shown(type_, value)` | staticmethod | The form a reader is shown |
-| `holder_of(type_, value, exclude=None)` | staticmethod | The identifier row holding the value, or `None` |
-| `orcid_account()` | method | The person's `SocialAccount` of provider `orcid`, or `None` |
-| `orcid()` | method | The iD the person proved, or `None` |
-| `link_orcid(account)` | method | `None` |
-| `unlink_orcid(account)` | method | `None` |
-| `other_identifiers()` | method | A queryset of `ContributorIdentifier` |
-| `save_other_identifiers(rows)` | method | `None` |
-
 ### FORMATS
 
-`FORMATS` maps each type a person is offered to a dictionary of `label`, `pattern` and `example`. The pattern is applied with `fullmatch` to a value in upper case without spaces, so a trailing newline or a non-ASCII digit never matches.
+- **Type**: A class attribute, a dictionary.
+- **What it does**: Maps each type a person is offered to a dictionary of `label`, `pattern` and `example`. The pattern is applied with `fullmatch` to a value in upper case without spaces, so a trailing newline or a non-ASCII digit never matches.
 
 | Type | Pattern | Example |
 |---|---|---|
 | `RESEARCHER_ID` | One to three capital letters, a hyphen, four digits, a hyphen, four digits | `A-1234-2008` |
 | `ISNI` | Fifteen digits and a digit or `X` | `0000 0001 2345 6789` |
 
-```python
-from fairdm.core.vocabularies import RESEARCHER_ID
-
-Identifying.FORMATS[RESEARCHER_ID]["example"]  # "A-1234-2008"
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def formats(
+:end-before: def normalise(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.normalise`
 
-`normalise(type_, value)` upper-cases a typed value, removes its spaces and returns it when it matches the type's pattern, `None` when it does not.
+- **Signature**: `normalise(type_, value)`, a class method.
+- **What it does**: Upper-cases a typed value, removes its spaces and checks it against the type's pattern.
+- **Returns**: The stored form, or `None` when it does not match.
 
-```python
-Identifying.normalise(RESEARCHER_ID, "a-1234-2008")  # "A-1234-2008"
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def normalise(
+:end-before: def shown(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.shown`
 
-`shown(type_, value)` writes an ISNI of sixteen characters in four groups of four and any other value as it is.
+- **Signature**: `shown(type_, value)`, a static method.
+- **What it does**: Writes an ISNI of sixteen characters in four groups of four and any other value as it is.
+- **Returns**: The form a reader is shown.
 
-```python
-Identifying.shown(ISNI, "0000000123456789")  # "0000 0001 2345 6789"
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def shown(
+:end-before: def holder_of(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.holder_of`
 
-`holder_of(type_, value, exclude=None)` finds the row that holds the value in any identifier model. An ISNI is compared with its spaces removed on both sides, so either spelling finds it. `exclude` is a contributor whose own identifiers are not counted.
+- **Signature**: `holder_of(type_, value, exclude=None)`, a static method.
+- **Default**: `exclude` is `None`.
+- **What it does**: Finds the row that holds the value in any identifier model. An ISNI is compared with its spaces removed on both sides, so either spelling finds it.
+- **Accepts**: `exclude` is a contributor whose own identifiers are not counted.
+- **Returns**: The identifier row, or `None`.
 
-```python
-Identifying.holder_of(ORCID, "0000-0002-1825-0097", exclude=ada)
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def holder_of(
+:end-before: def orcid_account(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.orcid_account`
 
-`orcid_account()` returns the person's allauth `SocialAccount` of provider `orcid`, or `None`.
+- **Signature**: `orcid_account()`
+- **Returns**: The person's allauth `SocialAccount` of provider `orcid`, or `None`.
 
-```python
-Identifying(ada).orcid_account()
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def orcid_account(
+:end-before: def orcid(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.orcid`
 
-`orcid()` returns the iD only when the person has an ORCID account and their profile holds an ORCID identifier equal to its `uid`. An account with no matching identifier, or an identifier with no account, gives `None`.
+- **Signature**: `orcid()`
+- **What it does**: Reads the iD only when the person has an ORCID account and their profile holds an ORCID identifier equal to its `uid`. An account with no matching identifier, or an identifier with no account, gives `None`.
+- **Returns**: The iD the person proved, or `None`.
 
-```python
-Identifying(ada).orcid()
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def orcid(
+:end-before: def link_orcid(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.link_orcid`
 
-`link_orcid(account)` puts the account's iD on the profile. When any profile already holds the iD, the person's own or another, nothing changes. Otherwise the person's own ORCID identifier takes the new value, or one is created. A save that loses a race for the same value leaves the profile as it was.
+- **Signature**: `link_orcid(account)`
+- **What it does**: Puts the account's iD on the profile. When any profile already holds the iD, the person's own or another, nothing changes. Otherwise the person's own ORCID identifier takes the new value, or one is created. A save that loses a race for the same value leaves the profile as it was.
+- **Returns**: `None`.
 
-```python
-Identifying(ada).link_orcid(account)
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def link_orcid(
+:end-before: def unlink_orcid(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.unlink_orcid`
 
-`unlink_orcid(account)` deletes the person's ORCID identifier whose value is the account's `uid`. Pass the account allauth sent, because its row is already gone.
+- **Signature**: `unlink_orcid(account)`
+- **What it does**: Deletes the person's ORCID identifier whose value is the account's `uid`.
+- **Accepts**: The account allauth sent, because its row is already gone.
+- **Returns**: `None`.
 
-```python
-Identifying(ada).unlink_orcid(account)
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def unlink_orcid(
+:end-before: def other_identifiers(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.other_identifiers`
 
-`other_identifiers()` returns the person's `ContributorIdentifier` rows of the offered types, ordered by type.
+- **Signature**: `other_identifiers()`
+- **What it does**: Reads the person's `ContributorIdentifier` rows of the offered types, ordered by type.
+- **Returns**: A queryset.
 
-```python
-Identifying(ada).other_identifiers()
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def other_identifiers(
+:end-before: def save_other_identifiers(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.save_other_identifiers`
 
-`save_other_identifiers(rows)` takes `(type, value)` pairs, one for each type, with each value already as stored. In one transaction it updates or creates the identifier of each type given and deletes the offered types not given. A type that is not offered is never touched. It raises a `ValidationError` without a code, "Another profile in the portal already holds one of these.", and saves nothing, when another profile holds a value in any identifier table, an ISNI in either spelling.
+- **Signature**: `save_other_identifiers(rows)`
+- **What it does**: In one transaction, updates or creates the identifier of each type given and deletes the offered types not given. A type that is not offered is never touched.
+- **Accepts**: `(type, value)` pairs, one for each type, with each value already as stored.
+- **Returns**: `None`.
+- **Raises**: A `ValidationError` without a code, "Another profile in the portal already holds one of these.", when another profile holds a value in any identifier table, an ISNI in either spelling. Nothing is saved.
 
-```python
-Identifying(ada).save_other_identifiers([(RESEARCHER_ID, "A-1234-2008")])
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def save_other_identifiers(
+:end-before: def offered_types(
 ```
 
 ## The offered types
 
 `PERSON_IDENTIFIER_TYPES` is `(RESEARCHER_ID, ISNI)`, the types a person may type beside their ORCID iD. The iD itself is never typed, because signing in to ORCID is what proves it.
 
-```python
-from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def offered_types(
+:end-before: def connect_receiver(
 ```
 
 ## {py:class}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter`
@@ -143,7 +181,25 @@ A refusal redirects to the address the person started from, which allauth keeps 
 
 Both receivers are connected in `ContributorsConfig.ready()`. Each acts only for the `orcid` provider and on the user of the login or account it was sent, never on `request.user`, because `request` is `None` when an ORCID sign-in claims an unclaimed profile.
 
-| Receiver | Signal | Calls |
-|---|---|---|
-| {py:func}`~fairdm.contrib.contributors.signals.link_orcid_on_connect` | allauth `social_account_added` | `Identifying(user).link_orcid(account)` |
-| {py:func}`~fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect` | allauth `social_account_removed` | `Identifying(user).unlink_orcid(account)` |
+### {py:func}`~fairdm.contrib.contributors.signals.link_orcid_on_connect`
+
+- **Signature**: `link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs)`
+- **What it does**: Receives allauth's `social_account_added` and calls `Identifying(user).link_orcid(account)`.
+
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def connect_receiver(
+:end-before: def disconnect_receiver(
+```
+
+### {py:func}`~fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect`
+
+- **Signature**: `unlink_orcid_on_disconnect(sender, request=None, socialaccount=None, **kwargs)`
+- **What it does**: Receives allauth's `social_account_removed` and calls `Identifying(user).unlink_orcid(account)`.
+
+```{literalinclude} ../example/reference/identifying.py
+:language: python
+:caption: reference/identifying.py
+:start-at: def disconnect_receiver(
+```

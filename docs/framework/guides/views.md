@@ -92,34 +92,18 @@ On a sediment sample `base_object` is a `SedimentSample`, and `non_polymorphic_o
 
 A form built on `SampleFormMixin` takes the request and uses it to decide which datasets the person may choose, and it withholds `dataset` from someone who can't manage a saved sample. A view that uses one passes the request on:
 
-```python
-from sediments.forms import SedimentSampleForm
-
-from fairdm.views import FairDMUpdateView
-
-
-class SampleEdit(FairDMUpdateView):
-    form_class = SedimentSampleForm
-
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs["request"] = self.request
-        return kwargs
+```{literalinclude} ../example/portal/sample_edit.py
+:language: python
+:caption: portal/sample_edit.py
 ```
 
 `FairDMDeleteView` shows a confirmation page. A record that something else relies on can't be deleted, and the page lists what is in the way and offers no way to confirm. `require_confirmation` makes the person type the record's name, and `show_related_objects` lists what goes with it.
 
 `CreatedByUserMixin` is for a view that creates a project or a dataset. On a valid form it sets `created_by` to the signed-in user, saves, and credits that user at the manage level through the [`Crediting` service](contributors-and-credit.md). The project and dataset create views use it, so a portal that replaces one keeps the step by keeping the mixin:
 
-```python
-from django.contrib.auth.mixins import LoginRequiredMixin
-
-from fairdm.views import FairDMCreateView
-from fairdm.views.mixins import CreatedByUserMixin
-
-
-class FieldProjectCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):
-    pass
+```{literalinclude} ../example/portal/field_project_create.py
+:language: python
+:caption: portal/field_project_create.py
 ```
 
 ## Editing pages

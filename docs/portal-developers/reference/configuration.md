@@ -4,18 +4,16 @@
 
 `fairdm.setup()` takes four arguments, resolves the environment, applies the layers in order and reads the environment files. The `show_config` command reports what it did. The settings it produces, with their defaults, are in [Settings](settings.md). A production portal then runs the checks in [Configuration checks](../../administrators/reference/configuration-checks.md) as it starts, and stops if one fails.
 
-## `fairdm.setup()`
+## {py:func}`fairdm.setup() <fairdm.conf.setup.setup>`
 
-```python
-fairdm.setup(
-    apps: list[str] | None = None,
-    addons: list[str] | None = None,
-    base_dir: Path | None = None,
-    env_file: str | None = None,
-) -> None
-```
+- **Signature**: `fairdm.setup(apps: list[str] | None = None, addons: list[str] | None = None, base_dir: Path | None = None, env_file: str | None = None) -> None`
+- **Default**: Every argument is `None`.
+- **What it does**: Fills the calling module with a complete Django configuration. A portal's settings module calls it once.
+- **Accepts**: The four arguments in the table below, and no settings. Passing any other keyword argument raises `TypeError`.
+- **Returns**: `None`.
+- **Raises**: `ImproperlyConfigured` when an addon's setup module cannot be found or fails while `DJANGO_ENV` is anything but `development`. `SystemCheckError` when `PARLER_LANGUAGES` names a language that `LANGUAGES` does not include.
 
-A portal's settings module calls it once. It fills the calling module with a complete Django configuration and returns nothing.
+The sediment portal's settings module passes only its app:
 
 ```{literalinclude} ../example/config/settings.py
 :language: python
@@ -31,9 +29,13 @@ A portal's settings module calls it once. It fills the calling module with a com
 | `base_dir` | `Path` | The directory above the one holding the calling settings module | The directory FairDM looks in for the environment files, `templates/`, `assets/`, `fixtures/` and `project/locale/`, and where it puts `static/` and `media/`. It becomes the `BASE_DIR` setting. | A `Path` to a directory |
 | `env_file` | `str` | `None` | An environment file read last, which overwrites variables already set. A path that does not exist is ignored. | A file path |
 
-`setup()` accepts no settings as arguments. Passing any other keyword argument raises `TypeError`. A setting changes by assignment after the call, which [Changing a setting](../guides/settings.md#changing-a-setting) walks through.
+A setting changes by assignment after the call, which [Changing a setting](../guides/settings.md#changing-a-setting) walks through. This settings module passes the directory and an environment file as well:
 
-`setup()` raises `ImproperlyConfigured` when an addon's setup module cannot be found or fails while `DJANGO_ENV` is anything but `development`. It raises `SystemCheckError` when `PARLER_LANGUAGES` names a language that `LANGUAGES` does not include.
+```{literalinclude} ../example/reference/configuration.py
+:language: python
+:caption: A settings module that passes base_dir and env_file
+:start-at: from pathlib import Path
+```
 
 `setup()` adds four names to the calling module besides the settings:
 
@@ -85,6 +87,7 @@ The baseline loads these modules in this order, and a module may read names an e
 | `cache.py` | `CACHES` |
 | `static_media.py` | Static files, media storage and thumbnails |
 | `celery.py` | The `CELERY_*` settings |
+| `control_room.py` | The Django Control Room dashboard's apps and the settings of its Redis, cache and Celery panels |
 | `auth.py` | Authentication backends, allauth, sign-in and profile forms |
 | `logging.py` | `LOGGING` and Sentry |
 | `email.py` | The email backend and addresses |

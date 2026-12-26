@@ -831,7 +831,7 @@ Five flags on changed tests, all additive: new test classes, plus two existing a
   `UserAdmin._may_manage_persons` in `fairdm/contrib/contributors/admin.py` asks
   `contributors.change_person`, and the Portal Administrator holds that permission so that it can
   edit a person's roles (D15). The merge and invitation actions and the merge view are therefore
-  open to both roles, which `docs/administrators/reference/portal-roles.md` states. D13 says no
+  open to both roles, which `docs/administrators/guides/portal-roles.md` states. D13 says no
   role but the Community Manager holds them, and D21's "Revisit if" names exactly this case.
   **Ruled by the maintainer on 2026-12-16: only the Community Manager may merge people and send
   invitations.** A Portal Administrator who needs to do this is given the Community Manager role as
@@ -882,7 +882,7 @@ Five flags on changed tests, all additive: new test classes, plus two existing a
   Community group is in `fairdm/menus.py`, flattened by #540 (Flatten the fairdm.menus package
   into a single module), and now also holds "Manage an organisation" and "Requests to review"
   (research R8). The administrator's reference is
-  `docs/administrators/reference/portal-roles.md` (#572, Rewrite the administrators' guide as
+  `docs/administrators/guides/portal-roles.md` (#572, Rewrite the administrators' guide as
   how-to guides and screen reference), not `docs/portal-administration/roles.md`, and the
   developer's reference is `docs/framework/reference/portal-roles.md` (#848,
   Split the developer documentation into Portal developers and Framework), not

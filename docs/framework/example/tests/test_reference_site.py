@@ -216,7 +216,8 @@ def test_every_tag_and_filter_of_the_three_libraries_has_an_entry():
     headings = {}
     for section in sections[1:]:
         title, _, body = section.partition("\n")
-        headings[title] = set(re.findall(r"^### `(\w+)`", body, re.M))
+        found = re.findall(r"^### \{py:func\}`~?[\w.]*\.(\w+)`", body, re.M)
+        headings[title] = {"notation" if n == "notation_filter" else n for n in found}
     for title, library in (
         ("The `fairdm` library", fairdm_tags),
         ("The `plugin_tags` library", plugin_tags),
@@ -537,7 +538,7 @@ def test_the_seven_kinds_are_registered_in_the_order_the_page_gives():
     assert [name for name in names if name in ours] == ours
     text = page("site-search.md")
     for name in ours:
-        assert f"| `{name}` |" in text
+        assert f'name = "{name}"' in text
 
 
 def test_each_kind_has_the_filter_set_and_ordering_the_table_gives():
@@ -614,19 +615,6 @@ def test_a_doi_prefix_alone_finds_no_literature():
     assert not LiteratureKind().find("doi:", request).exists()
 
 
-def test_the_example_kind_on_the_page_runs():
-    code = blocks(page("site-search.md"), "python")[0]
-    namespace = {}
-    run(code, "site-search.md", namespace)
-    kind = namespace["SedimentKind"]()
-    assert kind.name == "sediments"
-    assert kind.ordering == ("name", "pk")
-    assert kind.describe(type("Item", (), {"local_id": "LC-14"})) == (
-        "Sediment core",
-        "LC-14",
-    )
-
-
 # Record fields -----------------------------------------------------------------
 
 
@@ -697,10 +685,9 @@ def test_a_field_refuses_what_the_page_says_it_refuses():
 
 
 def test_the_two_example_forms_on_the_page_build():
-    code = "\n".join(blocks(page("record-fields.md"), "python")[:1])
-    namespace = {}
-    run(code, "record-fields.md", namespace)
-    form = namespace["CoreForm"]()
+    from reference.record_fields import core_form
+
+    form = core_form()()
     assert set(form.fields) == {
         "dataset",
         "projects",
@@ -712,19 +699,18 @@ def test_the_two_example_forms_on_the_page_build():
     assert form.fields["dataset"].scope == "edit"
 
 
-def test_the_other_example_blocks_on_the_page_run():
-    namespace = {}
-    for code in blocks(page("record-fields.md"), "python"):
-        if not any(
-            name in code
-            for name in ("CoreFilter", "CoreTagsForm", "LabForm", "CoreSourceForm")
-        ):
-            continue
-        run(code, "record-fields.md", namespace)
-    assert namespace["CoreFilter"].base_filters["dataset"].extra["scope"] == "public"
-    assert namespace["CoreTagsForm"]().fields["tags"].allow_new is True
-    assert namespace["LabForm"]().fields["ror"].label == "ROR ID"
-    assert namespace["CoreSourceForm"]().fields["publication"].label == "Publication"
+def test_the_other_example_forms_on_the_page_build():
+    from reference.record_fields import (
+        core_filter,
+        lab_form,
+        publication_form,
+        tags_form,
+    )
+
+    assert core_filter().base_filters["dataset"].extra["scope"] == "public"
+    assert tags_form()().fields["tags"].allow_new is True
+    assert lab_form()().fields["ror"].label == "ROR ID"
+    assert publication_form()().fields["publication"].label == "Publication"
 
 
 def test_tags_clean_to_stripped_unique_words_and_refuse_a_bad_scope():
@@ -1094,13 +1080,6 @@ def test_the_team_page_lists_holders_by_role_in_a_fixed_number_of_queries(
     assert {"roles", "list_item_template", "grid_config"} <= set(context)
 
 
-def test_the_example_team_view_subclass_builds():
-    code = blocks(page("portal-roles.md"), "python")[-1]
-    namespace = {}
-    run(code, "portal-roles.md", namespace)
-    assert namespace["PortalTeamView"].grid_config["md"] == 3
-
-
 # Record access -----------------------------------------------------------------
 
 
@@ -1279,10 +1258,9 @@ def test_the_manager_only_fields_are_withheld_from_anyone_who_cannot_manage():
     assert ProjectForm.manager_only_fields == ("visibility", "owner")
     assert DatasetForm.manager_only_fields == ("visibility", "project")
     assert SampleFormMixin.manager_only_fields == ("dataset",)
-    code = blocks(page("contribution-levels-and-record-access.md"), "python")[-1]
-    namespace = {}
-    run(code, "levels.md", namespace)
-    form_class = namespace["CoreForm"]
+    from reference.contribution_levels_and_record_access import core_form
+
+    form_class = core_form()
     sample = SedimentSampleFactory()
     stranger = RequestFactory().get("/")
     stranger.user = PersonFactory()

@@ -144,3 +144,71 @@ class TestPersonListSearch:
         response = client.get(reverse("people-list"), {"q": "Bergstrom"})
 
         assert [found.pk for found in response.context["filter"].qs] == [person.pk]
+
+
+@pytest.mark.django_db
+class TestPersonListSort:
+    @pytest.fixture
+    def people(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from fairdm.contrib.contributors.models import Person
+        from fairdm.factories import PersonFactory
+
+        # Created out of name order, and added in neither creation nor name order, so
+        # an ignored sort, a sort on the primary key and a sort on the name each fail.
+        charlie, alpha, bravo = (
+            PersonFactory(name=name) for name in ("Charlie", "Alpha", "Bravo")
+        )
+        now = timezone.now()
+        for person, age in ((bravo, 1), (charlie, 2), (alpha, 3)):
+            Person.objects.filter(pk=person.pk).update(added=now - timedelta(days=age))
+        return {"alpha": alpha, "bravo": bravo, "charlie": charlie}
+
+    @staticmethod
+    def listed(client, **params):
+        response = client.get(reverse("people-list"), params)
+        assert response.status_code == 200
+        return [person.name for person in response.context["object_list"]]
+
+    def test_the_sort_is_drawn_in_the_toolbar_controls_as_on_the_other_lists(
+        self, client, people
+    ):
+        from bs4 import BeautifulSoup
+
+        response = client.get(reverse("people-list"))
+
+        page = BeautifulSoup(response.content, "html.parser")
+        sort = page.select_one('[name="o"]')
+        assert sort is not None
+        assert sort.find_parent(class_="mvp-list-toolbar-controls") is not None
+
+    def test_name_sorts_both_ways(self, client, people):
+        assert self.listed(client, o="name") == ["Alpha", "Bravo", "Charlie"]
+        assert self.listed(client, o="-name") == ["Charlie", "Bravo", "Alpha"]
+
+    def test_date_added_sorts_both_ways(self, client, people):
+        assert self.listed(client, o="added") == ["Alpha", "Charlie", "Bravo"]
+        assert self.listed(client, o="-added") == ["Bravo", "Charlie", "Alpha"]
+
+    def test_people_of_one_name_are_ordered_by_primary_key_on_both_name_sorts(
+        self, client
+    ):
+        from fairdm.factories import PersonFactory
+
+        twins = [PersonFactory(name="Sam Twin") for _ in range(3)]
+        expected = sorted(person.pk for person in twins)
+
+        for key in ("name", "-name"):
+            response = client.get(reverse("people-list"), {"o": key})
+            ordered = [
+                person.pk
+                for person in response.context["object_list"]
+                if person.name == "Sam Twin"
+            ]
+            assert ordered == expected
+
+    def test_an_unknown_sort_leaves_the_default_order(self, client, people):
+        assert self.listed(client, o="password") == self.listed(client)

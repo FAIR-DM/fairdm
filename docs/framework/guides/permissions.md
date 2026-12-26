@@ -2,7 +2,7 @@
 
 What a person may do with a project, dataset, sample or measurement is decided by one number stored on their credit for it, and by the portal role they hold. Every page, list and template asks the same question of the same code, so the answers cannot disagree.
 
-This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where the sample's team sees the loans and the people who may edit the sample decide them. It explains how a level becomes a permission, what a portal role adds, how a page asks and which records a person may see at all. The people who use a portal meet the same rules as [record access](../../users/explanation/record-access.md).
+This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where the sample's team sees the loans and the people who may edit the sample decide them. It explains how a level becomes a permission, what a portal role adds, how a page asks and which records a person may see at all. The people who use a portal meet the same rules as [record access](../../users/guides/access.md).
 
 ## A level on a credit
 
@@ -128,20 +128,9 @@ A listing is one answer for everyone ([ADR 0013](../../adr/0013-a-listing-shows-
 
 django-guardian is still in use for the models the levels don't cover, an organization or a polymorphic model of your own. A permission declared on a polymorphic base is stored under the base's content type, so guardian's functions miss it when you give them a subclass. FairDM's helpers retarget the record to its base when the base declares the permission:
 
-```python
-from fairdm.contrib.contributors.models import Organization
-from fairdm.core.utils import (
-    assign_perm,
-    get_objects_for_user,
-    get_perms,
-    remove_perm,
-)
-
-assign_perm("change_contributor", archivist, repository)
-archivist.has_perm("contributors.change_contributor", repository)  # True
-get_perms(archivist, repository)  # ["change_contributor"]
-get_objects_for_user(archivist, "contributors.change_organization", Organization)
-remove_perm("change_contributor", archivist, repository)
+```{literalinclude} ../example/portal/guarded_permissions.py
+:language: python
+:caption: portal/guarded_permissions.py
 ```
 
 The helpers cover a model that names its base with `type_of`. `Contributor` does, and so does a model of your own that declares it. `get_perms` merges the rows stored against the subclass and against its base. `get_objects_for_user` works out the base permission from the subclass name and narrows your queryset by it.

@@ -629,8 +629,7 @@ def check_dev_accounts_absent(app_configs, **kwargs):
     from django.contrib.auth import get_user_model
 
     from fairdm.management.commands.create_dev_accounts import (
-        DEV_ACCOUNT_EMAILS,
-        EXAMPLE_ACCOUNT_EMAILS,
+        PUBLISHED_PASSWORD_EMAILS,
     )
 
     # `check --deploy` runs every deploy check in any environment, and these accounts
@@ -645,9 +644,9 @@ def check_dev_accounts_absent(app_configs, **kwargs):
 
     try:
         found = sorted(
-            Person.objects.filter(
-                email__in=DEV_ACCOUNT_EMAILS | EXAMPLE_ACCOUNT_EMAILS
-            ).values_list("email", flat=True)
+            Person.objects.filter(email__in=PUBLISHED_PASSWORD_EMAILS).values_list(
+                "email", flat=True
+            )
         )
     except UNREADABLE_DATABASE:
         return []
@@ -834,3 +833,33 @@ def validate_addon_module(addon_name: str, module_path: str, env_profile: str) -
         else:
             logger.warning(f"❌ {error_msg} (skipping in development)")
             return False
+
+
+@register(Tags.compatibility)
+def check_addons_stay_within_contract(app_configs, **kwargs):
+    """Report fairdm.W900 for each FairDM name an addon imports outside the contract.
+
+    Covers every package ``fairdm.setup()`` set out to load, the schema packages it
+    found included. The addon's files are read, never run.
+    """
+    from fairdm.conf.addons import loaded_addons
+    from fairdm.conf.contract import addon_contract
+
+    warnings = []
+    for addon in loaded_addons:
+        for breach in addon_contract.breaches_in_package(addon):
+            imported = f"'{breach.name}' from " if breach.name else ""
+            warnings.append(
+                CheckWarning(
+                    f"Addon '{addon}' imports {imported}'{breach.module}', which is "
+                    "outside what an addon may rely on "
+                    f"({breach.path.name}, line {breach.line}).",
+                    hint=(
+                        "Import a name the addon contract lists, or ask for the name "
+                        "to be added to it."
+                    ),
+                    obj=addon,
+                    id="fairdm.W900",
+                )
+            )
+    return warnings

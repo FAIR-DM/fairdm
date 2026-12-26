@@ -3,11 +3,10 @@
 import django_filters
 from controlled_vocabularies.models import Record
 from django.utils.translation import gettext_lazy as _
-from mvp.filters import SearchFilter
 
 from fairdm.core.filters import DatasetRecordFilterSet, RecordTypeFilter
 from fairdm.core.sample.models import Sample
-from fairdm.core.searching import SearchFields
+from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.vocabularies import SAMPLE_STATUS
 
 
@@ -54,7 +53,7 @@ class SampleFilterMixin(DatasetRecordFilterSet):
         empty_label=_("Any status"),
     )
 
-    q = SearchFilter(fields=SearchFields.sample, label=_("Search"))
+    q = RankedSearchFilter(fields=SearchFields.sample, label=_("Search"))
 
     class Meta:
         fields = ["status", "dataset", "polymorphic_ctype"]

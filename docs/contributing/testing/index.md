@@ -42,6 +42,36 @@ The default options in `pyproject.toml` run the suite in parallel, one worker pe
 class or module kept on one worker. Add `-n0` to run serially, which is easier to read when
 debugging a single test.
 
+## Browser tests
+
+The tests in `tests/test_browser/` drive a real Chromium through Playwright. Chromium is not
+part of `uv sync`, so a machine without it **skips** them: a run shows them as skipped, and
+the rest of the suite is unaffected. In CI a missing browser is a **failure** (the `CI`
+environment variable is `true`), so the checks page never shows a skip as a pass. The `Test
+suite` workflow installs it with `playwright install --with-deps chromium`.
+
+The development image has no Chromium and lacks the system libraries it needs, so a run
+there skips the browser tests, or with `CI=true` fails them. To run them in the image,
+install the browser and its libraries in the same container as `pytest`. Installing system
+libraries needs root, as it does in the workflow, so give that run an environment of its own
+rather than the `venv` volume, whose files belong to the image's user:
+
+```bash
+docker compose up -d postgres redis
+docker compose run --rm --no-deps --user root -e UV_PROJECT_ENVIRONMENT=/tmp/venv django sh -c \
+    "uv sync --locked && uv run playwright install --with-deps chromium && uv run pytest -m e2e"
+```
+
+Nothing survives the container, so the environment and the browser are installed again on
+every run. On your own machine install it once, after `uv sync`:
+
+```bash
+uv run playwright install --with-deps chromium    # --with-deps installs system libraries, and needs sudo on Linux
+uv run pytest -m e2e                              # only the browser tests
+```
+
+`--with-deps` is for Linux. On macOS and Windows, `uv run playwright install chromium` is enough.
+
 ## The test database
 
 The suite builds its database straight from the models (`--no-migrations`) and keeps it between

@@ -66,6 +66,9 @@ class FairDMConfig(AppConfig):
 
         self._check_production_configuration()
 
+        # Importing the module connects its receiver, which sets how close a word
+        # must be for the search to match it on each database connection.
+        from fairdm.db import signals  # noqa: F401
         from fairdm.search import register_kinds
 
         register_kinds()

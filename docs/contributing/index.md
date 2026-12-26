@@ -16,6 +16,7 @@ These pages are for experienced Django developers working on FairDM's own code. 
 - [Working on the documentation](documentation/index.md)
 - [Changing the base views](change-the-base-views.md)
 - [Rebuilding the stylesheet](rebuild-the-stylesheet.md)
+- [Translating FairDM](translations.md)
 
 ## Standards
 
@@ -40,6 +41,7 @@ testing/index
 documentation/index
 change-the-base-views
 rebuild-the-stylesheet
+translations
 standards/testing
 standards/code-documentation
 standards/django

@@ -2,13 +2,12 @@
 
 import django_filters
 from django.utils.translation import gettext_lazy as _
-from mvp.filters import SearchFilter
 
 from fairdm.contrib.autocomplete.fields import SampleMultipleChoiceField
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import DatasetRecordFilterSet, RecordTypeFilter
 from fairdm.core.measurement.models import Measurement
-from fairdm.core.searching import SearchFields
+from fairdm.core.searching import RankedSearchFilter, SearchFields
 
 
 class MeasurementFilterMixin(DatasetRecordFilterSet):
@@ -57,7 +56,7 @@ class MeasurementFilterMixin(DatasetRecordFilterSet):
         empty_label=_("Any type"),
     )
 
-    q = SearchFilter(fields=SearchFields.measurement, label=_("Search"))
+    q = RankedSearchFilter(fields=SearchFields.measurement, label=_("Search"))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

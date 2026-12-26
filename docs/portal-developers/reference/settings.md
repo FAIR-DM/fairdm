@@ -126,6 +126,8 @@ DJANGO_ADMIN_URL=staff/
 
 ## Apps, middleware and templates
 
+These settings choose the apps Django loads, the middleware every request passes through and the template engine. The sediment portal names its app in the call that builds its settings:
+
 ```{literalinclude} ../example/config/settings.py
 :language: python
 :caption: config/settings.py
@@ -159,14 +161,14 @@ DJANGO_ADMIN_URL=staff/
 ### `INSTALLED_APPS`
 
 - **Type**: `list[str]`
-- **Default**: In this order, Django's admin-related apps and `django.contrib` apps, the apps in [`FAIRDM_APPS`](#fairdm_apps), `fairdm` and its own apps, then the third-party apps FairDM needs. Development appends `django_browser_reload` when that package is installed.
+- **Default**: In this order, Django's admin-related apps and `django.contrib` apps, `django_cleanup` and `fairdm.contrib.formats`, the apps in [`FAIRDM_APPS`](#fairdm_apps), `fairdm` and its own apps, then the third-party apps FairDM needs. Development appends `django_browser_reload` when that package is installed, and puts `dj_urls_panel` and `dj_signals_panel` ahead of `dj_control_room` when their packages are installed.
 - **What it does**: The apps Django loads. The order matters, because Django takes the first template and static file it finds for a path.
 - **Accepts**: A list of app module paths or app configuration paths. Name a portal's apps in `fairdm.setup(apps=[...])` so they come before FairDM's. An app added by assignment after the call comes last and cannot override a FairDM template.
 
 ### `MIDDLEWARE`
 
 - **Type**: `list[str]`
-- **Default**: In this order, `SecurityMiddleware`, WhiteNoise, django-cors-headers, sessions, CSRF, authentication, `mvp_compliance.middleware.AgreementMiddleware`, messages, locale, `mvp.middleware.PreferencesMiddleware`, common, current site, clickjacking, allauth's account middleware, django-htmx, django-tomselect and django-hijack. Development appends `django_browser_reload.middleware.BrowserReloadMiddleware` when `django_browser_reload` is installed.
+- **Default**: In this order, `SecurityMiddleware`, WhiteNoise, django-cors-headers, sessions, CSRF, authentication, `mvp_compliance.middleware.AgreementMiddleware`, messages, locale, `mvp.middleware.PreferencesMiddleware`, common, current site, clickjacking, allauth's account middleware, `fairdm.contrib.onboarding.middleware.OnboardingMiddleware`, django-htmx, django-tomselect and django-hijack. Development appends `django_browser_reload.middleware.BrowserReloadMiddleware` when `django_browser_reload` is installed.
 - **What it does**: The request and response middleware. Security, WhiteNoise and authentication must keep their places, and the agreement middleware must come after authentication. The preferences middleware must come after authentication and locale, because it replaces the language the locale middleware chose with the one a signed-in person picked.
 - **Accepts**: A list of dotted paths. Add a portal's own middleware by assignment after `fairdm.setup()`.
 
@@ -174,8 +176,8 @@ DJANGO_ADMIN_URL=staff/
 
 - **Type**: `list[dict]`
 - **Default**: One Django template backend with `DIRS` set to `[BASE_DIR / "templates"]`. Its context processors are Django's `auth`, `messages`, `i18n`, `debug`, `request`, `media`, `csrf`, `tz` and `static`, then `fairdm.utils.context_processors.fairdm` and `mvp.context_processors.mvp_config`. Its builtins are `django.templatetags.i18n` and `easy_icons.templatetags.easy_icons`.
-- **What it does**: The template engine configuration. The two FairDM context processors supply `config`, `identity`, `theme_options`, `registry`, `page_config` and `json_config` to every template.
-- **Accepts**: Django's `TEMPLATES` format. Add a directory with `TEMPLATES[0]["DIRS"].insert(0, BASE_DIR / "other")` and a context processor by appending to `TEMPLATES[0]["OPTIONS"]["context_processors"]`. Keep the two FairDM processors.
+- **What it does**: The template engine configuration. FairDM's context processor supplies `config`, `identity`, `theme_options`, `registry`, `page_config` and `json_config` to every template, and django-mvp's supplies [`MVP_CONFIG`](#mvp_config) as `mvp_config`.
+- **Accepts**: Django's `TEMPLATES` format. Add a directory with `TEMPLATES[0]["DIRS"].insert(0, BASE_DIR / "other")` and a context processor by appending to `TEMPLATES[0]["OPTIONS"]["context_processors"]`. Keep the FairDM and django-mvp processors.
 
 ## Page shell and branding
 
@@ -212,9 +214,9 @@ These settings shape the page every screen shares and the portal's branding. The
 ### `MVP_CONFIG`
 
 - **Type**: `dict`
-- **Default**: `{"site_name": <SITE_NAME>, "brand": {"avatar_resolver": "fairdm.contrib.contributors.utils.helpers.avatar_url", "icon_resolver": "fairdm.utils.brand.icon_url"}, "theme": {"default": "fairdm", "dark": "fairdm-dark"}, "layout": {"sidebar": {"title": "FairDM", "collapse": "icons"}, "navbar": {"end": [], "mobile": {"site_name": true}}}, "pwa": {"theme_color": "#F3F6F8"}}`
-- **What it does**: Configures django-mvp's page shell. `site_name` is the name at the end of every page title and the name of the installed app. It is [`SITE_NAME`](#site_name), because django-mvp would otherwise read the `Site` record, which a new portal leaves as `example.com`. `brand.avatar_resolver` is the function that returns the image of an avatar. The FairDM function returns the contributor's 150 by 150 thumbnail for sizes up to `md`, the 600 by 600 thumbnail for `lg` and larger, and `None` when the contributor has no image. `brand.icon_resolver` returns `brand/favicon.svg` for the browser tab and django-mvp's `brand/icon.svg` everywhere else. `layout.sidebar.title` is the text above the sidebar menu. `layout.navbar.end` is empty because the sidebar already carries the sign-in and theme controls. `layout.navbar.mobile.site_name` shows the site's name, the same text as `layout.sidebar.title`, beside the header's icon below the sidebar's breakpoint. The header has no sidebar toggle there because the last item of the mobile dock opens the sidebar. `theme` names the `fairdm` and `fairdm-dark` themes, defined in `fairdm/static/css/fairdm-theme.css`. `pwa` makes the portal installable as an app. Its `theme_color` is the `fairdm` theme's header colour, and the app's four images are FairDM's mark in `fairdm/static/brand/pwa/`. The **Install the app** entry under **Resources** in the sidebar menu opens the page that tells a visitor how to install it. Set `MVP_CONFIG["pwa"] = False` to turn this off, which also removes the entry and its heading.
-- **Accepts**: The format django-mvp reads. Assign items, such as `MVP_CONFIG["layout"]["sidebar"]["title"] = "My Portal"`. The avatar resolver is a dotted path to a function that takes the object and a size and returns an address or `None`.
+- **Default**: `{"site_name": <SITE_NAME>, "brand": {"avatar_resolver": "fairdm.contrib.contributors.utils.helpers.avatar_url", "icon_resolver": "fairdm.utils.brand.icon_url"}, "theme": {"default": "fairdm", "dark": "fairdm-dark"}, "layout": {"sidebar": {"resizable": True}, "navbar": {"end": ["mvp.actions.search"], "actions": ["mvp.actions.theme-cycle", "mvp.actions.language-switcher-modal"], "mobile": {"sidebar_toggle": False}}}, "pwa": {"theme_color": "#F3F6F8"}}`
+- **What it does**: Configures django-mvp's page shell. `site_name` is the name at the end of every page title and the name of the installed app. It is [`SITE_NAME`](#site_name), because django-mvp would otherwise read the `Site` record, which a new portal leaves as `example.com`. `brand.avatar_resolver` is the function that returns the image of an avatar. The FairDM function returns the contributor's 150 by 150 thumbnail for sizes up to `md`, the 600 by 600 thumbnail for `lg` and larger, and `None` when the contributor has no image. `brand.icon_resolver` returns `brand/favicon.svg` for the browser tab and django-mvp's `brand/icon.svg` everywhere else. `layout.sidebar.resizable` lets a visitor drag the sidebar wider or narrower. `layout.navbar.end` puts the site search in the header, before its buttons. `layout.navbar.actions` holds two buttons: one that steps through the light, dark and automatic themes on each click, and one that opens a dialog for choosing the language. `layout.navbar.mobile.sidebar_toggle` is `False` because, below the sidebar's breakpoint, the mobile dock carries the button that opens the sidebar. `theme` names the `fairdm` and `fairdm-dark` themes, defined in `fairdm/static/css/fairdm-theme.css`. `pwa` makes the portal installable as an app. Its `theme_color` is the `fairdm` theme's header colour, and the app's four images are FairDM's mark in `fairdm/static/brand/pwa/`. The **Install the app** entry under **Resources** in the sidebar menu opens the page that tells a visitor how to install it. Set `MVP_CONFIG["pwa"] = False` to turn this off, which also removes the entry and its heading.
+- **Accepts**: The format django-mvp reads. Assign items, as the sediment portal does for `theme` in the example above. The avatar resolver is a dotted path to a function that takes the object and a size and returns an address or `None`.
 
 ### `PAGE_CONFIG`
 
@@ -238,7 +240,7 @@ These settings change the landing page. The sediment portal sets them in its set
 
 - **Type**: `dict`
 - **Default**: Not set. A key you leave out keeps the value in the table below, which comes from `FairDMHomeView.hero_defaults`.
-- **What it does**: The words and picture of the hero on the landing page that visitors who have not signed in see. [Home page](home-page.md) describes the page.
+- **What it does**: The words and picture of the hero on the [home page](home-page.md) that visitors who have not signed in see.
 - **Accepts**: A dictionary with any of these keys.
 
 | Key | Default | What it does and what it accepts |
@@ -293,7 +295,7 @@ These settings choose the languages, the time zone and where fixtures are found.
 
 - **Type**: `list[str]`
 - **Default**: `[str(BASE_DIR / "project" / "locale")]`
-- **What it does**: The directories Django searches for translation files, ahead of each app's own.
+- **What it does**: The directories Django searches for translation files, ahead of each app's own, FairDM's German catalogue among them. A string translated here replaces FairDM's translation of it, as [the translations guide](../guides/translations.md) shows.
 - **Accepts**: A list of directory paths.
 
 ### `PARLER_DEFAULT_LANGUAGE_CODE`
@@ -485,7 +487,7 @@ DATABASE_URL=postgis://portal:secret@db:5432/sediments
 
 - **Type**: `str`
 - **Default**: `""`, from the environment variable of the same name
-- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700-no-backup-public-key-is-set), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701-the-backup-public-key-cannot-be-used). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
+- **What it does**: The public key every backup is encrypted to. With it set, each database and media backup is written as a `.gpg` file that only the holder of the private key reads. With it empty, backups are written unencrypted, which a development portal accepts. A production portal with it empty stops with [`fairdm.E700`](../../administrators/reference/configuration-checks.md#fairdme700), and with a value that cannot encrypt with [`fairdm.E701`](../../administrators/reference/configuration-checks.md#fairdme701). FairDM trusts this key for the length of a backup, so the key needs no signing or trusting on the server.
 - **Accepts**: An armoured OpenPGP public key, the text between `-----BEGIN PGP PUBLIC KEY BLOCK-----` and `-----END PGP PUBLIC KEY BLOCK-----`. In an env file it is one line with `\n` in place of each line break, because an env file holds one variable on each line. A real environment variable, or a Compose `environment:` entry, may hold it on several lines. A private key is refused. [Backing up a portal](../how-to/back-up-a-portal.md#encrypt-the-backups) makes the key pair and writes the key on one line.
 
 ### `DATABASES`
@@ -693,12 +695,12 @@ S3_ENDPOINT_URL=https://s3.example.org
 - **Type**: `dict`
 - **Default**: Production: `default` is `storages.backends.s3boto3.S3Boto3Storage` in the bucket `S3_BUCKET_NAME`, `dbbackup` is `S3Boto3Storage` in the same bucket under the location `backups`, or in `BACKUP_S3_BUCKET_NAME` when that is set, and `staticfiles` is `whitenoise.storage.CompressedManifestStaticFilesStorage`. Development: `default` and `staticfiles` are Django's plain file storage, and `dbbackup` is `FileSystemStorage` at the directory in `BACKUP_DIR`, or at `BASE_DIR / "backups"` when `BACKUP_DIR` is empty. Development uses no S3, whatever the `S3_*` variables say.
 - **What it does**: The storage for uploaded files (`default`), collected static files (`staticfiles`) and backups (`dbbackup`). In production, `collectstatic` writes each static file under a name that carries a hash of its content, such as `css/fairdm.3f2a91c0b7d4.css`, with a compressed copy beside it, and `{% static %}` gives that name. A changed file gets a new address on every deploy, so browsers never keep a stale stylesheet or script, and WhiteNoise lets them cache each file for good. The names come from the manifest `collectstatic` writes, so `{% static %}` and `static()` must name a file that exists, and must not run as a module is imported. A path to a missing file stops the page with an error, and a `static()` call at import time stops `collectstatic`. A stylesheet whose `url()` points at a missing file stops `collectstatic` too. Development uses plain storage, so a test needs no collected files.
-- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk) for them.
+- **Accepts**: The format Django reads. Add a storage by assigning an item, such as `STORAGES["exports"] = {...}`. Replace where media or backups go by assigning `STORAGES["default"]` or `STORAGES["dbbackup"]` in the portal's settings. A production portal whose S3 storage names no bucket refuses to start with [`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702). Backups kept on local disk are lost with the server, and production reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700) for them.
 
 ### `THUMBNAIL_ALIASES`
 
 - **Type**: `dict`
-- **Default**: For all models, `core_small` (600 by 400, smart crop) and `core_large` (1200 by 800, smart crop). For the `contributors` app, `thumb` (48 by 48), `small` (150 by 150) and `medium` (600 by 600), all without cropping.
+- **Default**: For all models, `core_small` (600 by 400, smart crop), `core_cover` (1200 wide, without cropping) and `core_large` (1200 by 800, smart crop). For the `contributors` app, `thumb` (48 by 48), `small` (150 by 150) and `medium` (600 by 600), all without cropping.
 - **What it does**: The named thumbnail sizes that FairDM's templates ask for.
 - **Accepts**: The format easy-thumbnails reads. Add an alias by assigning an item. Replacing the dictionary removes the sizes FairDM's pages use.
 
@@ -873,7 +875,7 @@ CELERY_BROKER_URL=redis://queue:6379/0
 
 ## Operations dashboard
 
-These settings configure the Django Control Room dashboard in the administration interface and the panels on it. Each package reads one dictionary. The keys common to all of them are `REQUIRE_SUPERUSER`, `ALLOWED_GROUPS` and `SCOPE_PERMISSIONS`. To change who can open the dashboard, see [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md).
+These settings configure the Django Control Room dashboard in the administration interface and the panels on it. Each package reads one dictionary. The keys common to all of them are `REQUIRE_SUPERUSER`, `ALLOWED_GROUPS` and `SCOPE_PERMISSIONS`, and [changing who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md) uses them.
 
 ### `DJ_CACHE_PANEL_SETTINGS`
 
@@ -1007,10 +1009,12 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 
 ## Authentication and sign-in
 
-These settings configure sign-in, sign-up and the allauth adapters. A portal changes one by assigning it:
+These settings configure sign-in, sign-up and the allauth adapters. A portal changes one by assigning it after `fairdm.setup()`:
 
-```python
-ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
+```{literalinclude} ../example/reference/settings.py
+:language: python
+:start-at: ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
+:end-at: ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
 ```
 
 ### `ACCOUNT_ADAPTER`
@@ -1025,7 +1029,7 @@ ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
 - **Type**: `bool`
 - **Default**: `True`
 - **What it does**: Whether the portal offers account creation. When `False`, the home page drops its create-account links and asks visitors to sign in. FairDM passes it to templates as `config.allow_registration`.
-- **Accepts**: `True` or `False`. To close self-service signup for good, see [FAIRDM_INVITATION_ONLY_SIGNUP](#fairdm_invitation_only_signup) and [How to close self-service signup](../../administrators/how-to/close-self-service-signup.md).
+- **Accepts**: `True` or `False`. Closing self-service signup for good takes [`FAIRDM_INVITATION_ONLY_SIGNUP`](#fairdm_invitation_only_signup), as [the administrators' guide to signup](../../administrators/guides/accounts-and-signup.md#who-may-sign-up) describes.
 
 ### `ACCOUNT_CONFIRM_EMAIL_ON_GET`
 
@@ -1204,10 +1208,12 @@ ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
 
 ## Profiles and claiming
 
-These settings control how a person claims a profile. A portal changes one by assigning it:
+These settings control how a person claims a profile. A portal changes one by assigning it after `fairdm.setup()`:
 
-```python
-CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
+```{literalinclude} ../example/reference/settings.py
+:language: python
+:start-at: CLAIM_TOKEN_MAX_AGE
+:end-at: CLAIM_TOKEN_MAX_AGE
 ```
 
 ### `CLAIM_TOKEN_MAX_AGE`
@@ -1235,17 +1241,19 @@ CLAIM_TOKEN_MAX_AGE = 60 * 60 * 24 * 14  # fourteen days
 
 These settings control the content that records hold, such as the markup rendered text may carry and the default licence. A portal widens what markdown may show by assigning the allowed tags and attributes:
 
-```python
-# Let rendered markdown show images, from https addresses only.
-ALLOWED_HTML_TAGS = [*ALLOWED_HTML_TAGS, "img"]
-ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
+```{literalinclude} ../example/reference/settings.py
+:language: python
+:start-at: Let rendered markdown show images
+:end-at: ALLOWED_HTML_ATTRIBUTES =
 ```
+
+An image address that names a scheme keeps it only when the scheme is in [`ALLOWED_URL_SCHEMES`](#allowed_url_schemes), so `https` and not `http`.
 
 ### `ALLOWED_HTML_ATTRIBUTES`
 
 - **Type**: `dict[str, list[str]]`
 - **Default**: `{"a": ["href", "title"], "abbr": ["title"]}`
-- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. The [Templates and components guide](../../framework/guides/templates-and-components.md#markdown-safely) explains the two steps.
+- **What it does**: The attributes markdown rendering keeps on each tag. Every other attribute is removed. Links also get `rel="noopener noreferrer"`. Rendering and cleaning are two steps, which [markdown in a template](../../framework/guides/templates-and-components.md#markdown-safely) goes through in order.
 - **Accepts**: A dictionary from a tag name to the attribute names kept on it. `rel` cannot be listed for `a`.
 
 ### `ALLOWED_HTML_TAGS`
@@ -1272,7 +1280,7 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 ### `FAIRDM_ALLOWED_IDENTIFIERS`
 
 - **Type**: `dict[str, dict[str, str]]`
-- **Default**: Schemes grouped by model: for `samples.Sample`, `IGSN`; for `contributors.Person`, `ORCID`; for `contributors.Organization`, `ROR`, `GRID`, `Wikidata`, `ISNI` and `Crossref Funder ID`. Each maps the scheme name to its base address, such as `"ROR": "https://ror.org/"`.
+- **Default**: Schemes grouped by model. `samples.Sample` has `IGSN`, `contributors.Person` has `ORCID`, and `contributors.Organization` has `ROR`, `GRID`, `Wikidata`, `ISNI` and `Crossref Funder ID`. Each maps the scheme name to its base address, such as `"ROR": "https://ror.org/"`.
 - **What it does**: The identifier schemes FairDM offers. FairDM combines the inner dictionaries of every model into one list of schemes and does not read the outer keys.
 - **Accepts**: The same shape. Add a scheme by assigning an item to the inner dictionary of a model, such as `FAIRDM_ALLOWED_IDENTIFIERS["samples.Sample"]["IGSN"]`. FairDM reads the setting when `fairdm.utils.choices` is first imported, so set it before then and not in an app that loads later.
 
@@ -1280,7 +1288,7 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 
 - **Type**: `dict`
 - **Default**: `{"keyword_vocabularies": []}`
-- **What it does**: FairDM defines it and no FairDM code reads it, so changing it has no effect.
+- **What it does**: FairDM defines it and no FairDM code acts on it, so changing it has no effect.
 - **Accepts**: A dictionary, with no effect.
 
 ### `FAIRDM_DEFAULT_LICENSE`
@@ -1289,6 +1297,13 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 - **Default**: `"CC BY 4.0"`
 - **What it does**: The name of the licence a new dataset starts with, and the licence FairDM's dataset factory uses. FairDM reads it when a form or factory needs it, so a change applies at once.
 - **Accepts**: The `name` of a `License` row. `docker compose exec django python manage.py seed_licenses` creates `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0`. If no licence has the name, a new dataset starts with none.
+
+### `FAIRDM_DISCOVER_SCHEMAS`
+
+- **Type**: `bool`, read from the environment variable of the same name
+- **Default**: `True`
+- **What it does**: Whether `fairdm.setup()` loads the installed schema packages, the packages that join the `fairdm.schemas` entry point group, after the addons named in `addons`. Set it in `stack.env` or the portal's environment. When discovery is off, `fairdm.setup()` logs one line that says so.
+- **Accepts**: `true`, `on`, `ok`, `y`, `yes` or `1`, in any case, to discover. Any other value, `false` among them, loads only the addons the portal names.
 
 ### `FAIRDM_FACTORIES`
 
@@ -1327,10 +1342,12 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 
 ## REST API
 
-These settings configure the REST framework, the API documentation and CORS. A portal changes a rate by assigning one item:
+These settings configure the REST framework, the API documentation and CORS. A portal changes a rate by assigning one item after `fairdm.setup()`:
 
-```python
-REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
+```{literalinclude} ../example/reference/settings.py
+:language: python
+:start-at: REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
+:end-at: REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
 ```
 
 ### `CORS_ALLOW_ALL_ORIGINS`
@@ -1356,11 +1373,9 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user_day"] = "50000/day"
 
 ### `DEFAULT_THROTTLE_RATES`
 
-A key of [`REST_FRAMEWORK`](#rest_framework).
-
-- **Type**: `dict[str, str or None]`
+- **Type**: `dict[str, str or None]`, a key of [`REST_FRAMEWORK`](#rest_framework)
 - **Default**: The API scopes `anon_burst` at `"30/minute"`, `anon_day` at `"2000/day"`, `user_burst` at `"120/minute"` and `user_day` at `"20000/day"`, and the site search's `search_anon_burst` at `"30/minute"`, `search_panel_anon_burst` at `"120/minute"` and `search_anon_day` at `"1000/day"`. The four search-box scopes are not in the dictionary. When a scope is missing, the search boxes use `autocomplete_anon_burst` at `"60/minute"`, `autocomplete_anon_day` at `"5000/day"`, `autocomplete_user_burst` at `"240/minute"` and `autocomplete_user_day` at `"50000/day"`.
-- **What it does**: How often a caller may use the API, and how often a visitor who is not signed in may use the site search at `search/`. Each kind of API caller has a burst limit over a minute and a limit over a day. A signed-in person is not limited in the site search, and a visitor over a limit gets no results and a `Retry-After` header: the results page answers `429 Too Many Requests`, and the search dialog shows the message in place of its results. `search_anon_burst` counts the results page and `search_panel_anon_burst` the dialog, which asks for results as a person types; `search_anon_day` counts both. The search boxes have limits of their own so typing into one does not use an API allowance. [How callers are limited](../guides/the-api.md#how-callers-are-limited) explains the design.
+- **What it does**: How often a caller may use the API, and how often a visitor who is not signed in may use the site search at `search/`. Each kind of API caller has a burst limit over a minute and a limit over a day. A signed-in person is not limited in the site search, and a visitor over a limit gets no results and a `Retry-After` header: the results page answers `429 Too Many Requests`, and the search dialog shows the message in place of its results. `search_anon_burst` counts the results page and `search_panel_anon_burst` the dialog, which asks for results as a person types. `search_anon_day` counts both. The search boxes have limits of their own so typing into one does not use an API allowance, a design that [how callers are limited](../guides/the-api.md#how-callers-are-limited) sets out.
 - **Accepts**: For each scope, a string of a number, a slash and `second`, `minute`, `hour` or `day`, or `None` for no limit. Change entries and do not replace the dictionary, because the four API scopes must stay. [Changing the API rate limits](../../framework/how-to/change-the-api-rate-limits.md) changes one scope at a time.
 
 ### `FAIRDM_API_DESCRIPTION`
@@ -1400,18 +1415,14 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 ### `NUM_PROXIES`
 
-A key of [`REST_FRAMEWORK`](#rest_framework).
-
-- **Type**: `int`
+- **Type**: `int`, a key of [`REST_FRAMEWORK`](#rest_framework)
 - **Default**: The value of the `NUM_PROXIES` environment variable. Not set when the variable is unset, and a production portal then refuses to start (`fairdm.E601`). A variable that is not a whole number stops the settings from loading.
 - **What it does**: How many proxies stand between a visitor and the portal. The API and the search boxes use it to read the caller's address from `X-Forwarded-For`, so their limits count the right caller.
 - **Accepts**: The exact number of proxies, or `0` for none. A production portal refuses `None`, which reads the whole header. [Counting API callers behind a proxy](../how-to/count-api-callers-behind-a-proxy.md) sets it.
 
 ### `PAGE_SIZE`
 
-A key of [`REST_FRAMEWORK`](#rest_framework).
-
-- **Type**: `int`
+- **Type**: `int`, a key of [`REST_FRAMEWORK`](#rest_framework)
 - **Default**: `100`
 - **What it does**: How many records a list holds when the caller does not ask for another number. `FairDMPagination` reads it when it answers a request.
 - **Accepts**: A whole number that is no larger than `FAIRDM_API_MAX_PAGE_SIZE`.
@@ -1419,7 +1430,9 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 ### `REST_FRAMEWORK`
 
 - **Type**: `dict`
-- **Default**: FairDM sets these keys.
+- **Default**: FairDM sets the keys in the table below.
+- **What it does**: The Django REST framework configuration for the API. Token authentication comes first because the framework answers with 403 instead of 401 when the first authenticator is session authentication.
+- **Accepts**: Django REST framework's format. Assign items and do not replace the dictionary. FairDM's classes are the ones that enforce record visibility, limits and paging, so keep them.
 
 | Key | Default |
 | --- | --- |
@@ -1431,11 +1444,8 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 | `DEFAULT_PAGINATION_CLASS` | `fairdm.api.pagination.FairDMPagination` |
 | `PAGE_SIZE` | `100` |
 | `DEFAULT_THROTTLE_CLASSES` | `fairdm.throttling.AnonBurstThrottle`, `AnonDailyThrottle`, `UserBurstThrottle` and `UserDailyThrottle` |
-| `DEFAULT_THROTTLE_RATES` | The six scopes under [`DEFAULT_THROTTLE_RATES`](#default_throttle_rates) |
+| `DEFAULT_THROTTLE_RATES` | The seven scopes under [`DEFAULT_THROTTLE_RATES`](#default_throttle_rates) |
 | `DEFAULT_FILTER_BACKENDS` | `fairdm.api.filters.FairDMVisibilityFilter`, `fairdm.api.filters.FairDMFilterBackend` and `rest_framework.filters.OrderingFilter` |
-
-- **What it does**: The Django REST framework configuration for the API. Token authentication comes first because the framework answers with 403 instead of 401 when the first authenticator is session authentication.
-- **Accepts**: Django REST framework's format. Assign items and do not replace the dictionary. FairDM's classes are the ones that enforce record visibility, limits and paging, so keep them.
 
 ### `REST_KNOX`
 
@@ -1453,10 +1463,12 @@ A key of [`REST_FRAMEWORK`](#rest_framework).
 
 ## Legal documents
 
-django-mvp-compliance reads these settings. FairDM sets one of them. [Legal documents](../../framework/reference/legal-documents.md) describes the pages, and [Legal agreements](../../administrators/explanation/legal-agreements.md) explains the rules.
+django-mvp-compliance reads these settings, which decide who is asked to agree to the [legal documents](../../framework/reference/legal-documents.md) a portal publishes, under the rules of [legal agreements](../../administrators/guides/legal-documents.md). FairDM sets one of them. A portal adds an address that needs no agreement after `fairdm.setup()`:
 
-```python
-MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [*MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS, "/status/"]
+```{literalinclude} ../example/reference/settings.py
+:language: python
+:start-at: MVP_COMPLIANCE_AGREEMENT_EXEMPT_URLS = [
+:end-at: ]
 ```
 
 ### `MVP_COMPLIANCE_AGREEMENT_CHECK_INTERVAL`
@@ -1848,7 +1860,7 @@ BACKUP_KEEP=8
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: The Redis server for the cache in [`CACHES`](#caches), which uses the database the URL names, or `0`. [`CELERY_BROKER_URL`](#celery_broker_url) and [`CELERY_RESULT_BACKEND`](#celery_result_backend) use the same server on databases `1` and `2`, unless their own variables are set. In production it must be set. In development, leaving it unset holds every cache in memory and runs tasks in the calling process.
+- **What it does**: The Redis server for the `default` cache in [`CACHES`](#caches), which uses the database the URL names, or `0`, and for the Redis panel in [`DJ_REDIS_PANEL_SETTINGS`](#dj_redis_panel_settings). [`CELERY_BROKER_URL`](#celery_broker_url) and [`CELERY_RESULT_BACKEND`](#celery_result_backend) use the same server on databases `1` and `2`, unless their own variables are set. In production it must be set. In development, leaving it unset holds every cache in memory and runs tasks in the calling process.
 - **Accepts**: A Redis URL such as `"redis://redis:6379/0"`.
 
 ### `S3_ACCESS_KEY_ID`
@@ -1862,7 +1874,7 @@ BACKUP_KEEP=8
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702-a-file-storage-on-s3-names-no-bucket)).
+- **What it does**: Sets [`AWS_STORAGE_BUCKET_NAME`](#aws_storage_bucket_name), the bucket a production portal keeps its media and its backups in. A production portal refuses to start without it ([`fairdm.E702`](../../administrators/reference/configuration-checks.md#fairdme702)).
 - **Accepts**: A bucket name.
 
 ### `S3_ENDPOINT_URL`

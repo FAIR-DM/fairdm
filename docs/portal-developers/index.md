@@ -20,8 +20,10 @@ Each guide covers one part of a portal from end to end: what it is, how to build
 - [Registering a type](guides/registering-a-type.md)
 - [Forms, tables, filters and the admin](guides/forms-tables-filters-and-the-admin.md)
 - [The API](guides/the-api.md)
+- [Publication addons](guides/publication-addons.md)
 - [The home page and the portal's look](guides/home-page-and-look.md)
 - [Settings](guides/settings.md)
+- [Translations](guides/translations.md)
 - [Deployment](guides/deployment.md)
 - [Developing and testing](guides/developing-and-testing.md)
 
@@ -43,6 +45,7 @@ The reference lists every option of what you write, with an example for each.
 
 - [Model fields](reference/model-fields.md)
 - [Sample](reference/sample.md)
+- [Identifiers](reference/identifiers.md)
 - [Measurement](reference/measurement.md)
 - [Model configuration](reference/model-configuration.md)
 - [Form and filter mixins](reference/form-and-filter-mixins.md)
@@ -72,8 +75,10 @@ guides/fields
 guides/registering-a-type
 guides/forms-tables-filters-and-the-admin
 guides/the-api
+guides/publication-addons
 guides/home-page-and-look
 guides/settings
+guides/translations
 guides/deployment
 guides/developing-and-testing
 ```
@@ -97,6 +102,7 @@ how-to/add-a-start-step-to-a-container
 
 reference/model-fields
 reference/sample
+reference/identifiers
 reference/measurement
 reference/model-configuration
 reference/form-and-filter-mixins

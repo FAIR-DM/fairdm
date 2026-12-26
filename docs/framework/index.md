@@ -15,6 +15,7 @@ The tutorial builds the loans addon from an empty package to a tab, a form and a
 Each guide covers one part of FairDM you extend, from end to end: how it is built, how to hook into it and what it guarantees.
 
 - [Addons](guides/addons.md)
+- [Schema packages](guides/schema-packages.md)
 - [Plugins](guides/plugins.md)
 - [Overview pages](guides/overview-pages.md)
 - [Views](guides/views.md)
@@ -90,6 +91,7 @@ The reference lists FairDM's internals by subject: records and their fields, peo
 - [Transforms](reference/transforms.md)
 - [DataCite writer](reference/datacite.md)
 - [JSON-LD writer](reference/jsonld.md)
+- [Sitemap](reference/sitemap.md)
 - [REST API](reference/rest-api.md)
 - [Site search](reference/site-search.md)
 - [Python API](reference/python-api.md)
@@ -134,6 +136,7 @@ tutorial/index
 :caption: Guides
 
 guides/addons
+guides/schema-packages
 guides/plugins
 guides/overview-pages
 guides/views
@@ -211,6 +214,7 @@ reference/table-schema
 reference/transforms
 reference/datacite
 reference/jsonld
+reference/sitemap
 reference/rest-api
 reference/site-search
 reference/python-api

@@ -26,7 +26,6 @@ from django.db.models.constants import LOOKUP_SEP
 from django.forms import ModelForm
 from django.utils.functional import Promise
 from django.utils.module_loading import import_string
-from django.utils.translation import gettext as _
 from django_filters import FilterSet
 from django_tables2 import Table
 
@@ -241,7 +240,8 @@ class ModelConfiguration:
             generated one.
         admin_class: An admin class, or its dotted path, replacing the generated one.
         display_name: Human-readable name, defaulting to the model's verbose name.
-        description: Description of this model type.
+        description: Description of this model type, defaulting to the model's
+            verbose name.
 
     Args:
         model: The model to configure. Passed positionally, as ``registry.register``
@@ -307,8 +307,6 @@ class ModelConfiguration:
 
         self._validate_model()
 
-        if not self.display_name:
-            self.display_name = str(self.model._meta.verbose_name).title()
         if self.metadata is None:
             self.metadata = ModelMetadata()
 
@@ -616,15 +614,13 @@ class ModelConfiguration:
 
     def get_display_name(self) -> str:
         """Return the human-readable name for this model."""
-        return str(self.display_name) or str(self.model._meta.verbose_name).title()
+        return str(self.display_name) or self.get_verbose_name()
 
     def get_description(self) -> str:
         """Return the description for this model."""
         if self.metadata and self.metadata.description:
             return self.metadata.description
-        return str(self.description) or _("Configuration for %(model)s") % {
-            "model": self.model.__name__
-        }
+        return str(self.description) or self.get_verbose_name()
 
     def get_slug(self) -> str:
         """Return the URL-safe name for this model, used in routes and view names."""

@@ -1,17 +1,15 @@
 # WithheldProfile
 
-{py:class}`~fairdm.contrib.contributors.models.WithheldProfile` keeps the name and personal details of a person who asked not to be named. The person's own row holds only a placeholder, so everything that reads a person gives the placeholder.
+A person who asks not to be named keeps their credits and loses their name.
 
-```python
-from fairdm.contrib.contributors.models import Person
-from fairdm.contrib.contributors.services.withholding import Withholding
+{py:class}`~fairdm.contrib.contributors.models.WithheldProfile` keeps the name and personal details of that person. The person's own row holds only a placeholder, so everything that reads a person gives the placeholder. Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads `details`. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows `details`. A person credited on sediment samples stays credited on them under the placeholder. The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches when a name is withheld, and [ADR 0052](../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md) records why the details move.
 
-ghost = Person.objects.create_unclaimed("Ada", "Lovelace")
-Withholding(ghost).withhold(by=community_manager)
-str(ghost)  # "Name withheld"
+```{literalinclude} ../example/reference/withheld_profile.py
+:language: python
+:caption: reference/withheld_profile.py
+:start-at: def withhold_a_name(
+:end-before: def read_the_kept_details(
 ```
-
-Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads `details`. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows `details`. A person credited on sediment samples stays credited on them under the placeholder. The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches when a name is withheld, and [ADR 0052](../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md) records why the details move.
 
 ## Fields
 
@@ -23,7 +21,7 @@ Every page, list, search, citation, API response and metadata export reads the p
 | `added` | `DateTimeField(auto_now_add=True)` | Set on creation | No, no | The date and time this record was added to the database. |
 | `modified` | `DateTimeField(auto_now=True)` | Set on every save | No, no | The date and time this record was last modified. |
 
-`Meta` names the model "withheld profile". `__str__()` returns the placeholder name and never the details. `details` is written by `Withholding` with these keys.
+`Meta` names the model "withheld profile". `__str__()` returns the placeholder name and never the details. `Withholding` writes `details` with these keys.
 
 | Key | Holds |
 |---|---|
@@ -36,44 +34,68 @@ Every page, list, search, citation, API response and metadata export reads the p
 | `synced_data` | The record fetched from ORCID or ROR |
 | `identifiers` | A list of `{"type", "value"}` entries, one per personal identifier |
 
-```python
-from fairdm.contrib.contributors.models import Person
-
-person = Person.objects.get(name="Name withheld")
-person.withheld.withheld_by  # the person who decided
-person.withheld.details["name"]  # never shown to a visitor
+```{literalinclude} ../example/reference/withheld_profile.py
+:language: python
+:caption: reference/withheld_profile.py
+:start-at: def read_the_kept_details(
+:end-before: def withhold(
 ```
 
 ## Withholding
 
-`Withholding(person)` is the one place names are withheld and restored. A refusal raises {py:class}`~fairdm.contrib.contributors.services.withholding.WithholdingRefused`, whose message is the sentence the person reads. `WITHHELD_NAME` is the translatable placeholder, "Name withheld".
+`Withholding(person)` is the one place names are withheld and restored. The credits, the email, the account state and the affiliations are untouched.
 
-| Method | Takes | Returns | What it does |
-|---|---|---|---|
-| `withhold(by)` | `by`, the person who decides, or `None` | `WithheldProfile` | In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows, empties the names, biography, links, image reference and synced data, and sets `name` to `WITHHELD_NAME` |
-| `restore()` | | `Person` | Copies the details back, recreates the identifiers and deletes the `WithheldProfile` |
+### `WITHHELD_NAME`
 
-Each method refuses, changes nothing and raises `WithholdingRefused` in these cases.
+- **Type**: A translatable string.
+- **Default**: "Name withheld".
+- **What it does**: Is the placeholder every reader of a withheld person gives.
 
-| Method | Case | Message |
-|---|---|---|
-| `withhold()` | The name is already withheld | This profile's name is already withheld. |
-| `withhold()` | `Person.can_sign_in()` is true | Somebody can sign in to this profile, so its name cannot be withheld. |
-| `restore()` | The name is not withheld | This profile's name is not withheld. |
-| `restore()` | An identifier's value is now held by another profile, or the person holds one of its type | An identifier of this profile is now held by another profile, so its name cannot be restored. |
+```{literalinclude} ../example/reference/withheld_profile.py
+:language: python
+:caption: reference/withheld_profile.py
+:start-at: def placeholder_name(
+```
 
-The credits, the email, the account state and the affiliations are untouched. The image file stays on disk and only the reference goes. Recreating an identifier on restore queues a sync, as any new identifier does.
+### {py:meth}`~fairdm.contrib.contributors.services.withholding.Withholding.withhold`
 
-```python
-from fairdm.contrib.contributors.services.withholding import (
-    Withholding,
-    WithholdingRefused,
-)
+- **Signature**: `withhold(by)`
+- **What it does**: In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows, empties the names, biography, links, image reference and synced data, and sets `name` to `WITHHELD_NAME`. The image file stays on disk and only the reference goes.
+- **Accepts**: `by`, the person who decides, or `None`.
+- **Returns**: The `WithheldProfile`.
+- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is already withheld." when the name is already withheld, and with "Somebody can sign in to this profile, so its name cannot be withheld." when `Person.can_sign_in()` is true.
 
-try:
-    Withholding(claimed_person).withhold(by=None)
-except WithholdingRefused as refusal:
-    str(refusal)  # "Somebody can sign in to this profile, so its name cannot be withheld."
+```{literalinclude} ../example/reference/withheld_profile.py
+:language: python
+:caption: reference/withheld_profile.py
+:start-at: def withhold(
+:end-before: def restore(
+```
+
+### {py:meth}`~fairdm.contrib.contributors.services.withholding.Withholding.restore`
+
+- **Signature**: `restore()`
+- **What it does**: Copies the details back, recreates the identifiers and deletes the `WithheldProfile`. Recreating an identifier queues a sync, as any new identifier does.
+- **Returns**: The `Person`.
+- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld, and with "An identifier of this profile is now held by another profile, so its name cannot be restored." when an identifier's value is now held by another profile or the person holds one of its type.
+
+```{literalinclude} ../example/reference/withheld_profile.py
+:language: python
+:caption: reference/withheld_profile.py
+:start-at: def restore(
+:end-before: def refused(
+```
+
+### {py:class}`~fairdm.contrib.contributors.services.withholding.WithholdingRefused`
+
+- **Signature**: `WithholdingRefused`, an `Exception`.
+- **What it does**: Carries the sentence the person reads, in their language, as its message.
+
+```{literalinclude} ../example/reference/withheld_profile.py
+:language: python
+:caption: reference/withheld_profile.py
+:start-at: def refused(
+:end-before: def placeholder_name(
 ```
 
 :::{admonition} A withheld profile cannot be merged or joined

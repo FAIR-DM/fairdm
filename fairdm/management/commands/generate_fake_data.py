@@ -211,8 +211,10 @@ class Command(BaseCommand):
             with transaction.atomic():
                 Measurement.objects.all().delete()
                 Sample.objects.all().delete()
-                # Generated datasets are private, so the privacy-first default manager
-                # would leave every one of them behind.
+                # A published dataset is never deleted, so the clear unpublishes them
+                # first. Generated datasets are private, so the privacy-first default
+                # manager would leave every one of them behind.
+                Dataset.all_objects.filter(published=True).update(published=False)
                 Dataset.all_objects.all().delete()
                 Project.objects.all().delete()
                 Contribution.objects.all().delete()

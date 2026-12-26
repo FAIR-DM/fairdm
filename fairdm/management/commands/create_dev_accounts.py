@@ -82,8 +82,17 @@ PROFILE_ACCOUNTS = (
     ("community-manager.user@example.com", "Community Manager", "User", False, False),
     ("data-curator.user@example.com", "Data Curator", "User", False, False),
 )
+
+#: The account the demo's project seed adds for a project's second team, with the
+#: same password.
+SEED_ACCOUNTS = (("regular.user2@example.com", "Second", "User", False, False),)
 EXAMPLE_ACCOUNT_EMAILS = frozenset(
     account[0] for account in (*EXAMPLE_ACCOUNTS, *PROFILE_ACCOUNTS)
+)
+PUBLISHED_PASSWORD_EMAILS = (
+    DEV_ACCOUNT_EMAILS
+    | EXAMPLE_ACCOUNT_EMAILS
+    | {account[0] for account in SEED_ACCOUNTS}
 )
 
 

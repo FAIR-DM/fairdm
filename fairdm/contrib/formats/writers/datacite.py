@@ -8,7 +8,7 @@ from defusedxml.minidom import parseString
 from django.utils.text import capfirst
 from django.utils.xmlutils import SimplerXMLGenerator
 
-from fairdm.contrib.formats.registry import kind_of
+from fairdm.contrib.formats.registry import UNAVAILABLE, kind_of
 from fairdm.contrib.formats.writers import overview_of
 from fairdm.contrib.formats.writers.jsonld import address_of
 from fairdm.contrib.import_export.utils import SPDX_IDENTIFIERS, datacite_dates
@@ -54,8 +54,6 @@ CONTRIBUTOR_TYPES = frozenset(
         "WorkPackageLeader",
     }
 )
-#: DataCite's own value for a required property the record cannot give.
-UNAVAILABLE = "(:unav)"
 
 
 def leaf(xml, name, text=None, attrs=None):

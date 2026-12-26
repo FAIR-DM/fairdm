@@ -18,7 +18,7 @@ case "${1:-web}" in
   web)
     # Takes a database lock, so web containers that start together migrate one at a time.
     python manage.py migrate_locked
-    # Reads the database and runs gpg, so it runs once here and not in every process (ADR 0056).
+    # Reads the database and runs gpg, so it runs once here and not in every process (ADR 0058).
     python manage.py fairdm_start_checks
     python manage.py collectstatic --noinput
     for step in "$start_dir"/*; do

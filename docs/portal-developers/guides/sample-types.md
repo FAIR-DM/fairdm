@@ -74,13 +74,9 @@ erDiagram
 
 FairDM uses [django-polymorphic](https://django-polymorphic.readthedocs.io/) for this, which builds on Django's multi-table inheritance. You can ask for samples at either level:
 
-```python
-from fairdm.core.sample.models import Sample
-
-from sediments.models import SedimentSample
-
-Sample.objects.all()          # every sample, each one as its own type
-SedimentSample.objects.all()  # only sediment samples
+```{literalinclude} ../example/guides/sample_types.py
+:language: python
+:start-at: from sediments.models
 ```
 
 A list from `Sample.objects` costs one query, and one more for each type it holds. A list of one type, read through its own model, joins its table in the same query.

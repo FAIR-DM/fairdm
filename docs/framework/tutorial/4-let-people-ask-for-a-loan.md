@@ -20,12 +20,10 @@ Create `loans/pages.py`. For now it holds the one page:
 
 A page belongs to a tab through `extra_views`. Open `loans/plugins.py` and add an import below `from .models import Loan`, and an `extra_views` line under `check`:
 
-```python
-from .pages import LoanRequest
-
-...
-
-    extra_views = [LoanRequest]
+```{literalinclude} ../example/loans/plugins_part_4.py
+:language: python
+:caption: loans/plugins.py
+:lines: 2-3, 5-11, 13-24, 27-
 ```
 
 The page takes its address from the tab's, with its own segment added: `/samples/<uuid>/loans/request/`. Its URL name is `sample:loans-loan-request`. The [Plugins guide](../guides/plugins.md#pages-under-one-tab) gives the rest of the rules for these pages.

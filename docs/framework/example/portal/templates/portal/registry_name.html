@@ -1,0 +1,3 @@
+{% load fairdm %}
+{% get_registry_info object as info %}
+{% if info %}{{ info.get_verbose_name_plural }}{% endif %}

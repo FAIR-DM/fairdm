@@ -1,18 +1,12 @@
-"""URL routes for the dataset list, create and record pages."""
+"""URL routes for the dataset list and create pages."""
 
-from django.urls import include, path
+from django.urls import path
 
-from fairdm.plugins import registry
-
-from .models import Dataset
 from .views import DatasetCreateView, DatasetListView
 
+# Mounted with every other record type's pages, after these, so `create` is never
+# read as a `uuid`.
 urlpatterns = [
     path("datasets/", DatasetListView.as_view(), name="dataset-list"),
-    # Declared before the record include, or `create` would be matched as a `uuid`.
     path("datasets/create/", DatasetCreateView.as_view(), name="dataset-create"),
-    path(
-        "datasets/<str:uuid>/",
-        include((registry.get_urls_for_model(Dataset), "dataset")),
-    ),
 ]

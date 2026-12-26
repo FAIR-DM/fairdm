@@ -2,7 +2,27 @@ import json
 
 from django.apps import AppConfig
 
+from fairdm.contrib.formats.publication import (
+    DATACITE_SCHEMA,
+    PublisherSchema,
+    Requirement,
+    publisher_schemas,
+)
 from fairdm.contrib.formats.registry import MetadataFormat, formats
+
+CORE_ARCHIVE = PublisherSchema(
+    key="core-archive",
+    name="Sediment core archive",
+    format_key="datacite",
+    requirements=(
+        *DATACITE_SCHEMA.requirements,
+        Requirement(
+            "geoLocations",
+            "Where the cores were taken",
+            lambda data: bool(data.get("geoLocations")),
+        ),
+    ),
+)
 
 
 def write_dataset_summary(record, request):
@@ -27,3 +47,4 @@ class SedimentsConfig(AppConfig):
                 writer=write_dataset_summary,
             )
         )
+        publisher_schemas.register(CORE_ARCHIVE)

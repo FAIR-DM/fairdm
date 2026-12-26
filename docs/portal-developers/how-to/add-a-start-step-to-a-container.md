@@ -15,10 +15,13 @@ This guide adds a start step that loads the sediment portal's vocabularies. It b
 
    Steps run in the order of their file names, so a number at the front of each name sets the order.
 
-2. Copy the folder into the image. Add this line to the portal's Dockerfile, after the `COPY` that puts the code in `/app`:
+2. Copy the folder into the image. Add the last of these lines to the portal's Dockerfile, after the `COPY` that puts the code in `/app`:
 
-   ```dockerfile
-   COPY --chmod=755 docker-entrypoint.d/ /docker-entrypoint.d/
+   ```{literalinclude} ../example/Dockerfile
+   :language: dockerfile
+   :caption: Dockerfile
+   :start-at: COPY --chown=fairdm:fairdm . /app
+   :emphasize-lines: 2
    ```
 
    `--chmod=755` makes each file executable.

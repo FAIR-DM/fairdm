@@ -1,15 +1,14 @@
 # Managing
 
-`Managing` is the one class that decides who manages an organization: who may ask to, who decides, and who is a member, an administrator or the owner. Its refusals are sentences a page can show as they are.
+`Managing` is the one class that decides who manages an organization: who may ask to, who decides, and who is a member, an administrator or the owner.
 
-```python
-from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
+Its refusals are sentences a page can show as they are. A person asking to manage the survey gets either the recorded request or the sentence that says why not.
 
-managing = Managing(survey, by=ada)
-try:
-    request = managing.take_control(ada, position="Librarian")
-except ManagingRefused as refused:
-    message = str(refused)
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def start(
+:end-before: def route_for(
 ```
 
 The [contributors guide](../guides/contributors-and-credit.md#managing-organizations) teaches how the routes are used, and the [accounts guide](../guides/accounts-and-profiles.md#the-review-page) how a community manager decides the requests that go to them. The models are in [Affiliation](affiliation.md) and [OrganizationRequest](organization-request.md), and a person's address at an organization is found by {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at`.
@@ -25,67 +24,180 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 
 ### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.route_for`
 
-`route_for(person)` returns a `Route` and changes nothing. The first line that fits decides:
+- **Signature**: `route_for(person)`
+- **What it does**: Reads the route that decides a request from the person and changes nothing. The first line that fits decides: `manager` when the person has a current owner or administrator affiliation (an ended one does not count), `managers` when the organization has managers (the person's `email` is evidence only and never decides), `domain` when nobody manages the organization and the person has a verified address at one of its domains, and `community` otherwise.
+- **Accepts**: A `Person`.
+- **Returns**: A `Route`.
 
-| `kind` | When |
-|---|---|
-| `manager` | The person has a current owner or administrator affiliation. An ended one does not count |
-| `managers` | The organization has managers. The person's `email` is evidence only and never decides |
-| `domain` | Nobody manages the organization and the person has a verified address at one of its domains |
-| `community` | None of the above |
-
-```python
-managing.route_for(ada).kind  # "domain"
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def route_for(
+:end-before: def has_waiting_request(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.has_waiting_request`
 
-`has_waiting_request(person)` returns `True` when the person has a pending `OrganizationRequest` for the organization.
+- **Signature**: `has_waiting_request(person)`
+- **What it does**: Asks whether the person has a pending `OrganizationRequest` for the organization.
+- **Returns**: `True` or `False`.
 
-```python
-managing.has_waiting_request(ada)
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def has_waiting_request(
+:end-before: def take_control(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.take_control`
 
-`take_control(person, position="", note="")` returns the recorded `OrganizationRequest` and follows the route:
+- **Signature**: `take_control(person, position="", note="")`
+- **Default**: `position` and `note` are empty.
+- **What it does**: Records a request and follows the route. On `domain` the person becomes the owner: an existing affiliation of any type or state is raised, its end date cleared and the higher of its type and owner kept, and the request is recorded approved with the evidence `email-domain`, the address as its detail, `goes_to` `domain` and the person as decider. A request of theirs already waiting is the one decided. On `managers` and `community` a waiting request is recorded with the evidence `email-domain` and the address when the person has one, `word` otherwise. `goes_to` is the route, the position and note are kept, and no affiliation changes. On `manager` it is refused.
+- **Accepts**: A `Person`, a position of up to 255 characters and a note.
+- **Returns**: The recorded `OrganizationRequest`.
+- **Raises**: `ManagingRefused` "You already manage %(organization)s." on the `manager` route, and "You already have a request to manage %(organization)s waiting." when one waits and the route is not `domain`. Nothing is saved.
 
-| Route | What is saved |
-|---|---|
-| `domain` | The person becomes the owner. An existing affiliation of any type or state is raised, its end date cleared and the higher of its type and owner kept. The request is recorded approved, with the evidence `email-domain`, the address as its detail, `goes_to` `domain` and the person as decider. A request of theirs already waiting is the one decided |
-| `managers`, `community` | A waiting request is recorded with the evidence `email-domain` and the address when the person has one, `word` otherwise. `goes_to` is the route, and the position and note are kept. No affiliation changes |
-| `manager` | Refused |
-
-Refused with "You already manage %(organization)s." on the `manager` route, and with "You already have a request to manage %(organization)s waiting." when one waits and the route is not `domain`. Nothing is saved.
-
-```python
-managing.take_control(ada, position="Librarian", note="Listed on the staff page")
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def take_control(
+:end-before: def people_waiting(
 ```
 
 ### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.people_waiting`
 
-`people_waiting()` returns a `Waiting`: the current pending affiliations and the waiting requests that go to the managers, each oldest first.
+- **Signature**: `people_waiting()`
+- **What it does**: Collects the current pending affiliations and the waiting requests that go to the managers, each oldest first.
+- **Returns**: A `Waiting`.
 
-```python
-managing.people_waiting().count
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def people_waiting(
+:end-before: def list_as_member(
 ```
 
 ### Changing people
 
 These methods act as `by`. Each takes the row as it was read, locks the organization, reads the row again, and refuses it when it is gone, belongs to another organization, is the acting person's own or is the current owner's. The caller decides who may use them. An affiliation must be current, with no end date.
 
-| Method | The row must be | The result | Refused with |
-|---|---|---|---|
-| `list_as_member(affiliation)` | A pending affiliation | The type becomes member. Returns the affiliation | That person is not waiting. |
-| `decline(affiliation)` | A pending affiliation | The affiliation is deleted. Returns `None` | That person is not waiting. |
-| `make_manager(affiliation)` | A member whose person `can_sign_in()` | The type becomes administrator. Returns the affiliation | Only a member can be made a manager. `%(person)s has not joined, so cannot manage anything.` |
-| `make_member(affiliation)` | An administrator | The type becomes member, the affiliation kept. Returns it | Only a manager can be made a member. |
-| `remove(affiliation)` | A member or a pending person | The affiliation is deleted. Returns `None` | Only a member can be removed. Make a manager a member first. |
-| `hand_over(affiliation)` | An administrator, with `by` the current owner | The administrator becomes the owner and the former owner an administrator. Returns the affiliation | Only the owner can hand over ownership. Ownership can only be handed to a manager. The sentence of `Organization.transfer_ownership` for a person who has not joined or is deactivated |
-| `approve_request(request, decider=GoesTo.MANAGERS)` | A request that is pending and goes to `decider` | The person becomes the owner when the organization has no current owner and an administrator otherwise. The request records its status, who decided and when. Returns the request | That request is decided. |
-| `decline_request(request, note="", decider=GoesTo.MANAGERS)` | A request that is pending and goes to `decider` | The request records declined, who decided, when and the note. The person gets nothing. Returns the request | That request is decided. |
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.list_as_member`
 
-`decider` is a value of `OrganizationRequest.GoesTo`. The default `MANAGERS` is what the organization's people page decides, and the review page passes `COMMUNITY` through `Reviewing.decide_request`.
+- **Signature**: `list_as_member(affiliation)`
+- **What it does**: Changes a pending affiliation to member.
+- **Returns**: The affiliation.
+- **Raises**: `ManagingRefused` "That person is not waiting."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def list_as_member(
+:end-before: def decline(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.decline`
+
+- **Signature**: `decline(affiliation)`
+- **What it does**: Deletes a pending affiliation.
+- **Returns**: `None`.
+- **Raises**: `ManagingRefused` "That person is not waiting."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def decline(
+:end-before: def make_manager(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.make_manager`
+
+- **Signature**: `make_manager(affiliation)`
+- **What it does**: Changes a member's type to administrator.
+- **Accepts**: A member whose person `can_sign_in()`.
+- **Returns**: The affiliation.
+- **Raises**: `ManagingRefused` "Only a member can be made a manager.", and "%(person)s has not joined, so cannot manage anything."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def make_manager(
+:end-before: def make_member(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.make_member`
+
+- **Signature**: `make_member(affiliation)`
+- **What it does**: Changes an administrator's type to member and keeps the affiliation.
+- **Returns**: The affiliation.
+- **Raises**: `ManagingRefused` "Only a manager can be made a member."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def make_member(
+:end-before: def remove(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.remove`
+
+- **Signature**: `remove(affiliation)`
+- **What it does**: Deletes the affiliation of a member or a pending person.
+- **Returns**: `None`.
+- **Raises**: `ManagingRefused` "Only a member can be removed. Make a manager a member first."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def remove(
+:end-before: def hand_over(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.hand_over`
+
+- **Signature**: `hand_over(affiliation)`
+- **What it does**: Makes an administrator the owner and the former owner an administrator. `by` has to be the current owner.
+- **Returns**: The affiliation.
+- **Raises**: `ManagingRefused` "Only the owner can hand over ownership." and "Ownership can only be handed to a manager.", or the sentence of `Organization.transfer_ownership` for a person who has not joined or is deactivated.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def hand_over(
+:end-before: def approve_request(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.approve_request`
+
+- **Signature**: `approve_request(request, decider=GoesTo.MANAGERS)`
+- **Default**: `decider` is `MANAGERS`, which is what the organization's people page decides. The review page passes `COMMUNITY` through `Reviewing.decide_request`.
+- **What it does**: Makes the person the owner when the organization has no current owner and an administrator otherwise. The request records its status, who decided and when.
+- **Accepts**: A request that is pending and goes to `decider`, a value of `OrganizationRequest.GoesTo`.
+- **Returns**: The request.
+- **Raises**: `ManagingRefused` "That request is decided."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def approve_request(
+:end-before: def decline_request(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.decline_request`
+
+- **Signature**: `decline_request(request, note="", decider=GoesTo.MANAGERS)`
+- **Default**: `note` is empty and `decider` is `MANAGERS`.
+- **What it does**: Records the request as declined, with who decided, when and the note. The person gets nothing.
+- **Accepts**: A request that is pending and goes to `decider`.
+- **Returns**: The request.
+- **Raises**: `ManagingRefused` "That request is decided."
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def decline_request(
+:end-before: def refused_change(
+```
 
 The checks every method shares refuse with these sentences:
 
@@ -97,26 +209,93 @@ The checks every method shares refuse with these sentences:
 | The owner of %(organization)s cannot be changed here. | The row is the current owner's |
 | That change conflicts with one made at the same time. | A database constraint stopped the write |
 
-```python
-managing = Managing(survey, by=owner)
-managing.list_as_member(pending_affiliation)
-managing.hand_over(administrator_affiliation)
-```
-
 ### Helpers
 
-| Method | Returns |
-|---|---|
-| `changing(row)` | A context manager that opens the transaction, applies the shared checks above and yields the row read again |
-| `holds(affiliation, *kinds)` | `True` when the affiliation has no end date and its type is one of `kinds` |
-| `awaits(request, decider)` | `True` when the request is pending and goes to `decider` |
-| `refuse_unless(allowed, message)` | Nothing, or raises `ManagingRefused(message)` when `allowed` is false |
-| `lock()` | Nothing. Locks the organization's row until the surrounding transaction ends, so call it inside `transaction.atomic()` |
-| `raise_affiliation(person, kind)` | The person's affiliation, current and of at least `kind`. An existing one has its end date cleared and keeps the higher type |
+The methods above are built from these helpers, and a project that adds its own change can call them.
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.changing`
+
+- **Signature**: `changing(row)`
+- **What it does**: Opens the transaction, applies the shared checks above and reads the row again.
+- **Returns**: A context manager that yields the row.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def changing(
+:end-before: def holds(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.holds`
+
+- **Signature**: `holds(affiliation, *kinds)`
+- **What it does**: Asks whether the affiliation has no end date and its type is one of `kinds`.
+- **Returns**: `True` or `False`.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def holds(
+:end-before: def awaits(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.awaits`
+
+- **Signature**: `awaits(request, decider)`
+- **What it does**: Asks whether the request is pending and goes to `decider`.
+- **Returns**: `True` or `False`.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def awaits(
+:end-before: def refuse_unless(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.refuse_unless`
+
+- **Signature**: `refuse_unless(allowed, message)`
+- **What it does**: Refuses when `allowed` is false.
+- **Returns**: Nothing.
+- **Raises**: `ManagingRefused(message)`.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def refuse_unless(
+:end-before: def raise_affiliation(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.lock`
+
+- **Signature**: `lock()`
+- **What it does**: Locks the organization's row until the surrounding transaction ends, so call it inside `transaction.atomic()`.
+- **Returns**: Nothing.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def lock(
+:end-before: def route_fields(
+```
+
+#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.raise_affiliation`
+
+- **Signature**: `raise_affiliation(person, kind)`
+- **What it does**: Gives the person a current affiliation of at least `kind`. An existing one has its end date cleared and keeps the higher type.
+- **Returns**: The person's affiliation.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def raise_affiliation(
+:end-before: def lock(
+```
 
 ## {py:class}`~fairdm.contrib.contributors.services.managing.Route`
 
-`Route` is a named tuple returned by `route_for`.
+- **Type**: A named tuple.
+- **What it does**: Is what `route_for` returns.
 
 | Field | Type | What it holds |
 |---|---|---|
@@ -124,9 +303,17 @@ managing.hand_over(administrator_affiliation)
 | `email` | `str` or `None` | The person's first verified address at the organization's domains |
 | `managers` | queryset | The organization's current owner and administrator affiliations |
 
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def route_fields(
+:end-before: def waiting_fields(
+```
+
 ## {py:class}`~fairdm.contrib.contributors.services.managing.Waiting`
 
-`Waiting` is a named tuple returned by `people_waiting`.
+- **Type**: A named tuple.
+- **What it does**: Is what `people_waiting` returns.
 
 | Field | Type | What it holds |
 |---|---|---|
@@ -134,20 +321,29 @@ managing.hand_over(administrator_affiliation)
 | `requests` | list | The waiting requests that go to the managers, oldest first |
 | `count` | property | `len(affiliations) + len(requests)` |
 
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def waiting_fields(
+:end-before: def people_page_address(
+```
+
 ## {py:class}`~fairdm.contrib.contributors.services.managing.ManagingRefused`
 
-`ManagingRefused` is an `Exception` whose message is the sentence the person reads, in their language.
+- **Type**: An `Exception`.
+- **What it does**: Carries the sentence the person reads, in their language, as its message.
 
-```python
-try:
-    managing.make_member(owner_affiliation)
-except ManagingRefused as refused:
-    str(refused)  # "You cannot change your own standing."
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def refused_change(
+:end-before: def changing(
 ```
 
 ## {py:class}`~fairdm.contrib.onboarding.organization_views.OrganizationPeopleView`
 
-`OrganizationPeopleView` draws the people of one organization at `manage/organizations/<uuid>/people/`, named `onboarding:organization-people`. The organization is found by its `uuid`, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom `Organization.is_editable_by` is false gets 403.
+- **Address**: `manage/organizations/<uuid>/people/`, named `onboarding:organization-people`.
+- **What it does**: Draws the people of one organization. The organization is found by its `uuid`, and a missing one is a 404. A visitor is sent to sign in, and a signed-in person for whom `Organization.is_editable_by` is false gets 403.
 
 The page posts one `action` with the primary key of the row, an affiliation as `aff` or a request as `req`. The row is fetched among the organization's own, so another organization's row is a 404, and an unknown `action` redirects to the page. A change that is made shows its message as a success and a `ManagingRefused` shows its sentence as an error. Either way the page redirects to itself.
 
@@ -164,10 +360,11 @@ The page posts one `action` with the primary key of the row, an affiliation as `
 
 The hand-over button is drawn only for the current owner, and a transfer posted by anyone else is refused by `hand_over`. Rows are drawn with `c-onboarding.person-row`, which takes `person` for the avatar, `name`, a `meta` slot for the line of facts, an `actions` slot for the buttons and the default slot for anything beneath.
 
-```python
-from django.urls import reverse
-
-reverse("onboarding:organization-people", kwargs={"uuid": survey.uuid})
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def people_page_address(
+:end-before: def take_control_address(
 ```
 
 ## Views before the people page
@@ -183,23 +380,30 @@ These four views all require sign-in.
 
 `new/` is routed before `<uuid>/`, so `new` is never read as a uuid.
 
-```python
-reverse("onboarding:organization-take-control", kwargs={"uuid": survey.uuid})
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def take_control_address(
+:end-before: def take_control_form(
 ```
 
 ## {py:class}`~fairdm.contrib.onboarding.organization_forms.TakeControlForm`
 
-`TakeControlForm(data, route=kind)` has a `position` (up to 255 characters, optional) and a `note` (optional), and no `form` tag. `route` is `domain`, `managers` or `community`, and on `domain` the form has no `note`.
+- **Signature**: `TakeControlForm(data, route=kind)`
+- **What it does**: Asks for a `position` (up to 255 characters, optional) and a `note` (optional), and has no `form` tag. On the `domain` route the form has no `note`.
+- **Accepts**: `route` is `domain`, `managers` or `community`.
 
-```python
-from fairdm.contrib.onboarding.organization_forms import TakeControlForm
-
-list(TakeControlForm(route="domain").fields)  # ["position"]
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def take_control_form(
+:end-before: def new_organization_form(
 ```
 
 ## {py:class}`~fairdm.contrib.onboarding.organization_forms.NewOrganizationForm`
 
-`NewOrganizationForm(data, person=person)` adds an organization with the person as its owner.
+- **Signature**: `NewOrganizationForm(data, person=person)`
+- **What it does**: Adds an organization with the person as its owner.
 
 | Field | Type | What it takes |
 |---|---|---|
@@ -210,6 +414,15 @@ list(TakeControlForm(route="domain").fields)  # ["position"]
 | `website` | `URLField` | `assume_scheme="https"`, so an address typed without a scheme gets `https://` |
 | `profile` | `CharField` | Optional |
 
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def new_organization_form(
+:end-before: def organization_results(
+```
+
+The form has four methods.
+
 | Method | Returns |
 |---|---|
 | `parent_of(value)` | `None` for no parent, the `Organization` for a portal parent or the registry's record for a registry parent. Raises `ValidationError` with the code `invalid` ("Choose the parent again.") for a malformed value, an unknown organization or a registry that does not hold the record, and `unavailable` ("The registry did not answer. Try again in a moment.") when it cannot be asked. A person past the search limit gets the limit's own error |
@@ -217,30 +430,86 @@ list(TakeControlForm(route="domain").fields)  # ["position"]
 | `chosen_parent(value=None)` | `{"value", "name"}` of the parent, or `None` when none is chosen or the value names none |
 | `save()` | The new `Organization`. A registry parent is added with `Ror().profile` and then the organization through `Affiliating.create_organization`, in one transaction, so a failure keeps neither. Raises `AffiliationRefused` |
 
-```python
-form = NewOrganizationForm(
-    {"name": "Geological Survey", "type": "other"}, person=ada
-)
-```
-
 ## {py:class}`~fairdm.contrib.onboarding.picker.OrganizationPicker`
 
-`OrganizationPicker` subclasses `AffiliationPicker`. It has no ORCID group and lists nothing until a name is typed. `portal` holds the portal's matches, the person's own among them, as dictionaries with `organization`, `url`, `facts` (place, kind, what it is part of, its other names and whether it has managers) and `managed` (`None` with `parent=True`).
-
-| Name | What it does |
-|---|---|
-| `organization_results(person, query, here, parent=False)` | Builds the context of the picker's results: the portal's matches, the registry's and, for a name that matches nothing, `new_row`. With `parent=True` each row leads to the new-organization address with `stage=parent` and a `parent` of `org:<uuid>` or `ror:<id>` |
-| `new_organization_address()` | The address of `onboarding:organization-new`, which a name that matches nothing leads to with a `name` |
-| `registry_id_of(organization)` | The organization's registry ID, or `None` when it holds none |
+- **Signature**: `OrganizationPicker(person, query, here="", parent=False)`
+- **Default**: `here` is empty and `parent` is `False`.
+- **What it does**: Builds the results of the picker that finds an organization to manage. It subclasses `AffiliationPicker`, has no ORCID group, and lists nothing until a name is typed. Each portal row leads to the pick address of its organization and each registry row to the pick address of its registry ID.
+- **Accepts**: The signed-in person, what they typed, the address of the page that holds the picker, and whether the rows choose the parent of a new organization.
 
 The picker is drawn by `c-onboarding.organization-results`, and `c-onboarding.affiliation-search` draws its search with `label`, `placeholder` and `organizations=True`. Without them it keeps the where-you-work step's search. Repeated rows are drawn with `c-onboarding.organization-row`, which takes `organization` for the avatar and name, an optional `href` that makes the name a link, a `meta` slot for the line of facts and an `actions` slot.
+
+### {py:meth}`~fairdm.contrib.onboarding.picker.OrganizationPicker.facts_of`
+
+- **Signature**: `facts_of(organization)`
+- **What it does**: Writes the line of facts under a portal organization's name: its place, its kind, what it is part of, its registry ID and, unless the rows choose a parent, whether it has managers.
+- **Returns**: The facts joined with a dot.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def picker_facts(
+:end-before: def picker_address(
+```
+
+### {py:meth}`~fairdm.contrib.onboarding.picker.OrganizationPicker.address`
+
+- **Signature**: `address(**picked)`
+- **Accepts**: `org`, `ror` or `org_name`.
+- **What it does**: Finds the address a row leads to: the new-organization address for a name that matches nothing, the new-organization address with `stage=parent` when the rows choose a parent, and the pick address otherwise.
+- **Returns**: The address.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def picker_address(
+:end-before: def menu_check(
+```
+
+### {py:func}`~fairdm.contrib.onboarding.picker.organization_results`
+
+- **Signature**: `organization_results(person, query, here, parent=False)`
+- **What it does**: Builds the context of the picker's results. `portal` holds a dictionary for each portal row with `organization`, `url`, `facts` and `managed` (`None` with `parent=True`), and a name that matches nothing adds `new_row` unless the rows choose a parent.
+- **Returns**: The context of `affiliation_results.html`.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def organization_results(
+:end-before: def new_organization_address(
+```
+
+### {py:func}`~fairdm.contrib.onboarding.picker.new_organization_address`
+
+- **Signature**: `new_organization_address()`
+- **What it does**: Finds the address of `onboarding:organization-new`, which a name that matches nothing leads to with a `name`.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def new_organization_address(
+:end-before: def registry_id_of(
+```
+
+### {py:func}`~fairdm.contrib.onboarding.picker.registry_id_of`
+
+- **Signature**: `registry_id_of(organization)`
+- **What it does**: Reads the registry ID the organization holds.
+- **Returns**: The bare ROR ID, or `None` when it holds none.
+
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def registry_id_of(
+:end-before: def picker_facts(
+```
 
 ## The menu entry
 
 The "Manage an organisation" entry of the Community menu uses `fairdm.menus.is_signed_in(request, **kwargs)` as its `check`, so it is shown to signed-in people only.
 
-```python
-from fairdm.menus import is_signed_in
-
-is_signed_in(request)
+```{literalinclude} ../example/reference/managing.py
+:language: python
+:caption: reference/managing.py
+:start-at: def menu_check(
 ```

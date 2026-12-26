@@ -1,0 +1,17 @@
+{% extends "page_view.html" %}
+{% load i18n %}
+{% block page.content %}
+  <dl>
+    <dt>{% translate "Snow pit" %}</dt>
+    <dd>{{ base_object.pit }}</dd>
+    <dt>{% translate "Layer depth" %}</dt>
+    <dd>{{ base_object.layer_depth|default_if_none:"–" }}</dd>
+  </dl>
+  <ul>
+    {% for density in densities %}
+      <li>{{ density.value }} ({{ density.method }})</li>
+    {% empty %}
+      <li>{% translate "No density has been measured for this sample." %}</li>
+    {% endfor %}
+  </ul>
+{% endblock page.content %}

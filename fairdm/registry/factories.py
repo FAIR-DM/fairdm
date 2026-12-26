@@ -16,10 +16,10 @@ from django_filters import FilterSet
 from django_filters.filterset import filterset_factory
 from django_tables2 import Table
 from django_tables2.tables import table_factory
-from mvp.filters import SearchFilter
 from mvp_forms.widgets import DateRangeInput, DateTimeRangeInput, RangeInput
 
 from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.core.searching import RankedSearchFilter
 from fairdm.utils.inspection import FieldInspector
 
 
@@ -535,7 +535,7 @@ class FilterFactory(ComponentFactory):
             base_filterset = type(
                 base_filterset.__name__,
                 (base_filterset,),
-                {"q": SearchFilter(fields=self.search_fields)},
+                {"q": RankedSearchFilter(fields=self.search_fields)},
             )
 
         try:

@@ -117,6 +117,8 @@ def test_the_project_fields_are_the_ones_the_page_lists():
         "project_modified_idx",
         "project_visibility_idx",
         "project_status_idx",
+        "project_name_trgm_idx",
+        "project_uuid_trgm_idx",
     ]
     assert {codename for codename, _ in Project._meta.permissions} == {
         "add_contributor",
@@ -317,7 +319,11 @@ def test_the_dataset_fields_are_the_ones_the_page_lists():
     assert Dataset._meta.get_field("published").db_index
     assert Dataset._meta.get_field("license").default is get_default_license_pk
     assert Dataset._meta.default_related_name == "datasets"
-    assert [index.name for index in Dataset._meta.indexes] == ["dataset_modified_idx"]
+    assert [index.name for index in Dataset._meta.indexes] == [
+        "dataset_modified_idx",
+        "dataset_name_trgm_idx",
+        "dataset_uuid_trgm_idx",
+    ]
     assert {codename for codename, _ in Dataset._meta.permissions} == {
         "add_contributor",
         "modify_contributor",

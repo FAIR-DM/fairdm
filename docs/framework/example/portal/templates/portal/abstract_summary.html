@@ -1,0 +1,3 @@
+{% with summary=sample.get_abstract_summary %}
+  {% if summary %}<p>{{ summary }}</p>{% endif %}
+{% endwith %}

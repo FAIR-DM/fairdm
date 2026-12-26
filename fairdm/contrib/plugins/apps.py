@@ -11,3 +11,7 @@ class PluginsConfig(AppConfig):
     label = "plugins"
     verbose_name = _("Plugins")
     default_auto_field = "django.db.models.BigAutoField"
+
+    def ready(self) -> None:
+        """Register the start-up report of where each plugin attached."""
+        from . import report  # noqa: F401

@@ -2,9 +2,6 @@
 
 from django.urls import include, path
 
-from fairdm.plugins import registry
-
-from .models import Contributor
 from .views.organization import OrganizationListView
 from .views.person import PersonListView
 from .views.team import TeamView
@@ -23,9 +20,5 @@ urlpatterns = [
                 path("team/", TeamView.as_view(), name="team"),
             ]
         ),
-    ),
-    path(
-        "contributor/<str:uuid>/",
-        include((registry.get_urls_for_model(Contributor), "contributor")),
     ),
 ]

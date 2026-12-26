@@ -13,13 +13,12 @@ A form mixin is a plain class combined with `forms.ModelForm` in the form of a c
 :caption: sediments/forms.py
 ```
 
-### `SampleFormMixin`
+### {py:class}`~fairdm.core.sample.forms.SampleFormMixin`
 
-Module: `fairdm.core.sample.forms`. Bases: `LocationFormMixin` and `ManagerOnlyFieldsMixin`.
-
-| Argument | Type | Default | What it does | What it accepts |
-|---|---|---|---|---|
-| `request` | `HttpRequest` or `None` | `None` | Names the person the form is built for, and is kept as `self.request`. | The current request. It is removed from the arguments before `ModelForm` sees them. |
+- **Signature**: `SampleFormMixin(*args, request=None, **kwargs)`, in `fairdm.core.sample.forms`, with the bases `LocationFormMixin` and `ManagerOnlyFieldsMixin`.
+- **Default**: `request` is `None`.
+- **What it does**: Gives the form of a sample type its dataset, status and location inputs, as the table below lists. `manager_only_fields` is `("dataset",)`.
+- **Accepts**: `request`, an `HttpRequest` or `None`. It names the person the form is built for, and is kept as `self.request`. It is removed from the arguments before `ModelForm` sees them.
 
 | Provides | When |
 |---|---|
@@ -31,11 +30,18 @@ Module: `fairdm.core.sample.forms`. Bases: `LocationFormMixin` and `ManagerOnlyF
 | Replaces `location` with a `LocationField` and removes `location_elevation` and `location_uncertainty` | `location` is among the form's fields |
 | Sets `helper` to a crispy-forms `FormHelper` with `form_tag = False` | Always |
 
-`manager_only_fields` is `("dataset",)`.
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a sample form built for a request"
+:end-before: "# Example: a measurement form built for a request"
+```
 
-### `MeasurementFormMixin`
+### {py:class}`~fairdm.core.measurement.forms.MeasurementFormMixin`
 
-Module: `fairdm.core.measurement.forms`. Bases: `LocationFormMixin` and `ManagerOnlyFieldsMixin`. It takes `request` as `SampleFormMixin` does.
+- **Signature**: `MeasurementFormMixin(*args, request=None, **kwargs)`, in `fairdm.core.measurement.forms`, with the bases `LocationFormMixin` and `ManagerOnlyFieldsMixin`.
+- **Default**: `request` is `None`.
+- **What it does**: Gives the form of a measurement type its dataset, sample and location inputs, as the table below lists. `manager_only_fields` is `("dataset",)`.
+- **Accepts**: `request`, as `SampleFormMixin` takes it.
 
 | Provides | When |
 |---|---|
@@ -45,40 +51,36 @@ Module: `fairdm.core.measurement.forms`. Bases: `LocationFormMixin` and `Manager
 | Replaces `location` with a `LocationField`, and sets its help text to say that it is for a measurement made somewhere other than where its sample was taken | `location` is among the form's fields |
 | Sets `helper` to a crispy-forms `FormHelper` with `form_tag = False` | Always |
 
-`manager_only_fields` is `("dataset",)`.
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a measurement form built for a request"
+:end-before: "# Example: the fields only a manager sees"
+```
 
-### `ManagerOnlyFieldsMixin`
+### {py:class}`~fairdm.core.forms.ManagerOnlyFieldsMixin`
 
-Module: `fairdm.core.forms`. It leaves the fields that decide who gets into a record out of the form of anyone who cannot manage it.
+- **What it does**: A mixin in `fairdm.core.forms` that leaves the fields that decide who gets into a record out of the form of anyone who cannot manage it.
 
 | Name | Type | Default | What it does |
 |---|---|---|---|
 | `manager_only_fields` | `tuple[str, ...]` | `()` | The names of the fields to leave out |
 | `withhold_manager_only_fields(request)` | method | — | Removes those fields unless the form is for a new record or the request's user can manage the record |
 
-```python
-from sediments.forms import SedimentSampleForm
-
-form = SedimentSampleForm(instance=sample, request=request)
-"dataset" in form.fields  # False for someone who can't manage the sample
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: the fields only a manager sees"
+:end-before: "# Example: the location input on its own"
 ```
 
-### `LocationFormMixin`
+### {py:class}`~fairdm.utils.location.forms.LocationFormMixin`
 
-Module: `fairdm.utils.location.forms`. It gives a form the location input, the field that [Location fields](../../framework/reference/location.md) documents. Both mixins above include it. A `ModelForm` of any other model with the three location fields uses it directly:
+- **What it does**: A mixin in `fairdm.utils.location.forms` that gives a form the location input, the field that [Location fields](../../framework/reference/location.md) documents. Both mixins above include it.
+- **Accepts**: A `ModelForm` of any model with the three location fields. A form that needs the location input and none of the rest uses it directly, as this form of a sediment sample's name and location does.
 
-```python
-from django import forms
-
-from fairdm.utils.location.forms import LocationFormMixin
-
-from .models import Site
-
-
-class SiteForm(LocationFormMixin, forms.ModelForm):
-    class Meta:
-        model = Site
-        fields = ["name", "location"]
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: the location input on its own"
+:end-before: "# Example: a sample filter set"
 ```
 
 ## Filter sets
@@ -90,9 +92,9 @@ A filter set mixin is a `django_filters.FilterSet` subclass, because django-filt
 :caption: sediments/filters.py
 ```
 
-### `SampleFilterMixin`
+### {py:class}`~fairdm.core.sample.filters.SampleFilterMixin`
 
-Module: `fairdm.core.sample.filters`. It extends [`DatasetRecordFilterSet`](#datasetrecordfilterset), which gives it `dataset`, `description`, `date_after` and `date_before`, and declares the rest, so a filter set built on it has them all whatever the sample type.
+- **What it does**: A filter set in `fairdm.core.sample.filters` that extends [`DatasetRecordFilterSet`](#datasetrecordfilterset), which gives it `dataset`, `description`, `date_after` and `date_before`, and declares the rest, so a filter set built on it has them all whatever the sample type.
 
 | Filter | Type | What it does |
 |---|---|---|
@@ -107,71 +109,91 @@ Module: `fairdm.core.sample.filters`. It extends [`DatasetRecordFilterSet`](#dat
 
 `toolbar_filters` is `("q", "status", "dataset")`. A table of samples draws those filters in its toolbar and every other filter, including a type's own, in the filter panel. A filter set that does not set `toolbar_filters` has only its search in the toolbar. The [table views](../../framework/reference/base-views.md) read `toolbar_filters` to place each filter.
 
-### `SampleFilter`
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a sample filter set"
+:end-before: "# Example: the filter set of every sample"
+```
 
-Module: `fairdm.core.sample.filters`. The filter set for `Sample` itself, built on `SampleFilterMixin`. It takes every filter from the mixin and declares only `polymorphic_ctype`, a `RecordTypeFilter` that offers the registered sample types.
+### {py:class}`~fairdm.core.sample.filters.SampleFilter`
 
-### `MeasurementFilterMixin`
+- **Signature**: `SampleFilter(data=None, queryset=None, *, request=None, prefix=None)`, in `fairdm.core.sample.filters`.
+- **What it does**: Filters `Sample` itself, built on `SampleFilterMixin`. It takes every filter from the mixin and declares only `polymorphic_ctype`, a `RecordTypeFilter` that offers the registered sample types. Its `Meta.fields` adds `date_after` and `date_before`.
 
-Module: `fairdm.core.measurement.filters`. It extends [`DatasetRecordFilterSet`](#datasetrecordfilterset), which gives it `dataset`, `description`, `date_after` and `date_before`, and declares the rest. Its `Meta.fields` is `["dataset", "sample", "polymorphic_ctype"]`. Its `toolbar_filters` is `("q", "dataset", "sample")`, drawn in the toolbar of a table of measurements.
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: the filter set of every sample"
+:end-before: "# Example: a measurement filter set in use"
+```
+
+### {py:class}`~fairdm.core.measurement.filters.MeasurementFilterMixin`
+
+- **What it does**: A filter set in `fairdm.core.measurement.filters` that extends [`DatasetRecordFilterSet`](#datasetrecordfilterset), which gives it `dataset`, `description`, `date_after` and `date_before`, and declares the rest. Its `Meta.fields` is `["dataset", "sample", "polymorphic_ctype"]`. Its `toolbar_filters` is `("q", "dataset", "sample")`, drawn in the toolbar of a table of measurements.
 
 | Filter | Type | What it does |
 |---|---|---|
 | `dataset` | `RecordMultipleFilter` at `public` scope | Keeps the measurements of any chosen dataset |
 | `sample` | `RecordMultipleFilter` at `public` scope | Keeps the measurements of any chosen sample |
 | `polymorphic_ctype` | `RecordTypeFilter`, labelled "Measurement Type" | Offers the registered measurement types |
-| `q` | `SearchFilter` over `name` and `uuid` | Searches by any word of the text |
+| `q` | `SearchFilter` over `name`, `local_id` and `uuid` | Searches by any word of the text |
 | `description` | `CharFilter` on the description text, contains | Searches the descriptions |
 | `date_after`, `date_before` | `PartialDateFilter` on the dates' values | Keeps the measurements with a date on or after, or on or before, a year, a year and month, or a day |
 
-```python
-from sediments.filters import GrainSizeMeasurementFilter
-
-GrainSizeMeasurementFilter({"q": "Run", "date_after": "2025"}, queryset=queryset, request=request).qs
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a measurement filter set in use"
+:end-before: "# Example: the filter set of every measurement"
 ```
 
-### `MeasurementFilter`
+### {py:class}`~fairdm.core.measurement.filters.MeasurementFilter`
 
-Module: `fairdm.core.measurement.filters`. The filter set for `Measurement` itself. Every filter comes from `MeasurementFilterMixin`, and `Meta.fields` adds `date_after` and `date_before`.
+- **Signature**: `MeasurementFilter(data=None, queryset=None, *, request=None, prefix=None)`, in `fairdm.core.measurement.filters`.
+- **What it does**: Filters `Measurement` itself. Every filter comes from `MeasurementFilterMixin`, and `Meta.fields` adds `date_after` and `date_before`.
 
-### `DatasetRecordFilterSet`
-
-Module: `fairdm.core.filters`. The filters a sample and a measurement have in common, declared once: `dataset` (a `RecordMultipleFilter` at `public` scope), `description` (a `CharFilter` on the description text, contains) and `date_after` and `date_before` (`PartialDateFilter` on the dates' values). `SampleFilterMixin` and `MeasurementFilterMixin` extend it.
-
-### `ConceptTypeFilter`
-
-Module: `fairdm.core.filters`. A drop-down filter over the `type` of a typed row. Pass the row model as `row_model`, such as `DatasetDate`, and the path to the row's type as `field_name`, such as `dates__type`. It offers the concepts the row's collection holds, in the collection's order, each shown by name in the reading language. The value in the address is the concept's address.
-
-```python
-from fairdm.core.filters import ConceptTypeFilter
-from fairdm.core.measurement.models import MeasurementDate
-
-date_type = ConceptTypeFilter(row_model=MeasurementDate, field_name="dates__type")
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: the filter set of every measurement"
+:end-before: "# Example: a filter by the type of a row"
 ```
 
-### `RecordTypeFilter`
+### {py:class}`~fairdm.core.filters.DatasetRecordFilterSet`
 
-Module: `fairdm.core.filters`. A `ModelChoiceFilter` over content types whose field, `RecordTypeChoiceField`, labels each option with the model's verbose name, such as "XRF Measurement" rather than "Demo | XRF Measurement". Set its `queryset` to the content types to offer, or call `offer_types(models)` with the model classes, such as `registry.samples`, to offer exactly those.
+- **What it does**: A filter set in `fairdm.core.filters` that declares once the filters a sample and a measurement have in common: `dataset` (a `RecordMultipleFilter` at `public` scope), `description` (a `CharFilter` on the description text, contains) and `date_after` and `date_before` (`PartialDateFilter` on the dates' values). `SampleFilterMixin` and `MeasurementFilterMixin` extend it, and `sediments/filters.py` above builds on it through `MeasurementFilterMixin`.
 
-```python
-from django.contrib.contenttypes.models import ContentType
+### {py:class}`~fairdm.core.filters.ConceptTypeFilter`
 
-from fairdm.core.filters import RecordTypeFilter
+- **Signature**: `ConceptTypeFilter(*args, row_model, **kwargs)`, in `fairdm.core.filters`.
+- **Default**: The empty choice is labelled "Any type".
+- **What it does**: Draws a drop-down filter over the `type` of a typed row. It offers the concepts the row's collection holds, in the collection's order, each shown by name in the reading language. The value in the address is the concept's address.
+- **Accepts**: The row model as `row_model`, such as `DatasetDate`, and the path to the row's type as `field_name`, such as `dates__type`.
 
-kind = RecordTypeFilter(
-    field_name="polymorphic_ctype",
-    queryset=ContentType.objects.filter(app_label="sediments"),
-)
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a filter by the type of a row"
+:end-before: "# Example: a filter by record type"
 ```
 
-### `PartialDateFilter`
+### {py:class}`~fairdm.core.filters.RecordTypeFilter`
 
-Module: `fairdm.core.filters`. A `CharFilter` whose form field, `PartialDateFilterField`, accepts `YYYY`, `YYYY-MM` or `YYYY-MM-DD` and refuses anything else as a form error.
+- **Signature**: `RecordTypeFilter(**kwargs)`, in `fairdm.core.filters`, taking the arguments of django-filter's `ModelChoiceFilter`.
+- **What it does**: A `ModelChoiceFilter` over content types whose field, `RecordTypeChoiceField`, labels each option with the model's verbose name, such as "XRF Measurement" rather than "Demo | XRF Measurement".
+- **Accepts**: Its `queryset`, the content types to offer. Calling `offer_types(models)` with the model classes, such as `registry.samples`, offers exactly those.
 
-```python
-from fairdm.core.filters import PartialDateFilter
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a filter by record type"
+:end-before: "# Example: a filter by partial date"
+```
 
-collected_after = PartialDateFilter(field_name="collected_on", lookup_expr="gte")
+### {py:class}`~fairdm.core.filters.PartialDateFilter`
+
+- **Signature**: `PartialDateFilter(**kwargs)`, in `fairdm.core.filters`, taking the arguments of django-filter's `CharFilter`.
+- **What it does**: A `CharFilter` whose form field, `PartialDateFilterField`, checks the value before the database sees it.
+- **Accepts**: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. It refuses anything else as a form error.
+
+```{literalinclude} ../example/reference/form_and_filter_mixins.py
+:language: python
+:start-after: "# Example: a filter by partial date"
 ```
 
 ### Dataset filters

@@ -2,7 +2,7 @@
 
 A sync copies a person's ORCID record or an organization's ROR record onto the profile, and a Celery worker normally does it in the background. A portal with no worker, or a profile that needs refreshing at once, runs the sync by hand.
 
-You run one in a shell. It builds on [Accounts and profiles](../guides/accounts-and-profiles.md), which explains what a profile keeps of a registry's record and when a sync is queued. The registries are the ones the portal asks when a manager adds a contributor, in [the lookup](../../administrators/explanation/how-the-orcid-and-ror-lookup-works.md) administrators know.
+You run one in a shell. It builds on [Accounts and profiles](../guides/accounts-and-profiles.md), which explains what a profile keeps of a registry's record and when a sync is queued. The registries are the ones the portal asks when a manager adds a contributor, in [the lookup](../../administrators/guides/orcid-and-ror.md) administrators know.
 
 ## Before you start
 
@@ -88,4 +88,4 @@ The transform replaces a person's display name, first and last names and biograp
 
 After a sync, the profile's `synced_data` holds the registry's record, `last_synced` is today's date and `sync_status` is `succeeded`. A blank name is filled from the record, and nothing else on the profile changes. A sync that failed leaves the record and the date as they were, sets `sync_status` to `failed` and says why in `sync_error`, such as `ORCID has no record 0000-0002-1825-0097.`
 
-If a sync doesn't update a profile and you don't know why, work through [Fix an ORCID or ROR sync that does not update](../../administrators/how-to/fix-an-orcid-or-ror-sync-that-does-not-update.md).
+If a sync doesn't update a profile and you don't know why, work through [Fix an ORCID or ROR sync](../../administrators/how-to/fix-an-orcid-or-ror-sync.md).

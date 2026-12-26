@@ -25,7 +25,8 @@ through `fairdm.db.indexes.trigram_index`:
 - the local ID of a sample and of a measurement;
 - the UUID of a sample and measurement, read as text;
 - the alternative names of a person and an organisation, read as text;
-- the value of a sample identifier.
+- the value of a sample identifier;
+- the name and UUID of a project and of a dataset, and the value of their identifiers.
 
 A project's visibility and status carry ordinary B-tree indexes, because lists and permission
 checks filter on them.
@@ -44,12 +45,7 @@ dataset's search is the exception named below.
 - **The long description text** of a dataset (`descriptions__value`). A trigram index over free
   text is large and slow to maintain, so the dataset list's search reads the table.
 - **Keywords** (`keywords__search_text`), which belong to another package's model.
-- **Projects and datasets.** Their search matches the record's own name and UUID together with the
-  value of its identifiers, which are on a table of their own. PostgreSQL cannot combine an index on
-  one table with a match on a joined table in the same condition, so it uses no index on either
-  table and reads the rows. Indexing those columns would cost every write and speed up nothing, so
-  there are none. Ranked search (issue 881) is where that is changed. A project's visibility and
-  status are the exceptions: they carry B-tree indexes.
+- **A dataset's descriptions and keywords, and any field on another table at search time.** They match as substrings and read the rows, below a close match in the record's own fields in the ranking.
 - **A registration's own `search_fields`.** They are the author's to index.
 
 ## Why
@@ -59,9 +55,8 @@ mechanism can be dropped in later over types that have already said what searchi
 cannot be dropped in over types that have not, and adding indexes to a populated portal is a
 migration nobody wants to run.
 
-**The matching itself is one mechanism serving every listing.** Ranking, tolerance of partial or
-misspelled words, and search spanning more than one record type belong to that mechanism when it is
-built. Building a lesser version of it per listing is how a portal ends up with two.
+**The matching itself is one mechanism serving every listing.** Ranking and tolerance of partial or
+misspelled words are that mechanism's, `fairdm.core.searching.RankedSearchFilter`, and search spanning more than one record type belongs to it too. Building a lesser version of it per listing is how a portal ends up with two.
 
 **Enforcing the index obligation would fire on correct code.** Refusing a registration over a
 performance property means the framework rejecting a model that works. Stating the obligation in

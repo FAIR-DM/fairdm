@@ -5,7 +5,7 @@ from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.gis.geos import Point
 from django.core.exceptions import ValidationError
-from django.db import connection
+from django.db import connection, transaction
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 
@@ -17,6 +17,7 @@ from fairdm.core.dataset.models import (
     DatasetDescription,
     DatasetIdentifier,
     DatasetQuerySet,
+    PublishedDatasetProtect,
 )
 from fairdm.core.vocabularies import (
     DESCRIPTION_TYPES,
@@ -592,3 +593,31 @@ class TestDatasetSpatialCoverage:
         )
 
         assert hidden.spatial_coverage() is None
+
+
+@pytest.mark.django_db
+class TestPublishedDatasetDeletion:
+    def test_a_published_dataset_is_not_deleted_and_an_unpublished_one_is(self):
+        published = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        unpublished = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
+
+        with pytest.raises(PublishedDatasetProtect), transaction.atomic():
+            published.delete()
+        unpublished.delete()
+
+        assert Dataset.all_objects.filter(pk=published.pk).exists()
+        assert not Dataset.all_objects.filter(pk=unpublished.pk).exists()
+
+    def test_deleting_through_a_queryset_or_a_project_reaches_the_same_refusal(self):
+        project = ProjectFactory()
+        published = DatasetFactory(
+            project=project, visibility=Visibility.PRIVATE, published=True
+        )
+
+        with pytest.raises(PublishedDatasetProtect), transaction.atomic():
+            Dataset.all_objects.filter(pk=published.pk).delete()
+        with pytest.raises(PublishedDatasetProtect), transaction.atomic():
+            project.delete()
+
+        assert Dataset.all_objects.filter(pk=published.pk).exists()
+        assert type(project).objects.filter(pk=project.pk).exists()

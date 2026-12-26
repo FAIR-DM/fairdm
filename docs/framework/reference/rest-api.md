@@ -28,11 +28,13 @@ Every route name is in the `api` namespace, so it never clashes with a page of t
 
 `{uuid}` is the record's short identifier. `{type}` is the lower-case plural name of the registered type with spaces replaced by hyphens, such as `sediment-samples`, and {py:func}`~fairdm.api.endpoints.model_to_slug` makes it. Registering a type adds its two addresses. HEAD and OPTIONS are answered like GET, and a request body is JSON, form-encoded or multipart.
 
-```pycon
->>> from django.urls import reverse
->>> reverse("api:samples-sediment-samples-detail", kwargs={"uuid": "smgvQVKcvohr7ManTzLJL8J"})
-'/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/'
+```{literalinclude} ../example/reference/rest_api.py
+:language: python
+:start-at: def record_address
+:caption: reference/rest_api.py
 ```
+
+With a record's short identifier, `reverse` gives `/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/`.
 
 ## Records
 
@@ -299,6 +301,7 @@ Location: /api/v1/datasets/dJhE4LCQzdJ4MebXabqAE28/?format=datacite
 | `page_size` | Every list | The number of records in a page. |
 | `ordering` | Every list | A field name, with `-` in front for descending order. |
 | `modified_after`, `modified_before` | Every list | An ISO 8601 date or date-time. |
+| `q` | Every list | Words to search for. See [Searching a list](#searching-a-list). |
 | `dataset` | Sample and measurement lists | A dataset's short identifier. |
 | `sample` | Measurement lists | A sample's short identifier. |
 | `format` | A record's address | The key of a metadata format. |
@@ -337,6 +340,21 @@ A page holds `REST_FRAMEWORK["PAGE_SIZE"]` records, `100` by default, unless `?p
 | People | `name`, `last_name`, `added`, `modified`, `uuid` |
 | Organizations | `name`, `added`, `modified`, `uuid` |
 | A sample or measurement type | The stored fields of the type that its serializer returns, such as `name`, `added`, `modified` and the fields the type declares. |
+
+### Searching a list
+
+`q` sends the search the portal's own list runs, so the same words find the same records in the same order. A record matches when a word sent starts like, or is close to, a word in one of the fields below, which finds a word cut short or with a letter wrong. The closest matches come first, and `ordering` replaces that order. The answer holds only the records the caller may see, and `page`, `page_size` and the other filters narrow and page it.
+
+| List | Fields `q` matches |
+|---|---|
+| Projects | Name, short identifier and external identifiers. |
+| Datasets | Name, short identifier, external identifiers, descriptions and keywords. |
+| Samples, measurements | Name, local ID and short identifier, and the fields a type names in `search_fields`. |
+| People, organizations | Name and alternative names. |
+
+The portal's filter sets define it once: `search_filter` in `fairdm.api.filters` builds the parameter, `ProjectRecordsFilterSet` and `DatasetRecordsFilterSet` carry it on the project and dataset lists, and the people and organization filter sets carry it too.
+
+A short identifier and a local ID match only when they contain the words sent, so one letter wrong names no other record. Each list's entry in the interactive documentation describes `q` in the same words.
 
 ### Records of one parent
 
@@ -395,7 +413,7 @@ The API knows who is calling in one of two ways. Nothing else identifies a calle
 | Token | `Authorization: Token <token>` on every request. |
 | Session | The portal's sign-in cookie, from a page of the portal. |
 
-- A person creates a token at `/account/tokens/`, the page the [API tokens guide](../../users/account/api-tokens.md) walks through. The token is shown once and only a digest is stored. django-rest-knox stores it, with `TOKEN_LIMIT_PER_USER` set to `10` and `AUTO_REFRESH` to `False`, so a token does not renew when used.
+- A person creates a token at `/account/tokens/`, the page the [Using the API guide](../../users/guides/using-the-api.md) walks through. The token is shown once and only a digest is stored. django-rest-knox stores it, with `TOKEN_LIMIT_PER_USER` set to `10` and `AUTO_REFRESH` to `False`, so a token does not renew when used.
 - A token lasts 7 days, 30 days, 90 days, 1 year or never expires, as its creator chose. A revoked, expired or unknown token is answered `401`.
 - A request with a token is treated as coming from the person who holds it, with the levels they hold when the request is made, so removing a level takes effect on their next request.
 - A write made with a session must carry Django's CSRF token and is refused with `403` without it. A request with a token needs none.
