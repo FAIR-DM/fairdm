@@ -39,6 +39,7 @@ services:
       redis:
         condition: service_started
     environment:
+      DJANGO_ENV: development
       POSTGRES_HOST: postgres
       REDIS_URL: redis://redis:6379/0
     volumes:

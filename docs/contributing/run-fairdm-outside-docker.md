@@ -22,14 +22,20 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and the G
 
    `stack.development.env` already points a development portal at them, on `localhost:5432` and `localhost:6379`. To use a PostGIS server of your own, set `DATABASE_URL` or the `POSTGRES_*` variables, which take precedence over the file.
 
-3. Apply the migrations and start the development server:
+3. Name the development environment, so `manage.py` applies the development settings and reads `stack.development.env`. `manage.py` does not choose an environment, and without this it runs as production:
+
+   ```bash
+   export DJANGO_ENV=development
+   ```
+
+4. Apply the migrations and start the development server:
 
    ```bash
    uv run python manage.py migrate
    uv run python manage.py runserver
    ```
 
-4. Run the tests and the checks the same way:
+5. Run the tests and the checks the same way:
 
    ```bash
    uv run pytest
@@ -38,4 +44,4 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and the G
 
 ## The result
 
-The demo portal runs at <http://localhost:8000> from your own Python, and the tests run against the same databases as in Docker. `manage.py` sets `DJANGO_ENV=development`, so the development settings apply.
+The demo portal runs at <http://localhost:8000> from your own Python, and the tests run against the same databases as in Docker. `DJANGO_ENV=development` makes the development settings apply. The tests set it themselves.
