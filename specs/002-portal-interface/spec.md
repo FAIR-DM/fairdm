@@ -165,7 +165,9 @@ Delivered before this spec was written; described from the code in https://githu
 1. **Given** a description, profile or note written in Markdown, **When** its page renders, **Then** it is shown formatted.
 2. **Given** Markdown holding a script tag, an event-handler attribute or a `javascript:` link, **When** it renders, **Then** those are removed, and the stored text is unchanged.
 
-### US-19 — A user reads FairDM's own interface in their language
+### US-19 — A user reads FairDM's own interface in their language — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1029
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/876
 
