@@ -42,6 +42,7 @@ from fairdm.api.serializers import (
 )
 from fairdm.contrib.contributors.models import Affiliation, Organization, Person
 from fairdm.contrib.formats.rendering import FormatsViewSetMixin
+from fairdm.core.dataset.models import PublishedDatasetProtect
 from fairdm.core.models import Dataset, Project
 from fairdm.core.project.models import PublicDatasetsProtect
 
@@ -98,7 +99,8 @@ class BaseViewSet(FormatsViewSetMixin, ModelViewSet):
 
         Raises:
             PermissionDenied: When the caller is not signed in.
-            DeleteRefused: When the record has public datasets or other records depend on it.
+            DeleteRefused: When the record is a published dataset, holds one, has public
+                datasets, or other records depend on it.
                 The reason is written here and names no other record, which the caller may not
                 be allowed to see.
         """
@@ -106,6 +108,14 @@ class BaseViewSet(FormatsViewSetMixin, ModelViewSet):
             raise PermissionDenied("Authentication is required to delete objects.")
         try:
             instance.delete()
+        except PublishedDatasetProtect as error:
+            if isinstance(instance, Dataset):
+                reason = _("A published dataset cannot be deleted.")
+            else:
+                reason = _(
+                    "This project holds a published dataset, which cannot be deleted."
+                )
+            raise DeleteRefused(reason) from error
         except PublicDatasetsProtect as error:
             raise DeleteRefused(
                 _(

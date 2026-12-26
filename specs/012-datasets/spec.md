@@ -168,7 +168,9 @@ A researcher removes a dataset they set up by mistake. Before confirming, they a
 4. **Given** a dataset with a sample that a measurement in another dataset was made on, **When** someone opens its delete page or confirms its deletion, **Then** it is refused, the page says that measurements stop it, and nothing is deleted.
 5. **Given** a public dataset that is not published, **When** its deletion is confirmed, **Then** it is deleted: being public does not stop it.
 
-### US-13 — A user cannot delete a published dataset
+### US-13 — A user cannot delete a published dataset — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/884
 
@@ -179,6 +181,8 @@ Once a dataset is published, others may cite it and reuse its data, so it is not
 1. **Given** a published dataset, **When** someone who may delete it opens its delete page, **Then** the page says that a published dataset cannot be deleted and offers no way to confirm.
 2. **Given** a dataset published after its delete page was opened, **When** the deletion is confirmed, **Then** nothing is deleted and the page says why.
 3. **Given** an unpublished dataset, **When** its deletion is confirmed, **Then** it is deleted as in US-12.
+4. **Given** a published dataset, public or private, **When** it is deleted through the REST API (FS-020 US-9), the administration interface, or the deletion of the project that holds it, **Then** it is refused, and the dataset and everything it holds stay.
+5. **Given** a project that holds a published dataset, **When** someone who may delete the project opens its delete page, **Then** the page says the published datasets stop the deletion, names those the person may see, counts the rest and offers no way to confirm.
 
 ### US-14 — An administrator finds and repairs datasets in the administration interface — **delivered**
 

@@ -44,9 +44,13 @@ When something stops the deletion, the screen shows "This record cannot be delet
 | Record | What stops it | The screen says |
 |---|---|---|
 | Project | Public datasets inside it | "It holds the following public datasets, which must be removed or made private first:" |
+| Project | Published datasets inside it, public or private | "It holds the following published datasets, which cannot be deleted:" |
+| Dataset | The dataset is published | "A published dataset cannot be deleted, because other people may cite it and reuse its data." |
 | Dataset | Measurements held in another dataset that were made on its samples | "It is referenced by the following measurements, which must be removed or updated first:" |
 | Sample | Measurements made on it | "It is referenced by the following measurements, which must be removed or updated first:" |
 | Measurement | Nothing in FairDM stops it | — |
+
+A published dataset cannot be deleted. If a dataset is published after you open its Delete screen, confirming the deletion deletes nothing and the screen shows the same message. A project that holds a published dataset cannot be deleted either. The screen names the published datasets you may see and counts the rest with "One more published dataset you do not have access to also stops this deletion, and cannot be deleted." or the same sentence for a larger count.
 
 A measurement can belong to a dataset you hold no access to. The screen names only the measurements you may see, by name or by portal ID, and counts the rest with "One more measurement you do not have access to also stops this deletion." or the same sentence for a larger count.
 

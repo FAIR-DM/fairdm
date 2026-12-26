@@ -46,6 +46,7 @@ The portal answers `204` with no body, and the script prints `Deleted`. The reco
 The API refuses the same deletes the portal refuses:
 
 - A project that has a public dataset. Make the datasets private or delete them first.
+- A published dataset, and a project that holds one. A published dataset may be cited and its data reused, so it cannot be deleted, public or private. An unpublished dataset is deleted.
 - A sample that has measurements made on it. Delete the measurements first.
 
 For these the portal answers `409`, nothing is deleted, and the `detail` in the answer gives the reason. The script prints it.

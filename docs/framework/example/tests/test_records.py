@@ -85,6 +85,8 @@ def test_a_sample_with_measurements_cannot_be_deleted_alone(core, dataset):
 @pytest.mark.django_db
 def test_deleting_the_dataset_takes_its_samples_and_measurements(core, dataset):
     GrainSizeMeasurementFactory(dataset=dataset, sample=core)
+    Dataset.all_objects.filter(pk=dataset.pk).update(published=False)
+    dataset.refresh_from_db()
 
     dataset.delete()
 

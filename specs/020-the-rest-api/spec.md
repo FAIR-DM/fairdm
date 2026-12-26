@@ -135,7 +135,9 @@ A laboratory's instrument software holds a token belonging to a researcher on a 
 14. **Given** two changes reaching the same record at once, **When** both are applied, **Then** the later one wins.
 15. **Given** any valid or invalid write request, **When** it is processed, **Then** the response is never a server error.
 
-### US-9 — A member of a dataset's team cannot delete a published dataset through the API
+### US-9 — A member of a dataset's team cannot delete a published dataset through the API — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/904
 
