@@ -61,7 +61,7 @@ The developer debugging unexpected behaviour asks the portal what its configurat
 **Acceptance scenarios**
 
 1. **Given** any portal, **When** the developer runs `manage.py show_config`, **Then** every layer is listed in the order it was applied and marked found or absent.
-2. **Given** a setting written by more than one layer, **When** the developer runs `manage.py show_config <SETTING>`, **Then** the command prints the resolved value and names the layer that produced it, including a portal's assignment after the `setup()` call.
+2. **Given** a setting written by more than one layer, **When** the developer runs `manage.py show_config <SETTING>`, **Then** the command prints the resolved value and names the layer that produced it, naming `portal settings module` when the portal's settings module assigned or changed it after the `setup()` call.
 3. **Given** an environment with no override module, **When** the developer runs `show_config`, **Then** that layer is reported as absent rather than left out.
 4. **Given** a layer that changes a list in place, such as `INSTALLED_APPS += [...]`, **When** the developer asks about that setting, **Then** that layer is named as its producer.
 5. **Given** a secret setting, **When** the developer asks about it, **Then** the printed value is cleansed.
@@ -145,7 +145,7 @@ Other features add their own production-critical checks to the same tag: the por
 
 ### Reporting the layers
 
-`setup()` records, for each layer, its name (`baseline`, `fairdm override`, `addons`, `portal override`), its path, whether it was found, and the settings it changed. Lists, dicts and sets are compared by value, so a layer that changes one in place is named. The record lives in `fairdm.conf.record`, never in settings. `manage.py show_config` prints each layer as `<layer>: found` or `<layer>: absent`, and `show_config <SETTING>` prints `<SETTING> = <value> (<layer>)` with the value passed through Django's `SafeExceptionReporterFilter`, or `unattributed` when no layer changed it.
+`setup()` records, for each layer, its name (`baseline`, `fairdm override`, `addons`, `portal override`), its path, whether it was found, and the settings it changed. Lists, dicts and sets are compared by value, so a layer that changes one in place is named. The record lives in `fairdm.conf.record`, never in settings. `manage.py show_config` prints each layer as `<layer>: found` or `<layer>: absent`, and `show_config <SETTING>` prints `<SETTING> = <value> (<layer>)` with the value passed through Django's `SafeExceptionReporterFilter`. The layer is `portal settings module` when the portal's settings module changed the setting after `setup()` returned, found by comparing the resolved value with a snapshot of the composed settings that the record keeps in memory and never prints, and `unattributed` when nothing changed it.
 
 ### Addons
 

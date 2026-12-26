@@ -101,4 +101,4 @@ To see which layers applied, run [`show_config`](../reference/configuration.md):
 docker compose exec -e DJANGO_ENV=production django python manage.py show_config
 ```
 
-It prints a line for each layer, and the portal's module reads `portal override: found`. `absent` means the file's name or place is wrong. Given a setting's name, `show_config LANGUAGES` says which layer set it. It can't see assignments made after `setup()`, so it reports the layer before yours.
+It prints a line for each layer, and the portal's module reads `portal override: found`. `absent` means the file's name or place is wrong. Given a setting's name, `show_config LANGUAGES` says which layer set it. A setting your settings module assigns or changes after `setup()` is reported as `portal settings module`.

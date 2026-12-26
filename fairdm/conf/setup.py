@@ -369,6 +369,8 @@ def setup(
         caller_globals.get("PARLER_DEFAULT_LANGUAGE_CODE"),
     )
 
+    record.keep_composed_scope(_snapshot_scope(caller_globals))
+
     logger.info("✅ Configuration complete")
 
 

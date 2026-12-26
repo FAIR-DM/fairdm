@@ -134,7 +134,7 @@ docker compose exec django python manage.py show_config [SETTING]
 | Form | What it prints |
 | --- | --- |
 | `show_config` | One line for each layer `setup()` considered, in order, as `<layer>: found` or `<layer>: absent`. The layers are named `baseline`, `fairdm override`, `addons` and `portal override`. |
-| `show_config SETTING` | `SETTING = <value> (<layer>)`, where the layer is the last of those four that changed the setting, or `unattributed` when none did. A secret value is cleansed first. |
+| `show_config SETTING` | `SETTING = <value> (<layer>)`, where the layer is the last of those four that changed the setting, `portal settings module` when the portal's settings module changed it after `setup()` returned (by assigning it, or by changing a list or dictionary in place), or `unattributed` when nothing did. A secret value is cleansed first. |
 
 The command reports layers 1 to 4. An assignment in the portal's settings module after the `setup()` call is not a layer it records, so for a setting you assign there it names the layer that set the value before your assignment, or `unattributed`.
 

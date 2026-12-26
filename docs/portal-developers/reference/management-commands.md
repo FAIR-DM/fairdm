@@ -118,7 +118,7 @@ docker compose exec django python manage.py show_config DEBUG
 Takes one optional argument, the name of a setting.
 
 - With no argument it lists every layer `fairdm.setup()` considered, in the order they were applied, each marked `found` or `absent`.
-- With a name it prints the setting's value and the layer that produced it, as `NAME = value (layer)`. A setting no layer produced is reported as `unattributed`.
+- With a name it prints the setting's value and the layer that produced it, as `NAME = value (layer)`. A setting the portal's settings module changed after `setup()` returned is reported as `portal settings module`, and one nothing produced as `unattributed`.
 - The value passes through Django's setting cleanser first, so a secret such as a key or password is masked.
 
 The layers are the ones [Settings](../guides/settings.md) explains.
