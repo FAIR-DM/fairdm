@@ -1,9 +1,9 @@
 """The sorts every list of records offers, defined once.
 
-A list of projects, datasets, people or organisations draws one sort control, built here,
-so lists of the same kind of record offer the same sorts in the same order. Each sort
-ends with the primary key, so two records that tie are always in the same order and a
-page never repeats or skips a record.
+A list of projects, datasets, people or organisations draws one sort control, built
+here, so lists of the same kind of record offer the same sorts in the same order.
+Each sort ends with the primary key, so two records that tie are always in the same
+order and a page never repeats or skips a record.
 """
 
 from django.utils.translation import gettext_lazy as _
@@ -19,7 +19,8 @@ def record_sort(*, updated=False, extra=()):
             has, such as an organisation's country. Each ends with its own tie-break.
 
     Returns:
-        A ``SortFilter`` offering name and date added each way, then the options asked for.
+        A ``SortFilter`` offering name and date added each way, then the options asked
+        for.
     """
     options = [
         ("name", _("Name (A-Z)"), ["name", "pk"]),
