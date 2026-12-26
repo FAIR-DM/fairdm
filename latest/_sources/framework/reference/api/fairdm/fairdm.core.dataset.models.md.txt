@@ -55,6 +55,10 @@
   - ```{autodoc2-docstring} fairdm.core.dataset.models.get_default_license_pk
     :summary:
     ```
+* - {py:obj}`prevent_published_dataset_deletion <fairdm.core.dataset.models.prevent_published_dataset_deletion>`
+  - ```{autodoc2-docstring} fairdm.core.dataset.models.prevent_published_dataset_deletion
+    :summary:
+    ```
 ````
 
 ### Data
@@ -584,6 +588,29 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 ````
 
 ``````
+
+````{py:exception} PublishedDatasetProtect(dataset)
+:canonical: fairdm.core.dataset.models.PublishedDatasetProtect
+
+Bases: {py:obj}`Exception`
+
+```{autodoc2-docstring} fairdm.core.dataset.models.PublishedDatasetProtect
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.dataset.models.PublishedDatasetProtect.__init__
+```
+
+````
+
+````{py:function} prevent_published_dataset_deletion(sender, instance, **kwargs)
+:canonical: fairdm.core.dataset.models.prevent_published_dataset_deletion
+
+```{autodoc2-docstring} fairdm.core.dataset.models.prevent_published_dataset_deletion
+```
+````
 
 ``````{py:class} DatasetDescription(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.DatasetDescription

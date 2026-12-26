@@ -384,6 +384,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Public datasets inside it</p></td>
 <td><p>“It holds the following public datasets, which must be removed or made private first:”</p></td>
 </tr>
+<tr class="row-odd"><td><p>Project</p></td>
+<td><p>Published datasets inside it, public or private</p></td>
+<td><p>“It holds the following published datasets, which cannot be deleted:”</p></td>
+</tr>
+<tr class="row-even"><td><p>Dataset</p></td>
+<td><p>The dataset is published</p></td>
+<td><p>“A published dataset cannot be deleted, because other people may cite it and reuse its data.”</p></td>
+</tr>
 <tr class="row-odd"><td><p>Dataset</p></td>
 <td><p>Measurements held in another dataset that were made on its samples</p></td>
 <td><p>“It is referenced by the following measurements, which must be removed or updated first:”</p></td>
@@ -399,6 +407,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<p>A published dataset cannot be deleted. If a dataset is published after you open its Delete screen, confirming the deletion deletes nothing and the screen shows the same message. A project that holds a published dataset cannot be deleted either. The screen names the published datasets you may see and counts the rest with “One more published dataset you do not have access to also stops this deletion, and cannot be deleted.” or the same sentence for a larger count.</p>
 <p>A measurement can belong to a dataset you hold no access to. The screen names only the measurements you may see, by name or by portal ID, and counts the rest with “One more measurement you do not have access to also stops this deletion.” or the same sentence for a larger count.</p>
 </section>
 <section id="after-deletion">

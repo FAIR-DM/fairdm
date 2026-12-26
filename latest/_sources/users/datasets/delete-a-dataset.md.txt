@@ -6,6 +6,8 @@ Deleting a dataset removes it for good, together with the samples and measuremen
 Deleting a dataset that holds samples and measurements destroys that data. It cannot be undone, and being public does not protect a dataset from it. Read the counts on the screen before you confirm.
 ```
 
+A published dataset cannot be deleted, because other people may cite it and reuse its data.
+
 ## Before you start
 
 You need the **Can manage** level on the dataset, or on the project above it. Only people who may delete the dataset see **Delete this dataset** in the **Details** panel. See [Record access](../explanation/record-access.md).
@@ -26,4 +28,6 @@ The dataset and everything beneath it are gone. You land on [Datasets](datasets.
 
 ## If the screen says the dataset cannot be deleted
 
-The screen shows "This record cannot be deleted." and lists the measurements that are in the way. A measurement in another dataset was made on one of this dataset's samples. The screen names the measurements you may see, by name or portal ID, and counts the rest as measurements you do not have access to. It offers no **Delete** button. The people who hold those measurements must remove them, or change them so that they no longer refer to the sample, before the dataset can be deleted.
+When the dataset is published, the screen shows "This record cannot be deleted." and says that a published dataset cannot be deleted. It offers no **Delete** button, and the only way out is **Back**.
+
+Otherwise the screen shows "This record cannot be deleted." and lists the measurements that are in the way. A measurement in another dataset was made on one of this dataset's samples. The screen names the measurements you may see, by name or portal ID, and counts the rest as measurements you do not have access to. It offers no **Delete** button. The people who hold those measurements must remove them, or change them so that they no longer refer to the sample, before the dataset can be deleted.

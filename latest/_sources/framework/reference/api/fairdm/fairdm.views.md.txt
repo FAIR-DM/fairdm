@@ -13,9 +13,9 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.views.generic
-fairdm.views.mixins
 fairdm.views.search
-fairdm.views.permalink
 fairdm.views.base
+fairdm.views.mixins
+fairdm.views.permalink
+fairdm.views.generic
 ```

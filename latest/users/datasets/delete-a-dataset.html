@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="users/datasets/delete-a-dataset.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Deleting a dataset removes it for good, together with the samples and measurements it holds. Do it when a dataset was made by mistake or its records are no longer wanted. Before you start: You need..." />
-<meta name="description" content="Deleting a dataset removes it for good, together with the samples and measurements it holds. Do it when a dataset was made by mistake or its records are no longer wanted. Before you start: You need..." />
+<meta property="og:description" content="Deleting a dataset removes it for good, together with the samples and measurements it holds. Do it when a dataset was made by mistake or its records are no longer wanted. A published dataset cannot..." />
+<meta name="description" content="Deleting a dataset removes it for good, together with the samples and measurements it holds. Do it when a dataset was made by mistake or its records are no longer wanted. A published dataset cannot..." />
 
     <title>How to delete a dataset &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -320,6 +320,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>Warning</p>
 <p>Deleting a dataset that holds samples and measurements destroys that data. It cannot be undone, and being public does not protect a dataset from it. Read the counts on the screen before you confirm.</p>
 </div>
+<p>A published dataset cannot be deleted, because other people may cite it and reuse its data.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
 <p>You need the <strong>Can manage</strong> level on the dataset, or on the project above it. Only people who may delete the dataset see <strong>Delete this dataset</strong> in the <strong>Details</strong> panel. See <a class="reference internal" href="../explanation/record-access.html"><span class="std std-doc">Record access</span></a>.</p>
@@ -341,7 +342,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="if-the-screen-says-the-dataset-cannot-be-deleted">
 <h2>If the screen says the dataset cannot be deleted<a class="headerlink" aria-label="Link to this heading: If the screen says the dataset cannot be deleted" href="#if-the-screen-says-the-dataset-cannot-be-deleted" title="Link to this heading">¶</a></h2>
-<p>The screen shows “This record cannot be deleted.” and lists the measurements that are in the way. A measurement in another dataset was made on one of this dataset’s samples. The screen names the measurements you may see, by name or portal ID, and counts the rest as measurements you do not have access to. It offers no <strong>Delete</strong> button. The people who hold those measurements must remove them, or change them so that they no longer refer to the sample, before the dataset can be deleted.</p>
+<p>When the dataset is published, the screen shows “This record cannot be deleted.” and says that a published dataset cannot be deleted. It offers no <strong>Delete</strong> button, and the only way out is <strong>Back</strong>.</p>
+<p>Otherwise the screen shows “This record cannot be deleted.” and lists the measurements that are in the way. A measurement in another dataset was made on one of this dataset’s samples. The screen names the measurements you may see, by name or portal ID, and counts the rest as measurements you do not have access to. It offers no <strong>Delete</strong> button. The people who hold those measurements must remove them, or change them so that they no longer refer to the sample, before the dataset can be deleted.</p>
 </section>
 </section>
 

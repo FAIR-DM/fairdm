@@ -325,6 +325,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p>You need the <strong>Can manage</strong> level on the project. Only people who may delete the project see <strong>Delete this project</strong> in the <strong>Details</strong> panel. See <a class="reference internal" href="../explanation/record-access.html"><span class="std std-doc">Record access</span></a>.</p></li>
 <li><p>Every dataset in the project must be private. A project with a public dataset cannot be deleted. If one is public, make it private first, as described in <a class="reference internal" href="../datasets/restrict-a-dataset-to-specific-people.html"><span class="std std-doc">How to restrict a dataset to specific people</span></a>, or delete the dataset.</p></li>
+<li><p>No dataset in the project may be published. A published dataset cannot be deleted, so the project that holds one cannot be deleted either.</p></li>
 </ul>
 </section>
 <section id="steps">
@@ -344,7 +345,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="if-the-screen-says-the-project-cannot-be-deleted">
 <h2>If the screen says the project cannot be deleted<a class="headerlink" aria-label="Link to this heading: If the screen says the project cannot be deleted" href="#if-the-screen-says-the-project-cannot-be-deleted" title="Link to this heading">¶</a></h2>
-<p>The screen shows “This record cannot be deleted.” and lists the datasets that are in the way. It offers no <strong>Delete</strong> button. Make each listed dataset private or delete it, then open the screen again.</p>
+<p>The screen shows “This record cannot be deleted.” and lists the datasets that are in the way. It offers no <strong>Delete</strong> button. Make each public dataset private or delete it, then open the screen again. A published dataset stays in the way: the screen lists the ones you may see under “It holds the following published datasets, which cannot be deleted:”.</p>
 <p>The screen also refuses when a measurement in a dataset outside the project was made on one of the project’s samples. It lists the measurements you may see and counts the rest. The people who hold those measurements must remove them, or change them so that they no longer refer to the sample, before the project can be deleted.</p>
 </section>
 </section>

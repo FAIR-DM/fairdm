@@ -361,6 +361,14 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 
 ````
 
+````{py:method} has_delete_permission(request, obj=None)
+:canonical: fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission
+
+```{autodoc2-docstring} fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission
+```
+
+````
+
 ````{py:method} has_abstract(obj)
 :canonical: fairdm.core.dataset.admin.DatasetAdmin.has_abstract
 

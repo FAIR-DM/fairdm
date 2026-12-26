@@ -362,6 +362,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The API refuses the same deletes the portal refuses:</p>
 <ul class="simple">
 <li><p>A project that has a public dataset. Make the datasets private or delete them first.</p></li>
+<li><p>A published dataset, and a project that holds one. A published dataset may be cited and its data reused, so it cannot be deleted, public or private. An unpublished dataset is deleted.</p></li>
 <li><p>A sample that has measurements made on it. Delete the measurements first.</p></li>
 </ul>
 <p>For these the portal answers <code class="docutils literal notranslate"><span class="pre">409</span></code>, nothing is deleted, and the <code class="docutils literal notranslate"><span class="pre">detail</span></code> in the answer gives the reason. The script prints it.</p>
