@@ -4,7 +4,7 @@ FairDM adds management commands for backups, permissions, licences, vocabularies
 
 The sections below give each `manage.py` command FairDM adds to a portal, with the arguments it takes, what it does and when it refuses to run. Commands from Django and other packages are not among them. The accounts that the account commands create are in [Development accounts](development-accounts.md).
 
-FairDM adds seven commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.
+FairDM adds eight commands to every portal. The demo project in the FairDM repository adds four more, which a portal does not have.
 
 | Command | Does |
 |---|---|
@@ -12,13 +12,14 @@ FairDM adds seven commands to every portal. The demo project in the FairDM repos
 | [`cleanup_permissions`](#cleanup_permissions) | Deletes permission rows that no model declares |
 | [`create_dev_accounts`](#create_dev_accounts) | Creates one development account for each portal role and one holding none |
 | [`generate_fake_data`](#generate_fake_data) | Fills a development database with projects, datasets, samples and measurements |
+| [`migrate_locked`](#migrate_locked) | Runs `migrate` under a database lock |
 | [`seed_licenses`](#seed_licenses) | Creates the recommended licences |
 | [`show_config`](#show_config) | Reports where the portal's settings came from |
 | [`upgrade_vocabularies`](#upgrade_vocabularies) | Converts a database that stored terms with django-research-vocabs |
 
 ## FairDM commands
 
-The seven commands below ship in the `fairdm` package, so every portal has them.
+The eight commands below ship in the `fairdm` package, so every portal has them.
 
 ### backup
 
@@ -95,6 +96,16 @@ Fills the database with a hierarchy of fake records: people, organizations, proj
 
 `--clear` deletes every measurement, sample, dataset, project, credit, person and organization in the database, including real people and your own account. Never use it on a development database copied from a portal that holds real data.
 ```
+
+### migrate_locked
+
+```bash
+docker compose exec django python manage.py migrate_locked
+```
+
+Takes no arguments. It takes a PostgreSQL advisory lock on the default database, runs `migrate` without prompting, and releases the lock when `migrate` ends, whether it succeeded or not. A second `migrate_locked` that starts meanwhile waits for the lock, then finds no migration left to apply.
+
+The container image's `web` command runs it in place of `migrate --noinput`, so several web containers that start together do not run the same migrations at once. See [Container images](container-images.md#start-sequence).
 
 ### seed_licenses
 

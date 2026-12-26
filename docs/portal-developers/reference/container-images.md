@@ -105,10 +105,11 @@ The portal template's production stack runs the worker and the scheduler from th
 
 The `web` command runs these steps in this order. It stops at the first one that fails and exits with that step's status, and gunicorn does not start.
 
-1. `python manage.py migrate --noinput`
-2. `python manage.py collectstatic --noinput`
-3. Each [start step](#start-steps), one at a time
-4. `gunicorn $WSGI_APP`, started with `exec`
+1. `python manage.py migrate_locked`, which runs `migrate --noinput` while holding a PostgreSQL advisory lock, so web containers that start together migrate one at a time
+2. `python manage.py check --deploy --tag web_start --fail-level ERROR`, the [start checks](../../administrators/reference/configuration-checks.md) that read the database or run `gpg`
+3. `python manage.py collectstatic --noinput`
+4. Each [start step](#start-steps), one at a time
+5. `gunicorn $WSGI_APP`, started with `exec`
 
 Static files are collected when the container starts, so settings that arrive through the environment apply to them.
 

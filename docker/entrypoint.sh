@@ -16,7 +16,8 @@ start_dir="${FAIRDM_START_DIR:-/docker-entrypoint.d}"
 
 case "${1:-web}" in
   web)
-    python manage.py migrate --noinput
+    # Takes a database lock, so web containers that start together migrate one at a time.
+    python manage.py migrate_locked
     # Reads the database and runs gpg, so it runs once here and not in every process (ADR 0056).
     python manage.py check --deploy --tag web_start --fail-level ERROR
     python manage.py collectstatic --noinput
