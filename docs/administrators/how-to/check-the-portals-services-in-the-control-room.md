@@ -24,5 +24,5 @@ Each panel shows the current state of its service. If a service is down, its pan
 The Redis panel is read-only. You can look at keys but not change, delete or expire them. Developers can turn editing on, as described in [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md).
 
 ```{warning}
-Flushing the cache from the cache panel clears the whole Redis database. When the cache and the background-task queue share one `REDIS_URL`, as they do by default, tasks that are waiting in the queue are lost with it.
+Flushing the cache from the cache panel clears the whole Redis database the cache uses, which is database `0` unless `REDIS_URL` names another. The queue and the task results are on databases `1` and `2` by default, so waiting tasks survive. A portal that points `CELERY_BROKER_URL` at the cache's database loses them.
 ```

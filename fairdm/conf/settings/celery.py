@@ -1,8 +1,14 @@
-"""Celery settings: the shared Redis broker and result backend at ``REDIS_URL``.
+"""Celery settings: the Redis broker and result backend, on databases of their own.
+
+The broker and the result backend are ``REDIS_URL`` with its database replaced by 1 and 2, so
+flushing the cache, which uses the URL's own database, never empties the queue.
+``CELERY_BROKER_URL`` and ``CELERY_RESULT_BACKEND`` replace them when set.
 
 Owns the background-task settings. A portal supplies task-specific time limits and the beat
 schedule. It may also run no worker at all.
 """
+
+from fairdm.conf.redis_urls import with_database
 
 env = globals()["env"]
 
@@ -33,8 +39,11 @@ CELERY_TASK_SEND_SENT_EVENT = True
 
 CELERY_TASK_EAGER_PROPAGATES = True
 
-CELERY_BROKER_URL = env("REDIS_URL")
+# `or`, because a variable set to "" bypasses the schema default in `env()`.
+CELERY_BROKER_URL = env("CELERY_BROKER_URL") or with_database(env("REDIS_URL"), 1)
 
-CELERY_RESULT_BACKEND = CELERY_BROKER_URL
+CELERY_RESULT_BACKEND = env("CELERY_RESULT_BACKEND") or with_database(
+    env("REDIS_URL"), 2
+)
 
 CELERY_TASK_ALWAYS_EAGER = False

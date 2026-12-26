@@ -752,7 +752,12 @@ The Celery settings use the `CELERY_` prefix, which FairDM's Celery application 
 REDIS_URL=redis://redis:6379/0
 ```
 
-The broker, and so the result backend, follow `REDIS_URL`.
+The broker and the result backend follow `REDIS_URL`, each on a database of its own, unless `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` is set. The cache keeps the database in `REDIS_URL`, or `0` when it names none, the broker uses database `1` and the results database `2`. Clearing the cache then never clears the task queue.
+
+```text
+REDIS_URL=redis://redis:6379/0
+CELERY_BROKER_URL=redis://queue:6379/0
+```
 
 ### `CELERY_ACCEPT_CONTENT`
 
@@ -771,14 +776,14 @@ The broker, and so the result backend, follow `REDIS_URL`.
 ### `CELERY_BROKER_URL`
 
 - **Type**: `str`
-- **Default**: `""`, from `REDIS_URL`
+- **Default**: The value of the `CELERY_BROKER_URL` variable when it is set. Otherwise `REDIS_URL` with its database replaced by `1`, so `redis://redis:6379/0` gives `redis://redis:6379/1`, and `""` when `REDIS_URL` is unset.
 - **What it does**: The message broker. A portal without one stops `check --deploy` with `fairdm.E300`.
-- **Accepts**: A broker URL such as `"redis://redis:6379/0"`. The setting takes its value when `fairdm.setup()` runs. Set `REDIS_URL` and not the setting, or also reassign `CELERY_RESULT_BACKEND`.
+- **Accepts**: A broker URL such as `"redis://queue:6379/0"`. The setting takes its value when `fairdm.setup()` runs, so set the variable and not the setting.
 
 ### `CELERY_RESULT_BACKEND`
 
 - **Type**: `str`
-- **Default**: The value of `CELERY_BROKER_URL`
+- **Default**: The value of the `CELERY_RESULT_BACKEND` variable when it is set. Otherwise `REDIS_URL` with its database replaced by `2`, and `""` when `REDIS_URL` is unset.
 - **What it does**: Where task results are stored.
 - **Accepts**: A result backend URL.
 
@@ -1137,9 +1142,9 @@ ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 7
 ### `FAIRDM_INVITATION_ONLY_SIGNUP`
 
 - **Type**: `bool`
-- **Default**: `False`, from `FAIRDM_INVITATION_ONLY_SIGNUP`
+- **Default**: `False`, from the environment variable of the same name
 - **What it does**: When `True`, self-service signup is closed and administrators create accounts. A visitor whose session already holds a verified email address can still sign up. Profile claiming works either way: a person who answers an invitation to a credited profile can still sign up, because the invitation confirms the address.
-- **Accepts**: `True` or `False`. The `allow_signup` django-waffle switch must also be on for any signup to open.
+- **Accepts**: `True` or `False`. Set it in the settings module after `fairdm.setup()`, or set the variable, such as `FAIRDM_INVITATION_ONLY_SIGNUP=True` in `stack.env`. The `allow_signup` django-waffle switch must also be on for any signup to open.
 
 ### `LOGIN_REDIRECT_URL`
 
@@ -1613,7 +1618,7 @@ These settings configure packages that FairDM installs. A portal rarely changes 
 
 `fairdm.setup()` reads these variables through django-environ. A variable can be set in the process environment, in `stack.env`, in `stack.<environment>.env` or in the file named by `env_file`, in the order [Configuration](configuration.md#environment-files) gives. The [container images](container-images.md) set or read a few more variables of their own.
 
-Three kinds of variable have no entry here. `DJANGO_ENV` and `SENTRY_DSN` are described above, because the variable and the setting share a name. The email variables `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_HOST_PASSWORD`, `EMAIL_HOST_USER`, `EMAIL_PORT` and `EMAIL_USE_TLS` are described under the [Email](#email) setting of the same name. `GDAL_LIBRARY_PATH` and `GEOS_LIBRARY_PATH` are described under [Database](#database) in the same way, and `NUM_PROXIES` under the [`REST_FRAMEWORK` key](#num_proxies) of the same name.
+Three kinds of variable have no entry here. `DJANGO_ENV`, `SENTRY_DSN`, `CELERY_BROKER_URL`, `CELERY_RESULT_BACKEND` and `FAIRDM_INVITATION_ONLY_SIGNUP` are described above, because the variable and the setting share a name. The email variables `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_HOST_PASSWORD`, `EMAIL_HOST_USER`, `EMAIL_PORT` and `EMAIL_USE_TLS` are described under the [Email](#email) setting of the same name. `GDAL_LIBRARY_PATH` and `GEOS_LIBRARY_PATH` are described under [Database](#database) in the same way, and `NUM_PROXIES` under the [`REST_FRAMEWORK` key](#num_proxies) of the same name.
 
 ```text
 DJANGO_SECRET_KEY=...
@@ -1797,13 +1802,6 @@ BACKUP_KEEP=8
 - **What it does**: Sets [`TIME_ZONE`](#time_zone) and [`CELERY_TIMEZONE`](#celery_timezone).
 - **Accepts**: A name from the IANA time zone database.
 
-### `FAIRDM_INVITATION_ONLY_SIGNUP`
-
-- **Type**: `bool`
-- **Default**: `False`
-- **What it does**: Sets [`FAIRDM_INVITATION_ONLY_SIGNUP`](#fairdm_invitation_only_signup), which closes self-service signup when `True`.
-- **Accepts**: `True` or `False`. Example: `FAIRDM_INVITATION_ONLY_SIGNUP=True` in `stack.env`.
-
 ### `ORCID_BASE_DOMAIN`
 
 - **Type**: `str`
@@ -1850,7 +1848,7 @@ BACKUP_KEEP=8
 
 - **Type**: `str`
 - **Default**: `""`
-- **What it does**: The Redis server for both caches in [`CACHES`](#caches) and for [`CELERY_BROKER_URL`](#celery_broker_url). In production it must be set. In development, leaving it unset holds every cache in memory and runs tasks in the calling process.
+- **What it does**: The Redis server for the cache in [`CACHES`](#caches), which uses the database the URL names, or `0`. [`CELERY_BROKER_URL`](#celery_broker_url) and [`CELERY_RESULT_BACKEND`](#celery_result_backend) use the same server on databases `1` and `2`, unless their own variables are set. In production it must be set. In development, leaving it unset holds every cache in memory and runs tasks in the calling process.
 - **Accepts**: A Redis URL such as `"redis://redis:6379/0"`.
 
 ### `S3_ACCESS_KEY_ID`

@@ -143,8 +143,8 @@ REDIS_URL=redis://localhost:6379/1
 
 - **Severity**: Error.
 - **Tags**: `deploy`. Not part of the start-up guard.
-- **Reports**: `CELERY_BROKER_URL` is empty. FairDM fills it from `REDIS_URL`.
-- **Fix**: Set `REDIS_URL`.
+- **Reports**: `CELERY_BROKER_URL` is empty. FairDM fills it from the `CELERY_BROKER_URL` variable, or from `REDIS_URL` on database `1`.
+- **Fix**: Set `REDIS_URL`, or set the `CELERY_BROKER_URL` variable.
 
 ## fairdm.E301: Celery tasks run in the web process
 
