@@ -16,7 +16,8 @@ Every check carries the tags shown in its entry. You pass a tag to `manage.py ch
 | `models` | The portal's registered sample and measurement types. |
 | `email` | The email settings. |
 | `deploy` | A FairDM check that runs only with `--deploy`. |
-| `production_critical` | A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting. |
+| `production_critical` | A check that reads only the configuration and also runs at start-up, in every process, when the settings in force are the production baseline. A failing one stops the portal from starting. |
+| `web_start` | A check that reads the database or runs `gpg`. It runs once, when the container image starts the `web` service, with `manage.py fairdm_start_checks`, which ignores `SILENCED_SYSTEM_CHECKS`, and a failing one stops that start. `manage.py check --deploy --tag web_start` runs the same checks on demand. A portal that does not use the image runs `manage.py fairdm_start_checks` before it starts serving. |
 
 A check registered as a deployment check runs only when you pass `--deploy`. A check without that registration runs on plain `manage.py check`, at `runserver` and at `migrate`.
 
@@ -44,6 +45,7 @@ A check registered as a deployment check runs only when you pass `--deploy`. A c
 | `fairdm.W700` | Warning | No | Yes |
 | `fairdm.E800` | Error | Yes | No |
 | `fairdm.E801` | Error | Yes | No |
+| `fairdm.E802` | Error | Yes | No |
 | `fairdm.E600` | Error | No | Yes |
 | `fairdm.E601` | Error | Yes | No |
 
@@ -141,8 +143,8 @@ REDIS_URL=redis://localhost:6379/1
 
 - **Severity**: Error.
 - **Tags**: `deploy`. Not part of the start-up guard.
-- **Reports**: `CELERY_BROKER_URL` is empty. FairDM fills it from `REDIS_URL`.
-- **Fix**: Set `REDIS_URL`.
+- **Reports**: `CELERY_BROKER_URL` is empty. FairDM fills it from the `CELERY_BROKER_URL` variable, or from `REDIS_URL` on database `1`.
+- **Fix**: Set `REDIS_URL`, or set the `CELERY_BROKER_URL` variable.
 
 ## fairdm.E301: Celery tasks run in the web process
 
@@ -161,14 +163,14 @@ REDIS_URL=redis://localhost:6379/1
 ## fairdm.E500: a portal role is missing
 
 - **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
+- **Tags**: `deploy`, `web_start`.
 - **Reports**: One or more of the four shipped roles is not in the database: Portal Administrator, Data Curator, Community Manager, Developer. The message names each missing role. The check stands down while `migrate` runs, and while `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs, because the upgrade guides run those before `migrate`. It reports nothing when the group table cannot be read.
 - **Fix**: Run `python manage.py migrate`, which installs the roles.
 
 ## fairdm.E501: development accounts exist outside development
 
 - **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
+- **Tags**: `deploy`, `web_start`.
 - **Reports**: A person holds one of the email addresses of FairDM's development accounts, which share a published password. The check stands down when `DJANGO_ENV` is `development`. The addresses are:
   - `portal.administrator@example.com`
   - `data.curator@example.com`
@@ -212,7 +214,7 @@ NUM_PROXIES=1
 ## fairdm.E701: the backup public key cannot be used
 
 - **Severity**: Error.
-- **Tags**: `security`, `deploy`, `production_critical`.
+- **Tags**: `security`, `deploy`, `web_start`.
 - **Reports**: One of these. `BACKUP_PUBLIC_KEY` is not an armoured public key. The key cannot encrypt, as with a key that only signs. The value holds a private key, which the portal refuses so that it never holds the key that decrypts its backups. Or `gpg` is not installed, as in a custom image without `gnupg`.
 - **Fix**: Export the public key with `gpg --armor --export`, and set `BACKUP_PUBLIC_KEY` to its text. Remove a private key from the environment. In a custom image, install `gnupg`.
 
@@ -251,6 +253,13 @@ EMAIL_HOST=smtp.example.org
 EMAIL_HOST_USER=portal@example.org
 EMAIL_HOST_PASSWORD=<password>
 ```
+
+## fairdm.E802: a control-room panel is open to every staff account
+
+- **Severity**: Error.
+- **Tags**: `security`, `deploy`, `production_critical`.
+- **Reports**: An installed control-room package (`DJ_CONTROL_ROOM_SETTINGS`, `DJ_CONTROL_ROOM_BASE_SETTINGS`, `DJ_REDIS_PANEL_SETTINGS`, `DJ_CACHE_PANEL_SETTINGS`, `DJ_CELERY_PANEL_SETTINGS`, `DJ_URLS_PANEL_SETTINGS` or `DJ_SIGNALS_PANEL_SETTINGS`) whose dictionary neither sets `REQUIRE_SUPERUSER` to `True` nor names groups in `ALLOWED_GROUPS`. The control-room package's own default is `REQUIRE_SUPERUSER: False` and `ALLOWED_GROUPS: []`, which lets every staff account in. A dictionary a portal assigns after `fairdm.setup()` replaces FairDM's, so leaving out `REQUIRE_SUPERUSER` drops FairDM's rule.
+- **Fix**: Add `"REQUIRE_SUPERUSER": True` to the dictionary the message names, or name the groups that may open the panel in `ALLOWED_GROUPS`. See [How to change who can open the control room](../../framework/how-to/change-who-can-open-the-control-room.md).
 
 ## What you can do with the checks
 

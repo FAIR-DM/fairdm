@@ -1,6 +1,6 @@
 # ADR 0002 — Configuration checks run automatically in production, and nowhere else
 
-**Status:** accepted
+**Status:** accepted. Superseded in part by [ADR 0056](0056-the-database-and-gpg-checks-run-once-at-web-start.md): the checks that read the database or run `gpg` run once at web start, no longer in every process.
 
 ## Decision
 

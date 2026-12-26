@@ -15,7 +15,8 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY --chown=fairdm:fairdm . .
 RUN uv sync --locked --no-dev --no-editable
 
-# Run on the runtime image, which has neither.
+# Run on the runtime image, which has neither. The code and the environment stay owned by root,
+# so a flaw in the portal cannot rewrite them.
 FROM ${FAIRDM_IMAGE}:${FAIRDM_IMAGE_VERSION}
 COPY --from=build /opt/venv /opt/venv
-COPY --chown=fairdm:fairdm . /app
+COPY . /app

@@ -24,6 +24,24 @@ class TestAuth:
         )
 
 
+class TestInvitationOnlySignup:
+    def test_signup_is_open_unless_the_variable_closes_it(
+        self, isolated_env, settings_module, monkeypatch
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+        monkeypatch.delenv("FAIRDM_INVITATION_ONLY_SIGNUP", raising=False)
+
+        assert settings_module().FAIRDM_INVITATION_ONLY_SIGNUP is False
+
+    def test_the_variable_closes_signup(
+        self, isolated_env, settings_module, monkeypatch
+    ):
+        os.environ["DJANGO_ENV"] = "qa"
+        monkeypatch.setenv("FAIRDM_INVITATION_ONLY_SIGNUP", "True")
+
+        assert settings_module().FAIRDM_INVITATION_ONLY_SIGNUP is True
+
+
 class TestAccountModel:
     def test_auth_user_model_resolves_to_the_real_person_class(self, db):
         from django.apps import apps

@@ -99,9 +99,9 @@ An addon is a package that contributes settings. FairDM imports each package nam
 
 | Situation | In any environment but `development` | In `development` |
 | --- | --- | --- |
-| The package cannot be imported | Logs an error and skips the addon | Logs an error and skips the addon |
-| The package has no `__fdm_setup_module__` | Logs a warning and skips the addon | Logs a warning and skips the addon |
-| The setup module cannot be found | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
+| The package cannot be imported | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
+| The package has no `__fdm_setup_module__` | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
+| The setup module cannot be found, or is a package | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
 | The setup module raises while it runs | Raises `ImproperlyConfigured` naming the addon | Logs a warning and skips the addon |
 
 `setup()` applies an addon's settings and nothing else. An addon adds its apps and middleware by assigning `INSTALLED_APPS` and `MIDDLEWARE` in its setup module, and FairDM includes a `urls` module in the addon's package at the site root in `fairdm.conf.urls`.
@@ -134,9 +134,9 @@ docker compose exec django python manage.py show_config [SETTING]
 | Form | What it prints |
 | --- | --- |
 | `show_config` | One line for each layer `setup()` considered, in order, as `<layer>: found` or `<layer>: absent`. The layers are named `baseline`, `fairdm override`, `addons` and `portal override`. |
-| `show_config SETTING` | `SETTING = <value> (<layer>)`, where the layer is the last of those four that changed the setting, or `unattributed` when none did. A secret value is cleansed first. |
+| `show_config SETTING` | `SETTING = <value> (<layer>)`, where the layer is the last of those four that changed the setting, `portal settings module` when the portal's settings module changed it after `setup()` returned (by assigning it, or by changing a list or dictionary in place), or `unattributed` when nothing did. A secret value is cleansed first. |
 
-The command reports layers 1 to 4. An assignment in the portal's settings module after the `setup()` call is not a layer it records, so for a setting you assign there it names the layer that set the value before your assignment, or `unattributed`.
+The four recorded layers are the ones `setup()` applies. A setting that the portal's settings module assigns or changes in place after `setup()` returns is reported as `portal settings module`.
 
 ```console
 $ docker compose exec -e DJANGO_ENV=production django python manage.py show_config
@@ -150,4 +150,4 @@ PARLER_DEFAULT_LANGUAGE_CODE = en (baseline)
 
 ## Boot checks
 
-When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. `docker compose exec django python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).
+When the settings in force are the production baseline, FairDM runs its production-critical checks, the ones that read only the configuration, as each process of the portal starts and stops the process if one fails. The checks that read the database or run `gpg` run once, when the container image starts the `web` service. A portal that does not use the image runs `manage.py check --deploy` before it starts serving. `docker compose exec django python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).

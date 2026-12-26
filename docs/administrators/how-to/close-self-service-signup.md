@@ -16,6 +16,8 @@ You need to be able to edit the portal's settings module, or to ask whoever depl
 
 2. Restart the portal so it reads the setting.
 
+To close signup without editing the settings module, set the environment variable `FAIRDM_INVITATION_ONLY_SIGNUP=True` in the portal's `stack.env` or its container environment instead, and restart.
+
 The default is `False`. The setting is described on the [settings reference](../../portal-developers/reference/settings.md).
 
 With the setting on, the signup page does not create an account. A signup that reaches the portal with an email address already verified in the same session is still accepted.

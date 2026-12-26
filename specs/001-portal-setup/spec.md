@@ -61,7 +61,7 @@ The developer debugging unexpected behaviour asks the portal what its configurat
 **Acceptance scenarios**
 
 1. **Given** any portal, **When** the developer runs `manage.py show_config`, **Then** every layer is listed in the order it was applied and marked found or absent.
-2. **Given** a setting written by more than one layer, **When** the developer runs `manage.py show_config <SETTING>`, **Then** the command prints the resolved value and names the layer that produced it, including a portal's assignment after the `setup()` call.
+2. **Given** a setting written by more than one layer, **When** the developer runs `manage.py show_config <SETTING>`, **Then** the command prints the resolved value and names the layer that produced it, naming `portal settings module` when the portal's settings module assigned or changed it after the `setup()` call.
 3. **Given** an environment with no override module, **When** the developer runs `show_config`, **Then** that layer is reported as absent rather than left out.
 4. **Given** a layer that changes a list in place, such as `INSTALLED_APPS += [...]`, **When** the developer asks about that setting, **Then** that layer is named as its producer.
 5. **Given** a secret setting, **When** the developer asks about it, **Then** the printed value is cleansed.
@@ -115,7 +115,7 @@ A layer with no module is skipped without error. A settings module with no usabl
 
 - Every value is the recommended production value, and no baseline module branches on the environment.
 - The database is always PostGIS, read from `DATABASE_URL` or the `POSTGRES_*` variables. The cache is Redis, read from `REDIS_URL`. Neither falls back to a development-grade service.
-- No security-critical variable has a working default. `DJANGO_SECRET_KEY`, `DJANGO_SITE_DOMAIN` and `DJANGO_SUPERUSER_PASSWORD` read as empty when unset, and `ALLOWED_HOSTS` is composed from non-empty values only, so an unset domain gives `[]`. The production checks refuse these values; reading them never raises.
+- No security-critical variable has a working default. `DJANGO_SECRET_KEY` and `DJANGO_SITE_DOMAIN` read as empty when unset, and `ALLOWED_HOSTS` is composed from non-empty values only, so an unset domain gives `[]`. The production checks refuse these values; reading them never raises.
 - A portal's `apps` are listed in `INSTALLED_APPS` ahead of FairDM's own apps and the third-party set, so the portal's templates and static files win. They stay behind the Django contrib apps, which must load first.
 
 ### FairDM's development override
@@ -124,7 +124,7 @@ A layer with no module is skipped without error. A settings module with no usabl
 
 ### Refusing to start
 
-Production-critical checks are Django system checks registered with `deploy=True` and the `production_critical` tag in `fairdm/conf/checks.py`. `FairDMConfig._check_production_configuration()` runs them from `ready()`, the first point at which the check framework exists, unless the resolved environment is in `NON_PRODUCTION_ENVIRONMENTS` (only `development`). It raises one `SystemCheckError` naming every failure. Because it runs at boot, it covers `runserver`, a WSGI or ASGI server and every management command.
+Production-critical checks are Django system checks registered with `deploy=True` and the `production_critical` tag in `fairdm/conf/checks.py`. `FairDMConfig._check_production_configuration()` runs them from `ready()`, the first point at which the check framework exists, unless the resolved environment is in `NON_PRODUCTION_ENVIRONMENTS` (only `development`). It raises one `SystemCheckError` naming every failure. Because it runs at boot, it covers `runserver`, a WSGI or ASGI server and every management command. It runs only checks that read the configuration. The checks that read the database or run `gpg` carry the `web_start` tag instead (ADR 0056): the image's `web` start runs them once with `manage.py fairdm_start_checks`, which shares the guard's function and ignores `SILENCED_SYSTEM_CHECKS`, and a portal that does not use the image runs that command before it serves. `check --deploy --tag web_start` runs them on demand.
 
 | Id | Refuses |
 |---|---|
@@ -137,15 +137,16 @@ Production-critical checks are Django system checks registered with `deploy=True
 | `fairdm.E005` | `DEBUG` on |
 | `fairdm.E800` | `ACCOUNT_EMAIL_VERIFICATION` other than `"mandatory"` |
 | `fairdm.E801` | An email backend that cannot deliver: SMTP with no `EMAIL_HOST`, or Django's console, dummy, file or in-memory backend |
+| `fairdm.E802` | An installed control-room package whose settings dictionary neither requires a superuser nor names `ALLOWED_GROUPS` (FS-023) |
 | `fairdm.E601` | No whole-number count of the proxies in front of the portal in `REST_FRAMEWORK["NUM_PROXIES"]` (FS-020) |
 
-Other features add their own production-critical checks to the same tag: the portal roles (FS-003), the development accounts (FS-024), and backups and file storage (FS-023). Celery checks are on demand only, since a portal may run without a worker. `manage.py check --deploy` runs the whole set in any environment. There is no second validation path beside the check framework.
+Other features add their own production-critical checks to the same tag: backups and file storage (FS-023). The portal roles (FS-003), the development accounts (FS-024) and the backup key's usability (FS-023) carry `web_start`. Celery checks are on demand only, since a portal may run without a worker. `manage.py check --deploy` runs the whole set in any environment. There is no second validation path beside the check framework.
 
 `fairdm.E400` (`PARLER_LANGUAGES` naming a language not in `LANGUAGES`) is enforced twice, because django-parler fails before any check can run: once in `setup()` on the composed settings, ahead of every app's models, and once in `FairDMConfig.import_models()`, after the portal's own assignments. It runs in every environment, and it runs alone, not with the rest of Django's translation checks.
 
 ### Reporting the layers
 
-`setup()` records, for each layer, its name (`baseline`, `fairdm override`, `addons`, `portal override`), its path, whether it was found, and the settings it changed. Lists, dicts and sets are compared by value, so a layer that changes one in place is named. The record lives in `fairdm.conf.record`, never in settings. `manage.py show_config` prints each layer as `<layer>: found` or `<layer>: absent`, and `show_config <SETTING>` prints `<SETTING> = <value> (<layer>)` with the value passed through Django's `SafeExceptionReporterFilter`, or `unattributed` when no layer changed it.
+`setup()` records, for each layer, its name (`baseline`, `fairdm override`, `addons`, `portal override`), its path, whether it was found, and the settings it changed. Lists, dicts and sets are compared by value, so a layer that changes one in place is named. The record lives in `fairdm.conf.record`, never in settings. `manage.py show_config` prints each layer as `<layer>: found` or `<layer>: absent`, and `show_config <SETTING>` prints `<SETTING> = <value> (<layer>)` with the value passed through Django's `SafeExceptionReporterFilter`. The layer is `portal settings module` when the portal's settings module changed the setting after `setup()` returned, found by comparing the resolved value with a snapshot of the composed settings that the record keeps in memory and never prints, and `unattributed` when nothing changed it.
 
 ### Addons
 

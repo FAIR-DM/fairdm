@@ -131,7 +131,7 @@ Code that needs a person's role reads it with `PortalRoles.is_held_by(user, role
 
 `pre_delete` and `pre_save` receivers on `Group` (`refuse_shipped_role_deletion`, `refuse_shipped_role_rename` in `fairdm/contrib/contributors/receivers.py`) refuse to delete or rename a shipped role through the ORM, including a queryset delete. `ShippedRoleGroupAdmin` hides the delete action for a shipped role and turns a rename into a field error with the same message. Raw SQL is not guarded; the next `migrate` restores what it removes.
 
-`fairdm.E500` (`check_portal_roles_present`) is a production-critical check (FS-001). It stands down while `migrate`, `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs, and reports nothing when the group table cannot be read.
+`fairdm.E500` (`check_portal_roles_present`) is a deploy check tagged `web_start` (FS-001), which the image's `web` start runs once after `migrate`. It stands down while `migrate`, `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs, and reports nothing when the group table cannot be read.
 
 ### The Team page
 

@@ -38,12 +38,14 @@ Factories Available
 - ``DatasetFactory`` - Create Dataset instances with optional descriptions/dates
 - ``SampleFactory`` - **Abstract.** The base every specimen factory builds on; it cannot be
   instantiated directly because the ``Sample`` model it declares cannot be created directly
-  either. A reference implementation lives in ``demo.factories`` (e.g.
-  ``RockSampleFactory``); a portal defines its own alongside its own specimen types.
+  either. A portal defines its own in its own factories module, alongside its own
+  specimen types. The demo project in the FairDM repository, not in the published
+  package, has examples such as ``RockSampleFactory``.
 - ``MeasurementFactory`` - **Abstract.** The base every measurement factory builds on; it cannot
   be instantiated directly because the ``Measurement`` model it declares cannot be created
-  directly either. A reference implementation lives in ``demo.factories`` (e.g.
-  ``ExampleMeasurementFactory``); a portal defines its own alongside its own measurement types.
+  directly either. A portal defines its own in its own factories module, alongside
+  its own measurement types. The demo project in the FairDM repository, not in the
+  published package, has examples such as ``ExampleMeasurementFactory``.
 
 Metadata Factories
 ------------------
@@ -59,7 +61,7 @@ Basic creation::
 
     project = ProjectFactory()
     dataset = DatasetFactory(project=project)
-    from demo.factories import RockSampleFactory
+    from my_portal.factories import RockSampleFactory
 
     sample = RockSampleFactory(dataset=dataset)
 
@@ -504,9 +506,10 @@ class SampleFactory(ConceptFieldFactory):
     ``Sample`` is a polymorphic base that cannot be created directly (only a registered
     specimen type can be) - see ``fairdm.core.sample.models.Sample``'s ``pre_save`` guard. This
     factory declares the fields every specimen shares and is meant to be subclassed, never
-    instantiated on its own. The framework's reference implementation supplies concrete
-    subclasses in ``demo.factories`` (``RockSampleFactory``, ``WaterSampleFactory``,
-    ``SoilSampleFactory``, ...); a portal defines its own alongside its own specimen types.
+    instantiated on its own. A portal defines its own concrete subclasses in its own
+    factories module, alongside its own specimen types. The demo project in the FairDM
+    repository, not in the published package, has examples (``RockSampleFactory``,
+    ``WaterSampleFactory``, ``SoilSampleFactory``, ...).
 
     To create descriptions/dates on a concrete subclass:
         RockSampleFactory(descriptions=2)
@@ -618,10 +621,10 @@ class MeasurementFactory(DjangoModelFactory):
     ``Measurement`` is a polymorphic base that cannot be created directly (only a registered
     measurement type can be) - see ``fairdm.core.measurement.models.Measurement``'s ``clean``
     guard. This factory declares the fields every measurement shares and is meant to be
-    subclassed, never instantiated on its own. The framework's reference implementation
-    supplies concrete subclasses in ``demo.factories`` (``ExampleMeasurementFactory``,
-    ``XRFMeasurementFactory``, ``ICP_MS_MeasurementFactory``, ...); a portal defines its own
-    alongside its own measurement types.
+    subclassed, never instantiated on its own. A portal defines its own concrete
+    subclasses in its own factories module, alongside its own measurement types. The
+    demo project in the FairDM repository, not in the published package, has examples
+    (``ExampleMeasurementFactory``, ``XRFMeasurementFactory``, ...).
 
     By default, creates a minimal Measurement with only required fields. Dataset is
     auto-created if not provided, but ``sample`` has no default and must always be passed

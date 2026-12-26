@@ -13,11 +13,11 @@ Both images are built from `docker/Dockerfile` in the FairDM repository. Neither
 | Dockerfile target | `runtime` | `development` |
 | Registry name | `ghcr.io/fair-dm/fairdm:<image version>` | `ghcr.io/fair-dm/fairdm:<image version>-dev` |
 | Built from | `python:3.13-slim` | The runtime image |
-| Added system packages | `gdal-bin`, `gnupg`, `libpq5`, `postgresql-client-17` | `build-essential`, `libpq-dev`, `git` |
+| Added system packages | `gnupg`, `libgdal36`, `libpq5`, `postgresql-client-17`, `tini` | `build-essential`, `libpq-dev`, `git` |
 | `DJANGO_ENV` | `production` | `development` |
 | Used for | Running a portal | Installing a portal's dependencies, and running a portal on your own machine |
 
-Both images are published for `linux/amd64`. GDAL, GEOS and PROJ come with `gdal-bin` and are found without `GDAL_LIBRARY_PATH` or `GEOS_LIBRARY_PATH`.
+Both images are published for `linux/amd64`. GDAL, GEOS and PROJ come with `libgdal36`, the library without the command-line tools, and are found without `GDAL_LIBRARY_PATH` or `GEOS_LIBRARY_PATH`.
 
 `<image version>` is a three-part version such as `1.0.0`. It is the version of the images and not of FairDM. There is no `latest` tag, and a published tag is never replaced. A release is also recorded as the Git tag and GitHub release `image-v<image version>`.
 
@@ -28,11 +28,13 @@ Both images are published for `linux/amd64`. GDAL, GEOS and PROJ come with `gdal
 | Working directory | `/app` |
 | Python environment | `/opt/venv`, first on `PATH` |
 | User | `fairdm`, user id 1000, group id 1000 |
-| Directories created | `/app/static`, `/app/media`, `/opt/venv`, `/docker-entrypoint.d` and `/var/lib/fairdm/backups`, all owned by `fairdm` |
+| Directories created | `/app/static`, `/app/media` and `/var/lib/fairdm/backups`, owned by `fairdm`, and `/opt/venv` and `/docker-entrypoint.d`, owned by root |
+| Ownership | `fairdm` owns only what a running portal writes: the collected static files, the uploaded media and the backups. A portal that copies its own `media` directory into `/app` replaces the media directory's owner with root, which does not matter while its files are in the S3 bucket. `/app`, `/opt/venv` and `/docker-entrypoint.d` belong to root, so the running portal cannot change its own code, environment or start steps. The development image gives `/app` and `/opt/venv` to `fairdm`, because `uv sync` installs into them |
+| Health check | Requests `/` on `$PORT` every 30 seconds, with `DJANGO_SITE_DOMAIN` as the host name and `X-Forwarded-Proto: https`. It is meaningful for the `web` command only. A container that runs `worker` or `beat` disables it with `healthcheck: {disable: true}`, as the compose files do |
 | Backup tools | `pg_dump` and `pg_restore` of PostgreSQL 17, which write and read the database backups, and `gpg`, which encrypts them to `BACKUP_PUBLIC_KEY` |
 | Package manager | uv 0.11, copied from `ghcr.io/astral-sh/uv:0.11` |
 | Exposed port | `8000` |
-| Entrypoint | `fairdm-entrypoint` |
+| Entrypoint | `tini -- fairdm-entrypoint`. `tini` is the init process, so it reaps the processes the portal leaves behind and passes stop signals on |
 | Default command | `web` |
 
 The images carry these OCI labels: `org.opencontainers.image.title`, `description`, `source`, `licenses` (`MIT`) and `version`. The `version` label takes the `VERSION` build argument, which defaults to `dev`.
@@ -72,7 +74,7 @@ The `web` command starts the portal on the production baseline, so [the producti
 | [`DJANGO_ALLOWED_HOSTS`](settings.md#django_allowed_hosts) | No | A comma-separated list of further hosts |
 | [`POSTGRES_HOST`](settings.md#postgres_host), [`POSTGRES_DB`](settings.md#postgres_db), [`POSTGRES_USER`](settings.md#postgres_user), [`POSTGRES_PASSWORD`](settings.md#postgres_password) | Yes, or `DATABASE_URL` | [`POSTGRES_PORT`](settings.md#postgres_port) defaults to `5432` |
 | [`DATABASE_URL`](settings.md#database_url) | Yes, or the `POSTGRES_*` variables | |
-| [`REDIS_URL`](settings.md#redis_url) | Yes | The cache and the Celery broker |
+| [`REDIS_URL`](settings.md#redis_url) | Yes | The cache, on its database, and the Celery broker and results, on databases `1` and `2`. [`CELERY_BROKER_URL`](settings.md#celery_broker_url) and [`CELERY_RESULT_BACKEND`](settings.md#celery_result_backend) take their place when set |
 | [`NUM_PROXIES`](settings.md#num_proxies) | Yes | The number of proxies in front of the portal, `0` for none |
 | [`BACKUP_PUBLIC_KEY`](settings.md#backup_public_key) | Yes | The public key backups are encrypted to |
 | [`EMAIL_HOST`](settings.md#email_host) | Yes, unless `EMAIL_BACKEND` sends without one | The mail server. [`EMAIL_PORT`](settings.md#email_port) defaults to `587` and [`EMAIL_USE_TLS`](settings.md#email_use_tls) to `True`; set [`EMAIL_HOST_USER`](settings.md#email_host_user) and [`EMAIL_HOST_PASSWORD`](settings.md#email_host_password) as the server needs |
@@ -90,7 +92,7 @@ The first argument of `docker run` after the image name selects what the contain
 | `web` (the default) | The [start sequence](#start-sequence), ending in gunicorn |
 | `worker [arguments]` | `celery --app $CELERY_APP worker` with the arguments you give. It runs no migration and no start step. |
 | `beat [arguments]` | `celery --app $CELERY_APP beat` with the arguments you give. It runs no migration and no start step. Run one beat for each portal. It sends the scheduled tasks, such as the weekly backups, to the workers. |
-| Anything else | The command as given, with no start sequence. `python manage.py shell` and a Compose `command:` line work without a wrapper. |
+| Anything else | The command as given, with no start sequence and no start checks. `python manage.py shell` and a Compose `command:` line work without a wrapper. A container that serves the portal with another command, such as `gunicorn` or `uvicorn` given directly, must run `python manage.py fairdm_start_checks` itself after `migrate` and before it serves. |
 
 The portal template's production stack runs the worker and the scheduler from the portal's own image:
 
@@ -105,10 +107,11 @@ The portal template's production stack runs the worker and the scheduler from th
 
 The `web` command runs these steps in this order. It stops at the first one that fails and exits with that step's status, and gunicorn does not start.
 
-1. `python manage.py migrate --noinput`
-2. `python manage.py collectstatic --noinput`
-3. Each [start step](#start-steps), one at a time
-4. `gunicorn $WSGI_APP`, started with `exec`
+1. `python manage.py migrate_locked`, which runs `migrate --noinput` while holding a PostgreSQL advisory lock, so web containers that start together migrate one at a time
+2. `python manage.py fairdm_start_checks`, the [start checks](../../administrators/reference/configuration-checks.md) that read the database or run `gpg`
+3. `python manage.py collectstatic --noinput`
+4. Each [start step](#start-steps), one at a time
+5. `gunicorn $WSGI_APP`, started with `exec`
 
 Static files are collected when the container starts, so settings that arrive through the environment apply to them.
 

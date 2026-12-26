@@ -1,6 +1,7 @@
 """Integration tests for fairdm.conf configuration checks."""
 
 import asyncio
+import contextlib
 import io
 import sys
 from unittest import mock
@@ -917,6 +918,125 @@ class TestApiProxyCountCheck:
         assert "fairdm.E601" in [message.id for message in found]
 
 
+class TestControlRoomAccessCheck:
+    @pytest.fixture
+    def every_panel_installed(self):
+        from django.apps import apps
+
+        with mock.patch.object(apps, "is_installed", return_value=True):
+            yield
+
+    def test_the_shipped_settings_pass(self, every_panel_installed):
+        from fairdm.conf.checks import check_control_room_access
+
+        assert check_control_room_access(app_configs=None) == []
+
+    def test_a_replaced_dictionary_that_drops_the_rule_is_an_error(
+        self, settings, every_panel_installed
+    ):
+        from fairdm.conf.checks import CONTROL_ROOM_SETTINGS, check_control_room_access
+
+        for name in CONTROL_ROOM_SETTINGS:
+            setattr(settings, name, {"ENABLE_TESTING": False})
+
+        found = check_control_room_access(app_configs=None)
+
+        assert {item.id for item in found} == {"fairdm.E802"}
+        assert all(isinstance(item, Error) for item in found)
+        assert len(found) == len(CONTROL_ROOM_SETTINGS)
+        for name in CONTROL_ROOM_SETTINGS:
+            assert any(name in item.msg for item in found)
+
+    def test_a_group_name_given_as_a_string_does_not_open_a_panel(
+        self, settings, every_panel_installed
+    ):
+        # The package ignores a string, so every staff account would still get in.
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {"ALLOWED_GROUPS": "Portal Administrator"}
+
+        assert [item.id for item in check_control_room_access(app_configs=None)] == [
+            "fairdm.E802"
+        ]
+
+    @pytest.mark.parametrize("value", [["Portal Staff"], ("Portal Staff",)])
+    def test_a_list_or_tuple_of_groups_passes(
+        self, settings, every_panel_installed, value
+    ):
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {"ALLOWED_GROUPS": value}
+
+        assert check_control_room_access(app_configs=None) == []
+
+    @pytest.mark.parametrize("value", [["a"], "a", ("a",), 3])
+    def test_a_setting_that_is_not_a_dictionary_is_reported_not_raised(
+        self, settings, every_panel_installed, value
+    ):
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = value
+
+        assert [item.id for item in check_control_room_access(app_configs=None)] == [
+            "fairdm.E802"
+        ]
+
+    def test_a_removed_dictionary_is_an_error(self, settings, every_panel_installed):
+        from fairdm.conf.checks import check_control_room_access
+
+        del settings.DJ_CACHE_PANEL_SETTINGS
+
+        found = check_control_room_access(app_configs=None)
+
+        assert [item.id for item in found] == ["fairdm.E802"]
+
+    def test_a_panel_opened_to_a_group_passes(self, settings, every_panel_installed):
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {"ALLOWED_GROUPS": ["Portal Administrator"]}
+
+        assert check_control_room_access(app_configs=None) == []
+
+    def test_an_empty_group_list_does_not_open_a_panel(
+        self, settings, every_panel_installed
+    ):
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {
+            "REQUIRE_SUPERUSER": False,
+            "ALLOWED_GROUPS": [],
+        }
+
+        assert [item.id for item in check_control_room_access(app_configs=None)] == [
+            "fairdm.E802"
+        ]
+
+    def test_a_panel_that_is_not_installed_is_not_checked(self, settings):
+        from django.apps import apps
+
+        from fairdm.conf.checks import check_control_room_access
+
+        settings.DJ_REDIS_PANEL_SETTINGS = {}
+
+        with mock.patch.object(
+            apps, "is_installed", side_effect=lambda name: name != "dj_redis_panel"
+        ):
+            assert check_control_room_access(app_configs=None) == []
+
+    def test_the_check_stops_a_production_boot(self, settings, every_panel_installed):
+        from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import DeployTags
+
+        settings.DJ_CACHE_PANEL_SETTINGS = {}
+
+        found = registry.run_checks(
+            tags=[DeployTags.production_critical], include_deployment_checks=True
+        )
+
+        assert "fairdm.E802" in [message.id for message in found]
+
+
 class TestEmailVerificationCheck:
     @pytest.mark.parametrize("value", ["none", "optional"])
     def test_verification_other_than_mandatory_is_an_error(self, value):
@@ -993,7 +1113,7 @@ class TestProductionGate:
         assert {"fairdm.E800", "fairdm.E801"} <= {message.id for message in gate}
 
     @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY="not a key")
-    def test_each_of_these_stops_a_production_boot(self, db):
+    def test_each_of_these_stops_a_web_start(self, db):
         # A missing role, a development account and a backup key that cannot encrypt.
         from django.core.checks.registry import registry
 
@@ -1011,13 +1131,98 @@ class TestProductionGate:
             last_name=account["last_name"],
         )
 
-        gate = registry.run_checks(
-            tags=[DeployTags.production_critical], include_deployment_checks=True
+        found = registry.run_checks(
+            tags=[DeployTags.web_start], include_deployment_checks=True
         )
 
         assert {"fairdm.E500", "fairdm.E501", "fairdm.E701"} <= {
-            message.id for message in gate
+            message.id for message in found
         }
+
+    @override_settings(
+        DJANGO_ENV="production",
+        BACKUP_PUBLIC_KEY="not a key",
+        SILENCED_SYSTEM_CHECKS=["fairdm.E500", "fairdm.E501", "fairdm.E701"],
+    )
+    def test_silencing_a_web_start_check_does_not_stop_it_stopping_the_start(
+        self, db
+    ):
+        from fairdm.apps import run_serious_checks
+        from fairdm.conf.checks import DeployTags
+        from fairdm.management.commands.create_dev_accounts import DEV_ACCOUNTS
+        from fairdm.portal_roles import PortalRoles
+
+        PortalRoles.reconcile()
+        _delete_group_by_raw_sql(PortalRoles.DATA_CURATOR.name)
+        account = DEV_ACCOUNTS[0]
+        get_user_model().objects.create_user(
+            email=account["email"],
+            password="whatever",
+            first_name=account["first_name"],
+            last_name=account["last_name"],
+        )
+
+        with pytest.raises(SystemCheckError) as raised:
+            run_serious_checks(DeployTags.web_start)
+
+        message = str(raised.value)
+        assert all(code in message for code in ("E500", "E501", "E701"))
+
+    @override_settings(DJANGO_ENV="development", BACKUP_PUBLIC_KEY="not a key")
+    def test_the_start_checks_pass_in_a_development_environment(self, db):
+        from fairdm.apps import run_serious_checks
+        from fairdm.conf.checks import DeployTags
+
+        run_serious_checks(DeployTags.web_start)
+
+    def test_the_start_check_command_runs_the_web_start_checks(self):
+        with mock.patch("fairdm.apps.run_serious_checks") as run:
+            call_command("fairdm_start_checks")
+
+        run.assert_called_once_with("web_start")
+
+    def test_the_checks_that_read_the_database_or_run_gpg_are_not_in_the_boot_gate(
+        self,
+    ):
+        from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import (
+            DeployTags,
+            check_backup_key_usable,
+            check_dev_accounts_absent,
+            check_portal_roles_present,
+        )
+
+        deployment_checks = registry.get_checks(include_deployment_checks=True)
+        gate = [
+            check
+            for check in deployment_checks
+            if DeployTags.production_critical in check.tags
+        ]
+
+        for check in (
+            check_portal_roles_present,
+            check_dev_accounts_absent,
+            check_backup_key_usable,
+        ):
+            assert check not in gate
+            assert DeployTags.web_start in check.tags
+
+    @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY=BACKUP_PUBLIC_KEY)
+    def test_the_boot_gate_neither_queries_the_database_nor_runs_gpg(
+        self, db, django_assert_num_queries
+    ):
+        from django.apps import apps
+
+        with (
+            mock.patch("fairdm.backups.keys.BackupKey") as backup_key,
+            django_assert_num_queries(0),
+            # The test settings fail other checks. Only the work done matters.
+            contextlib.suppress(SystemCheckError),
+        ):
+            apps.get_app_config("fairdm")._check_production_configuration()
+
+        backup_key.assert_not_called()
 
 
 class TestBackupKeyChecks:

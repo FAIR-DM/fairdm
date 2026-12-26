@@ -352,30 +352,50 @@ def test_a_setup_module_that_raises_leaves_none_of_its_settings(
         )
 
 
+def assert_refused_or_skipped(result, message, starts):
+    """Production refuses to start with ``message``; development warns and starts."""
+    if starts:
+        assert result.returncode == 0, result.stderr[-2000:]
+        assert f"{message} (skipping in development)" in result.stderr
+    else:
+        assert result.returncode != 0
+        assert (
+            f"django.core.exceptions.ImproperlyConfigured: {message}" in result.stderr
+        )
+
+
 @pytest.mark.slow
-@pytest.mark.parametrize("environment", ["production", "development"])
-def test_a_name_that_is_not_a_package_is_logged_and_skipped(tmp_path, environment):
+@pytest.mark.parametrize(
+    ("environment", "starts"), [("production", False), ("development", True)]
+)
+def test_a_name_that_is_not_a_package(tmp_path, environment, starts):
     portal = portal_with(tmp_path, ["loan"])
 
     result = run("-c", STARTED, environment=environment, path=[portal])
 
-    assert result.returncode == 0, result.stderr[-2000:]
-    assert "Could not import addon 'loan': No module named 'loan'" in result.stderr
+    assert_refused_or_skipped(
+        result,
+        "Addon 'loan': could not be imported: No module named 'loan'",
+        starts,
+    )
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("environment", ["production", "development"])
-def test_a_package_without_a_setup_module_is_logged_and_skipped(tmp_path, environment):
+@pytest.mark.parametrize(
+    ("environment", "starts"), [("production", False), ("development", True)]
+)
+def test_a_package_without_a_setup_module(tmp_path, environment, starts):
     addon = addon_package(tmp_path / "addon", defines=False)
     portal = portal_with(tmp_path, ["loans"])
 
     result = run("-c", STARTED, environment=environment, path=[portal, addon])
 
-    assert result.returncode == 0, result.stderr[-2000:]
-    assert (
-        "Addon 'loans' does not define '__fdm_setup_module__'. "
-        "No settings will be loaded from this addon."
-    ) in result.stderr
+    assert_refused_or_skipped(
+        result,
+        "Addon 'loans': does not define '__fdm_setup_module__', "
+        "so no settings can be loaded from it.",
+        starts,
+    )
 
 
 @pytest.fixture
@@ -535,8 +555,10 @@ def test_addons_apply_in_the_order_listed_and_the_second_sees_the_first(tmp_path
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("environment", ["production", "development"])
-def test_a_setup_module_that_is_a_package_is_logged_and_skipped(tmp_path, environment):
+@pytest.mark.parametrize(
+    ("environment", "starts"), [("production", False), ("development", True)]
+)
+def test_a_setup_module_that_is_a_package(tmp_path, environment, starts):
     addon = write_package(
         tmp_path / "addon",
         "loans",
@@ -552,12 +574,14 @@ def test_a_setup_module_that_is_a_package_is_logged_and_skipped(tmp_path, enviro
         path=[portal, addon],
     )
 
-    assert result.returncode == 0, result.stderr[-2000:]
-    assert result.stdout.strip() == "False"
-    assert (
-        "Could not locate setup module 'loans.fdm_setup' for addon 'loans': "
-        "'loans.fdm_setup' is a package, not a module"
-    ) in result.stderr
+    assert_refused_or_skipped(
+        result,
+        "Addon 'loans': could not locate setup module 'loans.fdm_setup': "
+        "'loans.fdm_setup' is a package, not a module",
+        starts,
+    )
+    if starts:
+        assert result.stdout.strip() == "False"
 
 
 def shown_lines(part, file):

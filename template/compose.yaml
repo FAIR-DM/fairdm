@@ -36,6 +36,7 @@ services:
       - path: .env
         required: false
     environment:
+      DJANGO_ENV: development
       POSTGRES_HOST: postgres
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres

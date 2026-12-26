@@ -92,12 +92,11 @@ change; it goes in the PR's risk section.
 **Question.** FR-011 anchors the portal's override module beside its settings module.
 
 **Checked.** `setup()` reads the caller's frame globals (`setup.py:68`) and derives `BASE_DIR` from
-`__file__` two levels up. It then overwrites `caller_globals["__file__"]` with FairDM's own path
-(`setup.py:110`) before including any settings module, because `split_settings` resolves relative
-includes against it.
+`__file__` two levels up. It passes absolute paths to `split_settings`, so the settings module's
+`__file__` stays its own.
 
-**Decision.** Capture the portal's settings directory at the same point `BASE_DIR` is derived, before
-the overwrite, and hold it in a local. The portal override is that directory joined with
+**Decision.** Capture the portal's settings directory at the same point `BASE_DIR` is derived and
+hold it in a local. The portal override is that directory joined with
 `<environment>.py`.
 
 **Edge case.** A settings module with no usable `__file__` — generated, or imported from an archive
