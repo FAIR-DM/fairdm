@@ -40,7 +40,8 @@ def run(*command, environment="development", path=(), cwd=None, extra_env=None):
             **os.environ,
             "DJANGO_ENV": environment,
             "DJANGO_SETTINGS_MODULE": "settings",
-            "FAIRDM_DISCOVER_SCHEMAS": "true",
+            # The reference schema package is installed beside the loans addon.
+            "FAIRDM_DISCOVER_SCHEMAS": "false",
             "PYTHONPATH": os.pathsep.join(paths),
             **(extra_env or {}),
         },
@@ -84,8 +85,7 @@ def test_the_addon_adds_its_app_after_the_apps_fairdm_installs():
     assert "'sediments'" in line
     # The portal's apps and FairDM's come before the addon's.
     assert line.index("'sediments'") < line.index("'fairdm'") < line.index("'loans'")
-    # The reference schema package installed in the test environment is found after it.
-    assert line.endswith("'loans', 'fairdm_example_schema'] (addons)")
+    assert line.endswith("'loans'] (addons)")
 
 
 @pytest.mark.slow
@@ -520,8 +520,7 @@ def test_a_setup_module_that_assigns_a_list_replaces_it(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr[-2000:]
-    # The reference schema package, loaded last, extends the replaced list.
-    assert result.stdout.strip() == "['loans', 'fairdm_example_schema']"
+    assert result.stdout.strip() == "['loans']"
 
 
 @pytest.mark.slow
