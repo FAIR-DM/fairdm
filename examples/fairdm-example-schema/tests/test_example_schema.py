@@ -1,44 +1,24 @@
 """The reference schema package installs, is found at start-up and keeps working."""
 
-import factory
 import pytest
 from django.conf import settings
 from django.test import Client
+from fairdm_example_schema.factories import (
+    DensityMeasurementFactory,
+    SnowSampleFactory,
+)
 from fairdm_example_schema.models import DensityMeasurement, SnowSample
 from fairdm_example_schema.plugins import SnowProfile
 
 from demo.factories import RockSampleFactory
 from fairdm.conf import addons
 from fairdm.conf.checks import check_addons_stay_within_contract
-from fairdm.factories import (
-    DatasetFactory,
-    MeasurementFactory,
-    ProjectFactory,
-    SampleFactory,
-)
+from fairdm.factories import DatasetFactory, ProjectFactory
 from fairdm.plugins import reverse
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 
 REFERENCE = "fairdm_example_schema"
-
-
-class SnowSampleFactory(SampleFactory):
-    class Meta:
-        model = SnowSample
-
-    pit = "Pit A"
-    layer_depth = 25
-
-
-class DensityMeasurementFactory(MeasurementFactory):
-    class Meta:
-        model = DensityMeasurement
-
-    sample = factory.SubFactory(
-        SnowSampleFactory, dataset=factory.SelfAttribute("..dataset")
-    )
-    method = "density cutter"
 
 
 @pytest.fixture

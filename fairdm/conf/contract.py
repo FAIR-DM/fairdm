@@ -22,6 +22,7 @@ ADDON_CONTRACT: dict[str, tuple[str, ...]] = {
     "fairdm.core.sample.models": ("Sample",),
     "fairdm.db": ("models",),
     "fairdm.db.models": ("*",),
+    "fairdm.factories": ("MeasurementFactory", "SampleFactory"),
     "fairdm.forms": ("Form", "ModelForm", "PartialDateField"),
     "fairdm.plugins": (
         "Plugin",
