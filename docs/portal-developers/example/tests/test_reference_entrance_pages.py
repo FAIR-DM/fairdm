@@ -142,4 +142,4 @@ class TestThePane:
         assert context["config"]["portal_description"] == getattr(
             settings, "PORTAL_DESCRIPTION", None
         )
-        assert {"dataset", "authority"} == set(context["identity"])
+        assert {"portal", "authority"} == set(context["identity"])
