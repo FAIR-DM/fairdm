@@ -206,7 +206,7 @@ A researcher whose portal offers French chooses French and reads FairDM's menus,
 - `LANGUAGE_CODE = "en"`, `USE_I18N = True`; `LANGUAGES` is Django's default unless a portal sets it. `LocaleMiddleware` chooses the language, then django-mvp's `PreferencesMiddleware` replaces it with a signed-in person's stored language. `/i18n/` serves `set_language`; the setting-up redirect lets `set_language` and `javascript-catalog` through.
 - FairDM ships a German catalogue, `fairdm/locale/de/LC_MESSAGES/django.po` with its compiled `django.mo`, found as the `fairdm` app's own `locale` directory and included in the built package. `LOCALE_PATHS` (default `project/locale/` under the portal's root) is searched first, so a portal's translation of a string replaces FairDM's. The German text is a machine draft awaiting a native speaker's read.
 - `PARLER_LANGUAGES` offers `en`, `fr` and `de` for translated fields, falling back to `en`. `fairdm.setup()` and app loading refuse a `PARLER_LANGUAGES` or `PARLER_DEFAULT_LANGUAGE_CODE` naming a code `LANGUAGES` lacks (`fairdm.E400`), because django-parler would fail before checks run.
-- `LOCALE_PATHS` is the portal's `project/locale/`. FairDM ships no message catalogues of its own, and dates and numbers do not yet follow regional conventions everywhere (R31).
+- `LOCALE_PATHS` is the portal's `project/locale/`. Dates and numbers do not yet follow regional conventions everywhere (R31).
 
 ### Pickers
 
