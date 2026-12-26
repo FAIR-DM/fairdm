@@ -52,7 +52,9 @@ A contributor to FairDM clones the repository and runs `docker compose up`. They
 3. **Given** the compose stack, **When** the contributor runs the test suite in its `django` service, **Then** the suite runs in the same image as the test workflow on GitHub.
 4. **Given** a pull request to FairDM, **When** its checks run, **Then** the development image is built from the branch and FairDM's test suite runs in it, so a change that leaves the image unable to run FairDM fails a check (FS-023).
 
-### US-4 — A developer signs in as each portal role
+### US-4 — A developer signs in as each portal role — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/891
 
@@ -224,7 +226,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/management/commands/create_dev_accounts.py` (`DEV_ACCOUNTS`, `DEV_ACCOUNT_PASSWORD`, `DEV_ACCOUNT_EMAILS`, `EXAMPLE_ACCOUNTS`, `PROFILE_ACCOUNTS`, `EXAMPLE_ACCOUNT_EMAILS`); `fairdm/conf/checks.py` (`check_dev_accounts_absent`, `fairdm.E501`); `fairdm/conf/environment.py` (`NON_PRODUCTION_ENVIRONMENTS`)
+- `fairdm/management/commands/create_dev_accounts.py` (`DEV_ACCOUNTS`, `DEV_ACCOUNT_PASSWORD`, `DEV_ACCOUNT_EMAILS`, `EXAMPLE_ACCOUNTS`, `PROFILE_ACCOUNTS`, `SEED_ACCOUNTS`, `EXAMPLE_ACCOUNT_EMAILS`, `PUBLISHED_PASSWORD_EMAILS`); `fairdm/conf/checks.py` (`check_dev_accounts_absent`, `fairdm.E501`); `fairdm/conf/environment.py` (`NON_PRODUCTION_ENVIRONMENTS`)
 - `fairdm/management/commands/generate_fake_data.py`; `fairdm/management/commands/seed_licenses.py`; `fairdm/apps.py` (`FairDMConfig.load_celery_app`), `fairdm/conf/celery.py`
 - `fairdm/factories/` (`__init__.py`, `core.py`, `contributors.py`, `onboarding.py`, `utils.py` with `FairDMProvider`)
 - `copier.yml`, `template/` (the portal template); `docker/Dockerfile` (the `development` target); `docker-compose.yml`; `.github/workflows/test-suite.yml`; `pyproject.toml` (`[tool.fairdm.platform]`)

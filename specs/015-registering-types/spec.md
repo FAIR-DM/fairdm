@@ -108,7 +108,9 @@ Delivered before this spec was written; described from the code in https://githu
 3. **Given** a measurement type whose configuration inherits `BaseMeasurementConfiguration` and lists its own `fields`, **When** its form, table and filter set are generated, **Then** each carries the fields every measurement has, followed by the type's own.
 4. **Given** the demo portal, **When** its types are read, **Then** at least three sample types and two measurement types are registered, most of them on these bases, and between them they cover a bare field list, per-component field lists, a custom component class and an overridden accessor.
 
-### US-8 — A developer builds a measurement type on the framework's base and still replaces one component
+### US-8 — A developer builds a measurement type on the framework's base and still replaces one component — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/898
 
@@ -117,7 +119,9 @@ Issue: https://github.com/FAIR-DM/fairdm/issues/898
 1. **Given** a measurement type whose configuration inherits `BaseMeasurementConfiguration` and declares `table_class`, `form_class` or `filterset_class`, **When** it is registered, **Then** it is accepted, the supplied class is used, and the other components still carry the fields every measurement has with the type's own.
 2. **Given** a configuration on that base that declares the same component's field list and class itself, **When** it is registered, **Then** it is refused as in US-3.
 
-### US-9 — A developer's type is named and described by its own model unless its configuration says otherwise
+### US-9 — A developer's type is named and described by its own model unless its configuration says otherwise — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/899
 
