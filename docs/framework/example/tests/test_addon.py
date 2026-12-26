@@ -40,6 +40,8 @@ def run(*command, environment="development", path=(), cwd=None, extra_env=None):
             **os.environ,
             "DJANGO_ENV": environment,
             "DJANGO_SETTINGS_MODULE": "settings",
+            # The reference schema package is installed beside the loans addon.
+            "FAIRDM_DISCOVER_SCHEMAS": "false",
             "PYTHONPATH": os.pathsep.join(paths),
             **(extra_env or {}),
         },

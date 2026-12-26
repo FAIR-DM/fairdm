@@ -1285,6 +1285,13 @@ ALLOWED_HTML_ATTRIBUTES = {**ALLOWED_HTML_ATTRIBUTES, "img": ["src", "alt"]}
 - **What it does**: The name of the licence a new dataset starts with, and the licence FairDM's dataset factory uses. FairDM reads it when a form or factory needs it, so a change applies at once.
 - **Accepts**: The `name` of a `License` row. `docker compose exec django python manage.py seed_licenses` creates `CC0 1.0`, `CC BY 4.0` and `CC BY-SA 4.0`. If no licence has the name, a new dataset starts with none.
 
+### `FAIRDM_DISCOVER_SCHEMAS`
+
+- **Type**: `bool`, read from the environment variable of the same name
+- **Default**: `True`
+- **What it does**: Whether `fairdm.setup()` loads the installed schema packages, the packages that join the `fairdm.schemas` entry point group, after the addons named in `addons`. Set it in `stack.env` or the portal's environment. When discovery is off, `fairdm.setup()` logs one line that says so.
+- **Accepts**: `true`, `on`, `ok`, `y`, `yes` or `1`, in any case, to discover. Any other value, `false` among them, loads only the addons the portal names.
+
 ### `FAIRDM_FACTORIES`
 
 - **Type**: `dict[str, str]`

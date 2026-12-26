@@ -1,8 +1,13 @@
 """Pytest configuration shared by every suite in this repository."""
 
+import importlib.util
 import random
+import shutil
+import subprocess
+import sys
 import uuid
 import zlib
+from pathlib import Path
 
 import factory.random
 import faker
@@ -23,6 +28,53 @@ def create_trigram_extension(using, **kwargs):
 
 
 pre_migrate.connect(create_trigram_extension, dispatch_uid="create_trigram_extension")
+
+
+REFERENCE_SCHEMA = Path(__file__).parent / "examples" / "fairdm-example-schema"
+
+
+def pytest_configure(config):
+    """Install the reference schema package in the test environment, once per run.
+
+    The package is not a dependency of FairDM, so the locked environment does not hold
+    it, and the tests that check it is found through its entry point need it installed.
+    Only the process that started the run installs it, before any worker starts. A
+    failed install stops the run, in CI and elsewhere, and never skips the tests.
+    """
+    if importlib.util.find_spec("fairdm_example_schema") is None:
+        if not hasattr(config, "workerinput"):
+            install_reference_schema()
+        # An editable install's path file is read when an interpreter starts, so a
+        # process that started before the install is told where the package is.
+        sys.path.append(str(REFERENCE_SCHEMA))
+        importlib.invalidate_caches()
+
+
+def install_reference_schema():
+    """Install the reference schema package without dependencies, or stop the run."""
+    uv = shutil.which("uv")
+    if uv is None:
+        pytest.exit("uv is needed to install the reference schema package", 1)
+    result = subprocess.run(  # noqa: S603 - fixed arguments, run from the repository
+        [
+            uv,
+            "pip",
+            "install",
+            "--quiet",
+            "--no-deps",
+            "--python",
+            sys.executable,
+            "--editable",
+            str(REFERENCE_SCHEMA),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    if result.returncode:
+        pytest.exit(
+            f"the reference schema package did not install: {result.stderr[-1500:]}", 1
+        )
 
 
 @pytest.hookimpl(tryfirst=True)

@@ -2,13 +2,19 @@
 
 import importlib
 import os
+from importlib.metadata import EntryPoint
 from unittest import mock
 
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 from django.urls import clear_url_caches, resolve
 
-from fairdm.conf.addons import discover_addon_urls
+import fairdm.conf.addons as addons
+from fairdm.conf.addons import (
+    SCHEMA_ENTRY_POINT_GROUP,
+    discover_addon_urls,
+    discover_schema_packages,
+)
 
 
 @pytest.fixture
@@ -269,3 +275,84 @@ class TestAddonScopeIsolation:
             )
 
         assert "tests.test_conf.mutating_broken_addon" not in module.INSTALLED_APPS
+
+
+REFERENCE = "fairdm_example_schema"
+
+
+def point(name, value):
+    return EntryPoint(name=name, value=value, group=SCHEMA_ENTRY_POINT_GROUP)
+
+
+class TestSchemaPackageDiscovery:
+    @pytest.fixture
+    def development(self, production_env, monkeypatch):
+        os.environ["DJANGO_ENV"] = "development"
+        monkeypatch.setenv("FAIRDM_DISCOVER_SCHEMAS", "true")
+
+    def test_the_installed_reference_package_is_found(self):
+        assert REFERENCE in discover_schema_packages()
+
+    def test_a_package_is_found_once_however_many_entry_points_name_it(
+        self, monkeypatch
+    ):
+        monkeypatch.setattr(
+            addons,
+            "entry_points",
+            lambda group: [point("b", "pkg_one"), point("a", "pkg_one:thing")],
+        )
+
+        assert discover_schema_packages() == ["pkg_one"]
+
+    def test_an_installed_schema_package_is_applied_without_being_named(
+        self, development, settings_module
+    ):
+        module = settings_module(setup_call="fairdm.setup()")
+
+        assert REFERENCE in module.INSTALLED_APPS
+        assert "django.contrib.auth" in module.INSTALLED_APPS
+
+    def test_a_portal_can_switch_discovery_off(
+        self, development, settings_module, monkeypatch
+    ):
+        monkeypatch.setenv("FAIRDM_DISCOVER_SCHEMAS", "false")
+
+        module = settings_module(setup_call="fairdm.setup()")
+
+        assert REFERENCE not in module.INSTALLED_APPS
+
+    def test_a_package_named_in_addons_is_loaded_once(
+        self, development, settings_module
+    ):
+        module = settings_module(setup_call=f"fairdm.setup(addons=['{REFERENCE}'])")
+
+        assert module.INSTALLED_APPS.count(REFERENCE) == 1
+
+    def test_named_addons_load_before_discovered_packages(
+        self, development, settings_module, monkeypatch
+    ):
+        monkeypatch.setattr(addons, "discover_schema_packages", lambda: [REFERENCE])
+
+        module = settings_module(
+            setup_call="fairdm.setup(addons=['tests.test_conf.dummy_addon'])"
+        )
+
+        apps = module.INSTALLED_APPS
+        assert apps.index("tests.test_conf.dummy_addon") < apps.index(REFERENCE)
+
+    def test_a_discovered_package_that_cannot_be_imported_is_skipped(
+        self, development, settings_module, monkeypatch
+    ):
+        monkeypatch.setattr(addons, "discover_schema_packages", lambda: ["no_such_pkg"])
+
+        module = settings_module(setup_call="fairdm.setup()")
+
+        assert "no_such_pkg" not in module.INSTALLED_APPS
+
+    def test_setup_records_the_packages_it_loaded(self, development, settings_module):
+        settings_module(
+            setup_call="fairdm.setup(addons=['tests.test_conf.dummy_addon'])"
+        )
+
+        assert addons.loaded_addons[0] == "tests.test_conf.dummy_addon"
+        assert REFERENCE in addons.loaded_addons

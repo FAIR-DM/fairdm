@@ -9,10 +9,9 @@ it. When several portals need the same setup, such as a connection to an outside
 written once as an addon and each portal enables it with one line of configuration. Capabilities
 FairDM leaves out of its core are built this way, and the addon for
 [formal publication](publication.md) will be one of them *[planned]*. A community's sample and measurement types
-are ordinary Python code too, so they can already be packaged and installed in another portal.
-Installing such a package will be all a receiving portal has to do, so that communities
-working on similar material can share one data model and the portals built on it can read each
-other's records *[planned]*.
+are ordinary Python code too, so they can be packaged and installed in another portal. A portal that
+installs such a package finds it when it starts, with nothing named in its configuration, so
+communities working on similar material can share one data model.
 
 A plugin adds a page to a kind of record. Registering one gives it an address under the record,
 an entry in the record's tabs and the record itself to work with, and a plugin can be limited to

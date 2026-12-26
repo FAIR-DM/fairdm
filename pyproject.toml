@@ -346,6 +346,8 @@ skip_covered = false
 extend_exclude = [
     "tasks.py",
     "docs",
+    # Each example package declares its own dependencies in its own pyproject.toml.
+    "examples",
     "scripts",
     ".*tests",
     "tests/",
