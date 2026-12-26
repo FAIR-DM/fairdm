@@ -23,10 +23,10 @@ from .models import Project
 class ProjectFilter(BaseListFilter):
     """Filter for the project list, by status, owner, tag, contributor and keywords.
 
-    The search matches the name, the uuid and the identifiers. The sort offers name, date
-    added and most recently updated. One keyword filter is created for each vocabulary
-    address the ``FAIRDM_PROJECT["keywords"]`` setting lists, and a single one over every
-    keyword when it lists none.
+    The search matches the name, the uuid and the identifiers. The sort offers name,
+    date added and most recently updated. One keyword filter is created for each
+    vocabulary address the ``FAIRDM_PROJECT["keywords"]`` setting lists, and a single
+    one over every keyword when it lists none.
     """
 
     q = SearchFilter(fields=SearchFields.project)
