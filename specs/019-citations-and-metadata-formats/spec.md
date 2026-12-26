@@ -108,7 +108,9 @@ Delivered before this spec was written; described from the code in https://githu
 5. **Given** a dataset, **When** its JSON-LD is read, **Then** it names its project as a node with its own `@id`, unless the reader may not open the project. **Given** a sample or measurement, **Then** it names its dataset that way. **Given** a sample, or a measurement whose location the reader may see, **Then** the location is its `spatialCoverage`.
 6. **Given** any reader, **When** a record's schema.org description is written for them, **Then** it carries nothing they could not read on the page: no email address, credential or account detail of a person, a withheld name as the page gives it, and, on a dataset whose records the reader may not see, no variables (FS-012).
 
-### US-7 — A search engine walks a listing of a portal's public records
+### US-7 — A search engine walks a listing of a portal's public records — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1024
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/902
 
@@ -120,7 +122,9 @@ A dataset search engine finds a portal's records by crawling. The portal offers 
 2. **Given** a private record, or a sample or measurement its dataset does not release (FS-008), **When** the listing is read, **Then** the record is not in it. Where a public dataset sits in a private project is FS-008 US-18.
 3. **Given** a record in the listing, **When** a crawler opens its page, **Then** the page carries the record's schema.org description (US-6).
 
-### US-8 — A portal administrator learns what the portal tells machines
+### US-8 — A portal administrator learns what the portal tells machines — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1024
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/903
 
@@ -204,10 +208,11 @@ Delivered before this spec was written; described from the code in https://githu
 - `JsonLd` (`fairdm/contrib/formats/writers/jsonld.py`) describes a project, dataset, sample or measurement from its overview page's context, and `contributor_data` describes a person or organisation, with `@context` set to schema.org. The page head's `<script type="application/ld+json">` is that description on every one of the six kinds (`json_ld` in each overview plugin's context, `fairdm/templates/overview/page.html`), and `write`, the `jsonld` format's writer, reads it from the same page context, so the two cannot differ.
 - People are described with `people_of`, which reads their identifiers and affiliations in two queries however many there are. No description carries a person's email address; a withheld name is the placeholder the page shows. What the description says of a dataset's records follows what the reader may see (FS-012).
 
-### What is not built
+### The sitemap
 
-- No listing of a portal's public records for crawlers exists: `django.contrib.sitemaps` is installed and no sitemap is defined.
-- The documentation explains the formats to readers (`docs/users/read-a-records-metadata-in-another-format.md`), to programmers (`docs/users/api/read-a-record-in-another-format.md`) and to portal developers (`docs/portal-developers/guides/the-api.md`), and has no page for administrators on what a portal exposes to machines.
+- `/sitemap.xml` is a sitemap index (`fairdm/sitemaps.py`) leading to `/sitemap-projects.xml`, `/sitemap-datasets.xml`, `/sitemap-samples.xml` and `/sitemap-measurements.xml`, each paged at 50,000 addresses. Every entry carries the record's `get_absolute_url()` and its `modified` time. Addresses are written with the host the crawler asked, so a portal needs no site domain.
+- Each list reads what a visitor who has not signed in may open, through the same queries the record pages use: public projects, `Dataset.all_objects.visible_to(None)`, and `visible_to(None)` on samples and measurements, which releases them once their own dataset is public and published (FS-008). No second filter exists. People and organisations are not listed. A portal serves no `robots.txt`, so the sitemap is not named in one.
+- The administrators' documentation explains what a portal exposes to machines and how to check it (`docs/administrators/explanation/what-a-portal-tells-machines.md`).
 
 ## Decisions
 
