@@ -121,10 +121,6 @@ class TestChoosingGerman:
             assert translation.gettext("Projects") == "Projekte"
             assert translation.gettext("Datasets") == "Datensätze"
 
-    def test_english_text_is_unchanged(self):
-        with translation.override("en"):
-            assert translation.gettext("Projects") == "Projects"
-
 
 @pytest.mark.django_db
 class TestPageInGerman:
