@@ -240,7 +240,8 @@ class ModelConfiguration:
             generated one.
         admin_class: An admin class, or its dotted path, replacing the generated one.
         display_name: Human-readable name, defaulting to the model's verbose name.
-        description: Description of this model type, defaulting to the model's verbose name.
+        description: Description of this model type, defaulting to the model's
+            verbose name.
 
     Args:
         model: The model to configure. Passed positionally, as ``registry.register``

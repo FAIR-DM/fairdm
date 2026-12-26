@@ -5,9 +5,9 @@ Do not register the base ``Measurement`` model, only its polymorphic subclasses.
 
 from fairdm.registry.config import COMPONENTS, ModelConfiguration, flatten_fields
 
-#: The fields every measurement has, by component. A generated form, table or filter set carries
-#: these followed by the registered type's own. The other components, ``admin`` included, read
-#: only the type's ``fields``.
+#: The fields every measurement has, by component. A generated form, table or filter
+#: set carries these followed by the registered type's own. The other components,
+#: ``admin`` included, read only the type's ``fields``.
 COMMON_FIELDS = {
     "form": ["name", "sample", "dataset", "image"],
     "table": ["name", "sample", "dataset", "added", "modified"],
@@ -22,8 +22,8 @@ class BaseMeasurementConfiguration(ModelConfiguration):
     ``Measurement`` model. See docs/portal-developers/guides/measurement-types.md.
 
     Attributes:
-        fields: Fields for all generated components. A generated form, table and filter set
-            carry the fields every measurement has first, then these.
+        fields: Fields for all generated components. A generated form, table and
+            filter set carry the fields every measurement has first, then these.
 
     Example:
         ```python
@@ -50,10 +50,11 @@ class BaseMeasurementConfiguration(ModelConfiguration):
     def resolve_fields(self, component: str) -> list[str]:
         """Return the fields every measurement has, followed by this type's own.
 
-        A component whose list the type does not declare starts from ``COMMON_FIELDS`` rather than
-        falling back to ``self.fields``. Appending the type's own fields lets its form, table and
-        filterset carry them without repeating the common list. The common lists are not class
-        attributes, so a type that supplies a component's class declares no field list beside it.
+        A component whose list the type does not declare starts from
+        ``COMMON_FIELDS`` rather than falling back to ``self.fields``. Appending the
+        type's own fields lets its form, table and filterset carry them without
+        repeating the common list. The common lists are not class attributes, so a
+        type that supplies a component's class declares no field list beside it.
 
         Args:
             component: The component being generated, such as ``form`` or ``table``.
