@@ -33,6 +33,13 @@ class TestServing:
             f"/stations/{station.uuid}/station-readings/"
         )
 
+    def test_a_mounted_page_keeps_its_own_rule(self, client):
+        station = Station.objects.create(name="Alpha")
+
+        response = client.get(f"/stations/{station.uuid}/station-staff-only/")
+
+        assert response.status_code in (302, 403, 404)
+
     def test_a_record_that_does_not_exist_answers_404(self, client):
         response = client.get(
             "/stations/00000000-0000-0000-0000-000000000000/station-readings/"

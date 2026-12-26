@@ -19,3 +19,11 @@ class ConcreteSampleNotes(Plugin, TemplateView):
     """A page registered against a type that is served beneath Sample."""
 
     template_name = "base.html"
+
+
+@plugins.register(Station, menu=False)
+class StationStaffOnly(Plugin, TemplateView):
+    """A page beneath every station that nobody opens."""
+
+    template_name = "base.html"
+    check = False
