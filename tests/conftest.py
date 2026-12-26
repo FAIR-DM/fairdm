@@ -198,8 +198,12 @@ requires_browser = pytest.mark.skipif(
     reason="playwright browser not installed (run: playwright install chromium)",
 )
 
-#: How long a browser action, a navigation or an ``expect`` waits.
+#: How long a browser action or an ``expect`` waits.
 BROWSER_TIMEOUT_MS = 20_000
+
+#: How long a page navigation waits. Loading a page is the step that stretches most
+#: on a busy machine, so it gets longer than an action does.
+BROWSER_NAVIGATION_TIMEOUT_MS = 60_000
 
 VENDORED = Path(__file__).resolve().parent / "fixtures" / "vendor"
 
@@ -328,7 +332,7 @@ def _configure_context(context, external):
         external: The list that ``answer_request`` records refused requests in.
     """
     context.set_default_timeout(BROWSER_TIMEOUT_MS)
-    context.set_default_navigation_timeout(BROWSER_TIMEOUT_MS)
+    context.set_default_navigation_timeout(BROWSER_NAVIGATION_TIMEOUT_MS)
     # Routing turns the browser's HTTP cache off for the context.
     context.route(
         OFF_THIS_MACHINE,

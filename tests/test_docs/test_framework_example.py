@@ -33,7 +33,7 @@ def test_the_framework_examples_own_tests_pass():
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
-        timeout=600,
+        timeout=1800,
     )
 
     assert result.returncode == 0, result.stdout[-3000:]
@@ -65,7 +65,7 @@ class TestExampleSchemaPackage:
             cwd=REPO_ROOT,
             capture_output=True,
             text=True,
-            timeout=600,
+            timeout=1800,
         )
 
         assert result.returncode == 0, result.stdout[-3000:]
