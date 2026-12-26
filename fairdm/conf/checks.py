@@ -786,11 +786,11 @@ def check_addons_stay_within_contract(app_configs, **kwargs):
     found included. The addon's files are read, never run.
     """
     from fairdm.conf.addons import loaded_addons
-    from fairdm.conf.contract import breaches_in_package
+    from fairdm.conf.contract import addon_contract
 
     warnings = []
     for addon in loaded_addons:
-        for breach in breaches_in_package(addon):
+        for breach in addon_contract.breaches_in_package(addon):
             imported = f"'{breach.name}' from " if breach.name else ""
             warnings.append(
                 CheckWarning(

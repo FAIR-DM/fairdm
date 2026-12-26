@@ -177,6 +177,8 @@ def load_addons(
     named = list(dict.fromkeys(addons))
     if discover_schemas:
         named += [name for name in discover_schema_packages() if name not in named]
+    else:
+        logger.info(f"Schema package discovery is off ({DISCOVER_SCHEMAS_VARIABLE})")
 
     logger.info(
         f"Loading {len(named)} addon(s): {', '.join(named) if named else '(none)'}"

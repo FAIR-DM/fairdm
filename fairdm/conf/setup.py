@@ -314,7 +314,7 @@ def setup(
     applied_addon_modules: list[str] = []
     before = _snapshot_scope(caller_globals)
     for addon_name, module_path in load_addons(
-        addons, env_profile, env.bool(DISCOVER_SCHEMAS_VARIABLE, default=True)
+        addons, env_profile, env(DISCOVER_SCHEMAS_VARIABLE)
     ):
         scratch = _scratch_scope(caller_globals)
         try:

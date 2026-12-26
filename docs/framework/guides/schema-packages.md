@@ -50,16 +50,16 @@ docker compose exec django python manage.py show_config INSTALLED_APPS
 
 The reply ends `'fairdm_example_schema'] (addons)` for a portal that installed the snow schema and named no addon at all.
 
-A discovered package is held to the same rules as a named one. In `development` one that fails is skipped with a warning, and in every other environment it stops the portal, as [When an addon fails](addons.md#when-an-addon-fails) says.
+A discovered package is held to the same rules as a named one. A package that cannot be imported is logged and skipped, and a setup module that cannot be found or raises is skipped in `development` and stops every other environment, as [When an addon fails](addons.md#when-an-addon-fails) sets out.
 
 ## What an addon may rely on
 
-An addon can import anything in FairDM, but only a short list of modules and names is promised to keep working between releases. The list is `ADDON_CONTRACT` in `fairdm.conf.contract`, and it is the whole contract:
+An addon can import anything in FairDM, but only a short list of modules and names is promised to keep working between releases. The list is `ADDON_CONTRACT` in `fairdm.conf.contract`, and it is the whole contract. The names are the ones the guides and the loans addon use:
 
 ```{literalinclude} ../../../fairdm/conf/contract.py
 :language: python
 :caption: fairdm/conf/contract.py
-:start-at: ADDON_CONTRACT
+:start-at: ADDON_CONTRACT: dict
 :end-at: "fairdm.views"
 :append: "    ...\n}"
 ```
@@ -78,17 +78,17 @@ The warning names the module, the name and the line. Move to a name the contract
 
 ## Checking it yourself
 
-The check is built from functions you can call while you write a package. `is_in_contract` answers for one name, and `breaches_in_package` reads a whole installed package:
+The check is built from an `AddonContract`, and `addon_contract` is the one it holds addons to. `allows` answers for one name, and `breaches_in_package` reads a whole installed package:
 
 ```pycon
->>> from fairdm.conf.contract import breaches_in_package, is_in_contract
->>> is_in_contract("fairdm.registry", "register")
+>>> from fairdm.conf.contract import addon_contract
+>>> addon_contract.allows("fairdm.registry", "register")
 True
->>> breaches_in_package("fairdm_example_schema")
+>>> addon_contract.breaches_in_package("fairdm_example_schema")
 []
 ```
 
-Each breach it finds is a `Breach` with the `module` and `name` imported, the `path` of the file and the `line`. `breaches_in_source` does the same for the text of one file. `discover_schema_packages` returns the names of the installed schema packages, and `loaded_addons` in `fairdm.conf.addons` holds every package that `fairdm.setup()` set out to load, which is what the check reads.
+Each breach it finds is a `Breach` with the `module` and `name` imported, the `path` of the file and the `line`. `breaches_in_source` does the same for the text or the bytes of one file. `discover_schema_packages` returns the names of the installed schema packages, and `loaded_addons` in `fairdm.conf.addons` holds every package that `fairdm.setup()` set out to load, which is what the check reads.
 
 ## Publishing the package
 
@@ -104,16 +104,18 @@ Build it with `uv build` in the package's folder and upload the result to PyPI w
 
 ## Installing one
 
-A portal installs the package as it installs any dependency, and runs its migrations:
+A portal installs the package as it installs any dependency, and runs its migrations. For a package published under the name `your-schema-package`:
 
 ```bash
-uv add fairdm-example-schema
+uv add your-schema-package
 docker compose exec django python manage.py migrate
 ```
 
-Nothing else is written. The portal's types list, its sample and measurement pages and the snow profile page now include the package's.
+The snow schema is not published, so install it from a checkout of FairDM with `uv add ./examples/fairdm-example-schema`.
 
-Loading code from an installed package when the portal starts is a decision the portal makes by installing it, so install only packages you trust. A portal that wants to load only the addons it names switches discovery off with one environment variable, in its `stack.env` or wherever it sets its environment:
+Nothing else is written. The portal's sample and measurement types and the snow profile page now include the package's.
+
+Loading code from an installed package when the portal starts is a decision the portal makes by installing it, so install only packages you trust, from a name you have checked. A portal that wants to load only the addons it names switches discovery off with one environment variable, in its `stack.env` or wherever it sets its environment:
 
 ```text
 FAIRDM_DISCOVER_SCHEMAS=false

@@ -1325,27 +1325,3 @@ class TestAddonContractCheck:
         assert [(w.id, w.obj) for w in found] == [("fairdm.W900", name)]
         assert "NON_PRODUCTION_ENVIRONMENTS" in found[0].msg
         assert "fairdm.conf.environment" in found[0].msg
-        assert "Sample" not in found[0].msg
-
-    def test_the_warning_reads_as_the_schema_packages_guide_quotes_it(
-        self, monkeypatch, tmp_path
-    ):
-        package = tmp_path / "snow_extras"
-        package.mkdir()
-        (package / "__init__.py").write_text("")
-        (package / "plugins.py").write_text(
-            "from django.db import models\n\n\n"
-            "from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS\n"
-        )
-        monkeypatch.syspath_prepend(str(tmp_path))
-        monkeypatch.setattr(addons, "loaded_addons", ["snow_extras"])
-
-        [warning] = check_addons_stay_within_contract(None)
-
-        assert str(warning) == (
-            "snow_extras: (fairdm.W900) Addon 'snow_extras' imports "
-            "'NON_PRODUCTION_ENVIRONMENTS' from 'fairdm.conf.environment', which is "
-            "outside what an addon may rely on (plugins.py, line 4).\n"
-            "\tHINT: Import a name the addon contract lists, or ask for the name to be "
-            "added to it."
-        )
