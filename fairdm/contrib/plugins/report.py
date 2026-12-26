@@ -46,5 +46,13 @@ def report_messages() -> list[checks.Info]:
 
 @checks.register(PLUGIN_REPORT_TAG)
 def check_plugin_report(app_configs, **kwargs):
-    """Report where every registered plugin attached, as information."""
+    """Report where every registered plugin attached, as information.
+
+    Args:
+        app_configs: The apps being checked, which the report ignores.
+        **kwargs: The rest of Django's check arguments.
+
+    Returns:
+        The messages of :func:`report_messages`.
+    """
     return report_messages()

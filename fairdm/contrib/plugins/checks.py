@@ -183,7 +183,7 @@ def validate_against_existing(
         if other.get_name() == name:
             holder = other.__name__
             if holder == plugin_class.__name__:
-                # Two classes of one name, or one class twice: the module tells them apart.
+                # Same class name twice: the module tells them apart.
                 holder = f"{other.__module__}.{other.__qualname__}"
             _fail(plugin_class, model, f"{holder} already uses the name {name!r}")
         if segment is not None and other.get_url_path() == segment:

@@ -10,8 +10,8 @@ from django.views.generic import DetailView, TemplateView, UpdateView
 
 from demo.factories import RockSampleFactory
 from fairdm.contrib.plugins import Plugin
-from fairdm.core.plugins import OverviewPlugin
 from fairdm.core.dataset.models import Dataset
+from fairdm.core.plugins import OverviewPlugin
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory

@@ -65,7 +65,10 @@ class TestUniqueness:
 
         with pytest.raises(
             PluginRegistrationError,
-            match=r"Claimant registered against Sample: Holder already uses the name 'held'",
+            match=(
+                r"Claimant registered against Sample: "
+                r"Holder already uses the name 'held'"
+            ),
         ):
 
             @plugins.register(Sample)

@@ -143,7 +143,7 @@ A model with no attachment point is not served: an abstract model, a model with 
 
 ### The start-up report
 
-`manage.py check`, and so `runserver`, prints two information messages. `fairdm.I400` lists each model a plugin is registered against, the address it is served beneath and the plugins attached to it. `fairdm.I401` names each registration that attached nowhere, with the reason, and is absent when every registration attached.
+`manage.py check`, and so `runserver`, prints two information messages. `fairdm.I400` lists each model a plugin is registered against, the address it is served beneath and the plugins attached to it. `fairdm.I401` names each registration that attached nowhere, with the reason, and is absent when every registration attached. Both come from {py:func}`~fairdm.contrib.plugins.report.report_messages`, which the system check {py:func}`~fairdm.contrib.plugins.report.check_plugin_report` runs under the tag `plugin_report`.
 
 ## `registry`
 
