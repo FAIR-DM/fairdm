@@ -234,19 +234,23 @@ The contributor roles of the collection, in the order it lists them, are `creato
 :language: python
 :caption: reference/dataset.py
 :start-at: def literature_relation
+:end-before: def delete
 ```
 
 ## Deleting a dataset
 
-A published dataset cannot be deleted. A `pre_delete` receiver, {py:func}`~fairdm.core.dataset.models.prevent_published_dataset_deletion`, raises {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset. It fires for `dataset.delete()`, for a queryset's `delete()` and for the deletion of the project that holds the dataset, so the delete page, the REST API and the administration interface refuse it alike. An unpublished dataset is deleted, public or private.
+A published dataset cannot be deleted. An unpublished dataset is deleted, public or private.
 
-```pycon
->>> from fairdm.core.dataset.models import PublishedDatasetProtect
->>> try:
-...     dataset.delete()
-... except PublishedDatasetProtect as error:
-...     print(error)
-A published dataset cannot be deleted: other people may cite it.
+### {py:func}`~fairdm.core.dataset.models.prevent_published_dataset_deletion`
+
+- **Signature**: A `pre_delete` receiver.
+- **What it does**: Stops the deletion of a published dataset. It fires for `dataset.delete()`, for a queryset's `delete()` and for the deletion of the project that holds the dataset, so the delete page, the REST API and the administration interface refuse it alike.
+- **Raises**: {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset.
+
+```{literalinclude} ../example/reference/dataset.py
+:language: python
+:caption: reference/dataset.py
+:start-at: def delete
 ```
 
 ## Permissions

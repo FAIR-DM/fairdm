@@ -96,6 +96,20 @@ class TestDatasetExamples:
 
         assert label == "Is Documented By"
 
+    def test_delete_is_refused_for_a_published_dataset(self):
+        dataset = DatasetFactory(published=True)
+
+        assert dataset_examples.delete(dataset) == (
+            "A published dataset cannot be deleted: other people may cite it."
+        )
+        assert Dataset.all_objects.filter(pk=dataset.pk).exists()
+
+    def test_an_unpublished_dataset_is_deleted(self):
+        dataset = DatasetFactory(published=False)
+
+        assert dataset_examples.delete(dataset) is None
+        assert not Dataset.all_objects.filter(pk=dataset.pk).exists()
+
 
 @pytest.mark.django_db
 class TestProjectExamples:

@@ -53,3 +53,13 @@ def literature_relation(dataset, item):
     )
     return relation.get_relationship_type_display()
     # "Is Documented By"
+
+
+def delete(dataset):
+    from fairdm.core.dataset.models import PublishedDatasetProtect
+
+    try:
+        dataset.delete()
+    except PublishedDatasetProtect as error:
+        return str(error)
+    # "A published dataset cannot be deleted: other people may cite it."
