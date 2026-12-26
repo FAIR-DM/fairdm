@@ -16,7 +16,8 @@ Every check carries the tags shown in its entry. You pass a tag to `manage.py ch
 | `models` | The portal's registered sample and measurement types. |
 | `email` | The email settings. |
 | `deploy` | A FairDM check that runs only with `--deploy`. |
-| `production_critical` | A check that also runs at start-up when the settings in force are the production baseline. A failing one stops the portal from starting. |
+| `production_critical` | A check that reads only the configuration and also runs at start-up, in every process, when the settings in force are the production baseline. A failing one stops the portal from starting. |
+| `web_start` | A check that reads the database or runs `gpg`. It runs once, when the container image starts the `web` service, with `manage.py check --deploy --tag web_start`, and a failing one stops that start. A portal that does not use the image runs `manage.py check --deploy` before it starts serving. |
 
 A check registered as a deployment check runs only when you pass `--deploy`. A check without that registration runs on plain `manage.py check`, at `runserver` and at `migrate`.
 
@@ -162,14 +163,14 @@ REDIS_URL=redis://localhost:6379/1
 ## fairdm.E500: a portal role is missing
 
 - **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
+- **Tags**: `deploy`, `web_start`.
 - **Reports**: One or more of the four shipped roles is not in the database: Portal Administrator, Data Curator, Community Manager, Developer. The message names each missing role. The check stands down while `migrate` runs, and while `upgrade_literature`, `upgrade_vocabularies` or `sync_vocabularies` runs, because the upgrade guides run those before `migrate`. It reports nothing when the group table cannot be read.
 - **Fix**: Run `python manage.py migrate`, which installs the roles.
 
 ## fairdm.E501: development accounts exist outside development
 
 - **Severity**: Error.
-- **Tags**: `deploy`, `production_critical`.
+- **Tags**: `deploy`, `web_start`.
 - **Reports**: A person holds one of the email addresses of FairDM's development accounts, which share a published password. The check stands down when `DJANGO_ENV` is `development`. The addresses are:
   - `portal.administrator@example.com`
   - `data.curator@example.com`
@@ -213,7 +214,7 @@ NUM_PROXIES=1
 ## fairdm.E701: the backup public key cannot be used
 
 - **Severity**: Error.
-- **Tags**: `security`, `deploy`, `production_critical`.
+- **Tags**: `security`, `deploy`, `web_start`.
 - **Reports**: One of these. `BACKUP_PUBLIC_KEY` is not an armoured public key. The key cannot encrypt, as with a key that only signs. The value holds a private key, which the portal refuses so that it never holds the key that decrypts its backups. Or `gpg` is not installed, as in a custom image without `gnupg`.
 - **Fix**: Export the public key with `gpg --armor --export`, and set `BACKUP_PUBLIC_KEY` to its text. Remove a private key from the environment. In a custom image, install `gnupg`.
 

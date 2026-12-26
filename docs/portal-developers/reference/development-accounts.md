@@ -103,7 +103,7 @@ These accounts share a password that is published in this documentation. The ref
 
 ## fairdm.E501
 
-`fairdm.E501` is a deployment check, tagged `deploy` and `production_critical`. It runs when the environment is not in `NON_PRODUCTION_ENVIRONMENTS`. It reports an error that names every address it finds among:
+`fairdm.E501` is a deployment check, tagged `deploy` and `web_start`, so `check --deploy` runs it and the container image runs it once when the `web` service starts. It runs when the environment is not in `NON_PRODUCTION_ENVIRONMENTS`. It reports an error that names every address it finds among:
 
 - the five addresses of `create_dev_accounts`
 - the three addresses of `seed_overviews`

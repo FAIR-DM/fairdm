@@ -150,4 +150,4 @@ PARLER_DEFAULT_LANGUAGE_CODE = en (baseline)
 
 ## Boot checks
 
-When the settings in force are the production baseline, FairDM runs its production-critical checks as the portal starts and stops the portal if one fails. `docker compose exec django python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).
+When the settings in force are the production baseline, FairDM runs its production-critical checks, the ones that read only the configuration, as each process of the portal starts and stops the process if one fails. The checks that read the database or run `gpg` run once, when the container image starts the `web` service. A portal that does not use the image runs `manage.py check --deploy` before it starts serving. `docker compose exec django python manage.py check --deploy` runs the full set against production standards in any environment. The checks, their ids and their fixes are in [Configuration checks](../../administrators/reference/configuration-checks.md).

@@ -25,6 +25,11 @@ class DeployTags(Tags):
     #: The subset `FairDMConfig.ready()` aggregates in production. It excludes the Celery
     #: checks, since a portal may run without a worker.
     production_critical = "production_critical"
+    #: Checks that read the database or run ``gpg``. They stay deployment checks, so
+    #: ``check --deploy`` runs them, but ``FairDMConfig.ready()`` leaves them out of every
+    #: process's start. The image's web start runs them once with ``check --deploy --tag
+    #: web_start``, and a portal that does not use the image runs ``check --deploy`` itself.
+    web_start = "web_start"
 
 
 #: GeoDjango's PostGIS backend, the only database engine FairDM runs on.
@@ -352,7 +357,7 @@ def check_backup_key_present(app_configs, **kwargs):
     ]
 
 
-@register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(Tags.security, DeployTags.deploy, DeployTags.web_start, deploy=True)
 def check_backup_key_usable(app_configs, **kwargs):
     """Report fairdm.E701 when BACKUP_PUBLIC_KEY cannot be encrypted to, or gpg is missing."""
     from fairdm.backups.keys import BackupKey
@@ -577,7 +582,7 @@ UNREADABLE_DATABASE = (
 )
 
 
-@register(DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(DeployTags.deploy, DeployTags.web_start, deploy=True)
 def check_portal_roles_present(app_configs, **kwargs):
     """Report fairdm.E500 when a shipped portal role is missing from the database."""
     import sys
@@ -611,7 +616,7 @@ def check_portal_roles_present(app_configs, **kwargs):
     ]
 
 
-@register(DeployTags.deploy, DeployTags.production_critical, deploy=True)
+@register(DeployTags.deploy, DeployTags.web_start, deploy=True)
 def check_dev_accounts_absent(app_configs, **kwargs):
     """Report fairdm.E501 when development accounts exist outside development."""
     from django.apps import apps

@@ -30,6 +30,12 @@ You need a shell on the machine or container that runs the portal, set up with t
    python manage.py check --deploy --tag production_critical
    ```
 
+   The checks that read the database or run `gpg` carry the `web_start` tag instead. The container image runs them once when the `web` service starts.
+
+   ```bash
+   python manage.py check --deploy --tag web_start
+   ```
+
 4. To use the checks in a deployment pipeline, run the command in a step that has the production environment variables. The command exits with a non-zero status when it finds an error, which fails the step. To fail on warnings too, add `--fail-level WARNING`.
 
    ```bash

@@ -112,7 +112,10 @@ class FairDMConfig(AppConfig):
 
         The gate is the composed settings, not an exact match on ``production``, so an
         unrecognised ``DJANGO_ENV`` (``prod``, the empty string) is checked as production.
-        Every failure is named in one error.
+        Every failure is named in one error. Only checks that read the configuration run
+        here, because this runs in every process the portal starts. The checks that read the
+        database or run ``gpg`` carry ``DeployTags.web_start`` and run once per start of the web
+        service.
 
         Raises:
             SystemCheckError: A production-critical deployment check reported a serious issue.

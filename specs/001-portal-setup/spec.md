@@ -124,7 +124,7 @@ A layer with no module is skipped without error. A settings module with no usabl
 
 ### Refusing to start
 
-Production-critical checks are Django system checks registered with `deploy=True` and the `production_critical` tag in `fairdm/conf/checks.py`. `FairDMConfig._check_production_configuration()` runs them from `ready()`, the first point at which the check framework exists, unless the resolved environment is in `NON_PRODUCTION_ENVIRONMENTS` (only `development`). It raises one `SystemCheckError` naming every failure. Because it runs at boot, it covers `runserver`, a WSGI or ASGI server and every management command.
+Production-critical checks are Django system checks registered with `deploy=True` and the `production_critical` tag in `fairdm/conf/checks.py`. `FairDMConfig._check_production_configuration()` runs them from `ready()`, the first point at which the check framework exists, unless the resolved environment is in `NON_PRODUCTION_ENVIRONMENTS` (only `development`). It raises one `SystemCheckError` naming every failure. Because it runs at boot, it covers `runserver`, a WSGI or ASGI server and every management command. It runs only checks that read the configuration. The checks that read the database or run `gpg` carry the `web_start` tag instead (ADR 0056): the image's `web` start runs them once with `check --deploy --tag web_start`, and a portal that does not use the image runs `manage.py check --deploy` before it serves.
 
 | Id | Refuses |
 |---|---|
@@ -140,7 +140,7 @@ Production-critical checks are Django system checks registered with `deploy=True
 | `fairdm.E802` | An installed control-room package whose settings dictionary neither requires a superuser nor names `ALLOWED_GROUPS` (FS-023) |
 | `fairdm.E601` | No whole-number count of the proxies in front of the portal in `REST_FRAMEWORK["NUM_PROXIES"]` (FS-020) |
 
-Other features add their own production-critical checks to the same tag: the portal roles (FS-003), the development accounts (FS-024), and backups and file storage (FS-023). Celery checks are on demand only, since a portal may run without a worker. `manage.py check --deploy` runs the whole set in any environment. There is no second validation path beside the check framework.
+Other features add their own production-critical checks to the same tag: backups and file storage (FS-023). The portal roles (FS-003), the development accounts (FS-024) and the backup key's usability (FS-023) carry `web_start`. Celery checks are on demand only, since a portal may run without a worker. `manage.py check --deploy` runs the whole set in any environment. There is no second validation path beside the check framework.
 
 `fairdm.E400` (`PARLER_LANGUAGES` naming a language not in `LANGUAGES`) is enforced twice, because django-parler fails before any check can run: once in `setup()` on the composed settings, ahead of every app's models, and once in `FairDMConfig.import_models()`, after the portal's own assignments. It runs in every environment, and it runs alone, not with the rest of Django's translation checks.
 

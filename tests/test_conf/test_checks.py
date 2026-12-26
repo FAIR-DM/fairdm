@@ -1063,7 +1063,7 @@ class TestProductionGate:
         assert {"fairdm.E800", "fairdm.E801"} <= {message.id for message in gate}
 
     @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY="not a key")
-    def test_each_of_these_stops_a_production_boot(self, db):
+    def test_each_of_these_stops_a_web_start(self, db):
         # A missing role, a development account and a backup key that cannot encrypt.
         from django.core.checks.registry import registry
 
@@ -1081,13 +1081,57 @@ class TestProductionGate:
             last_name=account["last_name"],
         )
 
-        gate = registry.run_checks(
-            tags=[DeployTags.production_critical], include_deployment_checks=True
+        found = registry.run_checks(
+            tags=[DeployTags.web_start], include_deployment_checks=True
         )
 
         assert {"fairdm.E500", "fairdm.E501", "fairdm.E701"} <= {
-            message.id for message in gate
+            message.id for message in found
         }
+
+    def test_the_checks_that_read_the_database_or_run_gpg_are_not_in_the_boot_gate(
+        self,
+    ):
+        from django.core.checks.registry import registry
+
+        from fairdm.conf.checks import (
+            DeployTags,
+            check_backup_key_usable,
+            check_dev_accounts_absent,
+            check_portal_roles_present,
+        )
+
+        deployment_checks = registry.get_checks(include_deployment_checks=True)
+        gate = [
+            check
+            for check in deployment_checks
+            if DeployTags.production_critical in check.tags
+        ]
+
+        for check in (
+            check_portal_roles_present,
+            check_dev_accounts_absent,
+            check_backup_key_usable,
+        ):
+            assert check not in gate
+            assert DeployTags.web_start in check.tags
+
+    @override_settings(DJANGO_ENV="production", BACKUP_PUBLIC_KEY=BACKUP_PUBLIC_KEY)
+    def test_the_boot_gate_neither_queries_the_database_nor_runs_gpg(
+        self, db, django_assert_num_queries
+    ):
+        from django.apps import apps
+
+        with (
+            mock.patch("fairdm.backups.keys.BackupKey") as backup_key,
+            django_assert_num_queries(0),
+        ):
+            try:
+                apps.get_app_config("fairdm")._check_production_configuration()
+            except SystemCheckError:
+                pass  # The test settings fail other checks. Only the work done matters.
+
+        backup_key.assert_not_called()
 
 
 class TestBackupKeyChecks:

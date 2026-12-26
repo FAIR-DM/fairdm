@@ -117,7 +117,7 @@ The **Groups** list in the administration interface shows the four roles beside 
 
 Every time the database is brought up to date, FairDM creates any missing role and sets each role's permissions to exactly the lists above. A permission added to a role by hand is removed and one removed by hand is put back. Membership is never changed, so nobody has to be added again.
 
-A portal running in production refuses to start while a role is missing, and names it. The check is `fairdm.E500`, described under [Configuration checks](configuration-checks.md).
+A portal running in production refuses to start its `web` service while a role is missing, and names it. The check is `fairdm.E500`, described under [Configuration checks](configuration-checks.md).
 
 ## The Team page
 
