@@ -33,10 +33,8 @@ docker compose exec django python manage.py backup
 
 `--database-only` or `--media-only` writes one of the two, and the [`backup` command](../reference/management-commands.md#backup) then removes the oldest backups the way the scheduled tasks do. Code of your own writes the same backup with {py:func}`~fairdm.backups.run.run_backup`, which takes `"database"` or `"media"` and lets any failure propagate:
 
-```python
-from fairdm.backups.run import run_backup
-
-run_backup("database")
+```{literalinclude} ../example/how_to/back_up_now.py
+:language: python
 ```
 
 ## Encrypt the backups
@@ -71,13 +69,11 @@ FairDM's images carry `gpg`. An image built some other way needs the `gnupg` pac
 
 ## Backups on your own disk
 
-A portal can send backups somewhere other than the bucket by assigning `STORAGES["dbbackup"]` after `fairdm.setup()`:
+A portal can send backups somewhere other than the bucket by assigning `STORAGES["dbbackup"]` after `fairdm.setup()` in `config/settings.py`:
 
-```python
-STORAGES["dbbackup"] = {
-    "BACKEND": "django.core.files.storage.FileSystemStorage",
-    "OPTIONS": {"location": "/mnt/backups"},
-}
+```{literalinclude} ../example/how_to/backup_storage.py
+:language: python
+:start-at: STORAGES
 ```
 
 A production portal that keeps them on its own disk reports [`fairdm.W700`](../../administrators/reference/configuration-checks.md#fairdmw700-backups-are-kept-on-the-local-disk), because backups kept there are lost with the server. django-dbbackup 5 refuses the two storage settings of its 4.x series, so `STORAGES["dbbackup"]` is the only way to choose.

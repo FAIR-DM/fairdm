@@ -1,8 +1,8 @@
 # Record editing pages
 
-A project, a dataset, a sample and a measurement are edited through the same six pages, each a plugin class in `fairdm/core/editing.py` registered on all four record models.
+A project, a dataset, a sample and a measurement are edited through the same six pages, and a sample type or measurement type a portal registers receives them with no further work.
 
-The entries below give a page's address, who may open it and the building blocks behind it. A sample type or measurement type a portal registers receives the pages with no further work. The user guides show the screens, starting with [Edit details](../../users/projects/edit-details.md).
+Each page is a plugin class in `fairdm/core/editing.py`, registered on all four record models. The user guides show the screens, starting with [Edit details](../../users/projects/edit-details.md).
 
 ## The pages
 
@@ -17,19 +17,29 @@ Each page is registered with `menu=False`, so the tab strip beside the overview 
 | {py:class}`~fairdm.core.editing.EditIdentifiers` | `identifiers` | `identifiers` | `change` | `/samples/<uuid>/identifiers/` |
 | {py:class}`~fairdm.core.editing.DeleteRecord` | `delete` | `delete` | `delete` | `/samples/<uuid>/delete/` |
 
-The other record types swap `/samples/` for `/projects/`, `/datasets/` or `/measurements/`. The name resolves the same whatever the sample's type:
+The other record types swap `/samples/` for `/projects/`, `/datasets/` or `/measurements/`. The name resolves the same whatever the sample's type.
 
-```pycon
->>> from fairdm.plugins import reverse
->>> reverse(sample, "key-dates")
-'/samples/0b8f1c2e-…/key-dates/'
+```{literalinclude} ../example/reference/record_editing_pages.py
+:language: python
+:caption: reference/record_editing_pages.py
+:start-at: def key_dates_address(
+:end-before: def viewer_edit_links(
+```
+
+For a sample the call returns the address with the sample's own `uuid`.
+
+```text
+/samples/0b8f1c2e-…/key-dates/
 ```
 
 Every page ends by returning to the record's own page with the message `Saved <name>.` Delete says which record was deleted.
 
-## `RecordEditingPage`
+## {py:class}`~fairdm.core.editing.RecordEditingPage`
 
-The class every page inherits, a `Plugin` that holds who may open a page and where it leads afterwards. A plugin has one `permission` attribute and a page is registered on four record types, so the rule that reads `access` lives here.
+- **What it does**: Holds who may open a page and where it leads afterwards. A plugin has one `permission` attribute and a page is registered on four record types, so the rule that reads `access` lives here.
+- **Accepts**: Nothing on its own. Each of the six pages inherits it.
+
+These attributes are declared on the class.
 
 | Attribute | Type | Default | What it sets |
 |---|---|---|---|
@@ -38,16 +48,47 @@ The class every page inherits, a `Plugin` that holds who may open a page and whe
 | `PERMISSIONS` | `dict` | | For each `access`, the permission of each core model, such as `project.change_project` |
 | `OPEN`, `MISSING`, `REFUSED` | `str` | `"open"`, `"missing"`, `"refused"` | The three answers of `verdict` |
 
-| Method | Returns |
-|---|---|
-| `permission_for(record)` | The permission that opens the page on a record |
-| `overview_for(record)` | The overview plugin class of the record's kind, whose `check` decides who may see the record |
-| `verdict(request, record, may_see=None)` | `OPEN`, `MISSING` or `REFUSED` |
-| `may_be_used_by(request, record, may_see=None)` | `True` when the verdict is `OPEN` |
-| `name_of(record)` | The record's name, or the portal ID of a measurement with no name |
-| `without_form_tag(form)` | The form with its crispy helper's form tag and buttons removed |
-| `get_success_message(cleaned_data)` | `Saved <name>.` |
-| `get_success_url()` | The record's own page |
+A page has these methods.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.permission_for`
+
+- **Signature**: `permission_for(record)`
+- **Returns**: The permission that opens the page on a record.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.overview_for`
+
+- **Signature**: `overview_for(record)`
+- **Returns**: The overview plugin class of the record's kind, whose `check` decides who may see the record.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.verdict`
+
+- **Signature**: `verdict(request, record, may_see=None)`
+- **Returns**: `OPEN`, `MISSING` or `REFUSED`.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.may_be_used_by`
+
+- **Signature**: `may_be_used_by(request, record, may_see=None)`
+- **Returns**: `True` when the verdict is `OPEN`.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.name_of`
+
+- **Signature**: `name_of(record)`
+- **Returns**: The record's name, or the portal ID of a measurement with no name.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.without_form_tag`
+
+- **Signature**: `without_form_tag(form)`
+- **Returns**: The form with its crispy helper's form tag and buttons removed.
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.get_success_message`
+
+- **Signature**: `get_success_message(cleaned_data)`
+- **Returns**: `Saved <name>.`
+
+### {py:meth}`~fairdm.core.editing.RecordEditingPage.get_success_url`
+
+- **Signature**: `get_success_url()`
+- **Returns**: The record's own page.
 
 A page opens for whoever holds the permission `access` names on the record, at the level held on the record, on a record above it or through a portal role. Every request is answered in this order, on a view and again on a save:
 
@@ -59,18 +100,27 @@ A page opens for whoever holds the permission `access` names on the record, at t
 
 A person whose level is removed while a page is open is refused when they save. The levels are on [contribution levels and record access](contribution-levels-and-record-access.md).
 
-```python
-from fairdm.core.editing import EditDetails
-from fairdm.plugins import can_open
-
-EditDetails.permission_for(sample)
-# 'sample.change_sample'
-EditDetails.may_be_used_by(request, sample)
+```{literalinclude} ../example/reference/record_editing_pages.py
+:language: python
+:caption: reference/record_editing_pages.py
+:start-at: def page_permission(
+:end-before: def key_dates_address(
 ```
 
-## The edit links
+For a sample the permission is `sample.change_sample`, and the second value is `True` when the viewer may open the page.
 
-{py:func}`~fairdm.core.editing.edit_links` `(request, record)` returns the address of each page the viewer may open, keyed by the page's `part`, and leaves out a page the viewer may not open, so a visitor gets an empty dict. `EDITING_PAGES` lists the six pages it asks. `RecordOverviewPlugin` adds the result to every overview's context as `edit`, and [`c-overview.edit`](components.md#c-overviewedit) draws a control and nothing when its address is empty.
+## Edit links
+
+The edit links are what an overview page draws its controls from. `RecordOverviewPlugin` adds them to every overview's context as `edit`, and [`c-overview.edit`](components.md#c-overviewedit) draws a control and nothing when its address is empty.
+
+### {py:func}`~fairdm.core.editing.edit_links`
+
+- **Signature**: `edit_links(request, record)`
+- **What it does**: Leaves out a page the viewer may not open, so a visitor gets an empty dict. `EDITING_PAGES` lists the six pages it asks.
+- **Accepts**: The request and a record.
+- **Returns**: The address of each page the viewer may open, keyed by the page's `part`.
+
+The parts are drawn in these places.
 
 | Part | Where the overview draws it |
 |---|---|
@@ -81,16 +131,23 @@ EditDetails.may_be_used_by(request, sample)
 | `identifiers` | The Identifiers section of the Details panel |
 | `delete` | The last line of the Details panel |
 
-```python
-from fairdm.core.editing import edit_links
-
-edit_links(request, sample)
-# {'details': '/samples/0b8f1c2e-…/edit/', 'delete': '/samples/0b8f1c2e-…/delete/', …}
+```{literalinclude} ../example/reference/record_editing_pages.py
+:language: python
+:caption: reference/record_editing_pages.py
+:start-at: def viewer_edit_links(
+:end-before: def project_date_inline(
 ```
 
-## `EditDetails`
+The dict for a sample the viewer may change and delete starts like this.
 
-Edits the record's own fields. Dates and identifiers are not on this page.
+```text
+{'details': '/samples/0b8f1c2e-…/edit/', 'delete': '/samples/0b8f1c2e-…/delete/', …}
+```
+
+## {py:class}`~fairdm.core.editing.EditDetails`
+
+- **What it does**: Edits the record's own fields. Dates and identifiers are not on this page.
+- **Accepts**: The form below, by the kind of record.
 
 | Record | Form |
 |---|---|
@@ -101,9 +158,10 @@ Edits the record's own fields. Dates and identifiers are not on this page.
 
 `ProjectForm` and `DatasetForm` offer `visibility`, and the owner of a project or the project of a dataset, only to someone at the manage level, through the form's `manager_only_fields`. A sample or measurement type changes the page with `form_class` or `form_fields` on its configuration, in [Model configuration](../../portal-developers/reference/model-configuration.md). A form whose `__init__` names `request` or takes `**kwargs` receives the request, so a form that passes `**kwargs` on to `ModelForm` removes `request` first, as `SampleFormMixin` and `MeasurementFormMixin` do. A form's crispy helper loses its form tag and buttons, because the page draws one form element and its own Save buttons. The keywords page does the same.
 
-## `EditDescriptions`
+## {py:class}`~fairdm.core.editing.EditDescriptions`
 
-Uses `VocabularyDescriptionsForm`, which makes one text area for each concept of the collection the record's description model offers, in the collection's order, named after the concept's address, labelled with its name and helped by its definition. A non-blank area becomes one row of its type on save, and a blank one, whitespace included, removes the row already stored.
+- **What it does**: Uses `VocabularyDescriptionsForm`, which makes one text area for each concept of the collection the record's description model offers, in the collection's order, named after the concept's address, labelled with its name and helped by its definition. A non-blank area becomes one row of its type on save, and a blank one, whitespace included, removes the row already stored.
+- **Accepts**: The collection of the record's kind.
 
 | Record | Collection |
 |---|---|
@@ -112,13 +170,14 @@ Uses `VocabularyDescriptionsForm`, which makes one text area for each concept of
 | Sample | `SampleDescription.get_type_concepts()` |
 | Measurement | `MeasurementDescription.get_type_concepts()` |
 
-## `EditKeywords`
+## {py:class}`~fairdm.core.editing.EditKeywords`
 
-Uses `KeywordForm`: one `tags` field where a person chooses a tag already in use or types a new one. Saving replaces the record's free keywords with the field's contents, and an empty field removes them. Vocabulary keywords a record carries are left as they are.
+- **What it does**: Uses `KeywordForm`: one `tags` field where a person chooses a tag already in use or types a new one. Saving replaces the record's free keywords with the field's contents, and an empty field removes them. Vocabulary keywords a record carries are left as they are.
+- **Accepts**: A tag already in use, or a new one.
 
-## `EditKeyDates` and `EditIdentifiers`
+## Dates and identifiers
 
-Each is a set of rows with a `type` and a `value`, drawn by the template `editing/rows.html`. The types on offer are those of the record's collection, as a drop-down in the collection's order, and a record holds at most one row of each type.
+{py:class}`~fairdm.core.editing.EditKeyDates` and {py:class}`~fairdm.core.editing.EditIdentifiers` each draw a set of rows with a `type` and a `value`, by the template `editing/rows.html`. The types on offer are those of the record's collection, as a drop-down in the collection's order, and a record holds at most one row of each type.
 
 | Record | Date collection | Identifier collection |
 |---|---|---|
@@ -129,7 +188,7 @@ Each is a set of rows with a `type` and a `value`, drawn by the template `editin
 
 A date is kept as precisely as it was entered: a year, a month or a full day. An identifier already recorded against any other record is refused, and so is the same value entered twice in one save. The `uuid` is the identifier the portal gives and is never a row here. A row set that fails validation saves none of its rows.
 
-### Row sets
+## Row sets
 
 The row sets are in `fairdm.core.related_records`. `RelatedRecordInline` is the base, built on django-mvp's `InlineFormSet`, with `fields = ("type", "value")`, `extra = 0`, `type` drawn by `ConceptSelectField` and the set capped at one row for each type in the model's collection through `max_num` and `validate_max`. A subclass names only its `model`:
 
@@ -142,38 +201,36 @@ The row sets are in `fairdm.core.related_records`. `RelatedRecordInline` is the 
 
 `ProjectDatesInline` and `DatasetDatesInline` add the ordering rule below to `ProjectDateInline` and `DatasetDateInline`. A sample or measurement type uses its base record's row sets.
 
-```python
-from fairdm.core.project.models import ProjectDate
-from fairdm.core.related_records import RelatedRecordInline
-
-
-class ProjectDateInline(RelatedRecordInline):
-    model = ProjectDate
+```{literalinclude} ../example/reference/record_editing_pages.py
+:language: python
+:caption: reference/record_editing_pages.py
+:start-at: def project_date_inline(
+:end-before: def project_dates_inline(
 ```
 
-### Date ordering
+## Date ordering
 
-{py:func}`~fairdm.core.formsets.date_ordering_formset` `(start_type, end_type, message)` returns a `BaseInlineFormSet` subclass that refuses an end earlier than its start across the whole formset, so it works when both rows are new in one submission. `message` is a sentence with `%(start)s` and `%(end)s` placeholders. A project refuses an end before its start and a dataset a collection end before its collection start. No other record type has an ordering rule.
+A project refuses an end before its start and a dataset a collection end before its collection start. No other record type has an ordering rule.
 
-```python
-from fairdm.core.formsets import date_ordering_formset
-from fairdm.core.project.models import ProjectDate
-from fairdm.core.related_records import ProjectDateInline
+### {py:func}`~fairdm.core.formsets.date_ordering_formset`
 
+- **Signature**: `date_ordering_formset(start_type, end_type, message)`
+- **What it does**: Refuses an end earlier than its start across the whole formset, so it works when both rows are new in one submission.
+- **Accepts**: The start type, the end type, and `message`, a sentence with `%(start)s` and `%(end)s` placeholders.
+- **Returns**: A `BaseInlineFormSet` subclass.
 
-class ProjectDatesInline(ProjectDateInline):
-    formset = date_ordering_formset(
-        ProjectDate.START_TYPE,
-        ProjectDate.END_TYPE,
-        ProjectDate.END_BEFORE_START_MESSAGE,
-    )
+```{literalinclude} ../example/reference/record_editing_pages.py
+:language: python
+:caption: reference/record_editing_pages.py
+:start-at: def project_dates_inline(
 ```
 
 The comparison behind every date rule is `a.relation_to(b) is Relation.BEFORE`. `relation_to` compares the periods two `PartialDate` values cover, so `2020` and `2020-03-14` overlap and neither is before the other. Compare with it and never with `<`, which gives only their sort order.
 
-## `DeleteRecord`
+## {py:class}`~fairdm.core.editing.DeleteRecord`
 
-Removes the record and everything recorded beneath it, with `require_confirmation = True`, `show_related_objects = True` and the template `editing/delete_record.html`. Nothing is deleted until the person types the record's name, or the portal ID of a measurement with no name.
+- **What it does**: Removes the record and everything recorded beneath it, with `require_confirmation = True`, `show_related_objects = True` and the template `editing/delete_record.html`.
+- **Accepts**: The record's name, or the portal ID of a measurement with no name, typed by the person. Nothing is deleted until they do.
 
 | Record | Shown before confirming |
 |---|---|

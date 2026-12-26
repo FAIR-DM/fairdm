@@ -1,332 +1,390 @@
 # Template tags
 
-FairDM ships three tag libraries: `fairdm` for markdown, units, the registry, fields and permissions, `plugin_tags` for plugin addresses and the viewer's level on a record, and `contributor_tags` for contributions, roles and names.
+A template reaches FairDM's markdown, units, registry, fields, permissions and contributor names through three tag libraries.
 
-A template loads a library before it uses its tags:
+The `fairdm` library holds the general tags, `plugin_tags` the plugin addresses and the viewer's level on a record, and `contributor_tags` the contributions, roles and names. A template loads a library before it uses its tags:
 
-```django
-{% load fairdm plugin_tags contributor_tags %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: load #}"
+:end-before: "{# example: is-active #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-A tag is written `{% name … %}` and puts its value into the page. Add `as variable` to keep the value instead, as for any Django simple tag. A filter is written `{{ value|name }}` or `{{ value|name:"argument" }}`. Each entry names its form, what it takes, what it returns and what it raises.
+A tag is written `{% name … %}` and puts its value into the page. Add `as variable` to keep the value instead, as for any Django simple tag. A filter is written `{{ value|name }}` or `{{ value|name:"argument" }}`. Each entry gives its form in the signature and then what it accepts, returns and raises.
 
 ## The `fairdm` library
 
 Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
-### `is_active`
+### {py:func}`~fairdm.templatetags.fairdm.is_active`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.is_active`.
-
-- **Takes**: `url`, a path prefix. It reads `request` from the context.
+- **Signature**: `{% is_active url %}`, a simple tag.
+- **Accepts**: `url`, a path prefix. It reads `request` from the context.
 - **Returns**: `"active"` when the request's path starts with `url`, and `""` otherwise.
 - **Raises**: `KeyError` when the context holds no `request`.
 
-```django
-<li class="{% is_active '/datasets/' %}">Datasets</li>
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: is-active #}"
+:end-before: "{# example: notation #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `notation`
+### {py:func}`~fairdm.templatetags.fairdm.notation_filter`
 
-Filter, {py:func}`~fairdm.templatetags.fairdm.notation_filter`.
+- **Signature**: `{{ concept|notation }}`, a filter.
+- **Accepts**: A vocabulary concept, such as the `type` of a description, or `None`.
+- **Returns**: The concept's `skos:notation`, or `""` when there is no concept or it has no notation.
 
-- **Takes**: a vocabulary concept, such as the `type` of a description, or `None`.
-- **Returns**: the concept's `skos:notation`, or `""` when there is no concept or it has no notation.
-
-```django
-{{ description.type|notation }}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: notation #}"
+:end-before: "{# example: unit #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `unit`
+### {py:func}`~fairdm.templatetags.fairdm.unit`
 
-Filter, {py:func}`~fairdm.templatetags.fairdm.unit`.
-
-- **Takes**: a unit string that the unit library understands, or a unit object.
-- **Returns**: the unit as plain text in its symbols, with powers as superscript digits. `"g/cm**3"` gives `g/cm³`.
+- **Signature**: `{{ value|unit }}`, a filter.
+- **Accepts**: A unit string that the unit library understands, or a unit object.
+- **Returns**: The unit as plain text in its symbols, with powers as superscript digits. `"g/cm**3"` gives `g/cm³`.
 - **Raises**: `UndefinedUnitError` for a name the unit library does not know, and `UnboundLocalError` for a value that is neither a string nor a unit.
 
-```django
-{{ "g/cm**3"|unit }}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: unit #}"
+:end-before: "{# example: get-registry-info #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `get_registry_info`
+### {py:func}`~fairdm.templatetags.fairdm.get_registry_info`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.get_registry_info`.
+- **Signature**: `{% get_registry_info model_or_queryset %}`, a simple tag.
+- **Accepts**: A model class, a model instance or a queryset.
+- **Returns**: The model's [registry](registry.md) configuration, or `None` when the model is not registered. Python code calls `registry.get_for_model()`, which raises for an unregistered model.
 
-- **Takes**: a model class, a model instance or a queryset.
-- **Returns**: the model's [registry](registry.md) configuration, or `None` when the model is not registered. Python code calls `registry.get_for_model()`, which raises for an unregistered model.
-
-```django
-{% get_registry_info object as info %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: get-registry-info #}"
+:end-before: "{# example: display-url #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `display_url`
+### {py:func}`~fairdm.templatetags.fairdm.display_url`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.display_url`.
+- **Signature**: `{% display_url url %}`, a simple tag.
+- **Accepts**: `url`, a string.
+- **Returns**: The address with `https://`, `http://` and every `www.` removed. `https://www.example.org/data` gives `example.org/data`.
 
-- **Takes**: `url`, a string.
-- **Returns**: the address with `https://`, `http://` and every `www.` removed. `https://www.example.org/data` gives `example.org/data`.
-
-```django
-{% display_url object.url %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: display-url #}"
+:end-before: "{# example: get-field #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `get_field`
+### {py:func}`~fairdm.templatetags.fairdm.get_field`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.get_field`.
+- **Signature**: `{% get_field obj fname %}`, a simple tag.
+- **Accepts**: `obj`, a model instance or class, and `fname`, a field name.
+- **Returns**: The model field, or `None` when the model has no field of that name.
 
-- **Takes**: `obj`, a model instance or class, and `fname`, a field name.
-- **Returns**: the model field, or `None` when the model has no field of that name.
-
-```django
-{% get_field object "core_number" as field %}{{ field.verbose_name }}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: get-field #}"
+:end-before: "{# example: get-field-and-value #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `get_field_and_value`
+### {py:func}`~fairdm.templatetags.fairdm.get_field_and_value`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.get_field_and_value`.
-
-- **Takes**: `obj`, a model instance, and `fname`, a field name.
-- **Returns**: a dictionary with `field`, the model field, and `value`, the instance's value for it.
+- **Signature**: `{% get_field_and_value obj fname %}`, a simple tag.
+- **Accepts**: `obj`, a model instance, and `fname`, a field name.
+- **Returns**: A dictionary with `field`, the model field, and `value`, the instance's value for it.
 - **Raises**: `FieldDoesNotExist` when the model has no field of that name.
 
-```django
-{% get_field_and_value object "core_number" as pair %}{{ pair.field.verbose_name }}: {{ pair.value }}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: get-field-and-value #}"
+:end-before: "{# example: get-fields #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `get_fields`
+### {py:func}`~fairdm.templatetags.fairdm.get_fields`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.get_fields`.
-
-- **Takes**: `obj`, a model instance, and `fields`, a list of field names from the context.
-- **Returns**: a list of `(field, value)` pairs in the order of `fields`.
+- **Signature**: `{% get_fields obj fields %}`, a simple tag.
+- **Accepts**: `obj`, a model instance, and `fields`, a list of field names from the context.
+- **Returns**: A list of `(field, value)` pairs in the order of `fields`.
 - **Raises**: `FieldDoesNotExist` for a name the model does not have.
 
-```django
-{% get_fields object field_names as pairs %}
-{% for field, value in pairs %}{{ field.verbose_name }}: {{ value }}{% endfor %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: get-fields #}"
+:end-before: "{# example: edit-url #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `edit_url`
+### {py:func}`~fairdm.templatetags.fairdm.edit_url`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.edit_url`.
+- **Signature**: `{% edit_url obj fields %}`, a simple tag. `fields` is optional.
+- **Accepts**: `obj`, a model instance with a `uuid`, and `fields`, an optional list of field names.
+- **Returns**: The address of the URL named `<model name>-update`, followed by `?fields=` and the names joined by commas when `fields` is given.
+- **Raises**: `NoReverseMatch` for every FairDM model, because FairDM defines no URL with a name of that form. [`plugin_url`](#plugin-tags-plugin-url) with an editing page's name reaches the pages FairDM does define, and [Record editing pages](record-editing-pages.md) lists them.
 
-- **Takes**: `obj`, a model instance with a `uuid`, and `fields`, an optional list of field names.
-- **Returns**: the address of the URL named `<model name>-update`, followed by `?fields=` and the names joined by commas when `fields` is given.
-- **Raises**: `NoReverseMatch` for every FairDM model, because FairDM defines no URL with a name of that form. [`plugin_url`](#plugin_url) with an editing page's name reaches the pages FairDM does define, and [Record editing pages](record-editing-pages.md) lists them.
-
-```django
-{% edit_url object %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: edit-url #}"
+:end-before: "{# example: avatar-url #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `avatar_url`
+### {py:func}`~fairdm.templatetags.fairdm.avatar_url`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.avatar_url`.
+- **Signature**: `{% avatar_url contributor %}`, a simple tag.
+- **Accepts**: `contributor`, a person or organization, or `None`.
+- **Returns**: The address of the contributor's uploaded image. For `None` or a contributor without an image it returns the markup of the default person icon, an `<svg>` element, not an address. Other keyword arguments are ignored.
 
-- **Takes**: `contributor`, a person or organization, or `None`.
-- **Returns**: the address of the contributor's uploaded image. For `None` or a contributor without an image it returns the markup of the default person icon, an `<svg>` element, not an address. Other keyword arguments are ignored.
-
-```django
-{% avatar_url person %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: avatar-url #}"
+:end-before: "{# example: thumbnail-url #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `thumbnail_url`
+### {py:func}`~fairdm.templatetags.fairdm.thumbnail_url`
 
-Filter, {py:func}`~fairdm.templatetags.fairdm.thumbnail_url`. It replaces easy-thumbnails' filter of the same name, so load `fairdm` after `thumbnail` in a template that loads both.
+- **Signature**: `{{ source|thumbnail_url:alias }}`, a filter.
+- **What it does**: It replaces easy-thumbnails' filter of the same name, so load `fairdm` after `thumbnail` in a template that loads both.
+- **Accepts**: An image field's file, and the name of a size in `THUMBNAIL_ALIASES`.
+- **Returns**: The thumbnail's address, or `""` when there is no image or it cannot be read. A thumbnail that cannot be made logs a warning that names the file.
+- **Raises**: The underlying error when [`THUMBNAIL_DEBUG`](../../portal-developers/reference/settings.md#thumbnail_debug) is on.
 
-- **Takes**: an image field's file, and the name of a size in `THUMBNAIL_ALIASES`.
-- **Returns**: the thumbnail's address, or `""` when there is no image or it cannot be read. A thumbnail that cannot be made logs a warning that names the file.
-- **Raises**: the underlying error when [`THUMBNAIL_DEBUG`](../../portal-developers/reference/settings.md#thumbnail_debug) is on.
-
-```django
-<img src="{{ project.image|thumbnail_url:'core_small' }}" alt="">
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: thumbnail-url #}"
+:end-before: "{# example: plugin-url-deprecated #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `plugin_url` (deprecated)
+### {py:func}`~fairdm.templatetags.fairdm.plugin_url` (deprecated)
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.plugin_url`. It repeats [`plugin_url`](#plugin_url) of `plugin_tags`, which replaces it. Load the tag from `plugin_tags`.
+- **Signature**: `{% plugin_url view_name %}`, a simple tag.
+- **What it does**: Repeats [`plugin_url`](#plugin-tags-plugin-url) of `plugin_tags`, which replaces it. Load the tag from `plugin_tags`.
 
-```django
-{% load plugin_tags %}
-{% plugin_url "loans" %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: plugin-url-deprecated #}"
+:end-before: "{# example: safe-markdown #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `safe_markdown`
+### {py:func}`~fairdm.templatetags.fairdm.safe_markdown`
 
-Filter, {py:func}`~fairdm.templatetags.fairdm.safe_markdown`.
+- **Signature**: `{{ content|safe_markdown }}`, a filter.
+- **Accepts**: Markdown text.
+- **Returns**: Sanitised HTML, marked safe so the template does not escape it again. The extensions are those in [`FAIRDM_MARKDOWN_EXTENSIONS`](../../portal-developers/reference/settings.md#fairdm_markdown_extensions). The editor's live preview calls the same function.
 
-- **Takes**: markdown text.
-- **Returns**: sanitised HTML, marked safe so the template does not escape it again. The extensions are those in [`FAIRDM_MARKDOWN_EXTENSIONS`](../../portal-developers/reference/settings.md#fairdm_markdown_extensions). The editor's live preview calls the same function.
-
-```django
-{{ project.description|safe_markdown }}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: safe-markdown #}"
+:end-before: "{# example: has-perms #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `has_perms`
+### {py:func}`~fairdm.templatetags.fairdm.has_perms`
 
-Filter, {py:func}`~fairdm.templatetags.fairdm.has_perms`.
-
-- **Takes**: a collection of permission names, and permission names separated by commas with no spaces.
+- **Signature**: `{{ permissions|has_perms:names }}`, a filter.
+- **Accepts**: A collection of permission names, and permission names separated by commas with no spaces.
 - **Returns**: `True` when the collection holds at least one of them.
 
-```django
-{% if perms_list|has_perms:"project.change_project,project.delete_project" %}…{% endif %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: has-perms #}"
+:end-before: "{# example: has-permission #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `has_permission`
+### {py:func}`~fairdm.templatetags.fairdm.has_permission`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.has_permission`.
+- **Signature**: `{% has_permission names %}`, a simple tag.
+- **Accepts**: Permission names separated by commas with no spaces.
+- **Returns**: `True` when `user_permissions` in the context holds one of them, or failing that when `user` holds one for the whole portal. It never asks about a particular record, and [`holds_level`](#holds-level-tag) does.
 
-- **Takes**: permission names separated by commas with no spaces.
-- **Returns**: `True` when `user_permissions` in the context holds one of them, or failing that when `user` holds one for the whole portal. It never asks about a particular record, and [`holds_level`](#holds_level) does.
-
-```django
-{% has_permission "dataset.change_dataset" as may_edit %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: has-permission #}"
+:end-before: "{# example: get-related-field #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `get_related_field`
+### {py:func}`~fairdm.templatetags.fairdm.get_related_field`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.get_related_field`.
-
-- **Takes**: `obj`, a model instance, and `field_name`, attribute names joined by double underscores.
-- **Returns**: a pair of the object that holds the last attribute and that attribute's name, not its value. It returns `(None, None)` when an object part-way along the path is `None`.
+- **Signature**: `{% get_related_field obj field_name %}`, a simple tag.
+- **Accepts**: `obj`, a model instance, and `field_name`, attribute names joined by double underscores.
+- **Returns**: A pair of the object that holds the last attribute and that attribute's name, not its value. It returns `(None, None)` when an object part-way along the path is `None`.
 - **Raises**: `AttributeError` when a name before the last does not exist.
 
-```django
-{% get_related_field sample "dataset__project__name" as found %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: get-related-field #}"
+:end-before: "{# example: permalink #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `permalink`
+### {py:func}`~fairdm.templatetags.fairdm.permalink`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.permalink`.
-
-- **Takes**: `record`, any record with a portal ID. It reads `request` from the context.
-- **Returns**: the record's absolute [permalink](permalinks.md) for the current request.
+- **Signature**: `{% permalink record %}`, a simple tag.
+- **Accepts**: `record`, any record with a portal ID. It reads `request` from the context.
+- **Returns**: The record's absolute [permalink](permalinks.md) for the current request.
 - **Raises**: `KeyError` when the context holds no `request`.
 
-```django
-{% permalink sample as link %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: permalink #}"
+:end-before: "{# example: on-own-profile #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `on_own_profile`
+### {py:func}`~fairdm.templatetags.fairdm.on_own_profile`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.on_own_profile`.
-
-- **Takes**: nothing. It reads `request` from the context.
+- **Signature**: `{% on_own_profile %}`, a simple tag.
+- **Accepts**: Nothing. It reads `request` from the context.
 - **Returns**: `True` on a page of the signed-in person's own profile, and `False` on another person's profile, on any other page and for a visitor.
 
-```django
-{% on_own_profile as on_profile %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: on-own-profile #}"
+:end-before: "{# example: on-menu-page #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `on_menu_page`
+### {py:func}`~fairdm.templatetags.fairdm.on_menu_page`
 
-Simple tag, {py:func}`~fairdm.templatetags.fairdm.on_menu_page`.
-
-- **Takes**: one or more `section` strings, each the URL namespaces and view names that one dock item holds.
+- **Signature**: `{% on_menu_page *sections %}`, a simple tag.
+- **Accepts**: One or more `section` strings, each the URL namespaces and view names that one dock item holds.
 - **Returns**: `True` when the page is in none of the sections and is not the signed-in person's own profile, and `False` otherwise. The mobile dock marks its Menu item current with it.
 
-```django
-{% on_menu_page "home" "project-list project-create project" as on_menu %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: on-menu-page #}"
+:end-before: "{# example: plugin-url #}"
+:caption: reference/templates/reference/tags.html
 ```
 
 ## The `plugin_tags` library
 
 Entries are in the order of {py:mod}`fairdm.contrib.plugins.templatetags.plugin_tags`.
 
-### `plugin_url`
+(plugin-tags-plugin-url)=
+### {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.plugin_url`
 
-Simple tag, {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.plugin_url`.
-
-- **Takes**: `view_name`, the URL name of a [plugin](plugins.md) page, then any positional or keyword arguments the address takes. The record is `non_polymorphic_object` in the context when it holds one, and `object` otherwise.
-- **Returns**: the address of that page for the record, or `""` when the context holds neither. The arguments the record's addressing needs, such as its `uuid`, are filled in from the record.
+- **Signature**: `{% plugin_url view_name *args **kwargs %}`, a simple tag.
+- **Accepts**: `view_name`, the URL name of a [plugin](plugins.md) page, then any positional or keyword arguments the address takes. The record is `non_polymorphic_object` in the context when it holds one, and `object` otherwise.
+- **Returns**: The address of that page for the record, or `""` when the context holds neither. The arguments the record's addressing needs, such as its `uuid`, are filled in from the record.
 - **Raises**: `NoReverseMatch` when the record's type has no page of that name.
 
-```django
-{% plugin_url "loans" %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: plugin-url #}"
+:end-before: "{# example: holds-level #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `holds_level`
+(holds-level-tag)=
+### {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.holds_level`
 
-Simple tag, {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.holds_level`.
-
-- **Takes**: `level`, one of `"view"`, `"edit"` or `"manage"`, and `record`, a project, dataset, sample or measurement.
+- **Signature**: `{% holds_level level record %}`, a simple tag.
+- **Accepts**: `level`, one of `"view"`, `"edit"` or `"manage"`, and `record`, a project, dataset, sample or measurement.
 - **Returns**: `True` when the viewer holds that level or a higher one, through a contribution on the record, on a record above it or through a portal role. `False` for a visitor, for a record that is none of the four and when the context holds no `request`.
 - **Raises**: `ValueError` for any other level.
 
 The levels are defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
 
-```django
-{% holds_level "edit" object as can_edit %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: holds-level #}"
+:end-before: "{# example: by-role #}"
+:caption: reference/templates/reference/tags.html
 ```
 
 ## The `contributor_tags` library
 
 Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.contributor_tags`. A role's address is its concept's URI in the contributor roles vocabulary, such as `https://w3id.org/fairdm/vocabularies/contributor-roles/creator`.
 
-### `by_role`
+### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.by_role`
 
-Filter, {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.by_role`.
+- **Signature**: `{{ contributions|by_role:roles }}`, a filter.
+- **Accepts**: A queryset of contributions, and role addresses separated by commas or a list of addresses.
+- **Returns**: The contributions that hold at least one of the roles. With no argument, the queryset unchanged.
 
-- **Takes**: a queryset of contributions, and role addresses separated by commas or a list of addresses.
-- **Returns**: the contributions that hold at least one of the roles. With no argument, the queryset unchanged.
-
-```django
-{{ dataset.contributors.all|by_role:"https://w3id.org/fairdm/vocabularies/contributor-roles/creator" }}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: by-role #}"
+:end-before: "{# example: has-role #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `has_role`
+### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.has_role`
 
-Filter, {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.has_role`.
-
-- **Takes**: one contribution, and role addresses separated by commas or a list of addresses.
+- **Signature**: `{{ contribution|has_role:roles }}`, a filter.
+- **Accepts**: One contribution, and role addresses separated by commas or a list of addresses.
 - **Returns**: `True` when the contribution holds one of the roles. With no argument it returns the contribution itself, which a template reads as true.
 
-```django
-{% if contribution|has_role:"https://w3id.org/fairdm/vocabularies/contributor-roles/contact-person" %}…{% endif %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: has-role #}"
+:end-before: "{# example: as-contributor #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `as_contributor`
+### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.as_contributor`
 
-Filter, {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.as_contributor`.
+- **Signature**: `{{ value|as_contributor }}`, a filter.
+- **Accepts**: A contribution, a contributor or `None`.
+- **Returns**: The person or organization behind a contribution, or the contributor itself turned into its person or organization. `None` for `None`.
 
-- **Takes**: a contribution, a contributor or `None`.
-- **Returns**: the person or organization behind a contribution, or the contributor itself turned into its person or organization. `None` for `None`.
-
-```django
-{% with person=contribution|as_contributor %}{{ person.name }}{% endwith %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: as-contributor #}"
+:end-before: "{# example: as-contributors #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `as_contributors`
+### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.as_contributors`
 
-Filter, {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.as_contributors`.
+- **Signature**: `{{ values|as_contributors }}`, a filter.
+- **Accepts**: A list of contributions or contributors, or `None`.
+- **Returns**: A list of persons and organizations. `None` gives an empty list, and a `None` among the values is dropped.
 
-- **Takes**: a list of contributions or contributors, or `None`.
-- **Returns**: a list of persons and organizations. `None` gives an empty list, and a `None` among the values is dropped.
-
-```django
-{% for contributor in dataset.contributors.all|as_contributors %}…{% endfor %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: as-contributors #}"
+:end-before: "{# example: contributor-name #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `contributor_name`
+### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.contributor_name`
 
-Simple tag, {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.contributor_name`.
+- **Signature**: `{% contributor_name contributor name_format %}`, a simple tag. `name_format` is optional.
+- **Accepts**: `contributor`, a person or organization, and `name_format`, an optional format as the `format` attribute of [`c-contributor.name`](components.md#c-contributor-name) accepts.
+- **Returns**: The contributor's `name`, or with a format a person's name in that format. An organization ignores the format. `None` gives `""`.
 
-- **Takes**: `contributor`, a person or organization, and `name_format`, an optional format as the `format` attribute of [`c-contributor.name`](components.md#c-contributor-name) accepts.
-- **Returns**: the contributor's `name`, or with a format a person's name in that format. An organization ignores the format. `None` gives `""`.
-
-```django
-{% contributor_name person "family_given" %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: contributor-name #}"
+:end-before: "{# example: split-contributors #}"
+:caption: reference/templates/reference/tags.html
 ```
 
-### `split_contributors`
+### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.split_contributors`
 
-Simple tag, {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.split_contributors`.
+- **Signature**: `{% split_contributors values limit total %}`, a simple tag. `total` is optional.
+- **Accepts**: `values`, contributions or contributors, `limit`, how many to show, where `0` shows everyone, and `total`, the real count when `values` is already cut short.
+- **Returns**: A dictionary with `shown`, the contributors to name, `more`, how many are left out, and `total`. When only one would be left out, it is named too.
 
-- **Takes**: `values`, contributions or contributors, `limit`, how many to show, where `0` shows everyone, and `total`, the real count when `values` is already cut short.
-- **Returns**: a dictionary with `shown`, the contributors to name, `more`, how many are left out, and `total`. When only one would be left out, it is named too.
-
-```django
-{% split_contributors dataset.contributors.all 3 as split %}
-{% if split.more %}and {{ split.more }} more{% endif %}
+```{literalinclude} ../example/reference/templates/reference/tags.html
+:language: django
+:start-at: "{# example: split-contributors #}"
+:caption: reference/templates/reference/tags.html
 ```

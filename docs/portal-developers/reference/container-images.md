@@ -12,7 +12,7 @@ Both images are built from `docker/Dockerfile` in the FairDM repository. Neither
 | --- | --- | --- |
 | Dockerfile target | `runtime` | `development` |
 | Registry name | `ghcr.io/fair-dm/fairdm:<image version>` | `ghcr.io/fair-dm/fairdm:<image version>-dev` |
-| Built from | `python:3.13-slim` | The runtime image |
+| Built from | `python:3.15-slim` | The runtime image |
 | Added system packages | `gdal-bin`, `gnupg`, `libpq5`, `postgresql-client-17` | `build-essential`, `libpq-dev`, `git` |
 | `DJANGO_ENV` | `production` | `development` |
 | Used for | Running a portal | Installing a portal's dependencies, and running a portal on your own machine |
@@ -75,8 +75,8 @@ The `web` command starts the portal on the production baseline, so [the producti
 | [`REDIS_URL`](settings.md#redis_url) | Yes | The cache and the Celery broker |
 | [`NUM_PROXIES`](settings.md#num_proxies) | Yes | The number of proxies in front of the portal, `0` for none |
 | [`BACKUP_PUBLIC_KEY`](settings.md#backup_public_key) | Yes | The public key backups are encrypted to |
-| [`EMAIL_HOST`](settings.md#email_host) | Yes, unless `EMAIL_BACKEND` sends without one | The mail server. [`EMAIL_PORT`](settings.md#email_port) defaults to `587` and [`EMAIL_USE_TLS`](settings.md#email_use_tls) to `True`; set [`EMAIL_HOST_USER`](settings.md#email_host_user) and [`EMAIL_HOST_PASSWORD`](settings.md#email_host_password) as the server needs |
-| [`DJANGO_DEFAULT_FROM_EMAIL`](settings.md#django_default_from_email) | No | The sender address of the portal's email; `noreply@` the site domain when unset |
+| [`EMAIL_HOST`](settings.md#email_host) | Yes, unless `EMAIL_BACKEND` sends without one | The mail server. [`EMAIL_PORT`](settings.md#email_port) defaults to `587` and [`EMAIL_USE_TLS`](settings.md#email_use_tls) to `True`. Set [`EMAIL_HOST_USER`](settings.md#email_host_user) and [`EMAIL_HOST_PASSWORD`](settings.md#email_host_password) as the server needs |
+| [`DJANGO_DEFAULT_FROM_EMAIL`](settings.md#django_default_from_email) | No | The sender address of the portal's email, `noreply@` the site domain when unset |
 | [`S3_BUCKET_NAME`](settings.md#s3_bucket_name) | Yes | The bucket that holds uploaded files and backups |
 | [`S3_ACCESS_KEY_ID`](settings.md#s3_access_key_id), [`S3_SECRET_ACCESS_KEY`](settings.md#s3_secret_access_key) | Yes, unless the server supplies credentials another way | The key the portal reads and writes the bucket with |
 | [`S3_ENDPOINT_URL`](settings.md#s3_endpoint_url) | For a provider other than AWS | The address of the provider's S3 service |
@@ -152,10 +152,11 @@ docker build --build-arg FAIRDM_IMAGE_VERSION=1.1.0 -t sediment-portal .  # anot
 
 FairDM records the image and the database it is tested on in its `pyproject.toml`:
 
-```toml
-[tool.fairdm.platform]
-image = "1.1.0"
-postgis = "17-3.5"
+```{literalinclude} ../../../pyproject.toml
+:language: toml
+:caption: pyproject.toml
+:start-at: "[tool.fairdm.platform]"
+:end-at: "postgis = "
 ```
 
 | Key | Type | What it holds |

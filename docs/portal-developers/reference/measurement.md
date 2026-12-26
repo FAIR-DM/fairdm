@@ -6,11 +6,7 @@
 
 ## Base model
 
-```python
-from fairdm.core.measurement.models import Measurement
-```
-
-Every attribute and method is also in the {py:class}`generated API reference <fairdm.core.measurement.models.Measurement>`. The examples on this page use the `GrainSizeMeasurement` type from the [measurement types guide](../guides/measurement-types.md).
+The base is {py:class}`~fairdm.core.measurement.models.Measurement`, in the module `fairdm.core.measurement.models`. The examples on this page use the `GrainSizeMeasurement` type from the [measurement types guide](../guides/measurement-types.md).
 
 :::{admonition} The base model can't be saved
 :class: warning
@@ -22,30 +18,23 @@ Validating a bare `Measurement` raises a `ValidationError`, and `MeasurementForm
 
 A measurement has the fields of [every record](../../framework/guides/records.md#what-every-record-has) and these.
 
-| Field | Type | Default | What it does | Accepts |
-|---|---|---|---|---|
-| `uuid` | `ShortUUIDField` | Generated, prefix `m` | The identifier used in addresses and the API. | Not editable. Unique. |
-| `dataset` | `ForeignKey` to `dataset.Dataset` | None | The dataset the measurement belongs to. It may differ from the sample's dataset. Related name `measurements`. Deleting the dataset deletes the measurement. | A dataset. Required. |
-| `sample` | `ForeignKey` to `sample.Sample` | None | The sample the measurement was made on. Deleting a sample that still has measurements is refused, unless they are deleted in the same operation. | A sample of any type. Required. |
-| `local_id` | `CharField`, 255 characters, indexed | `None` | The creator's own identifier for the measurement within its dataset. | Text. Optional. |
-| `location` | `PointField`, SRID 4326 | `None` | Where the measurement was made, when that differs from where its sample was taken. | A point. Optional. |
-| `location_elevation` | `FloatField` | `None` | Metres above mean sea level. Negative below it. | A number. Needs a location. |
-| `location_uncertainty` | `FloatField` | `None` | The distance in metres from the location within which the true place lies. | A number of zero or more. Needs a location. |
-| `contributors` | `GenericRelation` to `contributors.Contribution` | | The measurement's credits. | |
+| Field | Type | Default | What it holds |
+|---|---|---|---|
+| `uuid` | `ShortUUIDField` | Generated, prefix `m` | The identifier used in addresses and the API. Not editable, and unique. |
+| `dataset` | `ForeignKey` to `dataset.Dataset` | None | The dataset the measurement belongs to. It may differ from the sample's dataset. Related name `measurements`. Deleting the dataset deletes the measurement. Required. |
+| `sample` | `ForeignKey` to `sample.Sample` | None | The sample the measurement was made on, of any type. Deleting a sample that still has measurements is refused, unless they are deleted in the same operation. Required. |
+| `local_id` | `CharField`, 255 characters, indexed | `None` | The creator's own identifier for the measurement within its dataset, as text. Optional. |
+| `location` | `PointField`, SRID 4326 | `None` | Where the measurement was made, when that differs from where its sample was taken. Optional. |
+| `location_elevation` | `FloatField` | `None` | Metres above mean sea level. Negative below it. Needs a location. |
+| `location_uncertainty` | `FloatField` | `None` | The distance in metres from the location within which the true place lies, zero or more. Needs a location. |
+| `contributors` | `GenericRelation` to `contributors.Contribution` | | The measurement's credits. |
 
 A measurement with no location of its own takes its sample's, for a viewer who may open the sample, as [ADR 0033](../../adr/0033-a-measurement-borrows-its-samples-location-only-for-a-viewer-who-may-open-the-sample.md) records. `location`, `location_elevation` and `location_uncertainty` are the three location fields that [Location fields](../../framework/reference/location.md) documents.
 
-```python
-from sediments.models import GrainSizeMeasurement
-
-measurement = GrainSizeMeasurement.objects.create(
-    name="Run 1",
-    sample=sample,
-    dataset=sample.dataset,
-    method="laser diffraction",
-    value=48.25,
-)
-sample.measurements.all()  # every measurement made on the sample, each as its own type
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Fields"
+:end-before: "# Class attributes"
 ```
 
 ### The value fields
@@ -71,12 +60,14 @@ sample.measurements.all()  # every measurement made on the sample, each as its o
 
 A field on a measurement type that has one of these names clashes with an inherited field or a reverse accessor.
 
-- Fields: `id`, `polymorphic_ctype`, `added`, `modified`, `image`, `name`, `keywords`, `tags`, `options`, `dataset`, `uuid`, `sample`, `local_id`, `location`, `location_elevation`, `location_uncertainty`, `contributors`.
+- Fields: `id`, `polymorphic_ctype`, `added`, `modified`, `image`, `name`, `keywords`, `tags`, `tagged_items`, `options`, `dataset`, `uuid`, `sample`, `local_id`, `location`, `location_elevation`, `location_uncertainty`, `contributors`.
 - Reverse accessors: `descriptions`, `dates`, `identifiers`.
 
 As with samples, Django refuses a type that reuses one of them when the portal starts, with a `FieldError` that names the field.
 
 ## Class attributes
+
+Each measurement type inherits these from `Measurement`.
 
 | Name | Value |
 |---|---|
@@ -85,10 +76,10 @@ As with samples, Django refuses a type that reuses one of them when the portal s
 | `DESCRIPTION_TYPES` | The address of the measurement collection of the description types. |
 | `type_of` | `Measurement`. A class property that polymorphic queries use. |
 
-```python
-from sediments.models import GrainSizeMeasurement
-
-GrainSizeMeasurement.DATE_TYPES  # "https://w3id.org/fairdm/vocabularies/date-types/measurement"
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Class attributes"
+:end-before: "# Descriptions, dates and identifiers"
 ```
 
 ## Descriptions, dates and identifiers
@@ -98,38 +89,80 @@ GrainSizeMeasurement.DATE_TYPES  # "https://w3id.org/fairdm/vocabularies/date-ty
 | Rows | Types | `value` |
 |---|---|---|
 | `MeasurementDescription` | `measurement-conditions`, `measurement-setup`, `measurement-tear-down`, `other` | Text of at most 20,000 characters. |
-| `MeasurementDate` | `setup`, `tear-down` | A [partial date](model-fields.md#partialdatefield). |
+| `MeasurementDate` | `setup`, `tear-down` | A {ref}`partial date <model-fields-partial-date-field>`. |
 | `MeasurementIdentifier` | `doi` | Text of at most 255 characters, unique across every kind of record. |
 
 The roles a person or organization can hold on a measurement, by identifier, are `measurement-preparation`, `measurement-collection` and `support`.
 
-```python
-from fairdm.core.measurement.models import MeasurementDate
-from fairdm.core.vocabularies import DATE_TYPES
-
-MeasurementDate.objects.create(related=measurement, type_id=f"{DATE_TYPES}/setup", value="2025-06")
-measurement.dates.get().value  # a partial date, June 2025
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Descriptions, dates and identifiers"
+:end-before: "# Measurement.get_value()"
 ```
 
 ## Methods
 
-| Name | Returns |
-|---|---|
-| `get_value()` | The `value`, paired with the `uncertainty` when the value supports it and the uncertainty can be applied. The measurement's `name` when the type declares no `value`. |
-| `print_value()` | The result of `get_value()` as text. |
-| `__str__()` | The value as text when there is one, otherwise the `name`, otherwise the `uuid`. |
-| `effective_location_for(user=None)` | An `EffectiveLocation` for the viewer, or `None`. |
-| `get_absolute_url()` | The address of the measurement's overview page. |
+Every measurement type inherits these methods. The examples call them on a grain size measurement of 48.25 μm with an uncertainty of 0.50 μm.
+
+### {py:meth}`~fairdm.core.measurement.models.Measurement.get_value`
+
+- **Signature**: `get_value()`
+- **Returns**: The `value`, paired with the `uncertainty` when the value supports it and the uncertainty can be applied. The measurement's `name` when the type declares no `value`.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Measurement.get_value()"
+:end-before: "# Measurement.print_value()"
+```
+
+### {py:meth}`~fairdm.core.measurement.models.Measurement.print_value`
+
+- **Signature**: `print_value()`
+- **Returns**: The result of `get_value()` as text.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Measurement.print_value()"
+:end-before: "# Measurement.__str__()"
+```
+
+### `__str__()`
+
+- **Signature**: `__str__()`
+- **Returns**: The value as text when there is one, otherwise the `name`, otherwise the `uuid`.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Measurement.__str__()"
+:end-before: "# Measurement.effective_location_for()"
+```
+
+### {py:meth}`~fairdm.core.measurement.models.Measurement.effective_location_for`
+
+- **Signature**: `effective_location_for(user=None)`
+- **Default**: `user` is `None`, a visitor who is not signed in.
+- **Returns**: An `EffectiveLocation` for the viewer, as described below,, or `None`.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Measurement.effective_location_for()"
+:end-before: "# Measurement.get_absolute_url()"
+```
+
+### {py:meth}`~fairdm.core.measurement.models.Measurement.get_absolute_url`
+
+- **Signature**: `get_absolute_url()`
+- **Returns**: The address of the measurement's overview page.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# Measurement.get_absolute_url()"
+:end-before: "# MeasurementQuerySet.with_related()"
+```
 
 `clean()` refuses to move a measurement to a dataset when that would leave nobody able to manage it.
 
-```python
-measurement.print_value()  # "48.25 ± 0.50 μm"
-located = measurement.effective_location_for(request.user)
-located.source if located else None  # "sample" when it has no location of its own
-```
-
-### EffectiveLocation
+### {py:class}`~fairdm.core.measurement.models.EffectiveLocation`
 
 `EffectiveLocation` is a named tuple that `effective_location_for()` returns.
 
@@ -142,32 +175,160 @@ located.source if located else None  # "sample" when it has no location of its o
 
 ## Queryset
 
-`Measurement.objects` serves `MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as [the registry guide shows](../../framework/guides/the-registry.md#queries-on-a-type).
+`Measurement.objects` serves {py:class}`~fairdm.core.measurement.managers.MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as [the registry guide shows](../../framework/guides/the-registry.md#queries-on-a-type).
 
-| Method | Returns |
-|---|---|
-| `with_related()` | The measurements with sample, dataset, credits and their roles loaded. |
-| `with_metadata()` | The measurements with descriptions, dates and identifiers loaded. |
-| `with_effective_location(user=None)` | The measurements with `effective_location` added: their own location, otherwise their sample's when the viewer may open the sample. |
-| `inside(area, user=None)` | The measurements whose effective location lies in a polygon or a `(west, south, east, north)` box. |
-| `within_distance(point, distance, user=None)` | The measurements whose effective location is within a distance of a point. |
-| `nearest(point, user=None)` | The measurements ordered by distance of their effective location, each carrying `distance`. |
-| `published()` | The measurements whose own dataset is published. |
-| `outside_private_projects()` | The measurements whose own dataset has no project or a public one. |
-| `visible_to(user)` | The measurements the user may see. |
-| `with_level(user, level)` | The measurements on which the user holds at least a level. |
-| `accessible_to(user, level)` | The measurements the user may act on at a level. |
-| `instance_of(*types)` and `not_instance_of(*types)` | Measurements that are, or are not, of the given types. These come from [django-polymorphic](https://django-polymorphic.readthedocs.io/). |
+### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.with_related`
 
-```python
-from django.contrib.gis.geos import Point
+- **Signature**: `with_related()`
+- **Returns**: The measurements with sample, dataset, credits and their roles loaded.
 
-site = Point(8.4037, 49.0069, srid=4326)
-GrainSizeMeasurement.objects.within_distance(site, 5_000, user=request.user)
-GrainSizeMeasurement.objects.with_related().published()
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.with_related()"
+:end-before: "# MeasurementQuerySet.with_metadata()"
+```
+
+### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata`
+
+- **Signature**: `with_metadata()`
+- **Returns**: The measurements with descriptions, dates and identifiers loaded.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.with_metadata()"
+:end-before: "# MeasurementQuerySet.with_effective_location()"
+```
+
+### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.with_effective_location`
+
+- **Signature**: `with_effective_location(user=None)`
+- **Default**: `user` is `None`, a visitor who is not signed in.
+- **Returns**: The measurements with `effective_location` added: their own location, otherwise their sample's when the viewer may open the sample.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.with_effective_location()"
+:end-before: "# MeasurementQuerySet.inside()"
+```
+
+### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.inside`
+
+- **Signature**: `inside(area, user=None)`
+- **Default**: `user` is `None`.
+- **Accepts**: A polygon, or a `(west, south, east, north)` box in degrees.
+- **Returns**: The measurements whose effective location lies in the area.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.inside()"
+:end-before: "# MeasurementQuerySet.within_distance()"
+```
+
+### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.within_distance`
+
+- **Signature**: `within_distance(point, distance, user=None)`
+- **Default**: `user` is `None`.
+- **Returns**: The measurements whose effective location is within a distance of a point.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.within_distance()"
+:end-before: "# MeasurementQuerySet.nearest()"
+```
+
+### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.nearest`
+
+- **Signature**: `nearest(point, user=None)`
+- **Default**: `user` is `None`.
+- **Returns**: The measurements ordered by distance of their effective location, each carrying `distance`.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.nearest()"
+:end-before: "# MeasurementQuerySet.published()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.published`
+
+- **Signature**: `published()`
+- **Returns**: The measurements whose own dataset is published.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.published()"
+:end-before: "# MeasurementQuerySet.outside_private_projects()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.outside_private_projects`
+
+- **Signature**: `outside_private_projects()`
+- **Returns**: The measurements whose own dataset has no project or a public one.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.outside_private_projects()"
+:end-before: "# MeasurementQuerySet.visible_to()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.visible_to`
+
+- **Signature**: `visible_to(user)`
+- **Returns**: The measurements the user may see.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.visible_to()"
+:end-before: "# MeasurementQuerySet.with_level()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordLevelMixin.with_level`
+
+- **Signature**: `with_level(user, level)`
+- **Accepts**: A user, and a `ContributionLevel`.
+- **Returns**: The measurements on which the user holds at least the level.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.with_level()"
+:end-before: "# MeasurementQuerySet.accessible_to()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordLevelMixin.accessible_to`
+
+- **Signature**: `accessible_to(user, level)`
+- **Accepts**: A user, and a `ContributionLevel`.
+- **Returns**: The measurements the user may act on at the level.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.accessible_to()"
+:end-before: "# MeasurementQuerySet.instance_of()"
 ```
 
 A measurement follows its own dataset for access, not its sample's. The visibility and level methods that apply this are in [Contribution levels and record access](../../framework/reference/contribution-levels-and-record-access.md).
+
+### `instance_of()`
+
+- **Signature**: `instance_of(*args)`
+- **Accepts**: One or more types.
+- **Returns**: The measurements that are of the given types. It comes from [django-polymorphic](https://django-polymorphic.readthedocs.io/).
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.instance_of()"
+:end-before: "# MeasurementQuerySet.not_instance_of()"
+```
+
+### `not_instance_of()`
+
+- **Signature**: `not_instance_of(*args)`
+- **Accepts**: One or more types.
+- **Returns**: The measurements that are not of the given types. It comes from [django-polymorphic](https://django-polymorphic.readthedocs.io/).
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.not_instance_of()"
+```
 
 ## Meta
 

@@ -4,7 +4,7 @@ A production portal keeps its uploaded files and its backups in an S3 bucket, an
 
 This guide moves a portal that kept them on volumes, as portals did until production storage moved to S3. It builds on the [deployment guide](../guides/deployment.md#files-and-backups), where the portal keeps its files and backups in the bucket. Here the sediment portal's files are on a volume named `sediment-portal-media`, mounted at `/app/media`, and its backups on `sediment-portal-backups`, mounted at `/var/lib/fairdm/backups`. You need a private bucket, `sediment-portal`, and an access key that can list, read and write it.
 
-The database stores each upload as its path within the file storage, such as `projects/images/survey.jpg`, so only the files move and the database doesn't change.
+The database stores each upload as its path within the file storage, such as `projects/<the project's UUID>/survey.jpg`, so only the files move and the database doesn't change.
 
 ## Copy the files
 
@@ -36,11 +36,9 @@ The database stores each upload as its path within the file storage, such as `pr
 
 1. Add the bucket to the stack's `.env`, with `S3_ENDPOINT_URL` for a provider other than AWS and `S3_REGION_NAME` if the provider asks for a region:
 
-   ```text
-   S3_BUCKET_NAME=sediment-portal
-   S3_ACCESS_KEY_ID=<access key>
-   S3_SECRET_ACCESS_KEY=<secret key>
-   S3_ENDPOINT_URL=<the provider's S3 address>
+   ```{literalinclude} ../example/how_to/s3.env
+   :language: text
+   :caption: .env
    ```
 
 2. Remove the two volumes from the `django`, `worker` and `beat` services, and any rule in the proxy that served `/media/`. Start the containers again with `docker compose up -d`.

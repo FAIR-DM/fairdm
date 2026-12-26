@@ -53,10 +53,9 @@ A configuration names its model as `config.model`, its URL-safe name as `get_slu
 
 In a template, `{% get_registry_info object as info %}` from the `fairdm` library returns the configuration of a model, an instance or a queryset. It returns nothing for a type that isn't registered, where `get_for_model` would raise, because a template that asks what the registry knows isn't asserting that it knows:
 
-```django
-{% load fairdm %}
-{% get_registry_info object as info %}
-{% if info %}{{ info.get_verbose_name_plural }}{% endif %}
+```{literalinclude} ../example/portal/templates/portal/registry_name.html
+:language: django
+:caption: portal/templates/portal/registry_name.html
 ```
 
 ## How the parts are built
@@ -110,7 +109,7 @@ Import and export read the registry too, to [build the columns of a type's file]
 
 ## Queries on a type
 
-A listing queries the type's default manager with the methods every sample or measurement queryset has: `published()`, `outside_private_projects()` and `with_related()`. A type that gets its own queryset methods has to keep them. Subclass `MeasurementQuerySet`, or `SampleQuerySet` for a sample type, not `QuerySet`:
+A listing queries the type's default manager with the methods every sample or measurement queryset has: `published()`, `outside_private_projects()` and `with_related()`. A type that gets its own queryset methods has to keep them. Subclass `MeasurementQuerySet`, or `SampleQuerySet` for a sample type, not `QuerySet`. The sediment cores portal keeps this one in `cores`, its second app beside `sediments`:
 
 ```{literalinclude} ../example/cores/grain_sizes.py
 :language: python

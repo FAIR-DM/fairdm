@@ -2,12 +2,11 @@
 
 {py:class}`~fairdm.contrib.contributors.models.Organization` is a contributor that stands for a group of people, such as a university, an institute or a funder. It can be credited like a person and can hold members, a parent and a place on a map.
 
-```python
-from fairdm.contrib.contributors.models import Organization
-
-uni = Organization.objects.get(name="University of Potsdam")
-uni.summary  # "Education · Potsdam, Germany"
-uni.owner()  # the person who manages it
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def university(
+:end-before: def by_type_and_parent(
 ```
 
 `Organization` extends [Contributor](contributor.md), so every member of that page applies and the sections below add to it. People belong to an organization through [Affiliation](affiliation.md), and a person asks to manage one through [OrganizationRequest](organization-request.md). The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches how organizations fit in.
@@ -39,62 +38,123 @@ uni.owner()  # the person who manages it
 
 `Meta` names the model "organization", sets `default_related_name` to `organizations` and adds a geography index on `location`. `is_organization` is `True`, `DEFAULT_IDENTIFIER` is the ROR type and `DEFAULT_IDENTIFIER_ICON` is `"ROR"`.
 
-```python
-from fairdm.contrib.contributors.choices import OrganizationType
-from fairdm.contrib.contributors.models import Organization
-
-Organization.objects.filter(type=OrganizationType.EDUCATION)
-Organization.objects.get(name="Faculty of Science").parent  # <Organization: University of Potsdam>
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def by_type_and_parent(
+:end-before: def place(
 ```
 
 ## Place
 
-| Member | Returns | What it does |
-|---|---|---|
-| `lat` | Property, `float` or `None` | The latitude of `location` |
-| `lon` | Property, `float` or `None` | The longitude of `location` |
-| `get_location_display()` | `str` or `None` | The city and the country name joined by a comma, or `None` when both are empty |
-| `summary` | Property, `str` | The type label and the place joined by ` · `, an empty string when neither is known |
-| `as_geojson()` | `str` or `None` | A GeoJSON feature at `location` with `name`, `description`, `icon` and `url` as properties, or `None` without a location |
-| `icon()` | `str` | `"organization"` |
+The members below read where an organisation is.
 
-```python
-from fairdm.contrib.contributors.models import Organization
+### `lat`
 
-uni = Organization.objects.get(name="University of Potsdam")
-uni.get_location_display()  # "Potsdam, Germany"
-uni.summary  # "Education · Potsdam, Germany"
+- **Signature**: `lat`, a property.
+- **What it does**: Gives the latitude of `location`.
+- **Returns**: A `float` or `None`.
+
+### `lon`
+
+- **Signature**: `lon`, a property.
+- **What it does**: Gives the longitude of `location`.
+- **Returns**: A `float` or `None`.
+
+### `get_location_display()`
+
+- **Signature**: `get_location_display()`
+- **What it does**: Joins the city and the country name with a comma.
+- **Returns**: A `str`, or `None` when both are empty.
+
+### `summary`
+
+- **Signature**: `summary`, a property.
+- **What it does**: Joins the type label and the place with ` · `.
+- **Returns**: A `str`, empty when neither is known.
+
+### `as_geojson()`
+
+- **Signature**: `as_geojson()`
+- **What it does**: Builds a GeoJSON feature at `location` with `name`, `description`, `icon` and `url` as properties.
+- **Returns**: A `str`, or `None` without a location.
+
+### `icon()`
+
+- **Signature**: `icon()`
+- **Returns**: `"organization"`.
+
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def place(
+:end-before: def hierarchy(
 ```
 
 ## Hierarchy
 
-| Member | Returns | What it does |
-|---|---|---|
-| `get_descendant_ids()` | `set` of `int` | The keys of every organization beneath this one at any depth. Empty for an organization that is not saved. A loop already stored ends when it comes back to one it has seen |
-| `get_hierarchy()` | `dict` | `parent` or `None`, `siblings` (the parent's sub-organizations by name, this one included, empty without a parent) and `children` (the direct sub-organizations by name) |
+Two methods walk the tree of parents and sub-organisations.
 
-```python
-from fairdm.contrib.contributors.models import Organization
+### `get_descendant_ids()`
 
-faculty = Organization.objects.get(name="Faculty of Science")
-faculty.get_hierarchy()["parent"]  # <Organization: University of Potsdam>
-faculty.parent.get_descendant_ids()  # {faculty.pk, ...}
+- **Signature**: `get_descendant_ids()`
+- **What it does**: Collects the keys of every organization beneath this one at any depth. It is empty for an organization that is not saved. A loop already stored ends when it comes back to one it has seen.
+- **Returns**: A `set` of `int`.
+
+### `get_hierarchy()`
+
+- **Signature**: `get_hierarchy()`
+- **What it does**: Gathers `parent` or `None`, `siblings` (the parent's sub-organizations by name, this one included, empty without a parent) and `children` (the direct sub-organizations by name).
+- **Returns**: A `dict`.
+
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def hierarchy(
+:end-before: def hand_over(
 ```
 
 ## Members and owner
 
 Every method reads affiliations. A member holds an affiliation of type member or above with no end date. The types are in [Affiliation](affiliation.md#membership-types).
 
-| Member | Takes | Returns | What it does |
-|---|---|---|---|
-| `get_memberships()` | | Queryset | Every affiliation, with `person` loaded |
-| `get_current_memberships()` | | `list` | The verified, current affiliations, the owner first, then administrators, then members, each group by name |
-| `has_member(user)` | `user` | `bool` | Whether the user holds a verified, current affiliation. Always `False` for a visitor |
-| `is_managed_by(user)` | `user` | `bool` | Whether the user holds a current affiliation of type admin or owner |
-| `owner()` | | `Person` or `None` | The person with the current owner affiliation |
-| `transfer_ownership(new_owner)` | `new_owner`, a `Person` | `None` | Makes an existing member the owner and demotes every current owner to admin, in one transaction. Only affiliation rows change |
+### `get_memberships()`
 
-`transfer_ownership()` raises a `ValidationError` and changes nothing in these cases.
+- **Signature**: `get_memberships()`
+- **What it does**: Lists every affiliation, with `person` loaded.
+- **Returns**: A queryset.
+
+### `get_current_memberships()`
+
+- **Signature**: `get_current_memberships()`
+- **What it does**: Lists the verified, current affiliations, the owner first, then administrators, then members, each group by name.
+- **Returns**: A `list`.
+
+### `has_member()`
+
+- **Signature**: `has_member(user)`
+- **What it does**: Answers whether the user holds a verified, current affiliation. It is always `False` for a visitor.
+- **Returns**: A `bool`.
+
+### `is_managed_by()`
+
+- **Signature**: `is_managed_by(user)`
+- **What it does**: Answers whether the user holds a current affiliation of type admin or owner.
+- **Returns**: A `bool`.
+
+### `owner()`
+
+- **Signature**: `owner()`
+- **What it does**: Finds the person with the current owner affiliation.
+- **Returns**: A `Person` or `None`.
+
+### `transfer_ownership()`
+
+- **Signature**: `transfer_ownership(new_owner)`
+- **What it does**: Makes an existing member the owner and demotes every current owner to admin, in one transaction. Only affiliation rows change.
+- **Accepts**: `new_owner`, a `Person`.
+- **Returns**: `None`.
+- **Raises**: A `ValidationError`, changing nothing, in the cases below.
 
 | Case | Message |
 |---|---|
@@ -104,14 +164,11 @@ Every method reads affiliations. A member holds an affiliation of type member or
 | The person has not claimed their account | *person* has not claimed their account. |
 | The account is deactivated | *person*'s account is deactivated. |
 
-```python
-from fairdm.contrib.contributors.models import Organization, Person
-
-gfz = Organization.objects.get(name="GFZ Helmholtz Centre")
-ada = Person.objects.get(name="Ada Lovelace")
-gfz.is_managed_by(ada)  # False
-gfz.transfer_ownership(ada)
-gfz.owner()  # <Person: Ada Lovelace>
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def hand_over(
+:end-before: def manage_permission(
 ```
 
 ## Management of an organization
@@ -124,61 +181,85 @@ gfz.owner()  # <Person: Ada Lovelace>
 
 A stored django-guardian grant of the permission is never read. Setting `end_date` on an affiliation, changing its type away from `OWNER` or deactivating the account removes the right at the next check. FairDM's default `AUTHENTICATION_BACKENDS` lists the backend.
 
-```python
-from fairdm.contrib.contributors.models import Organization, Person
-
-gfz = Organization.objects.get(name="GFZ Helmholtz Centre")
-owner = gfz.owner()
-owner.has_perm("contributors.manage_organization", gfz)  # True
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def manage_permission(
+:end-before: def email_domains(
 ```
 
-`is_editable_by(user)` is a different question: may the user open the profile editing page. It is true for an active user who keeps the record, an owner or an administrator with a current affiliation, and for an active community manager. A superuser, the holder of any other [portal role](portal-roles.md) and an ordinary member get no right from that alone.
+The profile editing page asks a different question.
+
+### `is_editable_by()`
+
+- **Signature**: `is_editable_by(user)`
+- **What it does**: Answers whether the user may open the profile editing page. It is true for an active user who keeps the record, an owner or an administrator with a current affiliation, and for an active community manager. A superuser, the holder of any other [portal role](portal-roles.md) and an ordinary member get no right from that alone.
+- **Returns**: A `bool`.
 
 ## Domains
 
-| Member | Takes | Returns | What it does |
-|---|---|---|---|
-| `domains()` | | `list` of `str` | The internet domains whose email addresses belong to the organization, in lower case, from ROR's stored record. With a ROR identifier and no stored record it asks ROR once and keeps the record. When ROR cannot be asked it returns an empty list and stores nothing. An organization with no ROR identifier takes its parent's domains, and one whose ROR record lists none has none |
-| `has_email_at(address, domains=None)` | `address`, and `domains` when the caller has read them | `bool` | Whether the whole host of the address is one of the domains or ends with a dot and one of them. Pass `domains` to read them once for a loop of addresses |
+Two members tell which email addresses belong to an organisation.
 
-```python
-from fairdm.contrib.contributors.models import Organization
+### `domains()`
 
-gfz = Organization.objects.get(name="GFZ Helmholtz Centre")
-gfz.has_email_at("ada@gfz.de", ["gfz.de"])  # True
-gfz.has_email_at("ada@mail.gfz.de", ["gfz.de"])  # True
-gfz.has_email_at("ada@evil-gfz.de", ["gfz.de"])  # False
-gfz.has_email_at("ada@gfz.de.evil.net", ["gfz.de"])  # False
+- **Signature**: `domains()`
+- **What it does**: Lists the internet domains whose email addresses belong to the organization, in lower case, from ROR's stored record. With a ROR identifier and no stored record it asks ROR once and keeps the record. When ROR cannot be asked it returns an empty list and stores nothing. An organization with no ROR identifier takes its parent's domains, and one whose ROR record lists none has none.
+- **Returns**: A `list` of `str`.
+
+### `has_email_at()`
+
+- **Signature**: `has_email_at(address, domains=None)`
+- **Default**: `domains` is `None`, and the method reads them.
+- **What it does**: Answers whether the whole host of the address is one of the domains or ends with a dot and one of them. Pass `domains` to read them once for a loop of addresses.
+- **Accepts**: `address`, and `domains` when the caller has read them.
+- **Returns**: A `bool`.
+
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def email_domains(
+:end-before: def public_projects(
 ```
 
 ## Credited records
 
 `Organization` widens three lists of `Contributor` with what it owns.
 
-| Member | What it returns beyond the contributor's own |
-|---|---|
-| `get_public_projects()` | The public projects the organization owns, none twice |
-| `get_public_datasets()` | The public datasets in projects it owns, outside private projects, none twice |
-| `get_associated_records(base_model)` | The records of every dataset in a project it owns. Its members' records are not included |
+### `get_public_projects()`
 
-```python
-from fairdm.contrib.contributors.models import Organization
+- **Signature**: `get_public_projects()`
+- **What it does**: Lists the public projects the organization is credited on, and the public projects it owns, none twice.
+- **Returns**: A queryset.
 
-gfz = Organization.objects.get(name="GFZ Helmholtz Centre")
-gfz.get_public_projects()  # credited and owned, public only
+### `get_public_datasets()`
+
+- **Signature**: `get_public_datasets()`
+- **What it does**: Lists the public datasets the organization is credited on, and those in projects it owns, outside private projects, none twice.
+- **Returns**: A queryset.
+
+### `get_associated_records()`
+
+- **Signature**: `get_associated_records(base_model)`
+- **What it does**: Lists what `Contributor` lists, and the records of every dataset in a project the organization owns. Its members' records are not included.
+- **Accepts**: `base_model`, `Sample` or `Measurement`.
+- **Returns**: A queryset.
+
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def public_projects(
+:end-before: def initials_and_ror(
 ```
 
 ## Validation and creation
 
-| Member | What it does |
-|---|---|
-| `clean()` | Refuses a parent that makes the organization part of itself or of one of its sub-organizations, a link `URLValidator` refuses and a ROR identifier that does not match `0xxxxxx00` after its `https://ror.org/` prefix |
-| `update_identifier()` | A hook that runs after creation. It creates the ROR identifier from `synced_data["id"]` when there is one |
-| `from_ror(ror)` | A class method that creates or updates an organization from a ROR record, such as `https://ror.org/04aj4c181`. A new identifier queues its own sync |
-| `get_initials()` | The first word of the name when it is upper case and at most five letters, else the first two capital letters. "GFZ Helmholtz Centre" gives "GFZ" and "University of Potsdam" gives "UP" |
-| `get_record_completeness()` | A flag for each of `ror`, `image`, `type`, `location` (city and country), `profile` and `links` |
+The members below check an organisation and build one from ROR.
 
-`clean()` raises these messages.
+### `clean()`
+
+- **Signature**: `clean()`
+- **What it does**: Refuses a parent that makes the organization part of itself or of one of its sub-organizations, a link `URLValidator` refuses and a ROR identifier that does not match `0xxxxxx00` after its `https://ror.org/` prefix.
+- **Raises**: A `ValidationError` with the messages below.
 
 | Field | Code | Message |
 |---|---|---|
@@ -186,32 +267,61 @@ gfz.get_public_projects()  # credited and owned, public only
 | `links` | | Invalid URL: *the link* |
 | `identifiers` | | Invalid ROR format: *the value*. Expected format: 0xxxxxx00 |
 
-```python
-from fairdm.contrib.contributors.models import Organization
+### `update_identifier()`
 
-gfz = Organization(name="GFZ Helmholtz Centre")
-gfz.get_initials()  # "GFZ"
-Organization.from_ror("https://ror.org/04aj4c181")  # fetches the record from ROR
+- **Signature**: `update_identifier()`
+- **What it does**: Runs as a hook after creation. It creates the ROR identifier from `synced_data["id"]` when there is one.
+
+### `from_ror()`
+
+- **Signature**: `from_ror(ror)`, a class method.
+- **What it does**: Creates or updates an organization from a ROR record. A new identifier queues its own sync.
+- **Accepts**: `ror`, a ROR address such as `https://ror.org/04aj4c181`.
+- **Returns**: An `Organization`.
+
+### `get_initials()`
+
+- **Signature**: `get_initials()`
+- **What it does**: Takes the first word of the name when it is upper case and at most five letters, else the first two capital letters. "GFZ Helmholtz Centre" gives "GFZ" and "University of Potsdam" gives "UP".
+- **Returns**: A `str`.
+
+### `get_record_completeness()`
+
+- **Signature**: `get_record_completeness()`
+- **What it does**: Flags which parts of the record are filled in: `ror`, `image`, `type`, `location` (city and country), `profile` and `links`.
+- **Returns**: A `dict` with a flag for each.
+
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def initials_and_ror(
+:end-before: def near_potsdam(
 ```
 
 ## Manager and queryset
 
-`Organization.objects` is a polymorphic manager built from `OrganizationQuerySet`. The queryset adds the location lookups of {py:class}`~fairdm.utils.location.managers.LocatedQuerySet`. Each returns a queryset, so it combines with any other filter.
+`Organization.objects` is a polymorphic manager built from `OrganizationQuerySet`. The queryset adds the location lookups of {py:class}`~fairdm.utils.location.managers.LocatedQuerySet`, each returning a queryset that combines with any other filter. The lookups are taught in the guide to [locations](../guides/locations.md) and listed in [Location fields](location.md).
 
-| Method | Takes | What it does |
-|---|---|---|
-| `inside(area)` | A GEOS polygon, or a `(west, south, east, north)` tuple in degrees | Organizations whose location lies in the area. One with no location is never inside |
-| `within_distance(point, distance)` | A GEOS point and a `D` measure or a number of metres | Organizations within the distance of the point, measured on the ground |
-| `nearest(point)` | A GEOS point | Organizations nearest first, each with `distance` as a `D` measure. One with no location comes last |
+### `inside()`
 
-```python
-from django.contrib.gis.geos import Point
+- **Signature**: `inside(area)`
+- **What it does**: Keeps organizations whose location lies in the area. One with no location is never inside.
+- **Accepts**: A GEOS polygon, or a `(west, south, east, north)` tuple in degrees.
 
-from fairdm.contrib.contributors.models import Organization
+### `within_distance()`
 
-Organization.objects.inside((13.0, 52.0, 14.0, 53.0))
-Organization.objects.within_distance(Point(13.0, 52.4, srid=4326), 10_000)
-Organization.objects.nearest(Point(13.0, 52.4, srid=4326))[0].distance.m
+- **Signature**: `within_distance(point, distance)`
+- **What it does**: Keeps organizations within the distance of the point, measured on the ground.
+- **Accepts**: A GEOS point and a `D` measure or a number of metres.
+
+### `nearest()`
+
+- **Signature**: `nearest(point)`
+- **What it does**: Orders organizations nearest first, each with `distance` as a `D` measure. One with no location comes last.
+- **Accepts**: A GEOS point.
+
+```{literalinclude} ../example/reference/organization.py
+:language: python
+:caption: reference/organization.py
+:start-at: def near_potsdam(
 ```
-
-The lookups are taught in the guide to [locations](../guides/locations.md) and listed in [Location fields](location.md).

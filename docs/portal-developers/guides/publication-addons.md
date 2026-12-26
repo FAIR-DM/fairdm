@@ -11,7 +11,8 @@ A dataset's DataCite metadata is served as JSON, as the `datacite` format, and a
 ```{literalinclude} ../example/sediments/publication.py
 :language: python
 :caption: sediments/publication.py
-:pyobject: served_metadata
+:start-at: def served_metadata
+:end-before: def gaps_before_submitting
 ```
 
 ## What is reported missing
@@ -52,7 +53,8 @@ The addon asks for what is missing by the schema's key:
 ```{literalinclude} ../example/sediments/publication.py
 :language: python
 :caption: sediments/publication.py
-:pyobject: gaps_before_submitting
+:start-at: def gaps_before_submitting
+:end-before: def record_doi
 ```
 
 For a dataset with no abstract and no geographic location it returns `["An abstract", "Where the cores were taken"]`, in the order the schema lists them. A key that no schema has raises a `ValueError` that names the schemas that are registered.
@@ -64,7 +66,7 @@ The DOI a repository returns is recorded on the dataset's identifiers page, as a
 ```{literalinclude} ../example/sediments/publication.py
 :language: python
 :caption: sediments/publication.py
-:pyobject: record_doi
+:start-at: def record_doi
 ```
 
 The function returns the DOI the way DataCite writes it, such as `10.1234/example`, without the `https://doi.org/` a person may have typed in front.

@@ -1,0 +1,4 @@
+{# example: get-registry-info #}
+{% load fairdm %}
+{% get_registry_info sample as info %}
+{% if info %}{{ info.get_verbose_name_plural }}{% endif %}

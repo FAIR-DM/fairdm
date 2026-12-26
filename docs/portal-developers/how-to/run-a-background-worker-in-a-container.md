@@ -15,10 +15,8 @@ A task is a function in a module named `tasks.py` in the app, decorated with Cel
 
 The Celery app finds a `tasks.py` in every installed app when it starts, so there is nothing to register. Call the task with `delay()` from a view, a signal or a management command, and the call returns at once while a worker runs it:
 
-```python
-from sediments.tasks import count_undated_samples
-
-count_undated_samples.delay()
+```{literalinclude} ../example/how_to/count_later.py
+:language: python
 ```
 
 Pass a task the identifiers of records rather than the records themselves, since its arguments travel through Redis as JSON.

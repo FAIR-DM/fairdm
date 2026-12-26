@@ -11,8 +11,8 @@ Every account below uses the password `password`. Sign in at `/account-center/lo
 | Command | Ships with | Accounts | For |
 |---|---|---|---|
 | `create_dev_accounts` | The `fairdm` package | Five at `example.com`, one for each portal role and one holding none | Seeing what each [portal role](../../framework/reference/portal-roles.md) can do |
-| `seed_overviews` | The demo application only | Three at `example.com`: `regular.user`, `staff.user` and `super.user` | Opening the overview pages as a visitor, as a team member and as an administrator |
-| `seed_contributors` | The demo application only | The same three, and the Data Curator account of `create_dev_accounts` | Opening a record's Contributors tab in every state it has, and stepping in on a record as a data curator |
+| `seed_overviews` | The demo application only | Four at `example.com`: `regular.user`, `regular.user2`, `staff.user` and `super.user` | Opening the overview pages as a team member, as a new team, as a staff member and as an administrator |
+| `seed_contributors` | The demo application only | `regular.user`, `staff.user` and `super.user`, and the Data Curator account of `create_dev_accounts` | Opening a record's Contributors tab in every state it has, and stepping in on a record as a data curator |
 | `seed_profiles` | The demo application only | Five more at `example.com` around the organization `regular.user` owns | Opening and saving an organization's editing page as each kind of person around it |
 
 `seed_record_search` also needs the development environment, but it creates records and no accounts. All four seed commands ship with the demo application only, as [Management commands](management-commands.md#demo-project-commands) shows.
@@ -41,7 +41,7 @@ Each account is active and claimed, and its email address is confirmed, so there
 
 `regular.user@example.com` is also the account the seed commands sign in through. Whichever command runs first creates it, and the others leave it as it is.
 
-The accounts are declared in `fairdm.management.commands.create_dev_accounts` as `DEV_ACCOUNTS`, with the password in `DEV_ACCOUNT_PASSWORD` and the addresses in `DEV_ACCOUNT_EMAILS`.
+The accounts are declared in `fairdm.management.commands.create_dev_accounts` as {py:data}`~fairdm.management.commands.create_dev_accounts.DEV_ACCOUNTS`, with the password in {py:data}`~fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_PASSWORD` and the addresses in {py:data}`~fairdm.management.commands.create_dev_accounts.DEV_ACCOUNT_EMAILS`.
 
 ## seed_overviews
 
@@ -51,7 +51,8 @@ docker compose exec -e DJANGO_ENV=development django python manage.py seed_overv
 
 | Email | Rights |
 |---|---|
-| `regular.user@example.com` | None. It is on the team of no seeded record, so it sees what any visitor sees once signed in |
+| `regular.user@example.com` | None beyond its team. Listed at the manage level on the showcase project |
+| `regular.user2@example.com` | None beyond its team. Listed at the manage level on an empty project and its one dataset, so a new team's first visit can be judged |
 | `staff.user@example.com` | A staff account. Listed at the manage level on the seeded projects and datasets that have a team |
 | `super.user@example.com` | A superuser |
 
@@ -81,7 +82,7 @@ The command runs `seed_overviews` first when the showcase project is missing. Ru
 docker compose exec -e DJANGO_ENV=development django python manage.py seed_contributors --keep-records
 ```
 
-The command loads a project, datasets, a sample and a measurement that reach every state a record's Contributors tab answers for. It signs them in through the three accounts of `seed_overviews`. It prints the address of each record's tab.
+The command loads a project, datasets, a sample and a measurement that reach every state a record's Contributors tab answers for. It signs them in through `regular.user`, `staff.user` and `super.user`. It prints the address of each record's tab.
 
 One dataset is private, belongs to no project, and has no manager who can sign in. The person managing it has no account. The command creates `data.curator@example.com` when it is missing, with the Data Curator role and the password `password`, and does not list it on the dataset. It creates only that account of the five in `create_dev_accounts`.
 
@@ -91,7 +92,7 @@ One dataset is private, belongs to no project, and has no manager who can sign i
 
 ## Environment rule
 
-Every command above runs only in an environment for which FairDM ships a non-production override. The set is `fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS`, which holds `development`. The environment is the value of the `DJANGO_ENV` setting, and it defaults to `production`. [`fairdm.setup()` resolves it](configuration.md#the-resolved-environment) before any layer applies.
+Every command above runs only in an environment for which FairDM ships a non-production override. The set is {py:data}`fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS`, which holds `development`. The environment is the value of the `DJANGO_ENV` setting, and it defaults to `production`. [`fairdm.setup()` resolves it](configuration.md#the-resolved-environment) before any layer applies.
 
 On any other environment, including a misspelled one and the empty string, the command raises a `CommandError` and creates nothing.
 
@@ -106,7 +107,7 @@ These accounts share a password that is published in this documentation. The ref
 `fairdm.E501` is a deployment check, tagged `deploy` and `production_critical`. It runs when the environment is not in `NON_PRODUCTION_ENVIRONMENTS`. It reports an error that names every address it finds among:
 
 - the five addresses of `create_dev_accounts`
-- the three addresses of `seed_overviews`
+- `regular.user`, `staff.user` and `super.user` of `seed_overviews`
 - the five addresses of `seed_profiles`
 
 It guards against a database copied down from production, a dump restored the wrong way round, and an environment variable changed under a database that already holds these accounts. A portal outside development that holds one of the addresses refuses to start:

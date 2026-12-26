@@ -128,20 +128,9 @@ A listing is one answer for everyone ([ADR 0013](../../adr/0013-a-listing-shows-
 
 django-guardian is still in use for the models the levels don't cover, an organization or a polymorphic model of your own. A permission declared on a polymorphic base is stored under the base's content type, so guardian's functions miss it when you give them a subclass. FairDM's helpers retarget the record to its base when the base declares the permission:
 
-```python
-from fairdm.contrib.contributors.models import Organization
-from fairdm.core.utils import (
-    assign_perm,
-    get_objects_for_user,
-    get_perms,
-    remove_perm,
-)
-
-assign_perm("change_contributor", archivist, repository)
-archivist.has_perm("contributors.change_contributor", repository)  # True
-get_perms(archivist, repository)  # ["change_contributor"]
-get_objects_for_user(archivist, "contributors.change_organization", Organization)
-remove_perm("change_contributor", archivist, repository)
+```{literalinclude} ../example/portal/guarded_permissions.py
+:language: python
+:caption: portal/guarded_permissions.py
 ```
 
 The helpers cover a model that names its base with `type_of`. `Contributor` does, and so does a model of your own that declares it. `get_perms` merges the rows stored against the subclass and against its base. `get_objects_for_user` works out the base permission from the subclass name and narrows your queryset by it.
