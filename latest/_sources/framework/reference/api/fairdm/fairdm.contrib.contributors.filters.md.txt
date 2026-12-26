@@ -112,6 +112,16 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ````
 
+````{py:attribute} o
+:canonical: fairdm.contrib.contributors.filters.PersonFilter.o
+:value: >
+   'record_sort(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.PersonFilter.o
+```
+
+````
+
 ````{py:attribute} city
 :canonical: fairdm.contrib.contributors.filters.PersonFilter.city
 :value: >
@@ -172,7 +182,7 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ``````
 
-``````{py:class} OrganizationFilter(data=None, queryset=None, *, request=None, prefix=None)
+``````{py:class} OrganizationFilter(*args, **kwargs)
 :canonical: fairdm.contrib.contributors.filters.OrganizationFilter
 
 Bases: {py:obj}`django_filters.FilterSet`
@@ -192,6 +202,16 @@ Bases: {py:obj}`django_filters.FilterSet`
    'SearchFilter(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationFilter.q
+```
+
+````
+
+````{py:attribute} o
+:canonical: fairdm.contrib.contributors.filters.OrganizationFilter.o
+:value: >
+   'record_sort(...)'
+
+```{autodoc2-docstring} fairdm.contrib.contributors.filters.OrganizationFilter.o
 ```
 
 ````

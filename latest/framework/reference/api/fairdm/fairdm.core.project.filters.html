@@ -450,10 +450,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectFilter" href="#fairdm.core.project.filters.ProjectFilter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="fairdm.core.filters.html#fairdm.core.filters.BaseListFilter" title="fairdm.core.filters.BaseListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.filters.BaseListFilter</span></code></a></p>
 <p>Filter for the project list, by status, owner, tag, contributor and keywords.</p>
-<p>The search matches the name, the uuid and the identifiers. The sort offers name and
-date created. One keyword filter is created for each vocabulary address the
-<code class="docutils literal notranslate"><span class="pre">FAIRDM_PROJECT[&quot;keywords&quot;]</span></code> setting lists, and a single one over every keyword when it
-lists none.</p>
+<p>The search matches the name, the uuid and the identifiers. The sort offers name,
+date added and most recently updated. One keyword filter is created for each
+vocabulary address the <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROJECT[&quot;keywords&quot;]</span></code> setting lists, and a single
+one over every keyword when it lists none.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.filters.ProjectFilter.q">
@@ -464,7 +464,7 @@ lists none.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.filters.ProjectFilter.o">
 <span class="sig-name descname"><span class="pre">o</span></span><a class="headerlink" aria-label="Link to this definition: o" href="#fairdm.core.project.filters.ProjectFilter.o" title="Link to this definition">¶</a></dt>
-<dd><p>‘SortFilter(…)’</p>
+<dd><p>‘record_sort(…)’</p>
 </dd></dl>
 
 <dl class="py attribute">

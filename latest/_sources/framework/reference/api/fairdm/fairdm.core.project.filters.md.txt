@@ -50,7 +50,7 @@ Bases: {py:obj}`fairdm.core.filters.BaseListFilter`
 ````{py:attribute} o
 :canonical: fairdm.core.project.filters.ProjectFilter.o
 :value: >
-   'SortFilter(...)'
+   'record_sort(...)'
 
 ```{autodoc2-docstring} fairdm.core.project.filters.ProjectFilter.o
 ```

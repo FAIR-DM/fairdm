@@ -94,6 +94,22 @@ q = SearchFilter(fields=["name", "method"])
 ```
 :::
 
+:::{admonition} Sorting a list of cards
+:class: note
+
+A table sorts by its column headers. A list of cards sorts by a filter named `o`. `record_sort()` builds it with the sorts every list of records offers: name and date added each way. Pass `updated=True` to add most recently updated first, and `extra` for a sort only your records have. Each option is a `(key, label, columns)` triple, and each sort ends with the primary key so records that tie keep one order:
+
+```python
+from django.utils.translation import gettext_lazy as _
+
+from fairdm.core.sorting import record_sort
+
+o = record_sort(
+    extra=[("-size", _("Size (largest first)"), ["-size", "pk"])],
+)
+```
+:::
+
 Outside the listing, pass the request as with a form, as in `GrainSizeMeasurementFilter(request.GET, queryset=queryset, request=request)`, so filters over records offer only what the viewer may see.
 
 ## The admin page
