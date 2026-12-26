@@ -762,7 +762,7 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDate.Meta`
 
 ``````
 
-`````{py:class} DatasetIdentifier(*args, **kwargs)
+``````{py:class} DatasetIdentifier(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.DatasetIdentifier
 
 Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier`
@@ -796,4 +796,24 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier`
 
 ````
 
+`````{py:class} Meta
+:canonical: fairdm.core.dataset.models.DatasetIdentifier.Meta
+
+Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier.Meta`
+
+```{autodoc2-docstring} fairdm.core.dataset.models.DatasetIdentifier.Meta
+```
+
+````{py:attribute} indexes
+:canonical: fairdm.core.dataset.models.DatasetIdentifier.Meta.indexes
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.dataset.models.DatasetIdentifier.Meta.indexes
+```
+
+````
+
 `````
+
+``````

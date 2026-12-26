@@ -47,6 +47,14 @@
   - ```{autodoc2-docstring} fairdm.api.filters.ContributorRecordsFilterSet
     :summary:
     ```
+* - {py:obj}`ProjectRecordsFilterSet <fairdm.api.filters.ProjectRecordsFilterSet>`
+  - ```{autodoc2-docstring} fairdm.api.filters.ProjectRecordsFilterSet
+    :summary:
+    ```
+* - {py:obj}`DatasetRecordsFilterSet <fairdm.api.filters.DatasetRecordsFilterSet>`
+  - ```{autodoc2-docstring} fairdm.api.filters.DatasetRecordsFilterSet
+    :summary:
+    ```
 * - {py:obj}`FairDMFilterBackend <fairdm.api.filters.FairDMFilterBackend>`
   - ```{autodoc2-docstring} fairdm.api.filters.FairDMFilterBackend
     :summary:
@@ -61,6 +69,10 @@
 
 * - {py:obj}`get_public_filter <fairdm.api.filters.get_public_filter>`
   - ```{autodoc2-docstring} fairdm.api.filters.get_public_filter
+    :summary:
+    ```
+* - {py:obj}`search_filter <fairdm.api.filters.search_filter>`
+  - ```{autodoc2-docstring} fairdm.api.filters.search_filter
     :summary:
     ```
 ````
@@ -100,6 +112,13 @@ Bases: {py:obj}`rest_framework.filters.BaseFilterBackend`
 ````
 
 `````
+
+````{py:function} search_filter(fields, searched)
+:canonical: fairdm.api.filters.search_filter
+
+```{autodoc2-docstring} fairdm.api.filters.search_filter
+```
+````
 
 `````{py:class} DatasetFilterSet(*args, **kwargs)
 :canonical: fairdm.api.filters.DatasetFilterSet
@@ -281,6 +300,16 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ````
 
+````{py:attribute} q
+:canonical: fairdm.api.filters.PersonFilterSet.q
+:value: >
+   'search_filter(...)'
+
+```{autodoc2-docstring} fairdm.api.filters.PersonFilterSet.q
+```
+
+````
+
 ````{py:attribute} identifier
 :canonical: fairdm.api.filters.PersonFilterSet.identifier
 :value: >
@@ -343,6 +372,16 @@ Bases: {py:obj}`django_filters.FilterSet`
 
 ```{autodoc2-docstring} fairdm.api.filters.OrganizationFilterSet.__init__
 ```
+
+````{py:attribute} q
+:canonical: fairdm.api.filters.OrganizationFilterSet.q
+:value: >
+   'search_filter(...)'
+
+```{autodoc2-docstring} fairdm.api.filters.OrganizationFilterSet.q
+```
+
+````
 
 ````{py:attribute} type
 :canonical: fairdm.api.filters.OrganizationFilterSet.type
@@ -461,6 +500,58 @@ Bases: {py:obj}`django_filters.FilterSet`
 :canonical: fairdm.api.filters.ContributorRecordsFilterSet.narrow_to_credited
 
 ```{autodoc2-docstring} fairdm.api.filters.ContributorRecordsFilterSet.narrow_to_credited
+```
+
+````
+
+`````
+
+`````{py:class} ProjectRecordsFilterSet(data=None, queryset=None, *, request=None, prefix=None)
+:canonical: fairdm.api.filters.ProjectRecordsFilterSet
+
+Bases: {py:obj}`fairdm.api.filters.ContributorRecordsFilterSet`
+
+```{autodoc2-docstring} fairdm.api.filters.ProjectRecordsFilterSet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.api.filters.ProjectRecordsFilterSet.__init__
+```
+
+````{py:attribute} q
+:canonical: fairdm.api.filters.ProjectRecordsFilterSet.q
+:value: >
+   'search_filter(...)'
+
+```{autodoc2-docstring} fairdm.api.filters.ProjectRecordsFilterSet.q
+```
+
+````
+
+`````
+
+`````{py:class} DatasetRecordsFilterSet(data=None, queryset=None, *, request=None, prefix=None)
+:canonical: fairdm.api.filters.DatasetRecordsFilterSet
+
+Bases: {py:obj}`fairdm.api.filters.ContributorRecordsFilterSet`
+
+```{autodoc2-docstring} fairdm.api.filters.DatasetRecordsFilterSet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.api.filters.DatasetRecordsFilterSet.__init__
+```
+
+````{py:attribute} q
+:canonical: fairdm.api.filters.DatasetRecordsFilterSet.q
+:value: >
+   'search_filter(...)'
+
+```{autodoc2-docstring} fairdm.api.filters.DatasetRecordsFilterSet.q
 ```
 
 ````

@@ -40,7 +40,7 @@ Bases: {py:obj}`fairdm.core.filters.BaseListFilter`
 ````{py:attribute} q
 :canonical: fairdm.core.project.filters.ProjectFilter.q
 :value: >
-   'SearchFilter(...)'
+   'RankedSearchFilter(...)'
 
 ```{autodoc2-docstring} fairdm.core.project.filters.ProjectFilter.q
 ```

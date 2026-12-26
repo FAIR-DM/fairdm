@@ -74,7 +74,7 @@ Bases: {py:obj}`fairdm.core.filters.DatasetRecordFilterSet`
 ````{py:attribute} q
 :canonical: fairdm.core.measurement.filters.MeasurementFilterMixin.q
 :value: >
-   'SearchFilter(...)'
+   'RankedSearchFilter(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.filters.MeasurementFilterMixin.q
 ```

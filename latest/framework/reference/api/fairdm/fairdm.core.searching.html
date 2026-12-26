@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.searching.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The fields each kind of record is searched by, wherever it is searched. A list’s search box, the pickers that choose a record, the site search and a registered type’s own search fields all read the..." />
-<meta name="description" content="The fields each kind of record is searched by, wherever it is searched. A list’s search box, the pickers that choose a record, the site search and a registered type’s own search fields all read the..." />
+<meta property="og:description" content="The fields each kind of record is searched by, and the one search that reads them. A list’s search box, the pickers that choose a record, the site search, the API’s lists and a registered type’s ow..." />
+<meta name="description" content="The fields each kind of record is searched by, and the one search that reads them. A list’s search box, the pickers that choose a record, the site search, the API’s lists and a registered type’s ow..." />
 
     <title>fairdm.core.searching &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -401,7 +401,11 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SEARCH_SIMILARITY"><code class="docutils literal notranslate"><span class="pre">SEARCH_SIMILARITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.JOINED_RANK"><code class="docutils literal notranslate"><span class="pre">JOINED_RANK</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.IDENTIFIER_FIELDS"><code class="docutils literal notranslate"><span class="pre">IDENTIFIER_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields"><code class="docutils literal notranslate"><span class="pre">SearchFields</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.project"><code class="docutils literal notranslate"><span class="pre">SearchFields.project</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.dataset"><code class="docutils literal notranslate"><span class="pre">SearchFields.dataset</span></code></a></li>
@@ -410,6 +414,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.person"><code class="docutils literal notranslate"><span class="pre">SearchFields.person</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.organization"><code class="docutils literal notranslate"><span class="pre">SearchFields.organization</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.icontains"><code class="docutils literal notranslate"><span class="pre">SearchFields.icontains()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter.filter"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter.filter()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter.joined_match"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter.joined_match()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter.word_rank"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter.word_rank()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -422,10 +432,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.core.searching">
 <span id="fairdm-core-searching"></span><h1><a class="reference internal" href="#module-fairdm.core.searching" title="fairdm.core.searching"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.searching</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.core.searching" href="#module-fairdm.core.searching" title="Link to this heading">¶</a></h1>
-<p>The fields each kind of record is searched by, wherever it is searched.</p>
-<p>A list’s search box, the pickers that choose a record, the site search and a registered
-type’s own search fields all read the fields from here, so a record found on one surface
-is found on the others.</p>
+<p>The fields each kind of record is searched by, and the one search that reads them.</p>
+<p>A list’s search box, the pickers that choose a record, the site search, the API’s
+lists and a registered type’s own search fields all read the fields from here, so a
+record found on one surface is found on the others. :class:<code class="docutils literal notranslate"><span class="pre">RankedSearchFilter</span></code> is the
+search itself: every list and the site search run it, so the same text finds the same
+records in the same order everywhere.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
@@ -435,12 +447,50 @@ is found on the others.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.searching.SearchFields" title="fairdm.core.searching.SearchFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchFields</span></code></a></p></td>
 <td><p>The ORM paths each kind is searched by, as case-insensitive substrings.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.searching.RankedSearchFilter" title="fairdm.core.searching.RankedSearchFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RankedSearchFilter</span></code></a></p></td>
+<td><p>Match each typed word to the words of the searched fields, closest first.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.searching.SEARCH_SIMILARITY" title="fairdm.core.searching.SEARCH_SIMILARITY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SEARCH_SIMILARITY</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.searching.JOINED_RANK" title="fairdm.core.searching.JOINED_RANK"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JOINED_RANK</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.searching.IDENTIFIER_FIELDS" title="fairdm.core.searching.IDENTIFIER_FIELDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IDENTIFIER_FIELDS</span></code></a></p></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.core.searching.SEARCH_SIMILARITY">
+<span class="sig-name descname"><span class="pre">SEARCH_SIMILARITY</span></span><a class="headerlink" aria-label="Link to this definition: SEARCH_SIMILARITY" href="#fairdm.core.searching.SEARCH_SIMILARITY" title="Link to this definition">¶</a></dt>
+<dd><p>0.4</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.core.searching.JOINED_RANK">
+<span class="sig-name descname"><span class="pre">JOINED_RANK</span></span><a class="headerlink" aria-label="Link to this definition: JOINED_RANK" href="#fairdm.core.searching.JOINED_RANK" title="Link to this definition">¶</a></dt>
+<dd><p>0.3</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.core.searching.IDENTIFIER_FIELDS">
+<span class="sig-name descname"><span class="pre">IDENTIFIER_FIELDS</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIER_FIELDS" href="#fairdm.core.searching.IDENTIFIER_FIELDS" title="Link to this definition">¶</a></dt>
+<dd><p>‘frozenset(…)’</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.searching.SearchFields">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SearchFields</span></span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#SearchFields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: SearchFields" href="#fairdm.core.searching.SearchFields" title="Link to this definition">¶</a></dt>
@@ -503,6 +553,71 @@ A list of lookups, such as <code class="docutils literal notranslate"><span clas
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.searching.RankedSearchFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RankedSearchFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordering</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('name',</span> <span class="pre">'pk')</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#RankedSearchFilter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: RankedSearchFilter" href="#fairdm.core.searching.RankedSearchFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp.filters.SearchFilter</span></code></p>
+<p>Match each typed word to the words of the searched fields, closest first.</p>
+<p>A record matches when any typed word appears inside a field, or is close to a
+word of one: the start of the word, or the word with a letter wrong. Fields of
+the record’s own table are matched with the trigram operators <code class="docutils literal notranslate"><span class="pre">pg_trgm</span></code> indexes
+(<code class="docutils literal notranslate"><span class="pre">fairdm.db.indexes.trigram_index</span></code>) and ranked by how close the best word
+comes. A field reached through a relation matches as a plain substring and ranks
+below a close match, so a record is never repeated for each row it matches.</p>
+<p>The result is ordered closest first, then by <code class="docutils literal notranslate"><span class="pre">ordering</span></code>, which ends with the
+primary key so that a page of results is stable. A sort the person chooses is
+applied after the search and replaces this order.</p>
+<p>Args:
+*args: Passed to <code class="docutils literal notranslate"><span class="pre">SearchFilter</span></code>.
+fields: The ORM paths to search, such as <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;identifiers__value&quot;</span></code>.
+ordering: The columns that decide between records that match equally.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">SearchFilter</span></code>.</p>
+<p>Attributes:
+ordering: The columns that decide between records that match equally.</p>
+<p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.searching.RankedSearchFilter.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#RankedSearchFilter.filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: filter" href="#fairdm.core.searching.RankedSearchFilter.filter" title="Link to this definition">¶</a></dt>
+<dd><p>Keep the records that match some word of <code class="docutils literal notranslate"><span class="pre">value</span></code> and rank them.</p>
+<p>Args:
+qs: The queryset to narrow.
+value: The search term.</p>
+<p>Returns:
+The matching records, each once, closest first, each carrying
+<code class="docutils literal notranslate"><span class="pre">search_rank</span></code>; or <code class="docutils literal notranslate"><span class="pre">qs</span></code> unchanged for an empty term or no fields.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.searching.RankedSearchFilter.joined_match">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joined_match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">word</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#RankedSearchFilter.joined_match"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: joined_match" href="#fairdm.core.searching.RankedSearchFilter.joined_match" title="Link to this definition">¶</a></dt>
+<dd><p>Return the condition that the word is inside a field of another table.</p>
+<p>Args:
+model: The model the records are of.
+paths: The searched paths that go through a relation.
+word: One typed word.</p>
+<p>Returns:
+A condition on the primary key, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when no path goes through a
+relation. A subquery keeps the join from repeating a record.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.searching.RankedSearchFilter.word_rank">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">word_rank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">texts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exact_aliases</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">found_in_joined</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/searching.html#RankedSearchFilter.word_rank"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: word_rank" href="#fairdm.core.searching.RankedSearchFilter.word_rank" title="Link to this definition">¶</a></dt>
+<dd><p>Return how close a record comes to one typed word, from 0 to 1.</p>
+<p>Args:
+texts: The upper-cased text annotations of the record’s own fields.
+exact_aliases: The annotations of identifier fields, scored 1 when they hold
+the word and 0 otherwise.
+upper: The typed word in capitals.
+found_in_joined: The condition that a field of another table holds the word,
+or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>Returns:
+An expression: the best similarity over the record’s own fields, or
+<code class="docutils literal notranslate"><span class="pre">JOINED_RANK</span></code> when only a related field holds the word.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -529,7 +644,11 @@ A list of lookups, such as <code class="docutils literal notranslate"><span clas
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SEARCH_SIMILARITY"><code class="docutils literal notranslate"><span class="pre">SEARCH_SIMILARITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.JOINED_RANK"><code class="docutils literal notranslate"><span class="pre">JOINED_RANK</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.IDENTIFIER_FIELDS"><code class="docutils literal notranslate"><span class="pre">IDENTIFIER_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields"><code class="docutils literal notranslate"><span class="pre">SearchFields</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.project"><code class="docutils literal notranslate"><span class="pre">SearchFields.project</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.dataset"><code class="docutils literal notranslate"><span class="pre">SearchFields.dataset</span></code></a></li>
@@ -538,6 +657,12 @@ A list of lookups, such as <code class="docutils literal notranslate"><span clas
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.person"><code class="docutils literal notranslate"><span class="pre">SearchFields.person</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.organization"><code class="docutils literal notranslate"><span class="pre">SearchFields.organization</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.SearchFields.icontains"><code class="docutils literal notranslate"><span class="pre">SearchFields.icontains()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter.filter"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter.filter()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter.joined_match"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter.joined_match()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.searching.RankedSearchFilter.word_rank"><code class="docutils literal notranslate"><span class="pre">RankedSearchFilter.word_rank()</span></code></a></li>
 </ul>
 </li>
 </ul>

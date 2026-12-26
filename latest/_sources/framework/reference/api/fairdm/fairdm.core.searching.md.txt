@@ -19,9 +19,63 @@
   - ```{autodoc2-docstring} fairdm.core.searching.SearchFields
     :summary:
     ```
+* - {py:obj}`RankedSearchFilter <fairdm.core.searching.RankedSearchFilter>`
+  - ```{autodoc2-docstring} fairdm.core.searching.RankedSearchFilter
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SEARCH_SIMILARITY <fairdm.core.searching.SEARCH_SIMILARITY>`
+  - ```{autodoc2-docstring} fairdm.core.searching.SEARCH_SIMILARITY
+    :summary:
+    ```
+* - {py:obj}`JOINED_RANK <fairdm.core.searching.JOINED_RANK>`
+  - ```{autodoc2-docstring} fairdm.core.searching.JOINED_RANK
+    :summary:
+    ```
+* - {py:obj}`IDENTIFIER_FIELDS <fairdm.core.searching.IDENTIFIER_FIELDS>`
+  - ```{autodoc2-docstring} fairdm.core.searching.IDENTIFIER_FIELDS
+    :summary:
+    ```
 ````
 
 ### API
+
+````{py:data} SEARCH_SIMILARITY
+:canonical: fairdm.core.searching.SEARCH_SIMILARITY
+:value: >
+   0.4
+
+```{autodoc2-docstring} fairdm.core.searching.SEARCH_SIMILARITY
+```
+
+````
+
+````{py:data} JOINED_RANK
+:canonical: fairdm.core.searching.JOINED_RANK
+:value: >
+   0.3
+
+```{autodoc2-docstring} fairdm.core.searching.JOINED_RANK
+```
+
+````
+
+````{py:data} IDENTIFIER_FIELDS
+:canonical: fairdm.core.searching.IDENTIFIER_FIELDS
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.core.searching.IDENTIFIER_FIELDS
+```
+
+````
 
 `````{py:class} SearchFields
 :canonical: fairdm.core.searching.SearchFields
@@ -94,6 +148,48 @@
 :staticmethod:
 
 ```{autodoc2-docstring} fairdm.core.searching.SearchFields.icontains
+```
+
+````
+
+`````
+
+`````{py:class} RankedSearchFilter(*args, ordering=('name', 'pk'), **kwargs)
+:canonical: fairdm.core.searching.RankedSearchFilter
+
+Bases: {py:obj}`mvp.filters.SearchFilter`
+
+```{autodoc2-docstring} fairdm.core.searching.RankedSearchFilter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.searching.RankedSearchFilter.__init__
+```
+
+````{py:method} filter(qs, value)
+:canonical: fairdm.core.searching.RankedSearchFilter.filter
+
+```{autodoc2-docstring} fairdm.core.searching.RankedSearchFilter.filter
+```
+
+````
+
+````{py:method} joined_match(model, paths, word)
+:canonical: fairdm.core.searching.RankedSearchFilter.joined_match
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.searching.RankedSearchFilter.joined_match
+```
+
+````
+
+````{py:method} word_rank(texts, exact_aliases, upper, found_in_joined)
+:canonical: fairdm.core.searching.RankedSearchFilter.word_rank
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.searching.RankedSearchFilter.word_rank
 ```
 
 ````

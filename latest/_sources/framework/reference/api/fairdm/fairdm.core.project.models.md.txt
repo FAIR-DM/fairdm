@@ -615,6 +615,16 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier.Meta`
 
 ````
 
+````{py:attribute} indexes
+:canonical: fairdm.core.project.models.ProjectIdentifier.Meta.indexes
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.project.models.ProjectIdentifier.Meta.indexes
+```
+
+````
+
 `````
 
 ``````

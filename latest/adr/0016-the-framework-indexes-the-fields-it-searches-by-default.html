@@ -431,7 +431,8 @@ through <code class="docutils literal notranslate"><span class="pre">fairdm.db.i
 <li><p>the local ID of a sample and of a measurement;</p></li>
 <li><p>the UUID of a sample and measurement, read as text;</p></li>
 <li><p>the alternative names of a person and an organisation, read as text;</p></li>
-<li><p>the value of a sample identifier.</p></li>
+<li><p>the value of a sample identifier;</p></li>
+<li><p>the name and UUID of a project and of a dataset, and the value of their identifiers.</p></li>
 </ul>
 <p>A project’s visibility and status carry ordinary B-tree indexes, because lists and permission
 checks filter on them.</p>
@@ -449,12 +450,7 @@ dataset’s search is the exception named below.</p>
 <li><p><strong>The long description text</strong> of a dataset (<code class="docutils literal notranslate"><span class="pre">descriptions__value</span></code>). A trigram index over free
 text is large and slow to maintain, so the dataset list’s search reads the table.</p></li>
 <li><p><strong>Keywords</strong> (<code class="docutils literal notranslate"><span class="pre">keywords__search_text</span></code>), which belong to another package’s model.</p></li>
-<li><p><strong>Projects and datasets.</strong> Their search matches the record’s own name and UUID together with the
-value of its identifiers, which are on a table of their own. PostgreSQL cannot combine an index on
-one table with a match on a joined table in the same condition, so it uses no index on either
-table and reads the rows. Indexing those columns would cost every write and speed up nothing, so
-there are none. Ranked search (issue 881) is where that is changed. A project’s visibility and
-status are the exceptions: they carry B-tree indexes.</p></li>
+<li><p><strong>A dataset’s descriptions and keywords, and any field on another table at search time.</strong> They match as substrings and read the rows, below a close match in the record’s own fields in the ranking.</p></li>
 <li><p><strong>A registration’s own <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>.</strong> They are the author’s to index.</p></li>
 </ul>
 </section>
@@ -464,9 +460,8 @@ status are the exceptions: they carry B-tree indexes.</p></li>
 mechanism can be dropped in later over types that have already said what searching them means. It
 cannot be dropped in over types that have not, and adding indexes to a populated portal is a
 migration nobody wants to run.</p>
-<p><strong>The matching itself is one mechanism serving every listing.</strong> Ranking, tolerance of partial or
-misspelled words, and search spanning more than one record type belong to that mechanism when it is
-built. Building a lesser version of it per listing is how a portal ends up with two.</p>
+<p><strong>The matching itself is one mechanism serving every listing.</strong> Ranking and tolerance of partial or
+misspelled words are that mechanism’s, <code class="docutils literal notranslate"><span class="pre">fairdm.core.searching.RankedSearchFilter</span></code>, and search spanning more than one record type belongs to it too. Building a lesser version of it per listing is how a portal ends up with two.</p>
 <p><strong>Enforcing the index obligation would fire on correct code.</strong> Refusing a registration over a
 performance property means the framework rejecting a model that works. Stating the obligation in
 the documentation puts it where the author making the decision will read it.</p>

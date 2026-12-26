@@ -413,6 +413,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#query-parameters">Query parameters</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#paging">Paging</a></li>
 <li><a class="daisy-toc-link reference internal" href="#ordering">Ordering</a></li>
+<li><a class="daisy-toc-link reference internal" href="#searching-a-list">Searching a list</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-of-one-parent">Records of one parent</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-types-own-filters">A type’s own filters</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-by-contributor">Records by contributor</a></li>
@@ -1005,51 +1006,55 @@ Location: /api/v1/datasets/dJhE4LCQzdJ4MebXabqAE28/?format=datacite
 <td><p>Every list</p></td>
 <td><p>An ISO 8601 date or date-time.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p>Every list</p></td>
+<td><p>Words to search for. See <a class="reference internal" href="#searching-a-list">Searching a list</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code></p></td>
 <td><p>Sample and measurement lists</p></td>
 <td><p>A dataset’s short identifier.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sample</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample</span></code></p></td>
 <td><p>Measurement lists</p></td>
 <td><p>A sample’s short identifier.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
 <td><p>A record’s address</p></td>
 <td><p>The key of a metadata format.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">download</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">download</span></code></p></td>
 <td><p>A record’s address</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> to receive the format as a file.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contributor</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contributor</span></code></p></td>
 <td><p>Project and dataset lists</p></td>
 <td><p>A person’s or organization’s short identifier.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">organization</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">organization</span></code></p></td>
 <td><p>People</p></td>
 <td><p>An organization’s short identifier.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identifier</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">identifier</span></code></p></td>
 <td><p>People, organizations</p></td>
 <td><p>An identifier’s value or the address it resolves to.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
 <td><p>Organizations</p></td>
 <td><p>The stored code of an organization type, such as <code class="docutils literal notranslate"><span class="pre">education</span></code>, <code class="docutils literal notranslate"><span class="pre">company</span></code> or <code class="docutils literal notranslate"><span class="pre">government</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">country</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">country</span></code></p></td>
 <td><p>Organizations</p></td>
 <td><p>A two-letter country code in capitals.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parent_organization</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parent_organization</span></code></p></td>
 <td><p>Organizations</p></td>
 <td><p>An organization’s short identifier.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">top_level</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">top_level</span></code></p></td>
 <td><p>Organizations</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Filters a type declares</p></td>
+<tr class="row-even"><td><p>Filters a type declares</p></td>
 <td><p>That type’s list</p></td>
 <td><p>Whatever the filter takes.</p></td>
 </tr>
@@ -1109,6 +1114,34 @@ Location: /api/v1/datasets/dJhE4LCQzdJ4MebXabqAE28/?format=datacite
 </tbody>
 </table>
 </div>
+</section>
+<section id="searching-a-list">
+<h3>Searching a list<a class="headerlink" aria-label="Link to this heading: Searching a list" href="#searching-a-list" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">q</span></code> sends the search the portal’s own list runs, so the same words find the same records in the same order. A record matches when a word sent starts like, or is close to, a word in one of the fields below, which finds a word cut short or with a letter wrong. The closest matches come first, and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> replaces that order. The answer holds only the records the caller may see, and <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">page_size</span></code> and the other filters narrow and page it.</p>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>List</p></th>
+<th class="head"><p>Fields <code class="docutils literal notranslate"><span class="pre">q</span></code> matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Projects</p></td>
+<td><p>Name, short identifier and external identifiers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Datasets</p></td>
+<td><p>Name, short identifier, external identifiers, descriptions and keywords.</p></td>
+</tr>
+<tr class="row-even"><td><p>Samples, measurements</p></td>
+<td><p>Name, local ID and short identifier, and the fields a type names in <code class="docutils literal notranslate"><span class="pre">search_fields</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>People, organizations</p></td>
+<td><p>Name and alternative names.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The portal’s filter sets define it once: <code class="docutils literal notranslate"><span class="pre">search_filter</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.api.filters</span></code> builds the parameter, <code class="docutils literal notranslate"><span class="pre">ProjectRecordsFilterSet</span></code> and <code class="docutils literal notranslate"><span class="pre">DatasetRecordsFilterSet</span></code> carry it on the project and dataset lists, and the people and organization filter sets carry it too.</p>
+<p>A short identifier and a local ID match only when they contain the words sent, so one letter wrong names no other record. Each list’s entry in the interactive documentation describes <code class="docutils literal notranslate"><span class="pre">q</span></code> in the same words.</p>
 </section>
 <section id="records-of-one-parent">
 <h3>Records of one parent<a class="headerlink" aria-label="Link to this heading: Records of one parent" href="#records-of-one-parent" title="Link to this heading">¶</a></h3>
@@ -1471,6 +1504,7 @@ Content-Type: application/json
 <li><a class="daisy-toc-link reference internal" href="#query-parameters">Query parameters</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#paging">Paging</a></li>
 <li><a class="daisy-toc-link reference internal" href="#ordering">Ordering</a></li>
+<li><a class="daisy-toc-link reference internal" href="#searching-a-list">Searching a list</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-of-one-parent">Records of one parent</a></li>
 <li><a class="daisy-toc-link reference internal" href="#a-types-own-filters">A type’s own filters</a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-by-contributor">Records by contributor</a></li>

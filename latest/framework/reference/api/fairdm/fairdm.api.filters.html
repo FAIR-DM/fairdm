@@ -409,6 +409,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.FairDMVisibilityFilter.filter_queryset"><code class="docutils literal notranslate"><span class="pre">FairDMVisibilityFilter.filter_queryset()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.search_filter"><code class="docutils literal notranslate"><span class="pre">search_filter()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetFilterSet"><code class="docutils literal notranslate"><span class="pre">DatasetFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetFilterSet.dataset"><code class="docutils literal notranslate"><span class="pre">DatasetFilterSet.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetFilterSet.drops"><code class="docutils literal notranslate"><span class="pre">DatasetFilterSet.drops()</span></code></a></li>
@@ -433,6 +434,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.organization"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.q"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.q</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.identifier"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.identifier</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.Meta"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.Meta.model"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.Meta.model</span></code></a></li>
@@ -443,6 +445,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.q"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.q</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.type"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.country"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.parent_organization"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.parent_organization</span></code></a></li>
@@ -459,6 +462,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet"><code class="docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet.contributor"><code class="docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet.contributor</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet.narrow_to_credited"><code class="docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet.narrow_to_credited()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ProjectRecordsFilterSet"><code class="docutils literal notranslate"><span class="pre">ProjectRecordsFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ProjectRecordsFilterSet.q"><code class="docutils literal notranslate"><span class="pre">ProjectRecordsFilterSet.q</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetRecordsFilterSet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetRecordsFilterSet.q"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsFilterSet.q</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.FairDMFilterBackend"><code class="docutils literal notranslate"><span class="pre">FairDMFilterBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -507,6 +518,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet" title="fairdm.api.filters.ContributorRecordsFilterSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet</span></code></a></p></td>
 <td><p>Narrows the project list or the dataset list to the records a contributor is credited on.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.filters.ProjectRecordsFilterSet" title="fairdm.api.filters.ProjectRecordsFilterSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectRecordsFilterSet</span></code></a></p></td>
+<td><p>The project list’s filters: a contributor’s records, and the search.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.filters.DatasetRecordsFilterSet" title="fairdm.api.filters.DatasetRecordsFilterSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetRecordsFilterSet</span></code></a></p></td>
+<td><p>The dataset list’s filters: a contributor’s records, and the search.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.filters.FairDMFilterBackend" title="fairdm.api.filters.FairDMFilterBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMFilterBackend</span></code></a></p></td>
 <td><p>Django-filter backend that gives every list its changed-since filters and its parents.</p></td>
 </tr>
@@ -520,6 +537,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.filters.get_public_filter" title="fairdm.api.filters.get_public_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_public_filter</span></code></a></p></td>
 <td><p>Return a queryset condition that selects publicly-visible records.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.filters.search_filter" title="fairdm.api.filters.search_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">search_filter</span></code></a></p></td>
+<td><p>Return the list’s <code class="docutils literal notranslate"><span class="pre">q</span></code> parameter: the search the portal’s own list runs.</p></td>
 </tr>
 </tbody>
 </table>
@@ -581,6 +601,18 @@ The primary keys of superusers and of the anonymous account, as
 <dd><p>Limit the queryset to public records plus those the user may view.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.api.filters.search_filter">
+<span class="sig-name descname"><span class="pre">search_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">searched</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: search_filter" href="#fairdm.api.filters.search_filter" title="Link to this definition">¶</a></dt>
+<dd><p>Return the list’s <code class="docutils literal notranslate"><span class="pre">q</span></code> parameter: the search the portal’s own list runs.</p>
+<p>Args:
+fields: The paths the list is searched by, from <code class="docutils literal notranslate"><span class="pre">SearchFields</span></code>.
+searched: The fields in words, for the parameter’s description in the API
+documentation.</p>
+<p>Returns:
+The filter, which ranks the closest matches first.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -731,6 +763,12 @@ verified affiliation to it that has not ended, and refuses a database number.</p
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.filters.PersonFilterSet.q">
+<span class="sig-name descname"><span class="pre">q</span></span><a class="headerlink" aria-label="Link to this definition: q" href="#fairdm.api.filters.PersonFilterSet.q" title="Link to this definition">¶</a></dt>
+<dd><p>‘search_filter(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.api.filters.PersonFilterSet.identifier">
 <span class="sig-name descname"><span class="pre">identifier</span></span><a class="headerlink" aria-label="Link to this definition: identifier" href="#fairdm.api.filters.PersonFilterSet.identifier" title="Link to this definition">¶</a></dt>
 <dd><p>‘IdentifierFilter(…)’</p>
@@ -777,6 +815,12 @@ the short identifier of an organization, and a database number is refused. <code
 true keeps the organizations that are part of no other, and false those that are part of
 one.</p>
 <p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.filters.OrganizationFilterSet.q">
+<span class="sig-name descname"><span class="pre">q</span></span><a class="headerlink" aria-label="Link to this definition: q" href="#fairdm.api.filters.OrganizationFilterSet.q" title="Link to this definition">¶</a></dt>
+<dd><p>‘search_filter(…)’</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.api.filters.OrganizationFilterSet.type">
 <span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" aria-label="Link to this definition: type" href="#fairdm.api.filters.OrganizationFilterSet.type" title="Link to this definition">¶</a></dt>
@@ -869,6 +913,34 @@ The projects or datasets credited to the contributor, which may be none.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="fairdm.api.filters.ProjectRecordsFilterSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectRecordsFilterSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectRecordsFilterSet" href="#fairdm.api.filters.ProjectRecordsFilterSet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet" title="fairdm.api.filters.ContributorRecordsFilterSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.api.filters.ContributorRecordsFilterSet</span></code></a></p>
+<p>The project list’s filters: a contributor’s records, and the search.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.filters.ProjectRecordsFilterSet.q">
+<span class="sig-name descname"><span class="pre">q</span></span><a class="headerlink" aria-label="Link to this definition: q" href="#fairdm.api.filters.ProjectRecordsFilterSet.q" title="Link to this definition">¶</a></dt>
+<dd><p>‘search_filter(…)’</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.api.filters.DatasetRecordsFilterSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetRecordsFilterSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetRecordsFilterSet" href="#fairdm.api.filters.DatasetRecordsFilterSet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet" title="fairdm.api.filters.ContributorRecordsFilterSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.api.filters.ContributorRecordsFilterSet</span></code></a></p>
+<p>The dataset list’s filters: a contributor’s records, and the search.</p>
+<p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.api.filters.DatasetRecordsFilterSet.q">
+<span class="sig-name descname"><span class="pre">q</span></span><a class="headerlink" aria-label="Link to this definition: q" href="#fairdm.api.filters.DatasetRecordsFilterSet.q" title="Link to this definition">¶</a></dt>
+<dd><p>‘search_filter(…)’</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.api.filters.FairDMFilterBackend">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMFilterBackend</span></span><a class="headerlink" aria-label="Link to this definition: FairDMFilterBackend" href="#fairdm.api.filters.FairDMFilterBackend" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_filters.rest_framework.DjangoFilterBackend</span></code></p>
@@ -932,6 +1004,7 @@ the filters are added to a class built here.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.FairDMVisibilityFilter.filter_queryset"><code class="docutils literal notranslate"><span class="pre">FairDMVisibilityFilter.filter_queryset()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.search_filter"><code class="docutils literal notranslate"><span class="pre">search_filter()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetFilterSet"><code class="docutils literal notranslate"><span class="pre">DatasetFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetFilterSet.dataset"><code class="docutils literal notranslate"><span class="pre">DatasetFilterSet.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetFilterSet.drops"><code class="docutils literal notranslate"><span class="pre">DatasetFilterSet.drops()</span></code></a></li>
@@ -956,6 +1029,7 @@ the filters are added to a class built here.</p>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.organization"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.organization</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.q"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.q</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.identifier"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.identifier</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.Meta"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.PersonFilterSet.Meta.model"><code class="docutils literal notranslate"><span class="pre">PersonFilterSet.Meta.model</span></code></a></li>
@@ -966,6 +1040,7 @@ the filters are added to a class built here.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.q"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.q</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.type"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.country"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.OrganizationFilterSet.parent_organization"><code class="docutils literal notranslate"><span class="pre">OrganizationFilterSet.parent_organization</span></code></a></li>
@@ -982,6 +1057,14 @@ the filters are added to a class built here.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet"><code class="docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet.contributor"><code class="docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet.contributor</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ContributorRecordsFilterSet.narrow_to_credited"><code class="docutils literal notranslate"><span class="pre">ContributorRecordsFilterSet.narrow_to_credited()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ProjectRecordsFilterSet"><code class="docutils literal notranslate"><span class="pre">ProjectRecordsFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.ProjectRecordsFilterSet.q"><code class="docutils literal notranslate"><span class="pre">ProjectRecordsFilterSet.q</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetRecordsFilterSet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsFilterSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.DatasetRecordsFilterSet.q"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsFilterSet.q</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.filters.FairDMFilterBackend"><code class="docutils literal notranslate"><span class="pre">FairDMFilterBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

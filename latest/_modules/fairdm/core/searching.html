@@ -540,12 +540,38 @@ window.runMermaid = runMermaid;</script>
           </div>
         <article class="daisy-sphinx-content">
           <h1>Source code for fairdm.core.searching</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""The fields each kind of record is searched by, wherever it is searched.</span>
+<span></span><span class="sd">"""The fields each kind of record is searched by, and the one search that reads them.</span>
 
-<span class="sd">A list's search box, the pickers that choose a record, the site search and a registered</span>
-<span class="sd">type's own search fields all read the fields from here, so a record found on one surface</span>
-<span class="sd">is found on the others.</span>
+<span class="sd">A list's search box, the pickers that choose a record, the site search, the API's</span>
+<span class="sd">lists and a registered type's own search fields all read the fields from here, so a</span>
+<span class="sd">record found on one surface is found on the others. :class:`RankedSearchFilter` is the</span>
+<span class="sd">search itself: every list and the site search run it, so the same text finds the same</span>
+<span class="sd">records in the same order everywhere.</span>
 <span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.postgres.search</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrigramWordSimilarity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span><span class="p">,</span> <span class="n">FloatField</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">TextField</span><span class="p">,</span> <span class="n">Value</span><span class="p">,</span> <span class="n">When</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOOKUP_SEP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cast</span><span class="p">,</span> <span class="n">Greatest</span><span class="p">,</span> <span class="n">Upper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mvp.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchFilter</span>
+
+<span class="c1">#: How alike a word and a word of a field must be to match, from 0 (nothing in common)</span>
+<span class="c1">#: to 1 (the same). ``pg_trgm`` reads it from its ``word_similarity_threshold``</span>
+<span class="c1">#: setting, which each database connection is given when it opens</span>
+<span class="c1">#: (``fairdm.db.signals``). A typed word that is only the start of a word scores the</span>
+<span class="c1">#: share of its letter triples the word holds.</span>
+<span class="n">SEARCH_SIMILARITY</span> <span class="o">=</span> <span class="mf">0.4</span>
+
+<span class="c1">#: The rank a record scores for a word found only in a field of another table, which</span>
+<span class="c1">#: holds no similarity score. It sits below a close match in the record's own fields.</span>
+<span class="n">JOINED_RANK</span> <span class="o">=</span> <span class="mf">0.3</span>
+
+<span class="c1">#: Fields that hold an identifier. A mistyped identifier names another record, so these</span>
+<span class="c1">#: match as substrings only, and never by how alike they look.</span>
+<span class="n">IDENTIFIER_FIELDS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"uuid"</span><span class="p">,</span> <span class="s2">"local_id"</span><span class="p">})</span>
 
 
 <div class="viewcode-block" id="SearchFields">
@@ -592,6 +618,149 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            A list of lookups, such as ``["name__icontains", "uuid__icontains"]``.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">__icontains"</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RankedSearchFilter">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.searching.html#fairdm.core.searching.RankedSearchFilter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RankedSearchFilter</span><span class="p">(</span><span class="n">SearchFilter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Match each typed word to the words of the searched fields, closest first.</span>
+
+<span class="sd">    A record matches when any typed word appears inside a field, or is close to a</span>
+<span class="sd">    word of one: the start of the word, or the word with a letter wrong. Fields of</span>
+<span class="sd">    the record's own table are matched with the trigram operators ``pg_trgm`` indexes</span>
+<span class="sd">    (``fairdm.db.indexes.trigram_index``) and ranked by how close the best word</span>
+<span class="sd">    comes. A field reached through a relation matches as a plain substring and ranks</span>
+<span class="sd">    below a close match, so a record is never repeated for each row it matches.</span>
+
+<span class="sd">    The result is ordered closest first, then by ``ordering``, which ends with the</span>
+<span class="sd">    primary key so that a page of results is stable. A sort the person chooses is</span>
+<span class="sd">    applied after the search and replaces this order.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *args: Passed to ``SearchFilter``.</span>
+<span class="sd">        fields: The ORM paths to search, such as ``"name"`` or ``"identifiers__value"``.</span>
+<span class="sd">        ordering: The columns that decide between records that match equally.</span>
+<span class="sd">        **kwargs: Passed to ``SearchFilter``.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        ordering: The columns that decide between records that match equally.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">ordering</span><span class="o">=</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ordering</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">ordering</span><span class="p">)</span>
+
+<div class="viewcode-block" id="RankedSearchFilter.filter">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.searching.html#fairdm.core.searching.RankedSearchFilter.filter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qs</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Keep the records that match some word of ``value`` and rank them.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            qs: The queryset to narrow.</span>
+<span class="sd">            value: The search term.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The matching records, each once, closest first, each carrying</span>
+<span class="sd">            ``search_rank``; or ``qs`` unchanged for an empty term or no fields.</span>
+<span class="sd">        """</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_words</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">words</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_fields</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">qs</span>
+        <span class="n">own</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_fields</span> <span class="k">if</span> <span class="n">LOOKUP_SEP</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">path</span><span class="p">]</span>
+        <span class="n">exact</span> <span class="o">=</span> <span class="p">{</span><span class="n">path</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">own</span> <span class="k">if</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">IDENTIFIER_FIELDS</span><span class="p">}</span>
+        <span class="n">joined</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">search_fields</span> <span class="k">if</span> <span class="n">LOOKUP_SEP</span> <span class="ow">in</span> <span class="n">path</span><span class="p">]</span>
+        <span class="n">texts</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sa">f</span><span class="s2">"search_text_</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">Upper</span><span class="p">(</span><span class="n">Cast</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">TextField</span><span class="p">()))</span>
+            <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">own</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="n">qs</span> <span class="o">=</span> <span class="n">qs</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="o">**</span><span class="n">texts</span><span class="p">)</span>
+        <span class="n">exact_aliases</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">alias</span> <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">alias</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="n">texts</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">exact</span>
+        <span class="p">}</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="n">Q</span><span class="p">()</span>
+        <span class="n">ranks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+            <span class="n">upper</span> <span class="o">=</span> <span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+            <span class="n">found_in_joined</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joined_match</span><span class="p">(</span><span class="n">qs</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">joined</span><span class="p">,</span> <span class="n">word</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">alias</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="n">texts</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="n">matches</span> <span class="o">|=</span> <span class="n">Q</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">alias</span><span class="si">}</span><span class="s2">__contains"</span><span class="p">:</span> <span class="n">upper</span><span class="p">})</span>
+                <span class="k">if</span> <span class="n">path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exact</span><span class="p">:</span>
+                    <span class="n">matches</span> <span class="o">|=</span> <span class="n">Q</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">alias</span><span class="si">}</span><span class="s2">__trigram_word_similar"</span><span class="p">:</span> <span class="n">upper</span><span class="p">})</span>
+            <span class="k">if</span> <span class="n">found_in_joined</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">matches</span> <span class="o">|=</span> <span class="n">found_in_joined</span>
+            <span class="n">ranks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">word_rank</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">exact_aliases</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">found_in_joined</span><span class="p">))</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="n">ranks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">ranks</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">qs</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">search_rank</span><span class="o">=</span><span class="n">rank</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"-search_rank"</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ordering</span><span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RankedSearchFilter.joined_match">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.searching.html#fairdm.core.searching.RankedSearchFilter.joined_match">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">joined_match</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">word</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the condition that the word is inside a field of another table.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            model: The model the records are of.</span>
+<span class="sd">            paths: The searched paths that go through a relation.</span>
+<span class="sd">            word: One typed word.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            A condition on the primary key, or ``None`` when no path goes through a</span>
+<span class="sd">            relation. A subquery keeps the join from repeating a record.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">paths</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">condition</span> <span class="o">=</span> <span class="n">Q</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+            <span class="n">condition</span> <span class="o">|=</span> <span class="n">Q</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">__icontains"</span><span class="p">:</span> <span class="n">word</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">Q</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">_base_manager</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">condition</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RankedSearchFilter.word_rank">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.core.searching.html#fairdm.core.searching.RankedSearchFilter.word_rank">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">word_rank</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">exact_aliases</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">found_in_joined</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return how close a record comes to one typed word, from 0 to 1.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            texts: The upper-cased text annotations of the record's own fields.</span>
+<span class="sd">            exact_aliases: The annotations of identifier fields, scored 1 when they hold</span>
+<span class="sd">                the word and 0 otherwise.</span>
+<span class="sd">            upper: The typed word in capitals.</span>
+<span class="sd">            found_in_joined: The condition that a field of another table holds the word,</span>
+<span class="sd">                or ``None``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            An expression: the best similarity over the record's own fields, or</span>
+<span class="sd">            ``JOINED_RANK`` when only a related field holds the word.</span>
+<span class="sd">        """</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">Value</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">output_field</span><span class="o">=</span><span class="n">FloatField</span><span class="p">())]</span>
+        <span class="k">for</span> <span class="n">alias</span> <span class="ow">in</span> <span class="n">texts</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">alias</span> <span class="ow">in</span> <span class="n">exact_aliases</span><span class="p">:</span>
+                <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">Case</span><span class="p">(</span>
+                        <span class="n">When</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">alias</span><span class="si">}</span><span class="s2">__contains"</span><span class="p">:</span> <span class="n">upper</span><span class="p">},</span> <span class="n">then</span><span class="o">=</span><span class="n">Value</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)),</span>
+                        <span class="n">default</span><span class="o">=</span><span class="n">Value</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+                        <span class="n">output_field</span><span class="o">=</span><span class="n">FloatField</span><span class="p">(),</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">TrigramWordSimilarity</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">alias</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">found_in_joined</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">Case</span><span class="p">(</span>
+                    <span class="n">When</span><span class="p">(</span><span class="n">found_in_joined</span><span class="p">,</span> <span class="n">then</span><span class="o">=</span><span class="n">Value</span><span class="p">(</span><span class="n">JOINED_RANK</span><span class="p">)),</span>
+                    <span class="n">default</span><span class="o">=</span><span class="n">Value</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span>
+                    <span class="n">output_field</span><span class="o">=</span><span class="n">FloatField</span><span class="p">(),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">Greatest</span><span class="p">(</span><span class="o">*</span><span class="n">scores</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

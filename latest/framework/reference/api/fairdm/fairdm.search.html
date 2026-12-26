@@ -562,8 +562,10 @@ the person may open, so the header and the list page agree on what matches.</p>
 <p>Attributes:
 filterset_class: The list’s filter set. Only its <code class="docutils literal notranslate"><span class="pre">q</span></code> filter is used, and it
 is never instantiated.
-ordering: Field names the results are ordered by. Ends with <code class="docutils literal notranslate"><span class="pre">&quot;pk&quot;</span></code>, because
-the results page pages through them and one column is not a total order.</p>
+ordering: Field names a search that ranks nothing orders its results by. Ends
+with <code class="docutils literal notranslate"><span class="pre">&quot;pk&quot;</span></code>, because the results page pages through them and one column is
+not a total order. A ranked search orders closest first, then by its own
+<code class="docutils literal notranslate"><span class="pre">ordering</span></code>, which every kind that ranks sets the same.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.search.RecordKind.filterset_class">
 <span class="sig-name descname"><span class="pre">filterset_class</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django_filters.FilterSet</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" aria-label="Link to this definition: filterset_class" href="#fairdm.search.RecordKind.filterset_class" title="Link to this definition">¶</a></dt>

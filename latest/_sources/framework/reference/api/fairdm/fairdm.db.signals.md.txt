@@ -1,0 +1,31 @@
+# {py:mod}`fairdm.db.signals`
+
+```{py:module} fairdm.db.signals
+```
+
+```{autodoc2-docstring} fairdm.db.signals
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`set_search_similarity <fairdm.db.signals.set_search_similarity>`
+  - ```{autodoc2-docstring} fairdm.db.signals.set_search_similarity
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} set_search_similarity(sender, connection, **kwargs)
+:canonical: fairdm.db.signals.set_search_similarity
+
+```{autodoc2-docstring} fairdm.db.signals.set_search_similarity
+```
+````
