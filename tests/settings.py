@@ -9,8 +9,8 @@ import tempfile
 # boot on this configuration. pytest-env supplies it for the suite, but the mypy plugin, IDEs and
 # plain shells import this module without it.
 os.environ.setdefault("DJANGO_ENV", "development")
-# The reference schema package is installed in the test environment, and the suite's other
-# tests expect the demo app's types alone. Its own tests turn discovery on.
+# The reference schema package is installed in the test environment, and the suite's
+# other tests expect the demo app's types alone. Its own tests turn discovery on.
 os.environ.setdefault("FAIRDM_DISCOVER_SCHEMAS", "false")
 
 logging.disable(logging.CRITICAL)

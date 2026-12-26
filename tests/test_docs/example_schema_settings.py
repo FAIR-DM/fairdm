@@ -1,10 +1,10 @@
-"""The test settings with the installed schema packages discovered, as a portal has them."""
+"""The test settings with installed schema packages discovered, as a portal has them."""
 
 import os
 
 os.environ["FAIRDM_DISCOVER_SCHEMAS"] = "true"
 
-from tests import settings  # noqa: E402
+from tests import settings
 
 globals().update(
     {name: value for name, value in vars(settings).items() if name.isupper()}
