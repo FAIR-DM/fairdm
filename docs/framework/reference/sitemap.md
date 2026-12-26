@@ -33,3 +33,7 @@ The base of the four classes, a `django.contrib.sitemaps.Sitemap`. A subclass se
 ## `IndexEntry`
 
 A dataclass of one address in the index: `location`, and `last_mod`, the time the sitemap it leads to last changed.
+
+## `keep_out_of_search_results`
+
+{py:func}`~fairdm.sitemaps.keep_out_of_search_results` `(response)` sets `X-Robots-Tag: noindex, noodp, noarchive` on a response and returns it. Both views call it, so the lists are read by crawlers and never offered as pages.
