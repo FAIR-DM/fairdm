@@ -29,20 +29,6 @@ def request_address(sample):
     return reverse(sample, "loans-loan-request")
 
 
-def station_patterns(Station):
-    """Mount the plugins of a record type of the portal's own."""
-    from django.urls import include, path
-
-    from fairdm.plugins import registry
-
-    return [
-        path(
-            f"stations/{registry.route_for(Station)}/",
-            include((registry.get_urls_for_model(Station), "station")),
-        ),
-    ]
-
-
 def registry_methods(model):
     """Read how a record type is addressed and which plugins it has."""
     from fairdm.plugins import registry

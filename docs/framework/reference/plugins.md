@@ -236,11 +236,12 @@ A page's name is its class name slugified unless it sets `name`: `LoanRequest` b
 ```{literalinclude} ../example/reference/plugins.py
 :language: python
 :start-at: def request_address
-:end-before: def station_patterns
+:end-before: def registry_methods
 :caption: reference/plugins.py
 ```
 
 The address is `/samples/<uuid>/loans/request/` with the sample's uuid.
+
 ### Mounting a record type
 
 A record type accepts plugins as soon as one is registered against it. Its records are served beneath `<prefix>/<route>/`, with the prefix the model's plural name as a slug and the route `<str:uuid>` unless the model declares another, in a namespace named for the model lowercased. `Station` is served at `/stations/<uuid>/` in the `station` namespace, with no URL configuration written. FairDM's own five record types keep the addresses in the table above, with `Contributor` declaring the prefix `contributor`.

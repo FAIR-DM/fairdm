@@ -394,13 +394,6 @@ class TestPluginExamples:
 
         assert address == f"/samples/{sample.uuid}/loans/request/"
 
-    def test_a_record_type_is_mounted_under_its_route(self):
-        patterns = plugins.station_patterns(SedimentSample)
-
-        assert [str(pattern.pattern) for pattern in patterns] == [
-            "stations/<str:uuid>/"
-        ]
-
     def test_the_registry_reads_the_addressing_of_a_type(self):
         route, lookup, count = plugins.registry_methods(Sample)
 
