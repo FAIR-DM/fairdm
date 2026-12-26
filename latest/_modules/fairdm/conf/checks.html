@@ -1394,6 +1394,39 @@ window.runMermaid = runMermaid;</script>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ </span><span class="si">{</span><span class="n">error_msg</span><span class="si">}</span><span class="s2"> (skipping in development)"</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span></div>
 
+
+
+<div class="viewcode-block" id="check_addons_stay_within_contract">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_addons_stay_within_contract">[docs]</a>
+<span class="nd">@register</span><span class="p">(</span><span class="n">Tags</span><span class="o">.</span><span class="n">compatibility</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_addons_stay_within_contract</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.W900 for each FairDM name an addon imports outside the contract.</span>
+
+<span class="sd">    Covers every package ``fairdm.setup()`` set out to load, the schema packages it</span>
+<span class="sd">    found included. The addon's files are read, never run.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.addons</span><span class="w"> </span><span class="kn">import</span> <span class="n">loaded_addons</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.contract</span><span class="w"> </span><span class="kn">import</span> <span class="n">addon_contract</span>
+
+    <span class="n">warnings</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">addon</span> <span class="ow">in</span> <span class="n">loaded_addons</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">breach</span> <span class="ow">in</span> <span class="n">addon_contract</span><span class="o">.</span><span class="n">breaches_in_package</span><span class="p">(</span><span class="n">addon</span><span class="p">):</span>
+            <span class="n">imported</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">breach</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' from "</span> <span class="k">if</span> <span class="n">breach</span><span class="o">.</span><span class="n">name</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">CheckWarning</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Addon '</span><span class="si">{</span><span class="n">addon</span><span class="si">}</span><span class="s2">' imports </span><span class="si">{</span><span class="n">imported</span><span class="si">}</span><span class="s2">'</span><span class="si">{</span><span class="n">breach</span><span class="o">.</span><span class="n">module</span><span class="si">}</span><span class="s2">', which is "</span>
+                    <span class="s2">"outside what an addon may rely on "</span>
+                    <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">breach</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, line </span><span class="si">{</span><span class="n">breach</span><span class="o">.</span><span class="n">line</span><span class="si">}</span><span class="s2">)."</span><span class="p">,</span>
+                    <span class="n">hint</span><span class="o">=</span><span class="p">(</span>
+                        <span class="s2">"Import a name the addon contract lists, or ask for the name "</span>
+                        <span class="s2">"to be added to it."</span>
+                    <span class="p">),</span>
+                    <span class="n">obj</span><span class="o">=</span><span class="n">addon</span><span class="p">,</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.W900"</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">warnings</span></div>
+
 </pre></div>
         </article>
         

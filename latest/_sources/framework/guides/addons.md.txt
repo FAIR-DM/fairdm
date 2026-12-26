@@ -132,4 +132,6 @@ A plain app suits what one portal needs: its own sample types, views and templat
 - **Pages.** Plugins register themselves when the portal starts, and `urls.py` adds addresses.
 - **Models.** The addon owns its tables and ships its migrations, as `loans/migrations/0001_initial.py` does.
 
-An addon has no hooks beyond these. `setup()` applies its settings and its URLs, and nothing else. The package is installed with the portal's other dependencies, and a portal that doesn't name it in `addons` gets none of it.
+A package that holds a community's schema can announce itself so that a portal installs it without naming it, as the [schema packages guide](schema-packages.md) shows.
+
+An addon has no hooks beyond these. `setup()` applies its settings and its URLs, and nothing else. The package is installed with the portal's other dependencies, and a portal that doesn't name it in `addons` gets none of it, unless it is a schema package that announces itself.

@@ -15,6 +15,7 @@ The tutorial builds the loans addon from an empty package to a tab, a form and a
 Each guide covers one part of FairDM you extend, from end to end: how it is built, how to hook into it and what it guarantees.
 
 - [Addons](guides/addons.md)
+- [Schema packages](guides/schema-packages.md)
 - [Plugins](guides/plugins.md)
 - [Overview pages](guides/overview-pages.md)
 - [Views](guides/views.md)
@@ -135,6 +136,7 @@ tutorial/index
 :caption: Guides
 
 guides/addons
+guides/schema-packages
 guides/plugins
 guides/overview-pages
 guides/views

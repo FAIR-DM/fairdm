@@ -551,12 +551,49 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">entry_points</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImproperlyConfigured</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
+<span class="n">DISCOVER_SCHEMAS_VARIABLE</span> <span class="o">=</span> <span class="s2">"FAIRDM_DISCOVER_SCHEMAS"</span>
+<span class="sd">"""The environment variable that switches discovery of installed schema packages off."""</span>
+
+<span class="n">SCHEMA_ENTRY_POINT_GROUP</span> <span class="o">=</span> <span class="s2">"fairdm.schemas"</span>
+<span class="sd">"""The entry point group an installed schema package joins to be found at start-up."""</span>
+
 <span class="n">addon_urls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="n">loaded_addons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="sd">"""The packages the last call to ``load_addons`` set out to load, in load order."""</span>
+
+
+<div class="viewcode-block" id="discover_schema_packages">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.addons.html#fairdm.conf.addons.discover_schema_packages">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">discover_schema_packages</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Find the installed packages that declare themselves a schema package.</span>
+
+<span class="sd">    A package declares itself by an entry point in the ``fairdm.schemas`` group whose</span>
+<span class="sd">    value is the name of its addon package, such as ``fairdm_example_schema``. Only the</span>
+<span class="sd">    declaration is read: no package is imported here.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The package names, in the order of the entry points' names, each once.</span>
+<span class="sd">    """</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+        <span class="n">entry_points</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="n">SCHEMA_ENTRY_POINT_GROUP</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">point</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">name</span>
+    <span class="p">)</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">found</span><span class="p">:</span>
+        <span class="n">package</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">package</span> <span class="ow">and</span> <span class="n">package</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">package</span><span class="p">)</span>
+            <span class="n">dist</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="s2">"dist"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">origin</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dist</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">dist</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">dist</span> <span class="k">else</span> <span class="s2">"an installed package"</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ Found schema package '</span><span class="si">{</span><span class="n">package</span><span class="si">}</span><span class="s2">' from </span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">names</span></div>
+
 
 
 <div class="viewcode-block" id="get_module_path">
@@ -675,27 +712,39 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="load_addons">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.addons.html#fairdm.conf.addons.load_addons">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">load_addons</span><span class="p">(</span><span class="n">addons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">env_profile</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_addons</span><span class="p">(</span>
+    <span class="n">addons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">env_profile</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">discover_schemas</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Load addon configurations and discover their URLs.</span>
 
 <span class="sd">    This is the main entry point for addon integration. It discovers addon setup</span>
-<span class="sd">    modules (for settings) and addon URL configurations.</span>
+<span class="sd">    modules (for settings) and addon URL configurations. The packages a portal names</span>
+<span class="sd">    come first, in the order it names them. The installed schema packages follow, and</span>
+<span class="sd">    one that the portal also names is loaded once, in the place the portal gave it.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        addons: List of addon package names.</span>
 <span class="sd">        env_profile: The resolved environment name (e.g. "production", "development").</span>
+<span class="sd">        discover_schemas: Whether to add the installed schema packages.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        ``(addon_name, absolute path to its setup module file)`` pairs, as returned by</span>
 <span class="sd">        ``discover_addon_setup_modules``.</span>
 <span class="sd">    """</span>
+    <span class="n">named</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">addons</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">discover_schemas</span><span class="p">:</span>
+        <span class="n">named</span> <span class="o">+=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">discover_schema_packages</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">named</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Schema package discovery is off (</span><span class="si">{</span><span class="n">DISCOVER_SCHEMAS_VARIABLE</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"Loading </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">addons</span><span class="p">)</span><span class="si">}</span><span class="s2"> addon(s): </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">addons</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">addons</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'(none)'</span><span class="si">}</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Loading </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="si">}</span><span class="s2"> addon(s): </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">named</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'(none)'</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
 
-    <span class="n">setup_modules</span> <span class="o">=</span> <span class="n">discover_addon_setup_modules</span><span class="p">(</span><span class="n">addons</span><span class="p">,</span> <span class="n">env_profile</span><span class="p">)</span>
+    <span class="n">loaded_addons</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">named</span>
+    <span class="n">setup_modules</span> <span class="o">=</span> <span class="n">discover_addon_setup_modules</span><span class="p">(</span><span class="n">named</span><span class="p">,</span> <span class="n">env_profile</span><span class="p">)</span>
 
-    <span class="n">discover_addon_urls</span><span class="p">(</span><span class="n">addons</span><span class="p">)</span>
+    <span class="n">discover_addon_urls</span><span class="p">(</span><span class="n">named</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">setup_modules</span></div>
 

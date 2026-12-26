@@ -15,6 +15,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`discover_schema_packages <fairdm.conf.addons.discover_schema_packages>`
+  - ```{autodoc2-docstring} fairdm.conf.addons.discover_schema_packages
+    :summary:
+    ```
 * - {py:obj}`get_module_path <fairdm.conf.addons.get_module_path>`
   - ```{autodoc2-docstring} fairdm.conf.addons.get_module_path
     :summary:
@@ -43,8 +47,20 @@
   - ```{autodoc2-docstring} fairdm.conf.addons.logger
     :summary:
     ```
+* - {py:obj}`DISCOVER_SCHEMAS_VARIABLE <fairdm.conf.addons.DISCOVER_SCHEMAS_VARIABLE>`
+  - ```{autodoc2-docstring} fairdm.conf.addons.DISCOVER_SCHEMAS_VARIABLE
+    :summary:
+    ```
+* - {py:obj}`SCHEMA_ENTRY_POINT_GROUP <fairdm.conf.addons.SCHEMA_ENTRY_POINT_GROUP>`
+  - ```{autodoc2-docstring} fairdm.conf.addons.SCHEMA_ENTRY_POINT_GROUP
+    :summary:
+    ```
 * - {py:obj}`addon_urls <fairdm.conf.addons.addon_urls>`
   - ```{autodoc2-docstring} fairdm.conf.addons.addon_urls
+    :summary:
+    ```
+* - {py:obj}`loaded_addons <fairdm.conf.addons.loaded_addons>`
+  - ```{autodoc2-docstring} fairdm.conf.addons.loaded_addons
     :summary:
     ```
 ````
@@ -61,6 +77,26 @@
 
 ````
 
+````{py:data} DISCOVER_SCHEMAS_VARIABLE
+:canonical: fairdm.conf.addons.DISCOVER_SCHEMAS_VARIABLE
+:value: >
+   'FAIRDM_DISCOVER_SCHEMAS'
+
+```{autodoc2-docstring} fairdm.conf.addons.DISCOVER_SCHEMAS_VARIABLE
+```
+
+````
+
+````{py:data} SCHEMA_ENTRY_POINT_GROUP
+:canonical: fairdm.conf.addons.SCHEMA_ENTRY_POINT_GROUP
+:value: >
+   'fairdm.schemas'
+
+```{autodoc2-docstring} fairdm.conf.addons.SCHEMA_ENTRY_POINT_GROUP
+```
+
+````
+
 ````{py:data} addon_urls
 :canonical: fairdm.conf.addons.addon_urls
 :type: list[str]
@@ -70,6 +106,24 @@
 ```{autodoc2-docstring} fairdm.conf.addons.addon_urls
 ```
 
+````
+
+````{py:data} loaded_addons
+:canonical: fairdm.conf.addons.loaded_addons
+:type: list[str]
+:value: >
+   []
+
+```{autodoc2-docstring} fairdm.conf.addons.loaded_addons
+```
+
+````
+
+````{py:function} discover_schema_packages() -> list[str]
+:canonical: fairdm.conf.addons.discover_schema_packages
+
+```{autodoc2-docstring} fairdm.conf.addons.discover_schema_packages
+```
 ````
 
 ````{py:function} get_module_path(module_name: str) -> str
@@ -93,7 +147,7 @@
 ```
 ````
 
-````{py:function} load_addons(addons: list[str], env_profile: str) -> list[tuple[str, str]]
+````{py:function} load_addons(addons: list[str], env_profile: str, discover_schemas: bool = True) -> list[tuple[str, str]]
 :canonical: fairdm.conf.addons.load_addons
 
 ```{autodoc2-docstring} fairdm.conf.addons.load_addons

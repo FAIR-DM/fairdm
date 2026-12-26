@@ -13,9 +13,9 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.db.models
-fairdm.db.managers
 fairdm.db.signals
 fairdm.db.fields
+fairdm.db.managers
+fairdm.db.models
 fairdm.db.indexes
 ```

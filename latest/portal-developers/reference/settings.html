@@ -449,6 +449,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm-allowed-identifiers"><code class="docutils literal notranslate"><span class="pre">FAIRDM_ALLOWED_IDENTIFIERS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-dataset"><code class="docutils literal notranslate"><span class="pre">FAIRDM_DATASET</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-default-license"><code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-discover-schemas"><code class="docutils literal notranslate"><span class="pre">FAIRDM_DISCOVER_SCHEMAS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-factories"><code class="docutils literal notranslate"><span class="pre">FAIRDM_FACTORIES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-markdown-extensions"><code class="docutils literal notranslate"><span class="pre">FAIRDM_MARKDOWN_EXTENSIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-project"><code class="docutils literal notranslate"><span class="pre">FAIRDM_PROJECT</span></code></a></li>
@@ -2199,6 +2200,15 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <li><p><strong>Accepts</strong>: The <code class="docutils literal notranslate"><span class="pre">name</span></code> of a <code class="docutils literal notranslate"><span class="pre">License</span></code> row. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">django</span> <span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">seed_licenses</span></code> creates <code class="docutils literal notranslate"><span class="pre">CC0</span> <span class="pre">1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY</span> <span class="pre">4.0</span></code> and <code class="docutils literal notranslate"><span class="pre">CC</span> <span class="pre">BY-SA</span> <span class="pre">4.0</span></code>. If no licence has the name, a new dataset starts with none.</p></li>
 </ul>
 </section>
+<section id="fairdm-discover-schemas">
+<span id="fairdm_discover_schemas"></span><h3><code class="docutils literal notranslate"><span class="pre">FAIRDM_DISCOVER_SCHEMAS</span></code><a class="headerlink" aria-label="Link to this heading: FAIRDM_DISCOVER_SCHEMAS" href="#fairdm-discover-schemas" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code>, read from the environment variable of the same name</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>What it does</strong>: Whether <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> loads the installed schema packages, the packages that join the <code class="docutils literal notranslate"><span class="pre">fairdm.schemas</span></code> entry point group, after the addons named in <code class="docutils literal notranslate"><span class="pre">addons</span></code>. Set it in <code class="docutils literal notranslate"><span class="pre">stack.env</span></code> or the portal’s environment. When discovery is off, <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> logs one line that says so.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">on</span></code>, <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>, in any case, to discover. Any other value, <code class="docutils literal notranslate"><span class="pre">false</span></code> among them, loads only the addons the portal names.</p></li>
+</ul>
+</section>
 <section id="fairdm-factories">
 <span id="fairdm_factories"></span><h3><code class="docutils literal notranslate"><span class="pre">FAIRDM_FACTORIES</span></code><a class="headerlink" aria-label="Link to this heading: FAIRDM_FACTORIES" href="#fairdm-factories" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -3219,6 +3229,7 @@ BACKUP_KEEP=8
 <li><a class="daisy-toc-link reference internal" href="#fairdm-allowed-identifiers"><code class="docutils literal notranslate"><span class="pre">FAIRDM_ALLOWED_IDENTIFIERS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-dataset"><code class="docutils literal notranslate"><span class="pre">FAIRDM_DATASET</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-default-license"><code class="docutils literal notranslate"><span class="pre">FAIRDM_DEFAULT_LICENSE</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm-discover-schemas"><code class="docutils literal notranslate"><span class="pre">FAIRDM_DISCOVER_SCHEMAS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-factories"><code class="docutils literal notranslate"><span class="pre">FAIRDM_FACTORIES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-markdown-extensions"><code class="docutils literal notranslate"><span class="pre">FAIRDM_MARKDOWN_EXTENSIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-project"><code class="docutils literal notranslate"><span class="pre">FAIRDM_PROJECT</span></code></a></li>

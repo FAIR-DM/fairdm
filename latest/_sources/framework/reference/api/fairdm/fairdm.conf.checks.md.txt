@@ -123,6 +123,10 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.validate_addon_module
     :summary:
     ```
+* - {py:obj}`check_addons_stay_within_contract <fairdm.conf.checks.check_addons_stay_within_contract>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.check_addons_stay_within_contract
+    :summary:
+    ```
 ````
 
 ### Data
@@ -536,5 +540,12 @@ Bases: {py:obj}`django.core.checks.Tags`
 :canonical: fairdm.conf.checks.validate_addon_module
 
 ```{autodoc2-docstring} fairdm.conf.checks.validate_addon_module
+```
+````
+
+````{py:function} check_addons_stay_within_contract(app_configs, **kwargs)
+:canonical: fairdm.conf.checks.check_addons_stay_within_contract
+
+```{autodoc2-docstring} fairdm.conf.checks.check_addons_stay_within_contract
 ```
 ````
