@@ -1,8 +1,8 @@
-"""What a dataset still lacks for a data repository, read from the metadata the portal serves.
+"""What a dataset still lacks for a data repository, read from the served metadata.
 
-A publication addon asks :func:`what_is_missing` before it submits a dataset. The answer is
-worked out from the same JSON the portal serves for the dataset, so what an addon is told
-is missing is what a reader of that JSON would find missing.
+A publication addon asks :func:`what_is_missing` before it submits a dataset. The
+answer is worked out from the same JSON the portal serves for the dataset, so what an
+addon is told is missing is what a reader of that JSON would find missing.
 """
 
 import json
@@ -38,8 +38,8 @@ class PublisherSchema:
     Attributes:
         key: The schema's short name, such as ``datacite``.
         name: The name shown to readers.
-        format_key: The key of a registered JSON metadata format the requirements read.
-        requirements: The elements the publisher requires, in the order they are reported.
+        format_key: The key of a registered JSON format the requirements read.
+        requirements: The elements the publisher requires, in reporting order.
     """
 
     key: str
@@ -116,28 +116,6 @@ class SchemaList:
 publisher_schemas = SchemaList()
 
 
-def has_description(data, kind) -> bool:
-    """Say whether the served metadata carries a description of a kind.
-
-    Args:
-        data: The DataCite metadata dictionary.
-        kind: ``Abstract``, or the name of a description type written as ``Other``.
-
-    Returns:
-        Whether a description of that kind has text.
-    """
-    return any(
-        entry.get("description")
-        and kind in (entry["descriptionType"], entry.get("type"))
-        for entry in data.get("descriptions", [])
-    )
-
-
-def has_date(data, date_type) -> bool:
-    """Say whether the served metadata carries a date of a DataCite type."""
-    return any(entry["dateType"] == date_type for entry in data.get("dates", []))
-
-
 DATACITE_SCHEMA = PublisherSchema(
     key="datacite",
     name="DataCite",
@@ -164,12 +142,20 @@ DATACITE_SCHEMA = PublisherSchema(
         ),
         Requirement("resourceType", "A resource type", lambda d: bool(d.get("types"))),
         Requirement(
-            "abstract", "An abstract", lambda d: has_description(d, "Abstract")
+            "abstract",
+            "An abstract",
+            lambda d: any(
+                e["descriptionType"] == "Abstract" and e["description"]
+                for e in d.get("descriptions", [])
+            ),
         ),
         Requirement(
             "methods",
             "A description of the methods",
-            lambda d: has_description(d, "Methods"),
+            lambda d: any(
+                e.get("type") == "Methods" and e["description"]
+                for e in d.get("descriptions", [])
+            ),
         ),
         Requirement(
             "contact",
@@ -181,7 +167,9 @@ DATACITE_SCHEMA = PublisherSchema(
         ),
         Requirement("rights", "A licence", lambda d: bool(d.get("rightsList"))),
         Requirement(
-            "collected", "A collection period", lambda d: has_date(d, "Collected")
+            "collected",
+            "A collection period",
+            lambda d: any(e["dateType"] == "Collected" for e in d.get("dates", [])),
         ),
     ),
 )
@@ -207,7 +195,8 @@ def what_is_missing(dataset, schema, request) -> list[MissingElement]:
         if found is None:
             known = ", ".join(sorted(publisher_schemas.by_key)) or "none"
             raise ValueError(
-                f"There is no publisher schema {schema!r}; the registered ones are {known}."
+                f"There is no publisher schema {schema!r}; "
+                f"the registered ones are {known}."
             )
         schema = found
     served = json.loads(formats.get(schema.format_key).writer(dataset, request))

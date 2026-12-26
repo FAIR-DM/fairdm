@@ -45,7 +45,7 @@ A repository with requirements of its own gets a schema of its own, built from t
 :caption: sediments/publication.py
 ```
 
-A requirement is a key, a name for a person and a function that takes the served dictionary and says whether the element is there. The `format_key` names a registered JSON format. Registering a schema with a key another schema has, or with a format that is not registered or is not JSON, stops the portal at start-up with a message that says why. The sediment app calls `register_schema()` from its `ready()`, beside the format it registered in the API guide.
+A `Requirement` is a key, a name for a person and a function that takes the served dictionary and says whether the element is there. A `PublisherSchema` collects them, and its `format_key` names a registered JSON format. `publisher_schemas`, a `SchemaList`, holds the schemas by key, and `what_is_missing()` returns its answers as `MissingElement` objects, each holding the dataset, the schema's key, the element's key and its name. Registering a schema with a key another schema has, or with a format that is not registered or is not JSON, stops the portal at start-up with a message that says why. The sediment app calls `register_schema()` from its `ready()`, beside the format it registered in the API guide.
 
 `gaps_before_submitting()` asks for what is missing by the schema's key. For a dataset with no abstract and no geographic location it returns `["An abstract", "Where the cores were taken"]`, in the order the schema lists them. A key that no schema has raises a `ValueError` that names the schemas that are registered.
 
