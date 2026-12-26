@@ -204,10 +204,11 @@ Delivered before this spec was written; described from the code in https://githu
 - `JsonLd` (`fairdm/contrib/formats/writers/jsonld.py`) describes a project, dataset, sample or measurement from its overview page's context, and `contributor_data` describes a person or organisation, with `@context` set to schema.org. The page head's `<script type="application/ld+json">` is that description on every one of the six kinds (`json_ld` in each overview plugin's context, `fairdm/templates/overview/page.html`), and `write`, the `jsonld` format's writer, reads it from the same page context, so the two cannot differ.
 - People are described with `people_of`, which reads their identifiers and affiliations in two queries however many there are. No description carries a person's email address; a withheld name is the placeholder the page shows. What the description says of a dataset's records follows what the reader may see (FS-012).
 
-### What is not built
+### The sitemap
 
-- No listing of a portal's public records for crawlers exists: `django.contrib.sitemaps` is installed and no sitemap is defined.
-- The documentation explains the formats to readers (`docs/users/read-a-records-metadata-in-another-format.md`), to programmers (`docs/users/api/read-a-record-in-another-format.md`) and to portal developers (`docs/portal-developers/guides/the-api.md`), and has no page for administrators on what a portal exposes to machines.
+- `/sitemap.xml` is a sitemap index (`fairdm/sitemaps.py`) leading to `/sitemap-projects.xml`, `/sitemap-datasets.xml`, `/sitemap-samples.xml` and `/sitemap-measurements.xml`, each paged at 50,000 addresses. Every entry carries the record's `get_absolute_url()` and its `modified` time. Addresses are written with the host the crawler asked, so a portal needs no site domain.
+- Each list reads what a visitor who has not signed in may open, through the same queries the record pages use: public projects, `Dataset.all_objects.visible_to(None)`, and `visible_to(None)` on samples and measurements, which releases them once their own dataset is public and published (FS-008). No second filter exists. People and organisations are not listed. A portal serves no `robots.txt`, so the sitemap is not named in one.
+- The administrators' documentation explains what a portal exposes to machines and how to check it (`docs/administrators/explanation/what-a-portal-tells-machines.md`).
 
 ## Decisions
 

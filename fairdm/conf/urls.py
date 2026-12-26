@@ -7,6 +7,7 @@ from django.views import defaults as default_views
 from django.views.i18n import JavaScriptCatalog
 from mvp.views.account import AccountCenterView
 
+from fairdm import sitemaps
 from fairdm.contrib.contributors.views.orcid import orcid_callback, orcid_login
 from fairdm.plugins import registry
 from fairdm.views import search
@@ -25,6 +26,8 @@ urlpatterns = [
     # The search behind every concept field's form control.
     path("vocabularies/", include("controlled_vocabularies.urls")),
     path("", FairDMHomeView.as_view(), name="home"),
+    path("sitemap.xml", sitemaps.index, name="sitemap"),
+    path("sitemap-<section>.xml", sitemaps.records, name="sitemap-section"),
     path("", include("fairdm.contrib.onboarding.urls")),
     path("", include("fairdm.core.urls")),
     path("", include("fairdm.contrib.collections.urls")),
