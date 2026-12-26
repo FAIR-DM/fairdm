@@ -300,8 +300,8 @@ class TestEntryLayout:
         others = [
             line for line in headings if not re.fullmatch(r"### `[A-Z0-9_]+`", line)
         ]
-        assert others == ["### Variables nothing reads"]
-        assert len(entries()) == len(headings) - 1
+        assert others == []
+        assert len(entries()) == len(headings)
 
     def test_no_heading_runs_straight_into_a_subheading(self):
         last = None
@@ -429,7 +429,6 @@ class TestQuotedDefaults:
         for settings in (production(), production_with_variables()):
             assert settings["MANAGERS"] == settings["ADMINS"]
             assert settings["META_SITE_NAME"] == settings["SITE_NAME"]
-            assert settings["CELERY_RESULT_BACKEND"] == settings["CELERY_BROKER_URL"]
 
     def test_the_dictionaries_with_placeholders_hold_the_values_they_name(self):
         settings = production()
@@ -492,6 +491,9 @@ class TestTypes:
                 assert casts[cast] == written, name
 
 
+#: The variables the page lists that Django reads and FairDM does not.
+READ_BY_DJANGO = {"DJANGO_SUPERUSER_PASSWORD"}
+
 #: The variables read with a default where they are read, and the setting each sets.
 READ_WHERE_USED = {
     "CONN_MAX_AGE": lambda settings: settings["DATABASES"]["default"]["CONN_MAX_AGE"],
@@ -516,8 +518,10 @@ class TestEnvironmentVariables:
 
     def test_every_variable_is_one_fairdm_reads(self):
         source = self.conf_source()
-        for name in variable_entries():
+        for name in set(variable_entries()) - READ_BY_DJANGO:
             assert f'"{name}"' in source or name in fairdm_env.scheme, name
+        for name in READ_BY_DJANGO:
+            assert name not in fairdm_env.scheme, name
 
     def test_every_declared_default_is_the_one_the_page_gives(self):
         checked = 0
@@ -532,7 +536,9 @@ class TestEnvironmentVariables:
             else:
                 assert READ_WHERE_USED[name](production()) == value, name
             checked += 1
-        assert checked == len(variable_entries()) - 2
+        # Two defaults are described rather than quoted, and DJANGO_SUPERUSER_PASSWORD
+        # is unset, because Django reads it and FairDM does not.
+        assert checked == len(variable_entries()) - 3
 
     def test_no_variable_is_declared_that_nothing_reads(self):
         assert "### Variables nothing reads" not in page()
@@ -599,8 +605,8 @@ class TestDerivedFromVariables:
         }
         panel = settings["DJ_REDIS_PANEL_SETTINGS"]["INSTANCES"]["default"]
         assert panel == {"url": "redis://redis:6379/0"}
-        assert settings["CELERY_BROKER_URL"] == "redis://redis:6379/0"
-        assert settings["CELERY_RESULT_BACKEND"] == "redis://redis:6379/0"
+        assert settings["CELERY_BROKER_URL"] == "redis://redis:6379/1"
+        assert settings["CELERY_RESULT_BACKEND"] == "redis://redis:6379/2"
 
     def test_without_redis_production_names_a_placeholder(self):
         location = production()["CACHES"]["default"]["LOCATION"]

@@ -33,7 +33,9 @@ FAIRDM_COMMANDS = {
     "backup",
     "cleanup_permissions",
     "create_dev_accounts",
+    "fairdm_start_checks",
     "generate_fake_data",
+    "migrate_locked",
     "seed_licenses",
     "show_config",
     "upgrade_vocabularies",
@@ -93,7 +95,7 @@ def entries(text):
 class TestWhichCommandsThereAre:
     """The page lists exactly the commands FairDM and the demo add."""
 
-    def test_fairdm_adds_the_seven_commands_of_the_table(self):
+    def test_fairdm_adds_the_nine_commands_of_the_table(self):
         own = {
             name
             for name, app in get_commands().items()
@@ -102,7 +104,7 @@ class TestWhichCommandsThereAre:
         rows = set(re.findall(r"^\| \[`(\w+)`\]\(#\1\)", PAGE, re.M))
 
         assert own == FAIRDM_COMMANDS == rows
-        assert "FairDM adds seven commands" in PAGE
+        assert "FairDM adds nine commands" in PAGE
 
     def test_the_demo_adds_the_seven_commands_of_its_part(self):
         demo = {name for name, app in get_commands().items() if app == "demo"}

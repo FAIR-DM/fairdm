@@ -133,15 +133,17 @@ class TestWhatIsInAnImage:
         assert "--uid 1000 --gid fairdm" in RUNTIME
         assert "groupadd --gid 1000 fairdm" in RUNTIME
         assert f"EXPOSE {codes(row('Item', 'Exposed port')[1])[0]}" in RUNTIME
-        assert 'ENTRYPOINT ["fairdm-entrypoint"]' in RUNTIME
+        assert 'ENTRYPOINT ["tini", "--", "fairdm-entrypoint"]' in RUNTIME
         assert 'CMD ["web"]' in RUNTIME
-        assert codes(row("Item", "Entrypoint")[1]) == ["fairdm-entrypoint"]
+        assert codes(row("Item", "Entrypoint")[1])[0] == "tini -- fairdm-entrypoint"
         assert codes(row("Item", "Default command")[1]) == ["web"]
 
     def test_the_directories_it_creates(self):
         made = re.search(r"mkdir -p ([^\n]+?) \\", RUNTIME).group(1).split()
 
-        assert codes(row("Item", "Directories created")[1])[:-1] == made
+        listed = codes(row("Item", "Directories created")[1])
+
+        assert sorted(c for c in listed if c.startswith("/")) == sorted(made)
 
     def test_the_package_manager(self):
         assert "COPY --from=ghcr.io/astral-sh/uv:0.11 /uv" in RUNTIME
@@ -193,7 +195,8 @@ class TestTheStart:
 
     def test_the_start_sequence_runs_in_the_order_the_page_gives(self):
         order = [
-            ENTRYPOINT.index("python manage.py migrate --noinput"),
+            ENTRYPOINT.index("python manage.py migrate_locked"),
+            ENTRYPOINT.index("python manage.py fairdm_start_checks"),
             ENTRYPOINT.index("python manage.py collectstatic --noinput"),
             ENTRYPOINT.index('for step in "$start_dir"/*'),
             ENTRYPOINT.index("exec gunicorn"),

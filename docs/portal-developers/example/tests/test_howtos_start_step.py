@@ -77,7 +77,7 @@ class TestTheIncludedFiles:
         first = next(i for i, line in enumerate(lines) if start_at in line)
         shown = lines[first:]
 
-        assert shown == ["COPY --chown=fairdm:fairdm . /app", COPY_STEPS]
+        assert shown == ["COPY . /app", COPY_STEPS]
         assert ":emphasize-lines: 2" in page()
 
 
@@ -92,7 +92,8 @@ class TestTheStartSequence:
 
         assert result.returncode == 0, result.stderr
         assert result.stdout.splitlines() == [
-            "python manage.py migrate --noinput",
+            "python manage.py migrate_locked",
+            "python manage.py fairdm_start_checks",
             "python manage.py collectstatic --noinput",
             "first",
             "second",

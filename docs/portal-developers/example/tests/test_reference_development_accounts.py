@@ -160,7 +160,7 @@ class TestTheDeploymentCheck:
 
     def test_the_check_is_a_deploy_check_with_its_tags(self):
         assert check_dev_accounts_absent in registry.deployment_checks
-        assert {"deploy", "production_critical"} <= set(check_dev_accounts_absent.tags)
+        assert {"deploy", "web_start"} <= set(check_dev_accounts_absent.tags)
 
     def test_it_looks_for_the_addresses_of_the_three_commands(self):
         listed = DEV_ACCOUNT_EMAILS | {a[0] for a in EXAMPLE_ACCOUNTS}
