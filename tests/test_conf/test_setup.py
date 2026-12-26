@@ -370,6 +370,17 @@ class TestPortalOverride:
         assert scope["DJANGO_ENV"] == "production"
 
 
+class TestSettingsModuleFile:
+    def test_the_settings_module_keeps_its_own_file_path(
+        self, production_env, tmp_path, settings_module
+    ):
+        os.environ["DJANGO_ENV"] = "development"
+
+        module = settings_module(directory=tmp_path)
+
+        assert Path(module.__file__) == tmp_path / "settings.py"
+
+
 class TestBaselineCompleteness:
     @pytest.mark.slow
     def test_minimal_settings_module_passes_manage_py_check(self, tmp_path):

@@ -206,9 +206,8 @@ def setup(
 
     caller_globals = inspect.stack()[1][0].f_globals
 
-    # Captured before `__file__` is overwritten below for split_settings. A settings module
-    # with no usable `__file__` (generated, or imported from an archive) cannot be anchored,
-    # so the portal override lookup is skipped.
+    # A settings module with no usable `__file__` (generated, or imported from an archive)
+    # cannot be anchored, so the portal override lookup is skipped.
     portal_settings_dir: Path | None = None
     caller_file = caller_globals.get("__file__")
     if caller_file:
@@ -253,9 +252,10 @@ def setup(
             "BASE_DIR": base_dir,
             "FAIRDM_APPS": apps,
             "DJANGO_ENV": env_profile,
-            "__file__": os.path.realpath(__file__),
         }
     )
+    # `include()` reads the caller's `__file__` even when every path is absolute.
+    caller_globals.setdefault("__file__", os.path.realpath(__file__))
 
     # Each layer's contribution is the delta of the scope's uppercase keys around its
     # `include()` call.
@@ -264,27 +264,31 @@ def setup(
     logger.info("Loading production baseline settings...")
 
     # Order matters: later modules read names the earlier ones define.
+    settings_directory = Path(__file__).parent / "settings"
     settings_modules = [
-        "settings/apps.py",
-        "settings/security.py",
-        "settings/database.py",
-        "settings/cache.py",
-        "settings/static_media.py",
-        "settings/celery.py",
-        "settings/control_room.py",
-        "settings/auth.py",
-        "settings/logging.py",
-        "settings/email.py",
-        "settings/addons.py",
-        "settings/api.py",
+        "apps.py",
+        "security.py",
+        "database.py",
+        "cache.py",
+        "static_media.py",
+        "celery.py",
+        "control_room.py",
+        "auth.py",
+        "logging.py",
+        "email.py",
+        "addons.py",
+        "api.py",
     ]
 
     before = _snapshot_scope(caller_globals)
-    include(*settings_modules, scope=caller_globals)
+    include(
+        *(str(settings_directory / module) for module in settings_modules),
+        scope=caller_globals,
+    )
     after = _uppercase_scope(caller_globals)
     record.add_layer(
         "baseline",
-        str(Path(__file__).parent / "settings"),
+        str(settings_directory),
         True,
         _written_keys(before, after),
     )
@@ -297,7 +301,7 @@ def setup(
         logger.info(
             f"Applying FairDM {env_profile} overrides from {fairdm_override.name}"
         )
-        include(fairdm_override.name, scope=caller_globals)
+        include(str(fairdm_override), scope=caller_globals)
     after = _uppercase_scope(caller_globals)
     record.add_layer(
         "fairdm override",
