@@ -52,7 +52,9 @@ A contributor to FairDM clones the repository and runs `docker compose up`. They
 3. **Given** the compose stack, **When** the contributor runs the test suite in its `django` service, **Then** the suite runs in the same image as the test workflow on GitHub.
 4. **Given** a pull request to FairDM, **When** its checks run, **Then** the development image is built from the branch and FairDM's test suite runs in it, so a change that leaves the image unable to run FairDM fails a check (FS-023).
 
-### US-4 — A developer signs in as each portal role
+### US-4 — A developer signs in as each portal role — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/891
 

@@ -168,7 +168,9 @@ A researcher removes a dataset they set up by mistake. Before confirming, they a
 4. **Given** a dataset with a sample that a measurement in another dataset was made on, **When** someone opens its delete page or confirms its deletion, **Then** it is refused, the page says that measurements stop it, and nothing is deleted.
 5. **Given** a public dataset that is not published, **When** its deletion is confirmed, **Then** it is deleted: being public does not stop it.
 
-### US-13 — A user cannot delete a published dataset
+### US-13 — A user cannot delete a published dataset — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/884
 
