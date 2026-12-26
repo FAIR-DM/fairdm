@@ -51,7 +51,7 @@ def pytest_configure(config):
 
 
 def install_reference_schema():
-    """Install the reference schema package without its dependencies, or stop the run."""
+    """Install the reference schema package without dependencies, or stop the run."""
     uv = shutil.which("uv")
     if uv is None:
         pytest.exit("uv is needed to install the reference schema package", 1)
