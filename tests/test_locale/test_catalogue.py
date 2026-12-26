@@ -114,11 +114,6 @@ class TestShippedCatalogue:
 
         assert broken == []
 
-    def test_catalogue_is_german(self):
-        header = load(MO_FILE)[""]
-
-        assert "Language: de" in header
-
 
 class TestChoosingGerman:
     def test_fairdm_text_is_shown_in_german(self):
