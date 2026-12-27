@@ -30,7 +30,7 @@ class TestRemovingTheCollaboratorsStatusMovesProjectsToInProgress:
     def migration():
         return importlib.import_module(
             "fairdm.core.project.migrations."
-            "0016_remove_searching_for_collaborators_status"
+            "0017_remove_searching_for_collaborators_status"
         )
 
     @pytest.mark.django_db

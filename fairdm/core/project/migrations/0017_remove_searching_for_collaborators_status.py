@@ -13,7 +13,7 @@ def move_to_in_progress(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("project", "0015_trigram_search_indexes"),
+        ("project", "0016_shared_record_bases"),
     ]
 
     operations = [

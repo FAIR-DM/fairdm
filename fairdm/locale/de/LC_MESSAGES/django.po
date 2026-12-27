@@ -9328,8 +9328,7 @@ msgstr "Eine Probe kann nicht zu sich selbst in Beziehung stehen"
 #: core/sample/models.py
 msgid ""
 "Circular relationship detected: the samples would descend from each other."
-msgstr ""
-"Zirkuläre Beziehung erkannt: Die Proben würden voneinander abstammen."
+msgstr "Zirkuläre Beziehung erkannt: Die Proben würden voneinander abstammen."
 
 #: core/sample/plugins.py
 msgid "Created"
