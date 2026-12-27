@@ -148,13 +148,6 @@ class Project(VisibleModel):
         blank=True,
     )
 
-    _metadata = {
-        "title": "name",
-        "description": "get_meta_description",
-        "image": "get_meta_image",
-        "type": "research.project",
-    }
-
     #: The theme colour each lifecycle stage carries on a project card.
     STATUS_BADGE_VARIANTS = {
         STATUS_CHOICES.CONCEPT: "neutral",

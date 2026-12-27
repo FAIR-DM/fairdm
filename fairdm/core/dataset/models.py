@@ -339,12 +339,6 @@ class Dataset(VisibleModel):
         ),
     )
 
-    _metadata = {
-        "title": "name",
-        "description": "get_meta_description",
-        "type": "research.dataset",
-    }
-
     class Meta:
         verbose_name = _("dataset")
         verbose_name_plural = _("datasets")

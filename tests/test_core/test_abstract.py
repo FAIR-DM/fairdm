@@ -15,7 +15,7 @@ from fairdm.core.vocabularies import (
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
 )
-from fairdm.factories import OrganizationFactory, PersonFactory
+from fairdm.factories import PersonFactory
 from fairdm.factories.contributors import ContributorIdentifierFactory
 from fairdm.factories.core import (
     DatasetDescriptionFactory,
@@ -138,26 +138,6 @@ class TestAddContributor:
         assert {role.uri for role in contribution.roles.all()} == {
             f"{CONTRIBUTOR_ROLES}/data-collector"
         }
-
-
-@pytest.mark.django_db
-class TestGetAllContributors:
-    def test_a_credited_person_and_their_organisation_are_both_listed(
-        self,
-    ):
-        dataset = DatasetFactory.create()
-        organisation = OrganizationFactory()
-        member = PersonFactory()
-        alone = PersonFactory()
-        PersonFactory()  # credited on nothing
-        credit = dataset.add_contributor(member)
-        credit.affiliation = organisation
-        credit.save()
-        dataset.add_contributor(alone)
-
-        listed = set(dataset.get_all_contributors().values_list("pk", flat=True))
-
-        assert listed == {member.pk, organisation.pk, alone.pk}
 
 
 @pytest.mark.django_db

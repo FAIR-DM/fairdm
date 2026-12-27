@@ -97,23 +97,6 @@ class PrefetchPolymorphicManager(managers.PolymorphicManager):
     queryset_class = PrefetchPolymorphicQuerySet  # type: ignore[assignment]
 
 
-class PolymorphicQuerySet(managers.PolymorphicQuerySet):
-    """A polymorphic queryset whose bulk delete removes the polymorphic objects correctly."""
-
-    def delete(self):
-        """Delete the queryset as base-class rows, so every polymorphic subclass row goes too."""
-        base_qs = super().non_polymorphic()
-        # Reverting to the base queryset class stops `delete()` recursing into this override.
-        base_qs.__class__ = managers.PolymorphicQuerySet
-        return base_qs.delete()
-
-
-class PolymorphicManager(managers.PolymorphicManager):
-    """A polymorphic manager that serves ``PolymorphicQuerySet``."""
-
-    queryset_class = PolymorphicQuerySet  # type: ignore[assignment]
-
-
 class PolymorphicModel(BasePolymorphicModel, metaclass=PrefetchPolymorphicBase):
     """An abstract base for polymorphic models with auto-prefetching managers.
 
