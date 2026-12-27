@@ -2,9 +2,9 @@
 
 When you look after your institution's or your group's page in the portal, you decide who is listed as working there and keep its name, logo and links right.
 
-Every credit that names an organization, on a dataset or on a researcher's profile, leads to the same page in the portal. Keeping that page right means readers see the correct name and logo everywhere your organization is credited. It also means the people listed as working there really do, because when someone says on their profile that they work at your organization, you're the one who confirms it. You don't need an administrator for any of this. Looking after an organization's page gives you no say over its members' projects or datasets.
+Every credit that names your organization, on a dataset or on a researcher's profile, leads to the same page in the portal. When you keep that page right, readers see the correct name and logo wherever your organization is credited. The people listed as working there really do, because when someone says on their profile that they work at your organization, you confirm it. You don't need an administrator for any of this, and looking after the page gives you no say over its members' projects or datasets.
 
-The people who look after a page are its **owner** and its **managers**. They can do the same things, except that only the owner can hand ownership to someone else. The portal's community managers can step in on any organization's page.
+You look after a page as its owner or as one of its managers. You can do the same things, except that only the owner can hand ownership to someone else. Your portal's community managers can step in on any organization's page.
 
 ## Find an organization
 
@@ -20,11 +20,11 @@ An organization from the Research Organization Registry (ROR) has the ROR icon b
 2. Under **Find an organisation**, type the organization's name and choose it. The results include organizations already in the portal and ones from ROR.
 3. Read how your request will be decided on the page that opens, and follow whichever case below it names.
 
-**If nobody looks after the organization and you've confirmed an email address at one of its domains**, select **Manage** followed by its name. You become its owner at once, because the address shows you work there. This is the quickest way in. If you haven't confirmed your institutional address yet, add it to [your account](your-account.md#manage-your-email-addresses) first.
+If nobody looks after the organization and you've confirmed an email address at one of its domains, select **Manage** followed by its name. You become its owner at once, because the address shows you work there. This is the quickest way in. If you haven't confirmed your institutional address yet, add it to [your account](your-account.md#manage-your-email-addresses) first.
 
-**If the organization already has managers**, type your role in **Your position there**, add anything useful in **Anything that helps them decide**, and select **Send the request**. Its managers decide. An address at its domains helps them but doesn't decide it for them.
+If the organization already has managers, type your role in **Your position there**, add anything useful in **Anything that helps them decide**, and select **Send the request**. Its managers decide. An address at its domains helps them but doesn't decide it for them.
 
-**If nobody looks after it and you have no confirmed address at its domains**, send the same request. A community manager decides it instead.
+If nobody looks after it and you have no confirmed address at its domains, send the same request. A community manager decides it instead.
 
 While your request waits, you see when you asked and who has it whenever you open the organization again, and you can't send a second one. The answer comes back on **Manage an organisation**, under **Your requests**, with any note the person who decided left for you.
 

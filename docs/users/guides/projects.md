@@ -9,7 +9,7 @@ myst:
 
 Start a project as soon as the research begins, so that colleagues and other researchers can see what you're working on long before there's data to share.
 
-A project stands for one piece of research, such as a grant, a field campaign or a collaboration. It gives your datasets a shared name, a team and a stage, and it tells people who is doing the work and how far it has got. Your samples and measurements live in datasets, and the datasets sit in the project. You don't need a project to share data, but once your work runs to more than one dataset, a project keeps it together and lets you give your whole team access in one place.
+You use a project for one piece of research, such as a grant, a field campaign or a collaboration. It gives your datasets a shared name, a team and a stage, and people see who is doing the work and how far it has got. Your samples and measurements live in datasets, and the datasets sit in the project. You don't need a project to share data, but once your work runs to more than one dataset, a project keeps it together and lets you give your whole team access in one place.
 
 ## Start a project
 
@@ -29,11 +29,11 @@ Until you describe your new project, nobody who finds it can tell what it's abou
 
 What helps people find and understand your project:
 
-- **An abstract**, written with **Write an abstract** on your project's page, or **Edit** on its descriptions once there are some. Say what the research asks and why, in words someone outside your group would follow. You can also write an introduction, background, objectives, expected output and conclusions.
-- **A start and end date**, so visitors can see how far the project has got, such as "Year 2 of 4". Leave the end date empty while the project is ongoing.
-- **Keywords** that people in your field would search for.
-- **A DOI, grant number or proposal identifier**, when the project has one.
-- **Funding**. You can't record it yourself, so ask whoever runs your portal to add your awards from its administration pages.
+- An abstract, written with **Write an abstract** on your project's page, or **Edit** on its descriptions once there are some. Say what the research asks and why, in words someone outside your group would follow. You can also write an introduction, background, objectives, expected output and conclusions.
+- A start and end date, so visitors can see how far the project has got, such as "Year 2 of 4". Leave the end date empty while the project is ongoing.
+- Keywords that people in your field would search for.
+- A DOI, grant number or proposal identifier, when the project has one.
+- Funding. You can't record it yourself, so ask whoever runs your portal to add your awards from its administration pages.
 
 You write descriptions, add keywords, record dates and add identifiers [the same way on every record](editing-and-deleting.md). Credit the project's leaders with the role Project Leader on the [**Contributors** tab](contributors.md), because their names appear at the top of your project's page.
 
@@ -55,13 +55,13 @@ You need the **Can edit** level on the project.
    - **Owner organization** is the organization the project belongs to. Type to search the organizations in the portal. It appears on the project's page and card.
 3. Select **Save & continue**.
 
-You're back on your project's page, with the message **Saved** followed by the project's name. Only people with **Can manage** see **Visibility** and **Owner organization**, because those two fields change who has rights over the project. You can't change the project's **Portal ID**, which the portal gives it.
+You're back on your project's page, with the message **Saved** followed by the project's name. Only people with **Can manage** see **Visibility** and **Owner organization**, because those two fields change who has rights over the project. Its **Portal ID** never changes.
 
 ## Public or private
 
 A private project hides everything inside it. Strangers can't open the project or any of its datasets, even a dataset you've set to **Public**. Everyone credited on the project can still open it and every dataset in it. Someone credited only on one dataset can open that dataset, but not the project. Keep a project private while the research is under wraps, and make it public when you're ready for people to know about it. Either way, you decide [who else can open it](access.md) by giving them a level.
 
-You see only public projects in the projects list, as everyone does. You find your private projects on **Home** once you've signed in, or with the search in the header.
+The projects list shows you public projects only, as it does everyone. You find your private projects on **Home** once you've signed in, or with the search in the header.
 
 ```{admonition} A project made outside this page starts private
 :class: note
@@ -71,7 +71,7 @@ When you start a project from its page, **Public** is chosen for you. A project 
 
 ## Add a dataset
 
-Select **Add dataset** in the **Datasets** panel on your project's page to [create a dataset](datasets.md#create-a-dataset) that's already in the project. You need the **Can edit** level on the project to see the button. Everyone credited on the project keeps their level on every dataset in it, so you don't need to add your team again.
+Select **Add dataset** in the **Datasets** panel on your project's page to [create a dataset](datasets.md#create-a-dataset), and choose the project in **Project**. You need the **Can edit** level on the project to see the button. Everyone credited on the project keeps their level on every dataset in it, so you don't need to add your team again.
 
 Open the **Datasets** tab to see every dataset in your project, because its page shows only the five updated most recently. The counts under its header include only what each visitor may open, so others may see smaller numbers than you do.
 

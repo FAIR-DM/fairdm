@@ -9,7 +9,7 @@ myst:
 
 Your dataset is what other researchers find, cite and reuse, so what you write about it decides whether they can.
 
-A dataset holds a body of samples and measurements together with the facts that explain them: who made it, what it covers, how the data was collected and what others may do with it. Where one dataset ends and the next begins is up to you and your team. You might split your work by site, by season or by the kind of sample. Create the dataset early, before the data is ready, so that the work and the people behind it can be found from the start.
+You gather a body of samples and measurements in a dataset, together with the facts that explain them: who made it, what it covers, how you collected the data and what others may do with it. Where one dataset ends and the next begins is up to you and your team. You might split your work by site, by season or by the kind of sample. Create the dataset early, before the data is ready, so that people can find the work and its team from the start.
 
 ## Create a dataset
 
@@ -17,7 +17,7 @@ You need to be signed in. To put the dataset in a project, you need the **Can ed
 
 1. On your project's page, select **Add dataset**, or select **New dataset** on **Home**.
 2. In **Name**, type a name that says what the dataset holds, up to 300 characters.
-3. In **Project**, choose the project the dataset belongs to, or leave it empty. You can choose only projects you can edit, and you can type to search them.
+3. In **Project**, type to search and choose the project the dataset belongs to, or leave it empty. You can choose only projects you can edit.
 4. In **Licence**, keep your portal's default or choose another. The default is CC BY 4.0 unless your portal uses a different one.
 5. In **Visibility**, choose **Private** or **Public**. **Public** is selected when the page opens, so change it if only your team should open the dataset for now.
 6. Select **Save & continue**.
@@ -77,19 +77,14 @@ Leave a field empty when you don't know the value yet. A placeholder such as "TB
 
 ## Ready to publish?
 
-Before your dataset is published it needs seven things: an abstract, the methods, at least one creator, a named contact, a licence, some samples or measurements, and the collection period. Keywords, a linked related publication and a public dataset are recommended. The required items follow what a data repository needs to accept your dataset without asking you for more. You track them in the **Ready to publish?** panel on your dataset's page, which you see while you can change the dataset, until it's both public and published.
+Before your dataset is published you need seven things in place: an abstract, the methods, at least one creator, a named contact, a licence, some samples or measurements, and the collection period. Keywords, a linked related publication and a public dataset are recommended. Together they're what a data repository needs to accept your dataset without asking you for more. You track them in the **Ready to publish?** panel on your dataset's page, which you see while you can change the dataset, until it's both public and published.
 
-A complete record pays off with everyone who meets your data:
-
-- **Researchers deciding whether to reuse it** read the abstract, the methods and the dates. A dataset with a one-line description gets passed over.
-- **Search engines and the portal's search** find records by their names, descriptions, identifiers and keywords. Without them, good data stays hidden.
-- **Data repositories** need a fixed set of facts. A dataset that lacks them can't be submitted until someone fills the gaps by hand.
-- **Scripts that read the portal** rely on typed values. A date written as free text, or a value without its unit, is something a program can't recover.
+The same details are what other researchers read to decide whether to reuse your data, and what search engines and scripts rely on to find it. A dataset with a one-line description gets passed over, and a date written as free text or a value without its unit is something a program can't recover.
 
 ```{admonition} A checklist can't judge quality
 :class: note
 
-The panel tells you that an abstract exists, not that it's a good one. It can't tell whether what you wrote is true, or whether a particular repository will accept your dataset. Only you and the others who write the metadata can make it good.
+The panel shows that an abstract exists, not that it's a good one. It can't tell whether what you wrote is true, or whether a particular repository will accept your dataset. Only you and the others who write the metadata can make it good.
 ```
 
 ## Delete a dataset

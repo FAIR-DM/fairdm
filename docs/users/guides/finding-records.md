@@ -24,7 +24,7 @@ In each list, you search the fields that matter for its kind of record:
 
 ```{admonition} Identifiers must be exact
 :class: note
-A portal ID or a local ID only matches when you type it exactly. A near miss would point to a different record, so the search doesn't guess.
+A portal ID or a local ID only matches when you type it exactly. A near miss would point to a different record, so you get no guesses.
 ```
 
 The count above the list says how many records match, or **No results** when nothing does.
@@ -73,7 +73,7 @@ Visitors who haven't signed in can only search so often. If they go over the lim
 
 ## Share a link
 
-Every project, dataset, sample, measurement, person and organization has a permanent link made from the portal's address and the record's portal ID. It keeps working even if the record's name changes. Use it in a paper, an email or a lab notebook.
+Every project, dataset, sample, measurement, person and organization has a **Permalink**, made from the portal's address and the record's portal ID. It keeps working when the record's name changes, so you can use it in a paper, an email or a lab notebook.
 
 1. Open the project, dataset, sample or measurement.
 2. Find **Permalink** among the record's **Details**.

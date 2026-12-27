@@ -1,8 +1,8 @@
 # Your account
 
-Your account is how you sign in and where the portal writes to you, and only you and the people who run the portal ever see it.
+Your account is how you sign in and where you receive email from the portal, and only you and the people who run it ever see it.
 
-Keep your account apart in your mind from your profile. The account holds your email addresses, your password and the other ways you sign in. Your [profile](your-profile.md) is the public page that carries your name on the records you're credited on. Each portal has its own accounts, so you create one on every portal you use, even when they're all FairDM portals.
+Your account holds your email addresses, your password and the other ways you sign in. Your [profile](your-profile.md) is the public page that carries your name on the records you're credited on, and it's a separate thing. Each portal has its own accounts, so you create one on every portal you use, even when they're all FairDM portals.
 
 If you followed the first part of the [tutorial](../tutorial/1-set-up-your-profile.md), you already have an account with an email address and a password. You can also sign up with ORCID, and you can change your addresses, password and identifiers whenever you need to.
 
@@ -19,7 +19,7 @@ If you have an ORCID iD, you can create your account without a password. Your iD
 
 You then answer the same questions about your profile as anyone who signs up with a password. Your account has no password, so you always sign in with ORCID until you set one, as described under [Change your password](#change-your-password).
 
-If you see a page headed **Sign Up Closed**, the portal takes no new accounts. Write to its administrators, who create accounts for the people who need them.
+If you see a page headed **Sign Up Closed**, your portal takes no new accounts. Write to its administrators, who create accounts for the people who need them.
 
 ## Answer an invitation
 
@@ -27,7 +27,7 @@ If someone credits you on a record before you've joined, they can send you an in
 
 - **This is me: set up my account** takes you to the sign-up form with your address already confirmed. You choose a password and go straight on to your profile, with no code to type. Your account takes over the profile you were credited under, with all its credits.
 - Choose **This isn't me** if the email reached the wrong person.
-- Choose **Don't list me** to ask the portal's community managers to hide your name. You choose a reason and can add a note.
+- Choose **Don't list me** to ask your portal's community managers to hide your name. You choose a reason and can add a note.
 
 An invitation works even on a portal that takes no other new accounts.
 
@@ -52,7 +52,7 @@ Your public profile isn't part of your account, so you change it from [the profi
 
 ## Manage your email addresses
 
-You receive email at your main address. Add your other addresses too. A confirmed address at your institution's domain shows that you work there, and it lets the portal find records that credit you under that address.
+You receive email at your main address. Add your other addresses too. A confirmed address at your institution's domain shows that you work there, and records that credit you under that address come to you.
 
 1. In the Account Center, select **Email**.
 2. Under **Add Email Address**, type the address and select **Add Email**.
@@ -93,7 +93,7 @@ If a value has the wrong form, or another profile already holds it, you see why 
 
 ## Other settings
 
-You may never need the rest of the Account Center, but each of its other cards solves one problem.
+You may never need the rest of the Account Center, but each of its other cards solves one problem you can have.
 
 - Open **Connected accounts** to connect or remove another account you sign in with, such as ORCID.
 - Turn on **Two-factor authentication** to add a second step when you sign in, so a stolen password isn't enough to get into your account.
@@ -101,4 +101,4 @@ You may never need the rest of the Account Center, but each of its other cards s
 - Open **Preferences** to set your timezone and, on a portal with more than one, your language.
 - Open **API tokens**, where your portal offers them, to let your scripts [read and change your data as you](using-the-api.md).
 
-Your portal may add cards of its own, for things that only its community needs.
+Your portal may add cards of its own for its community.

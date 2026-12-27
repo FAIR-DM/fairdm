@@ -20,7 +20,7 @@ Projects, datasets, samples and measurements offer [all seven formats](../refere
 
 You can read a record's metadata whenever you can open its page, signed in or not.
 
-1. Open the record and select **Metadata** in the page's header. The window opens on the format you used last, or on **JSON** the first time.
+1. Open the record and select **Metadata** in the page's header. You see the format you used last, or **JSON** the first time.
 2. Select a format in the row of tabs. A line under the tabs says what the format is for, and **About the format** opens its published specification where it has one.
 3. Use the text:
    - **Copy** puts it on your clipboard. **Copied** appears when it's there.
@@ -44,11 +44,11 @@ Selecting a tab adds the format to the address, such as `#metadata-datacite-xml`
 
 ## For scripts and repositories
 
-Under the format's description you'll find the address a program can fetch the same text from. Select the copy button beside it to copy the address rather than the text. A harvester or a colleague's code can then read your record in that format without anyone opening the page, and your own scripts can [fetch any format](using-the-api.md) the same way.
+Under the format's description you find the address a program can fetch the same text from. Select the copy button beside it to copy the address rather than the text. A harvester or a colleague's code can then read your record in that format without anyone opening the page, and your own scripts can [fetch any format](using-the-api.md) the same way.
 
-Search engines read your record too. Every public record's page carries its **JSON-LD** description, which is how a public dataset can turn up in Google Dataset Search.
+Search engines read your record too. The page of every public record carries its **JSON-LD** description, which is how a public dataset can turn up in Google Dataset Search.
 
 ```{admonition} Private records stay private
 :class: note
-None of this opens a private record. A program asking for the metadata of a record it can't open gets the same not-found answer a person does, and private records never appear in the list the portal gives search engines. The **JSON** and **JSON-LD** formats never include anyone's email address.
+None of this opens a private record. A program asking for the metadata of a record it can't open gets the same not-found answer a person does. Private records never appear in the list your portal gives search engines, and the **JSON** and **JSON-LD** formats never include anyone's email address.
 ```

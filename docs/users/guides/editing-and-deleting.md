@@ -127,7 +127,7 @@ The message **Deleted** followed by the record's name confirms it. A deleted pro
 
 Every record takes its own descriptions, dates, identifiers and credits with it. Beyond that:
 
-- **A project** takes every dataset in it, and their samples and measurements. The page counts them, under **Datasets**, **Samples** and **Measurements**.
+- **A project** takes every dataset in it, and their samples and measurements. You see them counted under **Datasets**, **Samples** and **Measurements**.
 - **A dataset** takes its samples and measurements, counted the same way.
 - **A sample** takes its links to other samples.
 - **A measurement** takes nothing more, and its sample stays.
@@ -137,10 +137,10 @@ Every record takes its own descriptions, dates, identifiers and credits with it.
 When something stops a deletion, you see **This record cannot be deleted.**, with what stands in the way, and only **Back**. Each rule protects work that someone else relies on:
 
 - **A published dataset can't be deleted at all.** Other people may already cite it and reuse its data, and a citation that leads nowhere breaks their work. You see **A published dataset cannot be deleted, because other people may cite it and reuse its data.** If the data is wrong, record a withdrawal date instead.
-- **A project holding a published dataset can't be deleted**, for the same reason. You see them under **It holds the following published datasets, which cannot be deleted:**
-- **A project holding a public dataset can't be deleted** until you make those datasets private or delete them. People can already see them, and deleting the project would remove them without warning. You see them under **It holds the following public datasets, which must be removed or made private first:**
-- **A sample with measurements on it can't be deleted**, because those results would be left describing nothing. Delete the measurements first.
-- **A dataset or project can't be deleted while measurements in another dataset sit on its samples**, for the same reason. Those measurements belong to someone else's work.
+- A project holding a published dataset can't be deleted, for the same reason. You see them under **It holds the following published datasets, which cannot be deleted:**
+- A project holding a public dataset can't be deleted until you make those datasets private or delete them. People can already see them, and deleting the project would remove them without warning. You see them under **It holds the following public datasets, which must be removed or made private first:**
+- A sample with measurements on it can't be deleted, because those results would be left describing nothing. Delete the measurements first.
+- A dataset or project can't be deleted while measurements in another dataset sit on its samples, for the same reason. Those measurements belong to someone else's work.
 
 For the last two, you see the measurements under **It is referenced by the following measurements, which must be removed or updated first:** A measurement can always be deleted.
 

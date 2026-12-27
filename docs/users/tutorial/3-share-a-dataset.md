@@ -1,8 +1,8 @@
 # 3. Share a dataset
 
-A dataset is what other researchers find, cite and reuse, so it needs its samples, the names of the people who made it, and a page anyone can open.
+Share a dataset so other researchers can find, cite and reuse it, with its samples, the names of the people who made it, and a page anyone can open.
 
-In this part you create a dataset in your Lake Aurelia project, import four sediment samples from a small file, credit your colleague for collecting them and then open the dataset's page to everyone. It ends with someone who isn't signed in reading your dataset's page. It carries on from [part 2](2-start-a-project.md), with the project and the colleague you added there.
+In this part you create a dataset in your Lake Aurelia project, import four sediment samples from a small file, credit your colleague for collecting them and then open the dataset's page to everyone. You end by opening it as someone who isn't signed in. You carry on from [part 2](2-start-a-project.md), with the project and the colleague you added there.
 
 ## Create the dataset
 
@@ -13,7 +13,7 @@ In this part you create a dataset in your Lake Aurelia project, import four sedi
 5. In **Visibility**, choose **Private**.
 6. Select **Save & continue**.
 
-You're taken to the dataset's page, with the message **Dataset successfully created.** A **Private** badge sits beside its name, and a notice reads **This dataset is private. Only people with access to it can open this page.** While you're still working on a dataset, keep it private. Only you and the people with a level on it or on its project, such as your colleague, can open it.
+You land on the dataset's page, with the message **Dataset successfully created.** A **Private** badge sits beside its name, and a notice reads **This dataset is private. Only people with access to it can open this page.** While you're still working on a dataset, keep it private. Only you and the people who hold a level on it or on its project, such as your colleague, can open it.
 
 ## Describe it
 
@@ -33,11 +33,11 @@ You're taken to the dataset's page, with the message **Dataset successfully crea
 
 4. Select **Save & continue**.
 
-Back on the dataset's page, your abstract fills the **About** panel, with a tab for your methods beside it.
+You're back on the dataset's page with the message **Saved Lake Aurelia core C-14.** Your abstract replaces the invitation to write one, with a **Methods** tab beside it.
 
 ## Write the file
 
-You bring samples into a dataset with a CSV file, which any spreadsheet program can save. The headings go in the first row, and each row after that is one sample. Copy these lines into a text editor and save them as `lake-aurelia-cores.csv`:
+You bring samples into a dataset with a CSV file, which any spreadsheet program can save. Put the headings in the first row and one sample on each row after it. Copy these lines into a text editor and save them as `lake-aurelia-cores.csv`:
 
 ```text
 Name,Local ID,Core number,Depth,Collected on
@@ -52,12 +52,13 @@ Each sample needs a **Name** and a **Core number**. **Depth** is in metres, and 
 ## Import the samples
 
 1. On the dataset's page, in the **What it holds** panel, select **Import data**.
-2. In the window that opens, choose **Sediment samples**.
-3. On the page headed **Import sediment samples**, under **Your file**, select **Choose a file** and pick `lake-aurelia-cores.csv`.
+2. In the window headed **Import**, choose **Sediment samples**.
+3. On the page headed **Import sediment samples**, under **Your file**, select **Choose a file or drop it here** and pick `lake-aurelia-cores.csv`.
 4. Leave the other choices as they are, and select **Upload and check**.
-5. The page is now headed `lake-aurelia-cores.csv is ready to import` and says the file would add four new sediment samples. Select **Import 4 rows**.
+5. Wait for the check to finish. The page reads **Reading every row** meanwhile, and then it's headed `lake-aurelia-cores.csv is ready to import`, with the line **Importing adds 4 new sediment samples.**
+6. Select **Import 4 rows**.
 
-Nothing is written until every row passes its check, so your file goes in whole or not at all. Once the import has run, the page is headed `lake-aurelia-cores.csv was imported`, with the line **Added 4 sediment samples**. Select **See the sediment samples** to see your four samples with their names and depths. Your own files can carry many more columns than these, and a later import can [correct the samples, or be undone](../guides/importing-records.md).
+Nothing is written until every row passes its check, so your file goes in whole or not at all. If a heading in your file isn't recognised, you land on **Match the columns of lake-aurelia-cores.csv** first, where you choose what each column fills and select **Check the file**. Once the import has run, the page is headed `lake-aurelia-cores.csv was imported`, with the line **Added 4 sediment samples**. Select **See the sediment samples** to see your four samples with their names and depths. Your own files can carry many more columns than these, and a later import can [correct the samples, or be undone](../guides/importing-records.md).
 
 ## Credit your colleague
 
@@ -66,8 +67,8 @@ Your colleague can already work on the dataset through the project. Credit them 
 1. On the dataset's page, select the **Contributors** tab.
 2. Beside **People**, select **Add**. A panel headed **Add a person to this dataset** opens.
 3. Type your colleague's name and choose them from the list.
-4. On the step that asks you to select their affiliation on this dataset, choose the organization they work at.
-5. Under **Select roles**, tick **Data Collector**.
+4. Under **Select their affiliation on this dataset**, choose the organization they work at.
+5. Under **Select roles**, tick **Data Collector**. **Project Member** is already ticked, and it stays ticked.
 6. Select **Add** followed by your colleague's first name.
 
 Your colleague is listed under **People**, below you, with their organization under their name. The organization is fixed on the credit, so it stays right even if they move to another institution later. When the citation needs the names in a particular order, you [put them in order](../guides/contributors.md) on this tab.
@@ -75,10 +76,10 @@ Your colleague is listed under **People**, below you, with their organization un
 ## Make it public
 
 1. In the notice at the top of the dataset's page, select **Change visibility**.
-2. Under **Visibility**, choose **Public**.
+2. On the page headed **Edit details**, under **Visibility**, choose **Public**.
 3. Select **Save & continue**.
 
-The **Private** badge now reads **Unpublished**, and the notice reads **Anyone can read this description, but the records stay hidden until the dataset is published.**
+You're back on the dataset's page. The **Private** badge now reads **Unpublished**, and the notice reads **Anyone can read this description, but the records stay hidden until the dataset is published.**
 
 ## Check as a visitor
 
