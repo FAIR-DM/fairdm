@@ -72,9 +72,9 @@ A form mixin is a plain class combined with `forms.ModelForm` in the form of a c
 :end-before: "# Example: the location input on its own"
 ```
 
-### {py:class}`~fairdm.utils.location.forms.LocationFormMixin`
+### {py:class}`~fairdm.contrib.location.forms.LocationFormMixin`
 
-- **What it does**: A mixin in `fairdm.utils.location.forms` that gives a form the location input, the field that [Location fields](../../framework/reference/location.md) documents. Both mixins above include it.
+- **What it does**: A mixin in `fairdm.contrib.location.forms` that gives a form the location input, the field that [Location fields](../../framework/reference/location.md) documents. Both mixins above include it.
 - **Accepts**: A `ModelForm` of any model with the three location fields. A form that needs the location input and none of the rest uses it directly, as this form of a sediment sample's name and location does.
 
 ```{literalinclude} ../example/reference/form_and_filter_mixins.py

@@ -141,7 +141,7 @@ A researcher on a published dataset's team spots a sample they would rather not 
 ### Publishing from the dataset's page
 
 - Publish stands beneath "Ready to publish?" on the dataset's page, drawn with `<c-actions.pending>`, disabled, for someone who may manage a dataset whose data is not public (`fairdm/core/dataset/templates/dataset/dataset_detail.html`; FS-012 US-10). The checklist it will check is FS-012's.
-- `dataset.can_publish` is declared in `Dataset.Meta.permissions`, held at the manage level (`fairdm/contrib/contributors/access.py`) and by the Data Curator across the portal (`fairdm/portal_roles.py`). Nothing a person can reach checks it: `DatasetPublishConfirm` (`fairdm/contrib/import_export/views.py`), an older publish confirmation, is routed nowhere (https://github.com/FAIR-DM/fairdm/issues/347, https://github.com/FAIR-DM/fairdm/issues/616).
+- No permission grants the right to publish a dataset, and no page asks for a publish confirmation. Publishing a dataset is done from the administration pages (https://github.com/FAIR-DM/fairdm/issues/347, https://github.com/FAIR-DM/fairdm/issues/616).
 - The checked process (US-4) is not built. It gives a dataset states from working through review to published, checks the required items at the move to review, has a reviewer the portal nominates decide, and keeps the history of each change. No portal role reviews datasets yet (FS-003); one ships when the process does.
 
 ### Deleting and taking down a published dataset
@@ -184,9 +184,9 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/core/dataset/models.py` (`Dataset.published`, `Dataset.data_is_public`, `DatasetQuerySet.published`, `can_publish` in `Dataset.Meta.permissions`), `fairdm/core/dataset/migrations/0012_dataset_published_alter_dataset_name.py`
+- `fairdm/core/dataset/models.py` (`Dataset.published`, `Dataset.data_is_public`, `DatasetQuerySet.published`), `fairdm/core/dataset/migrations/0012_dataset_published_alter_dataset_name.py`
 - `fairdm/core/managers.py` (`RecordVisibilityMixin.published`, `released_to_everyone`)
 - `fairdm/core/dataset/admin.py` (`DatasetAdmin`), `fairdm/core/dataset/forms.py` (`DatasetForm`, `DatasetCreateForm`), `fairdm/api/serializers.py` (`DatasetSerializer`)
-- `fairdm/core/dataset/templates/dataset/dataset_detail.html` (Publish beneath the checklist), `fairdm/contrib/import_export/views.py` (`DatasetPublishConfirm`)
-- `fairdm/contrib/contributors/access.py`, `fairdm/portal_roles.py` (`dataset.can_publish`), `fairdm/contrib/activity/receivers.py` (`record_published`)
+- `fairdm/core/dataset/templates/dataset/dataset_detail.html` (Publish beneath the checklist)
+- `fairdm/contrib/contributors/access.py`, `fairdm/contrib/activity/receivers.py` (`record_published`)
 - Docs: `docs/about/features/publication.md`, `docs/users/explanation/publication-and-dois.md`, `docs/users/explanation/record-access.md`, `docs/reference/glossary.md` (Published), and `docs/adr/0013-a-listing-shows-published-records-only-for-everyone.md`, `0014-publication-is-a-separate-flag-from-visibility.md`, `0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.md`, `0018-publication-is-a-queryset-method-not-a-default-manager.md`

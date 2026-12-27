@@ -191,7 +191,7 @@ class Project(VisibleModel):
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample
-        from fairdm.utils.location.coverage import spatial_coverage
+        from fairdm.contrib.location.coverage import spatial_coverage
 
         openable = Q(visibility=Visibility.PUBLIC)
         if user is not None and user.is_authenticated:

@@ -1,4 +1,4 @@
-"""Holds only the migrations kept for databases that already applied them."""
+"""App configuration for the location app."""
 
 from django.apps import AppConfig
 from django.utils.translation import gettext_lazy as _

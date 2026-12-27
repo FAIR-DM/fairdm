@@ -9,7 +9,7 @@ from fairdm.autocomplete.fields import DatasetChoiceField, SampleChoiceField
 from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.forms import ManagerOnlyFieldsMixin
 from fairdm.core.image_utils import IMAGE_HELP_TEXT, validate_image_file_size
-from fairdm.utils.location.forms import LocationFormMixin
+from fairdm.contrib.location.forms import LocationFormMixin
 
 from .models import Measurement
 

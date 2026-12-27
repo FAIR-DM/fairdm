@@ -13,9 +13,9 @@ This replaces the `Point` model, which every sample and contributor at the same 
 shared.
 
 The three fields are declared on `Sample` and `Measurement` themselves, not on a shared base
-model, and the code that reads and writes them lives in `fairdm.utils.location`. The app
-`fairdm.contrib.location` stays installed holding only the migrations of the old `Point` model,
-because the historical sample and contributor migrations depend on its app label.
+model, and the code that reads and writes them lives in `fairdm.contrib.location`. The app
+is installed and also holds the migrations of the old `Point` model, because the historical sample
+and contributor migrations depend on its app label.
 
 ## Why
 

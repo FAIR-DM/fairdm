@@ -291,7 +291,7 @@ Every sample type inherits these methods. The examples call them on a core and o
 :end-before: "# SampleQuerySet.inside()"
 ```
 
-### {py:meth}`~fairdm.utils.location.managers.LocatedQuerySet.inside`
+### {py:meth}`~fairdm.contrib.location.managers.LocatedQuerySet.inside`
 
 - **Signature**: `inside(area)`
 - **Accepts**: A polygon, or a `(west, south, east, north)` box in degrees.
@@ -303,7 +303,7 @@ Every sample type inherits these methods. The examples call them on a core and o
 :end-before: "# SampleQuerySet.within_distance()"
 ```
 
-### {py:meth}`~fairdm.utils.location.managers.LocatedQuerySet.within_distance`
+### {py:meth}`~fairdm.contrib.location.managers.LocatedQuerySet.within_distance`
 
 - **Signature**: `within_distance(point, distance)`
 - **Accepts**: A point, and a distance as a `D` measure or a number of metres.
@@ -315,7 +315,7 @@ Every sample type inherits these methods. The examples call them on a core and o
 :end-before: "# SampleQuerySet.nearest()"
 ```
 
-### {py:meth}`~fairdm.utils.location.managers.LocatedQuerySet.nearest`
+### {py:meth}`~fairdm.contrib.location.managers.LocatedQuerySet.nearest`
 
 - **Signature**: `nearest(point)`
 - **Returns**: The samples ordered by distance, each carrying `distance`.

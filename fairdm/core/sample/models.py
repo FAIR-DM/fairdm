@@ -13,7 +13,7 @@ from shortuuid.django_fields import ShortUUIDField
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
-from fairdm.utils.location.db import geography_index, location_constraints
+from fairdm.contrib.location.db import geography_index, location_constraints
 
 from ..abstract import (
     AbstractDate,

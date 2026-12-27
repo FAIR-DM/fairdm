@@ -1,11 +1,11 @@
-"""Tests for the location columns in ``fairdm.utils.location.resources``."""
+"""Tests for the location columns in ``fairdm.contrib.location.resources``."""
 
 import pytest
 from django.core.exceptions import ValidationError
 from import_export.resources import ModelResource
 
 from demo.models import RockSample
-from fairdm.utils.location.resources import LocatedResourceMixin
+from fairdm.contrib.location.resources import LocatedResourceMixin
 
 
 class RockSampleResource(LocatedResourceMixin, ModelResource):

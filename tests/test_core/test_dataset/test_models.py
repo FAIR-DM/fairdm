@@ -31,7 +31,7 @@ from fairdm.factories import (
 )
 from fairdm.factories.contributors import ContributionFactory
 from fairdm.utils.choices import Visibility
-from fairdm.utils.location.coverage import Coverage
+from fairdm.contrib.location.coverage import Coverage
 
 # `DatasetFactory()` defaults to PRIVATE, so tests unrelated to visibility use
 # `Dataset.all_objects`.

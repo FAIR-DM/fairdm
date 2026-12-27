@@ -233,7 +233,7 @@ class LocatedModel(Model):
     It declares the three location fields only. The two check constraints and the
     geography index go in each concrete model's own ``Meta``
     (``location_constraints()`` and ``geography_index()`` in
-    ``fairdm.utils.location.db``). A sample type that declares no ``Meta`` of its own
+    ``fairdm.contrib.location.db``). A sample type that declares no ``Meta`` of its own
     inherits the nearest abstract base's ``Meta``, and constraints there would land on
     a table without the columns.
 

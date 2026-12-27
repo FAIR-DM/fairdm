@@ -7,7 +7,7 @@ from guardian.conf import settings as guardian_settings
 from ordered_model.models import OrderedModelManager, OrderedModelQuerySet
 
 from fairdm.db.models import PrefetchPolymorphicManager, PrefetchPolymorphicQuerySet
-from fairdm.utils.location.managers import LocatedQuerySet
+from fairdm.contrib.location.managers import LocatedQuerySet
 
 
 class OrganizationQuerySet(LocatedQuerySet, PrefetchPolymorphicQuerySet):

@@ -406,7 +406,7 @@ class Dataset(VisibleModel):
         """
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample
-        from fairdm.utils.location.coverage import spatial_coverage
+        from fairdm.contrib.location.coverage import spatial_coverage
 
         samples = Sample.objects.filter(dataset=self).visible_to(user)
         measurements = (

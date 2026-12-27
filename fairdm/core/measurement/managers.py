@@ -6,7 +6,7 @@ from django.db.models import Case, F, When
 from polymorphic.managers import PolymorphicQuerySet
 
 from fairdm.core.managers import RecordVisibilityMixin
-from fairdm.utils.location.managers import Spatial
+from fairdm.contrib.location.managers import Spatial
 
 
 class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):

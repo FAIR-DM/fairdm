@@ -35,7 +35,7 @@ from fairdm.factories import (
 )
 from fairdm.plugins import Plugin
 from fairdm.utils.choices import Visibility
-from fairdm.utils.location.coverage import Coverage
+from fairdm.contrib.location.coverage import Coverage
 
 
 def _plugin_for(record):

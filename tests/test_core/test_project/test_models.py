@@ -36,7 +36,7 @@ from fairdm.factories import (
     UserFactory,
 )
 from fairdm.utils.choices import Visibility
-from fairdm.utils.location.coverage import Coverage
+from fairdm.contrib.location.coverage import Coverage
 
 
 @pytest.mark.django_db

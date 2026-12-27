@@ -36,7 +36,7 @@ from fairdm.db.indexes import trigram_index
 from fairdm.db.models import PolymorphicModel, PrefetchPolymorphicManager
 from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility
-from fairdm.utils.location.db import geography_index
+from fairdm.contrib.location.db import geography_index
 from fairdm.utils.models import PolymorphicMixin
 from fairdm.utils.utils import default_image_path
 

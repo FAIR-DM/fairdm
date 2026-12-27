@@ -1,4 +1,4 @@
-"""Tests for the location input in ``fairdm.utils.location.forms``."""
+"""Tests for the location input in ``fairdm.contrib.location.forms``."""
 
 import pytest
 from bs4 import BeautifulSoup
@@ -12,7 +12,7 @@ from demo.models import RockSample
 from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, UserFactory
 from fairdm.registry.config import ModelConfiguration
-from fairdm.utils.location.forms import (
+from fairdm.contrib.location.forms import (
     Location,
     LocationField,
     LocationWidget,

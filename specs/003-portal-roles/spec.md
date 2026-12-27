@@ -105,7 +105,7 @@ Declared once in `fairdm/portal_roles.py` as `PortalRole` tuples (`name`, `label
 | Role | Permissions | Reaches the admin |
 |---|---|---|
 | Portal Administrator | `auth.view_group`, `contributors.view_person`, `contributors.change_person`, `identity.change_identity`, `identity.view_authority`, `identity.change_authority` | Yes |
-| Data Curator | View, add, change and delete on projects, datasets, samples and measurements and on each one's descriptions, dates and identifiers; sample relations; contributions; literature items; `dataset.import_data` and `dataset.can_publish`; and, read from the registry, every registered sample and measurement type | Yes |
+| Data Curator | View, add, change and delete on projects, datasets, samples and measurements and on each one's descriptions, dates and identifiers; sample relations; contributions; literature items; `dataset.import_data`; and, read from the registry, every registered sample and measurement type | Yes |
 | Community Manager | View and change on people, organisations, affiliations and contributions | Yes |
 | Developer | None | No |
 

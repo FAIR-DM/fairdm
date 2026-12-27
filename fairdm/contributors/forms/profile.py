@@ -11,7 +11,7 @@ from mvp_forms.widgets import ImageInput
 from fairdm.autocomplete.fields import OrganizationChoiceField
 from fairdm.core import image_utils
 from fairdm.forms import ModelForm
-from fairdm.utils.location.forms import LocationField
+from fairdm.contrib.location.forms import LocationField
 
 from ..models import Organization, Person
 from ..profiles import language_names

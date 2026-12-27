@@ -296,7 +296,7 @@ A team works in a private project. One of its datasets is published and public, 
 
 ### Levels
 
-- `ContributionLevel` (`fairdm/contrib/contributors/choices.py`) is view (1), edit (2) and manage (3). `REQUIRED_LEVEL` (`fairdm/contrib/contributors/access.py`) maps every permission the four record types declare to a level: `view_<model>` to view; `add_<model>`, `change_<model>`, `import_data`, `modify_metadata`, `change_project_metadata` and `change_dataset_metadata` to edit; `delete_<model>`, `add_contributor`, `modify_contributor`, `change_project_settings`, `change_dataset_settings` and `can_publish` to manage. A permission it lacks is refused.
+- `ContributionLevel` (`fairdm/contrib/contributors/choices.py`) is view (1), edit (2) and manage (3). `REQUIRED_LEVEL` (`fairdm/contrib/contributors/access.py`) maps every permission the four record types declare to a level: `view_<model>` to view; `add_<model>`, `change_<model>` and `import_data` to edit; `delete_<model>` to manage. A permission it lacks is refused.
 - `RecordLevelBackend` (`fairdm/contrib/contributors/permissions.py`) answers `has_perm` on a core record from `RecordAccess(record)` (`access.py`): the highest level the person holds on the record, its dataset and that dataset's project, read with the record's base type. An inactive person holds nothing. It is registered after `PolymorphicObjectPermissionBackend` and `OrganizationPermissionBackend` and before `PortalRolePermissionBackend` (`fairdm/conf/settings/auth.py`), which answers portal roles (FS-003). Rows django-guardian stores for core records are not read; guardian still serves organisations and a portal's own models.
 - `RecordLevelMixin` (`fairdm/core/managers.py`) gives every core queryset `with_level(user, level)` and `accessible_to(user, level)`, the latter adding every record for someone `PortalRoles.reaches_every_record` admits. Choice lists, filters and the REST API's lists read them.
 - The visibility field and the parent field (a dataset's project, a sample's or measurement's dataset, a project's owner) are offered only to a manager: `ManagerOnlyFieldsMixin.withhold_manager_only_fields` (`fairdm/core/forms.py`) leaves them out of a form for an existing record, and `CreatorCreditMixin` (`fairdm/api/serializers.py`) refuses a changed one through the API and offers as parents only records the caller may edit.
@@ -315,7 +315,7 @@ A team works in a private project. One of its datasets is published and public, 
 
 ### What a contributor is credited on
 
-- `Contributor.credited_object_ids`, `projects`, `datasets`, `samples` and `measurements` read a contributor's credits, registered types included; `get_credit_counts` counts them by kind; `get_collaborators` lists the others on the same records, most shared first; `ContributionQuerySet.by_role` narrows credits by role (`fairdm/contrib/contributors/models.py`, `managers.py`).
+- `Contributor.credited_object_ids`, `projects`, `datasets`, `samples` and `measurements` read a contributor's credits, registered types included; `get_collaborators` lists the others on the same records, most shared first; `ContributionQuerySet.by_role` narrows credits by role (`fairdm/contrib/contributors/models.py`, `managers.py`).
 - `get_public_projects` and `get_public_datasets` are the source of a contributor's page and its Projects and Datasets tabs: public, for every viewer, and today also in no private project (US-17); an organisation's include what it owns. `get_visible_contributions(user)` gives the credits a page may name, and the collaborators are drawn from them. `get_associated_records` gives a contributor's samples and measurements, unfiltered, for the tabs to narrow (FS-013, FS-014).
 
 ### Upgrading
@@ -350,7 +350,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/contrib/contributors/models.py` (`Contribution`, `Contributor.credited_object_ids`, `get_credit_counts`, `get_collaborators`, `get_public_projects`, `get_public_datasets`, `get_associated_records`, `get_visible_contributions`, `ORCID_PATTERN`, `ROR_PATTERN`), `managers.py` (`ContributionQuerySet`), `choices.py` (`ContributionLevel`)
+- `fairdm/contrib/contributors/models.py` (`Contribution`, `Contributor.credited_object_ids`, `get_collaborators`, `get_public_projects`, `get_public_datasets`, `get_associated_records`, `get_visible_contributions`, `ORCID_PATTERN`, `ROR_PATTERN`), `managers.py` (`ContributionQuerySet`), `choices.py` (`ContributionLevel`)
 - `fairdm/contrib/contributors/access.py` (`RecordAccess`, `REQUIRED_LEVEL`), `permissions.py` (`RecordLevelBackend`), `services/crediting.py` (`Crediting`), `services/registries.py` (`Orcid`, `Ror`), `services/merge.py`
 - `fairdm/contrib/contributors/plugins/tab.py`, `tab_base.py`, `tab_people.py`, `tab_organizations.py`, `tab_credits.py`; templates under `fairdm/contrib/contributors/templates/contributors/tab/` and `templates/cotton/contributor/tab/`
 - `fairdm/contrib/contributors/migrations/0022_contribution_level.py`, `0023_levels_from_stored_permissions.py`
