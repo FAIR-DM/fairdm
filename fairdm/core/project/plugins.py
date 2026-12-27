@@ -271,8 +271,8 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         """Name the leads and the contact person, and count everyone else.
 
         Returns:
-            The leads, the contact person, the other contributors, and the counts of people
-            and organisations.
+            The leads, the contact person, the other contributors, and the counts
+            of people and organisations.
         """
         contributions = self.get_contributions()
         ranked_leads, contact, others = [], None, []
