@@ -173,7 +173,7 @@ Every method reads affiliations. A member holds an affiliation of type member or
 
 ## Management of an organization
 
-`manage_organization` is derived and never stored. {py:class}`~fairdm.contrib.contributors.permissions.OrganizationPermissionBackend` answers `user.has_perm("contributors.manage_organization", organization)` like this.
+`manage_organization` is derived and never stored. {py:class}`~fairdm.backends.PolymorphicObjectPermissionBackend` answers `user.has_perm("contributors.manage_organization", organization)` like this.
 
 - For an inactive user or a visitor it answers `False`.
 - For a superuser it answers `True`.

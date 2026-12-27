@@ -1,0 +1,136 @@
+# {py:mod}`fairdm.backends`
+
+```{py:module} fairdm.backends
+```
+
+```{autodoc2-docstring} fairdm.backends
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PolymorphicObjectPermissionBackend <fairdm.backends.PolymorphicObjectPermissionBackend>`
+  - ```{autodoc2-docstring} fairdm.backends.PolymorphicObjectPermissionBackend
+    :summary:
+    ```
+* - {py:obj}`RecordLevelBackend <fairdm.backends.RecordLevelBackend>`
+  - ```{autodoc2-docstring} fairdm.backends.RecordLevelBackend
+    :summary:
+    ```
+* - {py:obj}`PortalRolePermissionBackend <fairdm.backends.PortalRolePermissionBackend>`
+  - ```{autodoc2-docstring} fairdm.backends.PortalRolePermissionBackend
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`MANAGE_ORGANIZATION <fairdm.backends.MANAGE_ORGANIZATION>`
+  - ```{autodoc2-docstring} fairdm.backends.MANAGE_ORGANIZATION
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} MANAGE_ORGANIZATION
+:canonical: fairdm.backends.MANAGE_ORGANIZATION
+:value: >
+   ('contributors.manage_organization', 'manage_organization')
+
+```{autodoc2-docstring} fairdm.backends.MANAGE_ORGANIZATION
+```
+
+````
+
+`````{py:class} PolymorphicObjectPermissionBackend
+:canonical: fairdm.backends.PolymorphicObjectPermissionBackend
+
+Bases: {py:obj}`guardian.backends.ObjectPermissionBackend`
+
+```{autodoc2-docstring} fairdm.backends.PolymorphicObjectPermissionBackend
+```
+
+````{py:method} has_perm(user_obj, perm, obj=None)
+:canonical: fairdm.backends.PolymorphicObjectPermissionBackend.has_perm
+
+```{autodoc2-docstring} fairdm.backends.PolymorphicObjectPermissionBackend.has_perm
+```
+
+````
+
+````{py:method} get_all_permissions(user_obj, obj=None)
+:canonical: fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions
+
+```{autodoc2-docstring} fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions
+```
+
+````
+
+`````
+
+`````{py:class} RecordLevelBackend
+:canonical: fairdm.backends.RecordLevelBackend
+
+Bases: {py:obj}`django.contrib.auth.backends.BaseBackend`
+
+```{autodoc2-docstring} fairdm.backends.RecordLevelBackend
+```
+
+````{py:attribute} supports_object_permissions
+:canonical: fairdm.backends.RecordLevelBackend.supports_object_permissions
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.backends.RecordLevelBackend.supports_object_permissions
+```
+
+````
+
+````{py:attribute} supports_anonymous_user
+:canonical: fairdm.backends.RecordLevelBackend.supports_anonymous_user
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.backends.RecordLevelBackend.supports_anonymous_user
+```
+
+````
+
+````{py:method} has_perm(user_obj, perm, obj=None)
+:canonical: fairdm.backends.RecordLevelBackend.has_perm
+
+```{autodoc2-docstring} fairdm.backends.RecordLevelBackend.has_perm
+```
+
+````
+
+`````
+
+`````{py:class} PortalRolePermissionBackend
+:canonical: fairdm.backends.PortalRolePermissionBackend
+
+Bases: {py:obj}`django.contrib.auth.backends.BaseBackend`
+
+```{autodoc2-docstring} fairdm.backends.PortalRolePermissionBackend
+```
+
+````{py:method} has_perm(user_obj, perm, obj=None)
+:canonical: fairdm.backends.PortalRolePermissionBackend.has_perm
+
+```{autodoc2-docstring} fairdm.backends.PortalRolePermissionBackend.has_perm
+```
+
+````
+
+`````

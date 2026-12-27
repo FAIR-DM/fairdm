@@ -648,7 +648,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Returns:</span>
 <span class="sd">        True when the user holds the permission on the record, or with no record, for the</span>
 <span class="sd">        whole model. On a record, a model-wide grant counts only when it is held through a</span>
-<span class="sd">        shipped portal role (:mod:`fairdm.permissions`).</span>
+<span class="sd">        shipped portal role (:mod:`fairdm.backends`).</span>
 <span class="sd">    """</span>
     <span class="n">cache</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_MEMO_ATTR</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>

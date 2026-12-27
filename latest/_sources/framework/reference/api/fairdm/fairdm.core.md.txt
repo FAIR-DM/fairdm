@@ -35,7 +35,6 @@ fairdm.core.urls
 fairdm.core.formsets
 fairdm.core.forms
 fairdm.core.apps
-fairdm.core.permissions
 fairdm.core.editing
 fairdm.core.sorting
 fairdm.core.related_records

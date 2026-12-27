@@ -3506,6 +3506,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    fairdm.backends
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.backends.html#module-fairdm.backends">module</a>
+</li>
+      </ul></li>
+      <li>
     fairdm.backups
 
       <ul>
@@ -4063,13 +4070,6 @@ window.runMermaid = runMermaid;</script>
 
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#module-fairdm.contrib.contributors.models">module</a>
-</li>
-      </ul></li>
-      <li>
-    fairdm.contrib.contributors.permissions
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#module-fairdm.contrib.contributors.permissions">module</a>
 </li>
       </ul></li>
       <li>
@@ -5080,6 +5080,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#module-fairdm.core.measurement.models">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     fairdm.core.measurement.plugins
 
@@ -5087,8 +5089,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.plugins.html#module-fairdm.core.measurement.plugins">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     fairdm.core.measurement.urls
 
@@ -5115,13 +5115,6 @@ window.runMermaid = runMermaid;</script>
 
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.core.overview.html#module-fairdm.core.overview">module</a>
-</li>
-      </ul></li>
-      <li>
-    fairdm.core.permissions
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.permissions.html#module-fairdm.core.permissions">module</a>
 </li>
       </ul></li>
       <li>
@@ -5514,13 +5507,6 @@ window.runMermaid = runMermaid;</script>
 
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.models.html#module-fairdm.models">module</a>
-</li>
-      </ul></li>
-      <li>
-    fairdm.permissions
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.permissions.html#module-fairdm.permissions">module</a>
 </li>
       </ul></li>
       <li>
@@ -6578,7 +6564,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_all_field_names">get_all_field_names() (FieldInspector method)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.permissions.html#fairdm.core.permissions.PolymorphicObjectPermissionBackend.get_all_permissions">get_all_permissions() (PolymorphicObjectPermissionBackend method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions">get_all_permissions() (PolymorphicObjectPermissionBackend method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.get_all_relationships">get_all_relationships() (Sample method)</a>
 </li>
@@ -7717,13 +7703,11 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.plugins.access.html#fairdm.contrib.plugins.access.has_perm">has_perm() (in module fairdm.contrib.plugins.access)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.OrganizationPermissionBackend.has_perm">(OrganizationPermissionBackend method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.PolymorphicObjectPermissionBackend.has_perm">(PolymorphicObjectPermissionBackend method)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.permissions.html#fairdm.core.permissions.PolymorphicObjectPermissionBackend.has_perm">(PolymorphicObjectPermissionBackend method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.PortalRolePermissionBackend.has_perm">(PortalRolePermissionBackend method)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.permissions.html#fairdm.permissions.PortalRolePermissionBackend.has_perm">(PortalRolePermissionBackend method)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.RecordLevelBackend.has_perm">(RecordLevelBackend method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.RecordLevelBackend.has_perm">(RecordLevelBackend method)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.plugins.html#fairdm.core.plugins.CitationFile.has_permission">has_permission() (CitationFile method)</a>
@@ -9110,6 +9094,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.choices.html#fairdm.contrib.contributors.choices.ContributionLevel.MANAGE">MANAGE (ContributionLevel attribute)</a>
 </li>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.MANAGE_ORGANIZATION">MANAGE_ORGANIZATION (in module fairdm.backends)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.MANAGE_PICKER">MANAGE_PICKER (in module fairdm.contrib.onboarding.picker)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.organization_views.html#fairdm.contrib.onboarding.organization_views.ManageOrganizationsView">ManageOrganizationsView (class in fairdm.contrib.onboarding.organization_views)</a>
@@ -9726,6 +9712,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.apps.html#module-fairdm.apps">fairdm.apps</a>
 </li>
+        <li><a href="framework/reference/api/fairdm/fairdm.backends.html#module-fairdm.backends">fairdm.backends</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.backups.html#module-fairdm.backups">fairdm.backups</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.backups.apps.html#module-fairdm.backups.apps">fairdm.backups.apps</a>
@@ -9885,8 +9873,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.managers.html#module-fairdm.contrib.contributors.managers">fairdm.contrib.contributors.managers</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#module-fairdm.contrib.contributors.models">fairdm.contrib.contributors.models</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#module-fairdm.contrib.contributors.permissions">fairdm.contrib.contributors.permissions</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.html#module-fairdm.contrib.contributors.plugins">fairdm.contrib.contributors.plugins</a>
 </li>
@@ -10186,8 +10172,6 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.overview.html#module-fairdm.core.overview">fairdm.core.overview</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.permissions.html#module-fairdm.core.permissions">fairdm.core.permissions</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.plugins.html#module-fairdm.core.plugins">fairdm.core.plugins</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.portal_ids.html#module-fairdm.core.portal_ids">fairdm.core.portal_ids</a>
@@ -10299,8 +10283,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.menus.html#module-fairdm.menus">fairdm.menus</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.models.html#module-fairdm.models">fairdm.models</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.permissions.html#module-fairdm.permissions">fairdm.permissions</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.plugins.html#module-fairdm.plugins">fairdm.plugins</a>
 </li>
@@ -11087,8 +11069,6 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.organization_views.html#fairdm.contrib.onboarding.organization_views.OrganizationPeopleView">OrganizationPeopleView (class in fairdm.contrib.onboarding.organization_views)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.OrganizationPermissionBackend">OrganizationPermissionBackend (class in fairdm.contrib.contributors.permissions)</a>
-</li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.picker.html#fairdm.contrib.onboarding.picker.OrganizationPicker">OrganizationPicker (class in fairdm.contrib.onboarding.picker)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.organization_views.html#fairdm.contrib.onboarding.organization_views.OrganizationPickView">OrganizationPickView (class in fairdm.contrib.onboarding.organization_views)</a>
@@ -11677,7 +11657,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.db.models.html#fairdm.db.models.PolymorphicModel.Meta">PolymorphicModel.Meta (class in fairdm.db.models)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.permissions.html#fairdm.core.permissions.PolymorphicObjectPermissionBackend">PolymorphicObjectPermissionBackend (class in fairdm.core.permissions)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.PolymorphicObjectPermissionBackend">PolymorphicObjectPermissionBackend (class in fairdm.backends)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.db.models.html#fairdm.db.models.PolymorphicQuerySet">PolymorphicQuerySet (class in fairdm.db.models)</a>
 </li>
@@ -11727,7 +11707,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRole">PortalRole (class in fairdm.portal_roles)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.permissions.html#fairdm.permissions.PortalRolePermissionBackend">PortalRolePermissionBackend (class in fairdm.permissions)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.PortalRolePermissionBackend">PortalRolePermissionBackend (class in fairdm.backends)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles">PortalRoles (class in fairdm.portal_roles)</a>
 </li>
@@ -12417,7 +12397,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.search.html#fairdm.search.RecordKind">RecordKind (class in fairdm.search)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.RecordLevelBackend">RecordLevelBackend (class in fairdm.contrib.contributors.permissions)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.RecordLevelBackend">RecordLevelBackend (class in fairdm.backends)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordLevelMixin">RecordLevelMixin (class in fairdm.core.managers)</a>
 </li>
@@ -13827,18 +13807,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.superuser_required">superuser_required() (in module fairdm.contrib.admin.views)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.OrganizationPermissionBackend.supports_anonymous_user">supports_anonymous_user (OrganizationPermissionBackend attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.RecordLevelBackend.supports_anonymous_user">(RecordLevelBackend attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.RecordLevelBackend.supports_anonymous_user">supports_anonymous_user (RecordLevelBackend attribute)</a>
 </li>
-      </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.OrganizationPermissionBackend.supports_object_permissions">supports_object_permissions (OrganizationPermissionBackend attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.permissions.html#fairdm.contrib.contributors.permissions.RecordLevelBackend.supports_object_permissions">(RecordLevelBackend attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.backends.html#fairdm.backends.RecordLevelBackend.supports_object_permissions">supports_object_permissions (RecordLevelBackend attribute)</a>
 </li>
-      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.tasks.html#fairdm.contrib.contributors.tasks.sync_contributor_identifier">sync_contributor_identifier() (in module fairdm.contrib.contributors.tasks)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.sync_error">sync_error (Contributor attribute)</a>

@@ -35,10 +35,10 @@ fairdm.registry
 :maxdepth: 1
 
 fairdm.throttling
+fairdm.backends
 fairdm.plugins
 fairdm.menus
 fairdm.apps
-fairdm.permissions
 fairdm.models
 fairdm.sitemaps
 fairdm.portal_roles

@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="fairdm.core.permissions" />
+<meta property="og:title" content="fairdm.backends" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.permissions.html" />
+<meta property="og:url" content="framework/reference/api/fairdm/fairdm.backends.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The shared object-permission backend for stored guardian rows on polymorphic models. Sample, Measurement and Contributor( Person/ Organization) are all django-polymorphic models. A permission decla..." />
-<meta name="description" content="The shared object-permission backend for stored guardian rows on polymorphic models. Sample, Measurement and Contributor( Person/ Organization) are all django-polymorphic models. A permission decla..." />
+<meta property="og:description" content="The permission backends a portal registers in AUTHENTICATION_BACKENDS. Each one answers a different object-level question, and Django grants a permission as soon as one backend says yes: Polymorphi..." />
+<meta name="description" content="The permission backends a portal registers in AUTHENTICATION_BACKENDS. Each one answers a different object-level question, and Django grants a permission as soon as one backend says yes: Polymorphi..." />
 
-    <title>fairdm.core.permissions &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.backends &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.core.editing" href="fairdm.core.editing.html" />
-    <link rel="prev" title="fairdm.core.apps" href="fairdm.core.apps.html" /> 
+    <link rel="next" title="fairdm.plugins" href="fairdm.plugins.html" />
+    <link rel="prev" title="fairdm.throttling" href="fairdm.throttling.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.core.permissions">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.backends">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -267,17 +267,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
+<li class="daisy-nav-item"><a aria-current="page" class="current daisy-nav-link menu-active reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.permissions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.permissions</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.sitemaps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.sitemaps</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
@@ -396,12 +396,11 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../../index.html">Framework</a></li>
     <li><a href="../../python-api.html">Python API</a></li>
     <li><a href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a></li>
-    <li><a href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
-    <li aria-current="page"><span class="truncate">fairdm.core.permissions</span></li>
+    <li aria-current="page"><span class="truncate">fairdm.backends</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.core.permissions.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.backends.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
@@ -409,10 +408,22 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.has_perm()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend.get_all_permissions"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.get_all_permissions()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.MANAGE_ORGANIZATION"><code class="docutils literal notranslate"><span class="pre">MANAGE_ORGANIZATION</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.has_perm()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.get_all_permissions()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend.supports_object_permissions"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend.supports_object_permissions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend.supports_anonymous_user"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend.supports_anonymous_user</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend.has_perm()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PortalRolePermissionBackend"><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PortalRolePermissionBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend.has_perm()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -423,27 +434,47 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="module-fairdm.core.permissions">
-<span id="fairdm-core-permissions"></span><h1><a class="reference internal" href="#module-fairdm.core.permissions" title="fairdm.core.permissions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.permissions</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.core.permissions" href="#module-fairdm.core.permissions" title="Link to this heading">¶</a></h1>
-<p>The shared object-permission backend for stored guardian rows on polymorphic models.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Sample</span></code>, <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> and <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> (<code class="docutils literal notranslate"><span class="pre">Person</span></code>/<code class="docutils literal notranslate"><span class="pre">Organization</span></code>) are all
-django-polymorphic models. A permission declared on the polymorphic base, such as
-<code class="docutils literal notranslate"><span class="pre">change_contributor</span></code>, is filed under the base’s content type, but a subclass instance
-(<code class="docutils literal notranslate"><span class="pre">Organization</span></code>) carries its own app label and its own content type.
-<code class="docutils literal notranslate"><span class="pre">guardian.backends.ObjectPermissionBackend.has_perm</span></code> compares the permission’s app label
-against the object’s, and raises <code class="docutils literal notranslate"><span class="pre">WrongAppError</span></code> when neither matches.</p>
-<p><code class="docutils literal notranslate"><span class="pre">OrganizationPermissionBackend</span></code> extends this one, and it is registered directly in
-<code class="docutils literal notranslate"><span class="pre">AUTHENTICATION_BACKENDS</span></code> in place of raw guardian, so that organisations and any model a
-portal defines resolve through it. A project, dataset, sample or measurement never does: its
-rights come from contribution levels (<code class="docutils literal notranslate"><span class="pre">RecordLevelBackend</span></code>), and a stored row grants nothing.</p>
+          <section id="module-fairdm.backends">
+<span id="fairdm-backends"></span><h1><a class="reference internal" href="#module-fairdm.backends" title="fairdm.backends"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.backends" href="#module-fairdm.backends" title="Link to this heading">¶</a></h1>
+<p>The permission backends a portal registers in <code class="docutils literal notranslate"><span class="pre">AUTHENTICATION_BACKENDS</span></code>.</p>
+<p>Each one answers a different object-level question, and Django grants a permission as
+soon as one backend says yes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code> answers from stored django-guardian rows, for
+every model except the four core records, and derives <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> on an
+organisation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend</span></code> answers every question about a project, dataset, sample or
+measurement from the level the user holds on it (ADR 0025).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code> answers for a permission held through a shipped portal
+role.</p></li>
+</ul>
+<p>Because a yes from any backend wins, <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> is refused by name
+everywhere but the one place that derives it.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend" title="fairdm.core.permissions.PolymorphicObjectPermissionBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code></a></p></td>
-<td><p>Normalise a polymorphic instance to its base before the object-level check.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend" title="fairdm.backends.PolymorphicObjectPermissionBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code></a></p></td>
+<td><p>Answer from stored guardian rows, and derive <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.backends.RecordLevelBackend" title="fairdm.backends.RecordLevelBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordLevelBackend</span></code></a></p></td>
+<td><p>Answer every object-level question about a core record.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.backends.PortalRolePermissionBackend" title="fairdm.backends.PortalRolePermissionBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code></a></p></td>
+<td><p>Derive an object-level answer from membership in a shipped portal role.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.backends.MANAGE_ORGANIZATION" title="fairdm.backends.MANAGE_ORGANIZATION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MANAGE_ORGANIZATION</span></code></a></p></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -451,35 +482,129 @@ rights come from contribution levels (<code class="docutils literal notranslate"
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.backends.MANAGE_ORGANIZATION">
+<span class="sig-name descname"><span class="pre">MANAGE_ORGANIZATION</span></span><a class="headerlink" aria-label="Link to this definition: MANAGE_ORGANIZATION" href="#fairdm.backends.MANAGE_ORGANIZATION" title="Link to this definition">¶</a></dt>
+<dd><p>(‘contributors.manage_organization’, ‘manage_organization’)</p>
+</dd></dl>
+
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.permissions.PolymorphicObjectPermissionBackend">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicObjectPermissionBackend</span></span><a class="headerlink" aria-label="Link to this definition: PolymorphicObjectPermissionBackend" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.backends.PolymorphicObjectPermissionBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicObjectPermissionBackend</span></span><a class="headerlink" aria-label="Link to this definition: PolymorphicObjectPermissionBackend" href="#fairdm.backends.PolymorphicObjectPermissionBackend" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">guardian.backends.ObjectPermissionBackend</span></code></p>
-<p>Normalise a polymorphic instance to its base before the object-level check.</p>
-<p>A project, dataset, sample or measurement is refused outright: only a contribution level
-gives rights over those, so a stored row on one grants nothing.</p>
-<p>Gated on the object, not on the permission string: the underlying library only compares
-application labels when the permission carries one, so a gate keyed on that comparison never
-fires for an unqualified permission and the failure becomes a silent denial rather than an
-error. Normalisation only happens when the instance’s real class differs from its
-polymorphic base and that base owns the permission being checked. A record whose
-permissions are declared on its own content type (<code class="docutils literal notranslate"><span class="pre">Organization</span></code>) is left alone.</p>
+<p>Answer from stored guardian rows, and derive <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Sample</span></code>, <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> and <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> are django-polymorphic models. A
+permission declared on the polymorphic base, such as <code class="docutils literal notranslate"><span class="pre">change_contributor</span></code>, is
+filed under the base’s content type, but a subclass instance (<code class="docutils literal notranslate"><span class="pre">Organization</span></code>)
+carries its own. Guardian compares the two and raises <code class="docutils literal notranslate"><span class="pre">WrongAppError</span></code>, so the
+instance is normalised to its base first when the base owns the permission.</p>
+<p>A project, dataset, sample or measurement is refused outright: only a contribution
+level gives rights over those, so a stored row on one grants nothing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> on an organisation is true for an active account with a
+current OWNER affiliation to it (<code class="docutils literal notranslate"><span class="pre">AffiliationQuerySet.owners()</span></code>) and for an active
+superuser. A stored guardian grant of it is never honoured.</p>
+<p>Example:
+Registered in <code class="docutils literal notranslate"><span class="pre">AUTHENTICATION_BACKENDS</span></code> in place of guardian’s own backend::</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>    AUTHENTICATION_BACKENDS = [
+        "django.contrib.auth.backends.ModelBackend",
+        "fairdm.backends.PolymorphicObjectPermissionBackend",
+    ]
+</pre></div>
+</div>
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.permissions.PolymorphicObjectPermissionBackend.has_perm">
-<span class="sig-name descname"><span class="pre">has_perm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_perm" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend.has_perm" title="Link to this definition">¶</a></dt>
-<dd><p>Check the permission against the base instance, denying organisation management.</p>
+<dt class="sig sig-object py" id="fairdm.backends.PolymorphicObjectPermissionBackend.has_perm">
+<span class="sig-name descname"><span class="pre">has_perm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_perm" href="#fairdm.backends.PolymorphicObjectPermissionBackend.has_perm" title="Link to this definition">¶</a></dt>
+<dd><p>Answer from stored rows, or from ownership of an organisation.</p>
 <p>Args:
-user_obj: The user.
+user_obj: The user, or an anonymous user for a visitor.
 perm: The permission, with or without its app label.
 obj: The object the permission is asked on.</p>
 <p>Returns:
-False for a core record. Otherwise whether a stored row grants the permission.</p>
+False for a core record. For <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code> on an organisation,
+whether the user is an active superuser or a current owner. Otherwise
+whether a stored row grants the permission.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.permissions.PolymorphicObjectPermissionBackend.get_all_permissions">
-<span class="sig-name descname"><span class="pre">get_all_permissions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_all_permissions" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend.get_all_permissions" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions">
+<span class="sig-name descname"><span class="pre">get_all_permissions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_all_permissions" href="#fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions" title="Link to this definition">¶</a></dt>
 <dd><p>Merge the permissions filed under the subclass and its polymorphic base.</p>
+<p>Args:
+user_obj: The user.
+obj: The object asked about.</p>
+<p>Returns:
+An empty set for a core record. Otherwise the codenames stored rows grant.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.backends.RecordLevelBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordLevelBackend</span></span><a class="headerlink" aria-label="Link to this definition: RecordLevelBackend" href="#fairdm.backends.RecordLevelBackend" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.auth.backends.BaseBackend</span></code></p>
+<p>Answer every object-level question about a core record.</p>
+<p>A core record is a project, dataset, sample or measurement. The answer is the level
+the user holds on the record, or on a record above it, set against the level the
+permission needs (<code class="docutils literal notranslate"><span class="pre">REQUIRED_LEVEL</span></code>). It answers only for core records of any
+registered type, and only for object-level questions. For anything else it returns
+False and the other backends answer. Rows that django-guardian stores for a core
+record grant nothing.</p>
+<p>Extends <code class="docutils literal notranslate"><span class="pre">BaseBackend</span></code> for its no-op <code class="docutils literal notranslate"><span class="pre">authenticate</span></code> and <code class="docutils literal notranslate"><span class="pre">get_user</span></code>, because
+<code class="docutils literal notranslate"><span class="pre">django.contrib.auth.authenticate()</span></code> introspects every configured backend.</p>
+<p>Attributes:
+supports_object_permissions: Object-level permissions are handled.
+supports_anonymous_user: Anonymous users are passed in, and refused.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.backends.RecordLevelBackend.supports_object_permissions">
+<span class="sig-name descname"><span class="pre">supports_object_permissions</span></span><a class="headerlink" aria-label="Link to this definition: supports_object_permissions" href="#fairdm.backends.RecordLevelBackend.supports_object_permissions" title="Link to this definition">¶</a></dt>
+<dd><p>True</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.backends.RecordLevelBackend.supports_anonymous_user">
+<span class="sig-name descname"><span class="pre">supports_anonymous_user</span></span><a class="headerlink" aria-label="Link to this definition: supports_anonymous_user" href="#fairdm.backends.RecordLevelBackend.supports_anonymous_user" title="Link to this definition">¶</a></dt>
+<dd><p>True</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.backends.RecordLevelBackend.has_perm">
+<span class="sig-name descname"><span class="pre">has_perm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_perm" href="#fairdm.backends.RecordLevelBackend.has_perm" title="Link to this definition">¶</a></dt>
+<dd><p>Grant a permission on a core record when the user’s level is high enough.</p>
+<p>Args:
+user_obj: The user, or an anonymous user for a visitor.
+perm: The permission, with or without its app label.
+obj: The record asked about.</p>
+<p>Returns:
+True when the user is active and holds the level the permission needs.
+False for an inactive user, a permission the table does not know, and any
+object that is not a core record.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.backends.PortalRolePermissionBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PortalRolePermissionBackend</span></span><a class="headerlink" aria-label="Link to this definition: PortalRolePermissionBackend" href="#fairdm.backends.PortalRolePermissionBackend" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.auth.backends.BaseBackend</span></code></p>
+<p>Derive an object-level answer from membership in a shipped portal role.</p>
+<p>A role’s permissions are declared at the model level (<code class="docutils literal notranslate"><span class="pre">fairdm/portal_roles.py</span></code>),
+but <code class="docutils literal notranslate"><span class="pre">ModelBackend</span></code> answers False to every object-level question, so a Data Curator
+holding <code class="docutils literal notranslate"><span class="pre">change_dataset</span></code> could not change any dataset without this backend. Only a
+permission held through one of the four shipped portal roles counts. One granted
+straight to a person, or held through a group the portal made up, answers as before.
+Writes no per-record row.</p>
+<p>Registered last in <code class="docutils literal notranslate"><span class="pre">AUTHENTICATION_BACKENDS</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.backends.PortalRolePermissionBackend.has_perm">
+<span class="sig-name descname"><span class="pre">has_perm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_perm" href="#fairdm.backends.PortalRolePermissionBackend.has_perm" title="Link to this definition">¶</a></dt>
+<dd><p>Answer for a permission held through a shipped portal role.</p>
+<p>Args:
+user_obj: The user.
+perm: The permission, with or without its app label.
+obj: The object asked about.</p>
+<p>Returns:
+Whether a shipped portal role reaches every record with this permission.
+False for a model-level question and for <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -491,12 +616,12 @@ False for a core record. Otherwise whether a stored row grants the permission.</
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.core.apps.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.throttling.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.apps</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></span></span>
               </a>
-              <a href="fairdm.core.editing.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.editing</span></code></span></span>
+              <a href="fairdm.plugins.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -510,10 +635,22 @@ False for a core record. Otherwise whether a stored row grants the permission.</
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.has_perm()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.permissions.PolymorphicObjectPermissionBackend.get_all_permissions"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.get_all_permissions()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.MANAGE_ORGANIZATION"><code class="docutils literal notranslate"><span class="pre">MANAGE_ORGANIZATION</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.has_perm()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PolymorphicObjectPermissionBackend.get_all_permissions"><code class="docutils literal notranslate"><span class="pre">PolymorphicObjectPermissionBackend.get_all_permissions()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend.supports_object_permissions"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend.supports_object_permissions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend.supports_anonymous_user"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend.supports_anonymous_user</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.RecordLevelBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend.has_perm()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PortalRolePermissionBackend"><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.backends.PortalRolePermissionBackend.has_perm"><code class="docutils literal notranslate"><span class="pre">PortalRolePermissionBackend.has_perm()</span></code></a></li>
 </ul>
 </li>
 </ul>
