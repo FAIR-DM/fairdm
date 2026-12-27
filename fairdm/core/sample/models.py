@@ -38,9 +38,11 @@ BASE_SAMPLE_ERROR = _(
 )
 
 
-# PolymorphicModel and BaseModel both define prefetch_manager; mypy flags the clash, as on
-# BasePolymorphicModel.
-class Sample(BasePolymorphicModel, LocatedModel):  # type: ignore[misc]
+# PolymorphicModel and BaseModel both define prefetch_manager; mypy flags the clash, as
+# on BasePolymorphicModel.
+class Sample(  # type: ignore[misc]
+    BasePolymorphicModel, LocatedModel
+):
     """A physical or digital object that is part of a dataset.
 
     A polymorphic model: domain-specific sample types inherit from this base. The base ``Sample``
@@ -360,8 +362,9 @@ class SampleRelation(models.Model):
         Both ``clean()`` and ``save()`` call this, so the refusal holds when saved directly.
 
         Raises:
-            ValidationError: The sample relates to itself, the reverse relationship exists, or
-                the target already descends from the source through other samples.
+            ValidationError: The sample relates to itself, the reverse relationship
+                exists, or the target already descends from the source through other
+                samples.
         """
         if self.source_id and self.target_id and self.source_id == self.target_id:
             raise ValidationError(_("Sample cannot relate to itself"))
@@ -388,7 +391,8 @@ class SampleRelation(models.Model):
             ):
                 raise ValidationError(
                     _(
-                        "Circular relationship detected: the samples would descend from each other."
+                        "Circular relationship detected: the samples would descend "
+                        "from each other."
                     )
                 )
 

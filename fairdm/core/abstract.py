@@ -274,11 +274,12 @@ class BaseModel(models.Model):
 class LocatedModel(Model):
     """Abstract base for records that can be placed on a map: samples and measurements.
 
-    It declares the three location fields only. The two check constraints and the geography
-    index go in each concrete model's own ``Meta`` (``location_constraints()`` and
-    ``geography_index()`` in ``fairdm.utils.location.db``). A sample type that declares no
-    ``Meta`` of its own inherits the nearest abstract base's ``Meta``, and constraints there
-    would land on a table without the columns.
+    It declares the three location fields only. The two check constraints and the
+    geography index go in each concrete model's own ``Meta``
+    (``location_constraints()`` and ``geography_index()`` in
+    ``fairdm.utils.location.db``). A sample type that declares no ``Meta`` of its own
+    inherits the nearest abstract base's ``Meta``, and constraints there would land on
+    a table without the columns.
 
     Attributes:
         location: The point where the record is, in WGS 84.
@@ -296,7 +297,8 @@ class LocatedModel(Model):
     location_elevation = models.FloatField(
         verbose_name=_("elevation"),
         help_text=_(
-            "Metres above mean sea level, and a negative number below it. Needs a location."
+            "Metres above mean sea level, and a negative number below it. "
+            "Needs a location."
         ),
         null=True,
         blank=True,
@@ -304,8 +306,8 @@ class LocatedModel(Model):
     location_uncertainty = models.FloatField(
         verbose_name=_("uncertainty"),
         help_text=_(
-            "The distance in metres from the location within which the true place lies. "
-            "Needs a location."
+            "The distance in metres from the location within which the true place "
+            "lies. Needs a location."
         ),
         null=True,
         blank=True,
@@ -316,12 +318,14 @@ class LocatedModel(Model):
 
 
 class VisibleModel(BaseModel):
-    """Abstract base for the records that carry their own visibility: projects and datasets.
+    """Abstract base for the records with their own visibility: projects and datasets.
 
     Attributes:
         VISIBILITY_CHOICES: The values ``visibility`` takes.
-        visibility: Who may see the record's metadata. A record is private until it is set otherwise.
-        created_by: The person who created the record, set by the server and never editable.
+        visibility: Who may see the record's metadata. A record is private until it
+            is set otherwise.
+        created_by: The person who created the record, set by the server and never
+            editable.
     """
 
     VISIBILITY_CHOICES = Visibility
@@ -333,16 +337,16 @@ class VisibleModel(BaseModel):
         db_index=True,
         help_text=_("Whether the record is private to its team or public."),
     )
-    # Not editable: the creator is written server-side only, never through a form, the admin
-    # or a serializer field.
+    # Not editable: the creator is written server-side only, never through a form, the
+    # admin or a serializer field.
     created_by = models.ForeignKey(
         "contributors.Person",
         on_delete=models.SET_NULL,
         related_name="created_%(class)ss",
         verbose_name=_("created by"),
         help_text=_(
-            "The user who created this record. Left unset if that user's account has since "
-            "been removed."
+            "The user who created this record. Left unset if that user's account has "
+            "since been removed."
         ),
         null=True,
         blank=True,
@@ -355,15 +359,19 @@ class VisibleModel(BaseModel):
     def delete(self, *args, **kwargs):
         """Delete the record in its own savepoint.
 
-        Deleting a published dataset, or a project with public datasets, is refused from a
-        ``pre_delete`` receiver. The savepoint keeps a transaction that catches the refusal usable.
+        Deleting a published dataset, or a project with public datasets, is refused
+        from a ``pre_delete`` receiver. The savepoint keeps a transaction that catches
+        the refusal usable.
         """
         with transaction.atomic():
             return super().delete(*args, **kwargs)
 
 
-# PolymorphicModel must be listed first, or polymorphic behaviour breaks across relations and queries.
-class BasePolymorphicModel(PolymorphicMixin, PolymorphicModel, BaseModel):  # type: ignore[misc]
+# PolymorphicModel must be listed first, or polymorphic behaviour breaks across
+# relations and queries.
+class BasePolymorphicModel(  # type: ignore[misc]
+    PolymorphicMixin, PolymorphicModel, BaseModel
+):
     """Abstract base for the polymorphic core records (samples and measurements).
 
     Attributes:
@@ -382,7 +390,8 @@ class BasePolymorphicModel(PolymorphicMixin, PolymorphicModel, BaseModel):  # ty
         _("Local ID"),
         max_length=255,
         help_text=_(
-            "An alphanumeric identifier the creators use for this record within its dataset."
+            "An alphanumeric identifier the creators use for this record within its "
+            "dataset."
         ),
         null=True,
         blank=True,

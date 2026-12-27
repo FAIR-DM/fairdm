@@ -148,13 +148,15 @@ class ConceptFieldFactory(DjangoModelFactory):
 
 
 def typed_rows(row_factory, name):
-    """Return the post-generation declaration that creates a record's typed rows on request.
+    """Return the post-generation declaration that creates a record's typed rows.
 
-    ``ProjectFactory(descriptions=2)`` creates two rows. ``descriptions__types=[...]`` names the
-    types, which otherwise are the ones the row model's collection offers, in order.
+    ``ProjectFactory(descriptions=2)`` creates two rows. ``descriptions__types=[...]``
+    names the types, which otherwise are the ones the row model's collection offers, in
+    order.
 
     Args:
-        row_factory: The factory for the row model, such as ``ProjectDescriptionFactory``.
+        row_factory: The factory for the row model, such as
+            ``ProjectDescriptionFactory``.
         name: The declaration's name, ``"descriptions"`` or ``"dates"``.
 
     Returns:
@@ -178,12 +180,14 @@ def typed_rows(row_factory, name):
             invalid_types = [t for t in types if t not in valid_types]
             if invalid_types:
                 raise ValueError(
-                    f"Invalid {singular} types: {invalid_types}. Valid types are: {valid_types}"
+                    f"Invalid {singular} types: {invalid_types}. "
+                    f"Valid types are: {valid_types}"
                 )
 
         if extracted > len(types):
             raise ValueError(
-                f"Cannot create {extracted} {name} with only {len(types)} types provided. "
+                f"Cannot create {extracted} {name} with only {len(types)} types "
+                f"provided. "
                 f"Pass {name}__types=[...] with at least {extracted} types."
             )
 

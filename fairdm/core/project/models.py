@@ -265,7 +265,7 @@ class ProjectDescription(AbstractDescription):
         verbose_name_plural = _("project descriptions")
 
     def clean(self):
-        """Refuse a second description of a type the project already carries, naming the type."""
+        """Refuse a second description of a type the project already carries."""
         super().clean()
         if self.related_id and self.type_id:
             existing = (

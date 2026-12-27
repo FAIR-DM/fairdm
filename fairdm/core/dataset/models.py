@@ -466,7 +466,8 @@ def prevent_published_dataset_deletion(sender, instance, **kwargs):
 class DatasetDescription(AbstractDescription):
     """Typed prose about a dataset, at most one description per type.
 
-    A database constraint enforces it, and ``clean()`` names the type in the error a form shows.
+    A database constraint enforces it, and ``clean()`` names the type in the error a
+    form shows.
     """
 
     type = ConceptField(
@@ -484,7 +485,7 @@ class DatasetDescription(AbstractDescription):
     )
 
     def clean(self):
-        """Refuse a second description of a type the dataset already carries, naming the type."""
+        """Refuse a second description of a type the dataset already carries."""
         super().clean()
         if self.related_id and self.type_id:
             existing = (
@@ -509,7 +510,8 @@ class DatasetDescription(AbstractDescription):
 class DatasetDate(AbstractDate):
     """Typed dates marking points in a dataset's life, at most one date per type.
 
-    A database constraint enforces it, and a form reports a second one as a validation error.
+    A database constraint enforces it, and a form reports a second one as a
+    validation error.
     The collection end cannot precede the collection start.
     """
 

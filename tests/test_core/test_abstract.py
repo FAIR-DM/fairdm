@@ -142,7 +142,7 @@ class TestAddContributor:
 
 @pytest.mark.django_db
 class TestGetAllContributors:
-    def test_a_credited_person_and_the_organisation_they_are_credited_under_are_both_listed(
+    def test_a_credited_person_and_their_organisation_are_both_listed(
         self,
     ):
         dataset = DatasetFactory.create()

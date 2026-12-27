@@ -31,7 +31,7 @@ def status_action_description(status):
 
 
 class DescriptionInline(OneRowPerTypeInline):
-    """Inline admin for project descriptions, limited to one row per description type."""
+    """Inline admin for project descriptions, one row per description type."""
 
     model = ProjectDescription
 

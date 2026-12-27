@@ -12,11 +12,12 @@ CORE_MAPPING = {
 def portal_id_prefix(model_label):
     """Return the letter a model's portal IDs start with.
 
-    ``CORE_MAPPING`` is the one place the letters are declared, and the models' ``uuid`` fields
-    and the permalink routes read them from it.
+    ``CORE_MAPPING`` is the one place the letters are declared. The models' ``uuid``
+    fields and the permalink routes read them from it.
 
     Args:
-        model_label: The model as ``"app_label.ModelName"``, as ``CORE_MAPPING`` names it.
+        model_label: The model as ``"app_label.ModelName"``, as ``CORE_MAPPING``
+            names it.
 
     Returns:
         The single letter.
