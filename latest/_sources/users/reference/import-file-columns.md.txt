@@ -13,17 +13,17 @@ An import file holds the samples or measurements of one type, one record to a ro
 
 ## The file
 
-- **Formats**: CSV (`.csv`), tab-separated text (`.tsv`), Excel (`.xlsx`) and OpenDocument (`.ods`). The file's extension decides how it's read.
-- **Size**: Up to 20 MB and 50,000 rows. Split a larger file into several.
-- **Layout**: Headings in the first row, then one record on each row. An Excel or OpenDocument file is read from its first sheet only.
-- **Text**: A CSV or TSV file is read as UTF-8, with or without a byte order mark, then as Windows-1252.
-- **Headings**: Columns may come in any order, and you may leave out any column a new record doesn't need. Two columns can't share a heading. A heading matches a column whatever its case, spaces, hyphens or underscores, so "Local ID", "local_id" and "LOCAL-ID" are the same.
+- Formats: CSV (`.csv`), tab-separated text (`.tsv`), Excel (`.xlsx`) and OpenDocument (`.ods`). The file's extension decides how it's read.
+- Size: Up to 20 MB and 50,000 rows. Split a larger file into several.
+- Layout: Headings in the first row, then one record on each row. An Excel or OpenDocument file is read from its first sheet only.
+- Text: A CSV or TSV file is read as UTF-8, with or without a byte order mark, then as Windows-1252.
+- Headings: Columns may come in any order, and you may leave out any column a new record doesn't need. Two columns can't share a heading. A heading matches a column whatever its case, spaces, hyphens or underscores, so "Local ID", "local_id" and "LOCAL-ID" are the same.
 
 For example, `lake-aurelia-cores.csv` saved from a spreadsheet, with five headings and four rows, is well within the limits.
 
 ## How cells are written
 
-Each column's kind decides how you write its cells. The panel on the import page gives each column's kind in these words.
+You write each cell as its column's kind requires. The import page's panel gives each column's kind in these words.
 
 | Kind | Write it as | Example |
 |---|---|---|
@@ -43,27 +43,27 @@ Every sample type and every measurement type has these columns, in this order.
 
 ### Portal ID
 
-- **Kind**: The identifier the portal gave a record.
-- **Required**: No. Leave it empty for a new record.
-- **What it does**: A row with a portal ID updates the record it names, which must be in this dataset and of this type. Keep the column when you edit a file you exported.
-- **Also recognised as**: "uuid", "id", "record id".
+- Kind: The identifier the portal gave a record.
+- Required: No. Leave it empty for a new record.
+- What it does: A row with a portal ID updates the record it names, which must be in this dataset and of this type. Keep the column when you edit a file you exported.
+- Also recognised as: "uuid", "id", "record id".
 
 Example: `s8T2as4Lg6UQKuW25tbFmfE`
 
 ### Local ID
 
-- **Kind**: Text, up to 255 characters.
-- **Required**: No.
-- **What it does**: Your own identifier for the record within the dataset, such as a field number. A row with no portal ID updates the record in this dataset that has this Local ID. Give every row one if you'll import the same file more than once, or the second import adds every row again.
-- **Also recognised as**: "field id", "lab id".
+- Kind: Text, up to 255 characters.
+- Required: No.
+- What it does: Your own identifier for the record within the dataset, such as a field number. A row with no portal ID updates the record in this dataset that has this Local ID. Give every row one if you'll import the same file more than once, or the second import adds every row again.
+- Also recognised as: "field id", "lab id".
 
 Example: `C-14-30`
 
 ### Name
 
-- **Kind**: Text, up to 300 characters.
-- **Required**: Yes, for a new record.
-- **What it does**: The name the record is listed and linked under. A name never finds an existing record, because two records may share one.
+- Kind: Text, up to 300 characters.
+- Required: Yes, for a new record.
+- What it does: The name the record is listed and linked under. A name never finds an existing record, because two records may share one.
 
 Example: `Core 14 at 30 cm`
 
@@ -73,18 +73,18 @@ A measurement type has two more columns after **Name**.
 
 ### Sample
 
-- **Kind**: A sample.
-- **Required**: Yes, for a new record.
-- **What it does**: Names the sample the measurement was made on, by its portal ID, or by its Local ID when the sample is in this dataset. A sample in another dataset is named by its portal ID.
-- **Also recognised as**: "sample id", "sample portal id".
+- Kind: A sample.
+- Required: Yes, for a new record.
+- What it does: Names the sample the measurement was made on, by its portal ID, or by its Local ID when the sample is in this dataset. A sample in another dataset is named by its portal ID.
+- Also recognised as: "sample id", "sample portal id".
 
 Example: `C-14-30`
 
 ### Sample name
 
-- **Kind**: Text.
-- **Required**: No.
-- **What it does**: Nothing on import. An export writes the sample's name here to help you read the file, and an import ignores it.
+- Kind: Text.
+- Required: No.
+- What it does: Nothing on import. An export writes the sample's name here to help you read the file, and an import ignores it.
 
 Example: `Core 14 at 30 cm`
 

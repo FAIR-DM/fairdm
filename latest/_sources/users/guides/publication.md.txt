@@ -2,7 +2,7 @@
 
 Make your dataset public when you're ready to tell people what it holds, and publish it when you're ready to release the data itself.
 
-The two steps are separate so that you can describe your work openly long before the data is ready to share. Making a dataset public opens its page: the description, dates, identifiers and the counts it shows. Publishing releases what's inside it, its samples and measurements. Neither one gives your dataset a DOI. That comes from a data repository, outside the portal.
+You can describe your work openly long before the data is ready to share, because the two steps are separate. When you make a dataset public, anyone can open its page: the description, dates, identifiers and the counts it shows. When it's published, its samples and measurements are released too. Neither step gives your dataset a DOI. That comes from a data repository, outside the portal.
 
 ## Public or published
 
@@ -12,7 +12,7 @@ You can tell where your dataset stands from the badge on its page:
 - **Unpublished**: anyone can read the dataset's page, but its samples and measurements stay hidden from everyone outside your team.
 - **Published**: anyone can open the dataset and everything in it.
 
-You set the first two yourself with **Visibility**. Publishing is a separate step, so nobody can release your data by accident while editing a description.
+You set the first two yourself with **Visibility**. Publishing is a separate step, so you can't release your data by accident while editing a description.
 
 ## Make it public
 
@@ -61,12 +61,12 @@ A DOI is issued by a data repository once it has accepted your dataset and commi
 When a repository gives your dataset a DOI, add it to the dataset's [identifiers](editing-and-deleting.md#add-identifiers). It's looked up at doi.org when you save, so a typo is caught early. From then on:
 
 - The dataset page shows the DOI as a link.
-- The dataset's citation points to the DOI instead of the portal page. Without one, it uses the dataset's permanent link, and a note on the page says so.
+- The dataset's citation points to the DOI instead of the portal page. Without one, it uses the dataset's **Permalink**, and a note on the page says so.
 
-If your dataset is described in a paper or report of its own, [choose that publication](literature.md#link-a-publication) as its **Data publication**. The page then asks readers to cite the publication rather than the dataset page.
+If your dataset is described in a paper or report of its own, [choose that publication](literature.md#link-a-publication) as its **Data publication**. Readers are then asked to cite the publication rather than the dataset page.
 
 ## Preparing for a repository
 
-You move your dataset into a repository outside the portal, but two things here help you get there. **Ready to publish?** shows the gaps before the repository finds them. **Metadata** on the dataset page gives you its description in [DataCite form](metadata-formats.md), which repositories read. In that form, the people the dataset's citation names become its creators, and everyone else you credited becomes a contributor.
+You move your dataset into a repository yourself, outside the portal, and two things here help you get there. **Ready to publish?** shows you the gaps before the repository finds them. **Metadata** on your dataset's page gives you its description in [DataCite form](metadata-formats.md), which repositories read. In that form, the people your dataset's citation names become its creators, and everyone else you credited becomes a contributor.
 
-Neither of them submits anything, and a repository may ask for more than the portal holds.
+Neither submits anything for you, and a repository may ask for more than you've recorded here.

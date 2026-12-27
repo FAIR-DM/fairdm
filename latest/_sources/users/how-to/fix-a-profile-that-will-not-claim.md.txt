@@ -6,7 +6,7 @@ Someone may have credited you before you had an account, which left a profile wi
 
 ## No ORCID button
 
-Your portal hasn't set up signing in with ORCID.
+If the sign-in page has no ORCID button, your portal hasn't set up signing in with ORCID.
 
 Ask your portal's administrators to set it up. Until they do, you can't claim a profile with your ORCID iD.
 

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/tutorial/5-check-the-configuration.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You finish by checking your portal’s configuration for the mistakes that make a portal unsafe or broken. One command runs every check and tells you what is left to fix. In this part you run the con..." />
-<meta name="description" content="You finish by checking your portal’s configuration for the mistakes that make a portal unsafe or broken. One command runs every check and tells you what is left to fix. In this part you run the con..." />
+<meta property="og:description" content="Before your community arrives, one command tells you which mistakes in your portal’s configuration would make it unsafe or broken. In this part you run the configuration checks on the server where ..." />
+<meta name="description" content="Before your community arrives, one command tells you which mistakes in your portal’s configuration would make it unsafe or broken. In this part you run the configuration checks on the server where ..." />
 
     <title>5. Check the configuration &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -247,23 +247,23 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="check-the-configuration">
 <span id="5-check-the-configuration"></span><h1>5. Check the configuration<a class="headerlink" aria-label="Link to this heading: 5. Check the configuration" href="#check-the-configuration" title="Link to this heading">¶</a></h1>
-<p>You finish by checking your portal’s configuration for the mistakes that make a portal unsafe or broken. One command runs every check and tells you what is left to fix.</p>
-<p>In this part you run the configuration checks on the server where your portal runs. You finish with the checks reporting no errors, or with a list of what to fix and where to read about each item.</p>
+<p>Before your community arrives, one command tells you which mistakes in your portal’s configuration would make it unsafe or broken.</p>
+<p>In this part you run the configuration checks on the server where your portal runs. You finish with a list of what is left to fix, or with a list that holds no errors.</p>
 <section id="run-the-checks">
 <h2>Run the checks<a class="headerlink" aria-label="Link to this heading: Run the checks" href="#run-the-checks" title="Link to this heading">¶</a></h2>
-<p>On the server, in the folder the portal was deployed from, run:</p>
+<p>On the server, in the folder your portal was deployed from, run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
 </pre></div>
 </div>
 </section>
 <section id="see-the-result">
 <h2>See the result<a class="headerlink" aria-label="Link to this heading: See the result" href="#see-the-result" title="Link to this heading">¶</a></h2>
-<p>You see what the command finds under <strong>ERRORS</strong> and <strong>WARNINGS</strong>. A portal deployed as the portal developers’ tutorial describes has no errors. When nothing at all is left, it prints “System check identified no issues” and the number of messages it silenced.</p>
-<p>Each problem starts with an id. You find a FairDM id, such as <code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code>, explained on the <a class="reference internal" href="../reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a> reference page with how to fix it, and one from Django, such as <code class="docutils literal notranslate"><span class="pre">security.W004</span></code>, in Django’s own documentation. Fix each one and run the command again until it reports no errors. A portal that stops at start-up names its problems the same way, and <a class="reference internal" href="../how-to/fix-a-portal-that-will-not-start.html"><span class="std std-doc">Fix a portal that will not start</span></a> goes through them.</p>
+<p>The command prints what it finds under <strong>ERRORS</strong>, <strong>WARNINGS</strong> and <strong>INFOS</strong>, and ends with a line such as “System check identified 1 issue (1 silenced).”. A portal deployed as the portal developers’ tutorial describes has no errors. The entry <code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code>, which lists the pages attached to each kind of record, is information and always appears.</p>
+<p>Each problem starts with an id. You find a FairDM id, such as <code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code>, on the <a class="reference internal" href="../reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a> reference page with how to fix it, and a Django id, such as <code class="docutils literal notranslate"><span class="pre">security.W004</span></code>, in Django’s own documentation. Fix each error and run the command again until none is left. A portal that stops at start-up names its problems the same way, and <a class="reference internal" href="../how-to/fix-a-portal-that-will-not-start.html"><span class="std std-doc">Fix a portal that will not start</span></a> goes through them.</p>
 </section>
 <section id="what-you-have-done">
 <h2>What you have done<a class="headerlink" aria-label="Link to this heading: What you have done" href="#what-you-have-done" title="Link to this heading">¶</a></h2>
-<p>Your sediment cores portal now introduces itself by name, accepts sign-ups, has a Community Manager and a Data Curator, asks everyone to agree to its terms and passes its checks.</p>
+<p>Your sediment cores portal now has its own name, accepts sign-ups, has a Community Manager and a Data Curator, asks everyone to agree to its terms and has no configuration errors.</p>
 <p>Your Community Manager’s first work is usually the profiles of people who were credited before they joined, which they look after as <a class="reference internal" href="../guides/people-and-profiles.html"><span class="std std-doc">People and profiles</span></a> describes. Yours as Data Curator comes when a dataset’s team is ready to <a class="reference internal" href="../guides/projects-and-datasets.html#releasing-a-datasets-data"><span class="std std-ref">release its data</span></a>.</p>
 </section>
 </section>

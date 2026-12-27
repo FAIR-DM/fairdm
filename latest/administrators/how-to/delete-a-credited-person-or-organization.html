@@ -248,7 +248,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="delete-a-credited-person-or-organization">
 <h1>Delete a credited person or organization<a class="headerlink" aria-label="Link to this heading: Delete a credited person or organization" href="#delete-a-credited-person-or-organization" title="Link to this heading">¶</a></h1>
 <p>You can’t delete a person or an organization while they are credited on a project, dataset, sample or measurement, because the credit feeds the record’s citation and published metadata. To delete one, you take them off every record first.</p>
-<p>You rarely need to delete. When the same researcher appears twice, merge the two, as <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes, and the credits move onto the record you keep. When a person has asked not to be named, a Community Manager withholds their name and the credits stay, as <a class="reference internal" href="../guides/people-and-profiles.html#withholding-a-name"><span class="std std-ref">People and profiles</span></a> describes. This guide is for what is left: a profile that never should have existed, such as a test entry, or an organization made by mistake.</p>
+<p>You rarely need to. When the same researcher appears twice, you merge the two, as <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes, and the credits move onto the record you keep. When a person has asked not to be named, you withhold their name and the credits stay, as <a class="reference internal" href="../guides/people-and-profiles.html#withholding-a-name"><span class="std std-ref">People and profiles</span></a> describes. This guide is for what is left: a profile that never should have existed, such as a test entry, or an organization made by mistake.</p>
 <p>You need a superuser account to delete a person or an organization. To remove a contributor from a record, you need the <strong>Can manage</strong> level on it, or the Data Curator role.</p>
 <section id="find-the-records">
 <h2>Find the records<a class="headerlink" aria-label="Link to this heading: Find the records" href="#find-the-records" title="Link to this heading">¶</a></h2>
@@ -260,23 +260,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Open the record’s page in the portal and choose <strong>Contributors</strong>.</p></li>
 <li><p>Choose <strong>Remove</strong> beside the person, and confirm.</p></li>
 </ol>
-<p>You can’t remove the last person who can manage a record: the portal refuses. Give someone else <strong>Can manage</strong> first.</p>
+<p>You can’t remove the last person who can manage a record. You are refused with “Ingrid Halvorsen is the only person who can manage this dataset. Give someone else “Can manage” first.” Give someone else <strong>Can manage</strong>, then remove the person.</p>
 </section>
 <section id="remove-the-organizations-credits">
 <h2>Remove the organization’s credits<a class="headerlink" aria-label="Link to this heading: Remove the organization’s credits" href="#remove-the-organizations-credits" title="Link to this heading">¶</a></h2>
-<p>An organization can be credited on a record itself, and people on the record can be credited from it. Both have to go.</p>
+<p>An organization can be credited on a record itself, and people on the record can be credited from it. You remove both.</p>
 <ol class="arabic simple">
 <li><p>Open the record’s page in the portal and choose <strong>Contributors</strong>.</p></li>
 <li><p>For each person credited from the organization, choose <strong>Edit</strong>, pick another organization or none, and choose <strong>Save</strong>.</p></li>
 <li><p>Choose <strong>Remove</strong> beside the organization, and confirm.</p></li>
 </ol>
-<p>If you remove the organization while someone is still credited from it, the portal refuses with a message that names them, such as “University of Bergen cannot be removed while Ingrid Halvorsen, Tomas Berg are credited from it.”</p>
-<p>You can’t delete an organization that owns a project either. Open the project under <strong>Project</strong>, then <strong>Projects</strong>, and clear its <strong>Owner</strong> in the <strong>Access &amp; Visibility</strong> section, or choose another.</p>
+<p>If you remove the organization while someone is still credited from it, you are refused with a message that names them, such as “University of Bergen cannot be removed while Ingrid Halvorsen, Tomas Berg are credited from it.”</p>
+<p>An organization that owns a project can’t be deleted either. Open the project under <strong>Project</strong>, then <strong>Projects</strong>, and clear its <strong>Owner</strong> in the <strong>Access &amp; Visibility</strong> section, or choose another.</p>
 </section>
 <section id="delete">
 <h2>Delete<a class="headerlink" aria-label="Link to this heading: Delete" href="#delete" title="Link to this heading">¶</a></h2>
 <p>When no record lists them, return to the administration interface, choose <strong>Delete</strong> again and confirm.</p>
-<p>The person or organization is gone, and you’ll see that the records that credited them no longer name them. Their citations are built from the contributors that remain. A person’s affiliations and email addresses go with them, and an organization’s members lose that affiliation.</p>
+<p>The records that credited them no longer name them, and their citations are built from the contributors that remain. A person’s affiliations and email addresses go with them, and an organization’s members lose that affiliation.</p>
 </section>
 </section>
 

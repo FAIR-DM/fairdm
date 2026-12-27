@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/reference/role-permissions.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="When you need to know exactly what a role lets someone do, look it up here. FairDM fixes each role’s permissions, so they are the same on every portal. You give roles on a person’s page, as Portal ..." />
-<meta name="description" content="When you need to know exactly what a role lets someone do, look it up here. FairDM fixes each role’s permissions, so they are the same on every portal. You give roles on a person’s page, as Portal ..." />
+<meta property="og:description" content="When you need to know exactly what a role lets someone do, look it up here. The permissions of each role are the same on every portal, and you can’t change them. You give roles on a person’s page, ..." />
+<meta name="description" content="When you need to know exactly what a role lets someone do, look it up here. The permissions of each role are the same on every portal, and you can’t change them. You give roles on a person’s page, ..." />
 
     <title>Role permissions &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,8 +248,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="role-permissions">
 <h1>Role permissions<a class="headerlink" aria-label="Link to this heading: Role permissions" href="#role-permissions" title="Link to this heading">¶</a></h1>
-<p>When you need to know exactly what a role lets someone do, look it up here. FairDM fixes each role’s permissions, so they are the same on every portal.</p>
-<p>You give roles on a person’s page, as <a class="reference internal" href="../guides/portal-roles.html"><span class="std std-doc">Portal roles</span></a> describes. The permission names below are the ones you see under <strong>Authentication and Authorization</strong>, then <strong>Groups</strong>, where a Portal Administrator can read each role and only a superuser can change a group. A permission you add to a role there is taken away again the next time the database is brought up to date, and one you remove is put back.</p>
+<p>When you need to know exactly what a role lets someone do, look it up here. The permissions of each role are the same on every portal, and you can’t change them.</p>
+<p>You give roles on a person’s page, as <a class="reference internal" href="../guides/portal-roles.html"><span class="std std-doc">Portal roles</span></a> describes. The permission names below are the ones you see under <strong>Authentication and Authorization</strong>, then <strong>Groups</strong>. A Portal Administrator can read each role there, and only a superuser can change a group. A permission you add to a role is taken away again the next time you run <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, and one you remove is put back.</p>
 <section id="portal-administrator">
 <h2>Portal Administrator<a class="headerlink" aria-label="Link to this heading: Portal Administrator" href="#portal-administrator" title="Link to this heading">¶</a></h2>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -291,7 +291,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Sample relationships</p></td>
 </tr>
 <tr class="row-even"><td><p>Can view, add, change and delete</p></td>
-<td><p>Every sample and measurement type your portal registers, worked out from the types each time the roles are set</p></td>
+<td><p>Every sample and measurement type your portal registers</p></td>
 </tr>
 <tr class="row-odd"><td><p>Can view, add, change and delete</p></td>
 <td><p>Literature items</p></td>
@@ -333,15 +333,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>Holding the role, not these permissions, is what lets you invite and merge people, decide <strong>Requests to review</strong> and edit the profiles of people nobody can sign in to and of organizations. A group of your own with the same permissions does not give you those.</p>
+<p>Inviting and merging people, deciding <strong>Requests to review</strong> and editing the profiles of people nobody can sign in to and of organizations all need the role itself. A group of your own with the same permissions doesn’t give you them.</p>
 </section>
 <section id="developer">
 <h2>Developer<a class="headerlink" aria-label="Link to this heading: Developer" href="#developer" title="Link to this heading">¶</a></h2>
-<p>The role holds no permission. It lists its holders on your portal’s team page and lets them into nothing.</p>
+<p>The role holds no permission. It lists you on your portal’s team page and lets you into nothing.</p>
 </section>
 <section id="groups-of-your-own">
 <h2>Groups of your own<a class="headerlink" aria-label="Link to this heading: Groups of your own" href="#groups-of-your-own" title="Link to this heading">¶</a></h2>
-<p>As a superuser you can add a group for a job the roles do not cover, such as writing legal documents, and give it any permissions. A Portal Administrator is offered only the four roles on a person’s page, so only you, as superuser, give such a group to people. A permission from a group of your own works in the administration interface, and never gives a right over a particular record on the portal’s pages, as <a class="reference internal" href="../guides/access-to-records.html#permissions-that-grant-nothing"><span class="std std-ref">Access to records</span></a> explains.</p>
+<p>As a superuser you can add a group for a job the roles don’t cover, such as writing legal documents, and give it any permissions. On a person’s page a Portal Administrator is offered only the four roles, so only you, as superuser, give such a group to people. A permission from a group of your own works in the administration interface. It never gives a right over a particular record on the portal’s pages, as <a class="reference internal" href="../guides/access-to-records.html#permissions-that-grant-nothing"><span class="std std-ref">Access to records</span></a> explains.</p>
 </section>
 </section>
 

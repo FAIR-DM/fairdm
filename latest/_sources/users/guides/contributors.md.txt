@@ -2,7 +2,7 @@
 
 Credit everyone who worked on your project, dataset, sample or measurement, so their names travel with it wherever it's cited.
 
-Fieldwork, lab work and data management rarely show up in a list of papers. When you credit a colleague on a record, the work they did is attributed to them, and someone who wants to reuse your data knows who collected it and who to ask. A record with nobody credited is hard to cite and hard to trust. You credit people and organizations in the same way on all four kinds of record. Only the roles you can give them change from one kind to the next.
+Fieldwork, lab work and data management rarely show up in a list of papers. When you credit a colleague on a record, the work they did is attributed to them, and someone who wants to reuse your data knows who collected it and who to ask. A record with nobody credited is hard to cite and hard to trust. You credit people and organizations the same way on all four kinds of record, and only the roles you can give them change from one kind to the next.
 
 Crediting someone and giving them access are related but not the same. A person you credit can open the record even while it's private, and you choose separately whether they may [change it](access.md).
 
@@ -53,7 +53,7 @@ Everything on the sheet is saved together, so if one part is refused, nothing ch
 
 On a project or a dataset, everyone you credit holds Project Member, and you can't untick it. When you create a project or a dataset yourself, you're credited as Creator, Project Member and Contact Person, at **Can manage**.
 
-Roles never change what anyone may do on the record. Someone credited as Data Collector on your dataset can't edit it unless you also give them **Can edit**.
+Roles never change what anyone may do on the record. Someone you credit as Data Collector on your dataset can't edit it unless you also give them **Can edit**.
 
 ## Who the citation names
 
@@ -105,4 +105,4 @@ Removing someone also takes away the access their credit gave them. Two things s
 
 ## Why credit matters
 
-A credit holds what a data repository asks for about each author: the name, the given and family names, the ORCID iD or ROR ID, and the one organization they were credited from. That's why you're asked for these details when you credit someone. The DataCite metadata written for your dataset carries them, so a repository gets your authors and their institutions without you typing them out again. If someone corrects their name or adds an ORCID iD to their profile, every record that credits them shows the change.
+When you credit someone, you give a data repository what it asks for about each author: the name, the given and family names, the ORCID iD or ROR ID, and the one organization they were credited from. The DataCite metadata of your dataset carries them, so you don't type your authors out again when you submit it. If someone corrects their name or adds an ORCID iD to their profile, every record that credits them shows the change.

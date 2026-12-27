@@ -9,7 +9,7 @@ myst:
 
 Bring your samples and measurements in from a spreadsheet, and see what every row would do before anything is saved.
 
-A field campaign or a lab run produces dozens or hundreds of records at once, and typing them in one at a time invites mistakes. So you can't add a single sample or measurement through a form. You import a file instead. Each import is one file of one type of sample or measurement, brought into one dataset. You see what every row would add and change, and nothing is written until you say so. If something turns out wrong afterwards, you can undo the whole import, as long as nobody has touched its records since.
+A field campaign or a lab run produces dozens or hundreds of records at once, and typing them in one at a time invites mistakes. You don't add a single sample or measurement through a form. You import a file instead, with one type of sample or measurement in it, into one dataset. You see what every row would add and change, and nothing is written until you say so. If something turns out wrong afterwards, you can undo the whole import, as long as nobody has touched its records since.
 
 ## Before you start
 
@@ -65,7 +65,7 @@ Under **Row by row**, you see what would happen to every row, with a tile and a 
 - **Updated** rows change a record, and list each value that would change, old beside new.
 - **Unchanged** rows match their record already.
 - **Left out** rows are skipped, because your choices exclude them or the record they name belongs to another dataset.
-- **Need changes** rows have a problem, such as a missing required value, a date that isn't a date, a portal ID that names no record, or two rows about the same record. Each problem names its column.
+- **Needs changes** rows have a problem, such as a missing required value, a date that isn't a date, a portal ID that names no record, or two rows about the same record. Each problem names its column.
 
 Read the **Updated** rows with care. They're the ones that change records you, or a colleague, already have.
 

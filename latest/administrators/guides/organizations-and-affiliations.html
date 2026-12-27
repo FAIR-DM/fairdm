@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/organizations-and-affiliations.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You correct organizations, fix memberships and hand an organization to new managers when the old ones have left. Who manages an organization’s page follows from its people’s affiliations, so you ch..." />
-<meta name="description" content="You correct organizations, fix memberships and hand an organization to new managers when the old ones have left. Who manages an organization’s page follows from its people’s affiliations, so you ch..." />
+<meta property="og:description" content="You correct an organization’s details, fix who belongs to it and hand it to new managers when the old ones have left. Who manages an organization follows from its people’s affiliations, so you chan..." />
+<meta name="description" content="You correct an organization’s details, fix who belongs to it and hand it to new managers when the old ones have left. Who manages an organization follows from its people’s affiliations, so you chan..." />
 
     <title>Organizations and affiliations &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -237,27 +237,23 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#affiliation-types">Affiliation types</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-an-affiliation-gives">What an affiliation gives</a></li>
 <li><a class="daisy-toc-link reference internal" href="#how-people-join">How people join</a></li>
 <li><a class="daisy-toc-link reference internal" href="#correcting-an-organization">Correcting an organization</a></li>
-<li><a class="daisy-toc-link reference internal" href="#memberships-in-the-administration-interface">Memberships in the administration interface</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#confirming-a-pending-member">Confirming a pending member</a></li>
-<li><a class="daisy-toc-link reference internal" href="#ending-a-membership">Ending a membership</a></li>
-</ul>
-</li>
+<li><a class="daisy-toc-link reference internal" href="#fixing-a-membership">Fixing a membership</a></li>
 <li><a class="daisy-toc-link reference internal" href="#handing-ownership-on">Handing ownership on</a></li>
-<li><a class="daisy-toc-link reference internal" href="#organizations-from-ror">Organizations from ROR</a></li>
+<li><a class="daisy-toc-link reference internal" href="#syncing-from-ror">Syncing from ROR</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="organizations-and-affiliations">
 <h1>Organizations and affiliations<a class="headerlink" aria-label="Link to this heading: Organizations and affiliations" href="#organizations-and-affiliations" title="Link to this heading">¶</a></h1>
-<p>You correct organizations, fix memberships and hand an organization to new managers when the old ones have left. Who manages an organization’s page follows from its people’s affiliations, so you change those rather than grant a permission.</p>
-<p>Universities, institutes, research groups and companies all appear in your portal as organizations. Records are credited from them, so a citation can say where the work was done, and people list them as where they work. The organizations’ own managers look after most of this on the portal’s pages. You step in through the administration interface, as a Community Manager or a superuser, to correct an organization’s details, to fix a membership, or to hand an organization to new managers when the old ones have left.</p>
-<section id="affiliation-types">
-<h2>Affiliation types<a class="headerlink" aria-label="Link to this heading: Affiliation types" href="#affiliation-types" title="Link to this heading">¶</a></h2>
-<p>An affiliation links one person to one organization, with a type, an optional department, start and end dates, and a flag for the person’s primary affiliation.</p>
+<p>You correct an organization’s details, fix who belongs to it and hand it to new managers when the old ones have left. Who manages an organization follows from its people’s affiliations, so you change those rather than grant a permission.</p>
+<p>The University of Bergen and every other university, institute or group on your portal is an organization. Records are credited from them, and people list them as where they work. The organization’s own managers look after most of this on the portal’s pages. You step in through the administration interface as a Community Manager or a superuser, when a detail is wrong, a membership needs fixing or nobody is left to manage an organization.</p>
+<section id="what-an-affiliation-gives">
+<h2>What an affiliation gives<a class="headerlink" aria-label="Link to this heading: What an affiliation gives" href="#what-an-affiliation-gives" title="Link to this heading">¶</a></h2>
+<p>An affiliation links one person to one organization, with a type, an optional department, start and end dates and a flag for the person’s primary affiliation. The type decides what the person can do.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Type</p></th>
@@ -269,7 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Says they belong, and nobody has confirmed it. It gives no rights</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Member</strong></p></td>
-<td><p>Belongs to the organization. This is the type a new affiliation gets unless it is pending</p></td>
+<td><p>Belongs to the organization</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Admin</strong></p></td>
 <td><p>Belongs, and manages the organization’s page and members. The portal’s pages call this a manager</p></td>
@@ -280,60 +276,48 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>An affiliation with no end date is current, and one with an end date is past. A person has at most one affiliation with an organization and at most one primary affiliation, and saving an affiliation as primary takes the flag off their other one. Dates can be a year (<code class="docutils literal notranslate"><span class="pre">2019</span></code>), a year and month (<code class="docutils literal notranslate"><span class="pre">2019-09</span></code>) or a full date (<code class="docutils literal notranslate"><span class="pre">2019-09-01</span></code>), as precisely as you know them.</p>
-<p>The right to manage an organization is never stored. It is worked out each time it is needed: a person has it while they hold a current <strong>Owner</strong> affiliation and their account is active, and every superuser has it. Nothing else gives it, so there is nothing to revoke. When you end the affiliation, change its type or deactivate the account, the right goes on the next page.</p>
+<p>A person has the right to manage an organization while they hold a current <strong>Owner</strong> affiliation and their account is active. Every superuser has it too. Nothing else gives it, so there is nothing to revoke. When you end the affiliation, change its type or deactivate the account, the right ends on the next page they open.</p>
 </section>
 <section id="how-people-join">
 <h2>How people join<a class="headerlink" aria-label="Link to this heading: How people join" href="#how-people-join" title="Link to this heading">¶</a></h2>
-<p>A person says where they work while setting up their profile, or later from their own pages. The affiliation they get depends on the organization:</p>
-<ul class="simple">
-<li><p>An organization nobody manages gives them a <strong>Member</strong> affiliation at once.</p></li>
-<li><p>An organization with managers gives them a <strong>Pending</strong> affiliation, which its managers confirm or decline on the organization’s people page in the portal. A person with a confirmed address at one of the organization’s internet domains, as ROR lists them, skips the wait and becomes a member.</p></li>
-</ul>
-<p>Managing an organization’s page is asked for the same way, from <strong>Manage an organisation</strong> in the portal’s menu. A person with a confirmed address at one of its domains takes control of an organization nobody manages. When it has managers, they decide. Otherwise the request goes to a Community Manager on <a class="reference internal" href="requests-to-review.html#organisations-nobody-manages"><span class="std std-ref">Requests to review</span></a>.</p>
+<p>When someone names an organization on their profile, an organization nobody manages gives them a <strong>Member</strong> affiliation at once. An organization with managers gives them a <strong>Pending</strong> one, which its managers confirm on the organization’s people page. A person with a confirmed address at one of the organization’s internet domains, as ROR lists them, skips the wait.</p>
+<p>You see requests to manage an organization that nobody manages under <a class="reference internal" href="requests-to-review.html#organisations-nobody-manages"><span class="std std-ref">Requests to review</span></a>.</p>
 </section>
 <section id="correcting-an-organization">
 <h2>Correcting an organization<a class="headerlink" aria-label="Link to this heading: Correcting an organization" href="#correcting-an-organization" title="Link to this heading">¶</a></h2>
-<p>Open <strong>Community</strong>, then <strong>Organizations</strong>, and choose the organization. As a Community Manager or a superuser, you can change its name, description, parent organization, image and place. You need a superuser account to add or delete an organization, because no role is given those rights.</p>
-<p>An organization that came from ROR carries the registry’s record, under <strong>Synchronisation</strong>. Once it does, you can’t change its name, city and country, because the next sync would put ROR’s values back. Correct them at ROR instead. You can still edit its <strong>Location</strong>.</p>
-<p>A <strong>Parent organization</strong> makes the organization part of another, such as a department within a university. The portal refuses a loop, so you can’t make an organization part of itself or of anything beneath it. If you delete a parent, what lies beneath it is not deleted and becomes top-level instead.</p>
-<p>As a Community Manager you can also edit any organization’s public profile on the portal’s own pages, with <strong>Edit details</strong> on the organization’s page, as its owner and managers can.</p>
+<p>Open <strong>Community</strong>, then <strong>Organizations</strong>, and choose the organization. As a Community Manager or a superuser you can change its <strong>Name</strong>, <strong>Profile</strong>, <strong>Parent organization</strong>, <strong>Profile image</strong> and <strong>Location</strong>. You need a superuser account to add or delete an organization, because no role holds those rights.</p>
+<p>An organization that came from ROR holds the registry’s record under <strong>Synchronisation</strong>. Its name, city and country are then read-only, because the next sync would put ROR’s values back, so you correct them at ROR. You can still edit its <strong>Location</strong>.</p>
+<p>A <strong>Parent organization</strong> makes it part of another, such as a department within a university. You can’t make an organization part of itself or of anything beneath it. If you delete a parent, the organizations beneath it become top-level.</p>
 </section>
-<section id="memberships-in-the-administration-interface">
-<h2>Memberships in the administration interface<a class="headerlink" aria-label="Link to this heading: Memberships in the administration interface" href="#memberships-in-the-administration-interface" title="Link to this heading">¶</a></h2>
-<p>On the organization’s page in the administration interface you see its members under <strong>Members</strong>, each with a type and the primary flag. With <strong>Add another Member</strong> you add a person who already exists in your portal, and the portal refuses a person who is already a member. The rows have no dates, so to set when someone joined or left, use the <strong>Affiliations</strong> screen.</p>
-<p>Setting a type to <strong>Admin</strong> or <strong>Owner</strong>, or changing or deleting an affiliation that already has one of those types, needs the right to manage the organization. If you are a Community Manager and do not own the organization, you are refused with “You do not have permission to set this affiliation to Admin or Owner for University of Bergen.” The same rule holds on the person’s own page, where their affiliations are listed too.</p>
-<p>On the <strong>Affiliations</strong> screen, under <strong>Community</strong>, you see every field of an affiliation, dates included. You see only the affiliations of organizations you own, unless you are a superuser, who sees all of them. As a Community Manager who owns no organization, you therefore find it empty, and change a person’s affiliations from the person’s page instead.</p>
-<section id="confirming-a-pending-member">
-<h3>Confirming a pending member<a class="headerlink" aria-label="Link to this heading: Confirming a pending member" href="#confirming-a-pending-member" title="Link to this heading">¶</a></h3>
-<p>The organization’s managers usually do this on its people page. When there are none to ask, open the person under <strong>Community</strong>, then <strong>Users</strong>, change the affiliation’s <strong>Type</strong> from <strong>Pending</strong> to <strong>Member</strong> and save. You can’t confirm several at once with a list action. To decline instead, delete the affiliation.</p>
-</section>
-<section id="ending-a-membership">
-<h3>Ending a membership<a class="headerlink" aria-label="Link to this heading: Ending a membership" href="#ending-a-membership" title="Link to this heading">¶</a></h3>
-<p>When someone leaves, end the affiliation rather than deleting it, so the history stays. On the <strong>Affiliations</strong> screen, open the affiliation, enter the date they left in <strong>End date</strong> and save. The rights its type gave end on the next page, so an owner who leaves no longer manages the organization. Delete an affiliation only when it was made in error.</p>
-<p>Ending the owner’s affiliation leaves the organization without an owner. Hand ownership on first.</p>
-</section>
+<section id="fixing-a-membership">
+<h2>Fixing a membership<a class="headerlink" aria-label="Link to this heading: Fixing a membership" href="#fixing-a-membership" title="Link to this heading">¶</a></h2>
+<p>On the organization’s page you see its people under <strong>Members</strong>, each with a type and the primary flag. <strong>Add another Member</strong> adds a person who already exists on your portal. The rows have no dates, so to record when someone joined or left, use <strong>Affiliations</strong> under <strong>Community</strong>.</p>
+<p>Setting a type to <strong>Admin</strong> or <strong>Owner</strong>, or changing or deleting an affiliation that already has one of those types, needs the right to manage the organization. A Community Manager who does not own it is refused with “You do not have permission to set this affiliation to Admin or Owner for University of Bergen.” The same rule holds on a person’s own page, where their affiliations are listed.</p>
+<p><strong>Affiliations</strong> shows you only the affiliations of organizations you own, unless you are a superuser, who sees all of them. As a Community Manager who owns no organization you find it empty, and you change a person’s affiliations from their page under <strong>Users</strong> instead.</p>
+<p>To confirm a pending member when no manager is left, open the person under <strong>Community</strong>, then <strong>Users</strong>. Change the affiliation’s <strong>Type</strong> from <strong>Pending</strong> to <strong>Member</strong> and save. To decline instead, delete the affiliation. No list action confirms several people at once.</p>
+<p>When someone leaves, end the affiliation rather than deleting it, so the history stays. Open it under <strong>Affiliations</strong>, enter the date in <strong>End date</strong> and save. Delete an affiliation only when it was made in error.</p>
+<p>Ending the owner’s affiliation leaves the organization without an owner, so hand ownership on first.</p>
 </section>
 <section id="handing-ownership-on">
 <h2>Handing ownership on<a class="headerlink" aria-label="Link to this heading: Handing ownership on" href="#handing-ownership-on" title="Link to this heading">¶</a></h2>
-<p>An organization’s owner can hand ownership to another manager on its people page, with <strong>Hand ownership over</strong>. When the owner has left and cannot, you transfer it in the administration interface, as a superuser or a current owner:</p>
+<p>An owner hands ownership to another manager on the organization’s people page. When the owner has left, you do it in the administration interface, as a superuser or a current owner:</p>
 <ol class="arabic simple">
 <li><p>On the <strong>Organizations</strong> list, tick the one organization.</p></li>
-<li><p>In <strong>New owner</strong>, beside the <strong>Action</strong> menu, find the person who will own it. The field searches names, alternative names and ORCID iDs, and never offers a superuser.</p></li>
-<li><p>In the <strong>Action</strong> menu, choose <strong>Transfer Ownership</strong> and choose <strong>Go</strong>.</p></li>
+<li><p>In <strong>New owner</strong>, beside the <strong>Action</strong> menu, find the person. The field searches names, alternative names and ORCID iDs, and never offers a superuser.</p></li>
+<li><p>In the <strong>Action</strong> menu, choose <strong>Transfer Ownership</strong>, then <strong>Go</strong>.</p></li>
 </ol>
-<p>You then see “Transferred ownership of ‘University of Bergen’ to Ingrid Halvorsen. The previous owner is now an administrator.” Every earlier owner becomes an <strong>Admin</strong>, and the person chosen becomes the <strong>Owner</strong>. If you are a Community Manager and do not own the organization, you are refused, because holding the role does not give you the right to manage it.</p>
-<p>The transfer is refused, with a message naming the reason, when the organization has no members or the new owner:</p>
+<p>You see “Transferred ownership of ‘University of Bergen’ to Ingrid Halvorsen. The previous owner is now an administrator.” Every earlier owner becomes an <strong>Admin</strong> and the person you chose becomes the <strong>Owner</strong>. A Community Manager who does not own the organization is refused with “You don’t have permission to manage organization ‘University of Bergen’.”</p>
+<p>The transfer is also refused, with a message naming the reason, when the organization has no members, or when the person:</p>
 <ul class="simple">
 <li><p>is not a member of the organization,</p></li>
 <li><p>has a pending affiliation, or one that has ended,</p></li>
 <li><p>has not claimed their account, or has a deactivated one.</p></li>
 </ul>
 </section>
-<section id="organizations-from-ror">
-<h2>Organizations from ROR<a class="headerlink" aria-label="Link to this heading: Organizations from ROR" href="#organizations-from-ror" title="Link to this heading">¶</a></h2>
-<p>An organization picked from ROR on a record’s <strong>Contributors</strong> tab arrives with its ROR ID, its other names, its city, country and links, and the internet domains ROR lists for it. A background sync keeps that record current. With <strong>Sync from ROR</strong>, in the <strong>Action</strong> menu, you ask for a fresh copy of each ticked organization that holds a ROR ID, and you see “Triggered ROR sync for 1 organization(s).” once the syncs are queued. How the sync works, and what it changes, is in <a class="reference internal" href="orcid-and-ror.html"><span class="std std-doc">ORCID and ROR</span></a>.</p>
-<p>The organization’s page has no field for identifiers, so you can’t add a ROR ID to an organization in the administration interface. An organization made by hand gets one only by being picked again from ROR.</p>
+<section id="syncing-from-ror">
+<h2>Syncing from ROR<a class="headerlink" aria-label="Link to this heading: Syncing from ROR" href="#syncing-from-ror" title="Link to this heading">¶</a></h2>
+<p>An organization picked from ROR on a record’s <strong>Contributors</strong> tab arrives with its ROR ID, other names, city, country, links and internet domains. Tick organizations and choose <strong>Sync from ROR</strong> in the <strong>Action</strong> menu to ask for a fresh copy of each one that holds a ROR ID. You see “Triggered ROR sync for 1 organization(s).” once the syncs are queued, or “No organizations with ROR identifiers found.” when none of them holds one.</p>
+<p>The organization’s page has no field for identifiers, so you can’t add a ROR ID there. An organization made by hand gets one only by being picked again from ROR. A sync then <a class="reference internal" href="orcid-and-ror.html#the-background-sync"><span class="std std-ref">stores ROR’s record and fills only what is blank</span></a>.</p>
 </section>
 </section>
 
@@ -357,16 +341,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#affiliation-types">Affiliation types</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-an-affiliation-gives">What an affiliation gives</a></li>
 <li><a class="daisy-toc-link reference internal" href="#how-people-join">How people join</a></li>
 <li><a class="daisy-toc-link reference internal" href="#correcting-an-organization">Correcting an organization</a></li>
-<li><a class="daisy-toc-link reference internal" href="#memberships-in-the-administration-interface">Memberships in the administration interface</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#confirming-a-pending-member">Confirming a pending member</a></li>
-<li><a class="daisy-toc-link reference internal" href="#ending-a-membership">Ending a membership</a></li>
-</ul>
-</li>
+<li><a class="daisy-toc-link reference internal" href="#fixing-a-membership">Fixing a membership</a></li>
 <li><a class="daisy-toc-link reference internal" href="#handing-ownership-on">Handing ownership on</a></li>
-<li><a class="daisy-toc-link reference internal" href="#organizations-from-ror">Organizations from ROR</a></li>
+<li><a class="daisy-toc-link reference internal" href="#syncing-from-ror">Syncing from ROR</a></li>
 </ul>
 
 </nav></div>

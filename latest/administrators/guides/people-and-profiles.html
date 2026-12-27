@@ -237,14 +237,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#where-profiles-come-from">Where profiles come from</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#where-profiles-come-from">Where profiles come from</a></li>
 <li><a class="daisy-toc-link reference internal" href="#importing-a-spreadsheet">Importing a spreadsheet</a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#correcting-a-profile">Correcting a profile</a></li>
 <li><a class="daisy-toc-link reference internal" href="#invitations">Invitations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#withholding-a-name">Withholding a name</a></li>
-<li><a class="daisy-toc-link reference internal" href="#personal-data">Personal data</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-someone-asks">When someone asks</a></li>
 </ul>
 </nav>
           </details>
@@ -252,62 +250,56 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="people-and-profiles">
 <h1>People and profiles<a class="headerlink" aria-label="Link to this heading: People and profiles" href="#people-and-profiles" title="Link to this heading">¶</a></h1>
 <p>Many of the people your portal credits have never signed in, and as a Community Manager you look after their profiles until they do. You correct them, invite their owners in and withhold a name when someone asks not to be listed.</p>
-<p>A dataset can name a dozen people, and only some of them will ever use the portal. The rest still need to be credited correctly, cited under the right name and reachable when they do turn up. FairDM keeps a profile for each of them that nobody can sign in to, and as the Community Manager you are the person who corrects those profiles, invites their owners in and honours a request not to be named. This guide builds on <a class="reference internal" href="accounts-and-signup.html"><span class="std std-doc">Accounts and signup</span></a>, which explains the four account states.</p>
+<p>A dataset can name a dozen people, and only some of them will ever use your portal. The rest still need to be credited correctly, cited under the right name and reachable when they turn up. Each of them has a profile that nobody can sign in to. This guide builds on <a class="reference internal" href="accounts-and-signup.html"><span class="std std-doc">Accounts and signup</span></a>, which explains the four account states.</p>
 <section id="where-profiles-come-from">
 <h2>Where profiles come from<a class="headerlink" aria-label="Link to this heading: Where profiles come from" href="#where-profiles-come-from" title="Link to this heading">¶</a></h2>
-<p>Most profiles are made on a record’s <strong>Contributors</strong> tab, by the people who manage the record. A manager who credits a colleague finds them in the portal, picks them from ORCID, or types their name. Each route that makes a new person makes a <strong>Ghost</strong>: a name, an ORCID iD when it came from ORCID, no email address and no account. The user guide explains <a class="reference internal" href="../../users/guides/contributors.html#credit-a-person"><span class="std std-ref">adding a person to a record</span></a> from the manager’s side.</p>
-<p>Two more routes are open to you as a superuser. The <strong>Import</strong> button on the <strong>Users</strong> list reads a spreadsheet of people, and <strong>Add user</strong> creates a person with a password, which is an account rather than a profile, as <a class="reference internal" href="accounts-and-signup.html#creating-an-account"><span class="std std-ref">Creating an account</span></a> describes. To credit someone who has not joined, prefer the <strong>Contributors</strong> tab or the import, so that the profile stays one that a Community Manager can look after.</p>
+<p>Most profiles are made on a record’s <strong>Contributors</strong> tab, by the people who manage the record. When they credit a colleague, they find the colleague in your portal, pick them from ORCID or type their name. Each route that makes a new person makes a profile with a name, an ORCID iD when it came from ORCID, no email address and no account. The user guide explains <a class="reference internal" href="../../users/guides/contributors.html#credit-a-person"><span class="std std-ref">adding a person to a record</span></a> from the manager’s side.</p>
+<p>As a superuser you have two more routes. The <strong>Import</strong> button on the <strong>Users</strong> list reads a spreadsheet, and <strong>Add user</strong> creates an account with a password, as <a class="reference internal" href="accounts-and-signup.html#creating-an-account"><span class="std std-ref">Creating an account</span></a> describes. To credit someone who has not joined, use the <strong>Contributors</strong> tab or the import, so that the profile stays one you can look after as a Community Manager.</p>
+</section>
 <section id="importing-a-spreadsheet">
-<h3>Importing a spreadsheet<a class="headerlink" aria-label="Link to this heading: Importing a spreadsheet" href="#importing-a-spreadsheet" title="Link to this heading">¶</a></h3>
+<h2>Importing a spreadsheet<a class="headerlink" aria-label="Link to this heading: Importing a spreadsheet" href="#importing-a-spreadsheet" title="Link to this heading">¶</a></h2>
 <p>You give the import a spreadsheet with these columns, any of which may be empty:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uuid,name,first_name,last_name,orcid,ror_id,affiliation
 ,Ingrid Halvorsen,Ingrid,Halvorsen,0000-0002-1825-0097,,
 ,Tomas Berg,Tomas,Berg,,04aj4c181,University of Bergen
 </pre></div>
 </div>
-<p>A row with an <code class="docutils literal notranslate"><span class="pre">orcid</span></code> finds the person who holds that iD, or makes them from their ORCID record. A row without one makes a new person, unless its <code class="docutils literal notranslate"><span class="pre">uuid</span></code> names one your portal already holds. A row with an <code class="docutils literal notranslate"><span class="pre">affiliation</span></code> links the person to that organization as a member, and makes the organization when it does not exist, from ROR when <code class="docutils literal notranslate"><span class="pre">ror_id</span></code> is given. A row that would change a claimed person is refused, so an import never overwrites an account in use.</p>
-<p>Every row is written as soon as you confirm the file, with no preview, and the import waits a second and a half after each row so that ORCID and ROR are not asked too often. A spreadsheet of three hundred people takes several minutes. <strong>Export</strong> writes the people on the list to a file, and anyone who can open the list may use it.</p>
-</section>
+<p>A row with an <code class="docutils literal notranslate"><span class="pre">orcid</span></code> finds the person who holds that iD, or makes them from their ORCID record. A row without one makes a new person, unless its <code class="docutils literal notranslate"><span class="pre">uuid</span></code> names someone your portal already holds. A row with an <code class="docutils literal notranslate"><span class="pre">affiliation</span></code> makes the person a member of that organization, and creates the organization when it does not exist, from ROR when you give a <code class="docutils literal notranslate"><span class="pre">ror_id</span></code>. A row that matches a claimed person is refused, so an import never overwrites an account in use.</p>
+<p>Every row is written as soon as you submit the file, with no preview. The import waits a second and a half after each row, so a spreadsheet of three hundred people takes several minutes.</p>
 </section>
 <section id="correcting-a-profile">
 <h2>Correcting a profile<a class="headerlink" aria-label="Link to this heading: Correcting a profile" href="#correcting-a-profile" title="Link to this heading">¶</a></h2>
-<p>When an import spelled a name wrong or a profile needs a photo and a biography, you correct it as a Community Manager on the portal’s own pages. Open the person’s page in the portal and choose <strong>Edit profile</strong>. The page offers you the fields a person would get for their own profile: given name, family name, display name, alternative names, photo, biography, languages and links. Choose <strong>Save</strong>, and the page returns you to the profile with “Your changes were saved.”</p>
-<p>You are offered <strong>Edit profile</strong> only while nobody can sign in to the profile and look after it themselves. That is the case when the account is deactivated, or when the profile is unclaimed and nobody has ever signed in to it. Once a person can sign in, only they edit their profile, and as a Community Manager you are no longer offered the page. A superuser and the other roles are never offered it, though a superuser can still change a person in the administration interface.</p>
-<p>Your edit does not claim the profile, activate it or record who made it. If the person claims the profile while you have the page open, saving is refused and nothing is stored.</p>
-<p>As a Community Manager you can also change a profile’s names, biography and email address on its page under <strong>Community</strong>, then <strong>Users</strong>. The administration interface leaves the email address read-only for a person who can sign in, as <a class="reference internal" href="accounts-and-signup.html#changing-an-email-address"><span class="std std-ref">Changing an email address</span></a> explains.</p>
+<p>When an import spelled a name wrong or a profile needs a photo and a biography, you correct it on the portal’s own pages. Open the person’s page and choose <strong>Edit profile</strong>. Choose <strong>Save</strong>, and you return to the profile with “Your changes were saved.”</p>
+<p>You see <strong>Edit profile</strong> only while nobody can sign in to the profile and look after it themselves. That is the case when the account is deactivated, or when the profile is unclaimed and nobody has signed in to it. Once a person can sign in, only they edit their profile. A superuser and the holders of other roles never see the button, though a superuser can still change a person in the administration interface.</p>
+<p>Your edit does not claim the profile or activate it. If the person claims the profile while you have the page open, saving is refused and nothing is stored.</p>
+<p>In the administration interface you can also change a profile’s names, biography and email address, under <strong>Community</strong>, then <strong>Users</strong>. It leaves the email address read-only for a person who can sign in, as <a class="reference internal" href="accounts-and-signup.html#changing-an-email-address"><span class="std std-ref">Changing an email address</span></a> explains.</p>
 </section>
 <section id="invitations">
 <h2>Invitations<a class="headerlink" aria-label="Link to this heading: Invitations" href="#invitations" title="Link to this heading">¶</a></h2>
-<p>An invitation asks a credited person to come and answer for their credits. It goes to the profile’s email address, so give the profile an address first, and it lists the records the profile is credited on. You send it as a Community Manager or a superuser:</p>
+<p>An invitation asks a credited person to come and answer for their credits. It goes to the profile’s email address, so give the profile an address first. It lists the records the profile is credited on. You send invitations as a Community Manager or a superuser:</p>
 <ol class="arabic simple">
-<li><p>Open <strong>Community</strong>, then <strong>Users</strong>. Choose <strong>Unclaimed</strong> under <strong>By Claimed Status</strong> to find the profiles nobody has claimed.</p></li>
+<li><p>Open <strong>Community</strong>, then <strong>Users</strong>. Under <strong>By Claimed Status</strong>, choose <strong>Unclaimed</strong>.</p></li>
 <li><p>Tick the people to invite.</p></li>
 <li><p>In the <strong>Action</strong> menu, choose <strong>Send an invitation to the selected people</strong> and choose <strong>Go</strong>.</p></li>
 </ol>
-<p>The list tells you how many invitations were sent, such as “2 invitations were sent.”, and names any person it could not invite: one with no email address, and one who is claimed or deactivated.</p>
+<p>You see how many invitations were sent, such as “2 invitations were sent.”, and a warning for each person who could not be invited, such as someone with no email address, or someone who is claimed or deactivated.</p>
 <p>The person follows the link and answers in one of three ways:</p>
 <ul class="simple">
-<li><p><strong>Set up an account.</strong> They sign up with the invited address, and the profile becomes theirs. They do not have to confirm the address again, because the link proved it, and this works even when signup is <a class="reference internal" href="accounts-and-signup.html#who-may-sign-up"><span class="std std-ref">invitation-only</span></a>.</p></li>
-<li><p><strong>It isn’t them.</strong> The answer waits on <strong>Requests to review</strong>, where you, as a Community Manager, mark it as dealt with and sort out the credit with the record’s managers.</p></li>
-<li><p><strong>They don’t want to be listed.</strong> They say why: they did not take part, they took part but want no name shown, or something else. The answer waits on <strong>Requests to review</strong>, where you, as a Community Manager, either withhold the name or keep the profile as it is.</p></li>
+<li><p><strong>Set up an account.</strong> They sign up with the invited address and the profile becomes theirs. They don’t confirm the address again, because the link proved it, and this works even when signup is <a class="reference internal" href="accounts-and-signup.html#who-may-sign-up"><span class="std std-ref">invitation-only</span></a>.</p></li>
+<li><p><strong>It isn’t them.</strong> The answer waits on <strong>Requests to review</strong>. You sort out the credit with the record’s managers and mark the answer dealt with.</p></li>
+<li><p><strong>They don’t want to be listed.</strong> They say why: they did not take part, they took part but want no name shown, or something else. The answer waits on <strong>Requests to review</strong>, where you withhold the name or keep the profile as it is.</p></li>
 </ul>
-<p>An invitation stays open for the time the <a class="reference internal" href="../../portal-developers/reference/settings.html#claim-token-max-age"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CLAIM_TOKEN_MAX_AGE</span></code></span></a> setting gives, seven days unless your portal changed it. It closes earlier once the profile is claimed, deactivated or signed in to, or once a Community Manager has decided the answer. A person can change their answer until it is decided. As a superuser you can read every invitation with its answer on the <strong>Invitations</strong> screen under <strong>Onboarding</strong>. Nothing can be changed there.</p>
+<p>An invitation stays open for the time the <a class="reference internal" href="../../portal-developers/reference/settings.html#claim-token-max-age"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CLAIM_TOKEN_MAX_AGE</span></code></span></a> setting gives, and whoever deploys your portal changes it. It closes earlier once the profile is claimed, deactivated or signed in to, or once you have decided the answer. A person can change their answer until you decide it. As a superuser you read every invitation with its answer under <strong>Onboarding</strong>, then <strong>Invitations</strong>. You can’t change anything there.</p>
 </section>
 <section id="withholding-a-name">
 <h2>Withholding a name<a class="headerlink" aria-label="Link to this heading: Withholding a name" href="#withholding-a-name" title="Link to this heading">¶</a></h2>
-<p>A person who took part in the work but does not want to be named can have their name withheld. The profile then shows “Name withheld” everywhere it is read: on pages, in lists and searches, in citations, in the API and in every metadata export. Its credits stay, so the record still counts the work, and its email address and affiliations stay too.</p>
-<p>You withhold a name as a Community Manager from <strong>Requests to review</strong>, by choosing <strong>Withhold their name</strong> on the person’s answer to an invitation. The name, the biography, the photo, the links and the identifiers are moved off the profile into a record of their own, and a later sync with ORCID cannot bring them back. You can withhold the name only of a profile nobody can sign in to.</p>
-<p>As a superuser you see every withheld profile under <strong>Community</strong>, then <strong>Withheld profiles</strong>, with who decided and when. The screen never shows the details that were withheld, and no screen gives them back. You also cannot merge a withheld profile with another person, so that its details stay where they are.</p>
+<p>A person who took part in the work but doesn’t want to be named can have their name withheld. Their profile then shows “Name withheld” everywhere it is read: on pages, in lists and searches, in citations, in the API and in every metadata export. The credits stay, so the record still counts the work. So do the email address and the affiliations.</p>
+<p>You withhold a name as a Community Manager, on <strong>Requests to review</strong>, by choosing <strong>Withhold their name</strong> on the person’s answer to an invitation. The name, biography, photo, links and identifiers move off the profile into a record of their own, and a later sync with ORCID can’t bring them back. You can withhold the name only of a profile nobody can sign in to.</p>
+<p>As a superuser you see every withheld profile under <strong>Community</strong>, then <strong>Withheld profiles</strong>, with who decided and when. That screen never shows the details that were withheld, and no screen gives them back. You also can’t merge a withheld profile with another person, so its details stay where they are.</p>
 </section>
-<section id="personal-data">
-<h2>Personal data<a class="headerlink" aria-label="Link to this heading: Personal data" href="#personal-data" title="Link to this heading">¶</a></h2>
-<p>A person record is personal data: a name, often an email address, a biography, credits and affiliations. Three things follow from how FairDM stores it.</p>
-<ul class="simple">
-<li><p>No public page, citation, API response or metadata export shows a person’s email address or anything about their account, such as whether they have a password.</p></li>
-<li><p>An address is shown only to people whose work needs it: everyone who can open the <strong>Users</strong> list, a Community Manager deciding a claim on <strong>Requests to review</strong>, and the managers of an organization when someone asks to manage it with an address at its domain.</p></li>
-<li><p>A ghost has no email address, so there is none to show or to lose.</p></li>
-</ul>
-<p>When someone asks what your portal holds about them, you can produce as a superuser the record of the legal documents they have agreed to on the <strong>Everything held about a person</strong> screen, described in <a class="reference internal" href="legal-documents.html#what-a-person-agreed-to"><span class="std std-ref">Legal documents</span></a>. The rest is on their page under <strong>Users</strong>, on their public profile and on the records they are credited on. If you try to delete a person who is credited on records, you are refused, and <a class="reference internal" href="../how-to/delete-a-credited-person-or-organization.html"><span class="std std-doc">Delete a credited person or organization</span></a> describes what to do instead.</p>
+<section id="when-someone-asks">
+<h2>When someone asks<a class="headerlink" aria-label="Link to this heading: When someone asks" href="#when-someone-asks" title="Link to this heading">¶</a></h2>
+<p>When a person asks what your portal holds about them, you open their page under <strong>Users</strong>, and you look at their public profile and the records they are credited on. As a superuser you also produce the record of the legal documents they agreed to on <strong>Everything held about a person</strong>, under <strong>Compliance</strong>, as <a class="reference internal" href="legal-documents.html#what-a-person-agreed-to"><span class="std std-ref">Legal documents</span></a> describes. If you try to delete a person who is credited on records, you are refused. <a class="reference internal" href="../how-to/delete-a-credited-person-or-organization.html"><span class="std std-doc">Delete a credited person or organization</span></a> says what to do instead.</p>
 </section>
 </section>
 
@@ -331,14 +323,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#where-profiles-come-from">Where profiles come from</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#where-profiles-come-from">Where profiles come from</a></li>
 <li><a class="daisy-toc-link reference internal" href="#importing-a-spreadsheet">Importing a spreadsheet</a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#correcting-a-profile">Correcting a profile</a></li>
 <li><a class="daisy-toc-link reference internal" href="#invitations">Invitations</a></li>
 <li><a class="daisy-toc-link reference internal" href="#withholding-a-name">Withholding a name</a></li>
-<li><a class="daisy-toc-link reference internal" href="#personal-data">Personal data</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-someone-asks">When someone asks</a></li>
 </ul>
 
 </nav></div>

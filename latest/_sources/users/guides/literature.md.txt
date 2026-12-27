@@ -2,7 +2,7 @@
 
 Find the papers behind a dataset, take them into your reference manager, and point your own dataset at the publication that describes it.
 
-Your portal keeps one catalogue of the papers, reports, theses and books its datasets rely on. A reference is entered once and every dataset can point to it, so a reader can move from your data to the paper that explains it, and from the paper to the data. Anyone can read the catalogue without signing in. Adding, changing and deleting references needs a permission that portals usually give to their Data Curators. If you don't see **Add** on the catalogue, ask one of them to add the paper you need.
+You find the papers, reports, theses and books your portal's datasets rely on in one catalogue. A reference is entered once and every dataset can point to it, so readers can move from your data to the paper that explains it, and from the paper to the data. You can read the catalogue without signing in. Adding, changing and deleting references needs a permission that portals usually give to their Data Curators, so if you don't see **Add** on the catalogue, ask one of them to add the paper you need.
 
 ## Find a publication
 
@@ -18,9 +18,9 @@ A DOI finds its reference whether you paste it bare, with `https://doi.org/` in 
 
 Open the reference first. Where the catalogue has an address for the paper, select **Read online** to read it.
 
-- **To take it into your reference manager**, use the buttons under **For a reference manager**. **BibTeX** suits LaTeX and most reference managers, **RIS** suits EndNote, Zotero and Mendeley, and **CSL JSON** suits writing tools that format citations themselves.
-- **To paste a citation into a manuscript**, use the **Preview** bar at the foot of the window. Choose a citation style, then copy the citation or its in-text form.
-- **To copy an identifier**, use the copy button beside it under **Find it**.
+- To take it into your reference manager, use the buttons under **For a reference manager**. **BibTeX** suits LaTeX and most reference managers, **RIS** suits EndNote, Zotero and Mendeley, and **CSL JSON** suits writing tools that format citations themselves.
+- To paste a citation into a manuscript, use the **Preview** bar at the foot of the window. Choose a citation style, then copy the citation or its in-text form.
+- To copy an identifier, use the copy button beside it under **Find it**.
 
 Select an author's name to see everything else of theirs in the catalogue.
 
@@ -33,7 +33,7 @@ When a paper or report describes your dataset, make it the dataset's **Data publ
 3. Choose the paper from the list.
 4. Select **Save & continue**.
 
-A dataset has one data publication. Your dataset page can also list other publications related to it, such as papers that use the data, but those links are set by the people who run your portal.
+A dataset has one data publication. Your dataset's page can also list other publications related to it, such as papers that use the data, but the people who run your portal set those links.
 
 ## Add a reference
 
@@ -52,7 +52,7 @@ Until you save, you see a warning about **Unsaved changes**.
 
 If your references already live in a reference manager, import them together instead of one by one.
 
-1. Export a `.bib` or `.ris` file from your reference manager. The page tells you where the export is in Zotero, Mendeley, EndNote and Google Scholar.
+1. Export a `.bib` or `.ris` file from your reference manager. The import page tells you where the export is in Zotero, Mendeley, EndNote and Google Scholar.
 2. On the catalogue, select **Import**.
 3. Drop the file on the page, or choose it. The format is read from the file's name, so change **Read it as** if it's wrong.
 4. Select **Preview the import**. Nothing is saved yet.

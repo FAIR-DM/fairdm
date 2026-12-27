@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/how-to/fix-an-orcid-or-ror-sync.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="When a profile’s ORCID or ROR record stops updating, three fields on its page tell you how the last attempt went. Find what you see below, read the cause in one sentence, and apply the fix. You’ll ..." />
-<meta name="description" content="When a profile’s ORCID or ROR record stops updating, three fields on its page tell you how the last attempt went. Find what you see below, read the cause in one sentence, and apply the fix. You’ll ..." />
+<meta property="og:description" content="When a profile’s ORCID or ROR record stops updating, three fields on its page tell you how the last attempt went. Find what you see below, read the cause and apply the fix. Open a person under Comm..." />
+<meta name="description" content="When a profile’s ORCID or ROR record stops updating, three fields on its page tell you how the last attempt went. Find what you see below, read the cause and apply the fix. Open a person under Comm..." />
 
     <title>Fix an ORCID or ROR sync &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -250,50 +250,50 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="fix-an-orcid-or-ror-sync">
 <h1>Fix an ORCID or ROR sync<a class="headerlink" aria-label="Link to this heading: Fix an ORCID or ROR sync" href="#fix-an-orcid-or-ror-sync" title="Link to this heading">¶</a></h1>
-<p>When a profile’s ORCID or ROR record stops updating, three fields on its page tell you how the last attempt went. Find what you see below, read the cause in one sentence, and apply the fix.</p>
-<p>You’ll find how the sync works, and what it changes, in <a class="reference internal" href="../guides/orcid-and-ror.html"><span class="std std-doc">ORCID and ROR</span></a>. Open the profile first: a person under <strong>Community</strong>, then <strong>Users</strong>, where <strong>Last synced</strong>, <strong>Sync status</strong> and <strong>Sync error</strong> are in the first section, or an organization under <strong>Community</strong>, then <strong>Organizations</strong>, where they are under <strong>Synchronisation</strong>. For some fixes you need whoever runs the server, to read the worker’s log or start a service.</p>
+<p>When a profile’s ORCID or ROR record stops updating, three fields on its page tell you how the last attempt went. Find what you see below, read the cause and apply the fix.</p>
+<p>Open a person under <strong>Community</strong>, then <strong>Users</strong>, where <strong>Last synced</strong>, <strong>Sync status</strong> and <strong>Sync error</strong> sit in the first section. For an organization, open <strong>Community</strong>, then <strong>Organizations</strong>, where the fields sit under <strong>Synchronisation</strong>. Some fixes need whoever runs your server, to read the worker’s log or start a service. What a sync stores and when it runs is in <a class="reference internal" href="../guides/orcid-and-ror.html"><span class="std std-doc">ORCID and ROR</span></a>.</p>
 <section id="sync-status-is-empty">
 <h2>Sync status is empty<a class="headerlink" aria-label="Link to this heading: Sync status is empty" href="#sync-status-is-empty" title="Link to this heading">¶</a></h2>
-<p>No sync has been tried, because the profile holds no ORCID or ROR identifier, or because the task was queued and no worker has taken it.</p>
+<p>No sync has been tried, because the profile holds no ORCID or ROR identifier, or because the task was queued and no worker took it.</p>
 <ol class="arabic">
-<li><p>Check the profile holds the identifier. A person’s identifiers are listed on their page, for a superuser, under <strong>Identifiers</strong>. An organization’s page has no identifiers field, so an organization made by hand has no ROR ID until it is picked again from ROR on a record’s <strong>Contributors</strong> tab.</p></li>
-<li><p>When the identifier is there, ask whoever runs the server whether the background worker is running and can reach Redis. The <a class="reference internal" href="../guides/control-room.html"><span class="std std-doc">control room</span></a>’s <strong>Celery</strong> panel shows the workers. Run the checks too, which report <code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code> when the queue is not set up:</p>
+<li><p>Check the profile holds the identifier. As a superuser you see a person’s identifiers under <strong>Identifiers</strong> on their page. An organization’s page has no identifiers field, so an organization made by hand has no ROR ID until someone picks it again from ROR on a record’s <strong>Contributors</strong> tab.</p></li>
+<li><p>When the identifier is there, ask whoever runs your server whether the background worker is running and can reach Redis. The <strong>Celery</strong> panel in the <a class="reference internal" href="../guides/control-room.html"><span class="std std-doc">control room</span></a> shows the workers. The checks report <code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code> when the queue is not set up:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy<span class="w"> </span>--tag<span class="w"> </span>deploy
 </pre></div>
 </div>
 </li>
-<li><p>Once the worker runs, queue the sync again. For an organization, tick it on the <strong>Organizations</strong> list and choose <strong>Sync from ROR</strong> in the <strong>Action</strong> menu. For a person, save the identifier again with its value corrected, which queues a sync. People have no list action for it.</p></li>
+<li><p>Once the worker runs, queue the sync again. For an organization, tick it on the <strong>Organizations</strong> list and choose <strong>Sync from ROR</strong> in the <strong>Action</strong> menu. A person has no list action, so you save their identifier again, which queues a sync.</p></li>
 </ol>
 </section>
 <section id="has-no-record">
 <h2>“has no record”<a class="headerlink" aria-label="Link to this heading: “has no record”" href="#has-no-record" title="Link to this heading">¶</a></h2>
-<p><strong>Sync error</strong> reads, for example, “ORCID has no record https://orcid.org/0000-0002-1825-0097.” because the registry does not know the identifier as it is written. The sync gives up rather than asking again.</p>
-<p>An ORCID value must be the iD alone, <code class="docutils literal notranslate"><span class="pre">0000-0002-1825-0097</span></code>, with no address in front of it, and the person’s page refuses its next save with “Invalid ORCID format” while it is not. Correct the value under <strong>Identifiers</strong>, which queues a new sync. A ROR value may be the ID alone, <code class="docutils literal notranslate"><span class="pre">04aj4c181</span></code>, or its address, <code class="docutils literal notranslate"><span class="pre">https://ror.org/04aj4c181</span></code>. When the value is right, check it at the registry, because a record can be withdrawn or merged into another.</p>
+<p><strong>Sync error</strong> reads, for example, “ORCID has no record 0000-0002-1825-0097.” because the registry does not know the identifier as it is written. The sync gives up rather than asking again.</p>
+<p>An ORCID value must be the iD alone, <code class="docutils literal notranslate"><span class="pre">0000-0002-1825-0097</span></code>, with no address in front of it. While it is not, the person’s page refuses your next save with “Invalid ORCID format”. Correct the value under <strong>Identifiers</strong>, which queues a new sync. A ROR value can be the ID alone, <code class="docutils literal notranslate"><span class="pre">04aj4c181</span></code>, or its address, <code class="docutils literal notranslate"><span class="pre">https://ror.org/04aj4c181</span></code>. When the value is right, check it at the registry, because a record can be withdrawn or merged into another.</p>
 </section>
 <section id="request-failed">
 <h2>“request failed”<a class="headerlink" aria-label="Link to this heading: “request failed”" href="#request-failed" title="Link to this heading">¶</a></h2>
-<p><strong>Sync error</strong> begins “ORCID request failed:” or “ROR request failed:” because the portal’s server could not reach the registry, or the registry did not answer within ten seconds.</p>
-<p>The sync tries again up to three times, waiting longer each time, so a short outage clears itself. When it keeps failing, ask whoever runs the server to check it can reach <code class="docutils literal notranslate"><span class="pre">pub.orcid.org</span></code> and <code class="docutils literal notranslate"><span class="pre">api.ror.org</span></code> over HTTPS. A firewall or proxy that limits outbound traffic has to let both through.</p>
+<p><strong>Sync error</strong> begins “ORCID request failed:” or “ROR request failed:” because your server could not reach the registry, or the registry did not answer within ten seconds.</p>
+<p>The sync tries again up to three times, so a short outage clears itself. When it keeps failing, ask whoever runs your server to check that it reaches <code class="docutils literal notranslate"><span class="pre">pub.orcid.org</span></code> and <code class="docutils literal notranslate"><span class="pre">api.ror.org</span></code> over HTTPS. A firewall or proxy that limits outbound traffic has to let both through.</p>
 </section>
 <section id="asked-for-no-requests">
 <h2>“asked for no requests”<a class="headerlink" aria-label="Link to this heading: “asked for no requests”" href="#asked-for-no-requests" title="Link to this heading">¶</a></h2>
-<p><strong>Sync error</strong> reads “ORCID asked for no requests for a while.” because the registry refused the portal for asking too often.</p>
-<p>You don’t need to do anything. The sync waits as long as the registry asks and tries again. A worker runs at most ten syncs a minute, so a large batch, such as after an import, takes a while to get through.</p>
+<p><strong>Sync error</strong> reads “ORCID asked for no requests for a while.” because the registry refused your portal for asking too often.</p>
+<p>You do nothing. The sync waits as long as the registry asks and tries again. A worker runs at most ten syncs a minute, so a large batch, such as after an import, takes a while to get through.</p>
 </section>
 <section id="sync-from-ror-finds-nothing">
 <h2>Sync from ROR finds nothing<a class="headerlink" aria-label="Link to this heading: Sync from ROR finds nothing" href="#sync-from-ror-finds-nothing" title="Link to this heading">¶</a></h2>
 <p>The <strong>Organizations</strong> list reads “No organizations with ROR identifiers found.” because none of the organizations you ticked holds a ROR ID.</p>
-<p>Pick the organization from ROR on a record’s <strong>Contributors</strong> tab, which stores its ROR ID. When that makes a second organization, merge their members and credits by hand, since organizations have no merge action.</p>
+<p>Pick the organization from ROR on a record’s <strong>Contributors</strong> tab, which stores its ROR ID. If that makes a second organization, you merge their members and credits by hand, because organizations have no merge action.</p>
 </section>
 <section id="last-synced-stops-changing">
 <h2>Last synced stops changing<a class="headerlink" aria-label="Link to this heading: Last synced stops changing" href="#last-synced-stops-changing" title="Link to this heading">¶</a></h2>
 <p><strong>Last synced</strong> shows a date weeks old and <strong>Sync status</strong> reads <strong>Succeeded</strong>, because the weekly refresh is not running or has not reached the profile yet.</p>
-<p>As a superuser, open <strong>Periodic Tasks</strong>, then <strong>Periodic tasks</strong>, and check that <strong>Refresh profiles from ORCID and ROR</strong> is <strong>Enabled</strong> and that its <strong>Last Run Datetime</strong> moves each week. When it does not move, the scheduler that runs beside the worker is not running, and whoever runs the server starts it. Each run refreshes at most a hundred profiles, so a portal with more catches up over several weeks.</p>
+<p>As a superuser, open <strong>Periodic Tasks</strong>, then <strong>Periodic tasks</strong>. Check that <strong>Refresh profiles from ORCID and ROR</strong> is <strong>Enabled</strong> and that its <strong>Last Run Datetime</strong> moves each week. When it does not move, the scheduler that runs beside the worker is not running, and whoever runs your server starts it. Each run refreshes at most a hundred profiles, so a portal with more catches up over several weeks.</p>
 </section>
 <section id="registry-changes-not-shown">
 <h2>Registry changes not shown<a class="headerlink" aria-label="Link to this heading: Registry changes not shown" href="#registry-changes-not-shown" title="Link to this heading">¶</a></h2>
-<p>The sync succeeded, but the person’s name, biography or links still differ from their ORCID record, because the sync fills in a name only when it is blank and never touches the rest.</p>
-<p>Correct the profile by hand, as <a class="reference internal" href="../guides/people-and-profiles.html#correcting-a-profile"><span class="std std-ref">People and profiles</span></a> describes, or ask the person to once they have claimed it. For an organization, the sync updates its city, country and location, and its name only when blank. Its name, city and country cannot be edited once it holds synced data, so a wrong name is corrected at ROR.</p>
+<p>The sync succeeded, but a person’s name, biography or links still differ from their ORCID record, because a sync fills in a name only when it is blank and never touches the rest.</p>
+<p>Correct the profile by hand, as <a class="reference internal" href="../guides/people-and-profiles.html#correcting-a-profile"><span class="std std-ref">People and profiles</span></a> describes, or ask the person to once they have claimed it. For an organization, the sync updates its city, country and location, and its name only when blank. Its name, city and country are read-only once it holds synced data, so you correct a wrong name at ROR.</p>
 </section>
 </section>
 

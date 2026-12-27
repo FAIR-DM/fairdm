@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/tutorial/3-give-your-team-their-roles.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You keep the superuser account for setting the portal up, and give the people who look after it day to day a role instead. A role gives each person exactly the rights their job needs. In this part ..." />
-<meta name="description" content="You keep the superuser account for setting the portal up, and give the people who look after it day to day a role instead. A role gives each person exactly the rights their job needs. In this part ..." />
+<meta property="og:description" content="You keep the superuser account for setting your portal up, and give the people who look after it day to day a role instead. A role gives each person the rights their job needs and no more. In this ..." />
+<meta name="description" content="You keep the superuser account for setting your portal up, and give the people who look after it day to day a role instead. A role gives each person the rights their job needs and no more. In this ..." />
 
     <title>3. Give your team their roles &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,33 +248,34 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="give-your-team-their-roles">
 <span id="3-give-your-team-their-roles"></span><h1>3. Give your team their roles<a class="headerlink" aria-label="Link to this heading: 3. Give your team their roles" href="#give-your-team-their-roles" title="Link to this heading">¶</a></h1>
-<p>You keep the superuser account for setting the portal up, and give the people who look after it day to day a role instead. A role gives each person exactly the rights their job needs.</p>
-<p>In this part your colleague signs up, and you give them the Community Manager role, which looks after people, and yourself, as a person rather than the superuser, the Data Curator role, which looks after records. You finish with both of you on your portal’s team page.</p>
+<p>You keep the superuser account for setting your portal up, and give the people who look after it day to day a role instead. A role gives each person the rights their job needs and no more.</p>
+<p>In this part your colleague signs up and you give them the Community Manager role, which looks after people. You give yourself, with an ordinary account, the Data Curator role, which looks after records. You finish with both of you on your portal’s team page.</p>
 <section id="your-colleague-signs-up">
 <h2>Your colleague signs up<a class="headerlink" aria-label="Link to this heading: Your colleague signs up" href="#your-colleague-signs-up" title="Link to this heading">¶</a></h2>
 <p>Ask your colleague to:</p>
 <ol class="arabic simple">
 <li><p>Open <code class="docutils literal notranslate"><span class="pre">https://cores.example.org/account-center/signup/</span></code>.</p></li>
-<li><p>Enter their email address and a password twice, and send the form.</p></li>
+<li><p>Enter their email address, first name, last name and a password twice, and choose <strong>Sign Up</strong>.</p></li>
 <li><p>Enter the code the portal emails them.</p></li>
-<li><p>Go through the steps that set up their profile, entering at least their name.</p></li>
+<li><p>On the first step of the profile set-up, check their name and choose <strong>Continue</strong>.</p></li>
+<li><p>Choose <strong>Finish later</strong> on the steps after it.</p></li>
 </ol>
 <p>They are signed in to the portal from then on.</p>
 </section>
 <section id="your-own-account">
 <h2>Your own account<a class="headerlink" aria-label="Link to this heading: Your own account" href="#your-own-account" title="Link to this heading">¶</a></h2>
-<p>The superuser cannot be credited on records or listed on the team page, so do your own day-to-day work from an ordinary account. Sign up in the private window from part 2 with your own email address, the same way.</p>
+<p>The superuser is left out of your portal’s lists of people, so you do your own day-to-day work from an ordinary account. Sign up in the private window from part 2 with your own email address, the same way.</p>
 </section>
 <section id="give-the-roles">
 <h2>Give the roles<a class="headerlink" aria-label="Link to this heading: Give the roles" href="#give-the-roles" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>In the administration interface, under <strong>Community</strong>, choose <strong>Users</strong>. The list shows your colleague, your new account and the superuser.</p></li>
-<li><p>Choose your colleague’s name.</p></li>
+<li><p>In the administration interface, under <strong>Community</strong>, choose <strong>Users</strong>. The list shows your colleague, your new account and the superuser, each with a <strong>First name</strong>, <strong>Last name</strong> and <strong>Email address</strong>.</p></li>
+<li><p>Choose your colleague’s first name.</p></li>
 <li><p>In the <strong>Permissions</strong> section, type <code class="docutils literal notranslate"><span class="pre">Community</span></code> into <strong>Groups</strong> and choose <strong>Community Manager</strong>.</p></li>
-<li><p>Choose <strong>Save</strong>.</p></li>
-<li><p>Choose your own new account’s name, give it <strong>Data Curator</strong> in the same way, and choose <strong>Save</strong>.</p></li>
+<li><p>Choose <strong>Save</strong>. You see the message “The user “Kari Lund” was changed successfully.”, with your colleague’s name.</p></li>
+<li><p>Choose your own account’s first name, give it <strong>Data Curator</strong> in the same way, and choose <strong>Save</strong>.</p></li>
 </ol>
-<p>You see both people on the <strong>Users</strong> list. Choosing <strong>Community Manager</strong> under <strong>By groups</strong> on the right shows your colleague alone.</p>
+<p>Choosing <strong>Community Manager</strong> under <strong>By groups</strong> on the right shows your colleague alone.</p>
 </section>
 <section id="see-the-result">
 <h2>See the result<a class="headerlink" aria-label="Link to this heading: See the result" href="#see-the-result" title="Link to this heading">¶</a></h2>
@@ -282,8 +283,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://cores.example.org/community/team/
 </pre></div>
 </div>
-<p>The page is headed <strong>Portal Team</strong>. It lists your account under <strong>Data Curator</strong> and your colleague under <strong>Community Manager</strong>.</p>
-<p>Your colleague can now sign in to the administration interface and finds <strong>Community</strong> there, with <strong>Users</strong>, <strong>Organizations</strong> and <strong>Affiliations</strong>, and nothing else. What each role holds, and why, is in <a class="reference internal" href="../guides/portal-roles.html"><span class="std std-doc">Portal roles</span></a>.</p>
+<p>The page is headed “Portal Team”. It lists your account under <strong>Data Curator</strong> and your colleague under <strong>Community Manager</strong>.</p>
+<p>Your colleague can now sign in to the administration interface. They find <strong>Community</strong> there, with <strong>Affiliations</strong>, <strong>Organizations</strong> and <strong>Users</strong>, and no other section. What each role holds is in <a class="reference internal" href="../guides/portal-roles.html"><span class="std std-doc">Portal roles</span></a>.</p>
 <p>In <a class="reference internal" href="4-publish-the-terms-of-use.html"><span class="std std-doc">part 4</span></a>, you publish the terms everyone agrees to.</p>
 </section>
 </section>

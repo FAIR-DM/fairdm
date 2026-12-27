@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/projects-and-datasets.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="As a Data Curator you can open and repair every project and dataset in your portal, private ones included. You also make one decision nobody else can: releasing a dataset’s samples and measurements..." />
-<meta name="description" content="As a Data Curator you can open and repair every project and dataset in your portal, private ones included. You also make one decision nobody else can: releasing a dataset’s samples and measurements..." />
+<meta property="og:description" content="As a Data Curator you open and repair every project and dataset on your portal, private ones included. You also make one decision nobody else can: releasing a dataset’s samples and measurements to ..." />
+<meta name="description" content="As a Data Curator you open and repair every project and dataset on your portal, private ones included. You also make one decision nobody else can: releasing a dataset’s samples and measurements to ..." />
 
     <title>Projects and datasets &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -238,10 +238,11 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#finding-a-record">Finding a record</a></li>
-<li><a class="daisy-toc-link reference internal" href="#visibility">Visibility</a></li>
+<li><a class="daisy-toc-link reference internal" href="#making-a-record-public">Making a record public</a></li>
 <li><a class="daisy-toc-link reference internal" href="#releasing-a-datasets-data">Releasing a dataset’s data</a></li>
-<li><a class="daisy-toc-link reference internal" href="#a-datasets-other-fields">A dataset’s other fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#a-projects-status">A project’s status</a></li>
+<li><a class="daisy-toc-link reference internal" href="#changing-a-licence">Changing a licence</a></li>
+<li><a class="daisy-toc-link reference internal" href="#moving-projects-on-together">Moving projects on together</a></li>
+<li><a class="daisy-toc-link reference internal" href="#recording-funders">Recording funders</a></li>
 <li><a class="daisy-toc-link reference internal" href="#exporting-projects">Exporting projects</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deleting">Deleting</a></li>
 </ul>
@@ -250,49 +251,50 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="projects-and-datasets">
 <h1>Projects and datasets<a class="headerlink" aria-label="Link to this heading: Projects and datasets" href="#projects-and-datasets" title="Link to this heading">¶</a></h1>
-<p>As a Data Curator you can open and repair every project and dataset in your portal, private ones included. You also make one decision nobody else can: releasing a dataset’s samples and measurements to the public.</p>
-<p>The people credited on a project or dataset run it on the portal’s own pages, and most of the time you have nothing to do with it. You use the administration interface for what those people cannot do: a record whose managers have all left, a batch of projects whose funding ended together, and the release of a dataset’s data, which your portal deliberately keeps away from the dataset’s own page. You need the Data Curator role or a superuser account. How a team works with its own projects and datasets day to day is in the <a class="reference internal" href="../../users/index.html"><span class="std std-doc">user guide</span></a>.</p>
+<p>As a Data Curator you open and repair every project and dataset on your portal, private ones included. You also make one decision nobody else can: releasing a dataset’s samples and measurements to the public.</p>
+<p>The people credited on a project or dataset run it on the portal’s own pages, and most of the time you have nothing to do with it. You use the administration interface for what they can’t do: a record whose managers have all left, a batch of projects whose funding ended together, and the release of a dataset’s data, which your portal keeps away from the dataset’s own page. You need the Data Curator role or a superuser account. How a team works with its own projects and datasets day to day is in the <a class="reference internal" href="../../users/index.html"><span class="std std-doc">user guide</span></a>.</p>
 <section id="finding-a-record">
 <h2>Finding a record<a class="headerlink" aria-label="Link to this heading: Finding a record" href="#finding-a-record" title="Link to this heading">¶</a></h2>
-<p>Open <strong>Project</strong>, then <strong>Projects</strong>, or <strong>Dataset</strong>, then <strong>Datasets</strong>. On both lists you see the most recently changed record first, private records included, which the portal’s own lists leave out.</p>
-<p>In the search box you can type part of a name, a portal ID such as <code class="docutils literal notranslate"><span class="pre">d3kQ9vX2mZbT7pL4nR8sYwA</span></code>, or the value of an identifier such as a DOI. On projects it also finds the name of the organization that owns the project, and on datasets the name of the project a dataset belongs to. With the filters on the right you narrow the list by status, visibility or date added for projects, and by project, licence, visibility and published for datasets.</p>
+<p>Open <strong>Project</strong>, then <strong>Projects</strong>, or <strong>Dataset</strong>, then <strong>Datasets</strong>. You see the most recently changed record first, private ones included, which the portal’s own lists leave out. Search by part of a name, a portal ID such as <code class="docutils literal notranslate"><span class="pre">d3kQ9vX2mZbT7pL4nR8sYwA</span></code> or the value of an identifier such as a DOI. On datasets the search also finds the name of the project a dataset belongs to, and on projects the name of the owning organization.</p>
 </section>
-<section id="visibility">
-<h2>Visibility<a class="headerlink" aria-label="Link to this heading: Visibility" href="#visibility" title="Link to this heading">¶</a></h2>
-<p>Every project and dataset is private or public. A private record opens only for the people who hold a level on it, and a public one opens for everyone. A new record starts private, and its managers usually make it public from its own page when they are ready.</p>
-<p>When they cannot, you set it in the administration interface as a Data Curator. On a project the field is <strong>Visibility</strong> in the <strong>Access &amp; Visibility</strong> section, which is folded until you choose its heading. On a dataset it is in <strong>Basic Information</strong>. Choose <strong>Public</strong> and save.</p>
-<p>Visibility works downwards. A private project hides every dataset in it, whatever their own visibility says, and the datasets of a public project keep their own. No list action changes visibility, so you make a record public one at a time and never expose a private dataset by a slip of the mouse.</p>
+<section id="making-a-record-public">
+<h2>Making a record public<a class="headerlink" aria-label="Link to this heading: Making a record public" href="#making-a-record-public" title="Link to this heading">¶</a></h2>
+<p>Every project and dataset is private or public. A private record opens only for people who hold a level on it, and a public one opens for everyone. A new record starts private, and its managers usually make it public from its own page.</p>
+<p>When they can’t, you do it in the administration interface. On a project the field is <strong>Visibility</strong> in the <strong>Access &amp; Visibility</strong> section, which is folded until you choose its heading. On a dataset it is in <strong>Basic Information</strong>. Choose <strong>Public</strong> and save.</p>
+<p>Visibility works downwards. A private project hides every dataset in it, whatever their own visibility says, and the datasets of a public project keep their own. No list action changes visibility, so you make records public one at a time and never expose a private dataset by a slip of the mouse.</p>
 </section>
 <section id="releasing-a-datasets-data">
 <h2>Releasing a dataset’s data<a class="headerlink" aria-label="Link to this heading: Releasing a dataset’s data" href="#releasing-a-datasets-data" title="Link to this heading">¶</a></h2>
-<p>A public dataset’s page opens for everyone, but its samples and measurements stay hidden until the dataset is also <strong>Published</strong>. You set the flag only in the administration interface, so releasing data is never one click on the dataset’s own page. People who hold a level on the dataset see its data either way.</p>
+<p>A public dataset’s page opens for everyone, but its samples and measurements stay hidden until you also tick <strong>Published</strong>. You set the flag only in the administration interface, so releasing data is never one click on the dataset’s own page. People who hold a level on the dataset see its data either way.</p>
 <ol class="arabic simple">
 <li><p>Open the dataset.</p></li>
-<li><p>Under <strong>Basic Information</strong>, check <strong>Visibility</strong> is <strong>Public</strong>. A private dataset’s data stays hidden whatever the flag says.</p></li>
+<li><p>Under <strong>Basic Information</strong>, check that <strong>Visibility</strong> is <strong>Public</strong>. A private dataset’s data stays hidden whatever the flag says.</p></li>
 <li><p>Tick <strong>Published</strong> and choose <strong>Save</strong>.</p></li>
 </ol>
 <p>Everyone now sees the samples and measurements, provided the dataset’s project is public too. The flag is not a formal publication: your portal registers no DOI, and the user guide’s <a class="reference internal" href="../../users/guides/publication.html"><span class="std std-doc">Publication</span></a> guide explains the difference.</p>
 <div class="warning admonition">
-<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A published dataset cannot be deleted</p>
-<p>Once you tick <strong>Published</strong>, nobody can delete the dataset, from the administration interface, the portal’s pages or the API. Its data may already have been cited, so untick <strong>Published</strong> first only if the release was a mistake.</p>
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A published dataset can’t be deleted</p>
+<p>Once you tick <strong>Published</strong>, nobody can delete the dataset, in the administration interface, on the portal’s pages or through the API. Its data may already have been cited, so untick <strong>Published</strong> only if the release was a mistake.</p>
 </div>
 </section>
-<section id="a-datasets-other-fields">
-<h2>A dataset’s other fields<a class="headerlink" aria-label="Link to this heading: A dataset’s other fields" href="#a-datasets-other-fields" title="Link to this heading">¶</a></h2>
-<p>On the dataset form you find the fields its team sets on the portal: the <strong>License</strong>, the <strong>Data reference</strong>, which names the literature item that cites the data as a paper or repository record, the <strong>Keywords</strong> and the <strong>Image</strong>. Rows beneath the fields hold its descriptions, dates and identifiers, each type at most once.</p>
-<p>If you change the licence of a dataset that carries a DOI, you see a warning after saving, because the metadata registered with the DOI still names the old licence. Update it with whoever registered the DOI.</p>
+<section id="changing-a-licence">
+<h2>Changing a licence<a class="headerlink" aria-label="Link to this heading: Changing a licence" href="#changing-a-licence" title="Link to this heading">¶</a></h2>
+<p>If you change the <strong>License</strong> of a dataset that carries a DOI, you see a warning after saving, because the metadata registered with the DOI still names the old licence. Update it with whoever registered the DOI.</p>
 </section>
-<section id="a-projects-status">
-<h2>A project’s status<a class="headerlink" aria-label="Link to this heading: A project’s status" href="#a-projects-status" title="Link to this heading">¶</a></h2>
-<p>A project has one of five statuses: <strong>Concept</strong>, <strong>Planning</strong>, <strong>In progress</strong>, <strong>Complete</strong> and <strong>Searching for collaborators</strong>. A new project starts at <strong>Concept</strong>. Change one project’s status on its form, under the first section.</p>
-<p>When a group of projects moves on together, such as when a funding round ends, change them in one go:</p>
+<section id="moving-projects-on-together">
+<h2>Moving projects on together<a class="headerlink" aria-label="Link to this heading: Moving projects on together" href="#moving-projects-on-together" title="Link to this heading">¶</a></h2>
+<p>A project has one of five statuses: <strong>Concept</strong>, <strong>Planning</strong>, <strong>In progress</strong>, <strong>Complete</strong> and <strong>Searching for collaborators</strong>. A new project starts at <strong>Concept</strong>, and you change one project’s status on its form, under the first section.</p>
+<p>When a group of projects moves on together, such as when a funding round ends, you change them in one go:</p>
 <ol class="arabic simple">
 <li><p>On the <strong>Projects</strong> list, narrow the list with the search and the filters, then tick the projects.</p></li>
 <li><p>In the <strong>Action</strong> menu, choose <strong>Mark selected projects as Concept</strong>, <strong>Mark selected projects as In progress</strong> or <strong>Mark selected projects as Complete</strong>.</p></li>
 <li><p>Choose <strong>Go</strong>.</p></li>
 </ol>
-<p>The action runs at once and you see, for example, “3 project(s) marked as In progress.” It changes the status and nothing else, not even the project’s last-changed date, and keeps no record of the statuses it replaced. No action sets <strong>Planning</strong> or <strong>Searching for collaborators</strong>, so note them before you run it.</p>
-<p>A project also takes an <strong>Owner</strong>, the organization it belongs to, and a list of funders under <strong>Metadata</strong>, written as JSON. You write each funder as an entry that must have a <code class="docutils literal notranslate"><span class="pre">funderName</span></code> and may have <code class="docutils literal notranslate"><span class="pre">funderIdentifier</span></code>, <code class="docutils literal notranslate"><span class="pre">funderIdentifierType</span></code>, <code class="docutils literal notranslate"><span class="pre">awardNumber</span></code>, <code class="docutils literal notranslate"><span class="pre">awardTitle</span></code> and <code class="docutils literal notranslate"><span class="pre">awardURI</span></code>, all as text. <code class="docutils literal notranslate"><span class="pre">funderIdentifierType</span></code> is one of <code class="docutils literal notranslate"><span class="pre">ISNI</span></code>, <code class="docutils literal notranslate"><span class="pre">GRID</span></code>, <code class="docutils literal notranslate"><span class="pre">Crossref</span> <span class="pre">Funder</span> <span class="pre">ID</span></code>, <code class="docutils literal notranslate"><span class="pre">ROR</span></code> or <code class="docutils literal notranslate"><span class="pre">Other</span></code>, and any other key is refused:</p>
+<p>The action runs at once and you see, for example, “3 project(s) marked as In progress.” It changes the status and nothing else, not even the project’s last-changed date, and keeps no record of the statuses it replaced. No action sets <strong>Planning</strong> or <strong>Searching for collaborators</strong>, so note which projects hold them before you run it.</p>
+</section>
+<section id="recording-funders">
+<h2>Recording funders<a class="headerlink" aria-label="Link to this heading: Recording funders" href="#recording-funders" title="Link to this heading">¶</a></h2>
+<p>A project’s funders go in <strong>Funding</strong>, under <strong>Metadata</strong>, written as JSON. Each funder is an entry with a <code class="docutils literal notranslate"><span class="pre">funderName</span></code> and, if you know them, <code class="docutils literal notranslate"><span class="pre">funderIdentifier</span></code>, <code class="docutils literal notranslate"><span class="pre">funderIdentifierType</span></code>, <code class="docutils literal notranslate"><span class="pre">awardNumber</span></code>, <code class="docutils literal notranslate"><span class="pre">awardTitle</span></code> and <code class="docutils literal notranslate"><span class="pre">awardURI</span></code>, all as text. <code class="docutils literal notranslate"><span class="pre">funderIdentifierType</span></code> is one of <code class="docutils literal notranslate"><span class="pre">ISNI</span></code>, <code class="docutils literal notranslate"><span class="pre">GRID</span></code>, <code class="docutils literal notranslate"><span class="pre">Crossref</span> <span class="pre">Funder</span> <span class="pre">ID</span></code>, <code class="docutils literal notranslate"><span class="pre">ROR</span></code> or <code class="docutils literal notranslate"><span class="pre">Other</span></code>, and any other key is refused:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"funderName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Research Council of Norway"</span><span class="p">,</span>
@@ -306,22 +308,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="exporting-projects">
 <h2>Exporting projects<a class="headerlink" aria-label="Link to this heading: Exporting projects" href="#exporting-projects" title="Link to this heading">¶</a></h2>
-<p>With two list actions you write the ticked projects to a file:</p>
+<p>Tick projects and choose one of two actions to write them to a file:</p>
 <ul class="simple">
-<li><p><strong>Export selected projects as JSON</strong> downloads <code class="docutils literal notranslate"><span class="pre">projects_export.json</span></code>, with one schema.org description for each project: its address, name, abstract, the people its citation names as creators and the other contributors, and the site as publisher.</p></li>
-<li><p><strong>Export selected projects as DataCite JSON</strong> downloads <code class="docutils literal notranslate"><span class="pre">projects_datacite.json</span></code>, with one DataCite entry for each project: its title, descriptions, dates, identifiers, the people credited, as creators or contributors by their role, and its funders.</p></li>
+<li><p><strong>Export selected projects as JSON</strong> downloads <code class="docutils literal notranslate"><span class="pre">projects_export.json</span></code>, with one schema.org description for each project.</p></li>
+<li><p><strong>Export selected projects as DataCite JSON</strong> downloads <code class="docutils literal notranslate"><span class="pre">projects_datacite.json</span></code>, with one DataCite entry for each project, funders included.</p></li>
 </ul>
 <p>The DataCite entries carry no publisher and no publication year, so add those before you register anything with them. The export includes private projects and names the people credited, without their email addresses, so keep the file where only the right people can read it.</p>
 </section>
 <section id="deleting">
 <h2>Deleting<a class="headerlink" aria-label="Link to this heading: Deleting" href="#deleting" title="Link to this heading">¶</a></h2>
-<p>As a Data Curator you can delete projects and datasets, with the list’s <strong>Delete selected</strong> action or the <strong>Delete</strong> link on a form. You first see everything the deletion takes with it, and it waits for you to confirm. A dataset takes its samples and measurements with it, and a project takes its datasets. Three things stop a deletion:</p>
+<p>You delete projects and datasets with the list’s <strong>Delete selected</strong> action or the <strong>Delete</strong> link on a form. You first see everything the deletion takes with it, and it waits for you to confirm. A dataset takes its samples and measurements with it, and a project takes its datasets. Three things stop a deletion:</p>
 <ul class="simple">
-<li><p>A published dataset cannot be deleted, as above.</p></li>
-<li><p>A project with a public dataset cannot be deleted until that dataset is private or gone.</p></li>
-<li><p>A dataset cannot be deleted while a measurement in another dataset was made on one of its samples.</p></li>
+<li><p>A published dataset can’t be deleted, as above.</p></li>
+<li><p>A project with a public dataset can’t be deleted until that dataset is private or gone.</p></li>
+<li><p>A dataset can’t be deleted while a measurement in another dataset was made on one of its samples.</p></li>
 </ul>
-<p>You can’t delete an organization while it owns a project.</p>
+<p>You also can’t delete an organization while it owns a project.</p>
 </section>
 </section>
 
@@ -346,10 +348,11 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#finding-a-record">Finding a record</a></li>
-<li><a class="daisy-toc-link reference internal" href="#visibility">Visibility</a></li>
+<li><a class="daisy-toc-link reference internal" href="#making-a-record-public">Making a record public</a></li>
 <li><a class="daisy-toc-link reference internal" href="#releasing-a-datasets-data">Releasing a dataset’s data</a></li>
-<li><a class="daisy-toc-link reference internal" href="#a-datasets-other-fields">A dataset’s other fields</a></li>
-<li><a class="daisy-toc-link reference internal" href="#a-projects-status">A project’s status</a></li>
+<li><a class="daisy-toc-link reference internal" href="#changing-a-licence">Changing a licence</a></li>
+<li><a class="daisy-toc-link reference internal" href="#moving-projects-on-together">Moving projects on together</a></li>
+<li><a class="daisy-toc-link reference internal" href="#recording-funders">Recording funders</a></li>
 <li><a class="daisy-toc-link reference internal" href="#exporting-projects">Exporting projects</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deleting">Deleting</a></li>
 </ul>

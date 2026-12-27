@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="users/guides/using-the-api.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Let a script do the work you would otherwise repeat by hand, such as pulling every sample of a dataset into your analysis or loading a lab system’s output into the portal. Through the API, your scr..." />
-<meta name="description" content="Let a script do the work you would otherwise repeat by hand, such as pulling every sample of a dataset into your analysis or loading a lab system’s output into the portal. Through the API, your scr..." />
+<meta property="og:description" content="Let a script do the work you would otherwise repeat by hand, such as pulling every sample of a dataset into your analysis or loading a lab system’s output into the portal. Your scripts can get the ..." />
+<meta name="description" content="Let a script do the work you would otherwise repeat by hand, such as pulling every sample of a dataset into your analysis or loading a lab system’s output into the portal. Your scripts can get the ..." />
 
     <title>Using the API &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -250,7 +250,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="using-the-api">
 <h1>Using the API<a class="headerlink" aria-label="Link to this heading: Using the API" href="#using-the-api" title="Link to this heading">¶</a></h1>
 <p>Let a script do the work you would otherwise repeat by hand, such as pulling every sample of a dataset into your analysis or loading a lab system’s output into the portal.</p>
-<p>Through the API, your scripts get the same records you see in the portal, as JSON, and can make the same changes you could make on the pages. They need the same access too, so a script can never do more than you could do yourself. Reading public records needs no account. To read your private records, or to change anything, your script needs a token. The examples use a dataset of Lake Aurelia sediment cores and a sample type called sediment samples. Replace the portal address, the portal IDs and the field names with your own, from the <a class="reference internal" href="../reference/api-endpoints.html"><span class="std std-doc">addresses, fields and filters</span></a> your portal serves.</p>
+<p>Your scripts can get the same records you see in the portal, as JSON, and make the same changes you could make on the pages. They have the same access you have, so a script can never do more than you could do yourself. Reading public records needs no account. To read your private records, or to change anything, your script needs a token. The examples use a dataset of Lake Aurelia sediment cores and a sample type called sediment samples. Replace the portal address, the portal IDs and the field names with your own, from the <a class="reference internal" href="../reference/api-endpoints.html"><span class="std std-doc">addresses, fields and filters</span></a> your portal serves.</p>
 <section id="get-a-token">
 <h2>Get a token<a class="headerlink" aria-label="Link to this heading: Get a token" href="#get-a-token" title="Link to this heading">¶</a></h2>
 <p>A token is a long string that lets a script act as you without your password. Make one for each script or computer, so you can take one back without stopping the others.</p>
@@ -264,7 +264,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ol>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>You see the token once</p>
-<p>The portal keeps only the first few characters of a token, so it can never show you the whole token again. If you lose it, revoke it and create another.</p>
+<p>You can’t see the whole token again, because only its first few characters are kept. If you lose it, revoke it and create another.</p>
 </div>
 <p>You can hold up to ten tokens unless your portal sets another number. At the limit, <strong>Create token</strong> disappears until you revoke one.</p>
 <p>Keep the token out of your scripts by putting it in an environment variable. In a Linux or macOS terminal, run <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">FAIRDM_TOKEN=&quot;paste-your-token-here&quot;</span></code>. In Windows PowerShell, run <code class="docutils literal notranslate"><span class="pre">$env:FAIRDM_TOKEN</span> <span class="pre">=</span> <span class="pre">&quot;paste-your-token-here&quot;</span></code>. Then check that it works:</p>
@@ -390,7 +390,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">  </span>https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/
 </pre></div>
 </div>
-<p>Add <code class="docutils literal notranslate"><span class="pre">download=1</span></code> to get the text as a file named after the record, such as <code class="docutils literal notranslate"><span class="pre">lake-aurelia-sediment-cores.bib</span></code>. A list answers in JSON only. A format the record’s kind doesn’t have, such as BibTeX for a person, gets <code class="docutils literal notranslate"><span class="pre">406</span></code>.</p>
+<p>Add <code class="docutils literal notranslate"><span class="pre">download=1</span></code> to get the text as a file named after the record, such as <code class="docutils literal notranslate"><span class="pre">lake-aurelia-sediment-cores.bib</span></code>. A list answers in JSON only, and asking one for another format gets <code class="docutils literal notranslate"><span class="pre">404</span></code>, as does a format key that doesn’t exist. A format the record’s kind doesn’t have, such as BibTeX for a person, gets <code class="docutils literal notranslate"><span class="pre">406</span></code>.</p>
 </section>
 <section id="create-a-record">
 <h2>Create a record<a class="headerlink" aria-label="Link to this heading: Create a record" href="#create-a-record" title="Link to this heading">¶</a></h2>

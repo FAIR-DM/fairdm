@@ -13,71 +13,71 @@ Each project, dataset, sample, measurement, person and organization holds its fa
 
 ## JSON
 
-- **Key**: `json`
-- **Media type**: `application/json`
-- **File extension**: `.json`
-- **Records**: All six kinds.
-- **What it's for**: Everything the portal holds on the record, as the API serves it. Use it in your own scripts and analysis.
+- Key: `json`
+- Media type: `application/json`
+- File extension: `.json`
+- Records: All six kinds.
+- What it's for: Everything the portal holds on the record, as the API serves it. Use it in your own scripts and analysis.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=json`
 
 ## JSON-LD
 
-- **Key**: `jsonld`
-- **Media type**: `application/ld+json`, also accepted with `profile="https://schema.org/"`
-- **File extension**: `.jsonld`
-- **Records**: All six kinds.
-- **What it's for**: The record described in schema.org terms, the form search engines and Google Dataset Search read. The same text sits in the head of the record's page.
+- Key: `jsonld`
+- Media type: `application/ld+json`, also accepted with `profile="https://schema.org/"`
+- File extension: `.jsonld`
+- Records: All six kinds.
+- What it's for: The record described in schema.org terms, the form search engines and Google Dataset Search read. The same text sits in the head of the record's page.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=jsonld`
 
 ## DataCite JSON
 
-- **Key**: `datacite`
-- **Media type**: `application/vnd.datacite.datacite+json`
-- **File extension**: `.json`
-- **Records**: All six kinds.
-- **What it's for**: The metadata a DOI is registered with, following the [DataCite metadata schema](https://schema.datacite.org/meta/kernel-4/), as JSON. Use it to check what a data publisher would receive.
+- Key: `datacite`
+- Media type: `application/vnd.datacite.datacite+json`
+- File extension: `.json`
+- Records: All six kinds.
+- What it's for: The metadata a DOI is registered with, following the [DataCite metadata schema](https://schema.datacite.org/meta/kernel-4/), as JSON. Use it to check what a data publisher would receive.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=datacite`
 
 ## DataCite XML
 
-- **Key**: `datacite-xml`
-- **Media type**: `application/vnd.datacite.datacite+xml`
-- **File extension**: `.xml`
-- **Records**: Projects, datasets, samples and measurements.
-- **What it's for**: The same DataCite metadata as XML, the form repositories harvest.
+- Key: `datacite-xml`
+- Media type: `application/vnd.datacite.datacite+xml`
+- File extension: `.xml`
+- Records: Projects, datasets, samples and measurements.
+- What it's for: The same DataCite metadata as XML, the form repositories harvest.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=datacite-xml`
 
 ## Citation
 
-- **Key**: `text`
-- **Media type**: `text/x-bibliography`
-- **File extension**: `.txt`
-- **Records**: Projects, datasets, samples and measurements.
-- **What it's for**: The citation as a reader writes it, to paste into a manuscript's reference list. It's the same citation the record's page shows.
+- Key: `text`
+- Media type: `text/x-bibliography`
+- File extension: `.txt`
+- Records: Projects, datasets, samples and measurements.
+- What it's for: The citation as a reader writes it, to paste into a manuscript's reference list. It's the same citation the record's page shows.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=text`
 
 ## BibTeX
 
-- **Key**: `bibtex`
-- **Media type**: `application/x-bibtex`
-- **File extension**: `.bib`
-- **Records**: Projects, datasets, samples and measurements.
-- **What it's for**: The citation for LaTeX and most reference managers.
+- Key: `bibtex`
+- Media type: `application/x-bibtex`
+- File extension: `.bib`
+- Records: Projects, datasets, samples and measurements.
+- What it's for: The citation for LaTeX and most reference managers.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=bibtex`
 
 ## RIS
 
-- **Key**: `ris`
-- **Media type**: `application/x-research-info-systems`
-- **File extension**: `.ris`
-- **Records**: Projects, datasets, samples and measurements.
-- **What it's for**: The citation for EndNote, Zotero and Mendeley.
+- Key: `ris`
+- Media type: `application/x-research-info-systems`
+- File extension: `.ris`
+- Records: Projects, datasets, samples and measurements.
+- What it's for: The citation for EndNote, Zotero and Mendeley.
 
 Example: `https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=ris`
 

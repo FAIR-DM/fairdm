@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/access-to-records.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You don’t decide who may open a record: the people credited on it do. As a Data Curator you can still reach every record, so you can rescue one whose team has gone. The people credited on a project..." />
-<meta name="description" content="You don’t decide who may open a record: the people credited on it do. As a Data Curator you can still reach every record, so you can rescue one whose team has gone. The people credited on a project..." />
+<meta property="og:description" content="You don’t decide who may open a record, because the people credited on it do. As a Data Curator you still reach every record, so you can rescue one whose team has gone. The people credited on a pro..." />
+<meta name="description" content="You don’t decide who may open a record, because the people credited on it do. As a Data Curator you still reach every record, so you can rescue one whose team has gone. The people credited on a pro..." />
 
     <title>Access to records &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -246,35 +246,35 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="access-to-records">
 <h1>Access to records<a class="headerlink" aria-label="Link to this heading: Access to records" href="#access-to-records" title="Link to this heading">¶</a></h1>
-<p>You don’t decide who may open a record: the people credited on it do. As a Data Curator you can still reach every record, so you can rescue one whose team has gone.</p>
-<p>The people credited on a project, dataset, sample or measurement look after it, each with a level: <strong>Can view</strong>, <strong>Can edit</strong> or <strong>Can manage</strong>. A level on a project reaches its datasets and everything in them, and never travels upwards. You’ll find the whole model, from visibility to publication, in the user guide’s <a class="reference internal" href="../../users/guides/access.html"><span class="std std-doc">Access</span></a> guide. This guide covers the part you work with: what the roles add to it, how you give a record a manager again as a Data Curator, and why some permissions you might expect to work do not. When someone sees too little or too much, start from the symptom in <a class="reference internal" href="../how-to/fix-access-problems.html"><span class="std std-doc">Fix access problems</span></a>.</p>
+<p>You don’t decide who may open a record, because the people credited on it do. As a Data Curator you still reach every record, so you can rescue one whose team has gone.</p>
+<p>The people credited on a project, dataset, sample or measurement look after it, each with a level: <strong>Can view</strong>, <strong>Can edit</strong> or <strong>Can manage</strong>. A level on a project reaches its datasets and everything in them, and never travels upwards. The user guide’s <a class="reference internal" href="../../users/guides/access.html"><span class="std std-doc">Access</span></a> guide covers the whole model, from visibility to publication. This guide covers what you add to it as an administrator: what your role lets you do, how you give a record a manager again, and why some permissions you might expect to work do not. When someone sees too little or too much, start from the symptom in <a class="reference internal" href="../how-to/fix-access-problems.html"><span class="std std-doc">Fix access problems</span></a>.</p>
 <section id="what-the-roles-add">
 <h2>What the roles add<a class="headerlink" aria-label="Link to this heading: What the roles add" href="#what-the-roles-add" title="Link to this heading">¶</a></h2>
-<p>Of the four roles, only the Data Curator holds rights over records. As a Data Curator you can view, change and delete every project, dataset, sample and measurement, open their editing pages in the portal, and change who is credited on them, all without being listed. The Portal Administrator, the Community Manager and the Developer hold nothing over records, so if you hold only one of those, you are refused a private record like any other signed-in person.</p>
+<p>Of the four roles, only the Data Curator holds rights over records. As a Data Curator you view, change and delete every project, dataset, sample and measurement, open their editing pages in the portal and change who is credited on them, all without being listed. If you hold only the Portal Administrator, Community Manager or Developer role, you are refused a private record like any other signed-in person.</p>
 <p>A role and a level add up. If you are a Data Curator and also credited on a dataset, you keep that level when the role is taken away, and the role never changes what the level allows.</p>
 <p>As a superuser you hold every permission and open every record. You can’t be credited on one, so you never appear on a <strong>Contributors</strong> tab.</p>
 </section>
 <section id="restoring-a-records-manager">
 <h2>Restoring a record’s manager<a class="headerlink" aria-label="Link to this heading: Restoring a record’s manager" href="#restoring-a-records-manager" title="Link to this heading">¶</a></h2>
-<p>A record can be left with nobody who can manage it, for example when its only manager leaves and their account is deactivated. Then nobody can change who is credited, its visibility or its contributors. As a Data Curator, you give it a manager from among the people still on it:</p>
+<p>A record can be left with nobody who can manage it, for example when its only manager leaves and their account is deactivated. Then nobody can change who is credited on it or its visibility. As a Data Curator, you give it a manager from among the people still on it:</p>
 <ol class="arabic simple">
 <li><p>Open the record’s page in the portal, whether it is private or public, and choose its <strong>Contributors</strong> tab.</p></li>
-<li><p>Under <strong>People</strong>, choose <strong>Edit</strong> beside the person who should manage it. When nobody suitable is listed, choose <strong>Add person</strong>, add them, and you arrive on the same screen.</p></li>
-<li><p>Under “What they may do on” the record, choose <strong>Can manage</strong>.</p></li>
+<li><p>Under <strong>People</strong>, choose <strong>Edit</strong> beside the person who should manage it. When nobody suitable is listed, choose <strong>Add</strong>, add them, and you arrive on the same screen.</p></li>
+<li><p>Under <strong>Select their access</strong>, choose <strong>Can manage</strong>.</p></li>
 <li><p>Choose <strong>Save</strong>.</p></li>
 </ol>
-<p>The tab then shows you the person with a <strong>Can manage</strong> badge. You are not added to the record, and nothing stored with it names you as the one who made the change.</p>
+<p>You are not added to the record, and nothing stored with it names you as the one who made the change.</p>
 <p>Choose someone who can sign in. Only a person with an active account who has claimed their profile or signed in counts as able to manage a record, so if you raise a profile nobody has claimed, the record is still without a manager. Ask that person to claim their profile first, or send them an invitation, as <a class="reference internal" href="people-and-profiles.html#invitations"><span class="std std-ref">People and profiles</span></a> describes.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>A record never depends on its staff</p>
-<p>Your role never counts towards a record’s managers. You can’t remove or lower the last person who counts as able to manage a record, or move a record somewhere nobody could manage it, but you, as a Data Curator, do not count as that person. That keeps every record in the hands of its own team.</p>
+<p>Your role never counts towards a record’s managers. You can’t remove or lower the last person who counts as able to manage a record, or move a record somewhere nobody could manage it, and you don’t count as that person as a Data Curator. That keeps every record in the hands of its own team.</p>
 </div>
 </section>
 <section id="permissions-that-grant-nothing">
 <h2>Permissions that grant nothing<a class="headerlink" aria-label="Link to this heading: Permissions that grant nothing" href="#permissions-that-grant-nothing" title="Link to this heading">¶</a></h2>
 <p>Two kinds of permission look as if they should open a record and do not:</p>
 <ul class="simple">
-<li><p><strong>A permission given through a group your portal made for itself</strong>, or straight to a person, such as the right to change samples. In the administration interface it lets the person change every sample, because the administration interface asks only whether they may change samples in general. On the portal’s pages it gives nothing: they are refused the editing pages of a private sample and cannot change its contributors. Rights over records reach individual records only through the four roles.</p></li>
+<li><p><strong>A permission given through a group your portal made for itself</strong>, or straight to a person, such as the right to change samples. In the administration interface it lets the person change every sample, because the administration interface asks only whether they may change samples in general. On the portal’s pages it gives nothing: they are refused the editing pages of a private sample and can’t change its contributors. Rights over records reach individual records only through the four roles.</p></li>
 <li><p><strong>A permission stored for one person or group against one record</strong>, such as one left from an older version of a portal. It grants nothing at all on a project, dataset, sample or measurement.</p></li>
 </ul>
 <p>So when you find a person can do more than they should, the cause is a level, the Data Curator role, the superuser flag or a group of the portal’s own, and never a stored permission on the record.</p>

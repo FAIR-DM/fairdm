@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/configuration-checks.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You can find out what is wrong with your portal’s configuration before a visitor does, with one command. A portal in production refuses to start while the worst problems remain, and the same checks..." />
-<meta name="description" content="You can find out what is wrong with your portal’s configuration before a visitor does, with one command. A portal in production refuses to start while the worst problems remain, and the same checks..." />
+<meta property="og:description" content="You can find out what is wrong with your portal’s configuration before a visitor does, with one command. In production, your portal also refuses to start while the worst problems remain. A mistake ..." />
+<meta name="description" content="You can find out what is wrong with your portal’s configuration before a visitor does, with one command. In production, your portal also refuses to start while the worst problems remain. A mistake ..." />
 
     <title>Configuration checks &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -237,82 +237,76 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#running-the-checks">Running the checks</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#running-some-of-them">Running some of them</a></li>
-<li><a class="daisy-toc-link reference internal" href="#in-a-deployment-pipeline">In a deployment pipeline</a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#the-start-up-guard">The start-up guard</a></li>
-<li><a class="daisy-toc-link reference internal" href="#silencing-a-check">Silencing a check</a></li>
+<li><a class="daisy-toc-link reference internal" href="#run-the-checks">Run the checks</a></li>
+<li><a class="daisy-toc-link reference internal" href="#run-only-some">Run only some</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-stops-your-portal">What stops your portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#silence-a-check">Silence a check</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="configuration-checks">
 <h1>Configuration checks<a class="headerlink" aria-label="Link to this heading: Configuration checks" href="#configuration-checks" title="Link to this heading">¶</a></h1>
-<p>You can find out what is wrong with your portal’s configuration before a visitor does, with one command. A portal in production refuses to start while the worst problems remain, and the same checks tell you which.</p>
-<p>Your portal’s configuration comes from its settings and from environment variables that whoever deploys it sets: the secret key, the database, the allowed hosts, the mail server and more. You rarely see a mistake there on the home page. You see it later, as a sign-up that never sends its email, a backup written to the server it was meant to protect, or a secret key anyone could look up. FairDM adds its checks to Django’s own check framework, so one command reports them all, and you can look up each problem’s id on the <a class="reference internal" href="../reference/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a> reference page. This guide covers how you run them, the guard that stops a production portal, and how you silence one you have decided to accept.</p>
-<section id="running-the-checks">
-<h2>Running the checks<a class="headerlink" aria-label="Link to this heading: Running the checks" href="#running-the-checks" title="Link to this heading">¶</a></h2>
-<p>Run the checks in your portal’s <code class="docutils literal notranslate"><span class="pre">django</span></code> container, which has the same environment as the running portal:</p>
+<p>You can find out what is wrong with your portal’s configuration before a visitor does, with one command. In production, your portal also refuses to start while the worst problems remain.</p>
+<p>A mistake in the secret key, the database, the allowed hosts or the mail server rarely shows on the home page. You find it later, as a sign-up that never sends its email, a backup written to the server it was meant to protect, or a secret key anyone could look up. FairDM adds its checks to Django’s own, so one command reports them all. You run it on the server, and whoever deploys your portal changes the settings it points at. Every id it prints is in the <a class="reference internal" href="../reference/configuration-checks.html"><span class="std std-doc">list of FairDM’s configuration checks</span></a>, with what it means and how it is fixed.</p>
+<section id="run-the-checks">
+<h2>Run the checks<a class="headerlink" aria-label="Link to this heading: Run the checks" href="#run-the-checks" title="Link to this heading">¶</a></h2>
+<p>Run the command in your portal’s <code class="docutils literal notranslate"><span class="pre">django</span></code> container, which has the same environment as the running portal:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy
 </pre></div>
 </div>
-<p>A check reads the settings in force, so if you run it in a shell with different environment variables, it reports on a different portal. <code class="docutils literal notranslate"><span class="pre">--deploy</span></code> adds the checks meant for a live portal, and it judges against production standards whatever <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> says. Without it, the command leaves those checks out.</p>
-<p>When every check passes, you see “System check identified no issues” and the number of messages it silenced. FairDM silences one of its own accord, <code class="docutils literal notranslate"><span class="pre">guardian.W001</span></code>, which cannot see how FairDM sets up its permission checks. Otherwise you see each problem listed under <strong>ERRORS</strong> or <strong>WARNINGS</strong>, with its id, a message and a hint, such as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>?: (fairdm.E200) Cache backend 'django_redis.cache.RedisCache' is not a shared cache suitable for production.
-	HINT: Set REDIS_URL to a Redis instance. Example: redis://localhost:6379/1
+<p>The command reads the settings in force, so in a shell with different environment variables it reports on a different portal. <code class="docutils literal notranslate"><span class="pre">--deploy</span></code> adds the checks for a live portal. Without it, you miss them. It judges against production standards whatever <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> says, except for <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code>, which stand down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>.</p>
+<p>Each problem is listed under <strong>ERRORS</strong> or <strong>WARNINGS</strong> with its id, a message and a hint:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>?: (fairdm.E001) SECRET_KEY carries an insecure, published value.
+	HINT: Set DJANGO_SECRET_KEY to a private, randomly generated value of 50+ characters.
 </pre></div>
 </div>
-<p>Look the id up on the reference page for what it means and how to fix it. You also see checks from Django and the other packages your portal installs, such as Django’s <code class="docutils literal notranslate"><span class="pre">security.W004</span></code>, beside FairDM’s, and you look their ids up in those packages’ own documentation.</p>
-<section id="running-some-of-them">
-<h3>Running some of them<a class="headerlink" aria-label="Link to this heading: Running some of them" href="#running-some-of-them" title="Link to this heading">¶</a></h3>
-<p>Every check carries tags, such as <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">security</span></code> or <code class="docutils literal notranslate"><span class="pre">email</span></code>, and with <code class="docutils literal notranslate"><span class="pre">--tag</span></code> you run only the checks that carry one. Pass <code class="docutils literal notranslate"><span class="pre">--deploy</span></code> as well, because a tag does not bring in the deployment checks by itself:</p>
+<p>A portal with nothing wrong still prints <code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code>, which lists the pages attached to each kind of record, and ends with a line such as “System check identified 1 issue (1 silenced).”. The silenced one is <code class="docutils literal notranslate"><span class="pre">guardian.W001</span></code>, which FairDM silences for you. You also see checks from Django and the packages your portal installs, such as <code class="docutils literal notranslate"><span class="pre">security.W004</span></code>. Look those ids up in their own documentation.</p>
+</section>
+<section id="run-only-some">
+<h2>Run only some<a class="headerlink" aria-label="Link to this heading: Run only some" href="#run-only-some" title="Link to this heading">¶</a></h2>
+<p>Every check carries tags, such as <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">security</span></code> or <code class="docutils literal notranslate"><span class="pre">email</span></code>. With <code class="docutils literal notranslate"><span class="pre">--tag</span></code> you run only the checks that carry one. Add <code class="docutils literal notranslate"><span class="pre">--deploy</span></code> as well, because a tag does not bring in the deployment checks by itself:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy<span class="w"> </span>--tag<span class="w"> </span>database<span class="w"> </span>--tag<span class="w"> </span>caches
 </pre></div>
 </div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">production_critical</span></code> tag you run only the checks that can stop a production portal from starting:</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>, you run only the checks that can stop a production portal from starting:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy<span class="w"> </span>--tag<span class="w"> </span>production_critical
 </pre></div>
 </div>
-<p>The checks that read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code> carry the <code class="docutils literal notranslate"><span class="pre">web_start</span></code> tag instead, and your portal runs them once each time its <code class="docutils literal notranslate"><span class="pre">web</span></code> service starts. To see what that start would decide, run the same command the image runs, which ignores the silenced list:</p>
+<p>The checks that read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code> carry <code class="docutils literal notranslate"><span class="pre">web_start</span></code> instead, and they run once each time your <code class="docutils literal notranslate"><span class="pre">web</span></code> service starts. To see what that start would decide, run the command the image runs. It ignores the silenced list:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>fairdm_start_checks
 </pre></div>
 </div>
-</section>
-<section id="in-a-deployment-pipeline">
-<h3>In a deployment pipeline<a class="headerlink" aria-label="Link to this heading: In a deployment pipeline" href="#in-a-deployment-pipeline" title="Link to this heading">¶</a></h3>
-<p>The command exits with a non-zero status when it finds an error, so if you run it in a pipeline step with the production environment, the step fails before a broken configuration goes live. To fail on warnings too, add <code class="docutils literal notranslate"><span class="pre">--fail-level</span> <span class="pre">WARNING</span></code>:</p>
+<p>In a deployment pipeline, <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> exits with a non-zero status when it finds an error, so the step fails before a broken configuration goes live. Add <code class="docutils literal notranslate"><span class="pre">--fail-level</span> <span class="pre">WARNING</span></code> to fail on warnings too:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check<span class="w"> </span>--deploy<span class="w"> </span>--fail-level<span class="w"> </span>WARNING
 </pre></div>
 </div>
 </section>
-</section>
-<section id="the-start-up-guard">
-<h2>The start-up guard<a class="headerlink" aria-label="Link to this heading: The start-up guard" href="#the-start-up-guard" title="Link to this heading">¶</a></h2>
-<p>Your portal, on the production settings, runs the production-critical checks every time it starts, and refuses to start when one fails. You see every failure at once, under one heading:</p>
+<section id="what-stops-your-portal">
+<h2>What stops your portal<a class="headerlink" aria-label="Link to this heading: What stops your portal" href="#what-stops-your-portal" title="Link to this heading">¶</a></h2>
+<p>On the production settings, your portal runs the production-critical checks every time it starts and refuses to start when one fails. This start-up guard shows you every failure at once, under one heading:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SystemCheckError: FairDM production configuration is invalid:
 
 ?: (fairdm.E001) SECRET_KEY carries an insecure, published value.
 	HINT: Set DJANGO_SECRET_KEY to a private, randomly generated value of 50+ characters.
 </pre></div>
 </div>
-<p>Every management command you run stops the same way while a fault remains, <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> included. Fix those faults first, and then run the checks again to see the ones the guard does not cover. <a class="reference internal" href="../how-to/fix-a-portal-that-will-not-start.html"><span class="std std-doc">Fix a portal that will not start</span></a> goes through the common ones.</p>
-<p>The guard covers what would make your live portal unsafe or unusable: the secret key, the allowed hosts, debug mode, the database, the cache, email, the backup key and storage, the count of proxies in front of the portal, and the control-room panels. The portal roles, the development accounts and whether the backup key can be used are checked once each time the <code class="docutils literal notranslate"><span class="pre">web</span></code> service starts instead, because they read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. A failing one stops that start. The guard leaves out the checks of the background worker’s queue, because a portal can serve pages without one.</p>
+<p>Every management command stops the same way while a fault remains, <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> included. Fix those faults first, then run the checks again to see the ones the guard does not cover. Most are one environment variable that whoever deploys your portal has to set, and each has <a class="reference internal" href="../how-to/fix-a-portal-that-will-not-start.html"><span class="std std-doc">a short fix</span></a>.</p>
+<p>The guard covers what would make your live portal unsafe or unusable: the secret key, the allowed hosts, debug mode, the database, the cache, email, email verification at sign-up, the backup key and storage, the count of proxies in front of the portal, and the control-room panels. It leaves out the checks of the background worker’s queue, because a portal can serve pages without one. The portal roles, the development accounts and whether the backup key works are checked once each time the <code class="docutils literal notranslate"><span class="pre">web</span></code> service starts instead, because they read the database or run <code class="docutils literal notranslate"><span class="pre">gpg</span></code>.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Only “development” turns the guard off</p>
-<p>The guard stands down only when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is exactly <code class="docutils literal notranslate"><span class="pre">development</span></code>. An unset variable means <code class="docutils literal notranslate"><span class="pre">production</span></code>, and <code class="docutils literal notranslate"><span class="pre">staging</span></code>, <code class="docutils literal notranslate"><span class="pre">Production</span></code> or an empty value are all checked as production. A forgotten or mistyped variable therefore gives the strictest settings, never the loosest.</p>
+<p>You turn the guard off only with a <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> of exactly <code class="docutils literal notranslate"><span class="pre">development</span></code>, which whoever deploys your portal sets in <a class="reference internal" href="../../portal-developers/reference/settings.html#django-env"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></span></a>. An unset variable means <code class="docutils literal notranslate"><span class="pre">production</span></code>, and <code class="docutils literal notranslate"><span class="pre">staging</span></code>, <code class="docutils literal notranslate"><span class="pre">Production</span></code> or an empty value are all checked as production. A forgotten or mistyped variable therefore gives you the strictest settings, never the loosest.</p>
 </div>
 <p>One check stops a portal in every environment. <code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code> finds a language list that disagrees with itself, and it runs while the settings load, before any command can.</p>
 </section>
-<section id="silencing-a-check">
-<h2>Silencing a check<a class="headerlink" aria-label="Link to this heading: Silencing a check" href="#silencing-a-check" title="Link to this heading">¶</a></h2>
-<p>You can take a warning you have decided to accept out of the report, so that it stops hiding the problems you have not. If your portal deliberately keeps its backups on a volume that is itself backed up, for example, you accept <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code>. Silencing is a setting, so whoever deploys your portal adds the id to <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code> in its settings module, after the <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> call:</p>
+<section id="silence-a-check">
+<h2>Silence a check<a class="headerlink" aria-label="Link to this heading: Silence a check" href="#silence-a-check" title="Link to this heading">¶</a></h2>
+<p>You can take a warning you have decided to accept out of the report, so that it stops hiding the problems you have not. If your portal deliberately keeps its backups on a volume that is itself backed up, for example, you accept <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code>. Whoever deploys your portal adds the id to <a class="reference internal" href="../../portal-developers/reference/settings.html#silenced-system-checks"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code></span></a> in the portal’s settings module, after the <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> call:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SILENCED_SYSTEM_CHECKS</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"fairdm.W700"</span><span class="p">]</span>
 </pre></div>
 </div>
-<p>The list is added to, not replaced, because FairDM already puts an entry in it. After a restart, you no longer see the id in the report, and it is counted only in the “silenced” total on its last line.</p>
-<p>Silencing does not switch a check off where it matters most. The start-up guard ignores the silenced list, so a production-critical check still stops your portal. The <code class="docutils literal notranslate"><span class="pre">web</span></code> start does the same for <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code>, <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code>, and <code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code> cannot be silenced at all. Silence a check only when you know what it protects: a silenced <code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code> leaves every sign-in failing, and a silenced <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code> hides that the backups would be lost with the server.</p>
+<p>The list is added to, not replaced, because FairDM already puts an entry in it. After a restart you no longer see the id in the report, and it counts only in the “silenced” total on the last line.</p>
+<p>Silencing does not switch a check off where it matters most. The start-up guard ignores the silenced list, so a production-critical check still stops your portal. The <code class="docutils literal notranslate"><span class="pre">web</span></code> start does the same for <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code>, <code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code>, and you can’t silence <code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code> at all. Silence a check only when you know what it protects. A silenced <code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code> hides why every sign-in fails, and a silenced <code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code> hides that the backups would be lost with the server.</p>
 </section>
 </section>
 
@@ -336,13 +330,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#running-the-checks">Running the checks</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#running-some-of-them">Running some of them</a></li>
-<li><a class="daisy-toc-link reference internal" href="#in-a-deployment-pipeline">In a deployment pipeline</a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#the-start-up-guard">The start-up guard</a></li>
-<li><a class="daisy-toc-link reference internal" href="#silencing-a-check">Silencing a check</a></li>
+<li><a class="daisy-toc-link reference internal" href="#run-the-checks">Run the checks</a></li>
+<li><a class="daisy-toc-link reference internal" href="#run-only-some">Run only some</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-stops-your-portal">What stops your portal</a></li>
+<li><a class="daisy-toc-link reference internal" href="#silence-a-check">Silence a check</a></li>
 </ul>
 
 </nav></div>

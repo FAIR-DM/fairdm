@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/accounts-and-signup.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You decide who may make an account on your portal, and you can create, stop and restore accounts yourself. In a FairDM portal the person credited on a dataset and the person who signs in are one re..." />
-<meta name="description" content="You decide who may make an account on your portal, and you can create, stop and restore accounts yourself. In a FairDM portal the person credited on a dataset and the person who signs in are one re..." />
+<meta property="og:description" content="You decide who may make an account on your portal, and you can create, stop and restore accounts yourself. On a FairDM portal the person credited on a dataset and the person who signs in are one re..." />
+<meta name="description" content="You decide who may make an account on your portal, and you can create, stop and restore accounts yourself. On a FairDM portal the person credited on a dataset and the person who signs in are one re..." />
 
     <title>Accounts and signup &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -239,7 +239,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#account-states">Account states</a></li>
 <li><a class="daisy-toc-link reference internal" href="#who-may-sign-up">Who may sign up</a></li>
-<li><a class="daisy-toc-link reference internal" href="#signing-up">Signing up</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-a-visitor-goes-through">What a visitor goes through</a></li>
 <li><a class="daisy-toc-link reference internal" href="#signing-in-with-orcid">Signing in with ORCID</a></li>
 <li><a class="daisy-toc-link reference internal" href="#creating-an-account">Creating an account</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deactivating-an-account">Deactivating an account</a></li>
@@ -251,11 +251,11 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="accounts-and-signup">
 <h1>Accounts and signup<a class="headerlink" aria-label="Link to this heading: Accounts and signup" href="#accounts-and-signup" title="Link to this heading">¶</a></h1>
-<p>You decide who may make an account on your portal, and you can create, stop and restore accounts yourself. In a FairDM portal the person credited on a dataset and the person who signs in are one record, so an account is a profile someone can sign in to.</p>
-<p>Your portal often credits people before they have an account: an import names the authors of an old dataset, or a manager adds a colleague to a record’s contributors. Those people exist as profiles that nobody can sign in to. When the real person arrives, they take over the profile that already holds their credits rather than starting a second one. This guide covers the accounts side of that: the state a person is in, who may sign up, how you create an account for someone, and how you stop an account working. You find profiles that are only credited, and how to look after them, in <a class="reference internal" href="people-and-profiles.html"><span class="std std-doc">People and profiles</span></a>.</p>
+<p>You decide who may make an account on your portal, and you can create, stop and restore accounts yourself. On a FairDM portal the person credited on a dataset and the person who signs in are one record, so an account is a profile someone can sign in to.</p>
+<p>Your portal often credits people before they have an account: an import names the authors of an old dataset, or a manager adds a colleague to a record’s contributors. Those people exist as profiles that nobody can sign in to. When the real person arrives, they take over the profile that already holds their credits rather than starting a second one. This guide covers the account side of that. You find profiles that are only credited, and how to look after them, in <a class="reference internal" href="people-and-profiles.html"><span class="std std-doc">People and profiles</span></a>.</p>
 <section id="account-states">
 <h2>Account states<a class="headerlink" aria-label="Link to this heading: Account states" href="#account-states" title="Link to this heading">¶</a></h2>
-<p>Every person is in one of four states, which you see in the <strong>Account state</strong> column of the <strong>Users</strong> list.</p>
+<p>You see each person’s state in the <strong>Account state</strong> column of the <strong>Users</strong> list.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>State</p></th>
@@ -278,33 +278,33 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>The states are checked in the order <strong>Inactive</strong>, <strong>Claimed</strong>, <strong>Invited</strong>, <strong>Ghost</strong>, and the first that fits is the one you see. No field stores the state. It is worked out each time from whether the account is active, whether it is claimed and whether it has an email address, so it can never disagree with them.</p>
+<p>You see the first state that fits, taken in the order <strong>Inactive</strong>, <strong>Claimed</strong>, <strong>Invited</strong>, <strong>Ghost</strong>. You can’t set a state by hand. It follows each time from whether the account is active, whether it is claimed and whether it has an email address.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>An account made with createsuperuser is not “Claimed”</p>
-<p>The superuser account your portal’s developer made with <code class="docutils literal notranslate"><span class="pre">createsuperuser</span></code> shows as <strong>Invited</strong>, because nothing marked it claimed. It still signs in and is in use. Wherever it matters, such as who may edit a profile, FairDM asks whether a person can actually sign in rather than reading the state.</p>
+<p>The superuser account your portal’s developer made with <code class="docutils literal notranslate"><span class="pre">createsuperuser</span></code> shows as <strong>Invited</strong>, because nothing marked it claimed. It still signs in and is in use, and wherever it matters, such as who may edit a profile, the portal asks whether a person can actually sign in rather than reading the state.</p>
 </div>
 </section>
 <section id="who-may-sign-up">
 <h2>Who may sign up<a class="headerlink" aria-label="Link to this heading: Who may sign up" href="#who-may-sign-up" title="Link to this heading">¶</a></h2>
 <p>Three things decide whether a visitor can make an account for themselves.</p>
-<p><strong>The <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> switch.</strong> A switch in the database, off on a new portal. While it is off, your portal accepts no signup at all, by email or by ORCID, and the signup page reads “We are sorry, but the sign up is currently closed.” You turn it on as a superuser:</p>
+<p><strong>The <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code> switch.</strong> The switch is off on a new portal. While it is off, your portal accepts no signup at all, by email or by ORCID, and the signup page reads “We are sorry, but the sign up is currently closed.” You turn it on as a superuser:</p>
 <ol class="arabic simple">
 <li><p>In the administration interface, open <strong>django-waffle</strong>, then <strong>Switches</strong>.</p></li>
 <li><p>Choose <code class="docutils literal notranslate"><span class="pre">allow_signup</span></code>. If it is not listed yet, choose <strong>Add switch</strong> and give it that name.</p></li>
 <li><p>Tick <strong>Active</strong> and choose <strong>Save</strong>.</p></li>
 </ol>
-<p>Untick <strong>Active</strong> again to close signup. Accounts that exist keep working.</p>
-<p><strong>Invitation-only signup.</strong> The <a class="reference internal" href="../../portal-developers/reference/settings.html#fairdm-invitation-only-signup"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code></span></a> setting, which whoever deploys your portal changes. When it is <code class="docutils literal notranslate"><span class="pre">True</span></code> and the switch is on, the signup page takes only people whose address your portal already knows to be theirs, such as someone who follows an invitation and chooses to set up an account. Everyone else is refused. It can also be set without editing the settings, as the <code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code> environment variable. Use it if your portal serves a known group, and send invitations as <a class="reference internal" href="people-and-profiles.html#invitations"><span class="std std-ref">People and profiles</span></a> describes.</p>
-<p><strong>The sign-up links.</strong> The home page offers <strong>Create account</strong> while the <a class="reference internal" href="../../portal-developers/reference/settings.html#account-allow-registration"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code></span></a> setting is <code class="docutils literal notranslate"><span class="pre">True</span></code>, which is its default. The setting only hides the links. The signup page still opens for anyone who has its address, so close signup with the switch.</p>
+<p>Untick <strong>Active</strong> to close signup again. Accounts that exist keep working.</p>
+<p><strong>Invitation-only signup.</strong> Whoever deploys your portal turns it on with the <a class="reference internal" href="../../portal-developers/reference/settings.html#fairdm-invitation-only-signup"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">FAIRDM_INVITATION_ONLY_SIGNUP</span></code></span></a> setting. With it on and the switch on, the signup page takes only people whose address your portal already knows to be theirs, such as someone who follows an invitation and chooses to set up an account, and refuses everyone else. Use it if your portal serves a known group, and send invitations as <a class="reference internal" href="people-and-profiles.html#invitations"><span class="std std-ref">People and profiles</span></a> describes.</p>
+<p><strong>The sign-up links.</strong> The home page offers <strong>Create account</strong> while the <a class="reference internal" href="../../portal-developers/reference/settings.html#account-allow-registration"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_ALLOW_REGISTRATION</span></code></span></a> setting is on, which whoever deploys your portal can change. It only hides the links, and the signup page still opens for anyone who has its address, so close signup with the switch.</p>
 </section>
-<section id="signing-up">
-<h2>Signing up<a class="headerlink" aria-label="Link to this heading: Signing up" href="#signing-up" title="Link to this heading">¶</a></h2>
-<p>A visitor signs up with an email address and a password, and confirms the address with a code your portal emails to them. A production portal always asks for that confirmation, because a signup with the address of a profile nobody has claimed takes that profile over, and only a confirmed address proves it is theirs. Until the code is entered, the profile looks as it did to everyone else.</p>
-<p>After signing up, the person is taken through a few steps that set up their profile: their name, where they work, their ORCID iD, and a step headed “Is this you?” that offers profiles your portal already holds under their name. A profile that holds their ORCID iD or a confirmed address of theirs joins their account at once. One that matches only by name waits for a Community Manager on <a class="reference internal" href="requests-to-review.html"><span class="std std-doc">Requests to review</span></a>.</p>
+<section id="what-a-visitor-goes-through">
+<h2>What a visitor goes through<a class="headerlink" aria-label="Link to this heading: What a visitor goes through" href="#what-a-visitor-goes-through" title="Link to this heading">¶</a></h2>
+<p>A visitor signs up with an email address and a password, and confirms the address with a code your portal emails to them. A production portal always asks for that confirmation, because a signup with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. Until the code is entered, the profile looks as it did to everyone else.</p>
+<p>Afterwards the visitor is taken through a few steps that set up their profile, including one headed “Is this you?” that offers profiles your portal already holds under their name. A profile that holds their ORCID iD or a confirmed address of theirs joins their account at once. One that matches only by name waits for you, as Community Manager, on <a class="reference internal" href="requests-to-review.html"><span class="std std-doc">Requests to review</span></a>.</p>
 </section>
 <section id="signing-in-with-orcid">
 <h2>Signing in with ORCID<a class="headerlink" aria-label="Link to this heading: Signing in with ORCID" href="#signing-in-with-orcid" title="Link to this heading">¶</a></h2>
-<p>People can sign in with their ORCID iD once you have registered your portal with ORCID as a superuser. Register your portal as an application in ORCID’s developer tools, with this redirect address, using your portal’s address in place of the example:</p>
+<p>People can sign in with their ORCID iD once you have registered your portal with ORCID, which you do as a superuser. Register your portal as an application in ORCID’s developer tools, with this redirect address and your portal’s address in place of the example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://cores.example.org/account-center/orcid/login/callback/
 </pre></div>
 </div>
@@ -313,30 +313,30 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="creating-an-account">
 <h2>Creating an account<a class="headerlink" aria-label="Link to this heading: Creating an account" href="#creating-an-account" title="Link to this heading">¶</a></h2>
-<p>You can create an account for someone when signup is closed, or to set them up before they arrive. You need a superuser account for it, because no role is given the right to add people.</p>
+<p>You create an account when signup is closed, or to set someone up before they arrive. You need the superuser account, because no role holds the right to add people.</p>
 <ol class="arabic simple">
 <li><p>Open <strong>Community</strong>, then <strong>Users</strong>, and choose <strong>Add user</strong>.</p></li>
 <li><p>Enter the person’s <strong>First name</strong>, <strong>Last name</strong> and <strong>Email address</strong>. They sign in with the address.</p></li>
-<li><p>Enter a password twice, under <strong>Password</strong> and <strong>Password confirmation</strong>. It has to pass the portal’s password checks.</p></li>
+<li><p>Enter a password under <strong>Password</strong> and again under <strong>Password confirmation</strong>. It has to pass the portal’s password checks.</p></li>
 <li><p>Choose <strong>Save</strong>. The person’s page opens.</p></li>
 </ol>
-<p>You see the new account as <strong>Invited</strong>. The person confirms their address the first time they sign in, which marks the account <strong>Claimed</strong>. To spare them that for an address you have already checked, add a row under <strong>Email addresses</strong> on their page with the address, and tick <strong>Primary</strong> and <strong>Verified</strong>.</p>
-<p>A new account holds no role and is credited on nothing, so it sees what any signed-in person sees. Give it a role as <a class="reference internal" href="portal-roles.html#giving-someone-a-role"><span class="std std-ref">Portal roles</span></a> describes.</p>
+<p>The new account shows as <strong>Invited</strong>. The person confirms their address the first time they sign in, which marks the account <strong>Claimed</strong>. To spare them that for an address you have already checked, add a row under <strong>Email addresses</strong> on their page with the address, and tick <strong>Primary</strong> and <strong>Verified</strong>.</p>
+<p>A new account holds no role and is credited on nothing, so it sees what any signed-in person sees. <a class="reference internal" href="portal-roles.html#giving-someone-a-role"><span class="std std-ref">Give it a role</span></a> if it needs one.</p>
 </section>
 <section id="deactivating-an-account">
 <h2>Deactivating an account<a class="headerlink" aria-label="Link to this heading: Deactivating an account" href="#deactivating-an-account" title="Link to this heading">¶</a></h2>
-<p>Deactivating stops an account without deleting the person, so their credits, their affiliations and the history of their records stay. You can do it as a Community Manager, a Portal Administrator or a superuser, on the person’s page: untick <strong>Active</strong> under <strong>Account</strong> and save.</p>
-<p>A deactivated person cannot sign in and cannot be claimed by any route. They are left off the team page, and they no longer count as someone who can manage a record. As a Community Manager you can then correct their profile, as <a class="reference internal" href="people-and-profiles.html#correcting-a-profile"><span class="std std-ref">People and profiles</span></a> describes.</p>
+<p>Deactivating stops an account without deleting the person, so their credits, their affiliations and the history of their records stay. As a Community Manager, a Portal Administrator or a superuser, you do it on the person’s page: untick <strong>Active</strong> under <strong>Account</strong> and save.</p>
+<p>A deactivated person can’t sign in and no route can claim them. They are left off the team page, and they no longer count as someone who can manage a record. As a Community Manager you can then <a class="reference internal" href="people-and-profiles.html#correcting-a-profile"><span class="std std-ref">correct their profile</span></a>.</p>
 <p>To reactivate the account, tick <strong>Active</strong> again and save. The person returns to the state their other fields give: <strong>Claimed</strong> if they had claimed the profile, <strong>Invited</strong> or <strong>Ghost</strong> if not. To find deactivated people, choose <strong>No</strong> under <strong>By active</strong> on the <strong>Users</strong> list.</p>
 </section>
 <section id="changing-an-email-address">
 <h2>Changing an email address<a class="headerlink" aria-label="Link to this heading: Changing an email address" href="#changing-an-email-address" title="Link to this heading">¶</a></h2>
-<p>A password reset is sent to a person’s email address, so whoever can change the address of an account in use could take it over. FairDM therefore lets you change the address of someone who can sign in, or once could, only as a superuser: a claimed account, a person who has signed in, one with a password or a connected ORCID sign-in, a staff account or a superuser. Deactivating the account does not change that.</p>
+<p>A password reset goes to a person’s email address, so whoever changes the address of an account in use could take it over. You can change the address of someone who can sign in, or once could, only as a superuser. That covers a claimed account, a person who has signed in, one with a password or a connected ORCID sign-in, a staff account and a superuser, and deactivating the account changes nothing.</p>
 <p>As a Community Manager you can change the address of a profile nobody has ever held, so you can give it the address an invitation goes to. A password reset is never sent to such a profile, because it would hand it a password without anyone claiming it.</p>
 </section>
 <section id="the-record-of-claims">
 <h2>The record of claims<a class="headerlink" aria-label="Link to this heading: The record of claims" href="#the-record-of-claims" title="Link to this heading">¶</a></h2>
-<p>Every attempt to claim a profile, and every merge of two people, is written to the claiming audit log. The log records the route, who was involved, whether it worked and, for a failure, why. As a superuser you read it under <strong>Community</strong>, then <strong>Claiming audit logs</strong>, and nobody can change or delete an entry. You find the routes and the reasons a claim fails on the <a class="reference internal" href="../reference/claiming-audit-logs.html"><span class="std std-doc">Claiming audit logs</span></a> reference page.</p>
+<p>Every attempt to claim a profile, and every merge of two people, goes into the claiming audit log. As a superuser you read it under <strong>Community</strong>, then <strong>Claiming audit logs</strong>, and nobody can change or delete an entry. Each entry records how the claim was made and, when it failed, <a class="reference internal" href="../reference/claiming-audit-logs.html"><span class="std std-doc">what stopped it</span></a>.</p>
 </section>
 </section>
 
@@ -362,7 +362,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#account-states">Account states</a></li>
 <li><a class="daisy-toc-link reference internal" href="#who-may-sign-up">Who may sign up</a></li>
-<li><a class="daisy-toc-link reference internal" href="#signing-up">Signing up</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-a-visitor-goes-through">What a visitor goes through</a></li>
 <li><a class="daisy-toc-link reference internal" href="#signing-in-with-orcid">Signing in with ORCID</a></li>
 <li><a class="daisy-toc-link reference internal" href="#creating-an-account">Creating an account</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deactivating-an-account">Deactivating an account</a></li>

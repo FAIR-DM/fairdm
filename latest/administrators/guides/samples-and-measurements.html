@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/samples-and-measurements.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="As a Data Curator you can repair any sample or measurement in your portal, add one on someone’s behalf and record how samples relate. Each one belongs to a type your portal registers, such as a sed..." />
-<meta name="description" content="As a Data Curator you can repair any sample or measurement in your portal, add one on someone’s behalf and record how samples relate. Each one belongs to a type your portal registers, such as a sed..." />
+<meta property="og:description" content="As a Data Curator you repair any sample or measurement on your portal, add one on someone’s behalf and record how samples relate. Each one belongs to a type your portal registers, such as a sedimen..." />
+<meta name="description" content="As a Data Curator you repair any sample or measurement on your portal, add one on someone’s behalf and record how samples relate. Each one belongs to a type your portal registers, such as a sedimen..." />
 
     <title>Samples and measurements &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -237,11 +237,11 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-lists">The lists</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finding-records">Finding records</a></li>
 <li><a class="daisy-toc-link reference internal" href="#adding-a-sample">Adding a sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#rows-beneath-the-fields">Rows beneath the fields</a></li>
+<li><a class="daisy-toc-link reference internal" href="#descriptions-dates-and-identifiers">Descriptions, dates and identifiers</a></li>
 <li><a class="daisy-toc-link reference internal" href="#measuring-another-teams-sample">Measuring another team’s sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#samples-taken-from-samples">Samples taken from samples</a></li>
+<li><a class="daisy-toc-link reference internal" href="#samples-cut-from-samples">Samples cut from samples</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deleting">Deleting</a></li>
 </ul>
 </nav>
@@ -249,44 +249,39 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="samples-and-measurements">
 <h1>Samples and measurements<a class="headerlink" aria-label="Link to this heading: Samples and measurements" href="#samples-and-measurements" title="Link to this heading">¶</a></h1>
-<p>As a Data Curator you can repair any sample or measurement in your portal, add one on someone’s behalf and record how samples relate. Each one belongs to a type your portal registers, such as a sediment sample or a grain size measurement.</p>
-<p>The people working on a dataset usually add its samples and measurements, on its pages or through an import. You step in, as a Data Curator, when that cannot happen: a dataset whose team has left, a measurement made by one laboratory on another team’s sample, or a sample that was cut from another and needs the link recorded. This guide uses the sediment cores portal, whose types are <strong>sediment sample</strong> and <strong>grain size measurement</strong>, and builds on <a class="reference internal" href="projects-and-datasets.html"><span class="std std-doc">Projects and datasets</span></a>. You need the Data Curator role or a superuser account.</p>
-<section id="the-lists">
-<h2>The lists<a class="headerlink" aria-label="Link to this heading: The lists" href="#the-lists" title="Link to this heading">¶</a></h2>
-<p>Under <strong>Sample</strong>, then <strong>Samples</strong>, you see the samples of every type together, and under <strong>Measurement</strong>, then <strong>Measurements</strong>, the same for measurements. Each type your portal registers also has a list of its own, in the section of the app that defines it, such as <strong>Sediments</strong>, where the columns, filters and search can include the type’s own fields. When you choose a name in either list, the form of that record’s type opens.</p>
-<p>You see samples and measurements in private datasets on the lists too. You can filter by type, by dataset, by status for samples and by sample for measurements, and by date added. The <strong>Dataset</strong> filter offers you every dataset in your portal, private ones included.</p>
+<p>As a Data Curator you repair any sample or measurement on your portal, add one on someone’s behalf and record how samples relate. Each one belongs to a type your portal registers, such as a sediment sample or a grain size measurement.</p>
+<p>The people working on a dataset usually add its samples and measurements on its pages or through an import. You step in when that can’t happen: a dataset whose team has left, a measurement made by one laboratory on another team’s sample, or a sample cut from another whose link needs recording. This guide uses the sediment cores portal, whose types are <strong>sediment sample</strong> and <strong>grain size measurement</strong>, and builds on <a class="reference internal" href="projects-and-datasets.html"><span class="std std-doc">Projects and datasets</span></a>. You need the Data Curator role or a superuser account.</p>
+<section id="finding-records">
+<h2>Finding records<a class="headerlink" aria-label="Link to this heading: Finding records" href="#finding-records" title="Link to this heading">¶</a></h2>
+<p>Under <strong>Sample</strong>, then <strong>Samples</strong>, you see the samples of every type together, private datasets included, and under <strong>Measurement</strong>, then <strong>Measurements</strong>, the same for measurements. Each type your portal registers also has a list of its own, in the section of the app that defines it, such as <strong>Sediments</strong>, where you can also search and filter on the type’s own fields. When you choose a name in either list, the form of that record’s type opens.</p>
 </section>
 <section id="adding-a-sample">
 <h2>Adding a sample<a class="headerlink" aria-label="Link to this heading: Adding a sample" href="#adding-a-sample" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Open <strong>Sample</strong>, then <strong>Samples</strong>, and choose <strong>Add sample</strong>.</p></li>
 <li><p>Under <strong>Type</strong>, choose the sample’s type, such as <strong>sediment sample</strong>, and choose <strong>Save</strong>. A portal with one sample type skips this page.</p></li>
-<li><p>Enter the <strong>Name</strong> and search for the <strong>Dataset</strong> the sample belongs to. Every dataset is offered, private ones included.</p></li>
-<li><p>Enter the <strong>Local ID</strong>, the name the sample has in its team’s own records, if it has one, and its <strong>Status</strong>: <strong>Available</strong>, <strong>In Use</strong>, <strong>Stored</strong>, <strong>Destroyed</strong> or <strong>Unknown</strong>, the default.</p></li>
-<li><p>Fill in the type’s own fields, and the <strong>Location</strong> with its <strong>Elevation</strong> and <strong>Uncertainty</strong>, if you know them. Elevation and uncertainty need a location.</p></li>
+<li><p>Enter the <strong>Name</strong>, search for the <strong>Dataset</strong> the sample belongs to, and fill in the type’s own fields. Every dataset is offered, private ones included.</p></li>
 <li><p>Choose <strong>Save</strong>.</p></li>
 </ol>
-<p>You’ll find the sample’s portal ID, beginning with <code class="docutils literal notranslate"><span class="pre">s</span></code>, in the folded <strong>Metadata</strong> section. You can’t save a sample without a type, or change its type afterwards, so if you enter a sample under the wrong type, delete it and enter it again.</p>
-<p>You add measurements the same way, from <strong>Measurement</strong>, then <strong>Measurements</strong>, with <strong>Add measurement</strong>. A measurement needs the <strong>Sample</strong> it was made on as well as its <strong>Dataset</strong>, and takes an optional <strong>Image</strong> where a sample takes a local ID and status. Its portal ID begins with <code class="docutils literal notranslate"><span class="pre">m</span></code>.</p>
+<p>You can’t save a sample without a type, or change its type afterwards, so if you enter a sample under the wrong type, delete it and enter it again. You add a measurement the same way, from <strong>Measurement</strong>, then <strong>Measurements</strong>, with <strong>Add measurement</strong>. It needs the <strong>Sample</strong> it was made on as well as its <strong>Dataset</strong>.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>A type’s own permissions</p>
 <p>To add or change a record of a type, you need the permissions of that type. The Data Curator role holds them for every type your portal registers, including one added after the role was installed. A group your portal made for itself needs them given explicitly, and the type list offers only the types its members may add.</p>
 </div>
 </section>
-<section id="rows-beneath-the-fields">
-<h2>Rows beneath the fields<a class="headerlink" aria-label="Link to this heading: Rows beneath the fields" href="#rows-beneath-the-fields" title="Link to this heading">¶</a></h2>
-<p>Below the fields of a sample’s or measurement’s form, you find tables for its descriptions, dates and identifiers, each type at most once, and for its contributors. A sample’s form has one more, for its relationships to other samples, described below. Each table starts empty and has an <strong>Add another</strong> link.</p>
-<p>A date takes a year (<code class="docutils literal notranslate"><span class="pre">2024</span></code>), a year and month (<code class="docutils literal notranslate"><span class="pre">2024-06</span></code>) or a full date (<code class="docutils literal notranslate"><span class="pre">2024-06-01</span></code>). An identifier’s value is written without a prefix such as <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code>, and no two records in your portal, of any kind, can share one. A sample’s <strong>IGSN</strong> is a DataCite DOI such as <code class="docutils literal notranslate"><span class="pre">10.58052/IESO00001</span></code>, or an older handle beginning <code class="docutils literal notranslate"><span class="pre">10273/</span></code>.</p>
-<p>In the contributors table you credit a person or organization on the record, with their roles, the organization they are credited from, a <strong>Level</strong> and whether they appear <strong>In the citation</strong>. The level is what gives access, as on the record’s <strong>Contributors</strong> tab in the portal: <strong>Can view</strong>, <strong>Can edit</strong> or <strong>Can manage</strong>. A person saved with an empty level is credited and gets no access. When you save a record in the administration interface, nobody is credited on your behalf, so the record’s access still comes from its dataset and project until someone is given a level here.</p>
+<section id="descriptions-dates-and-identifiers">
+<h2>Descriptions, dates and identifiers<a class="headerlink" aria-label="Link to this heading: Descriptions, dates and identifiers" href="#descriptions-dates-and-identifiers" title="Link to this heading">¶</a></h2>
+<p>Below the fields of a form you find tables for the record’s descriptions, dates and identifiers, each type at most once, and for its contributors. Each table starts empty and has an <strong>Add another</strong> link. A date takes a year (<code class="docutils literal notranslate"><span class="pre">2024</span></code>), a year and month (<code class="docutils literal notranslate"><span class="pre">2024-06</span></code>) or a full date (<code class="docutils literal notranslate"><span class="pre">2024-06-01</span></code>). You write an identifier’s value without a prefix such as <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code>, and no two records on your portal, of any kind, can share one. A sample’s <strong>IGSN</strong> is a DataCite DOI such as <code class="docutils literal notranslate"><span class="pre">10.58052/IESO00001</span></code>, or an older handle beginning <code class="docutils literal notranslate"><span class="pre">10273/</span></code>.</p>
+<p>In the contributors table you credit a person or organization, with their roles, a <strong>Level</strong> and whether they appear <strong>In the citation</strong>. The level is what gives access: <strong>Can view</strong>, <strong>Can edit</strong> or <strong>Can manage</strong>. A person saved with an empty level is credited and gets no access. When you save a record in the administration interface, nobody is credited on your behalf, so its access still comes from its dataset and project until someone is given a level here.</p>
 </section>
 <section id="measuring-another-teams-sample">
 <h2>Measuring another team’s sample<a class="headerlink" aria-label="Link to this heading: Measuring another team’s sample" href="#measuring-another-teams-sample" title="Link to this heading">¶</a></h2>
-<p>A laboratory often measures samples that another team collected, and keeps its results in a dataset of its own. Record such a measurement against the collectors’ sample, with the laboratory’s dataset as its <strong>Dataset</strong>. The <strong>Sample</strong> search offers you every sample in your portal, whatever dataset it is in. Neither record moves.</p>
-<p>Each dataset then decides for its own records. Who may open the measurement is decided by the measurement’s dataset alone, and a level on the sample’s dataset gives no access to it. In a list of measurements, a visitor who may open the measurement but not its sample reads “Unpublished” in place of the sample’s name. A measurement with no location of its own shows its sample’s location, but only to a visitor who may open the sample.</p>
-<p>You move a measurement or sample to another dataset by changing its <strong>Dataset</strong>. The portal refuses the move when nobody who can sign in would be able to manage the record there, with “Nobody who can sign in would be able to manage this measurement there. Choose another, or give someone the “Can manage” level on it first.”</p>
+<p>A laboratory often measures samples that another team collected, and keeps its results in a dataset of its own. You record such a measurement against the collectors’ sample, with the laboratory’s dataset as its <strong>Dataset</strong>. The <strong>Sample</strong> search offers you every sample on your portal, whatever dataset it is in. Neither record moves.</p>
+<p>Each dataset then decides for its own records. The measurement’s dataset alone decides who may open the measurement, and a level on the sample’s dataset gives no access to it. In a list of measurements, a visitor who may open the measurement but not its sample reads “Unpublished” in place of the sample’s name. A measurement with no location of its own shows its sample’s location, but only to a visitor who may open the sample.</p>
+<p>You move a measurement or sample to another dataset by changing its <strong>Dataset</strong>. You are refused when nobody who can sign in would be able to manage the record there, with “Nobody who can sign in would be able to manage this measurement there. Choose another, or give someone the “Can manage” level on it first.”</p>
 </section>
-<section id="samples-taken-from-samples">
-<h2>Samples taken from samples<a class="headerlink" aria-label="Link to this heading: Samples taken from samples" href="#samples-taken-from-samples" title="Link to this heading">¶</a></h2>
+<section id="samples-cut-from-samples">
+<h2>Samples cut from samples<a class="headerlink" aria-label="Link to this heading: Samples cut from samples" href="#samples-cut-from-samples" title="Link to this heading">¶</a></h2>
 <p>You record a sample cut from a core, or split from a larger specimen, as a child of the sample it came from. You record the link on the child:</p>
 <ol class="arabic simple">
 <li><p>Open the child sample.</p></li>
@@ -294,11 +289,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Leave <strong>Type</strong> as <strong>child of</strong>, the only type offered, and choose the parent sample as <strong>Target</strong>.</p></li>
 <li><p>Choose <strong>Save</strong>.</p></li>
 </ol>
-<p>The child’s page in the portal then names its parent, and the parent’s page lists the child. In the administration interface you see the link only on the child. The portal refuses three links wherever they are saved: a sample related to itself, which reads “Sample cannot relate to itself”, a link whose reverse already exists, which begins “Circular relationship detected”, and the same link twice. To remove a link, tick <strong>Delete</strong> on its row and save.</p>
+<p>The child’s page in the portal then names its parent, and the parent’s page lists the child. In the administration interface you see the link only on the child. Three links are refused wherever you save them: a sample related to itself, which reads “Sample cannot relate to itself”, a link whose reverse already exists, which begins “Circular relationship detected”, and the same link twice. To remove a link, tick <strong>Delete</strong> on its row and save.</p>
 </section>
 <section id="deleting">
 <h2>Deleting<a class="headerlink" aria-label="Link to this heading: Deleting" href="#deleting" title="Link to this heading">¶</a></h2>
-<p>As a Data Curator you can delete samples and measurements with the list’s <strong>Delete selected</strong> action. You can’t delete a sample while a measurement was made on it, so delete or move its measurements first. When you delete a dataset, its samples and measurements go with it, as <a class="reference internal" href="projects-and-datasets.html#deleting"><span class="std std-ref">Projects and datasets</span></a> describes.</p>
+<p>You delete samples and measurements with the list’s <strong>Delete selected</strong> action. You can’t delete a sample while a measurement was made on it, so delete or move its measurements first. When you delete a dataset, its samples and measurements go with it, as <a class="reference internal" href="projects-and-datasets.html#deleting"><span class="std std-ref">Projects and datasets</span></a> describes.</p>
 </section>
 </section>
 
@@ -322,11 +317,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#the-lists">The lists</a></li>
+<li><a class="daisy-toc-link reference internal" href="#finding-records">Finding records</a></li>
 <li><a class="daisy-toc-link reference internal" href="#adding-a-sample">Adding a sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#rows-beneath-the-fields">Rows beneath the fields</a></li>
+<li><a class="daisy-toc-link reference internal" href="#descriptions-dates-and-identifiers">Descriptions, dates and identifiers</a></li>
 <li><a class="daisy-toc-link reference internal" href="#measuring-another-teams-sample">Measuring another team’s sample</a></li>
-<li><a class="daisy-toc-link reference internal" href="#samples-taken-from-samples">Samples taken from samples</a></li>
+<li><a class="daisy-toc-link reference internal" href="#samples-cut-from-samples">Samples cut from samples</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deleting">Deleting</a></li>
 </ul>
 

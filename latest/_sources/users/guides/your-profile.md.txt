@@ -2,22 +2,22 @@
 
 Your profile is where your name on a record leads, so keeping it complete is how the work you're credited on gets back to you.
 
-Anyone can open your profile, signed in or not. It shows your name, where you work, your ORCID iD and the public projects and datasets you're credited on. Researchers who find your data use it to tell who you are and to get in touch, and the portal copies your name and identifiers into the citation of every record that credits you.
+Anyone can open your profile, signed in or not. They see your name, where you work, your ORCID iD and the public projects and datasets you're credited on, and use it to tell who you are and to get in touch. Your name and identifiers are copied into the citation of every record that credits you.
 
-Your profile isn't your account. Your email addresses, password and ways of signing in are kept apart, in [your account](your-account.md), and nobody else sees them. You set up its main parts the first time you sign in, in the first part of the [tutorial](../tutorial/1-set-up-your-profile.md), and you can change any of them later.
+Your profile isn't your account. Your email addresses, password and ways of signing in belong to [your account](your-account.md), and nobody else sees them. You set up its main parts the first time you sign in, in the first part of the [tutorial](../tutorial/1-set-up-your-profile.md), and you can change any of them later.
 
 ## Open your profile
 
 1. Open the account menu at the foot of the sidebar, where your name is.
 2. Select **Profile**.
 
-You also reach it by selecting your name on any record. On your own profile you see a checklist that nobody else sees, marked **Only you can see this**. It counts what's in place and lists what's missing first, such as a photo or a biography, each with a **Fix** link that takes you to the field.
+You also reach it by selecting your name on any record. On your own profile you see a checklist marked **Only you can see this**. It counts what's in place and lists what's missing first, such as a photo or a biography, each with a **Fix** link that takes you to the field.
 
 ## Finish setting up
 
 If you selected **Finish later** while answering the first questions, you'll find a **Finish onboarding** panel on your home page, with a link to each part still to do. The parts you skipped are optional, but each one makes your profile easier to recognise:
 
-- **Other names you've published under**, such as a maiden name or another spelling. They help the portal find records that credited you before you joined.
+- **Other names you've published under**, such as a maiden name or another spelling. They help you find records that credited you before you joined.
 - **About you**: a profile image, a few lines about your research and up to three links to your other profiles. A link must start with `https://`.
 - **Personal identifiers**: your ORCID iD and any ResearcherID or ISNI, which you can also [link from your account](your-account.md#link-your-orcid-id).
 
@@ -63,7 +63,7 @@ Each credit records the organization you worked at when you did the work. Changi
 
 ## What others see
 
-Visitors to your profile see only what they may open. The **Projects** and **Datasets** counts and lists include public records only, so someone looking at your profile never learns the name of a private project you work on. On your own profile those pages are headed **My Projects** and **My Datasets**, and they show what anyone else sees.
+Visitors to your profile see only what they may open. The **Projects** and **Datasets** counts and lists include public records only, so nobody learns the name of a private project you work on. On your own profile those pages are headed **My Projects** and **My Datasets**, and they show what anyone else sees.
 
 You don't add records to your profile yourself. A record appears there when the people who manage it credit you.
 
@@ -73,22 +73,22 @@ People are often credited before they join. When someone credits you on a record
 
 Claiming it makes it yours, with every credit already on it, so there's one of you in the portal and not two. Each way of claiming needs proof that the profile is yours:
 
-- **Sign in with ORCID.** If the profile holds your ORCID iD, signing in with ORCID joins it to your account. Select **ORCID** on the sign-in page, or link your iD from your account if you're already signed in.
-- **Sign up with the email address it holds.** If the profile holds an email address of yours and nobody has ever signed in to it, signing up with that address makes your new account that profile once you've typed the emailed code.
-- **Answer "Is this you?".** When you first set up your profile, the **Is this you?** step lists the profiles that may be yours. Select each one that is. A profile that holds your ORCID iD or an email address you've confirmed joins your account at once. One that matches only by name waits for a community manager, so say in the comment box how they can tell it's you.
-- **Answer an invitation.** If you're sent one, [selecting **This is me: set up my account**](your-account.md#answer-an-invitation) makes your new account the profile you were credited under.
+- Sign in with ORCID. If the profile holds your ORCID iD, signing in with ORCID joins it to your account. Select **ORCID** on the sign-in page, or link your iD from your account if you're already signed in.
+- Sign up with the email address it holds. If the profile holds an email address of yours and nobody has ever signed in to it, signing up with that address makes your new account that profile once you've typed the emailed code.
+- Answer the questions on **Is anything here already yours?** When you first set up your profile, that step lists the profiles that may be yours. Select each one that is. A profile that holds your ORCID iD or an email address you've confirmed joins your account at once. One that matches only by name waits for a community manager, so say in the comment box how they can tell it's you.
+- Answer an invitation. If you're sent one, [selecting **This is me: set up my account**](your-account.md#answer-an-invitation) makes your new account the profile you were credited under.
 
 Once it's yours, the badge reads **Claimed profile**, and the credits appear under **Projects** and **Datasets**. A profile someone else has claimed can't be claimed again, and a deactivated profile can't be claimed until an administrator reactivates it. If yours didn't join your account, the steps to [fix a profile that won't claim](../how-to/fix-a-profile-that-will-not-claim.md) start from what the profile shows.
 
 ## Why claims need proof
 
-Taking over a profile takes over someone's credits, so each way in asks for something only the real owner has: the ORCID sign-in, the inbox of a confirmed address, or the judgement of a community manager who can compare both sides. A name on its own never counts, because two researchers can share one.
+Claiming a profile takes over its credits, so each way asks for something only its real owner has: the ORCID sign-in, the inbox of a confirmed address, or the judgement of a community manager who can compare both sides. A name on its own never counts, because two researchers can share one.
 
 That's also why some things you might expect to work don't:
 
-- **An identifier on a profile proves nothing once the profile is claimed.** Administrators and imports can write identifiers, so the portal never hands over a claimed profile because of one.
-- **The email address you type after signing in with ORCID never takes a profile over.** ORCID proves your iD, not your address. If another account already holds the address, the portal treats it as taken and emails that account's owner.
-- **A password reset never gets you into someone else's profile.** An address written on an unclaimed profile may be mistyped, so it doesn't show whose profile it is.
-- **You're never told why a claim failed.** Every attempt is logged for the administrators, and a detailed refusal would help someone trying to take over a profile that isn't theirs.
+- An identifier on a profile proves nothing once the profile is claimed. Administrators and imports can write identifiers, so a claimed profile never changes hands because of one.
+- The email address you type after signing in with ORCID never takes a profile over. ORCID proves your iD, not your address. If another account already holds the address, it counts as taken and that account's owner gets an email.
+- A password reset never gets you into someone else's profile. An address written on an unclaimed profile may be mistyped, so it doesn't show whose profile it is.
+- You're never told why a claim failed. Every attempt is logged for the administrators, and a detailed refusal would help someone trying to take over a profile that isn't theirs.
 
 If you registered separately before anyone noticed the profile made for you, you now have two. Don't register a third time. Ask an administrator to merge them, which moves the credits onto your account. Merging removes one of the two for good, so only administrators can do it.

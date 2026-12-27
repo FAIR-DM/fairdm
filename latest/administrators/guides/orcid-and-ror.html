@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/orcid-and-ror.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Your portal looks people up in ORCID and organizations up in ROR, and keeps their records up to date for you. You need no account or key for it, only a server that can reach the two registries. ORC..." />
-<meta name="description" content="Your portal looks people up in ORCID and organizations up in ROR, and keeps their records up to date for you. You need no account or key for it, only a server that can reach the two registries. ORC..." />
+<meta property="og:description" content="You need no account or key to let people on your portal look up researchers in ORCID and organizations in ROR. You need a server that can reach both registries, and a worker that keeps their record..." />
+<meta name="description" content="You need no account or key to let people on your portal look up researchers in ORCID and organizations in ROR. You need a server that can reach both registries, and a worker that keeps their record..." />
 
     <title>ORCID and ROR &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -237,8 +237,8 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#what-the-server-needs">What the server needs</a></li>
-<li><a class="daisy-toc-link reference internal" href="#searching-the-registries">Searching the registries</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-your-server-needs">What your server needs</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-a-registry-is-unavailable">When a registry is unavailable</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-match-makes">What a match makes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-background-sync">The background sync</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-weekly-refresh">The weekly refresh</a></li>
@@ -248,39 +248,31 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="orcid-and-ror">
 <h1>ORCID and ROR<a class="headerlink" aria-label="Link to this heading: ORCID and ROR" href="#orcid-and-ror" title="Link to this heading">¶</a></h1>
-<p>Your portal looks people up in ORCID and organizations up in ROR, and keeps their records up to date for you. You need no account or key for it, only a server that can reach the two registries.</p>
-<p>ORCID gives researchers a lasting identifier, and ROR does the same for research organizations. Your portal uses them in two ways. When a manager credits someone on a record, your portal searches the registries for them, so the person or organization is added with their identifier and spelled as they spell it themselves. Afterwards, a background task fetches each identified profile’s record and stores it, and does so again every week. This guide explains both, what you need for them to work and what you look at when they do not. When a sync has stopped updating, work through the causes in <a class="reference internal" href="../how-to/fix-an-orcid-or-ror-sync.html"><span class="std std-doc">Fix an ORCID or ROR sync</span></a>.</p>
-<section id="what-the-server-needs">
-<h2>What the server needs<a class="headerlink" aria-label="Link to this heading: What the server needs" href="#what-the-server-needs" title="Link to this heading">¶</a></h2>
-<p>Your portal’s server, not the visitor’s browser, sends every request. It needs to reach two addresses over HTTPS:</p>
+<p>You need no account or key to let people on your portal look up researchers in ORCID and organizations in ROR. You need a server that can reach both registries, and a worker that keeps their records fresh.</p>
+<p>ORCID gives researchers a lasting identifier, and ROR does the same for research organizations. A manager who credits Tomas Berg or the University of Bergen on a record searches the registries from its <strong>Contributors</strong> tab, so the person or organization arrives with its identifier, spelled as the registry spells it. Afterwards a background task fetches each identified profile’s record and stores it, and does so again every week. When a sync has stopped updating, work through <a class="reference internal" href="../how-to/fix-an-orcid-or-ror-sync.html"><span class="std std-doc">Fix an ORCID or ROR sync</span></a>.</p>
+<section id="what-your-server-needs">
+<h2>What your server needs<a class="headerlink" aria-label="Link to this heading: What your server needs" href="#what-your-server-needs" title="Link to this heading">¶</a></h2>
+<p>Your portal’s server, not the visitor’s browser, sends every request. It must reach these two addresses over HTTPS, so a firewall or proxy that limits outbound traffic has to let both through:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pub.orcid.org
 api.ror.org
 </pre></div>
 </div>
-<p>If your portal sits behind a firewall or a proxy that limits outbound traffic, it must allow both. Nothing else is involved for the lookup and the sync. Signing in with ORCID is a separate thing, which needs your portal registered with ORCID, as <a class="reference internal" href="accounts-and-signup.html#signing-in-with-orcid"><span class="std std-ref">Accounts and signup</span></a> describes.</p>
-<p>The sync runs as a background task, so it also needs your portal’s background worker and the Redis instance that carries its queue. The weekly refresh needs the scheduler that runs beside the worker. Whoever deploys your portal runs all three, and <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> reports <code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code> when the queue is not set up, as the <a class="reference internal" href="configuration-checks.html"><span class="std std-doc">configuration checks</span></a> describe.</p>
+<p>The sync runs in the background, so you also need the worker, the Redis instance that carries its queue and the scheduler that runs beside the worker for the weekly refresh. Whoever deploys your portal runs all three. <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> reports <code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code> when the queue is not set up, as the <a class="reference internal" href="configuration-checks.html"><span class="std std-doc">configuration checks</span></a> describe. Signing in with ORCID is separate and needs your portal registered with ORCID, as <a class="reference internal" href="accounts-and-signup.html#signing-in-with-orcid"><span class="std std-ref">Accounts and signup</span></a> describes.</p>
 </section>
-<section id="searching-the-registries">
-<h2>Searching the registries<a class="headerlink" aria-label="Link to this heading: Searching the registries" href="#searching-the-registries" title="Link to this heading">¶</a></h2>
-<p>On a record’s <strong>Contributors</strong> tab, a manager who adds a person or an organization can search the portal, ORCID or ROR. The search in ORCID or ROR works like this:</p>
-<ul class="simple">
-<li><p><strong>At most ten matches.</strong> The page says when the registry holds more, and the manager narrows the search by typing more of the name. An iD, or the address of one, finds exactly one record.</p></li>
-<li><p><strong>Only what can be credited.</strong> ORCID searches return people who have made their name public, and ROR searches return organizations ROR lists as active.</p></li>
-<li><p><strong>Five seconds to answer.</strong> A registry that takes longer, fails or answers in a form the portal cannot read is reported as unavailable, and the page carries on.</p></li>
-<li><p><strong>Answers kept for five minutes.</strong> A repeated search, or a record looked at a moment before, sends no second request in that time, so a change made at the registry can take five minutes to show. A failure is never kept, so the next search asks again.</p></li>
-<li><p><strong>Sixty searches a minute.</strong> Each person may search the registries sixty times a minute, which keeps your portal’s single address under the registries’ own limits.</p></li>
-</ul>
-<p>You can’t change any of these values with a setting.</p>
-<p>When a registry cannot be reached, the tab for it says that searching it is unavailable and offers nothing to choose. The other ways to add a contributor keep working: the manager can pick someone the portal already holds or enter them by hand. You don’t need to switch anything off or restart, and the search works again as soon as the registry answers. If managers report that a registry is always unavailable, check from your portal’s server that its address can be reached.</p>
+<section id="when-a-registry-is-unavailable">
+<h2>When a registry is unavailable<a class="headerlink" aria-label="Link to this heading: When a registry is unavailable" href="#when-a-registry-is-unavailable" title="Link to this heading">¶</a></h2>
+<p>A search shows at most ten matches, so a manager narrows it by typing more of the name. A registry that takes longer than five seconds to answer, fails or answers in a form your portal can’t read is reported as unavailable. The tab for it then says that searching it is unavailable, and the manager can still pick someone your portal already holds or enter them by hand.</p>
+<p>You change nothing and restart nothing. The search works again as soon as the registry answers. If managers report that a registry is always unavailable, check from your server that its address can be reached.</p>
+<p>Your portal keeps each answer for five minutes, so a change made at the registry can take that long to show. Each person may search sixty times a minute. None of these values has a setting.</p>
 </section>
 <section id="what-a-match-makes">
 <h2>What a match makes<a class="headerlink" aria-label="Link to this heading: What a match makes" href="#what-a-match-makes" title="Link to this heading">¶</a></h2>
-<p>A person added from ORCID gets the name and iD from their ORCID record, and nothing else: no email address, no password and no account. That makes them a <strong>Ghost</strong>, as <a class="reference internal" href="accounts-and-signup.html#account-states"><span class="std std-ref">Accounts and signup</span></a> explains. Anyone who later signs in with that iD takes the profile over.</p>
-<p>An organization added from ROR gets its name, its other names and acronyms, its city, country and location, its links, its ROR ID and the internet domains ROR lists for it. A search by any of its names then finds it, and a person with an address at one of its domains can take control of its page when nobody manages it.</p>
+<p>A person added from ORCID gets the name and iD from their ORCID record and nothing else: no email address, no password and no account. That makes them a <strong>Ghost</strong>, as <a class="reference internal" href="accounts-and-signup.html#account-states"><span class="std std-ref">Accounts and signup</span></a> explains, and anyone who later signs in with that iD takes the profile over.</p>
+<p>An organization added from ROR gets its name, other names and acronyms, city, country, location, links, ROR ID and the internet domains ROR lists for it. A person with an address at one of those domains can take control of its page when nobody manages it.</p>
 </section>
 <section id="the-background-sync">
 <h2>The background sync<a class="headerlink" aria-label="Link to this heading: The background sync" href="#the-background-sync" title="Link to this heading">¶</a></h2>
-<p>Saving an ORCID or ROR identifier on a profile, or changing its value, queues a sync. The worker fetches the profile’s record from the registry and stores it. You see the outcome in three fields on the profile’s page in the administration interface:</p>
+<p>Saving an ORCID or ROR identifier on a profile, or changing its value, queues a sync. You see the outcome in three fields on the profile’s page in the administration interface:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -288,21 +280,21 @@ api.ror.org
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Last synced</p></td>
+<tr class="row-even"><td><p><strong>Last synced</strong></p></td>
 <td><p>The date of the last fetch that worked</p></td>
 </tr>
-<tr class="row-odd"><td><p>Sync status</p></td>
-<td><p><strong>Succeeded</strong> or <strong>Failed</strong>, for the last attempt. Empty when no fetch has been tried</p></td>
+<tr class="row-odd"><td><p><strong>Sync status</strong></p></td>
+<td><p><strong>Succeeded</strong> or <strong>Failed</strong> for the last attempt, empty when none has been tried</p></td>
 </tr>
-<tr class="row-even"><td><p>Sync error</p></td>
+<tr class="row-even"><td><p><strong>Sync error</strong></p></td>
 <td><p>Why the last attempt failed</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>On an organization’s page you find them under <strong>Synchronisation</strong>, beside <strong>Synced data</strong>, the stored record itself. On a person’s page you find the three in its first section.</p>
-<p>A sync does less than its name suggests. It stores the record, dates it and clears the error. It fills in a person’s name only when the name is blank, and leaves their biography, links and alternative names alone. For an organization it also sets the city, country and location from the first place in its ROR record, and fills a blank name. Once an organization holds a stored record, you can no longer change its name, city and country in the administration interface.</p>
-<p>A failed fetch records one of these errors, with the registry’s name in front:</p>
+<p>On an organization’s page you find them under <strong>Synchronisation</strong>, beside <strong>Synced data</strong>, the stored record. On a person’s page they sit in the first section.</p>
+<p>A sync stores the record, dates it and clears the error, and does little more. It fills in a person’s name only when the name is blank and leaves their biography, links and alternative names alone. For an organization it also sets the city, country and location from the first place in its ROR record. Once an organization holds a stored record, you can no longer change its name, city and country.</p>
+<p>A failed fetch leaves one of these errors in <strong>Sync error</strong>, with the registry’s name in front:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Sync error</p></th>
@@ -329,8 +321,8 @@ api.ror.org
 </section>
 <section id="the-weekly-refresh">
 <h2>The weekly refresh<a class="headerlink" aria-label="Link to this heading: The weekly refresh" href="#the-weekly-refresh" title="Link to this heading">¶</a></h2>
-<p>A periodic task named <strong>Refresh profiles from ORCID and ROR</strong> runs every Monday at 03:00. Each run queues a sync for up to a hundred identified profiles that have never synced or last synced more than seven days ago. If your portal has more than a hundred such profiles, it catches up over the following weeks.</p>
-<p>As a superuser, you find the task under <strong>Periodic Tasks</strong>, then <strong>Periodic tasks</strong>, where you can reschedule it or switch it off by unticking <strong>Enabled</strong>. FairDM creates the task once and never changes it again, so a schedule you set stays. If you delete it, it is created again with the default schedule the next time the database is brought up to date.</p>
+<p>The periodic task <strong>Refresh profiles from ORCID and ROR</strong> runs every Monday at 03:00 in your portal’s time zone. Each run queues a sync for up to a hundred identified profiles that have never synced or last synced more than seven days ago, so a portal with more catches up over the following weeks.</p>
+<p>As a superuser you open <strong>Periodic Tasks</strong>, then <strong>Periodic tasks</strong>, to reschedule it or switch it off by unticking <strong>Enabled</strong>. FairDM creates the task once and never changes it again, so a schedule you set stays. If you delete it, it comes back with the default schedule the next time the database is brought up to date.</p>
 </section>
 </section>
 
@@ -354,8 +346,8 @@ api.ror.org
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#what-the-server-needs">What the server needs</a></li>
-<li><a class="daisy-toc-link reference internal" href="#searching-the-registries">Searching the registries</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-your-server-needs">What your server needs</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-a-registry-is-unavailable">When a registry is unavailable</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-match-makes">What a match makes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-background-sync">The background sync</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-weekly-refresh">The weekly refresh</a></li>

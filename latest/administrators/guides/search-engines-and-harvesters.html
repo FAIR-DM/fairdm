@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/search-engines-and-harvesters.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Search engines, reference managers and other programs find your portal’s public records without your setting anything up, and never see a record a stranger could not open. A few checks before you a..." />
-<meta name="description" content="Search engines, reference managers and other programs find your portal’s public records without your setting anything up, and never see a record a stranger could not open. A few checks before you a..." />
+<meta property="og:description" content="Search engines, reference managers and other programs find your portal’s public records without your setting anything up, and they never see a record a stranger could not open. A few checks before ..." />
+<meta name="description" content="Search engines, reference managers and other programs find your portal’s public records without your setting anything up, and they never see a record a stranger could not open. A few checks before ..." />
 
     <title>Search engines and harvesters &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -237,21 +237,21 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#what-a-record-offers">What a record offers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#who-can-see-it">Who can see it</a></li>
-<li><a class="daisy-toc-link reference internal" href="#checking-it-yourself">Checking it yourself</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-programs-get">What programs get</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-they-never-see">What they never see</a></li>
+<li><a class="daisy-toc-link reference internal" href="#check-it-yourself">Check it yourself</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="search-engines-and-harvesters">
 <h1>Search engines and harvesters<a class="headerlink" aria-label="Link to this heading: Search engines and harvesters" href="#search-engines-and-harvesters" title="Link to this heading">¶</a></h1>
-<p>Search engines, reference managers and other programs find your portal’s public records without your setting anything up, and never see a record a stranger could not open. A few checks before you announce the portal show you it works.</p>
-<p>Programs find and read records without a person’s help. A dataset search engine crawls your portal for its datasets, a reference manager asks for a citation, and a repository harvests a description. Your portal answers all of them from the record pages people read, using the same rules about who may see what. This guide tells you what your portal offers them, who can see it, and how you check it yourself.</p>
-<section id="what-a-record-offers">
-<h2>What a record offers<a class="headerlink" aria-label="Link to this heading: What a record offers" href="#what-a-record-offers" title="Link to this heading">¶</a></h2>
-<p>Each project, dataset, sample and measurement in your portal offers a program four things.</p>
-<p><strong>Its metadata formats.</strong> A record can be read as JSON, JSON-LD, DataCite JSON, DataCite XML, a plain-text citation, BibTeX and RIS. A person’s or an organization’s page offers JSON, JSON-LD and DataCite JSON. A program asks for one by adding <code class="docutils literal notranslate"><span class="pre">?format=</span></code> and the format’s key to the page’s address, or by sending the format’s media type in its <code class="docutils literal notranslate"><span class="pre">Accept</span></code> header:</p>
+<p>Search engines, reference managers and other programs find your portal’s public records without your setting anything up, and they never see a record a stranger could not open. A few checks before you announce your portal show you it works.</p>
+<p>A dataset search engine crawls your portal for its datasets, a reference manager asks for a citation, and a repository harvests a description. Your portal answers all of them from the record pages people read, with the same rules about who may see what. You decide nothing for them, but you can see what they get and who they leave out.</p>
+<section id="what-programs-get">
+<h2>What programs get<a class="headerlink" aria-label="Link to this heading: What programs get" href="#what-programs-get" title="Link to this heading">¶</a></h2>
+<p>Each project, dataset, sample and measurement in your portal gives a program four things.</p>
+<p><strong>Its metadata formats.</strong> A program reads a record as JSON, JSON-LD, DataCite JSON, DataCite XML, a plain-text citation, BibTeX or RIS. A person’s or an organization’s page gives JSON, JSON-LD and DataCite JSON. A program asks for one by adding <code class="docutils literal notranslate"><span class="pre">?format=</span></code> and the format’s key to the page’s address, or by sending the format’s media type in its <code class="docutils literal notranslate"><span class="pre">Accept</span></code> header:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -285,29 +285,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>Your portal answers with a redirect to the address that holds the text.</p>
 <p><strong>A description in the page’s head.</strong> Every record’s page carries its schema.org description as JSON-LD, which search engines such as Google Dataset Search read. It is the same text as the <code class="docutils literal notranslate"><span class="pre">jsonld</span></code> format.</p>
-<p><strong>A <code class="docutils literal notranslate"><span class="pre">Link</span></code> header.</strong> The page’s response names the record’s permanent address and every format it has, so a program that fetched the page finds the formats without reading the page itself.</p>
-<p><strong>A place in the sitemap.</strong> Your portal lists every public project, dataset, sample and measurement in a sitemap at <code class="docutils literal notranslate"><span class="pre">/sitemap.xml</span></code>, so a crawler finds records no page links to. The sitemap is an index pointing to one list for each kind of record, at <code class="docutils literal notranslate"><span class="pre">/sitemap-projects.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">/sitemap-datasets.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">/sitemap-samples.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">/sitemap-measurements.xml</span></code>, and a list longer than 50,000 records continues on further pages that the index names. Each entry carries the date the record last changed. People and organizations are not listed.</p>
+<p><strong>A <code class="docutils literal notranslate"><span class="pre">Link</span></code> header.</strong> The page’s response names the record’s own address and every format it has, so a program that fetched the page finds the formats without reading it.</p>
+<p><strong>A place in the sitemap.</strong> Your portal lists every public project, dataset, sample and measurement at <code class="docutils literal notranslate"><span class="pre">/sitemap.xml</span></code>, so a crawler finds records no page links to. The sitemap is an index pointing to one list for each kind of record, at <code class="docutils literal notranslate"><span class="pre">/sitemap-projects.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">/sitemap-datasets.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">/sitemap-samples.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">/sitemap-measurements.xml</span></code>. A list longer than 50,000 records continues on further pages that the index names. Each entry carries the date the record last changed. People and organizations are not listed.</p>
 <p>The sitemap writes its addresses with the host the crawler asked for, so you set nothing for it. Your portal serves no <code class="docutils literal notranslate"><span class="pre">robots.txt</span></code> of its own. To point crawlers at the sitemap, add this line to the <code class="docutils literal notranslate"><span class="pre">robots.txt</span></code> your web server serves, with your portal’s address:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Sitemap: https://cores.example.org/sitemap.xml
 </pre></div>
 </div>
-<p>The publisher every citation and description names is the display name of your portal’s site record, as <a class="reference internal" href="portal-identity.html#the-site-record"><span class="std std-ref">Portal identity</span></a> explains. Set it before your portal is crawled.</p>
+<p>Every citation and description names a publisher, which is the display name of your portal’s site record, as <a class="reference internal" href="portal-identity.html#the-site-record"><span class="std std-ref">Portal identity</span></a> explains. Set it before your portal is crawled.</p>
 </section>
-<section id="who-can-see-it">
-<h2>Who can see it<a class="headerlink" aria-label="Link to this heading: Who can see it" href="#who-can-see-it" title="Link to this heading">¶</a></h2>
+<section id="what-they-never-see">
+<h2>What they never see<a class="headerlink" aria-label="Link to this heading: What they never see" href="#what-they-never-see" title="Link to this heading">¶</a></h2>
 <p>A program sees what a visitor who is not signed in may open, and nothing more. You see the same sitemap as everyone else, even as an administrator, and it leaves out:</p>
 <ul class="simple">
 <li><p>a private project and everything in it, even a dataset that is itself public,</p></li>
 <li><p>a private dataset,</p></li>
 <li><p>the samples and measurements of a dataset that is not published.</p></li>
 </ul>
-<p>A dataset is listed once it is public and no private project holds it, and its samples and measurements once it is published too. These are the rules that decide who may open a page, so a record you find missing from the sitemap is one a stranger cannot open either. The formats and the description in the head follow the same rules, because they are part of the page, and none of them carries an email address.</p>
+<p>A dataset is listed once it is public and no private project holds it, and its samples and measurements once it is published too. A record missing from the sitemap is one a stranger can’t open either. The formats and the description in the head follow the same rules, because they are part of the page, and none of them carries an email address.</p>
 </section>
-<section id="checking-it-yourself">
-<h2>Checking it yourself<a class="headerlink" aria-label="Link to this heading: Checking it yourself" href="#checking-it-yourself" title="Link to this heading">¶</a></h2>
+<section id="check-it-yourself">
+<h2>Check it yourself<a class="headerlink" aria-label="Link to this heading: Check it yourself" href="#check-it-yourself" title="Link to this heading">¶</a></h2>
 <p>Use a browser window where you are not signed in, such as a private window, and <code class="docutils literal notranslate"><span class="pre">curl</span></code>. Put your portal’s address in place of <code class="docutils literal notranslate"><span class="pre">https://cores.example.org</span></code>, and one of your public datasets in place of the example.</p>
 <ol class="arabic">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">https://cores.example.org/sitemap.xml</span></code>. You see one entry for each kind of record. Open the datasets list and look for a dataset you know is public, then for one you know is private, which must not be there. On a new portal you see empty lists until something is public.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">https://cores.example.org/sitemap.xml</span></code>. You see one entry for each kind of record. Open the datasets list and look for a dataset you know is public, then for one you know is private, which must not be there. On a new portal the lists are empty until something is public.</p></li>
 <li><p>Read a dataset’s description in its head. In the browser, view the page’s source and find <code class="docutils literal notranslate"><span class="pre">&lt;script</span> <span class="pre">type=&quot;application/ld+json&quot;&gt;</span></code>. In a terminal:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>https://cores.example.org/datasets/d3kQ9vX2mZbT7pL4nR8sYwA/<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'/&lt;script type="application\/ld+json"&gt;/,/&lt;\/script&gt;/p'</span>
 </pre></div>
@@ -317,14 +317,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-sI<span class="w"> </span>https://cores.example.org/datasets/d3kQ9vX2mZbT7pL4nR8sYwA/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s1">'^link'</span>
 </pre></div>
 </div>
-<p>It starts with the dataset’s permanent address as <code class="docutils literal notranslate"><span class="pre">rel=&quot;cite-as&quot;</span></code>, followed by one <code class="docutils literal notranslate"><span class="pre">rel=&quot;describedby&quot;</span></code> entry with its media type for each format.</p>
+<p>It starts with the dataset’s own address as <code class="docutils literal notranslate"><span class="pre">rel=&quot;cite-as&quot;</span></code>, followed by one <code class="docutils literal notranslate"><span class="pre">rel=&quot;describedby&quot;</span></code> entry with its media type for each format.</p>
 </li>
 <li><p>Ask for a format, letting <code class="docutils literal notranslate"><span class="pre">curl</span></code> follow the redirect:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-sL<span class="w"> </span><span class="s1">'https://cores.example.org/datasets/d3kQ9vX2mZbT7pL4nR8sYwA/?format=datacite-xml'</span>
 </pre></div>
 </div>
 </li>
-<li><p>Try a private dataset. You’re told its page and its formats were not found, as for a dataset that does not exist, and it is not in the sitemap. When you can read it, it is not as private as intended, and <a class="reference internal" href="../how-to/fix-access-problems.html"><span class="std std-doc">Fix access problems</span></a> helps you find why.</p></li>
+<li><p>Try a private dataset. You get “Oops! Page not found.”, as for a dataset that does not exist, for the page and for its formats, and it is not in the sitemap. When you can read it, it is not as private as intended, and <a class="reference internal" href="../how-to/fix-access-problems.html"><span class="std std-doc">Fix access problems</span></a> helps you find why.</p></li>
 </ol>
 </section>
 </section>
@@ -349,9 +349,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#what-a-record-offers">What a record offers</a></li>
-<li><a class="daisy-toc-link reference internal" href="#who-can-see-it">Who can see it</a></li>
-<li><a class="daisy-toc-link reference internal" href="#checking-it-yourself">Checking it yourself</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-programs-get">What programs get</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-they-never-see">What they never see</a></li>
+<li><a class="daisy-toc-link reference internal" href="#check-it-yourself">Check it yourself</a></li>
 </ul>
 
 </nav></div>

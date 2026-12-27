@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/reference/claiming-audit-logs.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="When you read an entry in the claiming audit log, this page tells you what its route and its failure reason mean. The log records every attempt to claim a profile and every merge of two people, and..." />
-<meta name="description" content="When you read an entry in the claiming audit log, this page tells you what its route and its failure reason mean. The log records every attempt to claim a profile and every merge of two people, and..." />
+<meta property="og:description" content="When you read an entry in the claiming audit log, this page tells you what its method and its failure reason mean. The log records every attempt to claim a profile and every merge of two people, an..." />
+<meta name="description" content="When you read an entry in the claiming audit log, this page tells you what its method and its failure reason mean. The log records every attempt to claim a profile and every merge of two people, an..." />
 
     <title>Claiming audit logs &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -246,11 +246,16 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="claiming-audit-logs">
 <h1>Claiming audit logs<a class="headerlink" aria-label="Link to this heading: Claiming audit logs" href="#claiming-audit-logs" title="Link to this heading">¶</a></h1>
-<p>When you read an entry in the claiming audit log, this page tells you what its route and its failure reason mean. The log records every attempt to claim a profile and every merge of two people, and nobody can change or delete an entry.</p>
-<p>You need a superuser account to read the log, under <strong>Community</strong>, then <strong>Claiming audit logs</strong>, with the newest entry first. How claims and merges happen is in <a class="reference internal" href="../guides/accounts-and-signup.html"><span class="std std-doc">Accounts and signup</span></a> and <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a>.</p>
+<p>When you read an entry in the claiming audit log, this page tells you what its method and its failure reason mean. The log records every attempt to claim a profile and every merge of two people, and nobody can change or delete an entry.</p>
+<p>You read the log as a superuser, under <strong>Community</strong>, then <strong>Claiming audit logs</strong>, with the newest entry first. You can filter it by method and by success. <a class="reference internal" href="../guides/accounts-and-signup.html"><span class="std std-doc">Accounts and signup</span></a> and <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> explain how claims and merges happen.</p>
 <section id="who-is-named">
 <h2>Who is named<a class="headerlink" aria-label="Link to this heading: Who is named" href="#who-is-named" title="Link to this heading">¶</a></h2>
-<p>Each entry names up to three people. <strong>Source person</strong> is the profile being claimed, or the person merged away, and is empty once a merge has deleted that person or when no profile was found. <strong>Target person</strong> is the person that resulted, empty when the attempt failed before anyone was linked. <strong>Initiated by</strong> is whoever joined, merged or decided, and is empty for a claim made by signing in with ORCID or by confirming an address.</p>
+<p>Each entry names up to three people:</p>
+<ul class="simple">
+<li><p><strong>Source person</strong> is the profile being claimed, or the person you merged away. It is empty once a merge has deleted that person, or when no profile was found.</p></li>
+<li><p><strong>Target person</strong> is the person that resulted. It is empty when the attempt failed before anyone was linked.</p></li>
+<li><p><strong>Initiated by</strong> is whoever joined, merged or decided. It is empty for a claim made by signing in with ORCID or by confirming an address.</p></li>
+</ul>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Timestamp          Method                 Source person     Target person     Initiated by  Success
 3 Mar 2026, 10:12  Admin-Initiated Merge  -                 Ingrid Halvorsen  Kari Lund     yes
 2 Mar 2026, 16:40  ORCID Social Login     Ingrid Halvorsen  Ingrid Halvorsen  -             yes
@@ -273,13 +278,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Someone confirms the email address of an unclaimed profile</p></td>
 </tr>
 <tr class="row-even"><td><p>Claim Token Link</p></td>
-<td><p>Someone follows a signed claim link. No page of your portal issues one, so only entries made by code carry it</p></td>
+<td><p>Someone follows a signed claim link. No page of your portal issues one, so only entries made by your portal’s own code carry it</p></td>
 </tr>
 <tr class="row-odd"><td><p>Admin-Initiated Merge</p></td>
-<td><p>Two people are merged in the administration interface, or a Community Manager joins a claimed profile on <strong>Requests to review</strong></p></td>
+<td><p>You merge two people in the administration interface, or a Community Manager joins a profile on <strong>Requests to review</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Admin Manual Activation</p></td>
-<td><p>Never written by FairDM. Reserved for code of your portal’s own</p></td>
+<td><p>Never written by FairDM. Reserved for your portal’s own code</p></td>
 </tr>
 </tbody>
 </table>
@@ -288,7 +293,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="failure-reasons">
 <h2>Failure reasons<a class="headerlink" aria-label="Link to this heading: Failure reasons" href="#failure-reasons" title="Link to this heading">¶</a></h2>
-<p>The list doesn’t show the reason for a failed entry. It is stored with the entry, and you read it from the database or a fixture export.</p>
+<p>The list doesn’t show the reason for a failed entry, and you can’t open an entry. The reason is stored with it, and whoever deploys your portal can read it from the database.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Reason</p></th>
@@ -309,7 +314,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>The profile’s name is withheld, and such a profile is never joined</p></td>
 </tr>
 <tr class="row-even"><td><p>Claim token has expired.</p></td>
-<td><p>The claim link is older than the <a class="reference internal" href="../../portal-developers/reference/settings.html#claim-token-max-age"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CLAIM_TOKEN_MAX_AGE</span></code></span></a> setting allows</p></td>
+<td><p>The claim link is older than the <a class="reference internal" href="../../portal-developers/reference/settings.html#claim-token-max-age"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CLAIM_TOKEN_MAX_AGE</span></code></span></a> setting allows, which whoever deploys your portal changes</p></td>
 </tr>
 <tr class="row-odd"><td><p>No Person found for this claim token.</p></td>
 <td><p>The claim link names a person who no longer exists</p></td>

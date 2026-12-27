@@ -255,77 +255,77 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="json">
 <h2>JSON<a class="headerlink" aria-label="Link to this heading: JSON" href="#json" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">json</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.json</span></code></p></li>
-<li><p><strong>Records</strong>: All six kinds.</p></li>
-<li><p><strong>What it’s for</strong>: Everything the portal holds on the record, as the API serves it. Use it in your own scripts and analysis.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">json</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.json</span></code></p></li>
+<li><p>Records: All six kinds.</p></li>
+<li><p>What it’s for: Everything the portal holds on the record, as the API serves it. Use it in your own scripts and analysis.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=json</span></code></p>
 </section>
 <section id="json-ld">
 <h2>JSON-LD<a class="headerlink" aria-label="Link to this heading: JSON-LD" href="#json-ld" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">jsonld</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code>, also accepted with <code class="docutils literal notranslate"><span class="pre">profile=&quot;https://schema.org/&quot;</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.jsonld</span></code></p></li>
-<li><p><strong>Records</strong>: All six kinds.</p></li>
-<li><p><strong>What it’s for</strong>: The record described in schema.org terms, the form search engines and Google Dataset Search read. The same text sits in the head of the record’s page.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">jsonld</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code>, also accepted with <code class="docutils literal notranslate"><span class="pre">profile=&quot;https://schema.org/&quot;</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.jsonld</span></code></p></li>
+<li><p>Records: All six kinds.</p></li>
+<li><p>What it’s for: The record described in schema.org terms, the form search engines and Google Dataset Search read. The same text sits in the head of the record’s page.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=jsonld</span></code></p>
 </section>
 <section id="datacite-json">
 <h2>DataCite JSON<a class="headerlink" aria-label="Link to this heading: DataCite JSON" href="#datacite-json" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">datacite</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">application/vnd.datacite.datacite+json</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.json</span></code></p></li>
-<li><p><strong>Records</strong>: All six kinds.</p></li>
-<li><p><strong>What it’s for</strong>: The metadata a DOI is registered with, following the <a class="reference external" href="https://schema.datacite.org/meta/kernel-4/">DataCite metadata schema</a>, as JSON. Use it to check what a data publisher would receive.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">datacite</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">application/vnd.datacite.datacite+json</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.json</span></code></p></li>
+<li><p>Records: All six kinds.</p></li>
+<li><p>What it’s for: The metadata a DOI is registered with, following the <a class="reference external" href="https://schema.datacite.org/meta/kernel-4/">DataCite metadata schema</a>, as JSON. Use it to check what a data publisher would receive.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=datacite</span></code></p>
 </section>
 <section id="datacite-xml">
 <h2>DataCite XML<a class="headerlink" aria-label="Link to this heading: DataCite XML" href="#datacite-xml" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">datacite-xml</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">application/vnd.datacite.datacite+xml</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.xml</span></code></p></li>
-<li><p><strong>Records</strong>: Projects, datasets, samples and measurements.</p></li>
-<li><p><strong>What it’s for</strong>: The same DataCite metadata as XML, the form repositories harvest.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">datacite-xml</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">application/vnd.datacite.datacite+xml</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.xml</span></code></p></li>
+<li><p>Records: Projects, datasets, samples and measurements.</p></li>
+<li><p>What it’s for: The same DataCite metadata as XML, the form repositories harvest.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=datacite-xml</span></code></p>
 </section>
 <section id="citation">
 <h2>Citation<a class="headerlink" aria-label="Link to this heading: Citation" href="#citation" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">text/x-bibliography</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.txt</span></code></p></li>
-<li><p><strong>Records</strong>: Projects, datasets, samples and measurements.</p></li>
-<li><p><strong>What it’s for</strong>: The citation as a reader writes it, to paste into a manuscript’s reference list. It’s the same citation the record’s page shows.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">text</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">text/x-bibliography</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.txt</span></code></p></li>
+<li><p>Records: Projects, datasets, samples and measurements.</p></li>
+<li><p>What it’s for: The citation as a reader writes it, to paste into a manuscript’s reference list. It’s the same citation the record’s page shows.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=text</span></code></p>
 </section>
 <section id="bibtex">
 <h2>BibTeX<a class="headerlink" aria-label="Link to this heading: BibTeX" href="#bibtex" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">bibtex</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">application/x-bibtex</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.bib</span></code></p></li>
-<li><p><strong>Records</strong>: Projects, datasets, samples and measurements.</p></li>
-<li><p><strong>What it’s for</strong>: The citation for LaTeX and most reference managers.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">bibtex</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">application/x-bibtex</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.bib</span></code></p></li>
+<li><p>Records: Projects, datasets, samples and measurements.</p></li>
+<li><p>What it’s for: The citation for LaTeX and most reference managers.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=bibtex</span></code></p>
 </section>
 <section id="ris">
 <h2>RIS<a class="headerlink" aria-label="Link to this heading: RIS" href="#ris" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Key</strong>: <code class="docutils literal notranslate"><span class="pre">ris</span></code></p></li>
-<li><p><strong>Media type</strong>: <code class="docutils literal notranslate"><span class="pre">application/x-research-info-systems</span></code></p></li>
-<li><p><strong>File extension</strong>: <code class="docutils literal notranslate"><span class="pre">.ris</span></code></p></li>
-<li><p><strong>Records</strong>: Projects, datasets, samples and measurements.</p></li>
-<li><p><strong>What it’s for</strong>: The citation for EndNote, Zotero and Mendeley.</p></li>
+<li><p>Key: <code class="docutils literal notranslate"><span class="pre">ris</span></code></p></li>
+<li><p>Media type: <code class="docutils literal notranslate"><span class="pre">application/x-research-info-systems</span></code></p></li>
+<li><p>File extension: <code class="docutils literal notranslate"><span class="pre">.ris</span></code></p></li>
+<li><p>Records: Projects, datasets, samples and measurements.</p></li>
+<li><p>What it’s for: The citation for EndNote, Zotero and Mendeley.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/?format=ris</span></code></p>
 </section>

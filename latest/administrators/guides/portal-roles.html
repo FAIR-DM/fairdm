@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/portal-roles.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You give each person who helps run your portal a role, such as looking after every record or every account, instead of handing out the superuser account. Four roles come with every portal. Your por..." />
-<meta name="description" content="You give each person who helps run your portal a role, such as looking after every record or every account, instead of handing out the superuser account. Four roles come with every portal. Your por..." />
+<meta property="og:description" content="You give each person who helps run your portal a role, such as looking after every record or every account, instead of handing out the superuser account. Your portal is run by a small team. You usu..." />
+<meta name="description" content="You give each person who helps run your portal a role, such as looking after every record or every account, instead of handing out the superuser account. Your portal is run by a small team. You usu..." />
 
     <title>Portal roles &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -244,15 +244,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#community-manager">Community Manager</a></li>
 <li><a class="daisy-toc-link reference internal" href="#developer">Developer</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-team-page">The team page</a></li>
-<li><a class="daisy-toc-link reference internal" href="#how-the-roles-stay-fixed">How the roles stay fixed</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-a-role-edit-disappears">Why a role edit disappears</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="portal-roles">
 <h1>Portal roles<a class="headerlink" aria-label="Link to this heading: Portal roles" href="#portal-roles" title="Link to this heading">¶</a></h1>
-<p>You give each person who helps run your portal a role, such as looking after every record or every account, instead of handing out the superuser account. Four roles come with every portal.</p>
-<p>Your portal is run by a small team. The person who set it up usually holds the superuser account, and the day-to-day care of people and records goes to others who should not need it. FairDM ships one role for each of those jobs, installs it into every portal and keeps its permissions fixed, so that a role means the same thing on every portal and you never have to work out which permissions a job needs.</p>
+<p>You give each person who helps run your portal a role, such as looking after every record or every account, instead of handing out the superuser account.</p>
+<p>Your portal is run by a small team. You usually hold the superuser account yourself, and the day-to-day care of people and records goes to others who should not need it. FairDM ships one role for each of those jobs, installs it into every portal and keeps its permissions fixed. A role means the same thing on every portal, and you never work out which permissions a job needs.</p>
 <section id="the-four-roles">
 <h2>The four roles<a class="headerlink" aria-label="Link to this heading: The four roles" href="#the-four-roles" title="Link to this heading">¶</a></h2>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
@@ -276,26 +276,26 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>Developer</p></td>
-<td><p>Nothing. It names a person as part of the team that builds the portal</p></td>
+<td><p>Nothing. It names a person on the team that builds the portal</p></td>
 <td><p>No</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>You can give a person several roles, and they then have everything the roles hold together. You can look up the exact permissions of each role under <a class="reference internal" href="../reference/role-permissions.html"><span class="std std-doc">Role permissions</span></a>.</p>
-<p>A role is a different thing from the level a person holds on one record. A level, such as <strong>Can edit</strong> on a dataset, comes from being credited on that record and reaches only that record and what lies beneath it. A role reaches every record of its kind. The two add up without changing each other, so a Data Curator who is also credited on a dataset keeps their level there when you take the role away.</p>
+<p>You can give a person several roles, and they then hold everything the roles hold together. The exact permissions of each are under <a class="reference internal" href="../reference/role-permissions.html"><span class="std std-doc">Role permissions</span></a>.</p>
+<p>A role differs from the level a person holds on one record. A level, such as <strong>Can edit</strong> on a dataset, comes from being credited on that record and reaches only that record and what lies beneath it. A role reaches every record of its kind. The two add up without changing each other, so a Data Curator who is also credited on a dataset keeps their level there when you take the role away.</p>
 </section>
 <section id="giving-someone-a-role">
 <h2>Giving someone a role<a class="headerlink" aria-label="Link to this heading: Giving someone a role" href="#giving-someone-a-role" title="Link to this heading">¶</a></h2>
-<p>You give a role on the person’s own page. You need the Portal Administrator role or a superuser account, because only then do you see the <strong>Groups</strong> field.</p>
+<p>You need the Portal Administrator role or the superuser account, because only then do you see the <strong>Groups</strong> field. You give the role on the person’s own page:</p>
 <ol class="arabic simple">
 <li><p>In the administration interface, open <strong>Community</strong>, then <strong>Users</strong>.</p></li>
-<li><p>Search for the person by their email address, name or portal ID, and choose their name.</p></li>
+<li><p>Search for the person by their email address, name or UUID, and choose their name.</p></li>
 <li><p>In the <strong>Permissions</strong> section, type the role’s name into <strong>Groups</strong> and choose it from the list.</p></li>
 <li><p>Choose <strong>Save</strong>.</p></li>
 </ol>
-<p>The person holds the role from their next page. To take a role away, remove it from <strong>Groups</strong> in the same way and save. To see who holds a role, use the <strong>By groups</strong> filter on the <strong>Users</strong> list.</p>
-<p>As a Portal Administrator, you are offered the four roles in the <strong>Groups</strong> field and nothing else. Your portal can create groups of its own, and such a group can hold any permission, so giving one is left to a superuser. When you save a person who belongs to such a group as a Portal Administrator, the membership stays as it was.</p>
+<p>The person holds the role from their next page. To take a role away, remove it from <strong>Groups</strong> and save. To see who holds a role, use the <strong>By groups</strong> filter on the <strong>Users</strong> list.</p>
+<p>As a Portal Administrator you are offered the four roles in <strong>Groups</strong> and nothing else. Your portal can create groups of its own, and such a group can hold any permission, so only a superuser gives one. Saving a person who belongs to such a group leaves the membership as it was.</p>
 <div class="note admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>The person needs an account first</p>
 <p>You give a role to someone who can sign in. A profile made only to credit someone on a record has no account, so give the role once they have claimed their profile or you have <a class="reference internal" href="accounts-and-signup.html#creating-an-account"><span class="std std-ref">created an account</span></a> for them.</p>
@@ -303,42 +303,41 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="portal-administrator">
 <h2>Portal Administrator<a class="headerlink" aria-label="Link to this heading: Portal Administrator" href="#portal-administrator" title="Link to this heading">¶</a></h2>
-<p>As Portal Administrator you look after your portal as a whole: its name, its logos and the organization that runs it, set on the <a class="reference internal" href="portal-identity.html"><span class="std std-doc">portal identity</span></a>, and who holds which role. You can open and change any person’s page, because that is where roles are given. The page leaves out the password, staff and superuser fields for you, and the rows of email addresses, affiliations and identifiers.</p>
-<p>You cannot change what a role is allowed to do. The role holds no right to change a group, because a person who could edit groups could give their own role any permission they liked. You cannot add or delete people either, and you cannot merge them or send invitations, which belong to the Community Manager. A Portal Administrator who also does that work is given both roles.</p>
+<p>You look after your portal as a whole: its name, its logos and the organization that runs it, set on the <a class="reference internal" href="portal-identity.html"><span class="std std-doc">portal identity</span></a>, and who holds which role. You can open and change any person’s page, because that is where roles are given. Your view of the page leaves out the password, staff and superuser fields, and the tables of email addresses, affiliations and identifiers.</p>
+<p>You can’t change what a role is allowed to do, because a person who could edit groups could give their own role any permission. You can’t add or delete people, merge them or send invitations either. Those belong to the Community Manager, so give yourself that role as well if you do that work.</p>
 </section>
 <section id="data-curator">
 <h2>Data Curator<a class="headerlink" aria-label="Link to this heading: Data Curator" href="#data-curator" title="Link to this heading">¶</a></h2>
-<p>As Data Curator you look after your portal’s content. You can view, add, change and delete every project, dataset, sample and measurement, private ones included, along with their descriptions, dates and identifiers, the links between samples and the literature items datasets cite. The role covers every sample and measurement type your portal registers, including a type added after the role was installed.</p>
-<p>On the portal’s own pages you can open any record, private or public, and change who is credited on it from its <strong>Contributors</strong> tab without being listed there. That is how you give a record a manager as a Data Curator when its only one has left, as <a class="reference internal" href="access-to-records.html"><span class="std std-doc">Access to records</span></a> describes. You are not added to the record, and nothing on the record says the change was yours.</p>
+<p>You look after your portal’s content. You can view, add, change and delete every project, dataset, sample and measurement, private ones included, with their descriptions, dates and identifiers, the links between samples and the literature items datasets cite. The role covers every sample and measurement type your portal registers, including one added after the role was installed.</p>
+<p>On the portal’s own pages you can open any record and change who is credited on it from its <strong>Contributors</strong> tab without being listed there. That is how you give a record a manager when its only one has left, as <a class="reference internal" href="access-to-records.html"><span class="std std-doc">Access to records</span></a> describes. You are not added to the record, and nothing on the record says the change was yours.</p>
 </section>
 <section id="community-manager">
 <h2>Community Manager<a class="headerlink" aria-label="Link to this heading: Community Manager" href="#community-manager" title="Link to this heading">¶</a></h2>
-<p>As Community Manager you look after the people in your portal. You can view and change people, organizations and affiliations. Beyond that, you do four things no other role does:</p>
+<p>You look after the people in your portal. You can view and change people, organizations and affiliations. Four jobs belong to you alone:</p>
 <ul class="simple">
 <li><p>You merge two people who are the same researcher, as <a class="reference internal" href="duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes.</p></li>
 <li><p>You send invitations to people credited before they joined.</p></li>
 <li><p>You decide the requests on <strong>Requests to review</strong>, as <a class="reference internal" href="requests-to-review.html"><span class="std std-doc">Requests to review</span></a> describes.</p></li>
 <li><p>You edit the profile of a person nobody can sign in to, and of any organization.</p></li>
 </ul>
-<p>A superuser can merge and invite too, but not the last two. The review page and the profile editing page ask for the role itself, so a superuser who does that work holds the role as well.</p>
-<p>FairDM portals are run by their community, and account care is meant to stay with the Community Managers rather than drift to whoever holds the superuser account. Because the job is sensitive, the role is given only to people your portal trusts with it. FairDM also stops you, as a Community Manager, from acting on accounts in use: the email address of someone who can sign in, and merging such a person away, are left to a superuser.</p>
-<p>As a Community Manager you cannot add or delete people, and the role holds nothing over projects, datasets, samples or measurements.</p>
+<p>A superuser can merge and invite too, but not do the last two, because the review page and the profile editing page ask for the role itself. A superuser who does that work holds the role as well.</p>
+<p>Account care stays with Community Managers rather than drifting to whoever holds the superuser account, so give the role only to people you trust with it. Even so, you can’t act on accounts in use. Changing the email address of someone who can sign in, and merging such a person away, are left to a superuser. You can’t add or delete people either, and the role holds nothing over projects, datasets, samples or measurements.</p>
 </section>
 <section id="developer">
 <h2>Developer<a class="headerlink" aria-label="Link to this heading: Developer" href="#developer" title="Link to this heading">¶</a></h2>
-<p>The Developer role holds no permission. It names the people who build and maintain your portal, so that they appear on its team page. A person who holds only this role has the access of any signed-in person and is not let into the administration interface.</p>
+<p>The Developer role holds no permission. You give it to the people who build and maintain your portal, so they appear on its team page. A person who holds only this role has the access of any signed-in person and is not let into the administration interface.</p>
 </section>
 <section id="the-team-page">
 <h2>The team page<a class="headerlink" aria-label="Link to this heading: The team page" href="#the-team-page" title="Link to this heading">¶</a></h2>
-<p>Your portal has a public <strong>Portal Team</strong> page, linked as <strong>Team</strong> under <strong>Community</strong> in the portal’s menu. It lists the holders of each role, in the order Portal Administrator, Data Curator, Community Manager, Developer. A role nobody holds is left out, a person who holds two roles appears under both, and a deactivated account is left out. When you give someone a role you therefore also name them publicly, which is worth telling them.</p>
+<p>Your portal has a public <strong>Portal Team</strong> page, linked as <strong>Team</strong> under <strong>Community</strong> in the portal’s menu. It lists the holders of each role in the order Portal Administrator, Data Curator, Community Manager, Developer. A role nobody holds is left out, a person who holds two roles appears under both, and a deactivated account is left out. When you give someone a role you also name them publicly, so tell them.</p>
 </section>
-<section id="how-the-roles-stay-fixed">
-<h2>How the roles stay fixed<a class="headerlink" aria-label="Link to this heading: How the roles stay fixed" href="#how-the-roles-stay-fixed" title="Link to this heading">¶</a></h2>
-<p>The roles are declared in FairDM’s code. Each time your portal’s database is brought up to date with <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, FairDM creates any role that is missing and sets each role’s permissions to exactly what the code declares. A permission someone added to a role by hand is taken away again and one someone removed is put back. Who holds a role is never touched, so you never have to add anyone again after an update.</p>
-<p>On the <strong>Groups</strong> screen you see the four roles beside any group your portal created for itself. You cannot delete or rename a role there, or from a script. If you try to rename one, you are refused with a message such as “FairDM requires the “Data Curator” role and refuses to rename it.”, and you can change a group your portal made for itself like any other.</p>
+<section id="why-a-role-edit-disappears">
+<h2>Why a role edit disappears<a class="headerlink" aria-label="Link to this heading: Why a role edit disappears" href="#why-a-role-edit-disappears" title="Link to this heading">¶</a></h2>
+<p>Each time you run <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, FairDM creates any role that is missing and sets each role’s permissions to exactly what its code declares. A permission you added to a role by hand is taken away again and one you removed is put back. Who holds a role is never touched.</p>
+<p>On the <strong>Groups</strong> screen you see the four roles beside any group your portal created for itself. You can’t delete or rename a role there or from a script, and you are refused with a message such as “FairDM requires the “Data Curator” role and refuses to rename it.” Groups your portal made for itself change like any other.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A missing role stops a production portal</p>
-<p>If a role goes missing from the database, everyone who held it loses its rights at once. If your portal is running in production, its <code class="docutils literal notranslate"><span class="pre">web</span></code> service refuses to start until the role is back, and reports the check <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code>. Running <code class="docutils literal notranslate"><span class="pre">migrate</span></code> installs the missing role, as <a class="reference internal" href="../how-to/fix-a-portal-that-will-not-start.html#a-portal-role-is-missing"><span class="std std-ref">Fix a portal that will not start</span></a> describes.</p>
+<p>If a role goes missing from the database, everyone who held it loses its rights at once. On a production portal the <code class="docutils literal notranslate"><span class="pre">web</span></code> service then refuses to start and reports the check <code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code>. Running <code class="docutils literal notranslate"><span class="pre">migrate</span></code> installs the missing role, as <a class="reference internal" href="../how-to/fix-a-portal-that-will-not-start.html#a-portal-role-is-missing"><span class="std std-ref">Fix a portal that will not start</span></a> describes.</p>
 </div>
 </section>
 </section>
@@ -370,7 +369,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#community-manager">Community Manager</a></li>
 <li><a class="daisy-toc-link reference internal" href="#developer">Developer</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-team-page">The team page</a></li>
-<li><a class="daisy-toc-link reference internal" href="#how-the-roles-stay-fixed">How the roles stay fixed</a></li>
+<li><a class="daisy-toc-link reference internal" href="#why-a-role-edit-disappears">Why a role edit disappears</a></li>
 </ul>
 
 </nav></div>

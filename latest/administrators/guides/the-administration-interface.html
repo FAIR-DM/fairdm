@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/guides/the-administration-interface.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="You do most of the work of running your portal in its administration interface, a set of screens behind the portal that lists every record and every person. What you see there depends on your role...." />
-<meta name="description" content="You do most of the work of running your portal in its administration interface, a set of screens behind the portal that lists every record and every person. What you see there depends on your role...." />
+<meta property="og:description" content="You run your portal from its administration interface, and your role decides which screens you see there. The administration interface lists every record and every person on your portal. It is Djan..." />
+<meta name="description" content="You run your portal from its administration interface, and your role decides which screens you see there. The administration interface lists every record and every person on your portal. It is Djan..." />
 
     <title>The administration interface &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -241,29 +241,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#who-is-let-in">Who is let in</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-superuser">The superuser</a></li>
 <li><a class="daisy-toc-link reference internal" href="#seeing-what-a-person-sees">Seeing what a person sees</a></li>
-<li><a class="daisy-toc-link reference internal" href="#lists-and-forms">Lists and forms</a></li>
+<li><a class="daisy-toc-link reference internal" href="#actions-on-a-list">Actions on a list</a></li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="the-administration-interface">
 <h1>The administration interface<a class="headerlink" aria-label="Link to this heading: The administration interface" href="#the-administration-interface" title="Link to this heading">¶</a></h1>
-<p>You do most of the work of running your portal in its administration interface, a set of screens behind the portal that lists every record and every person. What you see there depends on your role.</p>
-<p>The administration interface is Django’s own admin, which FairDM sets up for people like you who look after a portal rather than for its developers. It opens to you if you are the superuser or hold one of three of the four <a class="reference internal" href="portal-roles.html"><span class="std std-doc">portal roles</span></a>, and you find a different set of screens there depending on which. A few things you do happen on the portal’s own pages instead, such as deciding the requests on <strong>Requests to review</strong> or raising a contributor to manager on a record’s <strong>Contributors</strong> tab. The guides say where you do each task.</p>
+<p>You run your portal from its administration interface, and your role decides which screens you see there.</p>
+<p>The administration interface lists every record and every person on your portal. It is Django’s own admin, set up for the people who look after a portal rather than for its developers. A few jobs happen on the portal’s own pages instead, such as deciding the requests on <strong>Requests to review</strong>. The guides say where you do each one.</p>
 <section id="reaching-it">
 <h2>Reaching it<a class="headerlink" aria-label="Link to this heading: Reaching it" href="#reaching-it" title="Link to this heading">¶</a></h2>
-<p>You reach the administration interface at <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> on your portal’s own address. For the sediment cores portal at <code class="docutils literal notranslate"><span class="pre">https://cores.example.org</span></code> that is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://cores.example.org/admin/
-</pre></div>
-</div>
-<p>Your portal can move it to another address with the <a class="reference internal" href="../../portal-developers/reference/settings.html#admin-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ADMIN_URL</span></code></span></a> setting, which whoever deploys your portal sets. Ask them if <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> answers with a page that does not exist.</p>
-<p>The first page you see is the sign-in form. Sign in with the email address and password of your account on the portal. If your account signs in with ORCID alone it has no password, so set one from the account pages first.</p>
-<p>Every page is headed with your portal’s name, <strong>Sediment Cores</strong> in the example, in your language. Until you save a name in the <a class="reference internal" href="portal-identity.html"><span class="std std-doc">portal identity</span></a>, the heading reads <strong>Portal Administration</strong>.</p>
+<p>You reach the administration interface at <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> on your portal’s address. For the sediment cores portal that is <code class="docutils literal notranslate"><span class="pre">https://cores.example.org/admin/</span></code>. Whoever deploys your portal can move it with the <a class="reference internal" href="../../portal-developers/reference/settings.html#admin-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ADMIN_URL</span></code></span></a> setting. Ask them if <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> answers with a page that does not exist.</p>
+<p>Sign in with the email address and password of your account. If your account signs in with ORCID alone, it has no password yet, so set one from the account pages first.</p>
+<p>Every page is headed with your portal’s name, <strong>Sediment Cores</strong> in the example. Until you save a name in the <a class="reference internal" href="portal-identity.html"><span class="std std-doc">portal identity</span></a>, the heading reads <strong>Portal Administration</strong>.</p>
 </section>
 <section id="who-is-let-in">
 <h2>Who is let in<a class="headerlink" aria-label="Link to this heading: Who is let in" href="#who-is-let-in" title="Link to this heading">¶</a></h2>
-<p>You are let in when your account is active and you either hold the Portal Administrator, Data Curator or Community Manager role, or carry Django’s staff flag. The Developer role carries no permissions, so it lets nobody in. If you are refused, you see the sign-in form again, with the message “Please enter the correct email address and password for a staff account.”</p>
-<p>Being let in decides nothing about what you see inside. The home page lists a section only when you may view at least one screen in it, so your role gives you its own short list:</p>
+<p>You are let in when your account is active and you hold the Portal Administrator, Data Curator or Community Manager role, or carry Django’s staff flag. The Developer role carries no permissions, so it lets nobody in. If you are refused, you see the sign-in form again with the message “Please enter the correct email address and password for a staff account. Note that both fields may be case-sensitive.”</p>
+<p>Being let in decides nothing about what you see inside. The home page lists a section only when you may view at least one screen in it:</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Who</p></th>
@@ -275,7 +271,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p><strong>Authentication and Authorization</strong> (Groups), <strong>Community</strong> (Users), <strong>Identity</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p>Data Curator</p></td>
-<td><p><strong>Dataset</strong>, <strong>Literature</strong>, <strong>Measurement</strong>, <strong>Project</strong> and <strong>Sample</strong>, and the section of the portal’s own app, such as <strong>Sediments</strong>, with one screen for each sample and measurement type it registers</p></td>
+<td><p><strong>Dataset</strong>, <strong>Literature</strong>, <strong>Measurement</strong>, <strong>Project</strong> and <strong>Sample</strong>, and the section of your portal’s own app, with one screen for each sample and measurement type it registers</p></td>
 </tr>
 <tr class="row-even"><td><p>Community Manager</p></td>
 <td><p><strong>Community</strong> (Affiliations, Organizations, Users)</p></td>
@@ -286,44 +282,41 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>If you hold two roles, you see both lists. A screen your role cannot open answers <strong>403 Forbidden</strong>, even when you type its address in by hand.</p>
+<p>If you hold two roles, you see both lists. A screen your role cannot open answers “403 Forbidden”, even when you type its address in by hand.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>The staff flag lets anyone in</p>
-<p>Django’s <strong>Staff status</strong> flag admits an account without any role. Giving someone a role never sets it, and only a superuser can change it on a person’s page under <strong>Users</strong>. An account with the flag and no role is let in and reads “You don’t have permission to view or edit anything.”, so leave the flag off and give access through roles.</p>
+<p>Django’s <strong>Staff status</strong> flag admits an account without any role. Giving someone a role never sets it, and only a superuser can change it on a person’s page under <strong>Users</strong>. An account with the flag and no role is let in and reads “You don’t have permission to view or edit anything.” Leave the flag off and give access through roles.</p>
 </div>
 </section>
 <section id="the-superuser">
 <h2>The superuser<a class="headerlink" aria-label="Link to this heading: The superuser" href="#the-superuser" title="Link to this heading">¶</a></h2>
-<p>The superuser is an account flag, not a role. Whoever deploys your portal creates the first one with Django’s <code class="docutils literal notranslate"><span class="pre">createsuperuser</span></code> command:</p>
+<p>The superuser is an account flag, not a role. Whoever deploys your portal creates the first one:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
 </pre></div>
 </div>
-<p>A superuser holds every permission and sees every screen. That makes the account right for setting your portal up and for repairs, and wrong for everyday work. FairDM keeps the superuser out of your portal’s records: you cannot credit it on a project, dataset, sample or measurement, and it is left out of the people the portal lists. Give the people who look after your portal day to day a role instead, as <a class="reference internal" href="portal-roles.html"><span class="std std-doc">Portal roles</span></a> describes, so that their work happens with the rights the job needs and no more.</p>
-<p>Only as a superuser do you get these screens and actions:</p>
+<p>A superuser holds every permission and sees every screen, which makes the account right for setting your portal up and for repairs and wrong for everyday work. You can’t credit the superuser on a project, dataset, sample or measurement, and you won’t find it among the people your portal lists. Give the people who look after your portal day to day a <a class="reference internal" href="portal-roles.html"><span class="std std-doc">role</span></a> instead, so their work happens with the rights the job needs and no more.</p>
+<p>Only as a superuser do you get these:</p>
 <ul class="simple">
 <li><p>The <strong>Sites</strong>, <strong>django-waffle</strong>, <strong>Periodic Tasks</strong> and <strong>Compliance</strong> sections.</p></li>
 <li><p>The <a class="reference internal" href="control-room.html"><span class="std std-doc">control room</span></a>, which shows the services behind the portal.</p></li>
-<li><p>Adding and deleting people and organizations, which no role is given, and changing the email address of someone who can sign in.</p></li>
-<li><p>Signing in as another person, described below.</p></li>
+<li><p>Adding and deleting people and organizations, which no role holds, and changing the email address of someone who can sign in.</p></li>
+<li><p><strong>Export as fixture</strong> and the fixture upload, described below.</p></li>
+<li><p>Signing in as another person.</p></li>
 </ul>
 </section>
 <section id="seeing-what-a-person-sees">
 <h2>Seeing what a person sees<a class="headerlink" aria-label="Link to this heading: Seeing what a person sees" href="#seeing-what-a-person-sees" title="Link to this heading">¶</a></h2>
-<p>When someone reports a problem with a page, the quickest check is to look at it as they do. As a superuser you see an <strong>Impersonate</strong> button beside each person on the <strong>Users</strong> list. It signs you in as that person, and every page then shows you what it shows them.</p>
-<p>While you act as someone else, a bar at the foot of each page says whose account you are using, with a <strong>stop impersonating</strong> button that returns you to your own. You can return even while the person has a legal document to agree to, because FairDM keeps the impersonation address open for that purpose. Anything you do in the meantime is done as that person, so look rather than change.</p>
+<p>When someone reports a problem with a page, look at it as they do. As a superuser, you find an <strong>Impersonate</strong> button beside each person on the <strong>Users</strong> list. It signs you in as that person, and every page then shows what it shows them.</p>
+<p>While you act as someone else, a bar at the foot of each page reads “You are currently working on behalf of Tomas Berg.” It has <strong>hide warning</strong> and <strong>stop impersonating</strong> buttons, and the second returns you to your own account. You can return even while that person has a legal document to agree to. Anything you do in the meantime is done as that person, so look and change nothing.</p>
 </section>
-<section id="lists-and-forms">
-<h2>Lists and forms<a class="headerlink" aria-label="Link to this heading: Lists and forms" href="#lists-and-forms" title="Link to this heading">¶</a></h2>
-<p>Every screen has the same two parts. On the list you see the records of one kind, with a search box at the top, filters on the right and an <strong>Action</strong> menu that applies to the rows you tick. The form opens when you choose a record’s name and shows you its fields in sections, some of them folded until you choose their heading. Rows that belong to the record, such as a project’s dates or a person’s affiliations, sit in tables beneath the fields and each table has an <strong>Add another</strong> link.</p>
-<p>On many lists you also find two things meant for a superuser:</p>
+<section id="actions-on-a-list">
+<h2>Actions on a list<a class="headerlink" aria-label="Link to this heading: Actions on a list" href="#actions-on-a-list" title="Link to this heading">¶</a></h2>
+<p>Each list has an <strong>Action</strong> menu that applies to the rows you tick. Most actions run as soon as you choose <strong>Go</strong>. The delete action, such as <strong>Delete selected users</strong>, lists what it will delete and waits for you. Actions such as <strong>Merge selected Person into another</strong> open a page of their own.</p>
+<p>Two things on the lists are meant for a superuser:</p>
 <ul class="simple">
-<li><p><strong>Export as fixture</strong>, in the <strong>Action</strong> menu, writes the ticked records as a Django fixture. You are offered it whenever you can open the list, but only a superuser can run it. Anyone else is sent back with “Sorry you do not have rights to execute this action”.</p></li>
-<li><p>As a superuser you can load a fixture file into the database at <code class="docutils literal notranslate"><span class="pre">/admin/upload-fixture/</span></code>. A fixture writes straight into the tables, past every rule the forms apply, so use it only to restore data you exported from the same portal.</p></li>
+<li><p><strong>Export as fixture</strong> writes the ticked records as a Django fixture. You are offered it whenever you can open the list, but if you are not a superuser you are sent back with “Sorry you do not have rights to execute this action”.</p></li>
+<li><p>You load a fixture file at <code class="docutils literal notranslate"><span class="pre">/admin/upload-fixture/</span></code>. A fixture writes straight into the tables, past every rule the forms apply, so load only data you exported from the same portal.</p></li>
 </ul>
-<div class="note admonition">
-<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>A list action runs at once</p>
-<p>Most actions run as soon as you choose <strong>Go</strong>, with no page asking you to confirm. The exceptions are <strong>Delete selected</strong>, which lists what it will delete and waits, and the actions that open a page of their own, such as <strong>Merge selected Person into another</strong>.</p>
-</div>
 </section>
 </section>
 
@@ -351,7 +344,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#who-is-let-in">Who is let in</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-superuser">The superuser</a></li>
 <li><a class="daisy-toc-link reference internal" href="#seeing-what-a-person-sees">Seeing what a person sees</a></li>
-<li><a class="daisy-toc-link reference internal" href="#lists-and-forms">Lists and forms</a></li>
+<li><a class="daisy-toc-link reference internal" href="#actions-on-a-list">Actions on a list</a></li>
 </ul>
 
 </nav></div>

@@ -250,30 +250,30 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="duplicates-and-merging">
 <h1>Duplicates and merging<a class="headerlink" aria-label="Link to this heading: Duplicates and merging" href="#duplicates-and-merging" title="Link to this heading">¶</a></h1>
 <p>When the same researcher turns up twice in your portal, once as a profile someone credited and once as the account they made, you merge the two. Everything moves onto the record you keep and the other is deleted.</p>
-<p>Duplicates come from the way people are credited. A manager adds a colleague by hand, an import brings in the authors of an old dataset, and later the colleague signs up with a different spelling of their name. Each copy collects its own credits, so the researcher’s work is split across two profiles and neither tells the whole story. A merge joins them. As a Community Manager it is your job, and you can do it as a superuser too. This guide builds on <a class="reference internal" href="people-and-profiles.html"><span class="std std-doc">People and profiles</span></a>.</p>
+<p>Duplicates come from the way people are credited. A manager adds a colleague by hand, an import brings in the authors of an old dataset, and later the colleague signs up with a different spelling of their name. Each copy collects its own credits, so the researcher’s work is split across two profiles. You merge as a Community Manager or a superuser, and the Portal Administrator role doesn’t include it. <a class="reference internal" href="people-and-profiles.html"><span class="std std-doc">People and profiles</span></a> explains the profiles you merge.</p>
 <section id="finding-duplicates">
 <h2>Finding duplicates<a class="headerlink" aria-label="Link to this heading: Finding duplicates" href="#finding-duplicates" title="Link to this heading">¶</a></h2>
-<p>Open a person’s page under <strong>Community</strong>, then <strong>Users</strong>. When your portal holds other people with a similar name, you see a panel headed <strong>Possible Duplicate Persons</strong> at the foot of the page. It lists each of them with their email address and how similar the names are, as a percentage. Names are compared without regard to the order of their words, so “Halvorsen, Ingrid” and “Ingrid Halvorsen” count as the same, and only names that score 85 percent or more are shown. Profiles with a withheld name are never suggested.</p>
-<p>The panel only suggests. Two people with similar names are often two people, so check their institutions, their co-authors and their ORCID iDs before you merge. <strong>Dismiss</strong> hides a suggestion you have ruled out for the rest of your session. <strong>Merge</strong> opens the merge page, described below.</p>
+<p>Open a person’s page under <strong>Community</strong>, then <strong>Users</strong>. When your portal holds other people with a similar name, you see <strong>Possible Duplicate Persons</strong> at the foot of the page. It lists each of them with their email address and how similar the names are, as a percentage. Names are compared without regard to word order, so “Halvorsen, Ingrid” and “Ingrid Halvorsen” count as the same, and you see only names that score 85 percent or more. Profiles with a withheld name are never suggested.</p>
+<p>The panel only suggests. Two people with similar names are often two people, so check their institutions, co-authors and ORCID iDs before you merge. <strong>Dismiss</strong> hides a suggestion you have ruled out for the rest of your session.</p>
 </section>
 <section id="which-record-to-keep">
 <h2>Which record to keep<a class="headerlink" aria-label="Link to this heading: Which record to keep" href="#which-record-to-keep" title="Link to this heading">¶</a></h2>
-<p>A merge has a record that you keep and a record that you merge away. The one merged away is deleted. Keep the one the person signs in with, because the kept record’s account stays exactly as it was: claimed or not, active or not, with its own primary email address and primary affiliation.</p>
-<p>You may merge away a person somebody can sign in to, or once could, only as a superuser: a claimed account, someone who has signed in, one with a password or a connected ORCID sign-in, a staff account or a superuser. If you try as a Community Manager, you are sent back to that person’s page with “Someone can sign in to Ingrid Halvorsen, so only a superuser may merge it into another person.” You can still keep that person and merge a duplicate profile into them, which is the usual case.</p>
+<p>You keep one record and merge the other away, which deletes it. Keep the one the person signs in with, because the kept record’s account stays exactly as it was: claimed or not, active or not, with its own primary email address and primary affiliation.</p>
+<p>Only a superuser may merge away a person who can sign in, or once could: a claimed account, someone who has signed in, one with a password or a connected ORCID sign-in, a staff account or a superuser. If you try as a Community Manager, you are sent back to that person’s page with “Someone can sign in to Ingrid Halvorsen, so only a superuser may merge it into another person.” You can still keep that person and merge a duplicate profile into them, which is the usual case.</p>
 </section>
 <section id="merging-two-people">
 <h2>Merging two people<a class="headerlink" aria-label="Link to this heading: Merging two people" href="#merging-two-people" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>On the <strong>Users</strong> list, tick the one person to merge away. This is the record that will be deleted.</p></li>
-<li><p>In the <strong>Action</strong> menu, choose <strong>Merge selected Person into another</strong> and choose <strong>Go</strong>. If you tick more than one person, or none, you are refused with “Please select exactly one Person to merge.”</p></li>
-<li><p>On the <strong>Merge Person</strong> page, find the record to keep in <strong>Merge into</strong>. The field searches names, alternative names and ORCID iDs. It does not search email addresses, and it never offers a superuser.</p></li>
+<li><p>On the <strong>Users</strong> list, tick the one person to merge away.</p></li>
+<li><p>In the <strong>Action</strong> menu, choose <strong>Merge selected Person into another</strong> and choose <strong>Go</strong>. If you tick none or more than one, you are refused with “Please select exactly one Person to merge.”</p></li>
+<li><p>On the <strong>Merge Person</strong> page, pick the record to keep in <strong>Merge into</strong>. The field searches names, alternative names and ORCID iDs. It doesn’t search email addresses, and it never offers a superuser.</p></li>
 <li><p>Read the table headed “Data to be transferred from”, which counts the contributions, identifiers and affiliations that will move.</p></li>
 <li><p>Choose <strong>Confirm Merge</strong>.</p></li>
 </ol>
-<p>From the <strong>Possible Duplicate Persons</strong> panel, <strong>Merge</strong> opens the same page for the person whose page you were on, with the suggested person already chosen in <strong>Merge into</strong>. The suggested person is then the one kept, so check the direction before you confirm.</p>
-<p>After the merge, you land on the kept person’s page with “Successfully merged Ingrid Halvorsen into Ingrid Halvorsen.”</p>
+<p>From <strong>Possible Duplicate Persons</strong>, <strong>Merge</strong> opens the same page for the person whose page you were on, with the suggested person already chosen in <strong>Merge into</strong>. The suggested person is the one kept, so check the direction before you confirm.</p>
+<p>You land on the kept person’s page with “Successfully merged Ingrid Halvorsen into Ingrid Halvorsen.”</p>
 <div class="warning admonition">
-<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A merge cannot be undone</p>
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A merge can’t be undone</p>
 <p>The record merged away is deleted, along with any session it was signed in with. Nothing keeps a copy of it, so read both records before you confirm.</p>
 </div>
 </section>
@@ -281,7 +281,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>What moves<a class="headerlink" aria-label="Link to this heading: What moves" href="#what-moves" title="Link to this heading">¶</a></h2>
 <p>The kept record takes over:</p>
 <ul class="simple">
-<li><p><strong>The credits.</strong> Where both people are credited on the same record, one credit remains, with the higher of the two levels and the roles of both, named in the citation when either was, and kept under the kept person’s organization.</p></li>
+<li><p><strong>The credits.</strong> Where both people are credited on the same record, one credit remains, with the higher of the two levels and the roles of both. It is named in the citation when either was, and stays under the kept person’s organization.</p></li>
 <li><p><strong>The identifiers.</strong> An identifier is dropped when the kept person already holds one of the same type, such as a second ORCID iD.</p></li>
 <li><p><strong>The affiliations.</strong> Where both belong to the same organization, one affiliation remains with the higher type, so an owner stays the owner. The kept person’s primary affiliation stays primary.</p></li>
 <li><p><strong>The email addresses and sign-ins</strong>, such as an ORCID sign-in. The address the merged-away person was credited under becomes an unconfirmed address of the kept person.</p></li>
@@ -291,17 +291,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="when-a-merge-is-refused">
 <h2>When a merge is refused<a class="headerlink" aria-label="Link to this heading: When a merge is refused" href="#when-a-merge-is-refused" title="Link to this heading">¶</a></h2>
-<p>The merge page refuses you, with a message, in these cases:</p>
+<p>You are refused, with a message, in these cases:</p>
 <ul class="simple">
-<li><p>The person to merge away holds a role or belongs to a group. Take the role away first, so the merge does not lose it or hand it to the other person.</p></li>
+<li><p>The person to merge away holds a role or belongs to a group. Take it away first, so the merge doesn’t lose it or hand it to the other person.</p></li>
 <li><p>The person to merge away has a request to manage an organization waiting. Decide it on <a class="reference internal" href="requests-to-review.html"><span class="std std-doc">Requests to review</span></a>, or ask the organization’s managers to, first.</p></li>
-<li><p>Either person has had their name withheld. A withheld profile keeps its details where they are, so it cannot be merged.</p></li>
-<li><p>You chose the same person on both sides.</p></li>
+<li><p>Either person has had their name withheld. You see “A profile with its name withheld cannot be merged, so its details stay.”</p></li>
+<li><p>You choose the same person on both sides.</p></li>
 </ul>
 </section>
 <section id="deleting-rather-than-merging">
 <h2>Deleting rather than merging<a class="headerlink" aria-label="Link to this heading: Deleting rather than merging" href="#deleting-rather-than-merging" title="Link to this heading">¶</a></h2>
-<p>You cannot delete a person who is credited on records, because their credits feed the records’ citations and published metadata. When the same researcher appears twice, merge them instead. When a person has asked not to be named, withhold the name as <a class="reference internal" href="people-and-profiles.html#withholding-a-name"><span class="std std-ref">People and profiles</span></a> describes. The rare case where a credited person really must go is covered by <a class="reference internal" href="../how-to/delete-a-credited-person-or-organization.html"><span class="std std-doc">Delete a credited person or organization</span></a>.</p>
+<p>You can’t delete a person who is credited on records, because their credits feed the records’ citations and published metadata. When the same researcher appears twice, merge them instead. When a person has asked not to be named, withhold the name as <a class="reference internal" href="people-and-profiles.html#withholding-a-name"><span class="std std-ref">People and profiles</span></a> describes. When a credited person really must go, <a class="reference internal" href="../how-to/delete-a-credited-person-or-organization.html"><span class="std std-doc">Delete a credited person or organization</span></a> says how.</p>
 </section>
 </section>
 

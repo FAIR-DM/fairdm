@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="users/tutorial/3-share-a-dataset.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A dataset is what other researchers find, cite and reuse, so it needs its samples, the names of the people who made it, and a page anyone can open. In this part you create a dataset in your Lake Au..." />
-<meta name="description" content="A dataset is what other researchers find, cite and reuse, so it needs its samples, the names of the people who made it, and a page anyone can open. In this part you create a dataset in your Lake Au..." />
+<meta property="og:description" content="Share a dataset so other researchers can find, cite and reuse it, with its samples, the names of the people who made it, and a page anyone can open. In this part you create a dataset in your Lake A..." />
+<meta name="description" content="Share a dataset so other researchers can find, cite and reuse it, with its samples, the names of the people who made it, and a page anyone can open. In this part you create a dataset in your Lake A..." />
 
     <title>3. Share a dataset &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -247,8 +247,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="share-a-dataset">
 <span id="3-share-a-dataset"></span><h1>3. Share a dataset<a class="headerlink" aria-label="Link to this heading: 3. Share a dataset" href="#share-a-dataset" title="Link to this heading">¶</a></h1>
-<p>A dataset is what other researchers find, cite and reuse, so it needs its samples, the names of the people who made it, and a page anyone can open.</p>
-<p>In this part you create a dataset in your Lake Aurelia project, import four sediment samples from a small file, credit your colleague for collecting them and then open the dataset’s page to everyone. It ends with someone who isn’t signed in reading your dataset’s page. It carries on from <a class="reference internal" href="2-start-a-project.html"><span class="std std-doc">part 2</span></a>, with the project and the colleague you added there.</p>
+<p>Share a dataset so other researchers can find, cite and reuse it, with its samples, the names of the people who made it, and a page anyone can open.</p>
+<p>In this part you create a dataset in your Lake Aurelia project, import four sediment samples from a small file, credit your colleague for collecting them and then open the dataset’s page to everyone. You end by opening it as someone who isn’t signed in. You carry on from <a class="reference internal" href="2-start-a-project.html"><span class="std std-doc">part 2</span></a>, with the project and the colleague you added there.</p>
 <section id="create-the-dataset">
 <h2>Create the dataset<a class="headerlink" aria-label="Link to this heading: Create the dataset" href="#create-the-dataset" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
@@ -259,7 +259,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>In <strong>Visibility</strong>, choose <strong>Private</strong>.</p></li>
 <li><p>Select <strong>Save &amp; continue</strong>.</p></li>
 </ol>
-<p>You’re taken to the dataset’s page, with the message <strong>Dataset successfully created.</strong> A <strong>Private</strong> badge sits beside its name, and a notice reads <strong>This dataset is private. Only people with access to it can open this page.</strong> While you’re still working on a dataset, keep it private. Only you and the people with a level on it or on its project, such as your colleague, can open it.</p>
+<p>You land on the dataset’s page, with the message <strong>Dataset successfully created.</strong> A <strong>Private</strong> badge sits beside its name, and a notice reads <strong>This dataset is private. Only people with access to it can open this page.</strong> While you’re still working on a dataset, keep it private. Only you and the people who hold a level on it or on its project, such as your colleague, can open it.</p>
 </section>
 <section id="describe-it">
 <h2>Describe it<a class="headerlink" aria-label="Link to this heading: Describe it" href="#describe-it" title="Link to this heading">¶</a></h2>
@@ -278,11 +278,11 @@ in 2024, with the depth and collection date of each.
 </li>
 <li><p>Select <strong>Save &amp; continue</strong>.</p></li>
 </ol>
-<p>Back on the dataset’s page, your abstract fills the <strong>About</strong> panel, with a tab for your methods beside it.</p>
+<p>You’re back on the dataset’s page with the message <strong>Saved Lake Aurelia core C-14.</strong> Your abstract replaces the invitation to write one, with a <strong>Methods</strong> tab beside it.</p>
 </section>
 <section id="write-the-file">
 <h2>Write the file<a class="headerlink" aria-label="Link to this heading: Write the file" href="#write-the-file" title="Link to this heading">¶</a></h2>
-<p>You bring samples into a dataset with a CSV file, which any spreadsheet program can save. The headings go in the first row, and each row after that is one sample. Copy these lines into a text editor and save them as <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span></code>:</p>
+<p>You bring samples into a dataset with a CSV file, which any spreadsheet program can save. Put the headings in the first row and one sample on each row after it. Copy these lines into a text editor and save them as <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Name,Local ID,Core number,Depth,Collected on
 Core 14 at 30 cm,C-14-30,C-14,0.30,2024-06-14
 Core 14 at 60 cm,C-14-60,C-14,0.60,2024-06-14
@@ -296,12 +296,13 @@ Core 14 at 120 cm,C-14-120,C-14,1.20,2024-06-14
 <h2>Import the samples<a class="headerlink" aria-label="Link to this heading: Import the samples" href="#import-the-samples" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>On the dataset’s page, in the <strong>What it holds</strong> panel, select <strong>Import data</strong>.</p></li>
-<li><p>In the window that opens, choose <strong>Sediment samples</strong>.</p></li>
-<li><p>On the page headed <strong>Import sediment samples</strong>, under <strong>Your file</strong>, select <strong>Choose a file</strong> and pick <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span></code>.</p></li>
+<li><p>In the window headed <strong>Import</strong>, choose <strong>Sediment samples</strong>.</p></li>
+<li><p>On the page headed <strong>Import sediment samples</strong>, under <strong>Your file</strong>, select <strong>Choose a file or drop it here</strong> and pick <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span></code>.</p></li>
 <li><p>Leave the other choices as they are, and select <strong>Upload and check</strong>.</p></li>
-<li><p>The page is now headed <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span> <span class="pre">is</span> <span class="pre">ready</span> <span class="pre">to</span> <span class="pre">import</span></code> and says the file would add four new sediment samples. Select <strong>Import 4 rows</strong>.</p></li>
+<li><p>Wait for the check to finish. The page reads <strong>Reading every row</strong> meanwhile, and then it’s headed <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span> <span class="pre">is</span> <span class="pre">ready</span> <span class="pre">to</span> <span class="pre">import</span></code>, with the line <strong>Importing adds 4 new sediment samples.</strong></p></li>
+<li><p>Select <strong>Import 4 rows</strong>.</p></li>
 </ol>
-<p>Nothing is written until every row passes its check, so your file goes in whole or not at all. Once the import has run, the page is headed <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span> <span class="pre">was</span> <span class="pre">imported</span></code>, with the line <strong>Added 4 sediment samples</strong>. Select <strong>See the sediment samples</strong> to see your four samples with their names and depths. Your own files can carry many more columns than these, and a later import can <a class="reference internal" href="../guides/importing-records.html"><span class="std std-doc">correct the samples, or be undone</span></a>.</p>
+<p>Nothing is written until every row passes its check, so your file goes in whole or not at all. If a heading in your file isn’t recognised, you land on <strong>Match the columns of lake-aurelia-cores.csv</strong> first, where you choose what each column fills and select <strong>Check the file</strong>. Once the import has run, the page is headed <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span> <span class="pre">was</span> <span class="pre">imported</span></code>, with the line <strong>Added 4 sediment samples</strong>. Select <strong>See the sediment samples</strong> to see your four samples with their names and depths. Your own files can carry many more columns than these, and a later import can <a class="reference internal" href="../guides/importing-records.html"><span class="std std-doc">correct the samples, or be undone</span></a>.</p>
 </section>
 <section id="credit-your-colleague">
 <h2>Credit your colleague<a class="headerlink" aria-label="Link to this heading: Credit your colleague" href="#credit-your-colleague" title="Link to this heading">¶</a></h2>
@@ -310,8 +311,8 @@ Core 14 at 120 cm,C-14-120,C-14,1.20,2024-06-14
 <li><p>On the dataset’s page, select the <strong>Contributors</strong> tab.</p></li>
 <li><p>Beside <strong>People</strong>, select <strong>Add</strong>. A panel headed <strong>Add a person to this dataset</strong> opens.</p></li>
 <li><p>Type your colleague’s name and choose them from the list.</p></li>
-<li><p>On the step that asks you to select their affiliation on this dataset, choose the organization they work at.</p></li>
-<li><p>Under <strong>Select roles</strong>, tick <strong>Data Collector</strong>.</p></li>
+<li><p>Under <strong>Select their affiliation on this dataset</strong>, choose the organization they work at.</p></li>
+<li><p>Under <strong>Select roles</strong>, tick <strong>Data Collector</strong>. <strong>Project Member</strong> is already ticked, and it stays ticked.</p></li>
 <li><p>Select <strong>Add</strong> followed by your colleague’s first name.</p></li>
 </ol>
 <p>Your colleague is listed under <strong>People</strong>, below you, with their organization under their name. The organization is fixed on the credit, so it stays right even if they move to another institution later. When the citation needs the names in a particular order, you <a class="reference internal" href="../guides/contributors.html"><span class="std std-doc">put them in order</span></a> on this tab.</p>
@@ -320,10 +321,10 @@ Core 14 at 120 cm,C-14-120,C-14,1.20,2024-06-14
 <h2>Make it public<a class="headerlink" aria-label="Link to this heading: Make it public" href="#make-it-public" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>In the notice at the top of the dataset’s page, select <strong>Change visibility</strong>.</p></li>
-<li><p>Under <strong>Visibility</strong>, choose <strong>Public</strong>.</p></li>
+<li><p>On the page headed <strong>Edit details</strong>, under <strong>Visibility</strong>, choose <strong>Public</strong>.</p></li>
 <li><p>Select <strong>Save &amp; continue</strong>.</p></li>
 </ol>
-<p>The <strong>Private</strong> badge now reads <strong>Unpublished</strong>, and the notice reads <strong>Anyone can read this description, but the records stay hidden until the dataset is published.</strong></p>
+<p>You’re back on the dataset’s page. The <strong>Private</strong> badge now reads <strong>Unpublished</strong>, and the notice reads <strong>Anyone can read this description, but the records stay hidden until the dataset is published.</strong></p>
 </section>
 <section id="check-as-a-visitor">
 <h2>Check as a visitor<a class="headerlink" aria-label="Link to this heading: Check as a visitor" href="#check-as-a-visitor" title="Link to this heading">¶</a></h2>

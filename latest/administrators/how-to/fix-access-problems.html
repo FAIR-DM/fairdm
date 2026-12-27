@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/how-to/fix-access-problems.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="When someone can’t see a record they should, or can change one they shouldn’t, one fact behind your portal’s access rules is not what you expect. Find what they report below, read the cause in one ..." />
-<meta name="description" content="When someone can’t see a record they should, or can change one they shouldn’t, one fact behind your portal’s access rules is not what you expect. Find what they report below, read the cause in one ..." />
+<meta property="og:description" content="When someone can’t see a record they should, or can change one they shouldn’t, one fact behind your portal’s access rules is not what you expect. Find what they report below, read the cause and app..." />
+<meta name="description" content="When someone can’t see a record they should, or can change one they shouldn’t, one fact behind your portal’s access rules is not what you expect. Find what they report below, read the cause and app..." />
 
     <title>Fix access problems &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -249,25 +249,24 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="fix-access-problems">
 <h1>Fix access problems<a class="headerlink" aria-label="Link to this heading: Fix access problems" href="#fix-access-problems" title="Link to this heading">¶</a></h1>
-<p>When someone can’t see a record they should, or can change one they shouldn’t, one fact behind your portal’s access rules is not what you expect. Find what they report below, read the cause in one sentence, and apply the fix.</p>
-<p>You’ll find the rules explained for every reader in the user guide’s <a class="reference internal" href="../../users/guides/access.html"><span class="std std-doc">Access</span></a> guide, and what the roles add to them in <a class="reference internal" href="../guides/access-to-records.html"><span class="std std-doc">Access to records</span></a>. Start by asking the person whether they were signed in, which address they used and what the page said.</p>
-<p>To check what a person sees without asking them, you can sign in as them, as a superuser, with <strong>Impersonate</strong> on the <strong>Users</strong> list, as <a class="reference internal" href="../guides/the-administration-interface.html#seeing-what-a-person-sees"><span class="std std-ref">The administration interface</span></a> describes. Reading levels needs a record’s <strong>Contributors</strong> tab, which a Data Curator can open on any record, and reading a person’s roles needs their page under <strong>Users</strong>, which a Portal Administrator or a Community Manager can open.</p>
+<p>When someone can’t see a record they should, or can change one they shouldn’t, one fact behind your portal’s access rules is not what you expect. Find what they report below, read the cause and apply the fix.</p>
+<p>Start by asking the person whether they were signed in, which address they used and what the page said. As a superuser you can sign in as them with <strong>Impersonate</strong> on the <strong>Users</strong> list, as <a class="reference internal" href="../guides/the-administration-interface.html#seeing-what-a-person-sees"><span class="std std-ref">The administration interface</span></a> describes. You read levels on a record’s <strong>Contributors</strong> tab, which a Data Curator opens on any record, and a person’s roles on their page under <strong>Users</strong>, which a Portal Administrator or a Community Manager can open. What the roles add to the access rules is in <a class="reference internal" href="../guides/access-to-records.html"><span class="std std-doc">Access to records</span></a>.</p>
 <section id="dataset-says-page-not-found">
 <h2>Dataset says “Page not found”<a class="headerlink" aria-label="Link to this heading: Dataset says “Page not found”" href="#dataset-says-page-not-found" title="Link to this heading">¶</a></h2>
-<p>The person sees “Oops! Page not found.” when the dataset is private and the person holds no level on it, exactly as it would for a dataset that does not exist, so that a private dataset’s existence is not given away.</p>
+<p>The person sees “Oops! Page not found.” when the dataset is private and they hold no level on it. That is the page a dataset that does not exist gives, so a private dataset’s existence is not given away.</p>
 <ol class="arabic simple">
-<li><p>In the administration interface, open <strong>Dataset</strong>, then <strong>Datasets</strong>, search for the dataset and open it. Check the address the person used: the portal ID in it is the dataset’s <strong>UUID</strong>, and a wrong or old address leads to a page that really does not exist.</p></li>
+<li><p>Open <strong>Dataset</strong>, then <strong>Datasets</strong>, and open the dataset. Check the address the person used: the portal ID in it is the dataset’s <strong>UUID</strong>, and a wrong or old address leads to a page that really does not exist.</p></li>
 <li><p>Read <strong>Visibility</strong>. When the dataset is public, check its project, because a private project hides every dataset in it from anyone without a level on the project.</p></li>
-<li><p>When the dataset is private, open it in the portal and choose <strong>Contributors</strong>. Look for the person under <strong>People</strong>, and in the card headed “Access from the” project, which lists people whose level comes from the project.</p></li>
-<li><p>When you find the person in neither place, they hold no level. Ask the dataset’s managers to add them, or add them yourself as a Data Curator, or make the dataset public.</p></li>
-<li><p>When they are listed with <strong>No access</strong>, they are credited without a level. Choose <strong>Edit</strong> beside them, choose a level and save.</p></li>
-<li><p>When they are listed with a level, find them under <strong>Community</strong>, then <strong>Users</strong>, and read <strong>Account state</strong>. An <strong>Inactive</strong> account holds nothing until it is reactivated, and a profile nobody has claimed is not the account the person signs in with. Merge the two, as <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes.</p></li>
+<li><p>When the dataset is private, open it in the portal and choose <strong>Contributors</strong>. Look for the person under <strong>People</strong>, and under <strong>Access from other records</strong>, which lists people whose level comes from the project.</p></li>
+<li><p>When you find the person in neither place, they hold no level. Ask the dataset’s managers to add them, add them yourself as a Data Curator, or make the dataset public.</p></li>
+<li><p>When they are listed under <strong>People</strong>, choose <strong>Edit</strong> beside them and read the level selected under <strong>Select their access</strong>. Choose the level they should hold and save.</p></li>
+<li><p>When they hold a level, find them under <strong>Community</strong>, then <strong>Users</strong>, and read <strong>Account state</strong>. An <strong>Inactive</strong> account holds nothing until you reactivate it, and a profile nobody has claimed is not the account the person signs in with. Merge the two, as <a class="reference internal" href="../guides/duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes.</p></li>
 </ol>
 </section>
 <section id="samples-and-measurements-missing">
 <h2>Samples and measurements missing<a class="headerlink" aria-label="Link to this heading: Samples and measurements missing" href="#samples-and-measurements-missing" title="Link to this heading">¶</a></h2>
-<p>The dataset’s page opens but its samples and measurements do not show, because the page and the data are released by two separate flags and <strong>Published</strong> is not ticked.</p>
-<p>Open the dataset in the administration interface, check its project is public, and tick <strong>Published</strong> under <strong>Basic Information</strong> when the data is ready to be seen. <a class="reference internal" href="../guides/projects-and-datasets.html#releasing-a-datasets-data"><span class="std std-ref">Projects and datasets</span></a> explains the flag. People who hold a level see the data either way, so a member of the team cannot see this problem from their own account.</p>
+<p>The dataset’s page opens but its samples and measurements do not show, because two separate flags release the page and the data, and <strong>Published</strong> is not ticked.</p>
+<p>Open the dataset in the administration interface, check its project is public, and tick <strong>Published</strong> under <strong>Basic Information</strong> when the data is ready to be seen. People who hold a level see the data either way, so a member of the team can’t see this problem from their own account. The steps are in <a class="reference internal" href="../guides/projects-and-datasets.html#releasing-a-datasets-data"><span class="std std-ref">Releasing a dataset’s data</span></a>.</p>
 </section>
 <section id="dataset-missing-from-lists">
 <h2>Dataset missing from lists<a class="headerlink" aria-label="Link to this heading: Dataset missing from lists" href="#dataset-missing-from-lists" title="Link to this heading">¶</a></h2>
@@ -283,17 +282,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Someone can edit too much<a class="headerlink" aria-label="Link to this heading: Someone can edit too much" href="#someone-can-edit-too-much" title="Link to this heading">¶</a></h2>
 <p>A person changes or deletes a record they were not meant to, and one of four things gave them the right. Check them in this order:</p>
 <ol class="arabic simple">
-<li><p><strong>A level on the record or above it.</strong> On the record’s <strong>Contributors</strong> tab, look for the person under <strong>People</strong> and in the “Access from the” card. A level on a project reaches every dataset in it and everything in those datasets. Lower the level or remove the person on the record that gives it. Deleting needs <strong>Can manage</strong>, so lower a person to <strong>Can edit</strong> to let them change records but not delete them.</p></li>
-<li><p><strong>The Data Curator role.</strong> On their page under <strong>Users</strong>, read <strong>Groups</strong>. A Data Curator can change and delete every record without being listed, which is what the role is for. Take the role away there if they should not hold it.</p></li>
+<li><p><strong>A level on the record or above it.</strong> On the record’s <strong>Contributors</strong> tab, look for the person under <strong>People</strong> and under <strong>Access from other records</strong>. A level on a project reaches every dataset in it and everything in those datasets. Lower the level or remove the person on the record that gives it. Deleting needs <strong>Can manage</strong>, so lower a person to <strong>Can edit</strong> to let them change records but not delete them.</p></li>
+<li><p><strong>The Data Curator role.</strong> On their page under <strong>Users</strong>, read <strong>Groups</strong>. A Data Curator changes and deletes every record without being listed, which is what the role is for. Take the role away there if they should not hold it.</p></li>
 <li><p><strong>The superuser flag.</strong> On the same page, a superuser holds every permission. A superuser is never credited, so the <strong>Contributors</strong> tab never shows one.</p></li>
 <li><p><strong>A group of the portal’s own.</strong> In the administration interface only, a group that holds the right to change a kind of record lets its members change every record of that kind. As a superuser, open the group under <strong>Groups</strong>, read its permissions and remove the one that should not be there.</p></li>
 </ol>
-<p>You can’t lower or remove the last person who can manage a record: the portal refuses. Give someone else <strong>Can manage</strong> first.</p>
+<p>You can’t lower or remove the last person who can manage a record. Give someone else <strong>Can manage</strong> first.</p>
 </section>
 <section id="a-level-nobody-remembers-giving">
 <h2>A level nobody remembers giving<a class="headerlink" aria-label="Link to this heading: A level nobody remembers giving" href="#a-level-nobody-remembers-giving" title="Link to this heading">¶</a></h2>
 <p>A person holds a level on a sample or measurement that nobody set on its <strong>Contributors</strong> tab, because the contributors table on its form in the administration interface also sets levels.</p>
-<p>Open the sample or measurement in the administration interface and read the <strong>Level</strong> of each row in its contributors table. Change or remove the row there, or on the <strong>Contributors</strong> tab, which shows the same credits.</p>
+<p>Open the sample or measurement in the administration interface and read the <strong>Level</strong> of each row in its contributors table. Change or remove the row there, or choose <strong>Edit</strong> beside the person on the <strong>Contributors</strong> tab, which sets the same level.</p>
 </section>
 </section>
 

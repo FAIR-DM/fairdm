@@ -263,17 +263,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="the-file">
 <h2>The file<a class="headerlink" aria-label="Link to this heading: The file" href="#the-file" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Formats</strong>: CSV (<code class="docutils literal notranslate"><span class="pre">.csv</span></code>), tab-separated text (<code class="docutils literal notranslate"><span class="pre">.tsv</span></code>), Excel (<code class="docutils literal notranslate"><span class="pre">.xlsx</span></code>) and OpenDocument (<code class="docutils literal notranslate"><span class="pre">.ods</span></code>). The file’s extension decides how it’s read.</p></li>
-<li><p><strong>Size</strong>: Up to 20 MB and 50,000 rows. Split a larger file into several.</p></li>
-<li><p><strong>Layout</strong>: Headings in the first row, then one record on each row. An Excel or OpenDocument file is read from its first sheet only.</p></li>
-<li><p><strong>Text</strong>: A CSV or TSV file is read as UTF-8, with or without a byte order mark, then as Windows-1252.</p></li>
-<li><p><strong>Headings</strong>: Columns may come in any order, and you may leave out any column a new record doesn’t need. Two columns can’t share a heading. A heading matches a column whatever its case, spaces, hyphens or underscores, so “Local ID”, “local_id” and “LOCAL-ID” are the same.</p></li>
+<li><p>Formats: CSV (<code class="docutils literal notranslate"><span class="pre">.csv</span></code>), tab-separated text (<code class="docutils literal notranslate"><span class="pre">.tsv</span></code>), Excel (<code class="docutils literal notranslate"><span class="pre">.xlsx</span></code>) and OpenDocument (<code class="docutils literal notranslate"><span class="pre">.ods</span></code>). The file’s extension decides how it’s read.</p></li>
+<li><p>Size: Up to 20 MB and 50,000 rows. Split a larger file into several.</p></li>
+<li><p>Layout: Headings in the first row, then one record on each row. An Excel or OpenDocument file is read from its first sheet only.</p></li>
+<li><p>Text: A CSV or TSV file is read as UTF-8, with or without a byte order mark, then as Windows-1252.</p></li>
+<li><p>Headings: Columns may come in any order, and you may leave out any column a new record doesn’t need. Two columns can’t share a heading. A heading matches a column whatever its case, spaces, hyphens or underscores, so “Local ID”, “local_id” and “LOCAL-ID” are the same.</p></li>
 </ul>
 <p>For example, <code class="docutils literal notranslate"><span class="pre">lake-aurelia-cores.csv</span></code> saved from a spreadsheet, with five headings and four rows, is well within the limits.</p>
 </section>
 <section id="how-cells-are-written">
 <h2>How cells are written<a class="headerlink" aria-label="Link to this heading: How cells are written" href="#how-cells-are-written" title="Link to this heading">¶</a></h2>
-<p>Each column’s kind decides how you write its cells. The panel on the import page gives each column’s kind in these words.</p>
+<p>You write each cell as its column’s kind requires. The import page’s panel gives each column’s kind in these words.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Kind</p></th>
@@ -328,29 +328,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="portal-id">
 <h3>Portal ID<a class="headerlink" aria-label="Link to this heading: Portal ID" href="#portal-id" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Kind</strong>: The identifier the portal gave a record.</p></li>
-<li><p><strong>Required</strong>: No. Leave it empty for a new record.</p></li>
-<li><p><strong>What it does</strong>: A row with a portal ID updates the record it names, which must be in this dataset and of this type. Keep the column when you edit a file you exported.</p></li>
-<li><p><strong>Also recognised as</strong>: “uuid”, “id”, “record id”.</p></li>
+<li><p>Kind: The identifier the portal gave a record.</p></li>
+<li><p>Required: No. Leave it empty for a new record.</p></li>
+<li><p>What it does: A row with a portal ID updates the record it names, which must be in this dataset and of this type. Keep the column when you edit a file you exported.</p></li>
+<li><p>Also recognised as: “uuid”, “id”, “record id”.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">s8T2as4Lg6UQKuW25tbFmfE</span></code></p>
 </section>
 <section id="local-id">
 <h3>Local ID<a class="headerlink" aria-label="Link to this heading: Local ID" href="#local-id" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Kind</strong>: Text, up to 255 characters.</p></li>
-<li><p><strong>Required</strong>: No.</p></li>
-<li><p><strong>What it does</strong>: Your own identifier for the record within the dataset, such as a field number. A row with no portal ID updates the record in this dataset that has this Local ID. Give every row one if you’ll import the same file more than once, or the second import adds every row again.</p></li>
-<li><p><strong>Also recognised as</strong>: “field id”, “lab id”.</p></li>
+<li><p>Kind: Text, up to 255 characters.</p></li>
+<li><p>Required: No.</p></li>
+<li><p>What it does: Your own identifier for the record within the dataset, such as a field number. A row with no portal ID updates the record in this dataset that has this Local ID. Give every row one if you’ll import the same file more than once, or the second import adds every row again.</p></li>
+<li><p>Also recognised as: “field id”, “lab id”.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">C-14-30</span></code></p>
 </section>
 <section id="name">
 <h3>Name<a class="headerlink" aria-label="Link to this heading: Name" href="#name" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Kind</strong>: Text, up to 300 characters.</p></li>
-<li><p><strong>Required</strong>: Yes, for a new record.</p></li>
-<li><p><strong>What it does</strong>: The name the record is listed and linked under. A name never finds an existing record, because two records may share one.</p></li>
+<li><p>Kind: Text, up to 300 characters.</p></li>
+<li><p>Required: Yes, for a new record.</p></li>
+<li><p>What it does: The name the record is listed and linked under. A name never finds an existing record, because two records may share one.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">Core</span> <span class="pre">14</span> <span class="pre">at</span> <span class="pre">30</span> <span class="pre">cm</span></code></p>
 </section>
@@ -361,19 +361,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="sample">
 <h3>Sample<a class="headerlink" aria-label="Link to this heading: Sample" href="#sample" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Kind</strong>: A sample.</p></li>
-<li><p><strong>Required</strong>: Yes, for a new record.</p></li>
-<li><p><strong>What it does</strong>: Names the sample the measurement was made on, by its portal ID, or by its Local ID when the sample is in this dataset. A sample in another dataset is named by its portal ID.</p></li>
-<li><p><strong>Also recognised as</strong>: “sample id”, “sample portal id”.</p></li>
+<li><p>Kind: A sample.</p></li>
+<li><p>Required: Yes, for a new record.</p></li>
+<li><p>What it does: Names the sample the measurement was made on, by its portal ID, or by its Local ID when the sample is in this dataset. A sample in another dataset is named by its portal ID.</p></li>
+<li><p>Also recognised as: “sample id”, “sample portal id”.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">C-14-30</span></code></p>
 </section>
 <section id="sample-name">
 <h3>Sample name<a class="headerlink" aria-label="Link to this heading: Sample name" href="#sample-name" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Kind</strong>: Text.</p></li>
-<li><p><strong>Required</strong>: No.</p></li>
-<li><p><strong>What it does</strong>: Nothing on import. An export writes the sample’s name here to help you read the file, and an import ignores it.</p></li>
+<li><p>Kind: Text.</p></li>
+<li><p>Required: No.</p></li>
+<li><p>What it does: Nothing on import. An export writes the sample’s name here to help you read the file, and an import ignores it.</p></li>
 </ul>
 <p>Example: <code class="docutils literal notranslate"><span class="pre">Core</span> <span class="pre">14</span> <span class="pre">at</span> <span class="pre">30</span> <span class="pre">cm</span></code></p>
 </section>

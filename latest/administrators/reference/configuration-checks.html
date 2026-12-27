@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/reference/configuration-checks.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="These are the checks FairDM runs on your portal’s configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints. You run th..." />
-<meta name="description" content="These are the checks FairDM runs on your portal’s configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints. You run th..." />
+<meta property="og:description" content="Each id FairDM prints when it checks your portal’s configuration has one entry here, with what it reports, how it is fixed and the message you see. You find the entry for an id you see in the repor..." />
+<meta name="description" content="Each id FairDM prints when it checks your portal’s configuration has one entry here, with what it reports, how it is fixed and the message you see. You find the entry for an id you see in the repor..." />
 
     <title>Configuration checks &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -238,7 +238,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#tags">Tags</a></li>
-<li><a class="daisy-toc-link reference internal" href="#summary">Summary</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-each-one-runs">When each one runs</a></li>
 <li><a class="daisy-toc-link reference internal" href="#security">Security</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e001"><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e003"><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code></a></li>
@@ -285,11 +285,11 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="configuration-checks">
 <h1>Configuration checks<a class="headerlink" aria-label="Link to this heading: Configuration checks" href="#configuration-checks" title="Link to this heading">¶</a></h1>
-<p>These are the checks FairDM runs on your portal’s configuration. For each one you find its id, severity, tags and when it runs, what it reports, how you fix it and the message it prints.</p>
-<p>You run the checks with <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code>, and your portal runs the production-critical ones each time it starts in production. How you run them, what the start-up guard does and how you silence one are in <a class="reference internal" href="../guides/configuration-checks.html"><span class="std std-doc">Configuration checks</span></a>. Checks from Django and the other packages your portal installs are not listed here.</p>
+<p>Each id FairDM prints when it checks your portal’s configuration has one entry here, with what it reports, how it is fixed and the message you see.</p>
+<p>You find the entry for an id you see in the report, or in the message that stops your portal at start-up. Whoever deploys your portal changes the settings the fixes name, and each links its entry in the portal developers’ settings reference. Checks from Django and the other packages your portal installs are not listed here.</p>
 <section id="tags">
 <h2>Tags<a class="headerlink" aria-label="Link to this heading: Tags" href="#tags" title="Link to this heading">¶</a></h2>
-<p>When you pass a tag to <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--tag</span></code>, only the checks that carry it run.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span> <span class="pre">--tag</span></code>, only the checks that carry the tag run.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Tag</p></th>
@@ -325,20 +325,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Where each registered plugin attached</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deploy</span></code></p></td>
-<td><p>A FairDM check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
+<td><p>A check that runs only with <code class="docutils literal notranslate"><span class="pre">--deploy</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">production_critical</span></code></p></td>
-<td><p>A check that reads only the configuration. The start-up guard also runs it, in every process, and a failing one stops a production portal</p></td>
+<td><p>A check that reads only the configuration. It stops a production portal at start-up in every process</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">web_start</span></code></p></td>
-<td><p>A check that reads the database or runs <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. It runs once, when the container image starts the <code class="docutils literal notranslate"><span class="pre">web</span></code> service, with <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code>, which ignores <code class="docutils literal notranslate"><span class="pre">SILENCED_SYSTEM_CHECKS</span></code>. A failing one stops that start. A portal that does not use the image runs <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code> before it starts serving</p></td>
+<td><p>A check that reads the database or runs <code class="docutils literal notranslate"><span class="pre">gpg</span></code>. It runs once, when the container image starts the <code class="docutils literal notranslate"><span class="pre">web</span></code> service, with <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">fairdm_start_checks</span></code>, which ignores the silenced list. A portal that does not use the image runs that command before it starts serving</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="summary">
-<h2>Summary<a class="headerlink" aria-label="Link to this heading: Summary" href="#summary" title="Link to this heading">¶</a></h2>
+<section id="when-each-one-runs">
+<h2>When each one runs<a class="headerlink" aria-label="Link to this heading: When each one runs" href="#when-each-one-runs" title="Link to this heading">¶</a></h2>
+<p>A check that runs always runs on a plain <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code>, and before <code class="docutils literal notranslate"><span class="pre">migrate</span></code> and <code class="docutils literal notranslate"><span class="pre">runserver</span></code>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Id</p></th>
@@ -470,18 +471,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code></p></td>
 <td><p>Information</p></td>
-<td><p>With <code class="docutils literal notranslate"><span class="pre">--tag</span> <span class="pre">plugin_report</span></code></p></td>
+<td><p>Always</p></td>
 <td><p>No</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code></p></td>
 <td><p>Information</p></td>
-<td><p>With <code class="docutils literal notranslate"><span class="pre">--tag</span> <span class="pre">plugin_report</span></code></p></td>
+<td><p>Always</p></td>
 <td><p>No</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A check that runs always runs on plain <code class="docutils literal notranslate"><span class="pre">manage.py</span> <span class="pre">check</span></code>, and before <code class="docutils literal notranslate"><span class="pre">migrate</span></code> and <code class="docutils literal notranslate"><span class="pre">runserver</span></code>.</p>
 </section>
 <section id="security">
 <h2>Security<a class="headerlink" aria-label="Link to this heading: Security" href="#security" title="Link to this heading">¶</a></h2>
@@ -489,266 +489,216 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="fairdm-e001">
 <span id="fairdme001"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E001" href="#fairdm-e001" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
 <li><p><strong>Reports</strong>: The secret key is empty, starts with <code class="docutils literal notranslate"><span class="pre">django-insecure-</span></code>, the prefix of a published development key, or is shorter than 50 characters.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code> to a private, random value of 50 characters or more. <code class="docutils literal notranslate"><span class="pre">django.core.management.utils.get_random_secret_key()</span></code> makes one.</p></li>
-<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span> <span class="pre">carries</span> <span class="pre">an</span> <span class="pre">insecure,</span> <span class="pre">published</span> <span class="pre">value.</span></code></p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#django-secret-key"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code></span></a> to a private, random value of 50 characters or more.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span> <span class="pre">carries</span> <span class="pre">an</span> <span class="pre">insecure,</span> <span class="pre">published</span> <span class="pre">value.</span></code> The other two messages are <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">or</span> <span class="pre">is</span> <span class="pre">empty.</span></code> and <code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">32</span> <span class="pre">characters</span> <span class="pre">long.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e003">
 <span id="fairdme003"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E003" href="#fairdm-e003" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code> is empty. FairDM builds it from <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code> and <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code>, so both are unset.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code>, or set <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code> to a comma-separated list of host names.</p></li>
+<li><p><strong>Reports</strong>: The list of host names your portal answers to is empty, because neither the site domain nor the extra hosts are set.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#django-site-domain"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_SITE_DOMAIN</span></code></span></a> or <a class="reference internal" href="../../portal-developers/reference/settings.html#django-allowed-hosts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code></span></a>.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span> <span class="pre">is</span> <span class="pre">empty.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e004">
 <span id="fairdme004"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E004</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E004" href="#fairdm-e004" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code> contains <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Name each host, and remove <code class="docutils literal notranslate"><span class="pre">*</span></code> from <code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code> and from the settings module.</p></li>
+<li><p><strong>Reports</strong>: The list of host names contains <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal names each host and removes <code class="docutils literal notranslate"><span class="pre">*</span></code> from <a class="reference internal" href="../../portal-developers/reference/settings.html#django-allowed-hosts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_ALLOWED_HOSTS</span></code></span></a> and from the portal’s settings module.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span> <span class="pre">contains</span> <span class="pre">wildcard</span> <span class="pre">'*'</span> <span class="pre">-</span> <span class="pre">this</span> <span class="pre">is</span> <span class="pre">insecure</span> <span class="pre">for</span> <span class="pre">production.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e005">
 <span id="fairdme005"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E005</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E005" href="#fairdm-e005" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Remove <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG</span></code>, or set it to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and remove any <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">True</span></code> from the settings module.</p></li>
+<li><p><strong>Reports</strong>: Debug mode is on.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal removes <a class="reference internal" href="../../portal-developers/reference/settings.html#django-debug"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG</span></code></span></a> or sets it to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and removes any <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">True</span></code> from the portal’s settings module.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">is</span> <span class="pre">True</span> <span class="pre">-</span> <span class="pre">this</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">False</span> <span class="pre">in</span> <span class="pre">production.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e006">
 <span id="fairdme006"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E006</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E006" href="#fairdm-e006" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">SESSION_COOKIE_NAME</span></code> or <code class="docutils literal notranslate"><span class="pre">LANGUAGE_COOKIE_NAME</span></code> starts with <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> while its matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> setting is <code class="docutils literal notranslate"><span class="pre">False</span></code>. A browser throws such a cookie away, so every form post, signing in included, fails with “CSRF verification failed. Request aborted.” It reports one error for each cookie.</p></li>
-<li><p><strong>Fix</strong>: Set the matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code>, or drop the prefix from the cookie’s name where the portal is served over plain HTTP.</p></li>
+<li><p><strong>Reports</strong>: The name of the CSRF, session or language cookie starts with <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> while its matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> setting is <code class="docutils literal notranslate"><span class="pre">False</span></code>. A browser throws such a cookie away, so every form post, signing in included, fails with “CSRF verification failed. Request aborted.” You get one error for each cookie.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets the matching <code class="docutils literal notranslate"><span class="pre">*_COOKIE_SECURE</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code>, as <a class="reference internal" href="../../portal-developers/reference/settings.html#csrf-cookie-secure"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_SECURE</span></code></span></a> does for the CSRF cookie, or drops the prefix from the cookie’s name where the portal is served over plain HTTP.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_NAME</span> <span class="pre">is</span> <span class="pre">'__Host-csrftoken'</span> <span class="pre">while</span> <span class="pre">CSRF_COOKIE_SECURE</span> <span class="pre">is</span> <span class="pre">False.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e601">
 <span id="fairdme601"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E601</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E601" href="#fairdm-e601" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;NUM_PROXIES&quot;]</span></code> is not a whole number of zero or more. The API and the search boxes would then take a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes, so a caller could avoid every limit. <code class="docutils literal notranslate"><span class="pre">None</span></code>, Django REST framework’s own default, is refused too.</p></li>
-<li><p><strong>Fix</strong>: Set the <code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code> environment variable to the number of proxies between a visitor and the portal, or <code class="docutils literal notranslate"><span class="pre">0</span></code>, as <a class="reference internal" href="../../portal-developers/how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">Count API callers behind a proxy</span></a> describes.</p></li>
+<li><p><strong>Reports</strong>: The number of proxies in front of your portal is not set. The API and the search boxes would then take a caller’s address from the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, which the caller writes, so a caller could avoid every limit.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#num-proxies"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">NUM_PROXIES</span></code></span></a> to the number of proxies between a visitor and the portal, or to <code class="docutils literal notranslate"><span class="pre">0</span></code>, as <a class="reference internal" href="../../portal-developers/how-to/count-api-callers-behind-a-proxy.html"><span class="std std-doc">Count API callers behind a proxy</span></a> describes.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK['NUM_PROXIES']</span> <span class="pre">is</span> <span class="pre">None</span> <span class="pre">-</span> <span class="pre">the</span> <span class="pre">request</span> <span class="pre">limits</span> <span class="pre">would</span> <span class="pre">count</span> <span class="pre">callers</span> <span class="pre">by</span> <span class="pre">a</span> <span class="pre">header</span> <span class="pre">the</span> <span class="pre">caller</span> <span class="pre">controls.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e700">
 <span id="fairdme700"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E700</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E700" href="#fairdm-e700" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is empty. A production portal writes only encrypted backups.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> to an armoured OpenPGP public key, as <a class="reference internal" href="../../portal-developers/how-to/back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">Back up a portal</span></a> describes.</p></li>
+<li><p><strong>Reports</strong>: No backup key is set. A production portal writes only encrypted backups.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#backup-public-key"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code></span></a> to an armoured OpenPGP public key, as <a class="reference internal" href="../../portal-developers/how-to/back-up-a-portal.html#encrypt-the-backups"><span class="std std-ref">Back up a portal</span></a> describes.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">-</span> <span class="pre">production</span> <span class="pre">backups</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">encrypted.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e701">
 <span id="fairdme701"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E701</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E701" href="#fairdm-e701" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">web_start</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code> is not an armoured public key that can encrypt, it holds a private key, or <code class="docutils literal notranslate"><span class="pre">gpg</span></code> is missing from the image.</p></li>
-<li><p><strong>Fix</strong>: Set the text <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code> prints for the public key, remove any private key, and install <code class="docutils literal notranslate"><span class="pre">gnupg</span></code> in a custom image.</p></li>
+<li><p><strong>Reports</strong>: The backup key is not an armoured public key that can encrypt, it holds a private key, or <code class="docutils literal notranslate"><span class="pre">gpg</span></code> is missing from the image your portal runs from.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#backup-public-key"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span></code></span></a> to the text <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--armor</span> <span class="pre">--export</span></code> prints for the public key, removes any private key, and installs <code class="docutils literal notranslate"><span class="pre">gnupg</span></code> in a custom image.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">BACKUP_PUBLIC_KEY</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">an</span> <span class="pre">armoured</span> <span class="pre">public</span> <span class="pre">key</span> <span class="pre">that</span> <span class="pre">can</span> <span class="pre">encrypt.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-w700">
 <span id="fairdmw700"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.W700</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.W700" href="#fairdm-w700" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Warning.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>.</p></li>
-<li><p><strong>Reports</strong>: A production portal writes its backups to <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> on the server’s own disk, where they are lost with the server. FairDM’s production settings put backups in the S3 bucket, so the portal’s own settings changed it.</p></li>
-<li><p><strong>Fix</strong>: Remove the portal’s own <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code>, or point it at storage off the server. To keep local backups on purpose, silence the check.</p></li>
+<li><p><strong>Reports</strong>: A production portal writes its backups to the server’s own disk, where they are lost with the server. FairDM’s production settings put backups in the S3 bucket, so the portal’s own settings changed that. The warning stands down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal removes the portal’s own <code class="docutils literal notranslate"><span class="pre">STORAGES[&quot;dbbackup&quot;]</span></code> or points it at storage off the server, as <a class="reference internal" href="../../portal-developers/reference/settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a> describes. To keep local backups on purpose, silence the check.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Backups</span> <span class="pre">are</span> <span class="pre">written</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">local</span> <span class="pre">disk,</span> <span class="pre">so</span> <span class="pre">they</span> <span class="pre">are</span> <span class="pre">lost</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">server.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e800">
 <span id="fairdme800"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E800</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E800" href="#fairdm-e800" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;mandatory&quot;</span></code>. A sign-up with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. The development settings set <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Remove the assignment from the settings module.</p></li>
+<li><p><strong>Reports</strong>: Email verification at sign-up is not mandatory. Someone who signs up with the address of an unclaimed profile takes that profile over, and only a confirmed address proves it is theirs. The development settings turn verification off.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal removes the <a class="reference internal" href="../../portal-developers/reference/settings.html#account-email-verification"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span></code></span></a> assignment from the portal’s settings module.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">ACCOUNT_EMAIL_VERIFICATION</span> <span class="pre">is</span> <span class="pre">'none'</span> <span class="pre">-</span> <span class="pre">production</span> <span class="pre">requires</span> <span class="pre">'mandatory'.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e802">
 <span id="fairdme802"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E802</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E802" href="#fairdm-e802" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: An installed control-room package whose settings dictionary (<code class="docutils literal notranslate"><span class="pre">DJ_CONTROL_ROOM_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CONTROL_ROOM_BASE_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_REDIS_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CACHE_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CELERY_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_URLS_PANEL_SETTINGS</span></code> or <code class="docutils literal notranslate"><span class="pre">DJ_SIGNALS_PANEL_SETTINGS</span></code>) neither sets <code class="docutils literal notranslate"><span class="pre">REQUIRE_SUPERUSER</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> nor names groups in <code class="docutils literal notranslate"><span class="pre">ALLOWED_GROUPS</span></code>. The package’s own default lets every staff account in, and a dictionary a portal assigns after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> replaces FairDM’s.</p></li>
-<li><p><strong>Fix</strong>: Add <code class="docutils literal notranslate"><span class="pre">&quot;REQUIRE_SUPERUSER&quot;:</span> <span class="pre">True</span></code> to the dictionary it names, or name the groups that may open the panel in <code class="docutils literal notranslate"><span class="pre">ALLOWED_GROUPS</span></code>, as <a class="reference internal" href="../../framework/how-to/change-who-can-open-the-control-room.html"><span class="std std-doc">How to change who can open the control room</span></a> describes.</p></li>
+<li><p><strong>Reports</strong>: A control-room panel is open to every staff account. The package behind the panel does that unless its settings dictionary requires a superuser or names the groups that may open it, and a dictionary a portal assigns after <code class="docutils literal notranslate"><span class="pre">fairdm.setup()</span></code> replaces FairDM’s. The dictionaries are <code class="docutils literal notranslate"><span class="pre">DJ_CONTROL_ROOM_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CONTROL_ROOM_BASE_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_REDIS_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CACHE_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_CELERY_PANEL_SETTINGS</span></code>, <code class="docutils literal notranslate"><span class="pre">DJ_URLS_PANEL_SETTINGS</span></code> and <code class="docutils literal notranslate"><span class="pre">DJ_SIGNALS_PANEL_SETTINGS</span></code>.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal adds <code class="docutils literal notranslate"><span class="pre">&quot;REQUIRE_SUPERUSER&quot;:</span> <span class="pre">True</span></code> to the dictionary the message names, or names the groups that may open the panel in <code class="docutils literal notranslate"><span class="pre">ALLOWED_GROUPS</span></code>, as <a class="reference internal" href="../../framework/how-to/change-who-can-open-the-control-room.html"><span class="std std-doc">How to change who can open the control room</span></a> describes.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DJ_CACHE_PANEL_SETTINGS</span> <span class="pre">neither</span> <span class="pre">requires</span> <span class="pre">a</span> <span class="pre">superuser</span> <span class="pre">nor</span> <span class="pre">names</span> <span class="pre">the</span> <span class="pre">groups</span> <span class="pre">that</span> <span class="pre">may</span> <span class="pre">open</span> <span class="pre">the</span> <span class="pre">dj_cache_panel</span> <span class="pre">panel,</span> <span class="pre">so</span> <span class="pre">every</span> <span class="pre">staff</span> <span class="pre">account</span> <span class="pre">can</span> <span class="pre">open</span> <span class="pre">it.</span></code></p></li>
 </ul>
 </section>
 </section>
 <section id="database-cache-and-files">
 <h2>Database, cache and files<a class="headerlink" aria-label="Link to this heading: Database, cache and files" href="#database-cache-and-files" title="Link to this heading">¶</a></h2>
-<p>These checks confirm the portal has the database, cache and storage a live portal needs.</p>
+<p>These checks confirm your portal has the database, cache and storage a live portal needs.</p>
 <section id="fairdm-e100">
 <span id="fairdme100"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E100</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E100" href="#fairdm-e100" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES[&quot;default&quot;]</span></code> is missing or empty, which happens only when the portal’s settings remove it.</p></li>
-<li><p><strong>Fix</strong>: Leave <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> to FairDM and set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The database setting is missing or empty, which happens only when the portal’s settings remove it.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal leaves the database setting to FairDM and sets <a class="reference internal" href="../../portal-developers/reference/settings.html#database-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code></span></a>.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES['default']</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">configured.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e101">
 <span id="fairdme101"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E101</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E101" href="#fairdm-e101" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The database engine is not PostgreSQL with PostGIS.</p></li>
-<li><p><strong>Fix</strong>: Leave <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> to FairDM and set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>, which FairDM opens with PostGIS whatever its scheme. A portal that sets <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> itself uses <code class="docutils literal notranslate"><span class="pre">django.contrib.gis.db.backends.postgis</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The database is not PostgreSQL with PostGIS.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal leaves the database setting to FairDM and sets <a class="reference internal" href="../../portal-developers/reference/settings.html#database-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code></span></a>, which FairDM opens with PostGIS whatever its scheme. A portal that sets <a class="reference internal" href="../../portal-developers/reference/settings.html#databases"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DATABASES</span></code></span></a> itself uses the PostGIS engine.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">needs</span> <span class="pre">PostgreSQL</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">PostGIS</span> <span class="pre">extension.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e102">
 <span id="fairdme102"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E102</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E102" href="#fairdm-e102" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The database has no name, which is what a malformed <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> leaves.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> to a complete connection string, or set <code class="docutils literal notranslate"><span class="pre">POSTGRES_DB</span></code> with <code class="docutils literal notranslate"><span class="pre">POSTGRES_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">POSTGRES_PASSWORD</span></code>, <code class="docutils literal notranslate"><span class="pre">POSTGRES_HOST</span></code> and <code class="docutils literal notranslate"><span class="pre">POSTGRES_PORT</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The database has no name, which is what a malformed connection string leaves.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal gives <a class="reference internal" href="../../portal-developers/reference/settings.html#database-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code></span></a> a complete connection string.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">DATABASES['default']</span> <span class="pre">is</span> <span class="pre">configured</span> <span class="pre">but</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">NAME</span> <span class="pre">—</span> <span class="pre">DATABASE_URL</span> <span class="pre">is</span> <span class="pre">likely</span> <span class="pre">malformed.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e200">
 <span id="fairdme200"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E200</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E200" href="#fairdm-e200" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">caches</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The default cache is not shared by every process, or it is the placeholder FairDM uses while <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> is unset. Redis and the two memcached backends pass.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The default cache is not shared by every process of your portal, or it is the placeholder FairDM uses while Redis is not set. Redis and the two memcached backends pass.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#redis-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code></span></a>.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Cache</span> <span class="pre">backend</span> <span class="pre">'django_redis.cache.RedisCache'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">a</span> <span class="pre">shared</span> <span class="pre">cache</span> <span class="pre">suitable</span> <span class="pre">for</span> <span class="pre">production.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e702">
 <span id="fairdme702"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E702</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E702" href="#fairdm-e702" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
 <li><p><strong>Reports</strong>: The storage for uploaded files or for backups is on S3 and names no bucket.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">S3_ACCESS_KEY_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">S3_SECRET_ACCESS_KEY</span></code>, and <code class="docutils literal notranslate"><span class="pre">S3_ENDPOINT_URL</span></code> for a provider other than AWS, or assign <code class="docutils literal notranslate"><span class="pre">STORAGES</span></code> in the settings module to keep files elsewhere.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#s3-bucket-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">S3_BUCKET_NAME</span></code></span></a> with its keys, or assigns <a class="reference internal" href="../../portal-developers/reference/settings.html#storages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">STORAGES</span></code></span></a> in the portal’s settings module to keep files elsewhere.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">S3</span> <span class="pre">bucket</span> <span class="pre">is</span> <span class="pre">named</span> <span class="pre">for</span> <span class="pre">STORAGES['default']</span> <span class="pre">or</span> <span class="pre">STORAGES['dbbackup'].</span></code></p></li>
 </ul>
 </section>
 </section>
 <section id="email-and-background-tasks">
 <h2>Email and background tasks<a class="headerlink" aria-label="Link to this heading: Email and background tasks" href="#email-and-background-tasks" title="Link to this heading">¶</a></h2>
-<p>These checks confirm the portal can send email and run work in the background.</p>
+<p>These checks confirm your portal can send email and run work in the background.</p>
 <section id="fairdm-e801">
 <span id="fairdme801"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E801</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E801" href="#fairdm-e801" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">email</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">production_critical</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The email backend delivers nothing, such as the console backend, or it is the SMTP backend with no <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>. Sign-up, confirmation, password resets and invitations all send email. A backend that sends through a service’s API passes.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code>, with <code class="docutils literal notranslate"><span class="pre">EMAIL_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST_PASSWORD</span></code> and <code class="docutils literal notranslate"><span class="pre">EMAIL_USE_TLS</span></code> as the server needs, and remove a development <code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code>.</p></li>
+<li><p><strong>Reports</strong>: The email backend delivers nothing, such as the console backend, or it is the SMTP backend with no mail server. Sign-up, confirmation, password resets and invitations all send email. A backend that sends through a service’s API passes.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#email-host"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span></code></span></a> and the account it needs, and removes a development <a class="reference internal" href="../../portal-developers/reference/settings.html#email-backend"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">EMAIL_BACKEND</span></code></span></a>.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">EMAIL_HOST</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set,</span> <span class="pre">so</span> <span class="pre">the</span> <span class="pre">portal</span> <span class="pre">cannot</span> <span class="pre">send</span> <span class="pre">email.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e300">
 <span id="fairdme300"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E300</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E300" href="#fairdm-e300" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> is empty, so background tasks have no queue. FairDM fills it from the <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> variable, or from <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> on database <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>, or set the <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code> variable.</p></li>
+<li><p><strong>Reports</strong>: Background tasks have no queue.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#redis-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code></span></a>, from which FairDM fills the queue, or sets <a class="reference internal" href="../../portal-developers/reference/settings.html#celery-broker-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span></code></span></a>.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_BROKER_URL</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">configured.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e301">
 <span id="fairdme301"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E301</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E301" href="#fairdm-e301" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_TASK_ALWAYS_EAGER</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, so background tasks run inside the web request. FairDM sets it itself on a development portal with no <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code>.</p></li>
-<li><p><strong>Fix</strong>: Remove the assignment from the settings module, or set <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> on a development portal.</p></li>
+<li><p><strong>Reports</strong>: Background tasks run inside the web request, instead of in the background. FairDM does this itself on a development portal with no Redis.</p></li>
+<li><p><strong>Fix</strong>: Whoever deploys your portal removes the <code class="docutils literal notranslate"><span class="pre">CELERY_TASK_ALWAYS_EAGER</span></code> assignment from the portal’s settings module, or sets <a class="reference internal" href="../../portal-developers/reference/settings.html#redis-url"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code></span></a> on a development portal.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">CELERY_TASK_ALWAYS_EAGER</span> <span class="pre">is</span> <span class="pre">True</span> <span class="pre">-</span> <span class="pre">tasks</span> <span class="pre">will</span> <span class="pre">run</span> <span class="pre">synchronously.</span></code></p></li>
 </ul>
 </section>
 </section>
 <section id="roles-and-accounts">
 <h2>Roles and accounts<a class="headerlink" aria-label="Link to this heading: Roles and accounts" href="#roles-and-accounts" title="Link to this heading">¶</a></h2>
-<p>These checks look in the database for the roles a portal needs and the accounts it must not have.</p>
+<p>These checks look in the database for the roles your portal needs and the accounts it must not have.</p>
 <section id="fairdm-e500">
 <span id="fairdme500"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E500</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E500" href="#fairdm-e500" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">web_start</span></code>.</p></li>
-<li><p><strong>Reports</strong>: One or more of the four portal roles is missing from the database. It stands down while <code class="docutils literal notranslate"><span class="pre">migrate</span></code> runs, and while <code class="docutils literal notranslate"><span class="pre">upgrade_literature</span></code>, <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code> or <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs before it, and reports nothing while the database cannot be read.</p></li>
-<li><p><strong>Fix</strong>: Run <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, which installs the roles.</p></li>
+<li><p><strong>Reports</strong>: One or more of the four portal roles is missing from the database. The check stands down while <code class="docutils literal notranslate"><span class="pre">migrate</span></code> runs, and while <code class="docutils literal notranslate"><span class="pre">upgrade_literature</span></code>, <code class="docutils literal notranslate"><span class="pre">upgrade_vocabularies</span></code> or <code class="docutils literal notranslate"><span class="pre">sync_vocabularies</span></code> runs before it. It reports nothing while the database cannot be read.</p></li>
+<li><p><strong>Fix</strong>: You run <code class="docutils literal notranslate"><span class="pre">migrate</span></code>, which installs the roles.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">FairDM</span> <span class="pre">role(s)</span> <span class="pre">missing</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">database:</span> <span class="pre">Data</span> <span class="pre">Curator.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e501">
 <span id="fairdme501"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E501</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E501" href="#fairdm-e501" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">deploy</span></code>, <code class="docutils literal notranslate"><span class="pre">web_start</span></code>.</p></li>
-<li><p><strong>Reports</strong>: A person holds the email address of one of FairDM’s development accounts, whose shared password is published. It stands down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. The addresses are listed under <a class="reference internal" href="../../portal-developers/reference/development-accounts.html"><span class="std std-doc">Development accounts</span></a>.</p></li>
-<li><p><strong>Fix</strong>: Delete the accounts it names, or set <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV=development</span></code> on a development portal.</p></li>
+<li><p><strong>Reports</strong>: Someone holds the email address of one of FairDM’s development accounts, whose shared password is published. The check stands down when <code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code> is <code class="docutils literal notranslate"><span class="pre">development</span></code>. The addresses are listed under <a class="reference internal" href="../../portal-developers/reference/development-accounts.html"><span class="std std-doc">Development accounts</span></a>.</p></li>
+<li><p><strong>Fix</strong>: You delete the accounts the message names, or whoever deploys your portal sets <a class="reference internal" href="../../portal-developers/reference/settings.html#django-env"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DJANGO_ENV</span></code></span></a> to <code class="docutils literal notranslate"><span class="pre">development</span></code> on a development portal.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Development</span> <span class="pre">account(s)</span> <span class="pre">present</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">portal</span> <span class="pre">outside</span> <span class="pre">development:</span> <span class="pre">data.curator&#64;example.com.</span></code></p></li>
 </ul>
 </section>
 </section>
 <section id="languages-types-and-addons">
 <h2>Languages, types and addons<a class="headerlink" aria-label="Link to this heading: Languages, types and addons" href="#languages-types-and-addons" title="Link to this heading">¶</a></h2>
-<p>These checks look at what the portal and its addons are built from.</p>
+<p>These checks look at what your portal and its addons are built from.</p>
 <section id="fairdm-e400">
 <span id="fairdme400"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E400</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E400" href="#fairdm-e400" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">translation</span></code>.</p></li>
-<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code>, or <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>, names a language <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> does not include. A regional code such as <code class="docutils literal notranslate"><span class="pre">fr-ca</span></code> passes when <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> has <code class="docutils literal notranslate"><span class="pre">fr</span></code>. The same rule runs while the settings load, so the portal stops in every environment before any command runs, with “FairDM configuration is invalid”. It cannot be silenced.</p></li>
-<li><p><strong>Fix</strong>: Add the codes to <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code>, or remove them from <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>.</p></li>
+<li><p><strong>Reports</strong>: <a class="reference internal" href="../../portal-developers/reference/settings.html#parler-languages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code></span></a> or <a class="reference internal" href="../../portal-developers/reference/settings.html#parler-default-language-code"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code></span></a> names a language that <a class="reference internal" href="../../portal-developers/reference/settings.html#languages"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code></span></a> does not include. A regional code such as <code class="docutils literal notranslate"><span class="pre">fr-ca</span></code> passes when <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code> has <code class="docutils literal notranslate"><span class="pre">fr</span></code>. The same rule runs while the settings load, so your portal stops in every environment before any command runs, with “FairDM configuration is invalid”. You can’t silence it.</p></li>
+<li><p><strong>Fix</strong>: Whoever maintains your portal’s settings adds the codes to <code class="docutils literal notranslate"><span class="pre">LANGUAGES</span></code>, or removes them from <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">PARLER_DEFAULT_LANGUAGE_CODE</span></code>.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span> <span class="pre">names</span> <span class="pre">language</span> <span class="pre">code(s)</span> <span class="pre">LANGUAGES</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">include:</span> <span class="pre">es.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-e600">
 <span id="fairdme600"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.E600</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.E600" href="#fairdm-e600" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Error.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">models</span></code>.</p></li>
-<li><p><strong>Reports</strong>: The API cannot create records of a registered sample or measurement type, because its serializer leaves out a field the model requires. It names the type and the field.</p></li>
-<li><p><strong>Fix</strong>: Add the field to the type’s registration, as <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a> describes.</p></li>
-<li><p><strong>Example</strong>: The message names the type and its missing field.</p></li>
+<li><p><strong>Reports</strong>: The API cannot create records of a registered sample or measurement type, because its serializer leaves out a field the model requires. The message names the type and the field.</p></li>
+<li><p><strong>Fix</strong>: Whoever builds your portal adds the field to the type’s registration, as <a class="reference internal" href="../../portal-developers/reference/model-configuration.html"><span class="std std-doc">Model configuration</span></a> describes.</p></li>
+<li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">API</span> <span class="pre">serializer</span> <span class="pre">for</span> <span class="pre">cores.SedimentSample</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">accept</span> <span class="pre">the</span> <span class="pre">required</span> <span class="pre">field</span> <span class="pre">'core',</span> <span class="pre">so</span> <span class="pre">no</span> <span class="pre">record</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">type</span> <span class="pre">can</span> <span class="pre">be</span> <span class="pre">created</span> <span class="pre">through</span> <span class="pre">the</span> <span class="pre">API.</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-w900">
 <span id="fairdmw900"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.W900</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.W900" href="#fairdm-w900" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Warning.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">compatibility</span></code>.</p></li>
-<li><p><strong>Reports</strong>: An addon the portal loads, a schema package included, imports a FairDM name outside what an addon may rely on, so a later FairDM release may break it. It reads the addon’s files and runs none of them, and reports each import with its file and line.</p></li>
-<li><p><strong>Fix</strong>: Ask the addon’s maintainers to import a name the addon contract lists, or to ask for the name to be added to it.</p></li>
+<li><p><strong>Reports</strong>: An addon your portal loads, a schema package included, imports a FairDM name outside what an addon may rely on, so a later FairDM release may break it. The check reads the addon’s files and runs none of them, and reports each import with its file and line.</p></li>
+<li><p><strong>Fix</strong>: You ask the addon’s maintainers to import a name the addon contract lists, or to ask for the name to be added to it.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Addon</span> <span class="pre">'cores'</span> <span class="pre">imports</span> <span class="pre">'merge_persons'</span> <span class="pre">from</span> <span class="pre">'fairdm.contrib.contributors.services.merge',</span> <span class="pre">which</span> <span class="pre">is</span> <span class="pre">outside</span> <span class="pre">what</span> <span class="pre">an</span> <span class="pre">addon</span> <span class="pre">may</span> <span class="pre">rely</span> <span class="pre">on</span> <span class="pre">(merging.py,</span> <span class="pre">line</span> <span class="pre">3).</span></code></p></li>
 </ul>
 </section>
 <section id="fairdm-i400-and-fairdm-i401">
 <span id="fairdmi400-and-fairdmi401"></span><h3><code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code> and <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code><a class="headerlink" aria-label="Link to this heading: fairdm.I400 and fairdm.I401" href="#fairdm-i400-and-fairdm-i401" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Severity</strong>: Information.</p></li>
-<li><p><strong>Tags</strong>: <code class="docutils literal notranslate"><span class="pre">plugin_report</span></code>.</p></li>
-<li><p><strong>Reports</strong>: Where each registered plugin attached, and, as <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code>, the plugins registered against a model with no attachment point, which are never served.</p></li>
-<li><p><strong>Fix</strong>: <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code> is for the portal’s developer, who registers the plugin against a model that has pages.</p></li>
+<li><p><strong>Reports</strong>: <code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code> lists where each registered plugin attached, and it prints on every check, <code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">--deploy</span></code> included, even when nothing is wrong. <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code> lists the plugins registered against a model with no attachment point, which are never served.</p></li>
+<li><p><strong>Fix</strong>: Nothing is wrong when you see <code class="docutils literal notranslate"><span class="pre">fairdm.I400</span></code>. For <code class="docutils literal notranslate"><span class="pre">fairdm.I401</span></code>, whoever builds your portal registers the plugin against a model that has pages.</p></li>
 <li><p><strong>Example</strong>: <code class="docutils literal notranslate"><span class="pre">Plugins</span> <span class="pre">attached</span> <span class="pre">to</span> <span class="pre">each</span> <span class="pre">model:</span></code></p></li>
 </ul>
 </section>
@@ -776,7 +726,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#tags">Tags</a></li>
-<li><a class="daisy-toc-link reference internal" href="#summary">Summary</a></li>
+<li><a class="daisy-toc-link reference internal" href="#when-each-one-runs">When each one runs</a></li>
 <li><a class="daisy-toc-link reference internal" href="#security">Security</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e001"><code class="docutils literal notranslate"><span class="pre">fairdm.E001</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm-e003"><code class="docutils literal notranslate"><span class="pre">fairdm.E003</span></code></a></li>

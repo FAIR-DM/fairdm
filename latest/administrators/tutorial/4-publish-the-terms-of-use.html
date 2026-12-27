@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="administrators/tutorial/4-publish-the-terms-of-use.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Your portal holds other people’s work, so you ask everyone who signs in to agree to how it may be used. You publish the terms, and they are in force at once. In this part you write your portal’s te..." />
-<meta name="description" content="Your portal holds other people’s work, so you ask everyone who signs in to agree to how it may be used. You publish the terms, and they are in force at once. In this part you write your portal’s te..." />
+<meta property="og:description" content="Your portal holds other people’s work, so you ask everyone who signs in to agree to how it may be used. The terms are in force the moment you publish them. In this part you add a document for your ..." />
+<meta name="description" content="Your portal holds other people’s work, so you ask everyone who signs in to agree to how it may be used. The terms are in force the moment you publish them. In this part you add a document for your ..." />
 
     <title>4. Publish the terms of use &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -248,8 +248,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="publish-the-terms-of-use">
 <span id="4-publish-the-terms-of-use"></span><h1>4. Publish the terms of use<a class="headerlink" aria-label="Link to this heading: 4. Publish the terms of use" href="#publish-the-terms-of-use" title="Link to this heading">¶</a></h1>
-<p>Your portal holds other people’s work, so you ask everyone who signs in to agree to how it may be used. You publish the terms, and they are in force at once.</p>
-<p>In this part you write your portal’s terms of use as a document, add its first version, check how it reads and publish it. You finish with your colleague asked to agree the next time they open a page.</p>
+<p>Your portal holds other people’s work, so you ask everyone who signs in to agree to how it may be used. The terms are in force the moment you publish them.</p>
+<p>In this part you add a document for your terms of use, write its first version, preview it and publish it. You finish with your colleague asked to agree to the terms the next time they open a page.</p>
 <section id="add-the-document">
 <h2>Add the document<a class="headerlink" aria-label="Link to this heading: Add the document" href="#add-the-document" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
@@ -258,7 +258,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Leave <strong>Kind</strong> as <strong>Agreed to</strong> and <strong>Enforced</strong> ticked.</p></li>
 <li><p>Choose <strong>Save and continue editing</strong>.</p></li>
 </ol>
-<p>The page’s address ends in the document’s number, such as <code class="docutils literal notranslate"><span class="pre">/admin/mvp_compliance/document/1/change/</span></code>. Note the number.</p>
+<p>You see the message “The document “Terms of use” was added successfully. You may edit it again below.” The page’s address ends in the document’s number, such as <code class="docutils literal notranslate"><span class="pre">/admin/mvp_compliance/document/1/change/</span></code>. Note the number.</p>
 </section>
 <section id="write-its-first-version">
 <h2>Write its first version<a class="headerlink" aria-label="Link to this heading: Write its first version" href="#write-its-first-version" title="Link to this heading">¶</a></h2>
@@ -268,7 +268,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </li>
-<li><p>In <strong>Markdown</strong>, write the terms. A short text will do for now:</p>
+<li><p>In <strong>Markdown</strong>, write the terms. A short text is enough for now:</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Terms of use</span>
 
 Data you add to Sediment Cores stays yours. Data you make public may be
@@ -276,21 +276,21 @@ reused by anyone under the licence you choose for it, with credit to you.
 </pre></div>
 </div>
 </li>
-<li><p>Choose <strong>Save</strong>. The version is listed as a draft.</p></li>
+<li><p>Choose <strong>Save</strong>. You see the message “The version “Terms of use (draft)” was added successfully.”, and the version is listed with the status <strong>Draft</strong>.</p></li>
 </ol>
 </section>
 <section id="preview-and-publish">
 <h2>Preview and publish<a class="headerlink" aria-label="Link to this heading: Preview and publish" href="#preview-and-publish" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>Choose the draft, then <strong>Preview</strong>. The page shows the terms exactly as a reader will be served them.</p></li>
-<li><p>Go back to the draft and choose <strong>Publish</strong>. Read the confirmation page and choose <strong>Publish</strong> again.</p></li>
+<li><p>Choose the draft, then <strong>Preview</strong>. The page is headed “This is what a reader will be served” and shows the terms as a reader sees them.</p></li>
+<li><p>Choose <strong>Back to this version</strong>, then <strong>Publish</strong>. The page asks “Publish this version?”. Choose <strong>Publish</strong> again.</p></li>
 </ol>
 <p>The page reads “Version 2026.1 of Terms of use is now published.”, with the year it is now.</p>
 </section>
 <section id="see-the-result">
 <h2>See the result<a class="headerlink" aria-label="Link to this heading: See the result" href="#see-the-result" title="Link to this heading">¶</a></h2>
-<p>Open <code class="docutils literal notranslate"><span class="pre">https://cores.example.org/legal/terms-of-use/</span></code> in the private window, where you are signed in as yourself. Ask your colleague to open any page of the portal. They are taken to a page headed <strong>Documents to agree to</strong>, which lists the terms, and they return to where they were going once they choose <strong>Agree and continue</strong>.</p>
-<p>To correct the terms later, you write their next version, because a published version never changes, as <a class="reference internal" href="../guides/legal-documents.html"><span class="std std-doc">Legal documents</span></a> describes.</p>
+<p>In the private window, where you are signed in as yourself, open <code class="docutils literal notranslate"><span class="pre">https://cores.example.org/legal/terms-of-use/</span></code>. It shows the terms as version 2026.1. Ask your colleague to open any page of your portal. They land on a page headed “Documents to agree to”, which lists the terms. Once they tick <strong>I agree</strong> and choose <strong>Agree and continue</strong>, they go on to the page they asked for.</p>
+<p>To correct the terms later, you write a new version, because a published version never changes, as <a class="reference internal" href="../guides/legal-documents.html"><span class="std std-doc">Legal documents</span></a> describes.</p>
 <p>In <a class="reference internal" href="5-check-the-configuration.html"><span class="std std-doc">part 5</span></a>, you check what the portal’s configuration still needs.</p>
 </section>
 </section>

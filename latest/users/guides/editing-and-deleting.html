@@ -401,7 +401,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The message <strong>Deleted</strong> followed by the record’s name confirms it. A deleted project takes you to the projects list, and a deleted dataset to the datasets list. A deleted sample or measurement takes you to its dataset’s page, or to the datasets list if you can’t open the dataset. <strong>Back</strong> leaves without deleting anything.</p>
 <p>Every record takes its own descriptions, dates, identifiers and credits with it. Beyond that:</p>
 <ul class="simple">
-<li><p><strong>A project</strong> takes every dataset in it, and their samples and measurements. The page counts them, under <strong>Datasets</strong>, <strong>Samples</strong> and <strong>Measurements</strong>.</p></li>
+<li><p><strong>A project</strong> takes every dataset in it, and their samples and measurements. You see them counted under <strong>Datasets</strong>, <strong>Samples</strong> and <strong>Measurements</strong>.</p></li>
 <li><p><strong>A dataset</strong> takes its samples and measurements, counted the same way.</p></li>
 <li><p><strong>A sample</strong> takes its links to other samples.</p></li>
 <li><p><strong>A measurement</strong> takes nothing more, and its sample stays.</p></li>
@@ -412,10 +412,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>When something stops a deletion, you see <strong>This record cannot be deleted.</strong>, with what stands in the way, and only <strong>Back</strong>. Each rule protects work that someone else relies on:</p>
 <ul class="simple">
 <li><p><strong>A published dataset can’t be deleted at all.</strong> Other people may already cite it and reuse its data, and a citation that leads nowhere breaks their work. You see <strong>A published dataset cannot be deleted, because other people may cite it and reuse its data.</strong> If the data is wrong, record a withdrawal date instead.</p></li>
-<li><p><strong>A project holding a published dataset can’t be deleted</strong>, for the same reason. You see them under <strong>It holds the following published datasets, which cannot be deleted:</strong></p></li>
-<li><p><strong>A project holding a public dataset can’t be deleted</strong> until you make those datasets private or delete them. People can already see them, and deleting the project would remove them without warning. You see them under <strong>It holds the following public datasets, which must be removed or made private first:</strong></p></li>
-<li><p><strong>A sample with measurements on it can’t be deleted</strong>, because those results would be left describing nothing. Delete the measurements first.</p></li>
-<li><p><strong>A dataset or project can’t be deleted while measurements in another dataset sit on its samples</strong>, for the same reason. Those measurements belong to someone else’s work.</p></li>
+<li><p>A project holding a published dataset can’t be deleted, for the same reason. You see them under <strong>It holds the following published datasets, which cannot be deleted:</strong></p></li>
+<li><p>A project holding a public dataset can’t be deleted until you make those datasets private or delete them. People can already see them, and deleting the project would remove them without warning. You see them under <strong>It holds the following public datasets, which must be removed or made private first:</strong></p></li>
+<li><p>A sample with measurements on it can’t be deleted, because those results would be left describing nothing. Delete the measurements first.</p></li>
+<li><p>A dataset or project can’t be deleted while measurements in another dataset sit on its samples, for the same reason. Those measurements belong to someone else’s work.</p></li>
 </ul>
 <p>For the last two, you see the measurements under <strong>It is referenced by the following measurements, which must be removed or updated first:</strong> A measurement can always be deleted.</p>
 <p>A project with only private, unpublished datasets can be deleted, and they go with it.</p>
