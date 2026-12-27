@@ -1,15 +1,9 @@
 """Custom admin site that admits holders of rights-carrying roles."""
 
-import os
-import tempfile
-
 import adminactions.actions as actions
-from django import forms
-from django.contrib import admin, messages
+from django.contrib import admin
 from django.contrib.admin.forms import AdminAuthenticationForm
 from django.core.exceptions import ValidationError
-from django.core.management import call_command
-from django.shortcuts import redirect, render
 from django.urls import path
 from django.utils.translation import gettext_lazy as _
 
@@ -17,12 +11,6 @@ from fairdm.contrib.identity.models import Identity
 from fairdm.portal_roles import PortalRoles
 
 from .views import FixtureUploadView
-
-
-class FixtureUploadForm(forms.Form):
-    """Form with a single field for the fixture file to load."""
-
-    fixture_file = forms.FileField(label="Select a fixture file")
 
 
 def _holds_a_rights_carrying_role(user) -> bool:
@@ -104,41 +92,3 @@ class CustomAdminSite(admin.AdminSite):
             ),
         ]
         return custom_urls + urls
-
-    def upload_fixture_view(self, request):
-        """Load an uploaded fixture file and report the outcome.
-
-        Args:
-            request: The current request.
-
-        Returns:
-            A redirect to the admin index after a valid upload, otherwise the upload form.
-        """
-        if request.method == "POST":
-            form = FixtureUploadForm(request.POST, request.FILES)
-            if form.is_valid():
-                fixture_file = request.FILES["fixture_file"]
-                with tempfile.NamedTemporaryFile(
-                    delete=False, suffix=".json"
-                ) as tmp_file:
-                    for chunk in fixture_file.chunks():
-                        tmp_file.write(chunk)
-                    tmp_file_path = tmp_file.name
-
-                try:
-                    call_command("loaddata", tmp_file_path)
-                    messages.success(request, "Fixture loaded successfully.")
-                except Exception as e:
-                    messages.error(request, f"Error loading fixture: {e}")
-                finally:
-                    os.remove(tmp_file_path)
-
-                return redirect("admin:index")
-        else:
-            form = FixtureUploadForm()
-
-        context = {
-            "form": form,
-            "title": "Upload Fixture File",
-        }
-        return render(request, "admin/fixture_upload_form.html", context)
