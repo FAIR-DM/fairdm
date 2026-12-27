@@ -9,18 +9,6 @@
 
 ## Module Contents
 
-### Classes
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`MyFormatter <fairdm.templatetags.fairdm.MyFormatter>`
-  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.MyFormatter
-    :summary:
-    ```
-````
-
 ### Functions
 
 ````{list-table}
@@ -59,10 +47,6 @@
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.get_fields
     :summary:
     ```
-* - {py:obj}`edit_url <fairdm.templatetags.fairdm.edit_url>`
-  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.edit_url
-    :summary:
-    ```
 * - {py:obj}`avatar_url <fairdm.templatetags.fairdm.avatar_url>`
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.avatar_url
     :summary:
@@ -71,20 +55,8 @@
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.thumbnail_url
     :summary:
     ```
-* - {py:obj}`plugin_url <fairdm.templatetags.fairdm.plugin_url>`
-  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.plugin_url
-    :summary:
-    ```
 * - {py:obj}`safe_markdown <fairdm.templatetags.fairdm.safe_markdown>`
   - ```{autodoc2-docstring} fairdm.templatetags.fairdm.safe_markdown
-    :summary:
-    ```
-* - {py:obj}`has_perms <fairdm.templatetags.fairdm.has_perms>`
-  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.has_perms
-    :summary:
-    ```
-* - {py:obj}`has_permission <fairdm.templatetags.fairdm.has_permission>`
-  - ```{autodoc2-docstring} fairdm.templatetags.fairdm.has_permission
     :summary:
     ```
 * - {py:obj}`get_related_field <fairdm.templatetags.fairdm.get_related_field>`
@@ -157,48 +129,6 @@
 
 ````
 
-`````{py:class} MyFormatter(registry: pint.registry.UnitRegistry | None = None)
-:canonical: fairdm.templatetags.fairdm.MyFormatter
-
-Bases: {py:obj}`pint.delegates.formatter.plain.PrettyFormatter`
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.MyFormatter
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.MyFormatter.__init__
-```
-
-````{py:attribute} default_format
-:canonical: fairdm.templatetags.fairdm.MyFormatter.default_format
-:value: >
-   '.2f~P'
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.MyFormatter.default_format
-```
-
-````
-
-````{py:method} format_uncertainty(uncertainty, unc_spec: str = '', sort_func=None, **babel_kwds) -> str
-:canonical: fairdm.templatetags.fairdm.MyFormatter.format_uncertainty
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.MyFormatter.format_uncertainty
-```
-
-````
-
-````{py:method} format_measurement(measurement, meas_spec='', sort_func=None, **babel_kwds) -> str
-:canonical: fairdm.templatetags.fairdm.MyFormatter.format_measurement
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.MyFormatter.format_measurement
-```
-
-````
-
-`````
-
 ````{py:function} is_active(context, url)
 :canonical: fairdm.templatetags.fairdm.is_active
 
@@ -255,13 +185,6 @@ Bases: {py:obj}`pint.delegates.formatter.plain.PrettyFormatter`
 ```
 ````
 
-````{py:function} edit_url(obj, fields=None)
-:canonical: fairdm.templatetags.fairdm.edit_url
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.edit_url
-```
-````
-
 ````{py:function} avatar_url(contributor, **kwargs)
 :canonical: fairdm.templatetags.fairdm.avatar_url
 
@@ -276,31 +199,10 @@ Bases: {py:obj}`pint.delegates.formatter.plain.PrettyFormatter`
 ```
 ````
 
-````{py:function} plugin_url(context, view_name, *args, **kwargs)
-:canonical: fairdm.templatetags.fairdm.plugin_url
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.plugin_url
-```
-````
-
 ````{py:function} safe_markdown(content)
 :canonical: fairdm.templatetags.fairdm.safe_markdown
 
 ```{autodoc2-docstring} fairdm.templatetags.fairdm.safe_markdown
-```
-````
-
-````{py:function} has_perms(permission_obj, perms)
-:canonical: fairdm.templatetags.fairdm.has_perms
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.has_perms
-```
-````
-
-````{py:function} has_permission(context, perms)
-:canonical: fairdm.templatetags.fairdm.has_permission
-
-```{autodoc2-docstring} fairdm.templatetags.fairdm.has_permission
 ```
 ````
 

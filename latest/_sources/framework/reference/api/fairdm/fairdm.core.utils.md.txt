@@ -39,49 +39,9 @@
   - ```{autodoc2-docstring} fairdm.core.utils.get_objects_for_user
     :summary:
     ```
-* - {py:obj}`model_class_inheritance_to_fieldsets <fairdm.core.utils.model_class_inheritance_to_fieldsets>`
-  - ```{autodoc2-docstring} fairdm.core.utils.model_class_inheritance_to_fieldsets
-    :summary:
-    ```
-````
-
-### Data
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`UUID_RE_PATTERN <fairdm.core.utils.UUID_RE_PATTERN>`
-  - ```{autodoc2-docstring} fairdm.core.utils.UUID_RE_PATTERN
-    :summary:
-    ```
-* - {py:obj}`CORE_PERMISSIONS <fairdm.core.utils.CORE_PERMISSIONS>`
-  - ```{autodoc2-docstring} fairdm.core.utils.CORE_PERMISSIONS
-    :summary:
-    ```
 ````
 
 ### API
-
-````{py:data} UUID_RE_PATTERN
-:canonical: fairdm.core.utils.UUID_RE_PATTERN
-:value: >
-   '^(?P<uuid>[pdsmea-zA-Z0-9_-]{22})/$'
-
-```{autodoc2-docstring} fairdm.core.utils.UUID_RE_PATTERN
-```
-
-````
-
-````{py:data} CORE_PERMISSIONS
-:canonical: fairdm.core.utils.CORE_PERMISSIONS
-:value: >
-   [('add_contributor',), ('modify_contributor',), ('modify_metadata',)]
-
-```{autodoc2-docstring} fairdm.core.utils.CORE_PERMISSIONS
-```
-
-````
 
 ````{py:function} get_non_polymorphic_instance(obj)
 :canonical: fairdm.core.utils.get_non_polymorphic_instance
@@ -122,12 +82,5 @@
 :canonical: fairdm.core.utils.get_objects_for_user
 
 ```{autodoc2-docstring} fairdm.core.utils.get_objects_for_user
-```
-````
-
-````{py:function} model_class_inheritance_to_fieldsets(obj_or_class)
-:canonical: fairdm.core.utils.model_class_inheritance_to_fieldsets
-
-```{autodoc2-docstring} fairdm.core.utils.model_class_inheritance_to_fieldsets
 ```
 ````

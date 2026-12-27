@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contributors.views.person.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Views for listing and adding people. Module Contents: Classes:,, PersonListView, List people, excluding superusers.,, PersonCreateView, Add a person who has no account yet.,,,, API:" />
-<meta name="description" content="Views for listing and adding people. Module Contents: Classes:,, PersonListView, List people, excluding superusers.,, PersonCreateView, Add a person who has no account yet.,,,, API:" />
+<meta property="og:description" content="Views for listing and adding people. Module Contents: Classes:,, PersonListView, List people, excluding superusers.,,,, API:" />
+<meta name="description" content="Views for listing and adding people. Module Contents: Classes:,, PersonListView, List people, excluding superusers.,,,, API:" />
 
     <title>fairdm.contributors.views.person &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -426,12 +427,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonListView.get_queryset"><code class="docutils literal notranslate"><span class="pre">PersonListView.get_queryset()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView"><code class="docutils literal notranslate"><span class="pre">PersonCreateView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView.form_class"><code class="docutils literal notranslate"><span class="pre">PersonCreateView.form_class</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView.form_valid"><code class="docutils literal notranslate"><span class="pre">PersonCreateView.form_valid()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView.assign_permissions"><code class="docutils literal notranslate"><span class="pre">PersonCreateView.assign_permissions()</span></code></a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -451,9 +446,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.views.person.PersonListView" title="fairdm.contributors.views.person.PersonListView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonListView</span></code></a></p></td>
 <td><p>List people, excluding superusers.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.views.person.PersonCreateView" title="fairdm.contributors.views.person.PersonCreateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PersonCreateView</span></code></a></p></td>
-<td><p>Add a person who has no account yet.</p></td>
 </tr>
 </tbody>
 </table>
@@ -529,32 +521,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contributors.views.person.PersonCreateView">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PersonCreateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: PersonCreateView" href="#fairdm.contributors.views.person.PersonCreateView" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.auth.mixins.LoginRequiredMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMCreateView</span></code></p>
-<p>Add a person who has no account yet.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contributors.views.person.PersonCreateView.form_class">
-<span class="sig-name descname"><span class="pre">form_class</span></span><a class="headerlink" aria-label="Link to this definition: form_class" href="#fairdm.contributors.views.person.PersonCreateView.form_class" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contributors.views.person.PersonCreateView.form_valid">
-<span class="sig-name descname"><span class="pre">form_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: form_valid" href="#fairdm.contributors.views.person.PersonCreateView.form_valid" title="Link to this definition">¶</a></dt>
-<dd><p>Save the person as inactive, since being active needs an account.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contributors.views.person.PersonCreateView.assign_permissions">
-<span class="sig-name descname"><span class="pre">assign_permissions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: assign_permissions" href="#fairdm.contributors.views.person.PersonCreateView.assign_permissions" title="Link to this definition">¶</a></dt>
-<dd><p>Skip the creator’s default full permissions.</p>
-</dd></dl>
-
-</dd></dl>
-
 </section>
 </section>
 </section>
@@ -593,12 +559,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonListView.show_create_action"><code class="docutils literal notranslate"><span class="pre">PersonListView.show_create_action</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonListView.filter_layout"><code class="docutils literal notranslate"><span class="pre">PersonListView.filter_layout</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonListView.get_queryset"><code class="docutils literal notranslate"><span class="pre">PersonListView.get_queryset()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView"><code class="docutils literal notranslate"><span class="pre">PersonCreateView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView.form_class"><code class="docutils literal notranslate"><span class="pre">PersonCreateView.form_class</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView.form_valid"><code class="docutils literal notranslate"><span class="pre">PersonCreateView.form_valid()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.views.person.PersonCreateView.assign_permissions"><code class="docutils literal notranslate"><span class="pre">PersonCreateView.assign_permissions()</span></code></a></li>
 </ul>
 </li>
 </ul>

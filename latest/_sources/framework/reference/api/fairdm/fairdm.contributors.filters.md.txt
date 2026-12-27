@@ -27,10 +27,6 @@
   - ```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter
     :summary:
     ```
-* - {py:obj}`ContributorFilter <fairdm.contributors.filters.ContributorFilter>`
-  - ```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter
-    :summary:
-    ```
 ````
 
 ### Functions
@@ -263,77 +259,5 @@ Bases: {py:obj}`django_filters.FilterSet`
 ````
 
 `````
-
-``````
-
-``````{py:class} ContributorFilter(data=None, queryset=None, *, request=None, prefix=None)
-:canonical: fairdm.contributors.filters.ContributorFilter
-
-Bases: {py:obj}`django_filters.FilterSet`
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.__init__
-```
-
-````{py:attribute} name
-:canonical: fairdm.contributors.filters.ContributorFilter.name
-:value: >
-   'CharFilter(...)'
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.name
-```
-
-````
-
-````{py:attribute} type
-:canonical: fairdm.contributors.filters.ContributorFilter.type
-:value: >
-   'ChoiceFilter(...)'
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.type
-```
-
-````
-
-`````{py:class} Meta
-:canonical: fairdm.contributors.filters.ContributorFilter.Meta
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.Meta
-```
-
-````{py:attribute} model
-:canonical: fairdm.contributors.filters.ContributorFilter.Meta.model
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.Meta.model
-```
-
-````
-
-````{py:attribute} fields
-:canonical: fairdm.contributors.filters.ContributorFilter.Meta.fields
-:value: >
-   ['name', 'type']
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.Meta.fields
-```
-
-````
-
-`````
-
-````{py:method} filter_type(queryset, name, value)
-:canonical: fairdm.contributors.filters.ContributorFilter.filter_type
-
-```{autodoc2-docstring} fairdm.contributors.filters.ContributorFilter.filter_type
-```
-
-````
 
 ``````

@@ -19,10 +19,6 @@
   - ```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView
     :summary:
     ```
-* - {py:obj}`PersonCreateView <fairdm.contributors.views.person.PersonCreateView>`
-  - ```{autodoc2-docstring} fairdm.contributors.views.person.PersonCreateView
-    :summary:
-    ```
 ````
 
 ### API
@@ -135,48 +131,6 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 :canonical: fairdm.contributors.views.person.PersonListView.get_queryset
 
 ```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.get_queryset
-```
-
-````
-
-`````
-
-`````{py:class} PersonCreateView(**kwargs)
-:canonical: fairdm.contributors.views.person.PersonCreateView
-
-Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`fairdm.views.FairDMCreateView`
-
-```{autodoc2-docstring} fairdm.contributors.views.person.PersonCreateView
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.contributors.views.person.PersonCreateView.__init__
-```
-
-````{py:attribute} form_class
-:canonical: fairdm.contributors.views.person.PersonCreateView.form_class
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contributors.views.person.PersonCreateView.form_class
-```
-
-````
-
-````{py:method} form_valid(form)
-:canonical: fairdm.contributors.views.person.PersonCreateView.form_valid
-
-```{autodoc2-docstring} fairdm.contributors.views.person.PersonCreateView.form_valid
-```
-
-````
-
-````{py:method} assign_permissions()
-:canonical: fairdm.contributors.views.person.PersonCreateView.assign_permissions
-
-```{autodoc2-docstring} fairdm.contributors.views.person.PersonCreateView.assign_permissions
 ```
 
 ````

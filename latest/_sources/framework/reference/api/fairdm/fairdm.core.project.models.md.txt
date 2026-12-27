@@ -329,16 +329,6 @@ Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 
 ````
 
-````{py:attribute} permissions
-:canonical: fairdm.core.project.models.Project.Meta.permissions
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.project.models.Project.Meta.permissions
-```
-
-````
-
 `````
 
 ``````

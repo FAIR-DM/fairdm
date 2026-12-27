@@ -31,10 +31,6 @@
   - ```{autodoc2-docstring} fairdm.contributors.tasks.refresh_all_contributors
     :summary:
     ```
-* - {py:obj}`detect_duplicate_contributors <fairdm.contributors.tasks.detect_duplicate_contributors>`
-  - ```{autodoc2-docstring} fairdm.contributors.tasks.detect_duplicate_contributors
-    :summary:
-    ```
 ````
 
 ### Data
@@ -86,12 +82,5 @@
 :canonical: fairdm.contributors.tasks.refresh_all_contributors
 
 ```{autodoc2-docstring} fairdm.contributors.tasks.refresh_all_contributors
-```
-````
-
-````{py:function} detect_duplicate_contributors() -> dict
-:canonical: fairdm.contributors.tasks.detect_duplicate_contributors
-
-```{autodoc2-docstring} fairdm.contributors.tasks.detect_duplicate_contributors
 ```
 ````

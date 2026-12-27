@@ -57,11 +57,6 @@ Four attributes tell a template, a view or the polymorphic machinery which class
 - **Default**: Declared on the concrete classes: `ORCID` on `Person`, `ROR` on `Organization`.
 - **What it does**: Holds the address of the identifier type that `get_default_identifier()` returns.
 
-### `DEFAULT_IDENTIFIER_ICON`
-
-- **Default**: `"ORCID"` on `Person`, `"ROR"` on `Organization`.
-- **What it does**: Names the icon `get_identifier_icon()` draws.
-
 ### `type_of`
 
 - **Signature**: `type_of`, a class property.
@@ -132,12 +127,6 @@ The members below name a contributor and say where its pages are.
 
 The helpers behind `get_links_display()` and `get_language_names()` are in [Profile helpers](profile-helpers.md).
 
-### `profile_image()`
-
-- **Signature**: `profile_image()`
-- **What it does**: Gives the image address, or the portal's brand icon when there is no image.
-- **Returns**: A `str`.
-
 ### `get_initials()`
 
 - **Signature**: `get_initials()`
@@ -155,12 +144,6 @@ The helpers behind `get_links_display()` and `get_language_names()` are in [Prof
 - **Signature**: `get_language_names()`
 - **What it does**: Gives one name per code in `lang`, in the active language. An unknown code stays as written.
 - **Returns**: A `list` of `str`.
-
-### `get_identifier_icon()`
-
-- **Signature**: `get_identifier_icon()`
-- **What it does**: Draws the icon for `DEFAULT_IDENTIFIER_ICON`.
-- **Returns**: A rendered icon.
 
 ```{literalinclude} ../example/reference/contributor.py
 :language: python
@@ -316,12 +299,6 @@ The members below summarise a contributor's credits for a profile page.
 - **What it does**: Counts the visible credits, one entry per kind with at least one, in the order project, dataset, sample, measurement, each with `singular`, `plural` and `count`. It counts as a visitor, so a public page never shows that private work exists.
 - **Returns**: A `list` of `dict`.
 
-### `get_credit_counts()`
-
-- **Signature**: `get_credit_counts()`
-- **What it does**: Gives the same counts, keyed by the plural verbose name.
-- **Returns**: A `dict`.
-
 ### `get_role_counts()`
 
 - **Signature**: `get_role_counts(contributions=None)`
@@ -329,14 +306,6 @@ The members below summarise a contributor's credits for a profile page.
 - **What it does**: Counts how many credits each role label is held on.
 - **Accepts**: `contributions`, the credits to count.
 - **Returns**: A `Counter`.
-
-### `get_recent_contributions()`
-
-- **Signature**: `get_recent_contributions(limit=5)`
-- **Default**: `limit` is `5`.
-- **What it does**: Lists the `limit` newest credits, newest first.
-- **Accepts**: `limit`, how many.
-- **Returns**: A queryset.
 
 ### `get_contributions_by_type()`
 

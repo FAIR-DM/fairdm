@@ -31,10 +31,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`superuser_required <fairdm.contrib.admin.views.superuser_required>`
-  - ```{autodoc2-docstring} fairdm.contrib.admin.views.superuser_required
-    :summary:
-    ```
 * - {py:obj}`get_full_extension <fairdm.contrib.admin.views.get_full_extension>`
   - ```{autodoc2-docstring} fairdm.contrib.admin.views.get_full_extension
     :summary:
@@ -42,13 +38,6 @@
 ````
 
 ### API
-
-````{py:function} superuser_required(view_func)
-:canonical: fairdm.contrib.admin.views.superuser_required
-
-```{autodoc2-docstring} fairdm.contrib.admin.views.superuser_required
-```
-````
 
 `````{py:class} FixtureUploadForm(data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList, label_suffix=None, empty_permitted=False, field_order=None, use_required_attribute=None, renderer=None, bound_field_class=None)
 :canonical: fairdm.contrib.admin.views.FixtureUploadForm
@@ -103,6 +92,14 @@ Bases: {py:obj}`django.views.View`
    'admin/fixture_upload_form.html'
 
 ```{autodoc2-docstring} fairdm.contrib.admin.views.FixtureUploadView.template_name
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.contrib.admin.views.FixtureUploadView.dispatch
+
+```{autodoc2-docstring} fairdm.contrib.admin.views.FixtureUploadView.dispatch
 ```
 
 ````

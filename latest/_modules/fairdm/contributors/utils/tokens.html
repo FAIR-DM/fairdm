@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fairdm.contributors.forms.widgets &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.contributors.utils.tokens &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -423,7 +423,7 @@ window.runMermaid = runMermaid;</script>
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="_modules/fairdm/contributors/forms/widgets">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="_modules/fairdm/contributors/utils/tokens">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -531,7 +531,7 @@ window.runMermaid = runMermaid;</script>
   <ul>
     <li><a href="../../../../index.html" aria-label="Home"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></a></li>
     <li><a href="../../../index.html">Module code</a></li>
-    <li aria-current="page"><span class="truncate">fairdm.contributors.forms.widgets</span></li>
+    <li aria-current="page"><span class="truncate">fairdm.contributors.utils.tokens</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
@@ -539,18 +539,99 @@ window.runMermaid = runMermaid;</script>
             </div>
           </div>
         <article class="daisy-sphinx-content">
-          <h1>Source code for fairdm.contributors.forms.widgets</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Widgets for identifiers."""</span>
+          <h1>Source code for fairdm.contributors.utils.tokens</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Signed, time-limited claim tokens."""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.signing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BadSignature</span><span class="p">,</span> <span class="n">SignatureExpired</span><span class="p">,</span> <span class="n">TimestampSigner</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+
+<span class="n">_DEFAULT_MAX_AGE</span> <span class="o">=</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+<span class="n">_DEFAULT_SALT</span> <span class="o">=</span> <span class="s2">"fairdm.contributor.claim"</span>
 
 
-<div class="viewcode-block" id="OrcidInputWidget">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contributors.forms.widgets.html#fairdm.contributors.forms.widgets.OrcidInputWidget">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">OrcidInputWidget</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">TextInput</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Text input for an ORCID iD."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_signer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">TimestampSigner</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the signer for claim tokens, salted by ``CLAIM_TOKEN_SALT``.</span>
 
-    <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"widgets/orcid.html"</span></div>
+<span class="sd">    Returns:</span>
+<span class="sd">        The signer.</span>
+<span class="sd">    """</span>
+    <span class="n">salt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"CLAIM_TOKEN_SALT"</span><span class="p">,</span> <span class="n">_DEFAULT_SALT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">TimestampSigner</span><span class="p">(</span><span class="n">salt</span><span class="o">=</span><span class="n">salt</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_max_age</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read how long a claim token stays valid, from ``CLAIM_TOKEN_MAX_AGE``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The age in seconds.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"CLAIM_TOKEN_MAX_AGE"</span><span class="p">,</span> <span class="n">_DEFAULT_MAX_AGE</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="generate_claim_token">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contributors.utils.tokens.html#fairdm.contributors.utils.tokens.generate_claim_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_claim_token</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Generate a signed, time-stamped claim token for a person.</span>
+
+<span class="sd">    The token holds the person's primary key and is validated by its signature, so nothing is stored.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        person: The person to generate the token for.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The signed token string.</span>
+<span class="sd">    """</span>
+    <span class="n">signer</span> <span class="o">=</span> <span class="n">_get_signer</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">signer</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="validate_claim_token">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contributors.utils.tokens.html#fairdm.contributors.utils.tokens.validate_claim_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_claim_token</span><span class="p">(</span><span class="n">token_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate a claim token and return the unclaimed person it names.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        token_string: The signed token from ``generate_claim_token``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The person the token names, who has not yet claimed their profile.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ClaimingError: The signature is invalid, the token is older than ``CLAIM_TOKEN_MAX_AGE``,</span>
+<span class="sd">            no person matches, or the person has already claimed their profile.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClaimingError</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+
+    <span class="n">signer</span> <span class="o">=</span> <span class="n">_get_signer</span><span class="p">()</span>
+    <span class="n">max_age</span> <span class="o">=</span> <span class="n">_get_max_age</span><span class="p">()</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">pk_str</span> <span class="o">=</span> <span class="n">signer</span><span class="o">.</span><span class="n">unsign</span><span class="p">(</span><span class="n">token_string</span><span class="p">,</span> <span class="n">max_age</span><span class="o">=</span><span class="n">max_age</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">SignatureExpired</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"Claim token has expired."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">except</span> <span class="n">BadSignature</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span>
+            <span class="s2">"Claim token is invalid or has been tampered with."</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk_str</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">Person</span><span class="o">.</span><span class="n">DoesNotExist</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"No Person found for this claim token."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+    <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">is_claimed</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ClaimingError</span><span class="p">(</span><span class="s2">"This profile has already been claimed."</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">person</span></div>
 
 </pre></div>
         </article>

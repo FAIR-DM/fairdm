@@ -13,13 +13,11 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.core.project.receivers
 fairdm.core.project.admin
 fairdm.core.project.plugins
 fairdm.core.project.urls
 fairdm.core.project.forms
 fairdm.core.project.apps
-fairdm.core.project.serializers
 fairdm.core.project.models
 fairdm.core.project.views
 fairdm.core.project.validators

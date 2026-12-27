@@ -39,14 +39,6 @@
   - ```{autodoc2-docstring} fairdm.forms.fields.DecimalField
     :summary:
     ```
-* - {py:obj}`LatitudeField <fairdm.forms.fields.LatitudeField>`
-  - ```{autodoc2-docstring} fairdm.forms.fields.LatitudeField
-    :summary:
-    ```
-* - {py:obj}`LongitudeField <fairdm.forms.fields.LongitudeField>`
-  - ```{autodoc2-docstring} fairdm.forms.fields.LongitudeField
-    :summary:
-    ```
 ````
 
 ### API
@@ -182,35 +174,3 @@ Bases: {py:obj}`django.forms.DecimalField`
 ````
 
 `````
-
-````{py:class} LatitudeField(*args, max_digits=7, decimal_places=5, **kwargs)
-:canonical: fairdm.forms.fields.LatitudeField
-
-Bases: {py:obj}`fairdm.forms.fields.DecimalField`
-
-```{autodoc2-docstring} fairdm.forms.fields.LatitudeField
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.forms.fields.LatitudeField.__init__
-```
-
-````
-
-````{py:class} LongitudeField(*args, max_digits=8, decimal_places=5, **kwargs)
-:canonical: fairdm.forms.fields.LongitudeField
-
-Bases: {py:obj}`fairdm.forms.fields.DecimalField`
-
-```{autodoc2-docstring} fairdm.forms.fields.LongitudeField
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.forms.fields.LongitudeField.__init__
-```
-
-````

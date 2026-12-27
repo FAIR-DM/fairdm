@@ -419,7 +419,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#account-max-email-addresses"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_MAX_EMAIL_ADDRESSES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-signup-fields"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_SIGNUP_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-signup-form-class"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_SIGNUP_FORM_CLASS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#account-user-model-email-field"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_USER_MODEL_EMAIL_FIELD</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-user-model-username-field"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_USER_MODEL_USERNAME_FIELD</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#auth-password-validators"><code class="docutils literal notranslate"><span class="pre">AUTH_PASSWORD_VALIDATORS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#auth-user-model"><code class="docutils literal notranslate"><span class="pre">AUTH_USER_MODEL</span></code></a></li>
@@ -807,7 +806,7 @@ DJANGO_ADMIN_URL=staff/
 <span id="fairdm_config"></span><h3><code class="docutils literal notranslate"><span class="pre">FAIRDM_CONFIG</span></code><a class="headerlink" aria-label="Link to this heading: FAIRDM_CONFIG" href="#fairdm-config" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">dict</span></code></p></li>
-<li><p><strong>Default</strong>: A dictionary with the keys <code class="docutils literal notranslate"><span class="pre">colors</span></code>, <code class="docutils literal notranslate"><span class="pre">home</span></code>, <code class="docutils literal notranslate"><span class="pre">external_links</span></code>, <code class="docutils literal notranslate"><span class="pre">icon_links</span></code>, <code class="docutils literal notranslate"><span class="pre">logo</span></code>, <code class="docutils literal notranslate"><span class="pre">announcement</span></code>, <code class="docutils literal notranslate"><span class="pre">footer_start</span></code>, <code class="docutils literal notranslate"><span class="pre">footer_center</span></code> and <code class="docutils literal notranslate"><span class="pre">back_to_top_button</span></code>.</p></li>
+<li><p><strong>Default</strong>: A dictionary with the keys <code class="docutils literal notranslate"><span class="pre">colors</span></code>, <code class="docutils literal notranslate"><span class="pre">external_links</span></code>, <code class="docutils literal notranslate"><span class="pre">icon_links</span></code>, <code class="docutils literal notranslate"><span class="pre">logo</span></code>, <code class="docutils literal notranslate"><span class="pre">announcement</span></code>, <code class="docutils literal notranslate"><span class="pre">footer_start</span></code>, <code class="docutils literal notranslate"><span class="pre">footer_center</span></code> and <code class="docutils literal notranslate"><span class="pre">back_to_top_button</span></code>.</p></li>
 <li><p><strong>What it does</strong>: FairDM passes the dictionary to every template as <code class="docutils literal notranslate"><span class="pre">theme_options</span></code>. No template that FairDM ships reads it.</p></li>
 <li><p><strong>Accepts</strong>: Any dictionary. Changing it affects only the templates that read <code class="docutils literal notranslate"><span class="pre">theme_options</span></code>.</p></li>
 </ul>
@@ -1970,15 +1969,6 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;fairdm.contributors.forms.person.SignupExtraForm&quot;</span></code></p></li>
 <li><p><strong>What it does</strong>: A form whose extra fields are added to the signup form.</p></li>
 <li><p><strong>Accepts</strong>: The dotted path of a form class.</p></li>
-</ul>
-</section>
-<section id="account-user-model-email-field">
-<span id="account_user_model_email_field"></span><h3><code class="docutils literal notranslate"><span class="pre">ACCOUNT_USER_MODEL_EMAIL_FIELD</span></code><a class="headerlink" aria-label="Link to this heading: ACCOUNT_USER_MODEL_EMAIL_FIELD" href="#account-user-model-email-field" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
-<li><p><strong>Default</strong>: Not set by FairDM. FairDM reads it as <code class="docutils literal notranslate"><span class="pre">&quot;email&quot;</span></code> when it is absent.</p></li>
-<li><p><strong>What it does</strong>: The name of the email field on the user model. FairDM reads it when it matches a person to an email address.</p></li>
-<li><p><strong>Accepts</strong>: A field name.</p></li>
 </ul>
 </section>
 <section id="account-user-model-username-field">
@@ -3191,7 +3181,6 @@ BACKUP_KEEP=8
 <li><a class="daisy-toc-link reference internal" href="#account-max-email-addresses"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_MAX_EMAIL_ADDRESSES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-signup-fields"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_SIGNUP_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-signup-form-class"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_SIGNUP_FORM_CLASS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#account-user-model-email-field"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_USER_MODEL_EMAIL_FIELD</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#account-user-model-username-field"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_USER_MODEL_USERNAME_FIELD</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#auth-password-validators"><code class="docutils literal notranslate"><span class="pre">AUTH_PASSWORD_VALIDATORS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#auth-user-model"><code class="docutils literal notranslate"><span class="pre">AUTH_USER_MODEL</span></code></a></li>

@@ -54,7 +54,7 @@
 ````{py:class} OrganizationQuerySet(model=None, query=None, using=None, hints=None)
 :canonical: fairdm.contributors.managers.OrganizationQuerySet
 
-Bases: {py:obj}`fairdm.utils.location.managers.LocatedQuerySet`, {py:obj}`fairdm.db.models.PrefetchPolymorphicQuerySet`
+Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.db.models.PrefetchPolymorphicQuerySet`
 
 ```{autodoc2-docstring} fairdm.contributors.managers.OrganizationQuerySet
 ```

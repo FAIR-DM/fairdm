@@ -70,7 +70,7 @@ Return `static(...)` from `get_meta_image()`. Setting `image = static(...)` in t
 
 | Attribute | Type | Default | What it does |
 |---|---|---|---|
-| `template_name` | `str` | `"page_view.html"` | django-mvp's page template, which draws the page's heading and your content |
+| `template_name` | `str` | `"mvp/placeholder_view.html"` | django-mvp's placeholder page, shown until a view names its own template |
 
 ```{literalinclude} ../example/reference/base_views.py
 :language: python

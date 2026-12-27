@@ -256,9 +256,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#integerquantityfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntegerQuantityField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#bigintegerquantityfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">BigIntegerQuantityField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#positiveintegerquantityfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">PositiveIntegerQuantityField</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#model-fields-partial-date-field">How a quantity prints</a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#model-fields-partial-date-field"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartialDateField</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#partialdatefield"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartialDateField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#conceptfield"><code class="docutils literal notranslate"><span class="pre">ConceptField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#multiconceptfield"><code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code></a></li>
 </ul>
@@ -466,9 +467,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </section>
-</section>
 <section id="model-fields-partial-date-field">
-<span id="partialdatefield"></span><h2><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.db.fields.html#fairdm.db.fields.PartialDateField" title="fairdm.db.fields.PartialDateField"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartialDateField</span></code></a><a class="headerlink" aria-label="Link to this heading: PartialDateField" href="#model-fields-partial-date-field" title="Link to this heading">¶</a></h2>
+<span id="how-a-quantity-prints"></span><h3>How a quantity prints<a class="headerlink" aria-label="Link to this heading: How a quantity prints" href="#model-fields-partial-date-field" title="Link to this heading">¶</a></h3>
+<p>FairDM sets <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.utils.units.html#fairdm.utils.units.QuantityFormatter" title="fairdm.utils.units.QuantityFormatter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantityFormatter</span></code></a> as the formatter of the shared pint unit registry when it starts, so a quantity prints the same in a template, an export or the shell: two decimals and unit symbols, <code class="docutils literal notranslate"><span class="pre">12.50</span> <span class="pre">m</span></code>. A measurement with an uncertainty prints without parentheses and with spaces round the sign, <code class="docutils literal notranslate"><span class="pre">1.20</span> <span class="pre">±</span> <span class="pre">0.10</span> <span class="pre">m</span></code>.</p>
+</section>
+</section>
+<section id="partialdatefield">
+<h2><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.db.fields.html#fairdm.db.fields.PartialDateField" title="fairdm.db.fields.PartialDateField"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartialDateField</span></code></a><a class="headerlink" aria-label="Link to this heading: PartialDateField" href="#partialdatefield" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">PartialDateField(*args,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: None. Django’s field options apply.</p></li>
@@ -592,9 +597,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#integerquantityfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntegerQuantityField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#bigintegerquantityfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">BigIntegerQuantityField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#positiveintegerquantityfield"><code class="xref py py-class docutils literal notranslate"><span class="pre">PositiveIntegerQuantityField</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#model-fields-partial-date-field">How a quantity prints</a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#model-fields-partial-date-field"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartialDateField</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#partialdatefield"><code class="xref py py-class docutils literal notranslate"><span class="pre">PartialDateField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#conceptfield"><code class="docutils literal notranslate"><span class="pre">ConceptField</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#multiconceptfield"><code class="docutils literal notranslate"><span class="pre">MultiConceptField</span></code></a></li>
 </ul>

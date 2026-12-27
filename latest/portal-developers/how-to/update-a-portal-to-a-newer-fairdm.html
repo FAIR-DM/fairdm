@@ -251,6 +251,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#update-the-repository">Update the repository</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deploy-it">Deploy it</a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-code-that-uses-a-removed-or-moved-name">Update code that uses a removed or moved name</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
@@ -311,6 +312,40 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <p>Dependabot opens a pull request when FairDM publishes a release. Run <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> on that branch, as above, rather than merging the bump alone, which would move FairDM without its image and database.</p>
 </div>
 </section>
+<section id="update-code-that-uses-a-removed-or-moved-name">
+<h2>Update code that uses a removed or moved name<a class="headerlink" aria-label="Link to this heading: Update code that uses a removed or moved name" href="#update-code-that-uses-a-removed-or-moved-name" title="Link to this heading">¶</a></h2>
+<p>A release can remove or move a name that a portal imports. Search the portal’s code for each name below and change it.</p>
+<ol class="arabic">
+<li><p>Find the old import path of the location code, then replace it. The modules <code class="docutils literal notranslate"><span class="pre">coverage</span></code>, <code class="docutils literal notranslate"><span class="pre">db</span></code>, <code class="docutils literal notranslate"><span class="pre">forms</span></code>, <code class="docutils literal notranslate"><span class="pre">managers</span></code> and <code class="docutils literal notranslate"><span class="pre">resources</span></code> moved, and nothing stays at the old path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>grep<span class="w"> </span>--line-number<span class="w"> </span><span class="s1">'fairdm.utils.location'</span>
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location</span></code> with <code class="docutils literal notranslate"><span class="pre">fairdm.location</span></code>, so <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">fairdm.utils.location.forms</span> <span class="pre">import</span> <span class="pre">LocationField</span></code> becomes <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">fairdm.location.forms</span> <span class="pre">import</span> <span class="pre">LocationField</span></code>. A portal that lists an app for the location code in <code class="docutils literal notranslate"><span class="pre">INSTALLED_APPS</span></code> lists <code class="docutils literal notranslate"><span class="pre">fairdm.location</span></code>.</p>
+</li>
+<li><p>Find the other removed names, which the release’s changelog lists in full under <strong>Removed</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>grep<span class="w"> </span>--line-number<span class="w"> </span>--extended-regexp<span class="w"> </span><span class="s1">'fairdm\.utils\.permissions|fairdm\.utils import .*(OBJECT_PERMS|assign_all_model_perms|remove_all_model_perms)|fairdm\.core\.utils import .*(CORE_PERMISSIONS|UUID_RE_PATTERN|model_class_inheritance_to_fieldsets)|contributors\.utils import|get_direct_contributors|get_all_contributors|get_affiliated_organizations|PersonCreateView|PersonCreateForm|OrganizationProfileForm|OrganizationMember\b|ContributorFilter|has_perms|has_permission|edit_url|superuser_required|FixtureUploadForm|upload_fixture_view|DATE_PATTERNS|STATUS_PATTERNS|RELATION_TYPES|FieldInspector|MyFormatter|PolymorphicQuerySet|DatasetPublishConfirm|BaseSerializerMixin|LatitudeField|LongitudeField'</span>
+</pre></div>
+</div>
+<p>Import the contributor transforms from <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.utils.transforms</span></code> and <code class="docutils literal notranslate"><span class="pre">plugin_url</span></code> from <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">load</span> <span class="pre">plugin_tags</span> <span class="pre">%}</span></code>. Where a template used <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">has_permission</span> <span class="pre">%}</span></code> or <code class="docutils literal notranslate"><span class="pre">|has_perms</span></code>, ask the question in the view instead, or use <code class="docutils literal notranslate"><span class="pre">holds_level</span></code> from <code class="docutils literal notranslate"><span class="pre">plugin_tags</span></code>.</p>
+</li>
+<li><p>If the portal’s own models or code ask <code class="docutils literal notranslate"><span class="pre">has_perm()</span></code> for <code class="docutils literal notranslate"><span class="pre">add_contributor</span></code>, <code class="docutils literal notranslate"><span class="pre">modify_contributor</span></code>, <code class="docutils literal notranslate"><span class="pre">modify_metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">can_publish</span></code>, <code class="docutils literal notranslate"><span class="pre">change_project_metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">change_project_settings</span></code>, <code class="docutils literal notranslate"><span class="pre">change_dataset_metadata</span></code> or <code class="docutils literal notranslate"><span class="pre">change_dataset_settings</span></code>, ask for a level on the record instead. These permissions no longer exist, and a person’s rights on a record come from their contribution level. <code class="docutils literal notranslate"><span class="pre">dataset.import_data</span></code> stays.</p></li>
+<li><p>Apply the migrations. Each of <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code> and <code class="docutils literal notranslate"><span class="pre">measurement</span></code> has one that changes its model options:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+</pre></div>
+</div>
+<p>The permission rows the removed permissions leave in the database do nothing. List them, then delete them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>cleanup_permissions<span class="w"> </span>--dry-run
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>cleanup_permissions
+</pre></div>
+</div>
+</li>
+<li><p>If the portal’s administrators load fixtures at <code class="docutils literal notranslate"><span class="pre">/admin/upload-fixture/</span></code>, tell them that a production portal now refuses it with a 403 page. Load a fixture on the server instead:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>loaddata<span class="w"> </span>fixture.json
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
 <section id="the-result">
 <h2>The result<a class="headerlink" aria-label="Link to this heading: The result" href="#the-result" title="Link to this heading">¶</a></h2>
 <p>The sediment portal runs FairDM <code class="docutils literal notranslate"><span class="pre">v0.12.0</span></code> on the new image. <code class="docutils literal notranslate"><span class="pre">.copier-answers.yml</span></code> records that release, the tests pass, and the portal serves its records as before, with any new migration applied. Your own changes are still in the files, and the next update starts from this release.</p>
@@ -339,6 +374,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#update-the-repository">Update the repository</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deploy-it">Deploy it</a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-code-that-uses-a-removed-or-moved-name">Update code that uses a removed or moved name</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 

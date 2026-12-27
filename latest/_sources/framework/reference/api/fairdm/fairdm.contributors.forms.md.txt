@@ -13,11 +13,7 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contributors.forms.organization
-fairdm.contributors.forms.contribution
-fairdm.contributors.forms.forms
 fairdm.contributors.forms.person
-fairdm.contributors.forms.widgets
 fairdm.contributors.forms.profile
 fairdm.contributors.forms.account
 ```

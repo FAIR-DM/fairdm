@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -412,7 +413,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#lon"><code class="docutils literal notranslate"><span class="pre">lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-location-display"><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#summary"><code class="docutils literal notranslate"><span class="pre">summary</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#as-geojson"><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#icon"><code class="docutils literal notranslate"><span class="pre">icon()</span></code></a></li>
 </ul>
 </li>
@@ -572,7 +572,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> names the model “organization”, sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span></code> to <code class="docutils literal notranslate"><span class="pre">organizations</span></code> and adds a geography index on <code class="docutils literal notranslate"><span class="pre">location</span></code>. <code class="docutils literal notranslate"><span class="pre">is_organization</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code> is the ROR type and <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;ROR&quot;</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> names the model “organization”, sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span></code> to <code class="docutils literal notranslate"><span class="pre">organizations</span></code> and adds a geography index on <code class="docutils literal notranslate"><span class="pre">location</span></code>. <code class="docutils literal notranslate"><span class="pre">is_organization</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code> is the ROR type.</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">by_type_and_parent</span><span class="p">():</span>
@@ -622,14 +622,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">summary</span></code>, a property.</p></li>
 <li><p><strong>What it does</strong>: Joins the type label and the place with <code class="docutils literal notranslate"><span class="pre">·</span></code>.</p></li>
 <li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, empty when neither is known.</p></li>
-</ul>
-</section>
-<section id="as-geojson">
-<span id="as_geojson"></span><h3><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code><a class="headerlink" aria-label="Link to this heading: as_geojson()" href="#as-geojson" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></p></li>
-<li><p><strong>What it does</strong>: Builds a GeoJSON feature at <code class="docutils literal notranslate"><span class="pre">location</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">icon</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> as properties.</p></li>
-<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> without a location.</p></li>
 </ul>
 </section>
 <section id="icon">
@@ -980,7 +972,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="manager-and-queryset">
 <h2>Manager and queryset<a class="headerlink" aria-label="Link to this heading: Manager and queryset" href="#manager-and-queryset" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Organization.objects</span></code> is a polymorphic manager built from <code class="docutils literal notranslate"><span class="pre">OrganizationQuerySet</span></code>. The queryset adds the location lookups of <a class="reference internal" href="api/fairdm/fairdm.utils.location.managers.html#fairdm.utils.location.managers.LocatedQuerySet" title="fairdm.utils.location.managers.LocatedQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code></a>, each returning a queryset that combines with any other filter. The lookups are taught in the guide to <a class="reference internal" href="../guides/locations.html"><span class="std std-doc">locations</span></a> and listed in <a class="reference internal" href="location.html"><span class="std std-doc">Location fields</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Organization.objects</span></code> is a polymorphic manager built from <code class="docutils literal notranslate"><span class="pre">OrganizationQuerySet</span></code>. The queryset adds the location lookups of <a class="reference internal" href="api/fairdm/fairdm.location.managers.html#fairdm.location.managers.LocatedQuerySet" title="fairdm.location.managers.LocatedQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code></a>, each returning a queryset that combines with any other filter. The lookups are taught in the guide to <a class="reference internal" href="../guides/locations.html"><span class="std std-doc">locations</span></a> and listed in <a class="reference internal" href="location.html"><span class="std std-doc">Location fields</span></a>.</p>
 <section id="inside">
 <h3><code class="docutils literal notranslate"><span class="pre">inside()</span></code><a class="headerlink" aria-label="Link to this heading: inside()" href="#inside" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -1049,7 +1041,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#lon"><code class="docutils literal notranslate"><span class="pre">lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-location-display"><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#summary"><code class="docutils literal notranslate"><span class="pre">summary</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#as-geojson"><code class="docutils literal notranslate"><span class="pre">as_geojson()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#icon"><code class="docutils literal notranslate"><span class="pre">icon()</span></code></a></li>
 </ul>
 </li>

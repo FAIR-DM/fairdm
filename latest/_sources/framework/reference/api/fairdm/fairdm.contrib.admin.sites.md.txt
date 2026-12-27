@@ -15,10 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`FixtureUploadForm <fairdm.contrib.admin.sites.FixtureUploadForm>`
-  - ```{autodoc2-docstring} fairdm.contrib.admin.sites.FixtureUploadForm
-    :summary:
-    ```
 * - {py:obj}`PortalAdminAuthenticationForm <fairdm.contrib.admin.sites.PortalAdminAuthenticationForm>`
   - ```{autodoc2-docstring} fairdm.contrib.admin.sites.PortalAdminAuthenticationForm
     :summary:
@@ -30,32 +26,6 @@
 ````
 
 ### API
-
-`````{py:class} FixtureUploadForm(data=None, files=None, auto_id='id_%s', prefix=None, initial=None, error_class=ErrorList, label_suffix=None, empty_permitted=False, field_order=None, use_required_attribute=None, renderer=None, bound_field_class=None)
-:canonical: fairdm.contrib.admin.sites.FixtureUploadForm
-
-Bases: {py:obj}`django.forms.Form`
-
-```{autodoc2-docstring} fairdm.contrib.admin.sites.FixtureUploadForm
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.contrib.admin.sites.FixtureUploadForm.__init__
-```
-
-````{py:attribute} fixture_file
-:canonical: fairdm.contrib.admin.sites.FixtureUploadForm.fixture_file
-:value: >
-   'FileField(...)'
-
-```{autodoc2-docstring} fairdm.contrib.admin.sites.FixtureUploadForm.fixture_file
-```
-
-````
-
-`````
 
 `````{py:class} PortalAdminAuthenticationForm(request=None, *args, **kwargs)
 :canonical: fairdm.contrib.admin.sites.PortalAdminAuthenticationForm
@@ -155,14 +125,6 @@ Bases: {py:obj}`django.contrib.admin.AdminSite`
 :canonical: fairdm.contrib.admin.sites.CustomAdminSite.get_urls
 
 ```{autodoc2-docstring} fairdm.contrib.admin.sites.CustomAdminSite.get_urls
-```
-
-````
-
-````{py:method} upload_fixture_view(request)
-:canonical: fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view
-
-```{autodoc2-docstring} fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view
 ```
 
 ````

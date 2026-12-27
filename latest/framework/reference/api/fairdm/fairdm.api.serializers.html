@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -705,10 +706,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.OrganizationSerializer.get_members"><code class="docutils literal notranslate"><span class="pre">OrganizationSerializer.get_members()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.BaseSerializerMixin"><code class="docutils literal notranslate"><span class="pre">BaseSerializerMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.BaseSerializerMixin.url"><code class="docutils literal notranslate"><span class="pre">BaseSerializerMixin.url</span></code></a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -824,9 +821,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.serializers.OrganizationSerializer" title="fairdm.api.serializers.OrganizationSerializer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationSerializer</span></code></a></p></td>
 <td><p>A single organization, as far as its public profile page shows.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.serializers.BaseSerializerMixin" title="fairdm.api.serializers.BaseSerializerMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseSerializerMixin</span></code></a></p></td>
-<td><p>Mixin that adds a <code class="docutils literal notranslate"><span class="pre">url</span></code> hyperlinked field to a serializer that sets its <code class="docutils literal notranslate"><span class="pre">view_name</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2323,19 +2317,6 @@ anonymous account are left out, as the people list leaves them out.</p>
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.api.serializers.BaseSerializerMixin">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BaseSerializerMixin</span></span><a class="headerlink" aria-label="Link to this definition: BaseSerializerMixin" href="#fairdm.api.serializers.BaseSerializerMixin" title="Link to this definition">¶</a></dt>
-<dd><p>Mixin that adds a <code class="docutils literal notranslate"><span class="pre">url</span></code> hyperlinked field to a serializer that sets its <code class="docutils literal notranslate"><span class="pre">view_name</span></code>.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">url</span></code> field uses <code class="docutils literal notranslate"><span class="pre">lookup_field=&quot;uuid&quot;</span></code> to match the viewset’s lookup.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.api.serializers.BaseSerializerMixin.url">
-<span class="sig-name descname"><span class="pre">url</span></span><a class="headerlink" aria-label="Link to this definition: url" href="#fairdm.api.serializers.BaseSerializerMixin.url" title="Link to this definition">¶</a></dt>
-<dd><p>‘HyperlinkedIdentityField(…)’</p>
-</dd></dl>
-
-</dd></dl>
-
 </section>
 </section>
 </section>
@@ -2654,10 +2635,6 @@ anonymous account are left out, as the people list leaves them out.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.OrganizationSerializer.get_members"><code class="docutils literal notranslate"><span class="pre">OrganizationSerializer.get_members()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.BaseSerializerMixin"><code class="docutils literal notranslate"><span class="pre">BaseSerializerMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.serializers.BaseSerializerMixin.url"><code class="docutils literal notranslate"><span class="pre">BaseSerializerMixin.url</span></code></a></li>
 </ul>
 </li>
 </ul>

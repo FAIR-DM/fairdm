@@ -64,4 +64,4 @@ Each list has an **Action** menu that applies to the rows you tick. Most actions
 Two things on the lists are meant for a superuser:
 
 - **Export as fixture** writes the ticked records as a Django fixture. You are offered it whenever you can open the list, but if you are not a superuser you are sent back with "Sorry you do not have rights to execute this action".
-- You load a fixture file at `/admin/upload-fixture/`. A fixture writes straight into the tables, past every rule the forms apply, so load only data you exported from the same portal.
+- You load a fixture file at `/admin/upload-fixture/` on a portal that runs in development. A portal that runs in production answers that address with a 403 page, and so does it to anyone who is not a superuser, because a fixture writes straight into the tables, past every rule the forms apply, and can overwrite accounts and permissions. To load data into a production portal, run `python manage.py loaddata` on the server.

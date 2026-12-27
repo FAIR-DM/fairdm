@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -444,17 +445,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter"><code class="docutils literal notranslate"><span class="pre">ContributorFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.name"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.type"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.type</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.Meta"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.Meta.model"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.Meta.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.Meta.fields"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.Meta.fields</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.filter_type"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.filter_type()</span></code></a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -480,9 +470,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.filters.OrganizationFilter" title="fairdm.contributors.filters.OrganizationFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrganizationFilter</span></code></a></p></td>
 <td><p>Filter organisations by name, city and country, and sort them by country too.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.filters.ContributorFilter" title="fairdm.contributors.filters.ContributorFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributorFilter</span></code></a></p></td>
-<td><p>Filter contributors by name and by type.</p></td>
 </tr>
 </tbody>
 </table>
@@ -645,55 +632,6 @@ organisation with no country comes last either way.</p>
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ContributorFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ContributorFilter" href="#fairdm.contributors.filters.ContributorFilter" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_filters.FilterSet</span></code></p>
-<p>Filter contributors by name and by type.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter.name">
-<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" aria-label="Link to this definition: name" href="#fairdm.contributors.filters.ContributorFilter.name" title="Link to this definition">¶</a></dt>
-<dd><p>‘CharFilter(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter.type">
-<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" aria-label="Link to this definition: type" href="#fairdm.contributors.filters.ContributorFilter.type" title="Link to this definition">¶</a></dt>
-<dd><p>‘ChoiceFilter(…)’</p>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter.Meta">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="headerlink" aria-label="Link to this definition: Meta" href="#fairdm.contributors.filters.ContributorFilter.Meta" title="Link to this definition">¶</a></dt>
-<dd><dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter.Meta.model">
-<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.contributors.filters.ContributorFilter.Meta.model" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter.Meta.fields">
-<span class="sig-name descname"><span class="pre">fields</span></span><a class="headerlink" aria-label="Link to this definition: fields" href="#fairdm.contributors.filters.ContributorFilter.Meta.fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘name’, ‘type’]</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contributors.filters.ContributorFilter.filter_type">
-<span class="sig-name descname"><span class="pre">filter_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: filter_type" href="#fairdm.contributors.filters.ContributorFilter.filter_type" title="Link to this definition">¶</a></dt>
-<dd><p>Narrow to active contributors, people or organisations.</p>
-<p>Args:
-queryset: The contributors to filter.
-name: The filter’s field name.
-value: <code class="docutils literal notranslate"><span class="pre">active</span></code>, <code class="docutils literal notranslate"><span class="pre">persons</span></code> or <code class="docutils literal notranslate"><span class="pre">organizations</span></code>.</p>
-<p>Returns:
-The narrowed queryset, or the original for any other value.</p>
-</dd></dl>
-
-</dd></dl>
-
 </section>
 </section>
 </section>
@@ -751,17 +689,6 @@ The narrowed queryset, or the original for any other value.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.OrganizationFilter.Meta.fields"><code class="docutils literal notranslate"><span class="pre">OrganizationFilter.Meta.fields</span></code></a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter"><code class="docutils literal notranslate"><span class="pre">ContributorFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.name"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.type"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.type</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.Meta"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.Meta.model"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.Meta.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.Meta.fields"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.Meta.fields</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.filters.ContributorFilter.filter_type"><code class="docutils literal notranslate"><span class="pre">ContributorFilter.filter_type()</span></code></a></li>
 </ul>
 </li>
 </ul>

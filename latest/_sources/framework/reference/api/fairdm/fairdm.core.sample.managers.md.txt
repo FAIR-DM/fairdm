@@ -26,7 +26,7 @@
 `````{py:class} SampleQuerySet(*args: typing.Any, **kwargs: typing.Any)
 :canonical: fairdm.core.sample.managers.SampleQuerySet
 
-Bases: {py:obj}`fairdm.utils.location.managers.LocatedQuerySet`, {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`polymorphic.managers.PolymorphicQuerySet`
+Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`polymorphic.managers.PolymorphicQuerySet`
 
 ```{autodoc2-docstring} fairdm.core.sample.managers.SampleQuerySet
 ```

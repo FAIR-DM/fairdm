@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -414,7 +415,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.superuser_required"><code class="docutils literal notranslate"><span class="pre">superuser_required()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadForm"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadForm.fixture_file"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm.fixture_file</span></code></a></li>
 </ul>
@@ -422,6 +422,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.get_full_extension"><code class="docutils literal notranslate"><span class="pre">get_full_extension()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.template_name"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.dispatch"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.dispatch()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.get"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.get()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.post"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.post()</span></code></a></li>
 </ul>
@@ -457,10 +458,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.admin.views.superuser_required" title="fairdm.contrib.admin.views.superuser_required"><code class="xref py py-obj docutils literal notranslate"><span class="pre">superuser_required</span></code></a></p></td>
-<td><p>Restrict a view to active superusers.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.admin.views.get_full_extension" title="fairdm.contrib.admin.views.get_full_extension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_full_extension</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.admin.views.get_full_extension" title="fairdm.contrib.admin.views.get_full_extension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_full_extension</span></code></a></p></td>
 <td><p>Return a filename’s extension, keeping a compression suffix with the one before it.</p></td>
 </tr>
 </tbody>
@@ -469,16 +467,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.contrib.admin.views.superuser_required">
-<span class="sig-name descname"><span class="pre">superuser_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">view_func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/admin/views.html#superuser_required"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: superuser_required" href="#fairdm.contrib.admin.views.superuser_required" title="Link to this definition">¶</a></dt>
-<dd><p>Restrict a view to active superusers.</p>
-<p>Args:
-view_func: The view to protect.</p>
-<p>Returns:
-The view wrapped so other users are sent to the login page.</p>
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.admin.views.FixtureUploadForm">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FixtureUploadForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'id_%s'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ErrorList</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty_permitted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_required_attribute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bound_field_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/admin/views.html#FixtureUploadForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: FixtureUploadForm" href="#fairdm.contrib.admin.views.FixtureUploadForm" title="Link to this definition">¶</a></dt>
@@ -508,6 +496,8 @@ The extension, for example <code class="docutils literal notranslate"><span clas
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FixtureUploadView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/admin/views.html#FixtureUploadView"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: FixtureUploadView" href="#fairdm.contrib.admin.views.FixtureUploadView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.views.View</span></code></p>
 <p>Upload a fixture file and load it with <code class="docutils literal notranslate"><span class="pre">loaddata</span></code>.</p>
+<p>Only an active superuser may use it, and never on a production portal: a fixture
+writes past every rule the forms apply and can overwrite accounts and permissions.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
@@ -515,6 +505,21 @@ keyword arguments, and other things.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.admin.views.FixtureUploadView.template_name">
 <span class="sig-name descname"><span class="pre">template_name</span></span><a class="headerlink" aria-label="Link to this definition: template_name" href="#fairdm.contrib.admin.views.FixtureUploadView.template_name" title="Link to this definition">¶</a></dt>
 <dd><p>‘admin/fixture_upload_form.html’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.admin.views.FixtureUploadView.dispatch">
+<span class="sig-name descname"><span class="pre">dispatch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/admin/views.html#FixtureUploadView.dispatch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: dispatch" href="#fairdm.contrib.admin.views.FixtureUploadView.dispatch" title="Link to this definition">¶</a></dt>
+<dd><p>Answer 403 in production and to anyone who is not an active superuser.</p>
+<p>Args:
+request: The incoming request.
+*args: Positional URL arguments, passed on to the view.
+**kwargs: Keyword URL arguments, passed on to the view.</p>
+<p>Returns:
+The response of the method that handles the request.</p>
+<p>Raises:
+PermissionDenied: The portal runs in production, or the user is not an
+active superuser.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -559,7 +564,6 @@ keyword arguments, and other things.</p>
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.superuser_required"><code class="docutils literal notranslate"><span class="pre">superuser_required()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadForm"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadForm.fixture_file"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm.fixture_file</span></code></a></li>
 </ul>
@@ -567,6 +571,7 @@ keyword arguments, and other things.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.get_full_extension"><code class="docutils literal notranslate"><span class="pre">get_full_extension()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.template_name"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.dispatch"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.dispatch()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.get"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.get()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.views.FixtureUploadView.post"><code class="docutils literal notranslate"><span class="pre">FixtureUploadView.post()</span></code></a></li>
 </ul>

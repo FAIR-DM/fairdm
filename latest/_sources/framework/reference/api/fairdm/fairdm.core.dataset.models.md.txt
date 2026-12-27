@@ -488,7 +488,7 @@ Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 ````{py:attribute} permissions
 :canonical: fairdm.core.dataset.models.Dataset.Meta.permissions
 :value: >
-   None
+   [('import_data',)]
 
 ```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.Meta.permissions
 ```

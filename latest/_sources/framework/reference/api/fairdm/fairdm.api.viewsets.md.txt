@@ -150,22 +150,6 @@ Bases: {py:obj}`fairdm.contrib.formats.rendering.FormatsViewSetMixin`, {py:obj}`
 
 ````
 
-````{py:method} perform_create(serializer: rest_framework.serializers.BaseSerializer) -> None
-:canonical: fairdm.api.viewsets.BaseViewSet.perform_create
-
-```{autodoc2-docstring} fairdm.api.viewsets.BaseViewSet.perform_create
-```
-
-````
-
-````{py:method} perform_update(serializer: rest_framework.serializers.BaseSerializer) -> None
-:canonical: fairdm.api.viewsets.BaseViewSet.perform_update
-
-```{autodoc2-docstring} fairdm.api.viewsets.BaseViewSet.perform_update
-```
-
-````
-
 ````{py:method} perform_destroy(instance) -> None
 :canonical: fairdm.api.viewsets.BaseViewSet.perform_destroy
 

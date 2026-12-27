@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.import_export.views.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Views for importing and exporting dataset records, publishing, and package downloads. Module Contents: Classes:,, DatasetPublishConfirm, Ask the user to confirm publishing a dataset.,, DatasetPacka..." />
-<meta name="description" content="Views for importing and exporting dataset records, publishing, and package downloads. Module Contents: Classes:,, DatasetPublishConfirm, Ask the user to confirm publishing a dataset.,, DatasetPacka..." />
+<meta property="og:description" content="Views for importing and exporting dataset records, publishing, and package downloads. Module Contents: Classes:,, DatasetPackageDownloadView, Download a dataset and its metadata as a ZIP package.,,..." />
+<meta name="description" content="Views for importing and exporting dataset records, publishing, and package downloads. Module Contents: Classes:,, DatasetPackageDownloadView, Download a dataset and its metadata as a ZIP package.,,..." />
 
     <title>fairdm.contrib.import_export.views &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -413,17 +414,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.name"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.title"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.title</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.heading_config"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.heading_config</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.sections"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.sections</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.form_class"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.form_class</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.form_config"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.form_config</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.check"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.check()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.get_context_data"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.get_context_data()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView"><code class="docutils literal notranslate"><span class="pre">DatasetPackageDownloadView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView.model"><code class="docutils literal notranslate"><span class="pre">DatasetPackageDownloadView.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView.get_file"><code class="docutils literal notranslate"><span class="pre">DatasetPackageDownloadView.get_file()</span></code></a></li>
@@ -457,16 +447,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm" title="fairdm.contrib.import_export.views.DatasetPublishConfirm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetPublishConfirm</span></code></a></p></td>
-<td><p>Ask the user to confirm publishing a dataset.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView" title="fairdm.contrib.import_export.views.DatasetPackageDownloadView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetPackageDownloadView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView" title="fairdm.contrib.import_export.views.DatasetPackageDownloadView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetPackageDownloadView</span></code></a></p></td>
 <td><p>Download a dataset and its metadata as a ZIP package.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.MetadataDownloadView" title="fairdm.contrib.import_export.views.MetadataDownloadView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MetadataDownloadView</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.MetadataDownloadView" title="fairdm.contrib.import_export.views.MetadataDownloadView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MetadataDownloadView</span></code></a></p></td>
 <td><p>Download a dataset’s DataCite metadata as XML.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.TableSchemaView" title="fairdm.contrib.import_export.views.TableSchemaView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TableSchemaView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.views.TableSchemaView" title="fairdm.contrib.import_export.views.TableSchemaView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TableSchemaView</span></code></a></p></td>
 <td><p>Download the Frictionless Table Schema of a type’s file, open to everyone.</p></td>
 </tr>
 </tbody>
@@ -475,64 +462,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetPublishConfirm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetPublishConfirm" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.views.generic.FormView</span></code></p>
-<p>Ask the user to confirm publishing a dataset.</p>
-<p class="rubric">Initialization</p>
-<p>Constructor. Called in the URLconf; can contain helpful extra
-keyword arguments, and other things.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.name">
-<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" aria-label="Link to this definition: name" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.name" title="Link to this definition">¶</a></dt>
-<dd><p>‘get-published’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.title">
-<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" aria-label="Link to this definition: title" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.title" title="Link to this definition">¶</a></dt>
-<dd><p>‘_(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.heading_config">
-<span class="sig-name descname"><span class="pre">heading_config</span></span><a class="headerlink" aria-label="Link to this definition: heading_config" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.heading_config" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.sections">
-<span class="sig-name descname"><span class="pre">sections</span></span><a class="headerlink" aria-label="Link to this definition: sections" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.sections" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.form_class">
-<span class="sig-name descname"><span class="pre">form_class</span></span><a class="headerlink" aria-label="Link to this definition: form_class" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.form_class" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.form_config">
-<span class="sig-name descname"><span class="pre">form_config</span></span><a class="headerlink" aria-label="Link to this definition: form_config" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.form_config" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.check">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.check" title="Link to this definition">¶</a></dt>
-<dd><p>Allow users holding the dataset’s publish permission.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPublishConfirm.get_context_data">
-<span class="sig-name descname"><span class="pre">get_context_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_context_data" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.get_context_data" title="Link to this definition">¶</a></dt>
-<dd><p>Add an empty confirmation form.</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.views.DatasetPackageDownloadView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetPackageDownloadView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetPackageDownloadView" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView" title="Link to this definition">¶</a></dt>
@@ -639,17 +568,6 @@ Http404: No import definition has the name.</p>
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.name"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.title"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.title</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.heading_config"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.heading_config</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.sections"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.sections</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.form_class"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.form_class</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.form_config"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.form_config</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.check"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.check()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPublishConfirm.get_context_data"><code class="docutils literal notranslate"><span class="pre">DatasetPublishConfirm.get_context_data()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView"><code class="docutils literal notranslate"><span class="pre">DatasetPackageDownloadView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView.model"><code class="docutils literal notranslate"><span class="pre">DatasetPackageDownloadView.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.views.DatasetPackageDownloadView.get_file"><code class="docutils literal notranslate"><span class="pre">DatasetPackageDownloadView.get_file()</span></code></a></li>

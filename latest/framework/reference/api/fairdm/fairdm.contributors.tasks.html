@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -418,7 +419,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.apply_orcid_record"><code class="docutils literal notranslate"><span class="pre">apply_orcid_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.apply_ror_record"><code class="docutils literal notranslate"><span class="pre">apply_ror_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.refresh_all_contributors"><code class="docutils literal notranslate"><span class="pre">refresh_all_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.detect_duplicate_contributors"><code class="docutils literal notranslate"><span class="pre">detect_duplicate_contributors()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -447,9 +447,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.tasks.refresh_all_contributors" title="fairdm.contributors.tasks.refresh_all_contributors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refresh_all_contributors</span></code></a></p></td>
 <td><p>Queue a sync for up to 100 ORCID and ROR identifiers whose contributor is unsynced or older than 7 days.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.tasks.detect_duplicate_contributors" title="fairdm.contributors.tasks.detect_duplicate_contributors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">detect_duplicate_contributors</span></code></a></p></td>
-<td><p>Group people who share a lowercased, trimmed name.</p></td>
 </tr>
 </tbody>
 </table>
@@ -520,15 +517,6 @@ organization: The organization it belongs to.</p>
 The number of sync tasks queued.</p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.contributors.tasks.detect_duplicate_contributors">
-<span class="sig-name descname"><span class="pre">detect_duplicate_contributors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" aria-label="Link to this definition: detect_duplicate_contributors" href="#fairdm.contributors.tasks.detect_duplicate_contributors" title="Link to this definition">¶</a></dt>
-<dd><p>Group people who share a lowercased, trimmed name.</p>
-<p>Profiles with their name withheld are left out, since they all share one name.</p>
-<p>Returns:
-A dict with <code class="docutils literal notranslate"><span class="pre">groups_found</span></code> and <code class="docutils literal notranslate"><span class="pre">total_duplicates</span></code>.</p>
-</dd></dl>
-
 </section>
 </section>
 </section>
@@ -562,7 +550,6 @@ A dict with <code class="docutils literal notranslate"><span class="pre">groups_
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.apply_orcid_record"><code class="docutils literal notranslate"><span class="pre">apply_orcid_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.apply_ror_record"><code class="docutils literal notranslate"><span class="pre">apply_ror_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.refresh_all_contributors"><code class="docutils literal notranslate"><span class="pre">refresh_all_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.tasks.detect_duplicate_contributors"><code class="docutils literal notranslate"><span class="pre">detect_duplicate_contributors()</span></code></a></li>
 </ul>
 </li>
 </ul>

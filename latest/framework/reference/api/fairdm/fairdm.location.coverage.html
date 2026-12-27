@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="fairdm.utils.location.db" />
+<meta property="og:title" content="fairdm.location.coverage" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="framework/reference/api/fairdm/fairdm.utils.location.db.html" />
+<meta property="og:url" content="framework/reference/api/fairdm/fairdm.location.coverage.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The constraints and index a model with a location lists in its own Meta. Module Contents: Functions:,, location_constraints, Return the check constraints that keep a record’s three location fields ..." />
-<meta name="description" content="The constraints and index a model with a location lists in its own Meta. Module Contents: Functions:,, location_constraints, Return the check constraints that keep a record’s three location fields ..." />
+<meta property="og:description" content="The smallest box that holds the locations of a set of records. Module Contents: Classes:,, Coverage, A box in WGS 84 degrees. A box across the 180th meridian has west greater than east.,,,, Functio..." />
+<meta name="description" content="The smallest box that holds the locations of a set of records. Module Contents: Classes:,, Coverage, A box in WGS 84 degrees. A box across the 180th meridian has west greater than east.,,,, Functio..." />
 
-    <title>fairdm.utils.location.db &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.location.coverage &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.utils.utils" href="fairdm.utils.utils.html" />
-    <link rel="prev" title="fairdm.utils.location.managers" href="fairdm.utils.location.managers.html" /> 
+    <link rel="next" title="fairdm.location.forms" href="fairdm.location.forms.html" />
+    <link rel="prev" title="fairdm.location.resources" href="fairdm.location.resources.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.utils.location.db">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.location.coverage">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -268,7 +269,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
@@ -398,23 +399,29 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../../index.html">Framework</a></li>
     <li><a href="../../python-api.html">Python API</a></li>
     <li><a href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a></li>
-    <li><a href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-    <li><a href="fairdm.utils.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.location</span></code></a></li>
-    <li aria-current="page"><span class="truncate">fairdm.utils.location.db</span></li>
+    <li><a href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
+    <li aria-current="page"><span class="truncate">fairdm.location.coverage</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.utils.location.db.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.location.coverage.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.location.db.location_constraints"><code class="docutils literal notranslate"><span class="pre">location_constraints()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.location.db.geography_index"><code class="docutils literal notranslate"><span class="pre">geography_index()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.west"><code class="docutils literal notranslate"><span class="pre">Coverage.west</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.south"><code class="docutils literal notranslate"><span class="pre">Coverage.south</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.east"><code class="docutils literal notranslate"><span class="pre">Coverage.east</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.north"><code class="docutils literal notranslate"><span class="pre">Coverage.north</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.spatial_coverage"><code class="docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -423,20 +430,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="module-fairdm.utils.location.db">
-<span id="fairdm-utils-location-db"></span><h1><a class="reference internal" href="#module-fairdm.utils.location.db" title="fairdm.utils.location.db"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.location.db</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.utils.location.db" href="#module-fairdm.utils.location.db" title="Link to this heading">¶</a></h1>
-<p>The constraints and index a model with a <code class="docutils literal notranslate"><span class="pre">location</span></code> lists in its own <code class="docutils literal notranslate"><span class="pre">Meta</span></code>.</p>
+          <section id="module-fairdm.location.coverage">
+<span id="fairdm-location-coverage"></span><h1><a class="reference internal" href="#module-fairdm.location.coverage" title="fairdm.location.coverage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location.coverage</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.location.coverage" href="#module-fairdm.location.coverage" title="Link to this heading">¶</a></h1>
+<p>The smallest box that holds the locations of a set of records.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.location.coverage.Coverage" title="fairdm.location.coverage.Coverage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Coverage</span></code></a></p></td>
+<td><p>A box in WGS 84 degrees. A box across the 180th meridian has <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than <code class="docutils literal notranslate"><span class="pre">east</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="functions">
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.utils.location.db.location_constraints" title="fairdm.utils.location.db.location_constraints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">location_constraints</span></code></a></p></td>
-<td><p>Return the check constraints that keep a record’s three location fields consistent.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.utils.location.db.geography_index" title="fairdm.utils.location.db.geography_index"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geography_index</span></code></a></p></td>
-<td><p>Return the index that distance lookups on a <code class="docutils literal notranslate"><span class="pre">location</span></code> read.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.location.coverage.spatial_coverage" title="fairdm.location.coverage.spatial_coverage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spatial_coverage</span></code></a></p></td>
+<td><p>Return the smallest box holding every location in the given querysets.</p></td>
 </tr>
 </tbody>
 </table>
@@ -444,30 +459,57 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.utils.location.db.location_constraints">
-<span class="sig-name descname"><span class="pre">location_constraints</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: location_constraints" href="#fairdm.utils.location.db.location_constraints" title="Link to this definition">¶</a></dt>
-<dd><p>Return the check constraints that keep a record’s three location fields consistent.</p>
-<p>An uncertainty is null or zero or more, and an elevation or an uncertainty needs a point.
-A concrete model lists these in its own <code class="docutils literal notranslate"><span class="pre">Meta.constraints</span></code>, because a type that subclasses
-<code class="docutils literal notranslate"><span class="pre">Sample</span></code> without a <code class="docutils literal notranslate"><span class="pre">Meta</span></code> of its own would otherwise inherit them onto a table that has
-none of the columns.</p>
-<p>Returns:
-A list of two check constraints, named from the app label and class name of the model
-that lists them.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.location.coverage.Coverage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Coverage</span></span><a class="headerlink" aria-label="Link to this definition: Coverage" href="#fairdm.location.coverage.Coverage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">typing.NamedTuple</span></code></p>
+<p>A box in WGS 84 degrees. A box across the 180th meridian has <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than <code class="docutils literal notranslate"><span class="pre">east</span></code>.</p>
+<p>Attributes:
+west: The western bound, a longitude.
+south: The southern bound, a latitude.
+east: The eastern bound, a longitude.
+north: The northern bound, a latitude.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.location.coverage.Coverage.west">
+<span class="sig-name descname"><span class="pre">west</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" aria-label="Link to this definition: west" href="#fairdm.location.coverage.Coverage.west" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.location.coverage.Coverage.south">
+<span class="sig-name descname"><span class="pre">south</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" aria-label="Link to this definition: south" href="#fairdm.location.coverage.Coverage.south" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.location.coverage.Coverage.east">
+<span class="sig-name descname"><span class="pre">east</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" aria-label="Link to this definition: east" href="#fairdm.location.coverage.Coverage.east" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.location.coverage.Coverage.north">
+<span class="sig-name descname"><span class="pre">north</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" aria-label="Link to this definition: north" href="#fairdm.location.coverage.Coverage.north" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="fairdm.utils.location.db.geography_index">
-<span class="sig-name descname"><span class="pre">geography_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: geography_index" href="#fairdm.utils.location.db.geography_index" title="Link to this definition">¶</a></dt>
-<dd><p>Return the index that distance lookups on a <code class="docutils literal notranslate"><span class="pre">location</span></code> read.</p>
-<p>The expression has to match the one the lookups cast to, or PostgreSQL will not use it. A
-model that declares its own <code class="docutils literal notranslate"><span class="pre">Meta.indexes</span></code> lists this index there, because a <code class="docutils literal notranslate"><span class="pre">Meta</span></code> that
-sets <code class="docutils literal notranslate"><span class="pre">indexes</span></code> replaces an inherited list.</p>
+<dt class="sig sig-object py" id="fairdm.location.coverage.spatial_coverage">
+<span class="sig-name descname"><span class="pre">spatial_coverage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">querysets_and_fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: spatial_coverage" href="#fairdm.location.coverage.spatial_coverage" title="Link to this definition">¶</a></dt>
+<dd><p>Return the smallest box holding every location in the given querysets.</p>
+<p>Each queryset is read twice, as longitudes in -180 to 180 and as longitudes in 0 to 360, and
+the narrower of the two boxes is kept. Locations on both sides of the 180th meridian therefore
+give a narrow box with <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than <code class="docutils literal notranslate"><span class="pre">east</span></code>, as DataCite writes it, and not one
+that spans the globe.</p>
 <p>Args:
-name: The index name, 30 characters or fewer.</p>
+*querysets_and_fields: <code class="docutils literal notranslate"><span class="pre">(queryset,</span> <span class="pre">field)</span></code> pairs, <code class="docutils literal notranslate"><span class="pre">field</span></code> naming a point column or
+a point annotation on the queryset.</p>
 <p>Returns:
-A GiST index on the location as a geography.</p>
+The <code class="docutils literal notranslate"><span class="pre">Coverage</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when nothing in the querysets is located.</p>
+<p>Example:
+<code class="docutils literal notranslate"><span class="pre">python</span>&#160;&#160;&#160;&#160; <span class="pre">spatial_coverage(</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(dataset.samples.all(),</span> <span class="pre">&quot;location&quot;),</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(dataset.measurements.with_effective_location(None),</span> <span class="pre">&quot;effective_location&quot;),</span>&#160;&#160;&#160;&#160; <span class="pre">)</span>&#160;&#160;&#160;&#160; </code></p>
 </dd></dl>
 
 </section>
@@ -477,12 +519,12 @@ A GiST index on the location as a geography.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.utils.location.managers.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.location.resources.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.location.managers</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location.resources</span></code></span></span>
               </a>
-              <a href="fairdm.utils.utils.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.utils</span></code></span></span>
+              <a href="fairdm.location.forms.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location.forms</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -495,10 +537,17 @@ A GiST index on the location as a geography.</p>
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.location.db.location_constraints"><code class="docutils literal notranslate"><span class="pre">location_constraints()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.location.db.geography_index"><code class="docutils literal notranslate"><span class="pre">geography_index()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.west"><code class="docutils literal notranslate"><span class="pre">Coverage.west</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.south"><code class="docutils literal notranslate"><span class="pre">Coverage.south</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.east"><code class="docutils literal notranslate"><span class="pre">Coverage.east</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.Coverage.north"><code class="docutils literal notranslate"><span class="pre">Coverage.north</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.coverage.spatial_coverage"><code class="docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a></li>
 </ul>
 </li>
 </ul>

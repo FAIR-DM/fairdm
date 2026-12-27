@@ -1,0 +1,22 @@
+# {py:mod}`fairdm.location`
+
+```{py:module} fairdm.location
+```
+
+```{autodoc2-docstring} fairdm.location
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.location.resources
+fairdm.location.coverage
+fairdm.location.forms
+fairdm.location.apps
+fairdm.location.managers
+fairdm.location.db
+```

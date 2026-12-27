@@ -14,6 +14,7 @@
 :maxdepth: 3
 
 fairdm.conf
+fairdm.location
 fairdm.forms
 fairdm.backups
 fairdm.management

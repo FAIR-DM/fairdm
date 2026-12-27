@@ -642,11 +642,14 @@ window.runMermaid = runMermaid;</script>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_install_quantity_formatter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Install the framework's quantity formatter on the shared pint unit registry."""</span>
-        <span class="c1"># Done here rather than in the template tag module, which Django imports only</span>
+        <span class="c1"># Done at start-up, not in the template tag module, which Django imports only</span>
         <span class="c1"># once a template loads it, so values formatted elsewhere would miss it.</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.templatetags.fairdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyFormatter</span><span class="p">,</span> <span class="n">ureg</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">quantityfield</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span> <span class="k">as</span> <span class="n">qsettings</span>
 
-        <span class="n">ureg</span><span class="o">.</span><span class="n">formatter</span> <span class="o">=</span> <span class="n">MyFormatter</span><span class="p">(</span><span class="n">registry</span><span class="o">=</span><span class="n">ureg</span><span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantityFormatter</span>
+
+        <span class="n">ureg</span> <span class="o">=</span> <span class="n">qsettings</span><span class="o">.</span><span class="n">DJANGO_PINT_UNIT_REGISTER</span>
+        <span class="n">ureg</span><span class="o">.</span><span class="n">formatter</span> <span class="o">=</span> <span class="n">QuantityFormatter</span><span class="p">(</span><span class="n">registry</span><span class="o">=</span><span class="n">ureg</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_connect_portal_roles_reconciliation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Reconcile the four portal roles after every ``migrate`` run."""</span>

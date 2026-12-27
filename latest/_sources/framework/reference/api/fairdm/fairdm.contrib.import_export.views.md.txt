@@ -15,10 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`DatasetPublishConfirm <fairdm.contrib.import_export.views.DatasetPublishConfirm>`
-  - ```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm
-    :summary:
-    ```
 * - {py:obj}`DatasetPackageDownloadView <fairdm.contrib.import_export.views.DatasetPackageDownloadView>`
   - ```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPackageDownloadView
     :summary:
@@ -34,99 +30,6 @@
 ````
 
 ### API
-
-`````{py:class} DatasetPublishConfirm(**kwargs)
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm
-
-Bases: {py:obj}`django.views.generic.FormView`
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.__init__
-```
-
-````{py:attribute} name
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.name
-:value: >
-   'get-published'
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.name
-```
-
-````
-
-````{py:attribute} title
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.title
-:value: >
-   '_(...)'
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.title
-```
-
-````
-
-````{py:attribute} heading_config
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.heading_config
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.heading_config
-```
-
-````
-
-````{py:attribute} sections
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.sections
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.sections
-```
-
-````
-
-````{py:attribute} form_class
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.form_class
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.form_class
-```
-
-````
-
-````{py:attribute} form_config
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.form_config
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.form_config
-```
-
-````
-
-````{py:method} check(request, instance, **kwargs)
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.check
-:staticmethod:
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.check
-```
-
-````
-
-````{py:method} get_context_data(**kwargs)
-:canonical: fairdm.contrib.import_export.views.DatasetPublishConfirm.get_context_data
-
-```{autodoc2-docstring} fairdm.contrib.import_export.views.DatasetPublishConfirm.get_context_data
-```
-
-````
-
-`````
 
 `````{py:class} DatasetPackageDownloadView(**kwargs)
 :canonical: fairdm.contrib.import_export.views.DatasetPackageDownloadView

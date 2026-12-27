@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.templatetags.fairdm.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Template tags and filters used across FairDM templates. Module Contents: Classes:,, MyFormatter, A pint formatter that prints quantities with two decimals and unit symbols.,,,, Functions:,, is_acti..." />
-<meta name="description" content="Template tags and filters used across FairDM templates. Module Contents: Classes:,, MyFormatter, A pint formatter that prints quantities with two decimals and unit symbols.,,,, Functions:,, is_acti..." />
+<meta property="og:description" content="Template tags and filters used across FairDM templates. Module Contents: Functions:,, is_active, Return&quot;active&quot; when the current request path starts with url.,, notation_filter, Write a c..." />
+<meta name="description" content="Template tags and filters used across FairDM templates. Module Contents: Functions:,, is_active, Return&quot;active&quot; when the current request path starts with url.,, notation_filter, Write a c..." />
 
     <title>fairdm.templatetags.fairdm &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -410,19 +411,12 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.register"><code class="docutils literal notranslate"><span class="pre">register</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.ureg"><code class="docutils literal notranslate"><span class="pre">ureg</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter"><code class="docutils literal notranslate"><span class="pre">MyFormatter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter.default_format"><code class="docutils literal notranslate"><span class="pre">MyFormatter.default_format</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter.format_uncertainty"><code class="docutils literal notranslate"><span class="pre">MyFormatter.format_uncertainty()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter.format_measurement"><code class="docutils literal notranslate"><span class="pre">MyFormatter.format_measurement()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.is_active"><code class="docutils literal notranslate"><span class="pre">is_active()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.notation_filter"><code class="docutils literal notranslate"><span class="pre">notation_filter()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.unit"><code class="docutils literal notranslate"><span class="pre">unit()</span></code></a></li>
@@ -431,13 +425,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_field"><code class="docutils literal notranslate"><span class="pre">get_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_field_and_value"><code class="docutils literal notranslate"><span class="pre">get_field_and_value()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_fields"><code class="docutils literal notranslate"><span class="pre">get_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.edit_url"><code class="docutils literal notranslate"><span class="pre">edit_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.avatar_url"><code class="docutils literal notranslate"><span class="pre">avatar_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.thumbnail_url"><code class="docutils literal notranslate"><span class="pre">thumbnail_url()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.plugin_url"><code class="docutils literal notranslate"><span class="pre">plugin_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.safe_markdown"><code class="docutils literal notranslate"><span class="pre">safe_markdown()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.has_perms"><code class="docutils literal notranslate"><span class="pre">has_perms()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.has_permission"><code class="docutils literal notranslate"><span class="pre">has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_related_field"><code class="docutils literal notranslate"><span class="pre">get_related_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.permalink"><code class="docutils literal notranslate"><span class="pre">permalink()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.on_own_profile"><code class="docutils literal notranslate"><span class="pre">on_own_profile()</span></code></a></li>
@@ -455,17 +445,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Template tags and filters used across FairDM templates.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
-<section id="classes">
-<h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.MyFormatter" title="fairdm.templatetags.fairdm.MyFormatter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MyFormatter</span></code></a></p></td>
-<td><p>A pint formatter that prints quantities with two decimals and unit symbols.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
 <section id="functions">
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
@@ -494,26 +473,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.get_fields" title="fairdm.templatetags.fairdm.get_fields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_fields</span></code></a></p></td>
 <td><p>Return the fields named, each paired with its value on an instance.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.edit_url" title="fairdm.templatetags.fairdm.edit_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">edit_url</span></code></a></p></td>
-<td><p>Return the update URL for an instance.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.avatar_url" title="fairdm.templatetags.fairdm.avatar_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">avatar_url</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.avatar_url" title="fairdm.templatetags.fairdm.avatar_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">avatar_url</span></code></a></p></td>
 <td><p>Return the contributor’s image URL, or the default user icon markup when there is none.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.thumbnail_url" title="fairdm.templatetags.fairdm.thumbnail_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thumbnail_url</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.thumbnail_url" title="fairdm.templatetags.fairdm.thumbnail_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thumbnail_url</span></code></a></p></td>
 <td><p>Return the address of an image’s thumbnail, or nothing when it cannot be made.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.plugin_url" title="fairdm.templatetags.fairdm.plugin_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plugin_url</span></code></a></p></td>
-<td><p>Return the URL of a plugin view for the current object.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.safe_markdown" title="fairdm.templatetags.fairdm.safe_markdown"><code class="xref py py-obj docutils literal notranslate"><span class="pre">safe_markdown</span></code></a></p></td>
 <td><p>Render markdown to sanitised HTML, safe to output without further escaping.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.has_perms" title="fairdm.templatetags.fairdm.has_perms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_perms</span></code></a></p></td>
-<td><p>Check whether any of the comma-separated permissions is in the permission object.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.has_permission" title="fairdm.templatetags.fairdm.has_permission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_permission</span></code></a></p></td>
-<td><p>Check whether the user holds any of the comma-separated permissions.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.templatetags.fairdm.get_related_field" title="fairdm.templatetags.fairdm.get_related_field"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_related_field</span></code></a></p></td>
 <td><p>Drill down an object’s attributes using Django-style double-underscore notation.</p></td>
@@ -568,32 +535,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dd><p>None</p>
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.MyFormatter">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MyFormatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pint.registry.UnitRegistry</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MyFormatter" href="#fairdm.templatetags.fairdm.MyFormatter" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">pint.delegates.formatter.plain.PrettyFormatter</span></code></p>
-<p>A pint formatter that prints quantities with two decimals and unit symbols.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.MyFormatter.default_format">
-<span class="sig-name descname"><span class="pre">default_format</span></span><a class="headerlink" aria-label="Link to this definition: default_format" href="#fairdm.templatetags.fairdm.MyFormatter.default_format" title="Link to this definition">¶</a></dt>
-<dd><p>‘.2f~P’</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.MyFormatter.format_uncertainty">
-<span class="sig-name descname"><span class="pre">format_uncertainty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uncertainty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unc_spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">babel_kwds</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" aria-label="Link to this definition: format_uncertainty" href="#fairdm.templatetags.fairdm.MyFormatter.format_uncertainty" title="Link to this definition">¶</a></dt>
-<dd><p>Format an uncertainty with spaces around the <code class="docutils literal notranslate"><span class="pre">±</span></code> sign.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.MyFormatter.format_measurement">
-<span class="sig-name descname"><span class="pre">format_measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measurement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meas_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">babel_kwds</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" aria-label="Link to this definition: format_measurement" href="#fairdm.templatetags.fairdm.MyFormatter.format_measurement" title="Link to this definition">¶</a></dt>
-<dd><p>Format a measurement without the surrounding parentheses.</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.templatetags.fairdm.is_active">
 <span class="sig-name descname"><span class="pre">is_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: is_active" href="#fairdm.templatetags.fairdm.is_active" title="Link to this definition">¶</a></dt>
@@ -623,7 +564,7 @@ The concept’s <code class="docutils literal notranslate"><span class="pre">sko
 <p>Args:
 unit: A unit, or a unit string such as <code class="docutils literal notranslate"><span class="pre">&quot;m&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;m/s&quot;</span></code>.</p>
 <p>Returns:
-The unit as text.</p>
+The unit as text, or the input unchanged when it is neither a string nor a unit.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -683,17 +624,6 @@ A list of <code class="docutils literal notranslate"><span class="pre">(field,</
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.edit_url">
-<span class="sig-name descname"><span class="pre">edit_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: edit_url" href="#fairdm.templatetags.fairdm.edit_url" title="Link to this definition">¶</a></dt>
-<dd><p>Return the update URL for an instance.</p>
-<p>Args:
-obj: The model instance, which needs a <code class="docutils literal notranslate"><span class="pre">uuid</span></code>.
-fields: Field names to restrict the form to, sent as a <code class="docutils literal notranslate"><span class="pre">fields</span></code> query parameter.</p>
-<p>Returns:
-The update URL, with the <code class="docutils literal notranslate"><span class="pre">fields</span></code> query parameter when <code class="docutils literal notranslate"><span class="pre">fields</span></code> is given.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="fairdm.templatetags.fairdm.avatar_url">
 <span class="sig-name descname"><span class="pre">avatar_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contributor</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: avatar_url" href="#fairdm.templatetags.fairdm.avatar_url" title="Link to this definition">¶</a></dt>
 <dd><p>Return the contributor’s image URL, or the default user icon markup when there is none.</p>
@@ -721,21 +651,6 @@ Exception: The thumbnail could not be made and <code class="docutils literal not
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.plugin_url">
-<span class="sig-name descname"><span class="pre">plugin_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: plugin_url" href="#fairdm.templatetags.fairdm.plugin_url" title="Link to this definition">¶</a></dt>
-<dd><p>Return the URL of a plugin view for the current object.</p>
-<p>Deprecated: use <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">plugin_url</span> <span class="pre">%}</span></code> from
-<code class="docutils literal notranslate"><span class="pre">fairdm.plugins.templatetags.plugin_tags</span></code>, which replaces this tag.</p>
-<p>Args:
-context: The template context, which supplies the object.
-view_name: The plugin view name.
-*args: Positional arguments for the URL.
-**kwargs: Keyword arguments for the URL.</p>
-<p>Returns:
-The URL, or an empty string when the context holds no object.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="fairdm.templatetags.fairdm.safe_markdown">
 <span class="sig-name descname"><span class="pre">safe_markdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">content</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: safe_markdown" href="#fairdm.templatetags.fairdm.safe_markdown" title="Link to this definition">¶</a></dt>
 <dd><p>Render markdown to sanitised HTML, safe to output without further escaping.</p>
@@ -743,29 +658,6 @@ The URL, or an empty string when the context holds no object.</p>
 content: The markdown source.</p>
 <p>Returns:
 The sanitised HTML, marked safe.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.has_perms">
-<span class="sig-name descname"><span class="pre">has_perms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">permission_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perms</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_perms" href="#fairdm.templatetags.fairdm.has_perms" title="Link to this definition">¶</a></dt>
-<dd><p>Check whether any of the comma-separated permissions is in the permission object.</p>
-<p>Args:
-permission_obj: A collection of permission names.
-perms: Comma-separated permission names.</p>
-<p>Returns:
-<code class="docutils literal notranslate"><span class="pre">True</span></code> when at least one of them is present.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.templatetags.fairdm.has_permission">
-<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perms</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_permission" href="#fairdm.templatetags.fairdm.has_permission" title="Link to this definition">¶</a></dt>
-<dd><p>Check whether the user holds any of the comma-separated permissions.</p>
-<p>Checks the context’s <code class="docutils literal notranslate"><span class="pre">user_permissions</span></code> first, then falls back to the user’s own permissions.</p>
-<p>Args:
-context: The template context.
-perms: Comma-separated permission names.</p>
-<p>Returns:
-<code class="docutils literal notranslate"><span class="pre">True</span></code> when at least one permission is held.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -843,19 +735,12 @@ person’s own profile.</p>
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.register"><code class="docutils literal notranslate"><span class="pre">register</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.ureg"><code class="docutils literal notranslate"><span class="pre">ureg</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter"><code class="docutils literal notranslate"><span class="pre">MyFormatter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter.default_format"><code class="docutils literal notranslate"><span class="pre">MyFormatter.default_format</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter.format_uncertainty"><code class="docutils literal notranslate"><span class="pre">MyFormatter.format_uncertainty()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.MyFormatter.format_measurement"><code class="docutils literal notranslate"><span class="pre">MyFormatter.format_measurement()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.is_active"><code class="docutils literal notranslate"><span class="pre">is_active()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.notation_filter"><code class="docutils literal notranslate"><span class="pre">notation_filter()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.unit"><code class="docutils literal notranslate"><span class="pre">unit()</span></code></a></li>
@@ -864,13 +749,9 @@ person’s own profile.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_field"><code class="docutils literal notranslate"><span class="pre">get_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_field_and_value"><code class="docutils literal notranslate"><span class="pre">get_field_and_value()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_fields"><code class="docutils literal notranslate"><span class="pre">get_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.edit_url"><code class="docutils literal notranslate"><span class="pre">edit_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.avatar_url"><code class="docutils literal notranslate"><span class="pre">avatar_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.thumbnail_url"><code class="docutils literal notranslate"><span class="pre">thumbnail_url()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.plugin_url"><code class="docutils literal notranslate"><span class="pre">plugin_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.safe_markdown"><code class="docutils literal notranslate"><span class="pre">safe_markdown()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.has_perms"><code class="docutils literal notranslate"><span class="pre">has_perms()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.has_permission"><code class="docutils literal notranslate"><span class="pre">has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.get_related_field"><code class="docutils literal notranslate"><span class="pre">get_related_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.permalink"><code class="docutils literal notranslate"><span class="pre">permalink()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.templatetags.fairdm.on_own_profile"><code class="docutils literal notranslate"><span class="pre">on_own_profile()</span></code></a></li>

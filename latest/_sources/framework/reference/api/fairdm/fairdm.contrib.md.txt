@@ -15,7 +15,6 @@
 
 fairdm.contrib.import_export
 fairdm.contrib.formats
-fairdm.contrib.location
 fairdm.contrib.identity
 fairdm.contrib.onboarding
 fairdm.contrib.activity

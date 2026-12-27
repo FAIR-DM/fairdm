@@ -472,15 +472,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="locationformmixin">
-<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.utils.location.forms.html#fairdm.utils.location.forms.LocationFormMixin" title="fairdm.utils.location.forms.LocationFormMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationFormMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationFormMixin" href="#locationformmixin" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.location.forms.html#fairdm.location.forms.LocationFormMixin" title="fairdm.location.forms.LocationFormMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationFormMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationFormMixin" href="#locationformmixin" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>What it does</strong>: A mixin in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location.forms</span></code> that gives a form the location input, the field that <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a> documents. Both mixins above include it.</p></li>
+<li><p><strong>What it does</strong>: A mixin in <code class="docutils literal notranslate"><span class="pre">fairdm.location.forms</span></code> that gives a form the location input, the field that <a class="reference internal" href="../../framework/reference/location.html"><span class="std std-doc">Location fields</span></a> documents. Both mixins above include it.</p></li>
 <li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code> of any model with the three location fields. A form that needs the location input and none of the rest uses it directly, as this form of a sediment sample’s name and location does.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationFormMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationFormMixin</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SedimentSampleLocationForm</span><span class="p">(</span><span class="n">LocationFormMixin</span><span class="p">,</span> <span class="n">forms</span><span class="o">.</span><span class="n">ModelForm</span><span class="p">):</span>

@@ -540,7 +540,7 @@ window.runMermaid = runMermaid;</script>
           </div>
         <article class="daisy-sphinx-content">
           <h1>Source code for fairdm.plugins.utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Helpers for plugin slugs, edit permission checks and address resolution."""</span>
+<span></span><span class="sd">"""Helpers for plugin slugs and address resolution."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -568,70 +568,6 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        'my-plugin-name'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">django_slugify</span><span class="p">(</span><span class="n">camel_case_to_spaces</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">))</span></div>
-
-
-
-<div class="viewcode-block" id="class_to_slug">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.plugins.utils.html#fairdm.plugins.utils.class_to_slug">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">class_to_slug</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">object</span> <span class="o">|</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Convert a class, an instance or a string to a slug. Prefer ``slugify`` in new code.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        name: A string, or an object whose ``__name__`` is used.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        The slug.</span>
-<span class="sd">    """</span>
-    <span class="n">name_str</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"__name__"</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
-        <span class="k">else</span> <span class="n">name</span>
-    <span class="p">)</span>  <span class="c1"># type: ignore[attr-defined,unused-ignore]</span>
-    <span class="k">return</span> <span class="n">slugify</span><span class="p">(</span><span class="n">name_str</span><span class="p">)</span></div>
-
-
-
-<div class="viewcode-block" id="check_has_edit_permission">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.plugins.utils.html#fairdm.plugins.utils.check_has_edit_permission">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">check_has_edit_permission</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Check whether the user may edit the object.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        request: The current request.</span>
-<span class="sd">        instance: The object being edited.</span>
-<span class="sd">        **kwargs: Unused.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        True for a superuser or the object itself, otherwise the user's change permission</span>
-<span class="sd">        on the object. None when there is no object.</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">True</span>
-
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span> <span class="o">==</span> <span class="n">instance</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">True</span>
-
-    <span class="k">if</span> <span class="n">instance</span><span class="p">:</span>
-        <span class="n">perm</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">instance</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">app_label</span><span class="si">}</span><span class="s2">.change_</span><span class="si">{</span><span class="n">instance</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">model_name</span><span class="si">}</span><span class="s2">"</span>
-        <span class="n">has_perm</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">has_perm</span><span class="p">(</span><span class="n">perm</span><span class="p">,</span> <span class="n">instance</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">has_perm</span></div>
-
-
-
-<div class="viewcode-block" id="sample_check_has_edit_permission">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.plugins.utils.html#fairdm.plugins.utils.sample_check_has_edit_permission">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">sample_check_has_edit_permission</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Allow editing a sample.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        request: The current request.</span>
-<span class="sd">        instance: The sample.</span>
-<span class="sd">        **kwargs: Unused.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        Always True.</span>
-<span class="sd">    """</span>
-    <span class="k">return</span> <span class="kc">True</span></div>
 
 
 

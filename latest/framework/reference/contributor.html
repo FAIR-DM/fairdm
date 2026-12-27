@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -410,7 +411,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#is-organization"><code class="docutils literal notranslate"><span class="pre">is_organization</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#default-identifier"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#default-identifier-icon"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#type-of"><code class="docutils literal notranslate"><span class="pre">type_of</span></code></a></li>
 </ul>
 </li>
@@ -425,11 +425,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#display-helpers">Display helpers</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#profile-image"><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-initials"><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-links-display"><code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-language-names"><code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#get-identifier-icon"><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#identifiers">Identifiers</a><ul class="daisy-toc-list">
@@ -459,9 +457,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#credit-summaries">Credit summaries</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#get-visible-contributions"><code class="docutils literal notranslate"><span class="pre">get_visible_contributions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-credit-totals"><code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#get-credit-counts"><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-role-counts"><code class="docutils literal notranslate"><span class="pre">get_role_counts()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#get-recent-contributions"><code class="docutils literal notranslate"><span class="pre">get_recent_contributions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-contributions-by-type"><code class="docutils literal notranslate"><span class="pre">get_contributions_by_type()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-collaborators"><code class="docutils literal notranslate"><span class="pre">get_collaborators()</span></code></a></li>
 </ul>
@@ -628,13 +624,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>What it does</strong>: Holds the address of the identifier type that <code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code> returns.</p></li>
 </ul>
 </section>
-<section id="default-identifier-icon">
-<span id="default_identifier_icon"></span><h3><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code><a class="headerlink" aria-label="Link to this heading: DEFAULT_IDENTIFIER_ICON" href="#default-identifier-icon" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;ORCID&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">Person</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ROR&quot;</span></code> on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Names the icon <code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code> draws.</p></li>
-</ul>
-</section>
 <section id="type-of">
 <span id="type_of"></span><h3><code class="docutils literal notranslate"><span class="pre">type_of</span></code><a class="headerlink" aria-label="Link to this heading: type_of" href="#type-of" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -646,11 +635,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">class_attributes</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the attributes the concrete classes declare."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">Person</span><span class="o">.</span><span class="n">is_organization</span><span class="p">,</span>  <span class="c1"># False</span>
-        <span class="n">Organization</span><span class="o">.</span><span class="n">DEFAULT_IDENTIFIER_ICON</span><span class="p">,</span>  <span class="c1"># "ROR"</span>
     <span class="p">)</span>
 
 
@@ -736,14 +724,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="display-helpers">
 <h2>Display helpers<a class="headerlink" aria-label="Link to this heading: Display helpers" href="#display-helpers" title="Link to this heading">¶</a></h2>
 <p>The helpers behind <code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code> are in <a class="reference internal" href="profile-helpers.html"><span class="std std-doc">Profile helpers</span></a>.</p>
-<section id="profile-image">
-<span id="profile_image"></span><h3><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code><a class="headerlink" aria-label="Link to this heading: profile_image()" href="#profile-image" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></p></li>
-<li><p><strong>What it does</strong>: Gives the image address, or the portal’s brand icon when there is no image.</p></li>
-<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
-</ul>
-</section>
 <section id="get-initials">
 <span id="get_initials"></span><h3><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code><a class="headerlink" aria-label="Link to this heading: get_initials()" href="#get-initials" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -766,14 +746,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></p></li>
 <li><p><strong>What it does</strong>: Gives one name per code in <code class="docutils literal notranslate"><span class="pre">lang</span></code>, in the active language. An unknown code stays as written.</p></li>
 <li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
-</ul>
-</section>
-<section id="get-identifier-icon">
-<span id="get_identifier_icon"></span><h3><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code><a class="headerlink" aria-label="Link to this heading: get_identifier_icon()" href="#get-identifier-icon" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></p></li>
-<li><p><strong>What it does</strong>: Draws the icon for <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code>.</p></li>
-<li><p><strong>Returns</strong>: A rendered icon.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id6" title="Link to this code">¶</a></div>
@@ -988,14 +960,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
 </ul>
 </section>
-<section id="get-credit-counts">
-<span id="get_credit_counts"></span><h3><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code><a class="headerlink" aria-label="Link to this heading: get_credit_counts()" href="#get-credit-counts" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></p></li>
-<li><p><strong>What it does</strong>: Gives the same counts, keyed by the plural verbose name.</p></li>
-<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
-</ul>
-</section>
 <section id="get-role-counts">
 <span id="get_role_counts"></span><h3><code class="docutils literal notranslate"><span class="pre">get_role_counts()</span></code><a class="headerlink" aria-label="Link to this heading: get_role_counts()" href="#get-role-counts" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -1004,16 +968,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>What it does</strong>: Counts how many credits each role label is held on.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">contributions</span></code>, the credits to count.</p></li>
 <li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Counter</span></code>.</p></li>
-</ul>
-</section>
-<section id="get-recent-contributions">
-<span id="get_recent_contributions"></span><h3><code class="docutils literal notranslate"><span class="pre">get_recent_contributions()</span></code><a class="headerlink" aria-label="Link to this heading: get_recent_contributions()" href="#get-recent-contributions" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_recent_contributions(limit=5)</span></code></p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">limit</span></code> is <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Lists the <code class="docutils literal notranslate"><span class="pre">limit</span></code> newest credits, newest first.</p></li>
-<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">limit</span></code>, how many.</p></li>
-<li><p><strong>Returns</strong>: A queryset.</p></li>
 </ul>
 </section>
 <section id="get-contributions-by-type">
@@ -1119,7 +1073,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#class-attributes">Class attributes</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#is-organization"><code class="docutils literal notranslate"><span class="pre">is_organization</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#default-identifier"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#default-identifier-icon"><code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER_ICON</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#type-of"><code class="docutils literal notranslate"><span class="pre">type_of</span></code></a></li>
 </ul>
 </li>
@@ -1134,11 +1087,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#display-helpers">Display helpers</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#profile-image"><code class="docutils literal notranslate"><span class="pre">profile_image()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-initials"><code class="docutils literal notranslate"><span class="pre">get_initials()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-links-display"><code class="docutils literal notranslate"><span class="pre">get_links_display()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-language-names"><code class="docutils literal notranslate"><span class="pre">get_language_names()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#get-identifier-icon"><code class="docutils literal notranslate"><span class="pre">get_identifier_icon()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#identifiers">Identifiers</a><ul class="daisy-toc-list">
@@ -1168,9 +1119,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#credit-summaries">Credit summaries</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#get-visible-contributions"><code class="docutils literal notranslate"><span class="pre">get_visible_contributions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-credit-totals"><code class="docutils literal notranslate"><span class="pre">get_credit_totals()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#get-credit-counts"><code class="docutils literal notranslate"><span class="pre">get_credit_counts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-role-counts"><code class="docutils literal notranslate"><span class="pre">get_role_counts()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#get-recent-contributions"><code class="docutils literal notranslate"><span class="pre">get_recent_contributions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-contributions-by-type"><code class="docutils literal notranslate"><span class="pre">get_contributions_by_type()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-collaborators"><code class="docutils literal notranslate"><span class="pre">get_collaborators()</span></code></a></li>
 </ul>

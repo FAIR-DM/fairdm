@@ -52,7 +52,7 @@
 `````{py:class} SampleFormMixin(*args, **kwargs)
 :canonical: fairdm.core.sample.forms.SampleFormMixin
 
-Bases: {py:obj}`fairdm.utils.location.forms.LocationFormMixin`, {py:obj}`fairdm.core.forms.ManagerOnlyFieldsMixin`
+Bases: {py:obj}`fairdm.location.forms.LocationFormMixin`, {py:obj}`fairdm.core.forms.ManagerOnlyFieldsMixin`
 
 ```{autodoc2-docstring} fairdm.core.sample.forms.SampleFormMixin
 ```

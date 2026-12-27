@@ -1,0 +1,70 @@
+# {py:mod}`fairdm.location.apps`
+
+```{py:module} fairdm.location.apps
+```
+
+```{autodoc2-docstring} fairdm.location.apps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`LocationConfig <fairdm.location.apps.LocationConfig>`
+  - ```{autodoc2-docstring} fairdm.location.apps.LocationConfig
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} LocationConfig(app_name, app_module)
+:canonical: fairdm.location.apps.LocationConfig
+
+Bases: {py:obj}`django.apps.AppConfig`
+
+```{autodoc2-docstring} fairdm.location.apps.LocationConfig
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.location.apps.LocationConfig.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.location.apps.LocationConfig.name
+:value: >
+   'fairdm.location'
+
+```{autodoc2-docstring} fairdm.location.apps.LocationConfig.name
+```
+
+````
+
+````{py:attribute} label
+:canonical: fairdm.location.apps.LocationConfig.label
+:value: >
+   'fairdm_location'
+
+```{autodoc2-docstring} fairdm.location.apps.LocationConfig.label
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.location.apps.LocationConfig.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.location.apps.LocationConfig.verbose_name
+```
+
+````
+
+`````

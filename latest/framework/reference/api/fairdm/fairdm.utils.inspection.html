@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.utils.inspection.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Field inspection and smart defaults for FairDM models. Provides the FieldInspector class that introspects Django models to detect field types, suggest widgets and filters, and provide smart default..." />
-<meta name="description" content="Field inspection and smart defaults for FairDM models. Provides the FieldInspector class that introspects Django models to detect field types, suggest widgets and filters, and provide smart default..." />
+<meta property="og:description" content="Field inspection and smart defaults for FairDM models. Provides the FieldInspector class that introspects Django models to find their fields, resolve field paths and choose the default fields to sh..." />
+<meta name="description" content="Field inspection and smart defaults for FairDM models. Provides the FieldInspector class that introspects Django models to find their fields, resolve field paths and choose the default fields to sh..." />
 
     <title>fairdm.utils.inspection &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -416,30 +417,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.ALWAYS_EXCLUDE"><code class="docutils literal notranslate"><span class="pre">FieldInspector.ALWAYS_EXCLUDE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.EXCLUDE_SUFFIXES"><code class="docutils literal notranslate"><span class="pre">FieldInspector.EXCLUDE_SUFFIXES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.NEVER_DEFAULT"><code class="docutils literal notranslate"><span class="pre">FieldInspector.NEVER_DEFAULT</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.DATE_PATTERNS"><code class="docutils literal notranslate"><span class="pre">FieldInspector.DATE_PATTERNS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.STATUS_PATTERNS"><code class="docutils literal notranslate"><span class="pre">FieldInspector.STATUS_PATTERNS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.RELATION_TYPES"><code class="docutils literal notranslate"><span class="pre">FieldInspector.RELATION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_field"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.has_field"><code class="docutils literal notranslate"><span class="pre">FieldInspector.has_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.should_exclude_field"><code class="docutils literal notranslate"><span class="pre">FieldInspector.should_exclude_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_default_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_default_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_safe_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_safe_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.resolve_path"><code class="docutils literal notranslate"><span class="pre">FieldInspector.resolve_path()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.close_matches"><code class="docutils literal notranslate"><span class="pre">FieldInspector.close_matches()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_all_field_names"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_all_field_names()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_date_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_date_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_choice_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_choice_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_relation_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_relation_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_text_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_text_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_boolean_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_boolean_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_numeric_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_numeric_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_file_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_file_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.suggest_widget"><code class="docutils literal notranslate"><span class="pre">FieldInspector.suggest_widget()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.suggest_filter_type"><code class="docutils literal notranslate"><span class="pre">FieldInspector.suggest_filter_type()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_default_list_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_default_list_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_default_filter_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_default_filter_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.group_fields_for_admin"><code class="docutils literal notranslate"><span class="pre">FieldInspector.group_fields_for_admin()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_field_info"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_field_info()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -453,8 +436,8 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="module-fairdm.utils.inspection">
 <span id="fairdm-utils-inspection"></span><h1><a class="reference internal" href="#module-fairdm.utils.inspection" title="fairdm.utils.inspection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.inspection</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.utils.inspection" href="#module-fairdm.utils.inspection" title="Link to this heading">¶</a></h1>
 <p>Field inspection and smart defaults for FairDM models.</p>
-<p>Provides the FieldInspector class that introspects Django models to detect field types,
-suggest widgets and filters, and provide smart defaults for configuration.</p>
+<p>Provides the FieldInspector class that introspects Django models to find their fields,
+resolve field paths and choose the default fields to show.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
@@ -474,22 +457,18 @@ suggest widgets and filters, and provide smart defaults for configuration.</p>
 <dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FieldInspector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: FieldInspector" href="#fairdm.utils.inspection.FieldInspector" title="Link to this definition">¶</a></dt>
 <dd><p>Introspects Django models to provide smart field detection and configuration.</p>
-<p>The FieldInspector analyzes a model’s fields and provides intelligent defaults for forms,
-tables, filters, and admin interfaces based on field types and patterns.</p>
+<p>The FieldInspector analyzes a model’s fields and provides the defaults the registry
+builds forms, tables and filters from.</p>
 <p>Args:
 model: The Django model class to inspect.</p>
 <p>Attributes:
 ALWAYS_EXCLUDE: Field names always left out of auto-detection.
 EXCLUDE_SUFFIXES: Name suffixes left out of auto-detection.
-NEVER_DEFAULT: Names never included by default, whatever their type.
-DATE_PATTERNS: Name fragments that mark a date field for grouping.
-STATUS_PATTERNS: Name fragments that mark a status field for grouping.
-RELATION_TYPES: The field classes that count as relations.</p>
+NEVER_DEFAULT: Names never included by default, whatever their type.</p>
 <p>Example:
 &gt;&gt;&gt; inspector = FieldInspector(MySampleModel)
-&gt;&gt;&gt; safe_fields = inspector.get_safe_fields()
-&gt;&gt;&gt; date_fields = inspector.get_date_fields()
-&gt;&gt;&gt; widget = inspector.suggest_widget(“collected_at”)</p>
+&gt;&gt;&gt; default_fields = inspector.get_default_fields()
+&gt;&gt;&gt; resolves, reason = inspector.resolve_path(“dataset__name”)</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.ALWAYS_EXCLUDE">
@@ -507,24 +486,6 @@ RELATION_TYPES: The field classes that count as relations.</p>
 <dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.NEVER_DEFAULT">
 <span class="sig-name descname"><span class="pre">NEVER_DEFAULT</span></span><a class="headerlink" aria-label="Link to this definition: NEVER_DEFAULT" href="#fairdm.utils.inspection.FieldInspector.NEVER_DEFAULT" title="Link to this definition">¶</a></dt>
 <dd><p>(‘password’,)</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.DATE_PATTERNS">
-<span class="sig-name descname"><span class="pre">DATE_PATTERNS</span></span><a class="headerlink" aria-label="Link to this definition: DATE_PATTERNS" href="#fairdm.utils.inspection.FieldInspector.DATE_PATTERNS" title="Link to this definition">¶</a></dt>
-<dd><p>[‘_at’, ‘<em>date’, ‘date</em>’, ‘created’, ‘modified’, ‘updated’]</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.STATUS_PATTERNS">
-<span class="sig-name descname"><span class="pre">STATUS_PATTERNS</span></span><a class="headerlink" aria-label="Link to this definition: STATUS_PATTERNS" href="#fairdm.utils.inspection.FieldInspector.STATUS_PATTERNS" title="Link to this definition">¶</a></dt>
-<dd><p>[‘status’, ‘state’, ‘published’, ‘active’, ‘enabled’]</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.RELATION_TYPES">
-<span class="sig-name descname"><span class="pre">RELATION_TYPES</span></span><a class="headerlink" aria-label="Link to this definition: RELATION_TYPES" href="#fairdm.utils.inspection.FieldInspector.RELATION_TYPES" title="Link to this definition">¶</a></dt>
-<dd><p>()</p>
 </dd></dl>
 
 <dl class="py method">
@@ -576,12 +537,6 @@ The default field names.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_safe_fields">
-<span class="sig-name descname"><span class="pre">get_safe_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exclude</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_safe_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_safe_fields" href="#fairdm.utils.inspection.FieldInspector.get_safe_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Deprecated name for :meth:<code class="docutils literal notranslate"><span class="pre">get_default_fields</span></code>.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.resolve_path">
 <span class="sig-name descname"><span class="pre">resolve_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.resolve_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: resolve_path" href="#fairdm.utils.inspection.FieldInspector.resolve_path" title="Link to this definition">¶</a></dt>
 <dd><p>Walk a field path, one segment at a time.</p>
@@ -602,127 +557,6 @@ name: The misspelled name.
 limit: The most matches to return.</p>
 <p>Returns:
 Up to <code class="docutils literal notranslate"><span class="pre">limit</span></code> similar field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_all_field_names">
-<span class="sig-name descname"><span class="pre">get_all_field_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_all_field_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_all_field_names" href="#fairdm.utils.inspection.FieldInspector.get_all_field_names" title="Link to this definition">¶</a></dt>
-<dd><p>Get all field names on the model.</p>
-<p>Returns:
-All field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_date_fields">
-<span class="sig-name descname"><span class="pre">get_date_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_date_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_date_fields" href="#fairdm.utils.inspection.FieldInspector.get_date_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get fields that represent dates or datetimes.</p>
-<p>Returns:
-The date, datetime and time field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_choice_fields">
-<span class="sig-name descname"><span class="pre">get_choice_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_choice_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_choice_fields" href="#fairdm.utils.inspection.FieldInspector.get_choice_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get fields that have choices defined.</p>
-<p>Returns:
-The names of fields with choices.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_relation_fields">
-<span class="sig-name descname"><span class="pre">get_relation_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_relation_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_relation_fields" href="#fairdm.utils.inspection.FieldInspector.get_relation_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get foreign key and many-to-many relationship fields.</p>
-<p>Returns:
-The relationship field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_text_fields">
-<span class="sig-name descname"><span class="pre">get_text_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_text_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_text_fields" href="#fairdm.utils.inspection.FieldInspector.get_text_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get text fields (CharField, TextField).</p>
-<p>Returns:
-The text field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_boolean_fields">
-<span class="sig-name descname"><span class="pre">get_boolean_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_boolean_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_boolean_fields" href="#fairdm.utils.inspection.FieldInspector.get_boolean_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get boolean fields.</p>
-<p>Returns:
-The boolean field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_numeric_fields">
-<span class="sig-name descname"><span class="pre">get_numeric_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_numeric_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_numeric_fields" href="#fairdm.utils.inspection.FieldInspector.get_numeric_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get numeric fields (Integer, Float, Decimal).</p>
-<p>Returns:
-The numeric field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_file_fields">
-<span class="sig-name descname"><span class="pre">get_file_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_file_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_file_fields" href="#fairdm.utils.inspection.FieldInspector.get_file_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get file and image fields.</p>
-<p>Returns:
-The file field names.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.suggest_widget">
-<span class="sig-name descname"><span class="pre">suggest_widget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.suggest_widget"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: suggest_widget" href="#fairdm.utils.inspection.FieldInspector.suggest_widget" title="Link to this definition">¶</a></dt>
-<dd><p>Suggest an appropriate widget for a field.</p>
-<p>Args:
-field_name: Name of the field.</p>
-<p>Returns:
-The widget class name, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for the default.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.suggest_filter_type">
-<span class="sig-name descname"><span class="pre">suggest_filter_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.suggest_filter_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: suggest_filter_type" href="#fairdm.utils.inspection.FieldInspector.suggest_filter_type" title="Link to this definition">¶</a></dt>
-<dd><p>Suggest an appropriate filter type for a field.</p>
-<p>Args:
-field_name: Name of the field.</p>
-<p>Returns:
-The filter class name, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for the default.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_default_list_fields">
-<span class="sig-name descname"><span class="pre">get_default_list_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_default_list_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_default_list_fields" href="#fairdm.utils.inspection.FieldInspector.get_default_list_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get default fields suitable for list and table display.</p>
-<p>Includes the name field if present, plus a few other key fields, excluding long text fields
-and relations.</p>
-<p>Returns:
-The field names suitable for tables.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_default_filter_fields">
-<span class="sig-name descname"><span class="pre">get_default_filter_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_default_filter_fields"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_default_filter_fields" href="#fairdm.utils.inspection.FieldInspector.get_default_filter_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Get default fields suitable for filtering.</p>
-<p>Includes date fields, choice fields, boolean fields, and foreign keys.</p>
-<p>Returns:
-The field names suitable for filters.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.group_fields_for_admin">
-<span class="sig-name descname"><span class="pre">group_fields_for_admin</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.group_fields_for_admin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: group_fields_for_admin" href="#fairdm.utils.inspection.FieldInspector.group_fields_for_admin" title="Link to this definition">¶</a></dt>
-<dd><p>Group fields into logical sections for admin fieldsets.</p>
-<p>Returns:
-A dictionary mapping non-empty section names to field lists.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.utils.inspection.FieldInspector.get_field_info">
-<span class="sig-name descname"><span class="pre">get_field_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/inspection.html#FieldInspector.get_field_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_field_info" href="#fairdm.utils.inspection.FieldInspector.get_field_info" title="Link to this definition">¶</a></dt>
-<dd><p>Get comprehensive information about a field.</p>
-<p>Args:
-field_name: Name of the field.</p>
-<p>Returns:
-A dictionary with field information, or <code class="docutils literal notranslate"><span class="pre">{&quot;exists&quot;:</span> <span class="pre">False}</span></code> when there is no such field.</p>
 </dd></dl>
 
 </dd></dl>
@@ -758,30 +592,12 @@ A dictionary with field information, or <code class="docutils literal notranslat
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.ALWAYS_EXCLUDE"><code class="docutils literal notranslate"><span class="pre">FieldInspector.ALWAYS_EXCLUDE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.EXCLUDE_SUFFIXES"><code class="docutils literal notranslate"><span class="pre">FieldInspector.EXCLUDE_SUFFIXES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.NEVER_DEFAULT"><code class="docutils literal notranslate"><span class="pre">FieldInspector.NEVER_DEFAULT</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.DATE_PATTERNS"><code class="docutils literal notranslate"><span class="pre">FieldInspector.DATE_PATTERNS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.STATUS_PATTERNS"><code class="docutils literal notranslate"><span class="pre">FieldInspector.STATUS_PATTERNS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.RELATION_TYPES"><code class="docutils literal notranslate"><span class="pre">FieldInspector.RELATION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_field"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.has_field"><code class="docutils literal notranslate"><span class="pre">FieldInspector.has_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.should_exclude_field"><code class="docutils literal notranslate"><span class="pre">FieldInspector.should_exclude_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_default_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_default_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_safe_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_safe_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.resolve_path"><code class="docutils literal notranslate"><span class="pre">FieldInspector.resolve_path()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.close_matches"><code class="docutils literal notranslate"><span class="pre">FieldInspector.close_matches()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_all_field_names"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_all_field_names()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_date_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_date_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_choice_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_choice_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_relation_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_relation_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_text_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_text_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_boolean_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_boolean_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_numeric_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_numeric_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_file_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_file_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.suggest_widget"><code class="docutils literal notranslate"><span class="pre">FieldInspector.suggest_widget()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.suggest_filter_type"><code class="docutils literal notranslate"><span class="pre">FieldInspector.suggest_filter_type()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_default_list_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_default_list_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_default_filter_fields"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_default_filter_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.group_fields_for_admin"><code class="docutils literal notranslate"><span class="pre">FieldInspector.group_fields_for_admin()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.inspection.FieldInspector.get_field_info"><code class="docutils literal notranslate"><span class="pre">FieldInspector.get_field_info()</span></code></a></li>
 </ul>
 </li>
 </ul>

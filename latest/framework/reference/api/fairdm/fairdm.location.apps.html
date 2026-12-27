@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="fairdm.contrib.location.apps" />
+<meta property="og:title" content="fairdm.location.apps" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.location.apps.html" />
+<meta property="og:url" content="framework/reference/api/fairdm/fairdm.location.apps.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Holds only the migrations kept for databases that already applied them. Module Contents: Classes:,, LocationConfig, Configuration for the location app.,,,, API:" />
-<meta name="description" content="Holds only the migrations kept for databases that already applied them. Module Contents: Classes:,, LocationConfig, Configuration for the location app.,,,, API:" />
+<meta property="og:description" content="App configuration for the location app. Module Contents: Classes:,, LocationConfig, Configuration for the location app.,,,, API:" />
+<meta name="description" content="App configuration for the location app. Module Contents: Classes:,, LocationConfig, Configuration for the location app.,,,, API:" />
 
-    <title>fairdm.contrib.location.apps &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.location.apps &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contrib.identity" href="fairdm.contrib.identity.html" />
-    <link rel="prev" title="fairdm.contrib.location" href="fairdm.contrib.location.html" /> 
+    <link rel="next" title="fairdm.location.managers" href="fairdm.location.managers.html" />
+    <link rel="prev" title="fairdm.location.forms" href="fairdm.location.forms.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.contrib.location.apps">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.location.apps">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -274,7 +275,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backends.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
@@ -398,13 +399,12 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../../index.html">Framework</a></li>
     <li><a href="../../python-api.html">Python API</a></li>
     <li><a href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a></li>
-    <li><a href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
-    <li><a href="fairdm.contrib.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.location</span></code></a></li>
-    <li aria-current="page"><span class="truncate">fairdm.contrib.location.apps</span></li>
+    <li><a href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
+    <li aria-current="page"><span class="truncate">fairdm.location.apps</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.contrib.location.apps.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.location.apps.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
@@ -413,10 +413,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig"><code class="docutils literal notranslate"><span class="pre">LocationConfig</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig.name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig.label"><code class="docutils literal notranslate"><span class="pre">LocationConfig.label</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig.verbose_name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.verbose_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig"><code class="docutils literal notranslate"><span class="pre">LocationConfig</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig.name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig.label"><code class="docutils literal notranslate"><span class="pre">LocationConfig.label</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig.verbose_name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.verbose_name</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -427,16 +427,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="module-fairdm.contrib.location.apps">
-<span id="fairdm-contrib-location-apps"></span><h1><a class="reference internal" href="#module-fairdm.contrib.location.apps" title="fairdm.contrib.location.apps"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.location.apps</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib.location.apps" href="#module-fairdm.contrib.location.apps" title="Link to this heading">¶</a></h1>
-<p>Holds only the migrations kept for databases that already applied them.</p>
+          <section id="module-fairdm.location.apps">
+<span id="fairdm-location-apps"></span><h1><a class="reference internal" href="#module-fairdm.location.apps" title="fairdm.location.apps"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location.apps</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.location.apps" href="#module-fairdm.location.apps" title="Link to this heading">¶</a></h1>
+<p>App configuration for the location app.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.location.apps.LocationConfig" title="fairdm.contrib.location.apps.LocationConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocationConfig</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.location.apps.LocationConfig" title="fairdm.location.apps.LocationConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocationConfig</span></code></a></p></td>
 <td><p>Configuration for the location app.</p></td>
 </tr>
 </tbody>
@@ -446,26 +446,26 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.location.apps.LocationConfig">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LocationConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_module</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/location/apps.html#LocationConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: LocationConfig" href="#fairdm.contrib.location.apps.LocationConfig" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.location.apps.LocationConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LocationConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_module</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/location/apps.html#LocationConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: LocationConfig" href="#fairdm.location.apps.LocationConfig" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.apps.AppConfig</span></code></p>
 <p>Configuration for the location app.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.location.apps.LocationConfig.name">
-<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" aria-label="Link to this definition: name" href="#fairdm.contrib.location.apps.LocationConfig.name" title="Link to this definition">¶</a></dt>
-<dd><p>‘fairdm.contrib.location’</p>
+<dt class="sig sig-object py" id="fairdm.location.apps.LocationConfig.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" aria-label="Link to this definition: name" href="#fairdm.location.apps.LocationConfig.name" title="Link to this definition">¶</a></dt>
+<dd><p>‘fairdm.location’</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.location.apps.LocationConfig.label">
-<span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" aria-label="Link to this definition: label" href="#fairdm.contrib.location.apps.LocationConfig.label" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.location.apps.LocationConfig.label">
+<span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" aria-label="Link to this definition: label" href="#fairdm.location.apps.LocationConfig.label" title="Link to this definition">¶</a></dt>
 <dd><p>‘fairdm_location’</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.location.apps.LocationConfig.verbose_name">
-<span class="sig-name descname"><span class="pre">verbose_name</span></span><a class="headerlink" aria-label="Link to this definition: verbose_name" href="#fairdm.contrib.location.apps.LocationConfig.verbose_name" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.location.apps.LocationConfig.verbose_name">
+<span class="sig-name descname"><span class="pre">verbose_name</span></span><a class="headerlink" aria-label="Link to this definition: verbose_name" href="#fairdm.location.apps.LocationConfig.verbose_name" title="Link to this definition">¶</a></dt>
 <dd><p>‘_(…)’</p>
 </dd></dl>
 
@@ -478,12 +478,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contrib.location.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.location.forms.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.location</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location.forms</span></code></span></span>
               </a>
-              <a href="fairdm.contrib.identity.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.identity</span></code></span></span>
+              <a href="fairdm.location.managers.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location.managers</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -498,10 +498,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig"><code class="docutils literal notranslate"><span class="pre">LocationConfig</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig.name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig.label"><code class="docutils literal notranslate"><span class="pre">LocationConfig.label</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.location.apps.LocationConfig.verbose_name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.verbose_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig"><code class="docutils literal notranslate"><span class="pre">LocationConfig</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig.name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig.label"><code class="docutils literal notranslate"><span class="pre">LocationConfig.label</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.location.apps.LocationConfig.verbose_name"><code class="docutils literal notranslate"><span class="pre">LocationConfig.verbose_name</span></code></a></li>
 </ul>
 </li>
 </ul>

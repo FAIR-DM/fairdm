@@ -60,7 +60,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="fairdm.db.indexes" href="fairdm.db.indexes.html" />
-    <link rel="prev" title="fairdm.db.managers" href="fairdm.db.managers.html" /> 
+    <link rel="prev" title="fairdm.db.fields" href="fairdm.db.fields.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -428,14 +429,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PrefetchPolymorphicManager.queryset_class"><code class="docutils literal notranslate"><span class="pre">PrefetchPolymorphicManager.queryset_class</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicQuerySet"><code class="docutils literal notranslate"><span class="pre">PolymorphicQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicQuerySet.delete"><code class="docutils literal notranslate"><span class="pre">PolymorphicQuerySet.delete()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicManager.queryset_class"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager.queryset_class</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicModel"><code class="docutils literal notranslate"><span class="pre">PolymorphicModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicModel.objects"><code class="docutils literal notranslate"><span class="pre">PolymorphicModel.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicModel.prefetch_manager"><code class="docutils literal notranslate"><span class="pre">PolymorphicModel.prefetch_manager</span></code></a></li>
@@ -476,12 +469,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.db.models.PrefetchPolymorphicManager" title="fairdm.db.models.PrefetchPolymorphicManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PrefetchPolymorphicManager</span></code></a></p></td>
 <td><p>A polymorphic manager whose querysets also support auto-prefetching.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.db.models.PolymorphicQuerySet" title="fairdm.db.models.PolymorphicQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicQuerySet</span></code></a></p></td>
-<td><p>A polymorphic queryset whose bulk delete removes the polymorphic objects correctly.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.db.models.PolymorphicManager" title="fairdm.db.models.PolymorphicManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a></p></td>
-<td><p>A polymorphic manager that serves <code class="docutils literal notranslate"><span class="pre">PolymorphicQuerySet</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.db.models.PolymorphicModel" title="fairdm.db.models.PolymorphicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicModel</span></code></a></p></td>
 <td><p>An abstract base for polymorphic models with auto-prefetching managers.</p></td>
@@ -565,33 +552,6 @@ modified: Updated to the current date and time whenever the record is saved.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.db.models.PolymorphicQuerySet">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: PolymorphicQuerySet" href="#fairdm.db.models.PolymorphicQuerySet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.managers.PolymorphicQuerySet</span></code></p>
-<p>A polymorphic queryset whose bulk delete removes the polymorphic objects correctly.</p>
-<p class="rubric">Initialization</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.db.models.PolymorphicQuerySet.delete">
-<span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: delete" href="#fairdm.db.models.PolymorphicQuerySet.delete" title="Link to this definition">¶</a></dt>
-<dd><p>Delete the queryset as base-class rows, so every polymorphic subclass row goes too.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.db.models.PolymorphicManager">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicManager</span></span><a class="headerlink" aria-label="Link to this definition: PolymorphicManager" href="#fairdm.db.models.PolymorphicManager" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.managers.PolymorphicManager</span></code></p>
-<p>A polymorphic manager that serves <code class="docutils literal notranslate"><span class="pre">PolymorphicQuerySet</span></code>.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.db.models.PolymorphicManager.queryset_class">
-<span class="sig-name descname"><span class="pre">queryset_class</span></span><a class="headerlink" aria-label="Link to this definition: queryset_class" href="#fairdm.db.models.PolymorphicManager.queryset_class" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.db.models.PolymorphicModel">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: PolymorphicModel" href="#fairdm.db.models.PolymorphicModel" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.models.PolymorphicModel</span></code></p>
@@ -632,9 +592,9 @@ prefetch_manager: The manager auto-prefetch uses for related lookups.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.db.managers.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.db.fields.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db.managers</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db.fields</span></code></span></span>
               </a>
               <a href="fairdm.db.indexes.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db.indexes</span></code></span></span>
@@ -666,14 +626,6 @@ prefetch_manager: The manager auto-prefetch uses for related lookups.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PrefetchPolymorphicQuerySet"><code class="docutils literal notranslate"><span class="pre">PrefetchPolymorphicQuerySet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PrefetchPolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PrefetchPolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PrefetchPolymorphicManager.queryset_class"><code class="docutils literal notranslate"><span class="pre">PrefetchPolymorphicManager.queryset_class</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicQuerySet"><code class="docutils literal notranslate"><span class="pre">PolymorphicQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicQuerySet.delete"><code class="docutils literal notranslate"><span class="pre">PolymorphicQuerySet.delete()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicManager.queryset_class"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager.queryset_class</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.db.models.PolymorphicModel"><code class="docutils literal notranslate"><span class="pre">PolymorphicModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

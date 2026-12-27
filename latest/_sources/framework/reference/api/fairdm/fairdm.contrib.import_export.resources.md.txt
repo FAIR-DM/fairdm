@@ -58,7 +58,7 @@ Bases: {py:obj}`Exception`
 `````{py:class} RecordResource(dataset, mode: str = 'both', empty: str = 'keep')
 :canonical: fairdm.contrib.import_export.resources.RecordResource
 
-Bases: {py:obj}`fairdm.utils.location.resources.LocatedResourceMixin`, {py:obj}`import_export.resources.ModelResource`
+Bases: {py:obj}`fairdm.location.resources.LocatedResourceMixin`, {py:obj}`import_export.resources.ModelResource`
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.resources.RecordResource
 ```

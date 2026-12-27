@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../framework/reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -427,9 +428,9 @@ of its own that several records point to.</p>
 <p>This replaces the <code class="docutils literal notranslate"><span class="pre">Point</span></code> model, which every sample and contributor at the same coordinates
 shared.</p>
 <p>The three fields are declared on <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> themselves, not on a shared base
-model, and the code that reads and writes them lives in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location</span></code>. The app
-<code class="docutils literal notranslate"><span class="pre">fairdm.contrib.location</span></code> stays installed holding only the migrations of the old <code class="docutils literal notranslate"><span class="pre">Point</span></code> model,
-because the historical sample and contributor migrations depend on its app label.</p>
+model, and the code that reads and writes them lives in <code class="docutils literal notranslate"><span class="pre">fairdm.location</span></code>. The app
+is installed and also holds the migrations of the old <code class="docutils literal notranslate"><span class="pre">Point</span></code> model, because the historical sample
+and contributor migrations depend on its app label.</p>
 </section>
 <section id="why">
 <h2>Why<a class="headerlink" aria-label="Link to this heading: Why" href="#why" title="Link to this heading">¶</a></h2>

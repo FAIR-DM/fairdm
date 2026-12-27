@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -460,7 +461,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="location">
 <h1>Location<a class="headerlink" aria-label="Link to this heading: Location" href="#location" title="Link to this heading">¶</a></h1>
 <p>A record holds its own place as a value, not as a row of a model of its own.</p>
-<p>A sample and a measurement carry <code class="docutils literal notranslate"><span class="pre">location</span></code>, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code>, an organization carries <code class="docutils literal notranslate"><span class="pre">location</span></code> alone and a person carries none. A measurement borrows its sample’s place only for a viewer who may open the sample. <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.location</span></code> has no model, and holds only the migrations of the shared <code class="docutils literal notranslate"><span class="pre">Point</span></code> model that the fields replaced.</p>
+<p>A sample and a measurement carry <code class="docutils literal notranslate"><span class="pre">location</span></code>, <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code>, an organization carries <code class="docutils literal notranslate"><span class="pre">location</span></code> alone and a person carries none. A measurement borrows its sample’s place only for a viewer who may open the sample. <code class="docutils literal notranslate"><span class="pre">fairdm.location</span></code> has no model, and holds only the migrations of the shared <code class="docutils literal notranslate"><span class="pre">Point</span></code> model that the fields replaced.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
 <p>Three fields hold a place, and a model that declares them has the queryset methods, the input and the file columns that follow.</p>
@@ -517,14 +518,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>The database holds the rules. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. Each model lists the two constraints and an index in its own <code class="docutils literal notranslate"><span class="pre">Meta</span></code>, built with the helpers below.</p>
 <section id="location-constraints">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.db.html#fairdm.utils.location.db.location_constraints" title="fairdm.utils.location.db.location_constraints"><code class="xref py py-func docutils literal notranslate"><span class="pre">location_constraints()</span></code></a><a class="headerlink" aria-label="Link to this heading: location_constraints()" href="#location-constraints" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.db.html#fairdm.location.db.location_constraints" title="fairdm.location.db.location_constraints"><code class="xref py py-func docutils literal notranslate"><span class="pre">location_constraints()</span></code></a><a class="headerlink" aria-label="Link to this heading: location_constraints()" href="#location-constraints" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">location_constraints()</span></code></p></li>
 <li><p><strong>Returns</strong>: Two check constraints named <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;_&lt;class&gt;_uncertainty_not_negative</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;app_label&gt;_&lt;class&gt;_extras_need_location</span></code>.</p></li>
 </ul>
 </section>
 <section id="geography-index">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.db.html#fairdm.utils.location.db.geography_index" title="fairdm.utils.location.db.geography_index"><code class="xref py py-func docutils literal notranslate"><span class="pre">geography_index()</span></code></a><a class="headerlink" aria-label="Link to this heading: geography_index()" href="#geography-index" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.db.html#fairdm.location.db.geography_index" title="fairdm.location.db.geography_index"><code class="xref py py-func docutils literal notranslate"><span class="pre">geography_index()</span></code></a><a class="headerlink" aria-label="Link to this heading: geography_index()" href="#geography-index" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">geography_index(name)</span></code></p></li>
 <li><p><strong>Accepts</strong>: A <code class="docutils literal notranslate"><span class="pre">name</span></code> of 30 characters or fewer.</p></li>
@@ -533,7 +534,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">reference/location.py</span><a class="headerlink" aria-label="Link to this code: reference/location.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">station_options</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">geography_index</span><span class="p">,</span> <span class="n">location_constraints</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">geography_index</span><span class="p">,</span> <span class="n">location_constraints</span>
 
     <span class="c1"># The two lists a model of your own puts in its Meta</span>
     <span class="n">indexes</span> <span class="o">=</span> <span class="p">[</span><span class="n">geography_index</span><span class="p">(</span><span class="s2">"station_location_geog_idx"</span><span class="p">)]</span>
@@ -548,7 +549,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="queryset-methods">
 <h2>Queryset methods<a class="headerlink" aria-label="Link to this heading: Queryset methods" href="#queryset-methods" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.utils.location.managers.html#fairdm.utils.location.managers.LocatedQuerySet" title="fairdm.utils.location.managers.LocatedQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code></a> gives the lookups to the querysets of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code>. Each returns a queryset that combines with any other filter, and none hides a private record, so <code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code> goes on before a result is shown. A point given without a reference system is read as WGS 84.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.location.managers.html#fairdm.location.managers.LocatedQuerySet" title="fairdm.location.managers.LocatedQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedQuerySet</span></code></a> gives the lookups to the querysets of <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code>. Each returns a queryset that combines with any other filter, and none hides a private record, so <code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code> goes on before a result is shown. A point given without a reference system is read as WGS 84.</p>
 <section id="inside">
 <h3><code class="docutils literal notranslate"><span class="pre">inside()</span></code><a class="headerlink" aria-label="Link to this heading: inside()" href="#inside" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -644,7 +645,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="expressions">
 <h2>Expressions<a class="headerlink" aria-label="Link to this heading: Expressions" href="#expressions" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.utils.location.managers.html#fairdm.utils.location.managers.Spatial" title="fairdm.utils.location.managers.Spatial"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spatial</span></code></a> groups the static methods the lookups share, and <code class="docutils literal notranslate"><span class="pre">WGS84</span></code> is <code class="docutils literal notranslate"><span class="pre">4326</span></code>.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.location.managers.html#fairdm.location.managers.Spatial" title="fairdm.location.managers.Spatial"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spatial</span></code></a> groups the static methods the lookups share, and <code class="docutils literal notranslate"><span class="pre">WGS84</span></code> is <code class="docutils literal notranslate"><span class="pre">4326</span></code>.</p>
 <section id="spatial-polygon">
 <span id="spatialpolygon"></span><h3><code class="docutils literal notranslate"><span class="pre">Spatial.polygon()</span></code><a class="headerlink" aria-label="Link to this heading: Spatial.polygon()" href="#spatial-polygon" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -682,7 +683,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">spatial_helpers</span><span class="p">():</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.managers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spatial</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.managers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spatial</span>
 
     <span class="n">box</span> <span class="o">=</span> <span class="n">Spatial</span><span class="o">.</span><span class="n">polygon</span><span class="p">((</span><span class="mi">170</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">170</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">))</span>
     <span class="n">point</span> <span class="o">=</span> <span class="n">Spatial</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">))</span>
@@ -700,7 +701,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Spatial coverage<a class="headerlink" aria-label="Link to this heading: Spatial coverage" href="#spatial-coverage" title="Link to this heading">¶</a></h2>
 <p>Coverage is the smallest box around a set of places, which a dataset or a project reports for the records a viewer may see.</p>
 <section id="id1">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.coverage.html#fairdm.utils.location.coverage.spatial_coverage" title="fairdm.utils.location.coverage.spatial_coverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a><a class="headerlink" aria-label="Link to this heading: spatial_coverage()" href="#id1" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.coverage.html#fairdm.location.coverage.spatial_coverage" title="fairdm.location.coverage.spatial_coverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">spatial_coverage()</span></code></a><a class="headerlink" aria-label="Link to this heading: spatial_coverage()" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">spatial_coverage(*querysets_and_fields)</span></code></p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">(queryset,</span> <span class="pre">field)</span></code> pairs.</p></li>
@@ -709,7 +710,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="coverage">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.coverage.html#fairdm.utils.location.coverage.Coverage" title="fairdm.utils.location.coverage.Coverage"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coverage</span></code></a><a class="headerlink" aria-label="Link to this heading: Coverage" href="#coverage" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.coverage.html#fairdm.location.coverage.Coverage" title="fairdm.location.coverage.Coverage"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coverage</span></code></a><a class="headerlink" aria-label="Link to this heading: Coverage" href="#coverage" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">Coverage(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code></p></li>
 <li><p><strong>What it does</strong>: Is a named tuple of the four edges, in WGS 84 degrees.</p></li>
@@ -729,9 +730,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="the-input">
 <h2>The input<a class="headerlink" aria-label="Link to this heading: The input" href="#the-input" title="Link to this heading">¶</a></h2>
-<p>The input is how a form asks for a place. All the names below are in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.location.forms</span></code>.</p>
+<p>The input is how a form asks for a place. All the names below are in <code class="docutils literal notranslate"><span class="pre">fairdm.location.forms</span></code>.</p>
 <section id="id2">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.forms.html#fairdm.utils.location.forms.Location" title="fairdm.utils.location.forms.Location"><code class="xref py py-class docutils literal notranslate"><span class="pre">Location</span></code></a><a class="headerlink" aria-label="Link to this heading: Location" href="#id2" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.forms.html#fairdm.location.forms.Location" title="fairdm.location.forms.Location"><code class="xref py py-class docutils literal notranslate"><span class="pre">Location</span></code></a><a class="headerlink" aria-label="Link to this heading: Location" href="#id2" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">Location(point,</span> <span class="pre">elevation=None,</span> <span class="pre">uncertainty=None)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -739,7 +740,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="locationfield">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.forms.html#fairdm.utils.location.forms.LocationField" title="fairdm.utils.location.forms.LocationField"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationField</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationField" href="#locationfield" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.forms.html#fairdm.location.forms.LocationField" title="fairdm.location.forms.LocationField"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationField</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationField" href="#locationfield" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">LocationField(full=True,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>What it does</strong>: Is a field of a latitude and a longitude, and an elevation and an uncertainty unless <code class="docutils literal notranslate"><span class="pre">full=False</span></code>. It is not required unless told, and it cleans to <code class="docutils literal notranslate"><span class="pre">None</span></code> when every input is empty.</p></li>
@@ -749,21 +750,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="locationwidget">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.forms.html#fairdm.utils.location.forms.LocationWidget" title="fairdm.utils.location.forms.LocationWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationWidget</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationWidget" href="#locationwidget" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.forms.html#fairdm.location.forms.LocationWidget" title="fairdm.location.forms.LocationWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationWidget</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationWidget" href="#locationwidget" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">LocationWidget(full=True,</span> <span class="pre">attrs=None)</span></code></p></li>
 <li><p><strong>What it does</strong>: Draws the inputs with <code class="docutils literal notranslate"><span class="pre">location/widgets/location.html</span></code>, with <code class="docutils literal notranslate"><span class="pre">full</span></code> and <code class="docutils literal notranslate"><span class="pre">parts</span></code> in the context.</p></li>
 </ul>
 </section>
 <section id="locationformmixin">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.forms.html#fairdm.utils.location.forms.LocationFormMixin" title="fairdm.utils.location.forms.LocationFormMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationFormMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationFormMixin" href="#locationformmixin" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.forms.html#fairdm.location.forms.LocationFormMixin" title="fairdm.location.forms.LocationFormMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocationFormMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: LocationFormMixin" href="#locationformmixin" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>What it does</strong>: Puts a full <code class="docutils literal notranslate"><span class="pre">LocationField</span></code> in place of <code class="docutils literal notranslate"><span class="pre">location</span></code> on a <code class="docutils literal notranslate"><span class="pre">ModelForm</span></code>, and drops <code class="docutils literal notranslate"><span class="pre">location_elevation</span></code> and <code class="docutils literal notranslate"><span class="pre">location_uncertainty</span></code> from its fields. <code class="docutils literal notranslate"><span class="pre">SampleFormMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementFormMixin</span></code> include it.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id9">
 <div class="code-block-caption"><span class="caption-text">reference/location.py</span><a class="headerlink" aria-label="Link to this code: reference/location.py" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clean_location</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationField</span>
 
     <span class="n">location</span> <span class="o">=</span> <span class="n">LocationField</span><span class="p">()</span><span class="o">.</span><span class="n">clean</span><span class="p">([</span><span class="s2">"49.0094"</span><span class="p">,</span> <span class="s2">"8.4115"</span><span class="p">,</span> <span class="s2">"112"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">location</span><span class="o">.</span><span class="n">point</span><span class="o">.</span><span class="n">srid</span><span class="p">,</span> <span class="n">location</span><span class="o">.</span><span class="n">elevation</span><span class="p">,</span> <span class="n">location</span><span class="o">.</span><span class="n">uncertainty</span>
@@ -773,7 +774,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="k">def</span><span class="w"> </span><span class="nf">spatial_helpers</span><span class="p">():</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.managers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spatial</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.managers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spatial</span>
 
     <span class="n">box</span> <span class="o">=</span> <span class="n">Spatial</span><span class="o">.</span><span class="n">polygon</span><span class="p">((</span><span class="mi">170</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">170</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">))</span>
     <span class="n">point</span> <span class="o">=</span> <span class="n">Spatial</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">8.4037</span><span class="p">,</span> <span class="mf">49.0069</span><span class="p">))</span>
@@ -783,7 +784,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">location_columns</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOCATION_COLUMNS</span><span class="p">,</span> <span class="n">location_fields</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOCATION_COLUMNS</span><span class="p">,</span> <span class="n">location_fields</span>
 
     <span class="k">return</span> <span class="n">LOCATION_COLUMNS</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">location_fields</span><span class="p">())</span>
     <span class="c1"># (("latitude", "longitude", "location_elevation", "location_uncertainty"), ...)</span>
@@ -832,26 +833,26 @@ Core 15,C-15,,,,
 </div>
 </div>
 <section id="location-columns">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.LOCATION_COLUMNS" title="fairdm.utils.location.resources.LOCATION_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">LOCATION_COLUMNS</span></code></a><a class="headerlink" aria-label="Link to this heading: LOCATION_COLUMNS" href="#location-columns" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.resources.html#fairdm.location.resources.LOCATION_COLUMNS" title="fairdm.location.resources.LOCATION_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">LOCATION_COLUMNS</span></code></a><a class="headerlink" aria-label="Link to this heading: LOCATION_COLUMNS" href="#location-columns" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>What it does</strong>: Names the four columns, in order.</p></li>
 </ul>
 </section>
 <section id="location-fields">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.location_fields" title="fairdm.utils.location.resources.location_fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">location_fields()</span></code></a><a class="headerlink" aria-label="Link to this heading: location_fields()" href="#location-fields" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.resources.html#fairdm.location.resources.location_fields" title="fairdm.location.resources.location_fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">location_fields()</span></code></a><a class="headerlink" aria-label="Link to this heading: location_fields()" href="#location-fields" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">location_fields()</span></code></p></li>
 <li><p><strong>Returns</strong>: The four fields, keyed by column name.</p></li>
 </ul>
 </section>
 <section id="locatedresourcemixin">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.LocatedResourceMixin" title="fairdm.utils.location.resources.LocatedResourceMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedResourceMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: LocatedResourceMixin" href="#locatedresourcemixin" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.resources.html#fairdm.location.resources.LocatedResourceMixin" title="fairdm.location.resources.LocatedResourceMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocatedResourceMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: LocatedResourceMixin" href="#locatedresourcemixin" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>What it does</strong>: Replaces <code class="docutils literal notranslate"><span class="pre">location</span></code> among a resource’s fields with the four columns, and has <code class="docutils literal notranslate"><span class="pre">expand_order(order)</span></code>, <code class="docutils literal notranslate"><span class="pre">set_location(instance,</span> <span class="pre">row)</span></code> and the import and export orders. <code class="docutils literal notranslate"><span class="pre">RecordResource</span></code> includes it.</p></li>
 </ul>
 </section>
 <section id="coordinatefield">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.CoordinateField" title="fairdm.utils.location.resources.CoordinateField"><code class="xref py py-class docutils literal notranslate"><span class="pre">CoordinateField</span></code></a><a class="headerlink" aria-label="Link to this heading: CoordinateField" href="#coordinatefield" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.resources.html#fairdm.location.resources.CoordinateField" title="fairdm.location.resources.CoordinateField"><code class="xref py py-class docutils literal notranslate"><span class="pre">CoordinateField</span></code></a><a class="headerlink" aria-label="Link to this heading: CoordinateField" href="#coordinatefield" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">CoordinateField(axis)</span></code></p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">axis</span></code> as <code class="docutils literal notranslate"><span class="pre">&quot;lat&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;lon&quot;</span></code>.</p></li>
@@ -859,14 +860,14 @@ Core 15,C-15,,,,
 </ul>
 </section>
 <section id="measurewidget">
-<h3><a class="reference internal" href="api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.MeasureWidget" title="fairdm.utils.location.resources.MeasureWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasureWidget</span></code></a><a class="headerlink" aria-label="Link to this heading: MeasureWidget" href="#measurewidget" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.location.resources.html#fairdm.location.resources.MeasureWidget" title="fairdm.location.resources.MeasureWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasureWidget</span></code></a><a class="headerlink" aria-label="Link to this heading: MeasureWidget" href="#measurewidget" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>What it does</strong>: Reads a number cell, writes the number or an empty cell, and refuses <code class="docutils literal notranslate"><span class="pre">nan</span></code> and infinite values.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id11">
 <div class="code-block-caption"><span class="caption-text">reference/location.py</span><a class="headerlink" aria-label="Link to this code: reference/location.py" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">location_columns</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.location.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOCATION_COLUMNS</span><span class="p">,</span> <span class="n">location_fields</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.location.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOCATION_COLUMNS</span><span class="p">,</span> <span class="n">location_fields</span>
 
     <span class="k">return</span> <span class="n">LOCATION_COLUMNS</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">location_fields</span><span class="p">())</span>
     <span class="c1"># (("latitude", "longitude", "location_elevation", "location_uncertainty"), ...)</span>

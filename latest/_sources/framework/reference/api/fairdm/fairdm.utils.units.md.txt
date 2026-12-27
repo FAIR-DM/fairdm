@@ -1,0 +1,66 @@
+# {py:mod}`fairdm.utils.units`
+
+```{py:module} fairdm.utils.units
+```
+
+```{autodoc2-docstring} fairdm.utils.units
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`QuantityFormatter <fairdm.utils.units.QuantityFormatter>`
+  - ```{autodoc2-docstring} fairdm.utils.units.QuantityFormatter
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} QuantityFormatter(registry: pint.registry.UnitRegistry | None = None)
+:canonical: fairdm.utils.units.QuantityFormatter
+
+Bases: {py:obj}`pint.delegates.formatter.plain.PrettyFormatter`
+
+```{autodoc2-docstring} fairdm.utils.units.QuantityFormatter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.utils.units.QuantityFormatter.__init__
+```
+
+````{py:attribute} default_format
+:canonical: fairdm.utils.units.QuantityFormatter.default_format
+:value: >
+   '.2f~P'
+
+```{autodoc2-docstring} fairdm.utils.units.QuantityFormatter.default_format
+```
+
+````
+
+````{py:method} format_uncertainty(uncertainty, unc_spec: str = '', sort_func=None, **babel_kwds) -> str
+:canonical: fairdm.utils.units.QuantityFormatter.format_uncertainty
+
+```{autodoc2-docstring} fairdm.utils.units.QuantityFormatter.format_uncertainty
+```
+
+````
+
+````{py:method} format_measurement(measurement, meas_spec='', sort_func=None, **babel_kwds) -> str
+:canonical: fairdm.utils.units.QuantityFormatter.format_measurement
+
+```{autodoc2-docstring} fairdm.utils.units.QuantityFormatter.format_measurement
+```
+
+````
+
+`````

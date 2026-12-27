@@ -47,7 +47,7 @@
 
 ### API
 
-`````{py:class} FairDMTemplateView(**kwargs)
+````{py:class} FairDMTemplateView(**kwargs)
 :canonical: fairdm.views.base.FairDMTemplateView
 
 Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPTemplateView`
@@ -61,17 +61,7 @@ Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPTemplateView`
 ```{autodoc2-docstring} fairdm.views.base.FairDMTemplateView.__init__
 ```
 
-````{py:attribute} template_name
-:canonical: fairdm.views.base.FairDMTemplateView.template_name
-:value: >
-   'page_view.html'
-
-```{autodoc2-docstring} fairdm.views.base.FairDMTemplateView.template_name
-```
-
 ````
-
-`````
 
 `````{py:class} FairDMListView(**kwargs)
 :canonical: fairdm.views.base.FairDMListView

@@ -315,7 +315,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Two things on the lists are meant for a superuser:</p>
 <ul class="simple">
 <li><p><strong>Export as fixture</strong> writes the ticked records as a Django fixture. You are offered it whenever you can open the list, but if you are not a superuser you are sent back with “Sorry you do not have rights to execute this action”.</p></li>
-<li><p>You load a fixture file at <code class="docutils literal notranslate"><span class="pre">/admin/upload-fixture/</span></code>. A fixture writes straight into the tables, past every rule the forms apply, so load only data you exported from the same portal.</p></li>
+<li><p>You load a fixture file at <code class="docutils literal notranslate"><span class="pre">/admin/upload-fixture/</span></code> on a portal that runs in development. A portal that runs in production answers that address with a 403 page, and so does it to anyone who is not a superuser, because a fixture writes straight into the tables, past every rule the forms apply, and can overwrite accounts and permissions. To load data into a production portal, run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">loaddata</span></code> on the server.</p></li>
 </ul>
 </section>
 </section>

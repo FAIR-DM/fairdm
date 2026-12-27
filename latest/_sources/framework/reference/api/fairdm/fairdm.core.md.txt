@@ -27,14 +27,12 @@ fairdm.core.dataset
 
 fairdm.core.vocabularies
 fairdm.core.utils
-fairdm.core.admin
 fairdm.core.searching
 fairdm.core.abstract
 fairdm.core.plugins
 fairdm.core.urls
 fairdm.core.formsets
 fairdm.core.forms
-fairdm.core.apps
 fairdm.core.editing
 fairdm.core.sorting
 fairdm.core.related_records

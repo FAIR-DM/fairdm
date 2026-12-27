@@ -15,7 +15,6 @@
 
 fairdm.db.signals
 fairdm.db.fields
-fairdm.db.managers
 fairdm.db.models
 fairdm.db.indexes
 ```

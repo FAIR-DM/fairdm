@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="fairdm.contributors.forms.widgets" />
+<meta property="og:title" content="fairdm.utils.units" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="framework/reference/api/fairdm/fairdm.contributors.forms.widgets.html" />
+<meta property="og:url" content="framework/reference/api/fairdm/fairdm.utils.units.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Widgets for identifiers. Module Contents: Classes:,, OrcidInputWidget, Text input for an ORCID iD.,,,, API:" />
-<meta name="description" content="Widgets for identifiers. Module Contents: Classes:,, OrcidInputWidget, Text input for an ORCID iD.,,,, API:" />
+<meta property="og:description" content="Quantity formatting for the shared pint unit registry. Module Contents: Classes:,, QuantityFormatter, A pint formatter that prints quantities with two decimals and unit symbols.,,,, API:" />
+<meta name="description" content="Quantity formatting for the shared pint unit registry. Module Contents: Classes:,, QuantityFormatter, A pint formatter that prints quantities with two decimals and unit symbols.,,,, API:" />
 
-    <title>fairdm.contributors.forms.widgets &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.utils.units &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contributors.forms.profile" href="fairdm.contributors.forms.profile.html" />
-    <link rel="prev" title="fairdm.contributors.forms.person" href="fairdm.contributors.forms.person.html" /> 
+    <link rel="next" title="fairdm.utils.brand" href="fairdm.utils.brand.html" />
+    <link rel="prev" title="fairdm.utils.models" href="fairdm.utils.models.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.contributors.forms.widgets">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.utils.units">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -261,14 +261,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
@@ -398,13 +399,12 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../../index.html">Framework</a></li>
     <li><a href="../../python-api.html">Python API</a></li>
     <li><a href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a></li>
-    <li><a href="fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
-    <li><a href="fairdm.contributors.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.forms</span></code></a></li>
-    <li aria-current="page"><span class="truncate">fairdm.contributors.forms.widgets</span></li>
+    <li><a href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+    <li aria-current="page"><span class="truncate">fairdm.utils.units</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.contributors.forms.widgets.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.utils.units.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
@@ -413,8 +413,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.widgets.OrcidInputWidget"><code class="docutils literal notranslate"><span class="pre">OrcidInputWidget</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.widgets.OrcidInputWidget.template_name"><code class="docutils literal notranslate"><span class="pre">OrcidInputWidget.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter.default_format"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter.default_format</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter.format_uncertainty"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter.format_uncertainty()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter.format_measurement"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter.format_measurement()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -425,17 +427,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="module-fairdm.contributors.forms.widgets">
-<span id="fairdm-contributors-forms-widgets"></span><h1><a class="reference internal" href="#module-fairdm.contributors.forms.widgets" title="fairdm.contributors.forms.widgets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.forms.widgets</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contributors.forms.widgets" href="#module-fairdm.contributors.forms.widgets" title="Link to this heading">¶</a></h1>
-<p>Widgets for identifiers.</p>
+          <section id="module-fairdm.utils.units">
+<span id="fairdm-utils-units"></span><h1><a class="reference internal" href="#module-fairdm.utils.units" title="fairdm.utils.units"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.units</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.utils.units" href="#module-fairdm.utils.units" title="Link to this heading">¶</a></h1>
+<p>Quantity formatting for the shared pint unit registry.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.forms.widgets.OrcidInputWidget" title="fairdm.contributors.forms.widgets.OrcidInputWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrcidInputWidget</span></code></a></p></td>
-<td><p>Text input for an ORCID iD.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.utils.units.QuantityFormatter" title="fairdm.utils.units.QuantityFormatter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantityFormatter</span></code></a></p></td>
+<td><p>A pint formatter that prints quantities with two decimals and unit symbols.</p></td>
 </tr>
 </tbody>
 </table>
@@ -444,15 +446,27 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contributors.forms.widgets.OrcidInputWidget">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OrcidInputWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contributors/forms/widgets.html#OrcidInputWidget"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: OrcidInputWidget" href="#fairdm.contributors.forms.widgets.OrcidInputWidget" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.TextInput</span></code></p>
-<p>Text input for an ORCID iD.</p>
+<dt class="sig sig-object py" id="fairdm.utils.units.QuantityFormatter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">QuantityFormatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pint.registry.UnitRegistry</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/utils/units.html#QuantityFormatter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: QuantityFormatter" href="#fairdm.utils.units.QuantityFormatter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">pint.delegates.formatter.plain.PrettyFormatter</span></code></p>
+<p>A pint formatter that prints quantities with two decimals and unit symbols.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contributors.forms.widgets.OrcidInputWidget.template_name">
-<span class="sig-name descname"><span class="pre">template_name</span></span><a class="headerlink" aria-label="Link to this definition: template_name" href="#fairdm.contributors.forms.widgets.OrcidInputWidget.template_name" title="Link to this definition">¶</a></dt>
-<dd><p>‘widgets/orcid.html’</p>
+<dt class="sig sig-object py" id="fairdm.utils.units.QuantityFormatter.default_format">
+<span class="sig-name descname"><span class="pre">default_format</span></span><a class="headerlink" aria-label="Link to this definition: default_format" href="#fairdm.utils.units.QuantityFormatter.default_format" title="Link to this definition">¶</a></dt>
+<dd><p>‘.2f~P’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.utils.units.QuantityFormatter.format_uncertainty">
+<span class="sig-name descname"><span class="pre">format_uncertainty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uncertainty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unc_spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">babel_kwds</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/units.html#QuantityFormatter.format_uncertainty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: format_uncertainty" href="#fairdm.utils.units.QuantityFormatter.format_uncertainty" title="Link to this definition">¶</a></dt>
+<dd><p>Format an uncertainty with spaces around the <code class="docutils literal notranslate"><span class="pre">±</span></code> sign.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.utils.units.QuantityFormatter.format_measurement">
+<span class="sig-name descname"><span class="pre">format_measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measurement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meas_spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">babel_kwds</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/utils/units.html#QuantityFormatter.format_measurement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: format_measurement" href="#fairdm.utils.units.QuantityFormatter.format_measurement" title="Link to this definition">¶</a></dt>
+<dd><p>Format a measurement without the surrounding parentheses.</p>
 </dd></dl>
 
 </dd></dl>
@@ -464,12 +478,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contributors.forms.person.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.utils.models.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.forms.person</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.models</span></code></span></span>
               </a>
-              <a href="fairdm.contributors.forms.profile.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.forms.profile</span></code></span></span>
+              <a href="fairdm.utils.brand.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils.brand</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -484,8 +498,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.widgets.OrcidInputWidget"><code class="docutils literal notranslate"><span class="pre">OrcidInputWidget</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.widgets.OrcidInputWidget.template_name"><code class="docutils literal notranslate"><span class="pre">OrcidInputWidget.template_name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter.default_format"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter.default_format</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter.format_uncertainty"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter.format_uncertainty()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.utils.units.QuantityFormatter.format_measurement"><code class="docutils literal notranslate"><span class="pre">QuantityFormatter.format_measurement()</span></code></a></li>
 </ul>
 </li>
 </ul>

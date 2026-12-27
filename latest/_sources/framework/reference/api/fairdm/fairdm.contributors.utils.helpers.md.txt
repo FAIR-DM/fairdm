@@ -19,10 +19,6 @@
   - ```{autodoc2-docstring} fairdm.contributors.utils.helpers.avatar_url
     :summary:
     ```
-* - {py:obj}`current_user_has_role <fairdm.contributors.utils.helpers.current_user_has_role>`
-  - ```{autodoc2-docstring} fairdm.contributors.utils.helpers.current_user_has_role
-    :summary:
-    ```
 ````
 
 ### API
@@ -31,12 +27,5 @@
 :canonical: fairdm.contributors.utils.helpers.avatar_url
 
 ```{autodoc2-docstring} fairdm.contributors.utils.helpers.avatar_url
-```
-````
-
-````{py:function} current_user_has_role(request, obj, role)
-:canonical: fairdm.contributors.utils.helpers.current_user_has_role
-
-```{autodoc2-docstring} fairdm.contributors.utils.helpers.current_user_has_role
 ```
 ````

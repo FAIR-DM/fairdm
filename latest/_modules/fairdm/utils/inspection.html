@@ -542,8 +542,8 @@ window.runMermaid = runMermaid;</script>
           <h1>Source code for fairdm.utils.inspection</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Field inspection and smart defaults for FairDM models.</span>
 
-<span class="sd">Provides the FieldInspector class that introspects Django models to detect field types,</span>
-<span class="sd">suggest widgets and filters, and provide smart defaults for configuration.</span>
+<span class="sd">Provides the FieldInspector class that introspects Django models to find their fields,</span>
+<span class="sd">resolve field paths and choose the default fields to show.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>
@@ -559,8 +559,8 @@ window.runMermaid = runMermaid;</script>
 <span class="k">class</span><span class="w"> </span><span class="nc">FieldInspector</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Introspects Django models to provide smart field detection and configuration.</span>
 
-<span class="sd">    The FieldInspector analyzes a model's fields and provides intelligent defaults for forms,</span>
-<span class="sd">    tables, filters, and admin interfaces based on field types and patterns.</span>
+<span class="sd">    The FieldInspector analyzes a model's fields and provides the defaults the registry</span>
+<span class="sd">    builds forms, tables and filters from.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        model: The Django model class to inspect.</span>
@@ -569,15 +569,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        ALWAYS_EXCLUDE: Field names always left out of auto-detection.</span>
 <span class="sd">        EXCLUDE_SUFFIXES: Name suffixes left out of auto-detection.</span>
 <span class="sd">        NEVER_DEFAULT: Names never included by default, whatever their type.</span>
-<span class="sd">        DATE_PATTERNS: Name fragments that mark a date field for grouping.</span>
-<span class="sd">        STATUS_PATTERNS: Name fragments that mark a status field for grouping.</span>
-<span class="sd">        RELATION_TYPES: The field classes that count as relations.</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; inspector = FieldInspector(MySampleModel)</span>
-<span class="sd">        &gt;&gt;&gt; safe_fields = inspector.get_safe_fields()</span>
-<span class="sd">        &gt;&gt;&gt; date_fields = inspector.get_date_fields()</span>
-<span class="sd">        &gt;&gt;&gt; widget = inspector.suggest_widget("collected_at")</span>
+<span class="sd">        &gt;&gt;&gt; default_fields = inspector.get_default_fields()</span>
+<span class="sd">        &gt;&gt;&gt; resolves, reason = inspector.resolve_path("dataset__name")</span>
 <span class="sd">    """</span>
 
     <span class="n">ALWAYS_EXCLUDE</span> <span class="o">=</span> <span class="p">[</span>
@@ -594,10 +590,6 @@ window.runMermaid = runMermaid;</script>
 
     <span class="c1"># Named rather than inferred from a substring, so `password_hint` is not caught by accident.</span>
     <span class="n">NEVER_DEFAULT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"password"</span><span class="p">,)</span>
-
-    <span class="n">DATE_PATTERNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_at"</span><span class="p">,</span> <span class="s2">"_date"</span><span class="p">,</span> <span class="s2">"date_"</span><span class="p">,</span> <span class="s2">"created"</span><span class="p">,</span> <span class="s2">"modified"</span><span class="p">,</span> <span class="s2">"updated"</span><span class="p">]</span>
-    <span class="n">STATUS_PATTERNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"status"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">,</span> <span class="s2">"published"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">,</span> <span class="s2">"enabled"</span><span class="p">]</span>
-    <span class="n">RELATION_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">OneToOneField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">]):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
@@ -724,13 +716,6 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="n">safe_fields</span></div>
 
 
-<div class="viewcode-block" id="FieldInspector.get_safe_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_safe_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_safe_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exclude</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Deprecated name for :meth:`get_default_fields`."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_default_fields</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="n">exclude</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="FieldInspector.resolve_path">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.resolve_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
@@ -780,365 +765,6 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span>
             <span class="n">name</span><span class="p">,</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">()],</span> <span class="n">n</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.6</span>
         <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_all_field_names">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_all_field_names">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_field_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get all field names on the model.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            All field names.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">()]</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_date_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_date_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_date_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get fields that represent dates or datetimes.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The date, datetime and time field names.</span>
-<span class="sd">        """</span>
-        <span class="n">date_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span>
-                <span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TimeField</span><span class="p">)</span>
-            <span class="p">):</span>
-                <span class="n">date_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">date_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_choice_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_choice_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_choice_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get fields that have choices defined.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The names of fields with choices.</span>
-<span class="sd">        """</span>
-        <span class="n">choice_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="s2">"choices"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">field</span><span class="o">.</span><span class="n">choices</span><span class="p">:</span>
-                <span class="n">choice_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">choice_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_relation_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_relation_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_relation_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get foreign key and many-to-many relationship fields.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The relationship field names.</span>
-<span class="sd">        """</span>
-        <span class="n">relation_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">RELATION_TYPES</span><span class="p">)):</span>
-                <span class="n">relation_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">relation_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_text_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_text_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_text_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get text fields (CharField, TextField).</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The text field names.</span>
-<span class="sd">        """</span>
-        <span class="n">text_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">)):</span>
-                <span class="n">text_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">text_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_boolean_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_boolean_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_boolean_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get boolean fields.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The boolean field names.</span>
-<span class="sd">        """</span>
-        <span class="n">boolean_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">):</span>
-                <span class="n">boolean_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">boolean_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_numeric_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_numeric_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_numeric_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get numeric fields (Integer, Float, Decimal).</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The numeric field names.</span>
-<span class="sd">        """</span>
-        <span class="n">numeric_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span>
-                <span class="n">field</span><span class="p">,</span>
-                <span class="p">(</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">IntegerField</span><span class="p">,</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">BigIntegerField</span><span class="p">,</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">SmallIntegerField</span><span class="p">,</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">PositiveIntegerField</span><span class="p">,</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">PositiveSmallIntegerField</span><span class="p">,</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">FloatField</span><span class="p">,</span>
-                    <span class="n">models</span><span class="o">.</span><span class="n">DecimalField</span><span class="p">,</span>
-                <span class="p">),</span>
-            <span class="p">):</span>
-                <span class="n">numeric_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">numeric_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_file_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_file_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_file_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get file and image fields.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The file field names.</span>
-<span class="sd">        """</span>
-        <span class="n">file_fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">FileField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ImageField</span><span class="p">)):</span>
-                <span class="n">file_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">file_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.suggest_widget">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.suggest_widget">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">suggest_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Suggest an appropriate widget for a field.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            field_name: Name of the field.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The widget class name, or ``None`` for the default.</span>
-<span class="sd">        """</span>
-        <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_field</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">field</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-
-        <span class="c1"># DateTimeField subclasses DateField, so it is checked first.</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"SplitDateTimeWidget"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TimeField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"TimeInput"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"DateInput"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ImageField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"ImageWidget"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">FileField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"FileInput"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"Select"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"SelectMultiple"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"Textarea"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">URLField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"URLInput"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">EmailField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"EmailInput"</span>
-
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="s2">"choices"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">field</span><span class="o">.</span><span class="n">choices</span><span class="p">:</span>
-            <span class="n">choice_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">choices</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">choice_count</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
-                <span class="k">return</span> <span class="s2">"RadioSelect"</span>
-            <span class="k">return</span> <span class="s2">"Select"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"CheckboxInput"</span>
-
-        <span class="k">return</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.suggest_filter_type">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.suggest_filter_type">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">suggest_filter_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Suggest an appropriate filter type for a field.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            field_name: Name of the field.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The filter class name, or ``None`` for the default.</span>
-<span class="sd">        """</span>
-        <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_field</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">field</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">)):</span>
-            <span class="k">return</span> <span class="s2">"DateFromToRangeFilter"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"BooleanFilter"</span>
-
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="s2">"choices"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">field</span><span class="o">.</span><span class="n">choices</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">"MultipleChoiceFilter"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"ModelChoiceFilter"</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"ModelMultipleChoiceFilter"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span>
-            <span class="n">field</span><span class="p">,</span>
-            <span class="p">(</span>
-                <span class="n">models</span><span class="o">.</span><span class="n">IntegerField</span><span class="p">,</span>
-                <span class="n">models</span><span class="o">.</span><span class="n">BigIntegerField</span><span class="p">,</span>
-                <span class="n">models</span><span class="o">.</span><span class="n">FloatField</span><span class="p">,</span>
-                <span class="n">models</span><span class="o">.</span><span class="n">DecimalField</span><span class="p">,</span>
-            <span class="p">),</span>
-        <span class="p">):</span>
-            <span class="k">return</span> <span class="s2">"RangeFilter"</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">)):</span>
-            <span class="k">return</span> <span class="s2">"CharFilter"</span>
-
-        <span class="k">return</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_default_list_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_list_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_list_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get default fields suitable for list and table display.</span>
-
-<span class="sd">        Includes the name field if present, plus a few other key fields, excluding long text fields</span>
-<span class="sd">        and relations.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The field names suitable for tables.</span>
-<span class="sd">        """</span>
-        <span class="n">candidates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_safe_fields</span><span class="p">()</span>
-        <span class="n">list_fields</span> <span class="o">=</span> <span class="p">[]</span>
-
-        <span class="n">priority_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"created"</span><span class="p">,</span> <span class="s2">"modified"</span><span class="p">]</span>
-
-        <span class="k">for</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">priority_fields</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
-                <span class="n">list_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-
-        <span class="k">for</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">list_fields</span><span class="p">:</span>
-                <span class="k">continue</span>
-
-            <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_field</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">):</span>
-                <span class="k">continue</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">):</span>
-                <span class="k">continue</span>
-
-            <span class="n">list_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_fields</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">:</span>
-                <span class="k">break</span>
-
-        <span class="k">return</span> <span class="n">list_fields</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_default_filter_fields">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_default_filter_fields">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_filter_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get default fields suitable for filtering.</span>
-
-<span class="sd">        Includes date fields, choice fields, boolean fields, and foreign keys.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            The field names suitable for filters.</span>
-<span class="sd">        """</span>
-        <span class="n">filter_fields</span> <span class="o">=</span> <span class="p">[]</span>
-
-        <span class="n">filter_fields</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_date_fields</span><span class="p">())</span>
-
-        <span class="n">filter_fields</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_choice_fields</span><span class="p">())</span>
-
-        <span class="n">filter_fields</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_boolean_fields</span><span class="p">())</span>
-
-        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_all_fields</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">should_exclude_field</span><span class="p">(</span>
-                <span class="n">field</span><span class="o">.</span><span class="n">name</span>
-            <span class="p">):</span>
-                <span class="n">filter_fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">filter_fields</span><span class="p">))</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.group_fields_for_admin">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.group_fields_for_admin">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">group_fields_for_admin</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Group fields into logical sections for admin fieldsets.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            A dictionary mapping non-empty section names to field lists.</span>
-<span class="sd">        """</span>
-        <span class="n">groups</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"Basic Information"</span><span class="p">:</span> <span class="p">[],</span>
-            <span class="s2">"Dates"</span><span class="p">:</span> <span class="p">[],</span>
-            <span class="s2">"Relations"</span><span class="p">:</span> <span class="p">[],</span>
-            <span class="s2">"Status &amp; Settings"</span><span class="p">:</span> <span class="p">[],</span>
-            <span class="s2">"Advanced"</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="p">}</span>
-
-        <span class="n">safe_fields</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_safe_fields</span><span class="p">()</span>
-
-        <span class="k">for</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="n">safe_fields</span><span class="p">:</span>
-            <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_field</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">field</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">continue</span>
-
-            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">pattern</span> <span class="ow">in</span> <span class="n">field_name</span> <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">DATE_PATTERNS</span><span class="p">):</span>
-                <span class="n">groups</span><span class="p">[</span><span class="s2">"Dates"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="n">pattern</span> <span class="ow">in</span> <span class="n">field_name</span> <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">STATUS_PATTERNS</span><span class="p">):</span>
-                <span class="n">groups</span><span class="p">[</span><span class="s2">"Status &amp; Settings"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">RELATION_TYPES</span><span class="p">)):</span>
-                <span class="n">groups</span><span class="p">[</span><span class="s2">"Relations"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">field_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">]:</span>
-                <span class="n">groups</span><span class="p">[</span><span class="s2">"Basic Information"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">groups</span><span class="p">[</span><span class="s2">"Advanced"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span><span class="p">}</span></div>
-
-
-<div class="viewcode-block" id="FieldInspector.get_field_info">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.inspection.html#fairdm.utils.inspection.FieldInspector.get_field_info">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_field_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Get comprehensive information about a field.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            field_name: Name of the field.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            A dictionary with field information, or ``{"exists": False}`` when there is no such field.</span>
-<span class="sd">        """</span>
-        <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_field</span><span class="p">(</span><span class="n">field_name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">field</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{</span><span class="s2">"exists"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
-
-        <span class="k">return</span> <span class="p">{</span>
-            <span class="s2">"exists"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-            <span class="s2">"name"</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">"type"</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
-            <span class="s2">"verbose_name"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">verbose_name</span><span class="p">),</span>
-            <span class="s2">"help_text"</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="n">help_text</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span>
-            <span class="s2">"required"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">field</span><span class="o">.</span><span class="n">blank</span><span class="p">,</span>
-            <span class="s2">"editable"</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="n">editable</span><span class="p">,</span>
-            <span class="s2">"has_choices"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">hasattr</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="s2">"choices"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">field</span><span class="o">.</span><span class="n">choices</span><span class="p">),</span>
-            <span class="s2">"is_relation"</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">RELATION_TYPES</span><span class="p">)),</span>
-            <span class="s2">"suggested_widget"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">suggest_widget</span><span class="p">(</span><span class="n">field_name</span><span class="p">),</span>
-            <span class="s2">"suggested_filter"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">suggest_filter_type</span><span class="p">(</span><span class="n">field_name</span><span class="p">),</span>
-        <span class="p">}</span></div>
 </div>
 
 </pre></div>

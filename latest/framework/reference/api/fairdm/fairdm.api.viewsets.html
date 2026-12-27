@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -424,8 +425,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet"><code class="docutils literal notranslate"><span class="pre">BaseViewSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.lookup_field"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.lookup_field</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.perform_create"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.perform_create()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.perform_update"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.perform_update()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.perform_destroy"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.perform_destroy()</span></code></a></li>
 </ul>
 </li>
@@ -596,23 +595,10 @@ keyword arguments, and other things.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.api.viewsets.BaseViewSet.perform_create">
-<span class="sig-name descname"><span class="pre">perform_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serializer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.serializers.BaseSerializer</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: perform_create" href="#fairdm.api.viewsets.BaseViewSet.perform_create" title="Link to this definition">¶</a></dt>
-<dd><p>Require an authenticated user before saving.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.api.viewsets.BaseViewSet.perform_update">
-<span class="sig-name descname"><span class="pre">perform_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serializer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.serializers.BaseSerializer</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: perform_update" href="#fairdm.api.viewsets.BaseViewSet.perform_update" title="Link to this definition">¶</a></dt>
-<dd><p>Require an authenticated user before saving.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.api.viewsets.BaseViewSet.perform_destroy">
 <span class="sig-name descname"><span class="pre">perform_destroy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: perform_destroy" href="#fairdm.api.viewsets.BaseViewSet.perform_destroy" title="Link to this definition">¶</a></dt>
-<dd><p>Require an authenticated user before deleting, and refuse what the portal refuses.</p>
+<dd><p>Delete the record, and refuse what the portal refuses.</p>
 <p>Raises:
-PermissionDenied: When the caller is not signed in.
 DeleteRefused: When the record is a published dataset, holds one, has public
 datasets, or other records depend on it.
 The reason is written here and names no other record, which the caller may not
@@ -856,8 +842,6 @@ affiliations with their people, which the list does not show.</p>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet"><code class="docutils literal notranslate"><span class="pre">BaseViewSet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.lookup_field"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.lookup_field</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.perform_create"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.perform_create()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.perform_update"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.perform_update()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.viewsets.BaseViewSet.perform_destroy"><code class="docutils literal notranslate"><span class="pre">BaseViewSet.perform_destroy()</span></code></a></li>
 </ul>
 </li>

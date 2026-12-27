@@ -71,10 +71,6 @@
   - ```{autodoc2-docstring} fairdm.contributors.models.contributor_permissions_default
     :summary:
     ```
-* - {py:obj}`forwards <fairdm.contributors.models.forwards>`
-  - ```{autodoc2-docstring} fairdm.contributors.models.forwards
-    :summary:
-    ```
 ````
 
 ### Data
@@ -93,10 +89,6 @@
     ```
 * - {py:obj}`ROR_PATTERN <fairdm.contributors.models.ROR_PATTERN>`
   - ```{autodoc2-docstring} fairdm.contributors.models.ROR_PATTERN
-    :summary:
-    ```
-* - {py:obj}`OrganizationMember <fairdm.contributors.models.OrganizationMember>`
-  - ```{autodoc2-docstring} fairdm.contributors.models.OrganizationMember
     :summary:
     ```
 * - {py:obj}`CONTRIBUTION_UNIQUE_PAIRING_MESSAGE <fairdm.contributors.models.CONTRIBUTION_UNIQUE_PAIRING_MESSAGE>`
@@ -423,14 +415,6 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ````
 
-````{py:method} get_identifier_icon()
-:canonical: fairdm.contributors.models.Contributor.get_identifier_icon
-
-```{autodoc2-docstring} fairdm.contributors.models.Contributor.get_identifier_icon
-```
-
-````
-
 ````{py:method} get_default_identifier()
 :canonical: fairdm.contributors.models.Contributor.get_default_identifier
 
@@ -451,14 +435,6 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 :canonical: fairdm.contributors.models.Contributor.primary_organization
 
 ```{autodoc2-docstring} fairdm.contributors.models.Contributor.primary_organization
-```
-
-````
-
-````{py:method} profile_image()
-:canonical: fairdm.contributors.models.Contributor.profile_image
-
-```{autodoc2-docstring} fairdm.contributors.models.Contributor.profile_image
 ```
 
 ````
@@ -559,14 +535,6 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ````
 
-````{py:method} get_credit_counts()
-:canonical: fairdm.contributors.models.Contributor.get_credit_counts
-
-```{autodoc2-docstring} fairdm.contributors.models.Contributor.get_credit_counts
-```
-
-````
-
 ````{py:method} to_datacite()
 :canonical: fairdm.contributors.models.Contributor.to_datacite
 
@@ -619,14 +587,6 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 :canonical: fairdm.contributors.models.Contributor.get_role_counts
 
 ```{autodoc2-docstring} fairdm.contributors.models.Contributor.get_role_counts
-```
-
-````
-
-````{py:method} get_recent_contributions(limit: int = 5)
-:canonical: fairdm.contributors.models.Contributor.get_recent_contributions
-
-```{autodoc2-docstring} fairdm.contributors.models.Contributor.get_recent_contributions
 ```
 
 ````
@@ -685,16 +645,6 @@ Bases: {py:obj}`mvp.models.PreferencesMixin`, {py:obj}`django.contrib.auth.model
    None
 
 ```{autodoc2-docstring} fairdm.contributors.models.Person.DEFAULT_IDENTIFIER
-```
-
-````
-
-````{py:attribute} DEFAULT_IDENTIFIER_ICON
-:canonical: fairdm.contributors.models.Person.DEFAULT_IDENTIFIER_ICON
-:value: >
-   'ORCID'
-
-```{autodoc2-docstring} fairdm.contributors.models.Person.DEFAULT_IDENTIFIER_ICON
 ```
 
 ````
@@ -965,14 +915,6 @@ Bases: {py:obj}`django.contrib.auth.models.AbstractUser.Meta`
 
 ````
 
-````{py:method} as_geojson()
-:canonical: fairdm.contributors.models.Person.as_geojson
-
-```{autodoc2-docstring} fairdm.contributors.models.Person.as_geojson
-```
-
-````
-
 ````{py:method} get_location_display()
 :canonical: fairdm.contributors.models.Person.get_location_display
 
@@ -1224,16 +1166,6 @@ Bases: {py:obj}`fairdm.db.models.IntegerChoices`
 ````
 
 ``````
-
-````{py:data} OrganizationMember
-:canonical: fairdm.contributors.models.OrganizationMember
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.contributors.models.OrganizationMember
-```
-
-````
 
 ``````{py:class} OrganizationRequest(*args, **kwargs)
 :canonical: fairdm.contributors.models.OrganizationRequest
@@ -1581,16 +1513,6 @@ Bases: {py:obj}`fairdm.contributors.models.Contributor`
 
 ````
 
-````{py:attribute} DEFAULT_IDENTIFIER_ICON
-:canonical: fairdm.contributors.models.Organization.DEFAULT_IDENTIFIER_ICON
-:value: >
-   'ROR'
-
-```{autodoc2-docstring} fairdm.contributors.models.Organization.DEFAULT_IDENTIFIER_ICON
-```
-
-````
-
 ````{py:attribute} is_organization
 :canonical: fairdm.contributors.models.Organization.is_organization
 :value: >
@@ -1884,14 +1806,6 @@ Bases: {py:obj}`fairdm.contributors.models.Contributor`
 :canonical: fairdm.contributors.models.Organization.transfer_ownership
 
 ```{autodoc2-docstring} fairdm.contributors.models.Organization.transfer_ownership
-```
-
-````
-
-````{py:method} as_geojson()
-:canonical: fairdm.contributors.models.Organization.as_geojson
-
-```{autodoc2-docstring} fairdm.contributors.models.Organization.as_geojson
 ```
 
 ````
@@ -2548,10 +2462,3 @@ Bases: {py:obj}`fairdm.db.models.Model`
 ````
 
 ``````
-
-````{py:function} forwards()
-:canonical: fairdm.contributors.models.forwards
-
-```{autodoc2-docstring} fairdm.contributors.models.forwards
-```
-````

@@ -7,15 +7,6 @@
 :allowtitles:
 ```
 
-## Subpackages
-
-```{toctree}
-:titlesonly:
-:maxdepth: 3
-
-fairdm.utils.location
-```
-
 ## Submodules
 
 ```{toctree}
@@ -23,9 +14,9 @@ fairdm.utils.location
 :maxdepth: 1
 
 fairdm.utils.utils
-fairdm.utils.permissions
 fairdm.utils.markdown
 fairdm.utils.models
+fairdm.utils.units
 fairdm.utils.brand
 fairdm.utils.context_processors
 fairdm.utils.choices

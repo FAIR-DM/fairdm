@@ -30,7 +30,7 @@
 `````{py:class} MeasurementFormMixin(*args, **kwargs)
 :canonical: fairdm.core.measurement.forms.MeasurementFormMixin
 
-Bases: {py:obj}`fairdm.utils.location.forms.LocationFormMixin`, {py:obj}`fairdm.core.forms.ManagerOnlyFieldsMixin`
+Bases: {py:obj}`fairdm.location.forms.LocationFormMixin`, {py:obj}`fairdm.core.forms.ManagerOnlyFieldsMixin`
 
 ```{autodoc2-docstring} fairdm.core.measurement.forms.MeasurementFormMixin
 ```

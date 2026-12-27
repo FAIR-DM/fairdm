@@ -233,16 +233,6 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`, {py:obj}`fairdm.core
 
 ````
 
-````{py:attribute} permissions
-:canonical: fairdm.core.sample.models.Sample.Meta.permissions
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.Meta.permissions
-```
-
-````
-
 `````
 
 ````{py:method} clean()

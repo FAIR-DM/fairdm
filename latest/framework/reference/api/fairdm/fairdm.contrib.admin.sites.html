@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.admin.sites.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Custom admin site that admits holders of rights-carrying roles. Module Contents: Classes:,, FixtureUploadForm, Form with a single field for the fixture file to load.,, PortalAdminAuthenticationForm..." />
-<meta name="description" content="Custom admin site that admits holders of rights-carrying roles. Module Contents: Classes:,, FixtureUploadForm, Form with a single field for the fixture file to load.,, PortalAdminAuthenticationForm..." />
+<meta property="og:description" content="Custom admin site that admits holders of rights-carrying roles. Module Contents: Classes:,, PortalAdminAuthenticationForm, Admin login form that accepts a holder of a rights-carrying role, not only..." />
+<meta name="description" content="Custom admin site that admits holders of rights-carrying roles. Module Contents: Classes:,, PortalAdminAuthenticationForm, Admin login form that accepts a holder of a rights-carrying role, not only..." />
 
     <title>fairdm.contrib.admin.sites &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -413,10 +414,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.FixtureUploadForm"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.FixtureUploadForm.fixture_file"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm.fixture_file</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm"><code class="docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm.confirm_login_allowed"><code class="docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm.confirm_login_allowed()</span></code></a></li>
 </ul>
@@ -429,7 +426,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.has_permission"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.each_context"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.each_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.get_urls"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.get_urls()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.upload_fixture_view()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -449,13 +445,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.admin.sites.FixtureUploadForm" title="fairdm.contrib.admin.sites.FixtureUploadForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FixtureUploadForm</span></code></a></p></td>
-<td><p>Form with a single field for the fixture file to load.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm" title="fairdm.contrib.admin.sites.PortalAdminAuthenticationForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm" title="fairdm.contrib.admin.sites.PortalAdminAuthenticationForm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a></p></td>
 <td><p>Admin login form that accepts a holder of a rights-carrying role, not only staff.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite" title="fairdm.contrib.admin.sites.CustomAdminSite"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CustomAdminSite</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite" title="fairdm.contrib.admin.sites.CustomAdminSite"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CustomAdminSite</span></code></a></p></td>
 <td><p>Admin site headed with the portal’s name, open to rights-carrying roles.</p></td>
 </tr>
 </tbody>
@@ -464,20 +457,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.admin.sites.FixtureUploadForm">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FixtureUploadForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'id_%s'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ErrorList</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty_permitted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_required_attribute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bound_field_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FixtureUploadForm" href="#fairdm.contrib.admin.sites.FixtureUploadForm" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.forms.Form</span></code></p>
-<p>Form with a single field for the fixture file to load.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.admin.sites.FixtureUploadForm.fixture_file">
-<span class="sig-name descname"><span class="pre">fixture_file</span></span><a class="headerlink" aria-label="Link to this definition: fixture_file" href="#fairdm.contrib.admin.sites.FixtureUploadForm.fixture_file" title="Link to this definition">¶</a></dt>
-<dd><p>‘FileField(…)’</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.admin.sites.PortalAdminAuthenticationForm">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PortalAdminAuthenticationForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: PortalAdminAuthenticationForm" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm" title="Link to this definition">¶</a></dt>
@@ -550,16 +529,6 @@ title stand until a portal name has been saved.</p>
 <dd><p>Add the fixture upload route.</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view">
-<span class="sig-name descname"><span class="pre">upload_fixture_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: upload_fixture_view" href="#fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view" title="Link to this definition">¶</a></dt>
-<dd><p>Load an uploaded fixture file and report the outcome.</p>
-<p>Args:
-request: The current request.</p>
-<p>Returns:
-A redirect to the admin index after a valid upload, otherwise the upload form.</p>
-</dd></dl>
-
 </dd></dl>
 
 </section>
@@ -589,10 +558,6 @@ A redirect to the admin index after a valid upload, otherwise the upload form.</
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.FixtureUploadForm"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.FixtureUploadForm.fixture_file"><code class="docutils literal notranslate"><span class="pre">FixtureUploadForm.fixture_file</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm"><code class="docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.PortalAdminAuthenticationForm.confirm_login_allowed"><code class="docutils literal notranslate"><span class="pre">PortalAdminAuthenticationForm.confirm_login_allowed()</span></code></a></li>
 </ul>
@@ -605,7 +570,6 @@ A redirect to the admin index after a valid upload, otherwise the upload form.</
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.has_permission"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.each_context"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.each_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.get_urls"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.get_urls()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view"><code class="docutils literal notranslate"><span class="pre">CustomAdminSite.upload_fixture_view()</span></code></a></li>
 </ul>
 </li>
 </ul>

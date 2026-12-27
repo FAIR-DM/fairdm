@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -415,13 +416,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#get-field"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-field-and-value"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_field_and_value()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#edit-url"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#avatar-url"><code class="xref py py-func docutils literal notranslate"><span class="pre">avatar_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#thumbnail-url"><code class="xref py py-func docutils literal notranslate"><span class="pre">thumbnail_url()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#plugin-url-deprecated"><code class="xref py py-func docutils literal notranslate"><span class="pre">plugin_url()</span></code> (deprecated)</a></li>
 <li><a class="daisy-toc-link reference internal" href="#safe-markdown"><code class="xref py py-func docutils literal notranslate"><span class="pre">safe_markdown()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#has-perms"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_perms()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#has-permission"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-related-field"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_related_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#permalink"><code class="xref py py-func docutils literal notranslate"><span class="pre">permalink()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#on-own-profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">on_own_profile()</span></code></a></li>
@@ -505,8 +502,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">value|unit</span> <span class="pre">}}</span></code>, a filter.</p></li>
 <li><p><strong>Accepts</strong>: A unit string that the unit library understands, or a unit object.</p></li>
-<li><p><strong>Returns</strong>: The unit as plain text in its symbols, with powers as superscript digits. <code class="docutils literal notranslate"><span class="pre">&quot;g/cm**3&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">g/cm³</span></code>.</p></li>
-<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">UndefinedUnitError</span></code> for a name the unit library does not know, and <code class="docutils literal notranslate"><span class="pre">UnboundLocalError</span></code> for a value that is neither a string nor a unit.</p></li>
+<li><p><strong>Returns</strong>: The unit as plain text in its symbols, with powers as superscript digits. <code class="docutils literal notranslate"><span class="pre">&quot;g/cm**3&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">g/cm³</span></code>. A value that is neither a string nor a unit comes back unchanged.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">UndefinedUnitError</span></code> for a name the unit library does not know.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id4" title="Link to this code">¶</a></div>
@@ -594,22 +591,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 </section>
-<section id="edit-url">
-<h3><a class="reference internal" href="api/fairdm/fairdm.templatetags.fairdm.html#fairdm.templatetags.fairdm.edit_url" title="fairdm.templatetags.fairdm.edit_url"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: edit_url()" href="#edit-url" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">edit_url</span> <span class="pre">obj</span> <span class="pre">fields</span> <span class="pre">%}</span></code>, a simple tag. <code class="docutils literal notranslate"><span class="pre">fields</span></code> is optional.</p></li>
-<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">obj</span></code>, a model instance with a <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, and <code class="docutils literal notranslate"><span class="pre">fields</span></code>, an optional list of field names.</p></li>
-<li><p><strong>Returns</strong>: The address of the URL named <code class="docutils literal notranslate"><span class="pre">&lt;model</span> <span class="pre">name&gt;-update</span></code>, followed by <code class="docutils literal notranslate"><span class="pre">?fields=</span></code> and the names joined by commas when <code class="docutils literal notranslate"><span class="pre">fields</span></code> is given.</p></li>
-<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">NoReverseMatch</span></code> for every FairDM model, because FairDM defines no URL with a name of that form. <a class="reference internal" href="#plugin-tags-plugin-url"><code class="docutils literal notranslate"><span class="pre">plugin_url</span></code></a> with an editing page’s name reaches the pages FairDM does define, and <a class="reference internal" href="record-editing-pages.html"><span class="std std-doc">Record editing pages</span></a> lists them.</p></li>
-</ul>
-<div class="literal-block-wrapper docutils container" id="id10">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id10" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: edit-url #}</span>
-<span class="cp">{%</span> <span class="k">edit_url</span> <span class="nv">object</span> <span class="cp">%}</span>
-</pre></div>
-</div>
-</div>
-</section>
 <section id="avatar-url">
 <h3><a class="reference internal" href="api/fairdm/fairdm.templatetags.fairdm.html#fairdm.templatetags.fairdm.avatar_url" title="fairdm.templatetags.fairdm.avatar_url"><code class="xref py py-func docutils literal notranslate"><span class="pre">avatar_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: avatar_url()" href="#avatar-url" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -617,8 +598,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">contributor</span></code>, a person or organization, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>Returns</strong>: The address of the contributor’s uploaded image. For <code class="docutils literal notranslate"><span class="pre">None</span></code> or a contributor without an image it returns the markup of the default person icon, an <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> element, not an address. Other keyword arguments are ignored.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id11" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id10">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: avatar-url #}</span>
 <span class="cp">{%</span> <span class="k">avatar_url</span> <span class="nv">person</span> <span class="cp">%}</span>
 </pre></div>
@@ -634,25 +615,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: The thumbnail’s address, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when there is no image or it cannot be read. A thumbnail that cannot be made logs a warning that names the file.</p></li>
 <li><p><strong>Raises</strong>: The underlying error when <a class="reference internal" href="../../portal-developers/reference/settings.html#thumbnail-debug"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">THUMBNAIL_DEBUG</span></code></span></a> is on.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id12" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: thumbnail-url #}</span>
 <span class="x">&lt;img src="</span><span class="cp">{{</span> <span class="nv">project.image</span><span class="o">|</span><span class="nf">thumbnail_url</span><span class="s1">:'core_small'</span> <span class="cp">}}</span><span class="x">" alt=""&gt;</span>
-</pre></div>
-</div>
-</div>
-</section>
-<section id="plugin-url-deprecated">
-<span id="-deprecated"></span><h3><a class="reference internal" href="api/fairdm/fairdm.templatetags.fairdm.html#fairdm.templatetags.fairdm.plugin_url" title="fairdm.templatetags.fairdm.plugin_url"><code class="xref py py-func docutils literal notranslate"><span class="pre">plugin_url()</span></code></a> (deprecated)<a class="headerlink" aria-label="Link to this heading: plugin_url() (deprecated)" href="#plugin-url-deprecated" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">plugin_url</span> <span class="pre">view_name</span> <span class="pre">%}</span></code>, a simple tag.</p></li>
-<li><p><strong>What it does</strong>: Repeats <a class="reference internal" href="#plugin-tags-plugin-url"><code class="docutils literal notranslate"><span class="pre">plugin_url</span></code></a> of <code class="docutils literal notranslate"><span class="pre">plugin_tags</span></code>, which replaces it. Load the tag from <code class="docutils literal notranslate"><span class="pre">plugin_tags</span></code>.</p></li>
-</ul>
-<div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id13" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: plugin-url-deprecated #}</span>
-<span class="cp">{%</span> <span class="k">load</span> <span class="nv">plugin_tags</span> <span class="cp">%}</span>
-<span class="cp">{%</span> <span class="k">plugin_url</span> <span class="s2">"loans"</span> <span class="cp">%}</span>
 </pre></div>
 </div>
 </div>
@@ -664,40 +630,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: Markdown text.</p></li>
 <li><p><strong>Returns</strong>: Sanitised HTML, marked safe so the template does not escape it again. The extensions are those in <a class="reference internal" href="../../portal-developers/reference/settings.html#fairdm-markdown-extensions"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">FAIRDM_MARKDOWN_EXTENSIONS</span></code></span></a>. The editor’s live preview calls the same function.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id12" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: safe-markdown #}</span>
 <span class="cp">{{</span> <span class="nv">project.description</span><span class="o">|</span><span class="nf">safe_markdown</span> <span class="cp">}}</span>
-</pre></div>
-</div>
-</div>
-</section>
-<section id="has-perms">
-<h3><a class="reference internal" href="api/fairdm/fairdm.templatetags.fairdm.html#fairdm.templatetags.fairdm.has_perms" title="fairdm.templatetags.fairdm.has_perms"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_perms()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_perms()" href="#has-perms" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">permissions|has_perms:names</span> <span class="pre">}}</span></code>, a filter.</p></li>
-<li><p><strong>Accepts</strong>: A collection of permission names, and permission names separated by commas with no spaces.</p></li>
-<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the collection holds at least one of them.</p></li>
-</ul>
-<div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id15" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: has-perms #}</span>
-<span class="cp">{%</span> <span class="k">if</span> <span class="nv">perms_list</span><span class="o">|</span><span class="nf">has_perms</span><span class="s2">:"project.change_project,project.delete_project"</span> <span class="cp">%}</span><span class="x">Editor</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
-</pre></div>
-</div>
-</div>
-</section>
-<section id="has-permission">
-<h3><a class="reference internal" href="api/fairdm/fairdm.templatetags.fairdm.html#fairdm.templatetags.fairdm.has_permission" title="fairdm.templatetags.fairdm.has_permission"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_permission()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_permission()" href="#has-permission" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">has_permission</span> <span class="pre">names</span> <span class="pre">%}</span></code>, a simple tag.</p></li>
-<li><p><strong>Accepts</strong>: Permission names separated by commas with no spaces.</p></li>
-<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when <code class="docutils literal notranslate"><span class="pre">user_permissions</span></code> in the context holds one of them, or failing that when <code class="docutils literal notranslate"><span class="pre">user</span></code> holds one for the whole portal. It never asks about a particular record, and <a class="reference internal" href="#holds-level-tag"><code class="docutils literal notranslate"><span class="pre">holds_level</span></code></a> does.</p></li>
-</ul>
-<div class="literal-block-wrapper docutils container" id="id16">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id16" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: has-permission #}</span>
-<span class="cp">{%</span> <span class="k">has_permission</span> <span class="s2">"dataset.change_dataset"</span> <span class="k">as</span> <span class="nv">may_edit</span> <span class="cp">%}</span>
 </pre></div>
 </div>
 </div>
@@ -710,8 +646,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: A pair of the object that holds the last attribute and that attribute’s name, not its value. It returns <code class="docutils literal notranslate"><span class="pre">(None,</span> <span class="pre">None)</span></code> when an object part-way along the path is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> when a name before the last does not exist.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id17">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id17" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: get-related-field #}</span>
 <span class="cp">{%</span> <span class="k">get_related_field</span> <span class="nv">sample</span> <span class="s2">"dataset__project__name"</span> <span class="k">as</span> <span class="nv">found</span> <span class="cp">%}</span>
 </pre></div>
@@ -726,8 +662,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: The record’s absolute <a class="reference internal" href="permalinks.html"><span class="std std-doc">permalink</span></a> for the current request.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the context holds no <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id18">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id18" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: permalink #}</span>
 <span class="cp">{%</span> <span class="k">permalink</span> <span class="nv">sample</span> <span class="k">as</span> <span class="nv">link</span> <span class="cp">%}</span>
 </pre></div>
@@ -741,8 +677,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: Nothing. It reads <code class="docutils literal notranslate"><span class="pre">request</span></code> from the context.</p></li>
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> on a page of the signed-in person’s own profile, and <code class="docutils literal notranslate"><span class="pre">False</span></code> on another person’s profile, on any other page and for a visitor.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id19">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id19" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: on-own-profile #}</span>
 <span class="cp">{%</span> <span class="k">on_own_profile</span> <span class="k">as</span> <span class="nv">on_profile</span> <span class="cp">%}</span>
 </pre></div>
@@ -756,8 +692,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: One or more <code class="docutils literal notranslate"><span class="pre">section</span></code> strings, each the URL namespaces and view names that one dock item holds.</p></li>
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the page is in none of the sections and is not the signed-in person’s own profile, and <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise. The mobile dock marks its Menu item current with it.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id20">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id20" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: on-menu-page #}</span>
 <span class="cp">{%</span> <span class="k">on_menu_page</span> <span class="s2">"home"</span> <span class="s2">"project-list project-create project"</span> <span class="k">as</span> <span class="nv">on_menu</span> <span class="cp">%}</span>
 </pre></div>
@@ -776,8 +712,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: The address of that page for the record, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when the context holds neither. The arguments the record’s addressing needs, such as its <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, are filled in from the record.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">NoReverseMatch</span></code> when the record’s type has no page of that name.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id21">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id21" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id17" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: plugin-url #}</span>
 <span class="cp">{%</span> <span class="k">plugin_url</span> <span class="s2">"loans"</span> <span class="cp">%}</span>
 </pre></div>
@@ -793,8 +729,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for any other level.</p></li>
 </ul>
 <p>The levels are defined in <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
-<div class="literal-block-wrapper docutils container" id="id22">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id22" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id18" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: holds-level #}</span>
 <span class="cp">{%</span> <span class="k">holds_level</span> <span class="s2">"edit"</span> <span class="nv">object</span> <span class="k">as</span> <span class="nv">can_edit</span> <span class="cp">%}</span>
 </pre></div>
@@ -812,8 +748,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: A queryset of contributions, and role addresses separated by commas or a list of addresses.</p></li>
 <li><p><strong>Returns</strong>: The contributions that hold at least one of the roles. With no argument, the queryset unchanged.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id23">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id23" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id19" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: by-role #}</span>
 <span class="cp">{{</span> <span class="nv">dataset.contributors.all</span><span class="o">|</span><span class="nf">by_role</span><span class="s2">:"https://w3id.org/fairdm/vocabularies/contributor-roles/creator"</span> <span class="cp">}}</span>
 </pre></div>
@@ -827,8 +763,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: One contribution, and role addresses separated by commas or a list of addresses.</p></li>
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the contribution holds one of the roles. With no argument it returns the contribution itself, which a template reads as true.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id24">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id24" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id20" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: has-role #}</span>
 <span class="cp">{%</span> <span class="k">if</span> <span class="nv">contribution</span><span class="o">|</span><span class="nf">has_role</span><span class="s2">:"https://w3id.org/fairdm/vocabularies/contributor-roles/contact-person"</span> <span class="cp">%}</span><span class="x">Contact</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
 </pre></div>
@@ -842,8 +778,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: A contribution, a contributor or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>Returns</strong>: The person or organization behind a contribution, or the contributor itself turned into its person or organization. <code class="docutils literal notranslate"><span class="pre">None</span></code> for <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id25">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id25" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id21" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: as-contributor #}</span>
 <span class="cp">{%</span> <span class="k">with</span> <span class="nv">person</span><span class="o">=</span><span class="nv">contribution</span><span class="o">|</span><span class="nf">as_contributor</span> <span class="cp">%}{{</span> <span class="nv">person.name</span> <span class="cp">}}{%</span> <span class="k">endwith</span> <span class="cp">%}</span>
 </pre></div>
@@ -857,8 +793,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: A list of contributions or contributors, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>Returns</strong>: A list of persons and organizations. <code class="docutils literal notranslate"><span class="pre">None</span></code> gives an empty list, and a <code class="docutils literal notranslate"><span class="pre">None</span></code> among the values is dropped.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id26">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id26" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id22" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: as-contributors #}</span>
 <span class="cp">{%</span> <span class="k">for</span> <span class="nv">contributor</span> <span class="k">in</span> <span class="nv">dataset.contributors.all</span><span class="o">|</span><span class="nf">as_contributors</span> <span class="cp">%}{{</span> <span class="nv">contributor.name</span> <span class="cp">}}{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
 </pre></div>
@@ -872,8 +808,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">contributor</span></code>, a person or organization, and <code class="docutils literal notranslate"><span class="pre">name_format</span></code>, an optional format as the <code class="docutils literal notranslate"><span class="pre">format</span></code> attribute of <a class="reference internal" href="components.html#c-contributor-name"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">c-contributor.name</span></code></span></a> accepts.</p></li>
 <li><p><strong>Returns</strong>: The contributor’s <code class="docutils literal notranslate"><span class="pre">name</span></code>, or with a format a person’s name in that format. An organization ignores the format. <code class="docutils literal notranslate"><span class="pre">None</span></code> gives <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id27">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id27" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id23" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: contributor-name #}</span>
 <span class="cp">{%</span> <span class="k">contributor_name</span> <span class="nv">person</span> <span class="s2">"family_given"</span> <span class="cp">%}</span>
 </pre></div>
@@ -887,8 +823,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">values</span></code>, contributions or contributors, <code class="docutils literal notranslate"><span class="pre">limit</span></code>, how many to show, where <code class="docutils literal notranslate"><span class="pre">0</span></code> shows everyone, and <code class="docutils literal notranslate"><span class="pre">total</span></code>, the real count when <code class="docutils literal notranslate"><span class="pre">values</span></code> is already cut short.</p></li>
 <li><p><strong>Returns</strong>: A dictionary with <code class="docutils literal notranslate"><span class="pre">shown</span></code>, the contributors to name, <code class="docutils literal notranslate"><span class="pre">more</span></code>, how many are left out, and <code class="docutils literal notranslate"><span class="pre">total</span></code>. When only one would be left out, it is named too.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id28">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id28" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id24" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: split-contributors #}</span>
 <span class="cp">{%</span> <span class="k">split_contributors</span> <span class="nv">dataset.contributors.all</span> <span class="m">3</span> <span class="k">as</span> <span class="nv">split</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">if</span> <span class="nv">split.more</span> <span class="cp">%}</span><span class="x">and </span><span class="cp">{{</span> <span class="nv">split.more</span> <span class="cp">}}</span><span class="x"> more</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
@@ -908,8 +844,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: The context of the record’s Recent activity panel, as the <code class="docutils literal notranslate"><span class="pre">recent_activity</span></code> function on <a class="reference internal" href="recent-activity.html"><span class="std std-doc">Recent activity</span></a> builds it: <code class="docutils literal notranslate"><span class="pre">days</span></code>, the newest lines the viewer may see grouped by day, and <code class="docutils literal notranslate"><span class="pre">more_url</span></code>, the full list’s address when there are more lines and an empty string otherwise.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the context holds no <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id29">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/record_page_tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/record_page_tags.html" href="#id29" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/record_page_tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/record_page_tags.html" href="#id25" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: recent-activity #}</span>
 <span class="cp">{%</span> <span class="k">load</span> <span class="nv">recent_activity_tags</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">recent_activity</span> <span class="nv">dataset</span> <span class="k">as</span> <span class="nv">activity</span> <span class="cp">%}</span>
@@ -931,8 +867,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: The data of the dialog that lists every sample and measurement type, as <a class="reference internal" href="records-import.html#import-chooser"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">import_chooser</span></code></span></a> builds it, for a viewer who holds <code class="docutils literal notranslate"><span class="pre">import_data</span></code> on the dataset. <code class="docutils literal notranslate"><span class="pre">None</span></code> for anyone else and when <code class="docutils literal notranslate"><span class="pre">dataset</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the context holds no <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id30">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/record_page_tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/record_page_tags.html" href="#id30" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id26">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/record_page_tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/record_page_tags.html" href="#id26" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: import-chooser #}</span>
 <span class="cp">{%</span> <span class="k">load</span> <span class="nv">import_tags</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">import_chooser</span> <span class="nv">dataset</span> <span class="k">as</span> <span class="nv">import_chooser</span> <span class="cp">%}</span>
@@ -973,13 +909,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#get-field"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-field-and-value"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_field_and_value()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_fields()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#edit-url"><code class="xref py py-func docutils literal notranslate"><span class="pre">edit_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#avatar-url"><code class="xref py py-func docutils literal notranslate"><span class="pre">avatar_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#thumbnail-url"><code class="xref py py-func docutils literal notranslate"><span class="pre">thumbnail_url()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#plugin-url-deprecated"><code class="xref py py-func docutils literal notranslate"><span class="pre">plugin_url()</span></code> (deprecated)</a></li>
 <li><a class="daisy-toc-link reference internal" href="#safe-markdown"><code class="xref py py-func docutils literal notranslate"><span class="pre">safe_markdown()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#has-perms"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_perms()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#has-permission"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-related-field"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_related_field()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#permalink"><code class="xref py py-func docutils literal notranslate"><span class="pre">permalink()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#on-own-profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">on_own_profile()</span></code></a></li>

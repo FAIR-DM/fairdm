@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="false" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -487,10 +488,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#general-components">General components</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#c-actions-pending"><code class="docutils literal notranslate"><span class="pre">c-actions.pending</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#c-components-object-card"><code class="docutils literal notranslate"><span class="pre">c-components.object-card</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-date"><code class="docutils literal notranslate"><span class="pre">c-date</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-icons-orcid"><code class="docutils literal notranslate"><span class="pre">c-icons.orcid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#c-link"><code class="docutils literal notranslate"><span class="pre">c-link</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-list"><code class="docutils literal notranslate"><span class="pre">c-list</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-list-row"><code class="docutils literal notranslate"><span class="pre">c-list.row</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-list-type-tabs"><code class="docutils literal notranslate"><span class="pre">c-list.type-tabs</span></code></a></li>
@@ -504,7 +503,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#listing-cards">Listing cards</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#c-dataset-card"><code class="docutils literal notranslate"><span class="pre">c-dataset.card</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-project-card"><code class="docutils literal notranslate"><span class="pre">c-project.card</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#c-project-create-button"><code class="docutils literal notranslate"><span class="pre">c-project.create-button</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-sample-card"><code class="docutils literal notranslate"><span class="pre">c-sample.card</span></code></a></li>
 </ul>
 </li>
@@ -3244,18 +3242,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 </section>
-<section id="c-components-object-card">
-<span id="c-componentsobject-card"></span><h3><code class="docutils literal notranslate"><span class="pre">c-components.object-card</span></code><a class="headerlink" aria-label="Link to this heading: c-components.object-card" href="#c-components-object-card" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>What it does</strong>: A horizontal card summarising a project, dataset, sample or measurement. It reads its inputs from the template context instead of declaring attributes: <code class="docutils literal notranslate"><span class="pre">object_type</span></code>, <code class="docutils literal notranslate"><span class="pre">object</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">date</span></code>, <code class="docutils literal notranslate"><span class="pre">subtitle</span></code>, <code class="docutils literal notranslate"><span class="pre">badge_text</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">contributor</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code>.</p></li>
-</ul>
-<div class="literal-block-wrapper docutils container" id="id61">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id61" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-components.object-card /&gt;</span>
-</pre></div>
-</div>
-</div>
-</section>
 <section id="c-date">
 <h3><code class="docutils literal notranslate"><span class="pre">c-date</span></code><a class="headerlink" aria-label="Link to this heading: c-date" href="#c-date" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -3283,8 +3269,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id62">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id62" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id61">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id61" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-date :date="sample.collected" :precision="1" /&gt;</span>
 </pre></div>
 </div>
@@ -3295,66 +3281,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The ORCID iD icon. It takes no attributes.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id63">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id63" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id62">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id62" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-icons.orcid /&gt;</span>
-</pre></div>
-</div>
-</div>
-</section>
-<section id="c-link">
-<h3><code class="docutils literal notranslate"><span class="pre">c-link</span></code><a class="headerlink" aria-label="Link to this heading: c-link" href="#c-link" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>What it does</strong>: A link in one of the Bootstrap link colour variants, underlined only on hover when <code class="docutils literal notranslate"><span class="pre">subtle</span></code> is set. Other attributes go to the anchor.</p></li>
-</ul>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Attribute</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">href</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p>The link target.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subtle</span></code></p></td>
-<td><p>boolean</p></td>
-<td><p></p></td>
-<td><p>Underline the link only when it is hovered.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variant</span></code></p></td>
-<td><p>string</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
-<td><p>The Bootstrap link colour variant, applied as the class <code class="docutils literal notranslate"><span class="pre">link-&lt;variant&gt;</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">class</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p>Extra CSS classes for the anchor.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Slot</p></th>
-<th class="head"><p>Holds</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>default</p></td>
-<td><p>The link content.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="literal-block-wrapper docutils container" id="id64">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id64" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-link href="</span><span class="cp">{{</span> <span class="nv">sample.get_absolute_url</span> <span class="cp">}}</span><span class="x">" subtle&gt;</span><span class="cp">{{</span> <span class="nv">sample.name</span> <span class="cp">}}</span><span class="x">&lt;/c-link&gt;</span>
 </pre></div>
 </div>
 </div>
@@ -3391,8 +3320,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id65">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id65" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id63">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id63" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-list title="Loans" label="Loans of this sample"&gt;</span>
 <span class="x">  &lt;c-list.row&gt;…&lt;/c-list.row&gt;</span>
 <span class="x">&lt;/c-list&gt;</span>
@@ -3422,8 +3351,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id66">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id66" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id64">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id64" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-list.row&gt;</span>
 <span class="x">  &lt;c-contributor.avatar :contributor="person" /&gt;</span>
 <span class="x">  &lt;div class="list-col-grow"&gt;</span><span class="cp">{{</span> <span class="nv">person.name</span> <span class="cp">}}</span><span class="x">&lt;/div&gt;</span>
@@ -3459,8 +3388,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id67">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id67" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id65">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id65" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-list.type-tabs kind="sample" :entries="entries" /&gt;</span>
 </pre></div>
 </div>
@@ -3488,8 +3417,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id68">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id68" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id66">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id66" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-missing&gt;No loans yet.&lt;/c-missing&gt;</span>
 </pre></div>
 </div>
@@ -3527,8 +3456,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id69">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id69" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id67">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id67" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-more-link href="</span><span class="cp">{{</span> <span class="nv">urls.samples</span> <span class="cp">}}</span><span class="x">" text="View all" /&gt;</span>
 </pre></div>
 </div>
@@ -3576,8 +3505,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id70">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id70" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id68">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id68" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-progress value="3" max="4" label="Step 3 of 4" variant="primary" /&gt;</span>
 </pre></div>
 </div>
@@ -3615,8 +3544,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id71">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id71" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id69">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id69" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-stats cols="2" lg="4"&gt;</span>
 <span class="x">  &lt;c-stats.item title="Samples" value="48" record="sample" /&gt;</span>
 <span class="x">&lt;/c-stats&gt;</span>
@@ -3681,8 +3610,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id72">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id72" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id70">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id70" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-stats.item title="Samples" value="48" desc="Public" href="</span><span class="cp">{{</span> <span class="nv">urls.samples</span> <span class="cp">}}</span><span class="x">" record="sample" icon="sample" /&gt;</span>
 </pre></div>
 </div>
@@ -3714,8 +3643,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id73">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id73" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id71">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id71" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-dataset.card :object="dataset" /&gt;</span>
 </pre></div>
 </div>
@@ -3743,38 +3672,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id74">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id74" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id72">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id72" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-project.card :object="project" /&gt;</span>
-</pre></div>
-</div>
-</div>
-</section>
-<section id="c-project-create-button">
-<span id="c-projectcreate-button"></span><h3><code class="docutils literal notranslate"><span class="pre">c-project.create-button</span></code><a class="headerlink" aria-label="Link to this heading: c-project.create-button" href="#c-project-create-button" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>What it does</strong>: A link to the create-project page that swaps only the page’s main content. It reads <code class="docutils literal notranslate"><span class="pre">create_url</span></code> from the template context, not from an attribute.</p></li>
-</ul>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Attribute</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Accepts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">create_url</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p>The URL of the create page. Passed through the template context, not as an attribute.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="literal-block-wrapper docutils container" id="id75">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id75" title="Link to this code">¶</a></div>
-<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-project.create-button /&gt;</span>
 </pre></div>
 </div>
 </div>
@@ -3801,8 +3701,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id76">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id76" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id73">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id73" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-sample.card :object="sample" /&gt;</span>
 </pre></div>
 </div>
@@ -3834,8 +3734,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id77">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id77" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id74">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id74" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-mvp-community.activity.entry :action="day" /&gt;</span>
 </pre></div>
 </div>
@@ -3868,8 +3768,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id78">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id78" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id75">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id75" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-overview.activity :days="days" more_url="</span><span class="cp">{{</span> <span class="nv">urls.activity</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
 </pre></div>
 </div>
@@ -3906,8 +3806,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id79">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id79" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id76">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id76" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.affiliations :affiliations="affiliations" /&gt;</span>
 </pre></div>
 </div>
@@ -3935,8 +3835,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id80">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id80" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id77">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id77" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.affiliations.row :affiliation="affiliation" /&gt;</span>
 </pre></div>
 </div>
@@ -3974,8 +3874,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id81">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id81" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id78">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id78" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.hierarchy :organization="organization" :hierarchy="hierarchy" /&gt;</span>
 </pre></div>
 </div>
@@ -4008,8 +3908,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id82">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id82" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id79">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id79" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.hierarchy.node :node="organization" :current="True" /&gt;</span>
 </pre></div>
 </div>
@@ -4042,8 +3942,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id83">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id83" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id80">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id80" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.links :links="links" /&gt;</span>
 </pre></div>
 </div>
@@ -4096,8 +3996,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id84">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id84" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id81">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id81" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.records title="Datasets" kind="dataset" :records="datasets" all_url="</span><span class="cp">{{</span> <span class="nv">urls.datasets</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
 </pre></div>
 </div>
@@ -4130,8 +4030,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id85">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id85" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id82">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id82" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-card.roles :roles="roles" /&gt;</span>
 </pre></div>
 </div>
@@ -4146,8 +4046,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The person card for a contribution’s contributor. It reads <code class="docutils literal notranslate"><span class="pre">obj</span></code>, the contribution, from the context.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id86">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id86" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id83">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id83" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor-card /&gt;</span>
 </pre></div>
 </div>
@@ -4180,8 +4080,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id87">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id87" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id84">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id84" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.affiliation :organization="credit.affiliation" /&gt;</span>
 </pre></div>
 </div>
@@ -4229,8 +4129,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id88">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id88" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id85">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id85" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.avatar :contributor="person" size="lg" link /&gt;</span>
 </pre></div>
 </div>
@@ -4293,8 +4193,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id89">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id89" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id86">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id86" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.byline :contributors="dataset.contributors.all" :max="4" more_url="</span><span class="cp">{{</span> <span class="nv">urls.contributors</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
 </pre></div>
 </div>
@@ -4327,8 +4227,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id90">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id90" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id87">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id87" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.card :contributor="contributor" /&gt;</span>
 </pre></div>
 </div>
@@ -4361,8 +4261,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id91">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id91" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id88">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id88" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.card.organization :contributor="organization" /&gt;</span>
 </pre></div>
 </div>
@@ -4395,8 +4295,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id92">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id92" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id89">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id89" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.card.person :contributor="person" /&gt;</span>
 </pre></div>
 </div>
@@ -4423,8 +4323,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id93">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id93" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id90">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id90" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.card.person-alt /&gt;</span>
 </pre></div>
 </div>
@@ -4435,8 +4335,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: A link to a contributor’s default identifier, as its icon with a tooltip saying whether the ORCID is authenticated. It reads <code class="docutils literal notranslate"><span class="pre">contributor</span></code> from the context and draws nothing without a default identifier.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id94">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id94" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id91">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id91" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.icon /&gt;</span>
 </pre></div>
 </div>
@@ -4484,8 +4384,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id95">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id95" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id92">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id92" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.item :contributor="credit" size="md" /&gt;</span>
 </pre></div>
 </div>
@@ -4533,8 +4433,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id96">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id96" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id93">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id93" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.name :contributor="person" format="family_initial" /&gt;</span>
 </pre></div>
 </div>
@@ -4602,8 +4502,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id97">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id97" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id94">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id94" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.names :contributors="credits" :max="3" more_url="</span><span class="cp">{{</span> <span class="nv">urls.contributors</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
 </pre></div>
 </div>
@@ -4631,8 +4531,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id98">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id98" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id95">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id95" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.person.affiliation :show_location="True" /&gt;</span>
 </pre></div>
 </div>
@@ -4660,8 +4560,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id99">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id99" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id96">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id96" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.person.affiliations :show_location="True" /&gt;</span>
 </pre></div>
 </div>
@@ -4672,8 +4572,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: A link to a contributor’s default identifier, showing its icon and value. It reads <code class="docutils literal notranslate"><span class="pre">contributor</span></code> and <code class="docutils literal notranslate"><span class="pre">hide_url</span></code> from the context, <code class="docutils literal notranslate"><span class="pre">hide_url</span></code> hiding the value from sighted users, and draws nothing without a default identifier.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id100">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id100" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id97">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id97" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.person.identifier /&gt;</span>
 </pre></div>
 </div>
@@ -4719,8 +4619,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id101">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id101" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id98">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id98" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.row :contributor="credit"&gt;</span>
 <span class="x">  &lt;c-slot name="actions"&gt;&lt;a class="btn btn-sm" href="</span><span class="cp">{{</span> <span class="nv">edit_url</span> <span class="cp">}}</span><span class="x">"&gt;Edit&lt;/a&gt;&lt;/c-slot&gt;</span>
 <span class="x">&lt;/c-contributor.row&gt;</span>
@@ -4775,8 +4675,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id102">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id102" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id99">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id99" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.stack :contributors="credits" :max="5" more_url="</span><span class="cp">{{</span> <span class="nv">urls.contributors</span> <span class="cp">}}</span><span class="x">" /&gt;</span>
 </pre></div>
 </div>
@@ -4834,8 +4734,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id103">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id103" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id100">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id100" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.summary :contributors="dataset.contributors.all" :faces="4" :names="2" :link="False" /&gt;</span>
 </pre></div>
 </div>
@@ -4873,8 +4773,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id104">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id104" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id101">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id101" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-org.avatar :organization="organization" /&gt;</span>
 </pre></div>
 </div>
@@ -4885,8 +4785,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: A centred card for an organization with its avatar, name, identifier icon and a link to its profile. It reads <code class="docutils literal notranslate"><span class="pre">contributor</span></code>, the organization, from the context.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id105">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id105" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id102">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id102" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-organization-card /&gt;</span>
 </pre></div>
 </div>
@@ -4932,8 +4832,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id106">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id106" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id103">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id103" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-person-card class="shadow-sm" :text_light="True"&gt;</span>
 <span class="x">  &lt;c-slot name="footer"&gt;…&lt;/c-slot&gt;</span>
 <span class="x">&lt;/c-person-card&gt;</span>
@@ -4950,8 +4850,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: One person who holds access to the record from a record above, drawn like a people-list row with no actions.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id107">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id107" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id104">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id104" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.access-row /&gt;</span>
 </pre></div>
 </div>
@@ -4962,8 +4862,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The organizations to pick as someone’s affiliation: from their ORCID record, from their profile, then the portal’s, with the typed name as a New row.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id108">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id108" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id105">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id105" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.affiliation-results /&gt;</span>
 </pre></div>
 </div>
@@ -4974,8 +4874,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: A sheet’s foot: Back on a later step on the left and the step’s main button filling the rest, with a right arrow when it leads to another step. There is no Cancel button.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id109">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id109" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id106">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id106" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.foot /&gt;</span>
 </pre></div>
 </div>
@@ -4986,8 +4886,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The access level to give a person on a record, as radios. A level below what they hold from a record above is disabled.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id110">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id110" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id107">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id107" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.levels-field /&gt;</span>
 </pre></div>
 </div>
@@ -4998,8 +4898,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The name typed in a search as one more result row, for someone or something not in the portal yet, with a New badge.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id111">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id111" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id108">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id108" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.new-row /&gt;</span>
 </pre></div>
 </div>
@@ -5010,8 +4910,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The ORCID matches of the “Do you mean?” step, answered again each time the name or affiliation changes.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id112">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id112" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id109">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id109" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.orcid-match-list /&gt;</span>
 </pre></div>
 </div>
@@ -5022,8 +4922,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The roles step for an organization: who it is when it is being added, and the roles to tick.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id113">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id113" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id110">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id110" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.organization-form /&gt;</span>
 </pre></div>
 </div>
@@ -5034,8 +4934,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: What a search of the portal’s organizations found, one pick each, or why nothing was found, then the typed name as a New row.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id114">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id114" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id111">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id111" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.organization-results /&gt;</span>
 </pre></div>
 </div>
@@ -5046,8 +4946,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: One organization on the Contributors tab: avatar, name and roles, with Edit roles, and Remove when no credited person is affiliated through it.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id115">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id115" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id112">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id112" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.organization-row /&gt;</span>
 </pre></div>
 </div>
@@ -5058,8 +4958,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The search step of Add an organization, drawn inside the sheet when it opens and again when Back returns to it.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id116">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id116" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id113">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id113" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.organization-search /&gt;</span>
 </pre></div>
 </div>
@@ -5070,8 +4970,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: Edit a person: their affiliation on the record, their access and their roles.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id117">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id117" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id114">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id114" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.person-form /&gt;</span>
 </pre></div>
 </div>
@@ -5082,8 +4982,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: What a search of the portal’s people found, one pick each, or why nothing was found, then the typed name or ORCID iD as a New row when it can be added.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id118">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id118" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id115">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id115" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.person-results /&gt;</span>
 </pre></div>
 </div>
@@ -5094,8 +4994,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The last step of Add a person: their roles. The sheet’s head shows the person with the affiliation chosen before.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id119">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id119" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id116">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id116" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.person-roles /&gt;</span>
 </pre></div>
 </div>
@@ -5106,8 +5006,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: One person on the Contributors tab: avatar, name, affiliation and roles, with Edit, Reorder and Remove for someone who may change the record.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id120">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id120" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id117">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id117" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.person-row /&gt;</span>
 </pre></div>
 </div>
@@ -5118,8 +5018,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The search step of Add a person, drawn inside the sheet when it opens and again when Back returns to it.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id121">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id121" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id118">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id118" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.person-search /&gt;</span>
 </pre></div>
 </div>
@@ -5195,8 +5095,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id122">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id122" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id119">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id119" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.pick url="</span><span class="cp">{{</span> <span class="nv">pick_url</span> <span class="cp">}}</span><span class="x">" name="Ana Silva" sub="Institute of Limnology" badge="New"&gt;</span>
 <span class="x">  &lt;c-slot name="avatar"&gt;&lt;c-contributor.avatar :contributor="person" /&gt;&lt;/c-slot&gt;</span>
 <span class="x">&lt;/c-contributor.tab.pick&gt;</span>
@@ -5209,8 +5109,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The whole Contributors tab body, redrawn after every change: the people, the organizations beside them, a manager’s list of people with access from a record above and the notice of what changed.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id123">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id123" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id120">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id120" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.region /&gt;</span>
 </pre></div>
 </div>
@@ -5221,8 +5121,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The roles to tick for a contributor on a record, as chips. Roles that cannot be unticked are drawn ticked and disabled.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id124">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id124" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id121">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id121" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.roles-field /&gt;</span>
 </pre></div>
 </div>
@@ -5233,8 +5133,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: What ROR finds under a name: one pick each, or why nothing was found.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id125">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id125" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id122">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id122" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.ror-match-list /&gt;</span>
 </pre></div>
 </div>
@@ -5262,8 +5162,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id126">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id126" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id123">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id123" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-contributor.tab.sheet tall /&gt;</span>
 </pre></div>
 </div>
@@ -5278,8 +5178,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The organization picked in the “where you work” step and the little the portal asks about it, swapped in for the picker. Include it as a template rather than writing it as a tag, because it reads <code class="docutils literal notranslate"><span class="pre">organization</span></code>, <code class="docutils literal notranslate"><span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">initials</span></code>, <code class="docutils literal notranslate"><span class="pre">form</span></code> and <code class="docutils literal notranslate"><span class="pre">foot</span></code> from the page and a tag does not see the page’s context.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id127">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id127" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id124">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id124" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"cotton/onboarding/affiliation_details.html"</span> <span class="cp">%}</span>
 </pre></div>
 </div>
@@ -5322,8 +5222,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id128">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id128" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id125">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id125" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.affiliation-search label="Organization" hint="Search the portal and the ROR registry." :organizations="True" /&gt;</span>
 </pre></div>
 </div>
@@ -5384,8 +5284,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id129">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id129" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id126">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id126" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.claim-side label="Asked by" name="</span><span class="cp">{{</span> <span class="nv">claim.name</span> <span class="cp">}}</span><span class="x">" :side="side" :emails="True"&gt;…&lt;/c-onboarding.claim-side&gt;</span>
 </pre></div>
 </div>
@@ -5423,8 +5323,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id130">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id130" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id127">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id127" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.credit-list :credits="credits" :small="True" /&gt;</span>
 </pre></div>
 </div>
@@ -5462,8 +5362,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id131">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id131" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id128">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id128" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.evidence-alert name="Ana Silva" email="ana@example.org" organization="Institute of Limnology" /&gt;</span>
 </pre></div>
 </div>
@@ -5491,8 +5391,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id132">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id132" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id129">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id129" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.orcid-body :card="True" /&gt;</span>
 </pre></div>
 </div>
@@ -5520,8 +5420,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id133">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id133" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id130">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id130" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.orcid-panel :card="True" /&gt;</span>
 </pre></div>
 </div>
@@ -5532,8 +5432,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The results of the search for an organization on the pages that manage one: nothing until a name is typed, then the portal’s organizations with their facts, the registry’s and a link to add the typed name. It reads <code class="docutils literal notranslate"><span class="pre">query</span></code>, <code class="docutils literal notranslate"><span class="pre">portal</span></code>, <code class="docutils literal notranslate"><span class="pre">ror</span></code>, <code class="docutils literal notranslate"><span class="pre">ror_unavailable</span></code>, <code class="docutils literal notranslate"><span class="pre">new_row</span></code> and <code class="docutils literal notranslate"><span class="pre">pick_label</span></code> from the page.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id134">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id134" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id131">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id131" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.organization-results /&gt;</span>
 </pre></div>
 </div>
@@ -5585,8 +5485,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id135">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id135" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id132">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id132" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.organization-row :organization="organization" href="</span><span class="cp">{{</span> <span class="nv">organization.get_absolute_url</span> <span class="cp">}}</span><span class="x">"&gt;</span>
 <span class="x">  &lt;c-slot name="meta"&gt;12 people&lt;/c-slot&gt;</span>
 <span class="x">&lt;/c-onboarding.organization-row&gt;</span>
@@ -5599,8 +5499,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>What it does</strong>: The parent chosen for a new organization, held in the hidden parent field, with a way to choose again. It reads <code class="docutils literal notranslate"><span class="pre">here</span></code> and <code class="docutils literal notranslate"><span class="pre">chosen</span></code> (its value and name) from the page.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id136">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id136" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id133">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id133" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.parent-chosen /&gt;</span>
 </pre></div>
 </div>
@@ -5657,8 +5557,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<div class="literal-block-wrapper docutils container" id="id137">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id137" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id134">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/components.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/components.html" href="#id134" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="x">&lt;c-onboarding.person-row :person="person" name="</span><span class="cp">{{</span> <span class="nv">person.name</span> <span class="cp">}}</span><span class="x">"&gt;</span>
 <span class="x">  &lt;c-slot name="meta"&gt;Sediment lab&lt;/c-slot&gt;</span>
 <span class="x">&lt;/c-onboarding.person-row&gt;</span>
@@ -5770,10 +5670,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#general-components">General components</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#c-actions-pending"><code class="docutils literal notranslate"><span class="pre">c-actions.pending</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#c-components-object-card"><code class="docutils literal notranslate"><span class="pre">c-components.object-card</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-date"><code class="docutils literal notranslate"><span class="pre">c-date</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-icons-orcid"><code class="docutils literal notranslate"><span class="pre">c-icons.orcid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#c-link"><code class="docutils literal notranslate"><span class="pre">c-link</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-list"><code class="docutils literal notranslate"><span class="pre">c-list</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-list-row"><code class="docutils literal notranslate"><span class="pre">c-list.row</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-list-type-tabs"><code class="docutils literal notranslate"><span class="pre">c-list.type-tabs</span></code></a></li>
@@ -5787,7 +5685,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#listing-cards">Listing cards</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#c-dataset-card"><code class="docutils literal notranslate"><span class="pre">c-dataset.card</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-project-card"><code class="docutils literal notranslate"><span class="pre">c-project.card</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#c-project-create-button"><code class="docutils literal notranslate"><span class="pre">c-project.create-button</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#c-sample-card"><code class="docutils literal notranslate"><span class="pre">c-sample.card</span></code></a></li>
 </ul>
 </li>

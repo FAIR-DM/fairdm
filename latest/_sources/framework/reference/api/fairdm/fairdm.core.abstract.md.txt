@@ -187,14 +187,6 @@ Bases: {py:obj}`fairdm.db.models.Model`
 
 ````
 
-````{py:method} get_absolute_url()
-:canonical: fairdm.core.abstract.BaseModel.get_absolute_url
-
-```{autodoc2-docstring} fairdm.core.abstract.BaseModel.get_absolute_url
-```
-
-````
-
 ````{py:method} get_api_route_name()
 :canonical: fairdm.core.abstract.BaseModel.get_api_route_name
 
@@ -223,30 +215,6 @@ Bases: {py:obj}`fairdm.db.models.Model`
 :canonical: fairdm.core.abstract.BaseModel.is_contributor
 
 ```{autodoc2-docstring} fairdm.core.abstract.BaseModel.is_contributor
-```
-
-````
-
-````{py:method} get_direct_contributors()
-:canonical: fairdm.core.abstract.BaseModel.get_direct_contributors
-
-```{autodoc2-docstring} fairdm.core.abstract.BaseModel.get_direct_contributors
-```
-
-````
-
-````{py:method} get_affiliated_organizations()
-:canonical: fairdm.core.abstract.BaseModel.get_affiliated_organizations
-
-```{autodoc2-docstring} fairdm.core.abstract.BaseModel.get_affiliated_organizations
-```
-
-````
-
-````{py:method} get_all_contributors()
-:canonical: fairdm.core.abstract.BaseModel.get_all_contributors
-
-```{autodoc2-docstring} fairdm.core.abstract.BaseModel.get_all_contributors
 ```
 
 ````
@@ -571,26 +539,6 @@ Bases: {py:obj}`django.db.models.Model`
 ```{autodoc2-docstring} fairdm.core.abstract.GenericModel.__init__
 ```
 
-````{py:attribute} modified
-:canonical: fairdm.core.abstract.GenericModel.modified
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.abstract.GenericModel.modified
-```
-
-````
-
-````{py:attribute} added
-:canonical: fairdm.core.abstract.GenericModel.added
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.abstract.GenericModel.added
-```
-
-````
-
 ````{py:attribute} objects
 :canonical: fairdm.core.abstract.GenericModel.objects
 :value: >
@@ -624,14 +572,6 @@ Bases: {py:obj}`django.db.models.Model`
 :classmethod:
 
 ```{autodoc2-docstring} fairdm.core.abstract.GenericModel.get_type_concepts
-```
-
-````
-
-````{py:method} get_update_url()
-:canonical: fairdm.core.abstract.GenericModel.get_update_url
-
-```{autodoc2-docstring} fairdm.core.abstract.GenericModel.get_update_url
 ```
 
 ````

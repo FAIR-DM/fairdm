@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.plugins.utils.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Helpers for plugin slugs, edit permission checks and address resolution. Module Contents: Functions:,, slugify, Convert a class name or phrase to a URL-safe slug.,, class_to_slug, Convert a class, ..." />
-<meta name="description" content="Helpers for plugin slugs, edit permission checks and address resolution. Module Contents: Functions:,, slugify, Convert a class name or phrase to a URL-safe slug.,, class_to_slug, Convert a class, ..." />
+<meta property="og:description" content="Helpers for plugin slugs and address resolution. Module Contents: Functions:,, slugify, Convert a class name or phrase to a URL-safe slug.,, reverse, Resolve a plugin address for a record.,,,, API:" />
+<meta name="description" content="Helpers for plugin slugs and address resolution. Module Contents: Functions:,, slugify, Convert a class name or phrase to a URL-safe slug.,, reverse, Resolve a plugin address for a record.,,,, API:" />
 
     <title>fairdm.plugins.utils &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -413,9 +414,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.slugify"><code class="docutils literal notranslate"><span class="pre">slugify()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.class_to_slug"><code class="docutils literal notranslate"><span class="pre">class_to_slug()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.check_has_edit_permission"><code class="docutils literal notranslate"><span class="pre">check_has_edit_permission()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.sample_check_has_edit_permission"><code class="docutils literal notranslate"><span class="pre">sample_check_has_edit_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.reverse"><code class="docutils literal notranslate"><span class="pre">reverse()</span></code></a></li>
 </ul>
 </li>
@@ -427,7 +425,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.plugins.utils">
 <span id="fairdm-plugins-utils"></span><h1><a class="reference internal" href="#module-fairdm.plugins.utils" title="fairdm.plugins.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins.utils</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.plugins.utils" href="#module-fairdm.plugins.utils" title="Link to this heading">¶</a></h1>
-<p>Helpers for plugin slugs, edit permission checks and address resolution.</p>
+<p>Helpers for plugin slugs and address resolution.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="functions">
@@ -437,16 +435,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.plugins.utils.slugify" title="fairdm.plugins.utils.slugify"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slugify</span></code></a></p></td>
 <td><p>Convert a class name or phrase to a URL-safe slug.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.plugins.utils.class_to_slug" title="fairdm.plugins.utils.class_to_slug"><code class="xref py py-obj docutils literal notranslate"><span class="pre">class_to_slug</span></code></a></p></td>
-<td><p>Convert a class, an instance or a string to a slug. Prefer <code class="docutils literal notranslate"><span class="pre">slugify</span></code> in new code.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.plugins.utils.check_has_edit_permission" title="fairdm.plugins.utils.check_has_edit_permission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_has_edit_permission</span></code></a></p></td>
-<td><p>Check whether the user may edit the object.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.plugins.utils.sample_check_has_edit_permission" title="fairdm.plugins.utils.sample_check_has_edit_permission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_check_has_edit_permission</span></code></a></p></td>
-<td><p>Allow editing a sample.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.plugins.utils.reverse" title="fairdm.plugins.utils.reverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reverse</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.plugins.utils.reverse" title="fairdm.plugins.utils.reverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reverse</span></code></a></p></td>
 <td><p>Resolve a plugin address for a record.</p></td>
 </tr>
 </tbody>
@@ -468,41 +457,6 @@ The slug.</p>
 ‘url-test-plugin’
 &gt;&gt;&gt; slugify(“My Plugin_Name”)
 ‘my-plugin-name’</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.plugins.utils.class_to_slug">
-<span class="sig-name descname"><span class="pre">class_to_slug</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">type</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/plugins/utils.html#class_to_slug"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: class_to_slug" href="#fairdm.plugins.utils.class_to_slug" title="Link to this definition">¶</a></dt>
-<dd><p>Convert a class, an instance or a string to a slug. Prefer <code class="docutils literal notranslate"><span class="pre">slugify</span></code> in new code.</p>
-<p>Args:
-name: A string, or an object whose <code class="docutils literal notranslate"><span class="pre">__name__</span></code> is used.</p>
-<p>Returns:
-The slug.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.plugins.utils.check_has_edit_permission">
-<span class="sig-name descname"><span class="pre">check_has_edit_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/plugins/utils.html#check_has_edit_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_has_edit_permission" href="#fairdm.plugins.utils.check_has_edit_permission" title="Link to this definition">¶</a></dt>
-<dd><p>Check whether the user may edit the object.</p>
-<p>Args:
-request: The current request.
-instance: The object being edited.
-**kwargs: Unused.</p>
-<p>Returns:
-True for a superuser or the object itself, otherwise the user’s change permission
-on the object. None when there is no object.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.plugins.utils.sample_check_has_edit_permission">
-<span class="sig-name descname"><span class="pre">sample_check_has_edit_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/plugins/utils.html#sample_check_has_edit_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: sample_check_has_edit_permission" href="#fairdm.plugins.utils.sample_check_has_edit_permission" title="Link to this definition">¶</a></dt>
-<dd><p>Allow editing a sample.</p>
-<p>Args:
-request: The current request.
-instance: The sample.
-**kwargs: Unused.</p>
-<p>Returns:
-Always True.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -546,9 +500,6 @@ The URL.</p>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.slugify"><code class="docutils literal notranslate"><span class="pre">slugify()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.class_to_slug"><code class="docutils literal notranslate"><span class="pre">class_to_slug()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.check_has_edit_permission"><code class="docutils literal notranslate"><span class="pre">check_has_edit_permission()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.sample_check_has_edit_permission"><code class="docutils literal notranslate"><span class="pre">sample_check_has_edit_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.utils.reverse"><code class="docutils literal notranslate"><span class="pre">reverse()</span></code></a></li>
 </ul>
 </li>

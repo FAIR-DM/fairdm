@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contributors.utils.helpers.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Helpers for contributor avatars, role checks and contributions. Module Contents: Functions:,, avatar_url, Resolve a contributor’s avatar for django-mvp’s c-avatar.,, current_user_has_role, Check wh..." />
-<meta name="description" content="Helpers for contributor avatars, role checks and contributions. Module Contents: Functions:,, avatar_url, Resolve a contributor’s avatar for django-mvp’s c-avatar.,, current_user_has_role, Check wh..." />
+<meta property="og:description" content="Helper that resolves a contributor’s avatar. Module Contents: Functions:,, avatar_url, Resolve a contributor’s avatar for django-mvp’s c-avatar.,,,, API:" />
+<meta name="description" content="Helper that resolves a contributor’s avatar. Module Contents: Functions:,, avatar_url, Resolve a contributor’s avatar for django-mvp’s c-avatar.,,,, API:" />
 
     <title>fairdm.contributors.utils.helpers &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -414,7 +415,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.utils.helpers.avatar_url"><code class="docutils literal notranslate"><span class="pre">avatar_url()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.utils.helpers.current_user_has_role"><code class="docutils literal notranslate"><span class="pre">current_user_has_role()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -425,7 +425,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.contributors.utils.helpers">
 <span id="fairdm-contributors-utils-helpers"></span><h1><a class="reference internal" href="#module-fairdm.contributors.utils.helpers" title="fairdm.contributors.utils.helpers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.utils.helpers</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contributors.utils.helpers" href="#module-fairdm.contributors.utils.helpers" title="Link to this heading">¶</a></h1>
-<p>Helpers for contributor avatars, role checks and contributions.</p>
+<p>Helper that resolves a contributor’s avatar.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="functions">
@@ -434,9 +434,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.utils.helpers.avatar_url" title="fairdm.contributors.utils.helpers.avatar_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">avatar_url</span></code></a></p></td>
 <td><p>Resolve a contributor’s avatar for django-mvp’s <code class="docutils literal notranslate"><span class="pre">c-avatar</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.utils.helpers.current_user_has_role" title="fairdm.contributors.utils.helpers.current_user_has_role"><code class="xref py py-obj docutils literal notranslate"><span class="pre">current_user_has_role</span></code></a></p></td>
-<td><p>Check whether the signed-in user holds any of the roles on an object.</p></td>
 </tr>
 </tbody>
 </table>
@@ -455,18 +452,6 @@ contributor: A person, an organization, or None.
 size: The <code class="docutils literal notranslate"><span class="pre">c-avatar</span></code> size token; lg and above get the larger image.</p>
 <p>Returns:
 The thumbnail URL, or None so <code class="docutils literal notranslate"><span class="pre">c-avatar</span></code> falls back to its placeholder.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.contributors.utils.helpers.current_user_has_role">
-<span class="sig-name descname"><span class="pre">current_user_has_role</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: current_user_has_role" href="#fairdm.contributors.utils.helpers.current_user_has_role" title="Link to this definition">¶</a></dt>
-<dd><p>Check whether the signed-in user holds any of the roles on an object.</p>
-<p>Args:
-request: The current request.
-obj: A project, dataset or sample with contributors.
-role: The address of a role, or a list of them.</p>
-<p>Returns:
-True when the user’s contribution to the object includes any of the roles.</p>
 </dd></dl>
 
 </section>
@@ -497,7 +482,6 @@ True when the user’s contribution to the object includes any of the roles.</p>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.utils.helpers.avatar_url"><code class="docutils literal notranslate"><span class="pre">avatar_url()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.utils.helpers.current_user_has_role"><code class="docutils literal notranslate"><span class="pre">current_user_has_role()</span></code></a></li>
 </ul>
 </li>
 </ul>

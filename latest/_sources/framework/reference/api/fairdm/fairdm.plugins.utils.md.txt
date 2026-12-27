@@ -19,18 +19,6 @@
   - ```{autodoc2-docstring} fairdm.plugins.utils.slugify
     :summary:
     ```
-* - {py:obj}`class_to_slug <fairdm.plugins.utils.class_to_slug>`
-  - ```{autodoc2-docstring} fairdm.plugins.utils.class_to_slug
-    :summary:
-    ```
-* - {py:obj}`check_has_edit_permission <fairdm.plugins.utils.check_has_edit_permission>`
-  - ```{autodoc2-docstring} fairdm.plugins.utils.check_has_edit_permission
-    :summary:
-    ```
-* - {py:obj}`sample_check_has_edit_permission <fairdm.plugins.utils.sample_check_has_edit_permission>`
-  - ```{autodoc2-docstring} fairdm.plugins.utils.sample_check_has_edit_permission
-    :summary:
-    ```
 * - {py:obj}`reverse <fairdm.plugins.utils.reverse>`
   - ```{autodoc2-docstring} fairdm.plugins.utils.reverse
     :summary:
@@ -43,27 +31,6 @@
 :canonical: fairdm.plugins.utils.slugify
 
 ```{autodoc2-docstring} fairdm.plugins.utils.slugify
-```
-````
-
-````{py:function} class_to_slug(name: str | object | type) -> str
-:canonical: fairdm.plugins.utils.class_to_slug
-
-```{autodoc2-docstring} fairdm.plugins.utils.class_to_slug
-```
-````
-
-````{py:function} check_has_edit_permission(request, instance, **kwargs)
-:canonical: fairdm.plugins.utils.check_has_edit_permission
-
-```{autodoc2-docstring} fairdm.plugins.utils.check_has_edit_permission
-```
-````
-
-````{py:function} sample_check_has_edit_permission(request, instance, **kwargs)
-:canonical: fairdm.plugins.utils.sample_check_has_edit_permission
-
-```{autodoc2-docstring} fairdm.plugins.utils.sample_check_has_edit_permission
 ```
 ````
 

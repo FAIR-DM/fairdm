@@ -35,14 +35,6 @@
   - ```{autodoc2-docstring} fairdm.db.models.PrefetchPolymorphicManager
     :summary:
     ```
-* - {py:obj}`PolymorphicQuerySet <fairdm.db.models.PolymorphicQuerySet>`
-  - ```{autodoc2-docstring} fairdm.db.models.PolymorphicQuerySet
-    :summary:
-    ```
-* - {py:obj}`PolymorphicManager <fairdm.db.models.PolymorphicManager>`
-  - ```{autodoc2-docstring} fairdm.db.models.PolymorphicManager
-    :summary:
-    ```
 * - {py:obj}`PolymorphicModel <fairdm.db.models.PolymorphicModel>`
   - ```{autodoc2-docstring} fairdm.db.models.PolymorphicModel
     :summary:
@@ -155,50 +147,6 @@ Bases: {py:obj}`polymorphic.managers.PolymorphicManager`
    None
 
 ```{autodoc2-docstring} fairdm.db.models.PrefetchPolymorphicManager.queryset_class
-```
-
-````
-
-`````
-
-`````{py:class} PolymorphicQuerySet(*args: typing.Any, **kwargs: typing.Any)
-:canonical: fairdm.db.models.PolymorphicQuerySet
-
-Bases: {py:obj}`polymorphic.managers.PolymorphicQuerySet`
-
-```{autodoc2-docstring} fairdm.db.models.PolymorphicQuerySet
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.db.models.PolymorphicQuerySet.__init__
-```
-
-````{py:method} delete()
-:canonical: fairdm.db.models.PolymorphicQuerySet.delete
-
-```{autodoc2-docstring} fairdm.db.models.PolymorphicQuerySet.delete
-```
-
-````
-
-`````
-
-`````{py:class} PolymorphicManager
-:canonical: fairdm.db.models.PolymorphicManager
-
-Bases: {py:obj}`polymorphic.managers.PolymorphicManager`
-
-```{autodoc2-docstring} fairdm.db.models.PolymorphicManager
-```
-
-````{py:attribute} queryset_class
-:canonical: fairdm.db.models.PolymorphicManager.queryset_class
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.db.models.PolymorphicManager.queryset_class
 ```
 
 ````

@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -427,14 +428,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.icon"><code class="docutils literal notranslate"><span class="pre">BaseModel.icon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.title"><code class="docutils literal notranslate"><span class="pre">BaseModel.title</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_non_polymorphic_instance"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_non_polymorphic_instance()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_absolute_url"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_absolute_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_api_route_name"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_api_route_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_api_url"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_api_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.add_contributor"><code class="docutils literal notranslate"><span class="pre">BaseModel.add_contributor()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.is_contributor"><code class="docutils literal notranslate"><span class="pre">BaseModel.is_contributor()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_direct_contributors"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_direct_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_affiliated_organizations"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_affiliated_organizations()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_all_contributors"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_all_contributors()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_abstract"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_abstract()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_abstract_summary"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_abstract_summary()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_meta_description"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_meta_description()</span></code></a></li>
@@ -485,15 +482,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel"><code class="docutils literal notranslate"><span class="pre">GenericModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.modified"><code class="docutils literal notranslate"><span class="pre">GenericModel.modified</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.added"><code class="docutils literal notranslate"><span class="pre">GenericModel.added</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.objects"><code class="docutils literal notranslate"><span class="pre">GenericModel.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.Meta"><code class="docutils literal notranslate"><span class="pre">GenericModel.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.Meta.abstract"><code class="docutils literal notranslate"><span class="pre">GenericModel.Meta.abstract</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.get_type_concepts"><code class="docutils literal notranslate"><span class="pre">GenericModel.get_type_concepts()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.get_update_url"><code class="docutils literal notranslate"><span class="pre">GenericModel.get_update_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.verbose_name"><code class="docutils literal notranslate"><span class="pre">GenericModel.verbose_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">GenericModel.verbose_name_plural()</span></code></a></li>
 </ul>
@@ -681,12 +675,6 @@ The non-polymorphic instance.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.get_absolute_url">
-<span class="sig-name descname"><span class="pre">get_absolute_url</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_absolute_url" href="#fairdm.core.abstract.BaseModel.get_absolute_url" title="Link to this definition">¶</a></dt>
-<dd><p>Return the URL of the record’s detail page.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.get_api_route_name">
 <span class="sig-name descname"><span class="pre">get_api_route_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_api_route_name" href="#fairdm.core.abstract.BaseModel.get_api_route_name" title="Link to this definition">¶</a></dt>
 <dd><p>Return the name of the route that serves this record in the API.</p>
@@ -728,30 +716,6 @@ that stands for visitors, or a role this kind of record does not offer.</p>
 user: The user to look for.</p>
 <p>Returns:
 True when the user has a credit on this object.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.get_direct_contributors">
-<span class="sig-name descname"><span class="pre">get_direct_contributors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_direct_contributors" href="#fairdm.core.abstract.BaseModel.get_direct_contributors" title="Link to this definition">¶</a></dt>
-<dd><p>Return the people and organizations directly listed as contributors.</p>
-<p>Returns:
-A queryset of contributors with a credit on this object.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.get_affiliated_organizations">
-<span class="sig-name descname"><span class="pre">get_affiliated_organizations</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_affiliated_organizations" href="#fairdm.core.abstract.BaseModel.get_affiliated_organizations" title="Link to this definition">¶</a></dt>
-<dd><p>Return the organizations that appear as affiliations in person contributions.</p>
-<p>Returns:
-A queryset of organizations.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.get_all_contributors">
-<span class="sig-name descname"><span class="pre">get_all_contributors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_all_contributors" href="#fairdm.core.abstract.BaseModel.get_all_contributors" title="Link to this definition">¶</a></dt>
-<dd><p>Return every direct contributor together with the organizations they are affiliated with.</p>
-<p>Returns:
-A queryset of contributors.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -819,7 +783,7 @@ The plural verbose name from the model options.</p>
 <p>It declares the three location fields only. The two check constraints and the
 geography index go in each concrete model’s own <code class="docutils literal notranslate"><span class="pre">Meta</span></code>
 (<code class="docutils literal notranslate"><span class="pre">location_constraints()</span></code> and <code class="docutils literal notranslate"><span class="pre">geography_index()</span></code> in
-<code class="docutils literal notranslate"><span class="pre">fairdm.utils.location.db</span></code>). A sample type that declares no <code class="docutils literal notranslate"><span class="pre">Meta</span></code> of its own
+<code class="docutils literal notranslate"><span class="pre">fairdm.location.db</span></code>). A sample type that declares no <code class="docutils literal notranslate"><span class="pre">Meta</span></code> of its own
 inherits the nearest abstract base’s <code class="docutils literal notranslate"><span class="pre">Meta</span></code>, and constraints there would land on
 a table without the columns.</p>
 <p>Attributes:
@@ -1013,18 +977,6 @@ A list of instances in the collection’s order.</p>
 collection of the vocabulary that its kind of record uses.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.abstract.GenericModel.modified">
-<span class="sig-name descname"><span class="pre">modified</span></span><a class="headerlink" aria-label="Link to this definition: modified" href="#fairdm.core.abstract.GenericModel.modified" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.abstract.GenericModel.added">
-<span class="sig-name descname"><span class="pre">added</span></span><a class="headerlink" aria-label="Link to this definition: added" href="#fairdm.core.abstract.GenericModel.added" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.abstract.GenericModel.objects">
 <span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" aria-label="Link to this definition: objects" href="#fairdm.core.abstract.GenericModel.objects" title="Link to this definition">¶</a></dt>
 <dd><p>‘GenericModelManager(…)’</p>
@@ -1047,12 +999,6 @@ collection of the vocabulary that its kind of record uses.</p>
 <dd><p>Return the concepts the <code class="docutils literal notranslate"><span class="pre">type</span></code> field offers, in its collection’s order.</p>
 <p>Returns:
 A list of <code class="docutils literal notranslate"><span class="pre">controlled_vocabularies.Record</span></code> concepts.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.abstract.GenericModel.get_update_url">
-<span class="sig-name descname"><span class="pre">get_update_url</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_update_url" href="#fairdm.core.abstract.GenericModel.get_update_url" title="Link to this definition">¶</a></dt>
-<dd><p>Return the URL of the page that edits this row.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1328,14 +1274,10 @@ The address the identifier resolves to, or None for a type with no resolver.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.icon"><code class="docutils literal notranslate"><span class="pre">BaseModel.icon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.title"><code class="docutils literal notranslate"><span class="pre">BaseModel.title</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_non_polymorphic_instance"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_non_polymorphic_instance()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_absolute_url"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_absolute_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_api_route_name"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_api_route_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_api_url"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_api_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.add_contributor"><code class="docutils literal notranslate"><span class="pre">BaseModel.add_contributor()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.is_contributor"><code class="docutils literal notranslate"><span class="pre">BaseModel.is_contributor()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_direct_contributors"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_direct_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_affiliated_organizations"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_affiliated_organizations()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_all_contributors"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_all_contributors()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_abstract"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_abstract()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_abstract_summary"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_abstract_summary()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_meta_description"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_meta_description()</span></code></a></li>
@@ -1386,15 +1328,12 @@ The address the identifier resolves to, or None for a type with no resolver.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel"><code class="docutils literal notranslate"><span class="pre">GenericModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.modified"><code class="docutils literal notranslate"><span class="pre">GenericModel.modified</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.added"><code class="docutils literal notranslate"><span class="pre">GenericModel.added</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.objects"><code class="docutils literal notranslate"><span class="pre">GenericModel.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.Meta"><code class="docutils literal notranslate"><span class="pre">GenericModel.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.Meta.abstract"><code class="docutils literal notranslate"><span class="pre">GenericModel.Meta.abstract</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.get_type_concepts"><code class="docutils literal notranslate"><span class="pre">GenericModel.get_type_concepts()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.get_update_url"><code class="docutils literal notranslate"><span class="pre">GenericModel.get_update_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.verbose_name"><code class="docutils literal notranslate"><span class="pre">GenericModel.verbose_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.GenericModel.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">GenericModel.verbose_name_plural()</span></code></a></li>
 </ul>

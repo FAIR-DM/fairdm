@@ -59,7 +59,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.core.admin" href="fairdm.core.admin.html" />
+    <link rel="next" title="fairdm.core.searching" href="fairdm.core.searching.html" />
     <link rel="prev" title="fairdm.core.vocabularies" href="fairdm.core.vocabularies.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
@@ -261,6 +261,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
@@ -411,17 +412,13 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.UUID_RE_PATTERN"><code class="docutils literal notranslate"><span class="pre">UUID_RE_PATTERN</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.CORE_PERMISSIONS"><code class="docutils literal notranslate"><span class="pre">CORE_PERMISSIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_non_polymorphic_instance"><code class="docutils literal notranslate"><span class="pre">get_non_polymorphic_instance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_permission_target"><code class="docutils literal notranslate"><span class="pre">get_permission_target()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.assign_perm"><code class="docutils literal notranslate"><span class="pre">assign_perm()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.remove_perm"><code class="docutils literal notranslate"><span class="pre">remove_perm()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_perms"><code class="docutils literal notranslate"><span class="pre">get_perms()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_objects_for_user"><code class="docutils literal notranslate"><span class="pre">get_objects_for_user()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.model_class_inheritance_to_fieldsets"><code class="docutils literal notranslate"><span class="pre">model_class_inheritance_to_fieldsets()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -457,42 +454,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.utils.get_objects_for_user" title="fairdm.core.utils.get_objects_for_user"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_objects_for_user</span></code></a></p></td>
 <td><p>List the objects a user holds a permission for, allowing for polymorphic subclasses.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.utils.model_class_inheritance_to_fieldsets" title="fairdm.core.utils.model_class_inheritance_to_fieldsets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_class_inheritance_to_fieldsets</span></code></a></p></td>
-<td><p>Group a sample model’s own fields into fieldsets, one per class in its inheritance chain.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="data">
-<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.utils.UUID_RE_PATTERN" title="fairdm.core.utils.UUID_RE_PATTERN"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UUID_RE_PATTERN</span></code></a></p></td>
-<td><p>A regex the matches the uuid of a core data object (project, sample, measurement, etc.) and captures it in a named group ‘uuid’.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.utils.CORE_PERMISSIONS" title="fairdm.core.utils.CORE_PERMISSIONS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CORE_PERMISSIONS</span></code></a></p></td>
-<td></td>
-</tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.utils.UUID_RE_PATTERN">
-<span class="sig-name descname"><span class="pre">UUID_RE_PATTERN</span></span><a class="headerlink" aria-label="Link to this definition: UUID_RE_PATTERN" href="#fairdm.core.utils.UUID_RE_PATTERN" title="Link to this definition">¶</a></dt>
-<dd><p>‘^(?P<uuid>[pdsmea-zA-Z0-9_-]{22})/$’</p>
-<p>A regex the matches the uuid of a core data object (project, sample, measurement, etc.) and captures it in a named group ‘uuid’.</p>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.core.utils.CORE_PERMISSIONS">
-<span class="sig-name descname"><span class="pre">CORE_PERMISSIONS</span></span><a class="headerlink" aria-label="Link to this definition: CORE_PERMISSIONS" href="#fairdm.core.utils.CORE_PERMISSIONS" title="Link to this definition">¶</a></dt>
-<dd><p>[(‘add_contributor’,), (‘modify_contributor’,), (‘modify_metadata’,)]</p>
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.core.utils.get_non_polymorphic_instance">
 <span class="sig-name descname"><span class="pre">get_non_polymorphic_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/utils.html#get_non_polymorphic_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_non_polymorphic_instance" href="#fairdm.core.utils.get_non_polymorphic_instance" title="Link to this definition">¶</a></dt>
@@ -593,21 +560,6 @@ klass: The model or queryset to filter.
 The queryset of objects the user holds the permission for.</p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.core.utils.model_class_inheritance_to_fieldsets">
-<span class="sig-name descname"><span class="pre">model_class_inheritance_to_fieldsets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj_or_class</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/core/utils.html#model_class_inheritance_to_fieldsets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: model_class_inheritance_to_fieldsets" href="#fairdm.core.utils.model_class_inheritance_to_fieldsets" title="Link to this definition">¶</a></dt>
-<dd><p>Group a sample model’s own fields into fieldsets, one per class in its inheritance chain.</p>
-<p>Each field appears once, under the first class in the chain that declares it, and the
-bookkeeping fields every sample carries (<code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code> and the like) are
-left out. The most derived class’s fields are then folded into the first group, and that
-last group is dropped.</p>
-<p>Args:
-obj_or_class: A sample instance or sample model class.</p>
-<p>Returns:
-A list of <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">{&quot;fields&quot;:</span> <span class="pre">[...]})</span></code> pairs. <code class="docutils literal notranslate"><span class="pre">name</span></code> is the class’s verbose name,
-or <code class="docutils literal notranslate"><span class="pre">None</span></code> for <code class="docutils literal notranslate"><span class="pre">Sample</span></code> itself.</p>
-</dd></dl>
-
 </section>
 </section>
 </section>
@@ -619,8 +571,8 @@ or <code class="docutils literal notranslate"><span class="pre">None</span></cod
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
                 <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.vocabularies</span></code></span></span>
               </a>
-              <a href="fairdm.core.admin.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.admin</span></code></span></span>
+              <a href="fairdm.core.searching.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.searching</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -634,17 +586,13 @@ or <code class="docutils literal notranslate"><span class="pre">None</span></cod
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.UUID_RE_PATTERN"><code class="docutils literal notranslate"><span class="pre">UUID_RE_PATTERN</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.CORE_PERMISSIONS"><code class="docutils literal notranslate"><span class="pre">CORE_PERMISSIONS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_non_polymorphic_instance"><code class="docutils literal notranslate"><span class="pre">get_non_polymorphic_instance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_permission_target"><code class="docutils literal notranslate"><span class="pre">get_permission_target()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.assign_perm"><code class="docutils literal notranslate"><span class="pre">assign_perm()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.remove_perm"><code class="docutils literal notranslate"><span class="pre">remove_perm()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_perms"><code class="docutils literal notranslate"><span class="pre">get_perms()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.get_objects_for_user"><code class="docutils literal notranslate"><span class="pre">get_objects_for_user()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.utils.model_class_inheritance_to_fieldsets"><code class="docutils literal notranslate"><span class="pre">model_class_inheritance_to_fieldsets()</span></code></a></li>
 </ul>
 </li>
 </ul>

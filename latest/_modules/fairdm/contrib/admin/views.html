@@ -546,28 +546,15 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">user_passes_test</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PermissionDenied</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.management</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_command</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">redirect</span><span class="p">,</span> <span class="n">render</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">method_decorator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">View</span>
 
-
-<div class="viewcode-block" id="superuser_required">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.superuser_required">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">superuser_required</span><span class="p">(</span><span class="n">view_func</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Restrict a view to active superusers.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        view_func: The view to protect.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        The view wrapped so other users are sent to the login page.</span>
-<span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">user_passes_test</span><span class="p">(</span><span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="n">u</span><span class="o">.</span><span class="n">is_superuser</span><span class="p">)(</span><span class="n">view_func</span><span class="p">)</span></div>
-
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">NON_PRODUCTION_ENVIRONMENTS</span>
 
 
 <div class="viewcode-block" id="FixtureUploadForm">
@@ -600,11 +587,44 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="FixtureUploadView">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView">[docs]</a>
-<span class="nd">@method_decorator</span><span class="p">(</span><span class="n">superuser_required</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"dispatch"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">FixtureUploadView</span><span class="p">(</span><span class="n">View</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Upload a fixture file and load it with ``loaddata``."""</span>
+<span class="w">    </span><span class="sd">"""Upload a fixture file and load it with ``loaddata``.</span>
+
+<span class="sd">    Only an active superuser may use it, and never on a production portal: a fixture</span>
+<span class="sd">    writes past every rule the forms apply and can overwrite accounts and permissions.</span>
+<span class="sd">    """</span>
 
     <span class="n">template_name</span> <span class="o">=</span> <span class="s2">"admin/fixture_upload_form.html"</span>
+
+<div class="viewcode-block" id="FixtureUploadView.dispatch">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Answer 403 in production and to anyone who is not an active superuser.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            request: The incoming request.</span>
+<span class="sd">            *args: Positional URL arguments, passed on to the view.</span>
+<span class="sd">            **kwargs: Keyword URL arguments, passed on to the view.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The response of the method that handles the request.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PermissionDenied: The portal runs in production, or the user is not an</span>
+<span class="sd">                active superuser.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"DJANGO_ENV"</span><span class="p">,</span> <span class="s2">"production"</span><span class="p">)</span>
+            <span class="ow">not</span> <span class="ow">in</span> <span class="n">NON_PRODUCTION_ENVIRONMENTS</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span>
+                <span class="n">_</span><span class="p">(</span><span class="s2">"Fixtures cannot be loaded on a production portal."</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">is_active</span> <span class="ow">and</span> <span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Only a superuser may load a fixture."</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="FixtureUploadView.get">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView.get">[docs]</a>
