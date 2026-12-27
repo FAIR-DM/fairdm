@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -464,12 +465,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="organization">
 <h1>Organization<a class="headerlink" aria-label="Link to this heading: Organization" href="#organization" title="Link to this heading">¶</a></h1>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Organization" title="fairdm.contrib.contributors.models.Organization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Organization</span></code></a> is a contributor that stands for a group of people, such as a university, an institute or a funder. It can be credited like a person and can hold members, a parent and a place on a map.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Organization" title="fairdm.contributors.models.Organization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Organization</span></code></a> is a contributor that stands for a group of people, such as a university, an institute or a funder. It can be credited like a person and can hold members, a parent and a place on a map.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">university</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the summary and the owner of an organisation."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">uni</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"University of Potsdam"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -576,8 +577,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">by_type_and_parent</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Filter by type and read a parent."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationType</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationType</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">education</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">OrganizationType</span><span class="o">.</span><span class="n">EDUCATION</span><span class="p">)</span>
     <span class="n">faculty</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Faculty of Science"</span><span class="p">)</span>
@@ -641,7 +642,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Write an organisation's place."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">uni</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"University of Potsdam"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -677,7 +678,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hierarchy</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the parent and the descendants of a faculty."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">faculty</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Faculty of Science"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -836,7 +837,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">email_domains</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Match addresses against the domains of an organisation."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -883,7 +884,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">public_projects</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""List the public projects an organisation is credited on or owns."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">gfz</span><span class="o">.</span><span class="n">get_public_projects</span><span class="p">()</span>  <span class="c1"># credited and owned, public only</span>
@@ -963,7 +964,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/organization.py</span><a class="headerlink" aria-label="Link to this code: reference/organization.py" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initials_and_ror</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read initials and fetch an organisation from ROR."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">gfz</span> <span class="o">=</span> <span class="n">Organization</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GFZ Helmholtz Centre"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -1009,7 +1010,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Find organisations by where they are."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.gis.geos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span>
 
     <span class="n">inside</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.0</span><span class="p">,</span> <span class="mf">14.0</span><span class="p">,</span> <span class="mf">53.0</span><span class="p">))</span>
     <span class="n">close</span> <span class="o">=</span> <span class="n">Organization</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span> <span class="mf">52.4</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span> <span class="mi">10_000</span><span class="p">)</span>

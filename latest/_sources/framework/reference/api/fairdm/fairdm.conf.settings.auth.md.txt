@@ -214,7 +214,7 @@
 ````{py:data} ACCOUNT_ADAPTER
 :canonical: fairdm.conf.settings.auth.ACCOUNT_ADAPTER
 :value: >
-   'fairdm.contrib.contributors.adapters.AccountAdapter'
+   'fairdm.contributors.adapters.AccountAdapter'
 
 ```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_ADAPTER
 ```
@@ -324,7 +324,7 @@
 ````{py:data} ACCOUNT_SIGNUP_FORM_CLASS
 :canonical: fairdm.conf.settings.auth.ACCOUNT_SIGNUP_FORM_CLASS
 :value: >
-   'fairdm.contrib.contributors.forms.person.SignupExtraForm'
+   'fairdm.contributors.forms.person.SignupExtraForm'
 
 ```{autodoc2-docstring} fairdm.conf.settings.auth.ACCOUNT_SIGNUP_FORM_CLASS
 ```
@@ -364,7 +364,7 @@
 ````{py:data} SOCIALACCOUNT_ADAPTER
 :canonical: fairdm.conf.settings.auth.SOCIALACCOUNT_ADAPTER
 :value: >
-   'fairdm.contrib.contributors.adapters.SocialAccountAdapter'
+   'fairdm.contributors.adapters.SocialAccountAdapter'
 
 ```{autodoc2-docstring} fairdm.conf.settings.auth.SOCIALACCOUNT_ADAPTER
 ```

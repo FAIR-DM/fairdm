@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -438,7 +439,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">allauth.socialaccount.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SocialAccount</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
 
     <span class="n">account</span> <span class="o">=</span> <span class="n">SocialAccount</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">ada</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="s2">"orcid"</span><span class="p">)</span>
     <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">link_orcid</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
@@ -450,7 +451,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="the-identifying-class">
 <h2>The Identifying class<a class="headerlink" aria-label="Link to this heading: The Identifying class" href="#the-identifying-class" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying" title="fairdm.contrib.contributors.services.identifying.Identifying"><code class="xref py py-class docutils literal notranslate"><span class="pre">Identifying(person)</span></code></a> takes the person whose identifiers it reads and changes, and holds them as <code class="docutils literal notranslate"><span class="pre">person</span></code>.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying" title="fairdm.contributors.services.identifying.Identifying"><code class="xref py py-class docutils literal notranslate"><span class="pre">Identifying(person)</span></code></a> takes the person whose identifiers it reads and changes, and holds them as <code class="docutils literal notranslate"><span class="pre">person</span></code>.</p>
 <section id="formats">
 <h3>FORMATS<a class="headerlink" aria-label="Link to this heading: FORMATS" href="#formats" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -479,7 +480,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">formats</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESEARCHER_ID</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="o">.</span><span class="n">FORMATS</span><span class="p">[</span><span class="n">RESEARCHER_ID</span><span class="p">][</span><span class="s2">"example"</span><span class="p">]</span>  <span class="c1"># "A-1234-2008"</span>
@@ -490,7 +491,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="normalise">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.normalise" title="fairdm.contrib.contributors.services.identifying.Identifying.normalise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">normalise()</span></code></a><a class="headerlink" aria-label="Link to this heading: normalise()" href="#normalise" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.normalise" title="fairdm.contributors.services.identifying.Identifying.normalise"><code class="xref py py-meth docutils literal notranslate"><span class="pre">normalise()</span></code></a><a class="headerlink" aria-label="Link to this heading: normalise()" href="#normalise" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">normalise(type_,</span> <span class="pre">value)</span></code>, a class method.</p></li>
 <li><p><strong>What it does</strong>: Upper-cases a typed value, removes its spaces and checks it against the type’s pattern.</p></li>
@@ -499,7 +500,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">normalise</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESEARCHER_ID</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="o">.</span><span class="n">normalise</span><span class="p">(</span><span class="n">RESEARCHER_ID</span><span class="p">,</span> <span class="s2">"a-1234-2008"</span><span class="p">)</span>  <span class="c1"># "A-1234-2008"</span>
@@ -510,7 +511,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="shown">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.shown" title="fairdm.contrib.contributors.services.identifying.Identifying.shown"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shown()</span></code></a><a class="headerlink" aria-label="Link to this heading: shown()" href="#shown" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.shown" title="fairdm.contributors.services.identifying.Identifying.shown"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shown()</span></code></a><a class="headerlink" aria-label="Link to this heading: shown()" href="#shown" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">shown(type_,</span> <span class="pre">value)</span></code>, a static method.</p></li>
 <li><p><strong>What it does</strong>: Writes an ISNI of sixteen characters in four groups of four and any other value as it is.</p></li>
@@ -519,7 +520,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">shown</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ISNI</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="o">.</span><span class="n">shown</span><span class="p">(</span><span class="n">ISNI</span><span class="p">,</span> <span class="s2">"0000000123456789"</span><span class="p">)</span>  <span class="c1"># "0000 0001 2345 6789"</span>
@@ -530,7 +531,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="holder-of">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.holder_of" title="fairdm.contrib.contributors.services.identifying.Identifying.holder_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holder_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: holder_of()" href="#holder-of" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.holder_of" title="fairdm.contributors.services.identifying.Identifying.holder_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holder_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: holder_of()" href="#holder-of" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">holder_of(type_,</span> <span class="pre">value,</span> <span class="pre">exclude=None)</span></code>, a static method.</p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">exclude</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -541,7 +542,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">holder_of</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="o">.</span><span class="n">holder_of</span><span class="p">(</span><span class="n">ORCID</span><span class="p">,</span> <span class="s2">"0000-0002-1825-0097"</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="n">ada</span><span class="p">)</span>
@@ -552,7 +553,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="orcid-account">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.orcid_account" title="fairdm.contrib.contributors.services.identifying.Identifying.orcid_account"><code class="xref py py-meth docutils literal notranslate"><span class="pre">orcid_account()</span></code></a><a class="headerlink" aria-label="Link to this heading: orcid_account()" href="#orcid-account" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.orcid_account" title="fairdm.contributors.services.identifying.Identifying.orcid_account"><code class="xref py py-meth docutils literal notranslate"><span class="pre">orcid_account()</span></code></a><a class="headerlink" aria-label="Link to this heading: orcid_account()" href="#orcid-account" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">orcid_account()</span></code></p></li>
 <li><p><strong>Returns</strong>: The person’s allauth <code class="docutils literal notranslate"><span class="pre">SocialAccount</span></code> of provider <code class="docutils literal notranslate"><span class="pre">orcid</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -560,7 +561,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">orcid_account</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">orcid_account</span><span class="p">()</span>
 
@@ -570,7 +571,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="orcid">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.orcid" title="fairdm.contrib.contributors.services.identifying.Identifying.orcid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">orcid()</span></code></a><a class="headerlink" aria-label="Link to this heading: orcid()" href="#orcid" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.orcid" title="fairdm.contributors.services.identifying.Identifying.orcid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">orcid()</span></code></a><a class="headerlink" aria-label="Link to this heading: orcid()" href="#orcid" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">orcid()</span></code></p></li>
 <li><p><strong>What it does</strong>: Reads the iD only when the person has an ORCID account and their profile holds an ORCID identifier equal to its <code class="docutils literal notranslate"><span class="pre">uid</span></code>. An account with no matching identifier, or an identifier with no account, gives <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -579,7 +580,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id7">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">orcid</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">orcid</span><span class="p">()</span>
 
@@ -589,7 +590,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="link-orcid">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.link_orcid" title="fairdm.contrib.contributors.services.identifying.Identifying.link_orcid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">link_orcid()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_orcid()" href="#link-orcid" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.link_orcid" title="fairdm.contributors.services.identifying.Identifying.link_orcid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">link_orcid()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_orcid()" href="#link-orcid" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_orcid(account)</span></code></p></li>
 <li><p><strong>What it does</strong>: Puts the account’s iD on the profile. When any profile already holds the iD, the person’s own or another, nothing changes. Otherwise the person’s own ORCID identifier takes the new value, or one is created. A save that loses a race for the same value leaves the profile as it was.</p></li>
@@ -598,7 +599,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id8">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">link_orcid</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">account</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
 
     <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">link_orcid</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
 
@@ -608,7 +609,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="unlink-orcid">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.unlink_orcid" title="fairdm.contrib.contributors.services.identifying.Identifying.unlink_orcid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">unlink_orcid()</span></code></a><a class="headerlink" aria-label="Link to this heading: unlink_orcid()" href="#unlink-orcid" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.unlink_orcid" title="fairdm.contributors.services.identifying.Identifying.unlink_orcid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">unlink_orcid()</span></code></a><a class="headerlink" aria-label="Link to this heading: unlink_orcid()" href="#unlink-orcid" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">unlink_orcid(account)</span></code></p></li>
 <li><p><strong>What it does</strong>: Deletes the person’s ORCID identifier whose value is the account’s <code class="docutils literal notranslate"><span class="pre">uid</span></code>.</p></li>
@@ -618,7 +619,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id9">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">unlink_orcid</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">account</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
 
     <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">unlink_orcid</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
 
@@ -628,7 +629,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="other-identifiers">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.other_identifiers" title="fairdm.contrib.contributors.services.identifying.Identifying.other_identifiers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">other_identifiers()</span></code></a><a class="headerlink" aria-label="Link to this heading: other_identifiers()" href="#other-identifiers" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.other_identifiers" title="fairdm.contributors.services.identifying.Identifying.other_identifiers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">other_identifiers()</span></code></a><a class="headerlink" aria-label="Link to this heading: other_identifiers()" href="#other-identifiers" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">other_identifiers()</span></code></p></li>
 <li><p><strong>What it does</strong>: Reads the person’s <code class="docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code> rows of the offered types, ordered by type.</p></li>
@@ -637,7 +638,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id10">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id10" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">other_identifiers</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
 
     <span class="k">return</span> <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">other_identifiers</span><span class="p">()</span>
 
@@ -647,7 +648,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="save-other-identifiers">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.identifying.html#fairdm.contrib.contributors.services.identifying.Identifying.save_other_identifiers" title="fairdm.contrib.contributors.services.identifying.Identifying.save_other_identifiers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save_other_identifiers()</span></code></a><a class="headerlink" aria-label="Link to this heading: save_other_identifiers()" href="#save-other-identifiers" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.identifying.html#fairdm.contributors.services.identifying.Identifying.save_other_identifiers" title="fairdm.contributors.services.identifying.Identifying.save_other_identifiers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save_other_identifiers()</span></code></a><a class="headerlink" aria-label="Link to this heading: save_other_identifiers()" href="#save-other-identifiers" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">save_other_identifiers(rows)</span></code></p></li>
 <li><p><strong>What it does</strong>: In one transaction, updates or creates the identifier of each type given and deletes the offered types not given. A type that is not offered is never touched.</p></li>
@@ -658,7 +659,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id11">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id11" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">save_other_identifiers</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.identifying</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifying</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESEARCHER_ID</span>
 
     <span class="n">Identifying</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span><span class="o">.</span><span class="n">save_other_identifiers</span><span class="p">([(</span><span class="n">RESEARCHER_ID</span><span class="p">,</span> <span class="s2">"A-1234-2008"</span><span class="p">)])</span>
@@ -685,7 +686,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="socialaccountadapter">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.adapters.html#fairdm.contrib.contributors.adapters.SocialAccountAdapter" title="fairdm.contrib.contributors.adapters.SocialAccountAdapter"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialAccountAdapter</span></code></a><a class="headerlink" aria-label="Link to this heading: SocialAccountAdapter" href="#socialaccountadapter" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.adapters.html#fairdm.contributors.adapters.SocialAccountAdapter" title="fairdm.contributors.adapters.SocialAccountAdapter"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocialAccountAdapter</span></code></a><a class="headerlink" aria-label="Link to this heading: SocialAccountAdapter" href="#socialaccountadapter" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SocialAccountAdapter.pre_social_login</span></code> treats an ORCID login whose process is <code class="docutils literal notranslate"><span class="pre">connect</span></code>, for a signed-in person, as a connect and never claims another profile. <code class="docutils literal notranslate"><span class="pre">guard_connect</span></code> decides the connect, and <code class="docutils literal notranslate"><span class="pre">refuse_connect</span></code> stops it with an error message and a redirect.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -715,7 +716,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Receivers<a class="headerlink" aria-label="Link to this heading: Receivers" href="#receivers" title="Link to this heading">¶</a></h2>
 <p>Both receivers are connected in <code class="docutils literal notranslate"><span class="pre">ContributorsConfig.ready()</span></code>. Each acts only for the <code class="docutils literal notranslate"><span class="pre">orcid</span></code> provider and on the user of the login or account it was sent, never on <code class="docutils literal notranslate"><span class="pre">request.user</span></code>, because <code class="docutils literal notranslate"><span class="pre">request</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> when an ORCID sign-in claims an unclaimed profile.</p>
 <section id="link-orcid-on-connect">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.signals.html#fairdm.contrib.contributors.signals.link_orcid_on_connect" title="fairdm.contrib.contributors.signals.link_orcid_on_connect"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_orcid_on_connect()" href="#link-orcid-on-connect" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.signals.html#fairdm.contributors.signals.link_orcid_on_connect" title="fairdm.contributors.signals.link_orcid_on_connect"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_orcid_on_connect()" href="#link-orcid-on-connect" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect(sender,</span> <span class="pre">request=None,</span> <span class="pre">sociallogin=None,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>What it does</strong>: Receives allauth’s <code class="docutils literal notranslate"><span class="pre">social_account_added</span></code> and calls <code class="docutils literal notranslate"><span class="pre">Identifying(user).link_orcid(account)</span></code>.</p></li>
@@ -723,7 +724,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id13">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">connect_receiver</span><span class="p">(</span><span class="n">sociallogin</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_orcid_on_connect</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_orcid_on_connect</span>
 
     <span class="n">link_orcid_on_connect</span><span class="p">(</span><span class="n">sender</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sociallogin</span><span class="o">=</span><span class="n">sociallogin</span><span class="p">)</span>
 
@@ -733,7 +734,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="unlink-orcid-on-disconnect">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.signals.html#fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect" title="fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect"><code class="xref py py-func docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect()</span></code></a><a class="headerlink" aria-label="Link to this heading: unlink_orcid_on_disconnect()" href="#unlink-orcid-on-disconnect" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.signals.html#fairdm.contributors.signals.unlink_orcid_on_disconnect" title="fairdm.contributors.signals.unlink_orcid_on_disconnect"><code class="xref py py-func docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect()</span></code></a><a class="headerlink" aria-label="Link to this heading: unlink_orcid_on_disconnect()" href="#unlink-orcid-on-disconnect" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">unlink_orcid_on_disconnect(sender,</span> <span class="pre">request=None,</span> <span class="pre">socialaccount=None,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>What it does</strong>: Receives allauth’s <code class="docutils literal notranslate"><span class="pre">social_account_removed</span></code> and calls <code class="docutils literal notranslate"><span class="pre">Identifying(user).unlink_orcid(account)</span></code>.</p></li>
@@ -741,7 +742,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id14">
 <div class="code-block-caption"><span class="caption-text">reference/identifying.py</span><a class="headerlink" aria-label="Link to this code: reference/identifying.py" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">disconnect_receiver</span><span class="p">(</span><span class="n">account</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">unlink_orcid_on_disconnect</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">unlink_orcid_on_disconnect</span>
 
     <span class="n">unlink_orcid_on_disconnect</span><span class="p">(</span><span class="n">sender</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">socialaccount</span><span class="o">=</span><span class="n">account</span><span class="p">)</span>
 </pre></div>

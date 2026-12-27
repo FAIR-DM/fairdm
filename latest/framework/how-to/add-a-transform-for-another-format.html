@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -422,13 +423,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Subclass <code class="docutils literal notranslate"><span class="pre">BaseTransform</span></code> and write <code class="docutils literal notranslate"><span class="pre">export</span></code>. It takes a contributor and returns a <code class="docutils literal notranslate"><span class="pre">dict</span></code> in your format:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">cores/transforms.py</span><a class="headerlink" aria-label="Link to this code: cores/transforms.py" href="#id1" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Contributor</span><span class="p">,</span>
     <span class="n">ContributorIdentifier</span><span class="p">,</span>
     <span class="n">Organization</span><span class="p">,</span>
     <span class="n">Person</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseTransform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseTransform</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
 
 
@@ -496,7 +497,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">cores.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectoryTransform</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">django_db</span>

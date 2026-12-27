@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -470,8 +471,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="person">
 <h1>Person<a class="headerlink" aria-label="Link to this heading: Person" href="#person" title="Link to this heading">¶</a></h1>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><code class="xref py py-class docutils literal notranslate"><span class="pre">Person</span></code></a> is an individual contributor who can also sign in. It is the portal’s user model, so one row serves as a credit, a profile and an account.</p>
-<p>A person is credited on records through <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a> and can borrow a sample as the <code class="docutils literal notranslate"><span class="pre">borrower</span></code> of a <code class="docutils literal notranslate"><span class="pre">Loan</span></code>. <code class="docutils literal notranslate"><span class="pre">Person</span></code> extends <a class="reference internal" href="contributor.html"><span class="std std-doc">Contributor</span></a> and Django’s <code class="docutils literal notranslate"><span class="pre">AbstractUser</span></code>, so every member of both applies. The guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches how the states and rights fit together.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><code class="xref py py-class docutils literal notranslate"><span class="pre">Person</span></code></a> is an individual contributor who can also sign in. It is the portal’s user model, so one row serves as a credit, a profile and an account.</p>
+<p>A person is credited on records through <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contribution" title="fairdm.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a> and can borrow a sample as the <code class="docutils literal notranslate"><span class="pre">borrower</span></code> of a <code class="docutils literal notranslate"><span class="pre">Loan</span></code>. <code class="docutils literal notranslate"><span class="pre">Person</span></code> extends <a class="reference internal" href="contributor.html"><span class="std std-doc">Contributor</span></a> and Django’s <code class="docutils literal notranslate"><span class="pre">AbstractUser</span></code>, so every member of both applies. The guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches how the states and rights fit together.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Person</span></code> adds <code class="docutils literal notranslate"><span class="pre">email</span></code> and <code class="docutils literal notranslate"><span class="pre">is_claimed</span></code> to the fields of <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> and removes <code class="docutils literal notranslate"><span class="pre">username</span></code>. People sign in by email, so <code class="docutils literal notranslate"><span class="pre">USERNAME_FIELD</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;email&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">REQUIRED_FIELDS</span></code> is empty.</p>
@@ -511,7 +512,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/person.py</span><a class="headerlink" aria-label="Link to this code: reference/person.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sign_in_field</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Show that a person signs in by email and has no username."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="k">return</span> <span class="n">Person</span><span class="o">.</span><span class="n">USERNAME_FIELD</span><span class="p">,</span> <span class="n">Person</span><span class="o">.</span><span class="n">username</span>  <span class="c1"># ("email", None)</span>
 
@@ -552,7 +553,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <p>The members below answer questions about the account.</p>
 <section id="id1">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person.account_state" title="fairdm.contrib.contributors.models.Person.account_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">account_state</span></code></a><a class="headerlink" aria-label="Link to this heading: account_state" href="#id1" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.account_state" title="fairdm.contributors.models.Person.account_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">account_state</span></code></a><a class="headerlink" aria-label="Link to this heading: account_state" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">account_state</span></code>, a property.</p></li>
 <li><p><strong>What it does</strong>: Derives the state in the table above.</p></li>
@@ -568,7 +569,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="holds-an-account">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person.holds_an_account" title="fairdm.contrib.contributors.models.Person.holds_an_account"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_an_account()</span></code></a><a class="headerlink" aria-label="Link to this heading: holds_an_account()" href="#holds-an-account" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.holds_an_account" title="fairdm.contributors.models.Person.holds_an_account"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_an_account()</span></code></a><a class="headerlink" aria-label="Link to this heading: holds_an_account()" href="#holds-an-account" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">holds_an_account()</span></code></p></li>
 <li><p><strong>What it does</strong>: Answers whether the person has an account of any kind. Deactivating does not change the answer.</p></li>
@@ -586,7 +587,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/person.py</span><a class="headerlink" aria-label="Link to this code: reference/person.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ghost_account</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Make a profile for credit alone and ask what its account can do."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="n">ghost</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_unclaimed</span><span class="p">(</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"Lovelace"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -605,7 +606,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Who may edit a profile<a class="headerlink" aria-label="Link to this heading: Who may edit a profile" href="#who-may-edit-a-profile" title="Link to this heading">¶</a></h2>
 <p>One method decides who may open and save the profile editing page.</p>
 <section id="is-editable-by">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person.is_editable_by" title="fairdm.contrib.contributors.models.Person.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.is_editable_by" title="fairdm.contributors.models.Person.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></li>
 <li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may open and save the profile editing page. The answer is true for the person’s own active account. It is also true for an active community manager, but only while nobody can sign in to the profile, as <code class="docutils literal notranslate"><span class="pre">can_sign_in()</span></code> says. A superuser, an administrator or the holder of any other portal role gets no right from that alone.</p></li>
@@ -732,7 +733,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/person.py</span><a class="headerlink" aria-label="Link to this code: reference/person.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">name_forms</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Write one person's name in the three other forms."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada L."</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s2">"Lovelace"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -755,7 +756,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">primary_affiliation()</span></code></p></li>
 <li><p><strong>What it does</strong>: Finds the primary affiliation when it is verified and current.</p></li>
-<li><p><strong>Returns</strong>: An <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation" title="fairdm.contrib.contributors.models.Affiliation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Affiliation</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Returns</strong>: An <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Affiliation" title="fairdm.contributors.models.Affiliation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Affiliation</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
 </section>
 <section id="primary-organization">
@@ -801,7 +802,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/person.py</span><a class="headerlink" aria-label="Link to this code: reference/person.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">affiliations</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the primary organisation of a person without a query per person."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="n">ada</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s2">"affiliations__organization"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span>
@@ -899,7 +900,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="manager-and-queryset">
 <h2>Manager and queryset<a class="headerlink" aria-label="Link to this heading: Manager and queryset" href="#manager-and-queryset" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Person.objects</span></code> is a <code class="docutils literal notranslate"><span class="pre">UserManager</span></code>, which builds on <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.managers.html#fairdm.contrib.contributors.managers.PersonQuerySet" title="fairdm.contrib.contributors.managers.PersonQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonQuerySet</span></code></a>. Every method of the queryset is also on the manager.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Person.objects</span></code> is a <code class="docutils literal notranslate"><span class="pre">UserManager</span></code>, which builds on <a class="reference internal" href="api/fairdm/fairdm.contributors.managers.html#fairdm.contributors.managers.PersonQuerySet" title="fairdm.contributors.managers.PersonQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonQuerySet</span></code></a>. Every method of the queryset is also on the manager.</p>
 <section id="real">
 <h3><code class="docutils literal notranslate"><span class="pre">real()</span></code><a class="headerlink" aria-label="Link to this heading: real()" href="#real" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -995,7 +996,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/person.py</span><a class="headerlink" aria-label="Link to this code: reference/person.py" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">queries</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Narrow people with the manager and make a ghost."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="n">ghosts</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">real</span><span class="p">()</span><span class="o">.</span><span class="n">ghost</span><span class="p">()</span>  <span class="c1"># profiles made for credit alone</span>
     <span class="n">cards</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">for_cards</span><span class="p">()</span>  <span class="c1"># a listing that costs no query per person</span>

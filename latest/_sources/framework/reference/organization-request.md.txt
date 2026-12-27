@@ -2,7 +2,7 @@
 
 A request to manage an organization waits for its decision and stays afterwards as the record of what was decided.
 
-{py:class}`~fairdm.contrib.contributors.models.OrganizationRequest` is one person's request to manage one organization. The row holds only the request. The [managing service](managing.md) creates, routes and decides it, and [review requests](review-requests.md) show it to reviewers. The model has no admin listing. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches the whole flow.
+{py:class}`~fairdm.contributors.models.OrganizationRequest` is one person's request to manage one organization. The row holds only the request. The [managing service](managing.md) creates, routes and decides it, and [review requests](review-requests.md) show it to reviewers. The model has no admin listing. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches the whole flow.
 
 ```{literalinclude} ../example/reference/organization_request.py
 :language: python
@@ -78,9 +78,9 @@ A second pending request for the same pair raises an `IntegrityError`.
 
 ## Manager
 
-`OrganizationRequest.objects` is an {py:class}`~fairdm.contrib.contributors.managers.OrganizationRequestManager`.
+`OrganizationRequest.objects` is an {py:class}`~fairdm.contributors.managers.OrganizationRequestManager`.
 
-### {py:meth}`~fairdm.contrib.contributors.managers.OrganizationRequestManager.waiting_for`
+### {py:meth}`~fairdm.contributors.managers.OrganizationRequestManager.waiting_for`
 
 - **Signature**: `waiting_for(decider)`
 - **What it does**: Lists the pending requests that go to that decider, oldest first, with `person` and `organization` fetched.

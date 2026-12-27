@@ -418,11 +418,11 @@ Each tab is a plugin, so these are the `order` values to choose a place among. `
 | Record | Tab | `order` | Registered by |
 |---|---|---|---|
 | Project, dataset, sample, measurement, contributor | Overview | `0` | The record's `plugins` module, the [overview plugin](overview-plugins.md) |
-| Contributor | Members, on organizations only | `50` | `fairdm.contrib.contributors.plugins.organisation` |
+| Contributor | Members, on organizations only | `50` | `fairdm.contributors.plugins.organisation` |
 | Project | Datasets | `100` | `fairdm.core.project.plugins` |
-| Contributor | Projects | `100` | `fairdm.contrib.contributors.plugins.person` |
-| Contributor | Datasets | `200` | `fairdm.contrib.contributors.plugins.person` |
-| Project, dataset, sample, measurement | Contributors | `150` | `fairdm.contrib.contributors.plugins.tab` |
+| Contributor | Projects | `100` | `fairdm.contributors.plugins.person` |
+| Contributor | Datasets | `200` | `fairdm.contributors.plugins.person` |
+| Project, dataset, sample, measurement | Contributors | `150` | `fairdm.contributors.plugins.tab` |
 | Dataset, project, contributor | Samples | `300` | `fairdm.contrib.collections.plugins` |
 | Dataset, project, contributor | Measurements | `400` | `fairdm.contrib.collections.plugins` |
 | Sample | Measurements | `400` | `fairdm.contrib.collections.plugins` |
@@ -493,4 +493,4 @@ A sample's Measurements tab is `SampleMeasurements`, named and served at `measur
 
 ### Members
 
-`OrganizationMembers` in `fairdm.contrib.contributors.plugins.organisation` is registered on `Contributor` with the `url_path` `members` and the URL name `contributor:organization-members`. Its check is `is_instance_of(Organization)`, so it is offered on an organization's page only, and a person's `members/` address answers 404. It subclasses `PersonListView`, so it takes that page's cards, search and filters. It lists the organization's current, verified members, the owner first, then administrators, then members, each by name.
+`OrganizationMembers` in `fairdm.contributors.plugins.organisation` is registered on `Contributor` with the `url_path` `members` and the URL name `contributor:organization-members`. Its check is `is_instance_of(Organization)`, so it is offered on an organization's page only, and a person's `members/` address answers 404. It subclasses `PersonListView`, so it takes that page's cards, search and filters. It lists the organization's current, verified members, the owner first, then administrators, then members, each by name.

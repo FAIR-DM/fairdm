@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/profile-helpers.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request. The module fairdm.contrib.contributors.profiles holds the pur..." />
-<meta name="description" content="A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request. The module fairdm.contrib.contributors.profiles holds the pur..." />
+<meta property="og:description" content="A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request. The module fairdm.contributors.profiles holds the pure functi..." />
+<meta name="description" content="A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request. The module fairdm.contributors.profiles holds the pure functi..." />
 
     <title>Profile helpers &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -421,12 +422,12 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="profile-helpers">
 <h1>Profile helpers<a class="headerlink" aria-label="Link to this heading: Profile helpers" href="#profile-helpers" title="Link to this heading">¶</a></h1>
 <p>A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request.</p>
-<p>The module <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#module-fairdm.contrib.contributors.profiles" title="fairdm.contrib.contributors.profiles"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.profiles</span></code></a> holds the pure functions behind a profile page. None reads the database or a request. The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to <a class="reference internal" href="../guides/overview-pages.html"><span class="std std-doc">overview pages</span></a> teaches for any block.</p>
+<p>The module <a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#module-fairdm.contributors.profiles" title="fairdm.contributors.profiles"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.profiles</span></code></a> holds the pure functions behind a profile page. None reads the database or a request. The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to <a class="reference internal" href="../guides/overview-pages.html"><span class="std std-doc">overview pages</span></a> teaches for any block.</p>
 <section id="functions">
 <h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
 <p>Each function takes plain values and returns a new one, and leaves what it was given as it was.</p>
 <section id="link-host">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.link_host" title="fairdm.contrib.contributors.profiles.link_host"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_host()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_host()" href="#link-host" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#fairdm.contributors.profiles.link_host" title="fairdm.contributors.profiles.link_host"><code class="xref py py-func docutils literal notranslate"><span class="pre">link_host()</span></code></a><a class="headerlink" aria-label="Link to this heading: link_host()" href="#link-host" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">link_host(url)</span></code></p></li>
 <li><p><strong>What it does</strong>: Names a link by the site it points at. <code class="docutils literal notranslate"><span class="pre">Contributor.get_links_display()</span></code> uses it.</p></li>
@@ -436,7 +437,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">link_host</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_host</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_host</span>
 
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">link_host</span><span class="p">(</span><span class="s2">"https://www.github.com/someone"</span><span class="p">),</span>  <span class="c1"># "github.com"</span>
@@ -449,7 +450,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="language-names">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.language_names" title="fairdm.contrib.contributors.profiles.language_names"><code class="xref py py-func docutils literal notranslate"><span class="pre">language_names()</span></code></a><a class="headerlink" aria-label="Link to this heading: language_names()" href="#language-names" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#fairdm.contributors.profiles.language_names" title="fairdm.contributors.profiles.language_names"><code class="xref py py-func docutils literal notranslate"><span class="pre">language_names()</span></code></a><a class="headerlink" aria-label="Link to this heading: language_names()" href="#language-names" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">language_names(codes)</span></code></p></li>
 <li><p><strong>What it does</strong>: Names each ISO 639-1 code in the active language. <code class="docutils literal notranslate"><span class="pre">Contributor.get_language_names()</span></code> uses it.</p></li>
@@ -459,7 +460,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">language_names</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">language_names</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">language_names</span>
 
     <span class="k">return</span> <span class="n">language_names</span><span class="p">([</span><span class="s2">"en"</span><span class="p">,</span> <span class="s2">"de"</span><span class="p">,</span> <span class="s2">"xx"</span><span class="p">])</span>  <span class="c1"># ["English", "German", "xx"]</span>
 
@@ -469,7 +470,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="ranked-shares">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.ranked_shares" title="fairdm.contrib.contributors.profiles.ranked_shares"><code class="xref py py-func docutils literal notranslate"><span class="pre">ranked_shares()</span></code></a><a class="headerlink" aria-label="Link to this heading: ranked_shares()" href="#ranked-shares" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#fairdm.contributors.profiles.ranked_shares" title="fairdm.contributors.profiles.ranked_shares"><code class="xref py py-func docutils literal notranslate"><span class="pre">ranked_shares()</span></code></a><a class="headerlink" aria-label="Link to this heading: ranked_shares()" href="#ranked-shares" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ranked_shares(counts)</span></code></p></li>
 <li><p><strong>What it does</strong>: Ranks counts, largest first, each with its share of the largest. Pair it with <code class="docutils literal notranslate"><span class="pre">Contributor.get_role_counts()</span></code> to draw the roles a person holds.</p></li>
@@ -479,7 +480,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ranked_shares</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">ranked_shares</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">ranked_shares</span>
 
     <span class="k">return</span> <span class="n">ranked_shares</span><span class="p">({</span><span class="s2">"Collector"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"Preparer"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
     <span class="c1"># [{"label": "Collector", "count": 4, "percent": 100},</span>
@@ -491,7 +492,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="fill-slots">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.fill_slots" title="fairdm.contrib.contributors.profiles.fill_slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_slots()</span></code></a><a class="headerlink" aria-label="Link to this heading: fill_slots()" href="#fill-slots" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#fairdm.contributors.profiles.fill_slots" title="fairdm.contributors.profiles.fill_slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_slots()</span></code></a><a class="headerlink" aria-label="Link to this heading: fill_slots()" href="#fill-slots" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fill_slots(items,</span> <span class="pre">slots,</span> <span class="pre">reserve=False)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">reserve</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
@@ -502,7 +503,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fill_slots</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_slots</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_slots</span>
 
     <span class="n">reserved</span> <span class="o">=</span> <span class="n">fill_slots</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)),</span> <span class="mi">10</span><span class="p">,</span> <span class="n">reserve</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="c1"># {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8], "more": 3, "total": 12}</span>
@@ -516,7 +517,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="active-then-recent">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.active_then_recent" title="fairdm.contrib.contributors.profiles.active_then_recent"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_then_recent()</span></code></a><a class="headerlink" aria-label="Link to this heading: active_then_recent()" href="#active-then-recent" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#fairdm.contributors.profiles.active_then_recent" title="fairdm.contributors.profiles.active_then_recent"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_then_recent()</span></code></a><a class="headerlink" aria-label="Link to this heading: active_then_recent()" href="#active-then-recent" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">active_then_recent(items,</span> <span class="pre">modified,</span> <span class="pre">active=None)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">active</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -527,7 +528,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">active_then_recent</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">active_then_recent</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">active_then_recent</span>
 
     <span class="n">loans</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">{</span><span class="s2">"sample"</span><span class="p">:</span> <span class="s2">"C-12"</span><span class="p">,</span> <span class="s2">"returned"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"open"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
@@ -545,7 +546,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="checklist">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.profiles.html#fairdm.contrib.contributors.profiles.checklist" title="fairdm.contrib.contributors.profiles.checklist"><code class="xref py py-func docutils literal notranslate"><span class="pre">checklist()</span></code></a><a class="headerlink" aria-label="Link to this heading: checklist()" href="#checklist" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.profiles.html#fairdm.contributors.profiles.checklist" title="fairdm.contributors.profiles.checklist"><code class="xref py py-func docutils literal notranslate"><span class="pre">checklist()</span></code></a><a class="headerlink" aria-label="Link to this heading: checklist()" href="#checklist" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">checklist(items)</span></code></p></li>
 <li><p><strong>What it does</strong>: Sums up a checklist.</p></li>
@@ -555,7 +556,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">reference/profile_helpers.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_helpers.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">checklist</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">checklist</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">checklist</span>
 
     <span class="k">return</span> <span class="n">checklist</span><span class="p">(</span>
         <span class="p">[{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Photo"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Biography"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}]</span>

@@ -2,7 +2,7 @@
 
 Every request to ORCID or ROR goes through one module, so all of them share its timeouts, its cache and its search limit.
 
-`Orcid` finds people in ORCID and `Ror` finds organizations in ROR. The lookups [feed a profile](../guides/accounts-and-profiles.md#orcid-identity), and the how-to guide to [import people from ORCID](../how-to/import-people-from-orcid.md) uses them in bulk. All names on this page are in `fairdm.contrib.contributors.services.registries`.
+`Orcid` finds people in ORCID and `Ror` finds organizations in ROR. The lookups [feed a profile](../guides/accounts-and-profiles.md#orcid-identity), and the how-to guide to [import people from ORCID](../how-to/import-people-from-orcid.md) uses them in bulk. All names on this page are in `fairdm.contributors.services.registries`.
 
 ```{literalinclude} ../example/reference/orcid_and_ror_lookups.py
 :language: python
@@ -11,7 +11,7 @@ Every request to ORCID or ROR goes through one module, so all of them share its 
 :end-before: def orcid_id_in_address
 ```
 
-## {py:class}`~fairdm.contrib.contributors.services.registries.Orcid`
+## {py:class}`~fairdm.contributors.services.registries.Orcid`
 
 `Orcid` has no base class and no constructor arguments. A record is a dictionary of `id`, `shown_id` (the ORCID iD), `name`, `given`, `family`, `employer` (the first current employer, or `""`) and `detail` (what tells namesakes apart). A person is never matched by name, only by iD.
 
@@ -77,7 +77,7 @@ The helpers `words_of(text)`, `all_words(field, words)`, `results_from(body)`, `
 :end-before: def resolve_grid_id
 ```
 
-## {py:class}`~fairdm.contrib.contributors.services.registries.Ror`
+## {py:class}`~fairdm.contributors.services.registries.Ror`
 
 `Ror` has the same methods as `Orcid`, apart from `affiliations` and `queries_for`, and the same shape of result. A record is a dictionary of `id` (the ROR address), `shown_id` (the address without its scheme), `name` (ROR's display name), `detail` (its kind and where it is), `place`, `kind`, `parent` (the name of the organization it is part of, or `""`), `others` (aliases and acronyms) and `domains` (lower case).
 
@@ -145,7 +145,7 @@ The helpers `results_from(body)`, `record_of(item)`, `whole_record(body)` and `s
 
 ## Limits
 
-Search terms go in a request's parameters and never into its address. No identifier reaches an address unless it matches `ORCID_PATTERN` or `ROR_PATTERN` of `fairdm.contrib.contributors.models`.
+Search terms go in a request's parameters and never into its address. No identifier reaches an address unless it matches `ORCID_PATTERN` or `ROR_PATTERN` of `fairdm.contributors.models`.
 
 ### `RESULTS_SHOWN`
 
@@ -188,7 +188,7 @@ Search terms go in a request's parameters and never into its address. No identif
 
 These four sit beside the two classes in the same module.
 
-### {py:func}`~fairdm.contrib.contributors.services.registries.count_search`
+### {py:func}`~fairdm.contributors.services.registries.count_search`
 
 - **Signature**: `count_search(user)`
 - **What it does**: Counts one search against the person in the default cache for the minute it began in. A cache that keeps nothing cannot count and never refuses.
@@ -196,7 +196,7 @@ These four sit beside the two classes in the same module.
 - **Returns**: `None`.
 - **Raises**: `SearchLimitReached` past `SEARCHES_PER_MINUTE`.
 
-### {py:func}`~fairdm.contrib.contributors.services.registries.ask`
+### {py:func}`~fairdm.contributors.services.registries.ask`
 
 - **Signature**: `ask(address, parse, *, params=None, headers=None, missing_ok=False)`
 - **Default**: `params` and `headers` are `None`, and `missing_ok` is `False`.
@@ -205,7 +205,7 @@ These four sit beside the two classes in the same module.
 - **Returns**: What `parse` returns.
 - **Raises**: `RegistryUnavailable` for a failed request, a status other than 200 or a `parse` that cannot read the answer.
 
-### {py:func}`~fairdm.contrib.contributors.services.registries.fetch_record`
+### {py:func}`~fairdm.contributors.services.registries.fetch_record`
 
 - **Signature**: `fetch_record(address, headers=None)`
 - **Default**: `headers` is `None`.
@@ -214,7 +214,7 @@ These four sit beside the two classes in the same module.
 - **Returns**: A `dict`, or `None` on a 404.
 - **Raises**: `RegistryRateLimited` on a 429, `requests.RequestException` for another failure and `ValueError` for an answer that is not JSON.
 
-### {py:func}`~fairdm.contrib.contributors.services.registries.seconds_to_wait`
+### {py:func}`~fairdm.contributors.services.registries.seconds_to_wait`
 
 - **Signature**: `seconds_to_wait(retry_after)`
 - **What it does**: Reads a `Retry-After` header as whole seconds that are never negative.
@@ -232,17 +232,17 @@ These four sit beside the two classes in the same module.
 
 Each is in the same module.
 
-### {py:class}`~fairdm.contrib.contributors.services.registries.RegistryUnavailable`
+### {py:class}`~fairdm.contributors.services.registries.RegistryUnavailable`
 
 - **Signature**: `RegistryUnavailable`, an `Exception`.
 - **What it does**: Is raised when a registry could not be asked, answered with a status other than success or answered in a form it does not document.
 
-### {py:class}`~fairdm.contrib.contributors.services.registries.SearchLimitReached`
+### {py:class}`~fairdm.contributors.services.registries.SearchLimitReached`
 
 - **Signature**: `SearchLimitReached`, a `RegistryUnavailable`.
 - **What it does**: Is raised when a person searched more than `SEARCHES_PER_MINUTE` times in a minute.
 
-### {py:class}`~fairdm.contrib.contributors.services.registries.RegistryRateLimited`
+### {py:class}`~fairdm.contributors.services.registries.RegistryRateLimited`
 
 - **Signature**: `RegistryRateLimited`, a `requests.RequestException`.
 - **What it does**: Is raised when a registry answered 429.

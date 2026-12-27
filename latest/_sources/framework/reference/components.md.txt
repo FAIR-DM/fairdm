@@ -1426,7 +1426,7 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 
 ## Contributor page cards
 
-`fairdm/contrib/contributors/templates/cotton/card/` holds the cards of the person and organization pages.
+`fairdm/contributors/templates/cotton/card/` holds the cards of the person and organization pages.
 
 ### `c-card.affiliations`
 
@@ -1546,7 +1546,7 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 
 ## Contributor components
 
-`fairdm/contrib/contributors/templates/cotton/` holds the components that draw a person or an organization. Every one takes a contributor, a contribution or a list of either.
+`fairdm/contributors/templates/cotton/` holds the components that draw a person or an organization. Every one takes a contributor, a contribution or a list of either.
 
 ### `c-contributor-card`
 

@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -460,11 +461,11 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="transforms">
 <h1>Transforms<a class="headerlink" aria-label="Link to this heading: Transforms" href="#transforms" title="Link to this heading">¶</a></h1>
 <p>A transform converts a <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> to and from an external metadata format, with the same two methods whatever the format: <code class="docutils literal notranslate"><span class="pre">export</span></code> and <code class="docutils literal notranslate"><span class="pre">import_data</span></code>.</p>
-<p>FairDM ships five transforms, and a transform of your own subclasses <code class="docutils literal notranslate"><span class="pre">BaseTransform</span></code>. Every transform is in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.utils.transforms</span></code>, and the steps to <a class="reference internal" href="../how-to/add-a-transform-for-another-format.html"><span class="std std-doc">add one for another format</span></a> show how to write your own.</p>
+<p>FairDM ships five transforms, and a transform of your own subclasses <code class="docutils literal notranslate"><span class="pre">BaseTransform</span></code>. Every transform is in <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.utils.transforms</span></code>, and the steps to <a class="reference internal" href="../how-to/add-a-transform-for-another-format.html"><span class="std std-doc">add one for another format</span></a> show how to write your own.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">datacite_name_type</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataCiteTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataCiteTransform</span>
 
     <span class="k">return</span> <span class="n">DataCiteTransform</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">ada</span><span class="p">)[</span><span class="s2">"nameType"</span><span class="p">]</span>  <span class="c1"># "Personal"</span>
 
@@ -473,7 +474,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <section id="basetransform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.BaseTransform" title="fairdm.contrib.contributors.utils.transforms.BaseTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: BaseTransform" href="#basetransform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.BaseTransform" title="fairdm.contributors.utils.transforms.BaseTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: BaseTransform" href="#basetransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">BaseTransform</span></code> is the base class. A transform is an instance, so you call <code class="docutils literal notranslate"><span class="pre">DataCiteTransform().export(...)</span></code>.</p>
 <section id="basetransform-export">
 <span id="basetransformexport"></span><h3><code class="docutils literal notranslate"><span class="pre">BaseTransform.export</span></code><a class="headerlink" aria-label="Link to this heading: BaseTransform.export" href="#basetransform-export" title="Link to this heading">¶</a></h3>
@@ -517,7 +518,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">read_nested_value</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseTransform</span>
 
     <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"person"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"names"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"given"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">}]}}</span>
     <span class="k">return</span> <span class="n">BaseTransform</span><span class="p">()</span><span class="o">.</span><span class="n">dictget</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">[</span><span class="s2">"person"</span><span class="p">,</span> <span class="s2">"names"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"given"</span><span class="p">])</span>  <span class="c1"># "Ada"</span>
@@ -529,7 +530,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="datacitetransform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.DataCiteTransform" title="fairdm.contrib.contributors.utils.transforms.DataCiteTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataCiteTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: DataCiteTransform" href="#datacitetransform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.DataCiteTransform" title="fairdm.contributors.utils.transforms.DataCiteTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataCiteTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: DataCiteTransform" href="#datacitetransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">DataCiteTransform</span></code> reads and writes a DataCite Metadata Schema 4.4 creator or contributor.</p>
 <section id="datacitetransform-export">
 <span id="datacitetransformexport"></span><h3><code class="docutils literal notranslate"><span class="pre">DataCiteTransform.export</span></code><a class="headerlink" aria-label="Link to this heading: DataCiteTransform.export" href="#datacitetransform-export" title="Link to this heading">¶</a></h3>
@@ -551,7 +552,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">import_organization</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataCiteTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataCiteTransform</span>
 
     <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Geological Survey"</span><span class="p">,</span> <span class="s2">"nameType"</span><span class="p">:</span> <span class="s2">"Organizational"</span><span class="p">}</span>
     <span class="k">return</span> <span class="n">DataCiteTransform</span><span class="p">()</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -563,7 +564,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="schemaorgtransform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.SchemaOrgTransform" title="fairdm.contrib.contributors.utils.transforms.SchemaOrgTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">SchemaOrgTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: SchemaOrgTransform" href="#schemaorgtransform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.SchemaOrgTransform" title="fairdm.contributors.utils.transforms.SchemaOrgTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">SchemaOrgTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: SchemaOrgTransform" href="#schemaorgtransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SchemaOrgTransform</span></code> reads and writes a Schema.org <code class="docutils literal notranslate"><span class="pre">Person</span></code> or <code class="docutils literal notranslate"><span class="pre">Organization</span></code> as JSON-LD.</p>
 <section id="schemaorgtransform-export">
 <span id="schemaorgtransformexport"></span><h3><code class="docutils literal notranslate"><span class="pre">SchemaOrgTransform.export</span></code><a class="headerlink" aria-label="Link to this heading: SchemaOrgTransform.export" href="#schemaorgtransform-export" title="Link to this heading">¶</a></h3>
@@ -589,7 +590,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">schema_org_type</span><span class="p">(</span><span class="n">survey</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaOrgTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchemaOrgTransform</span>
 
     <span class="k">return</span> <span class="n">SchemaOrgTransform</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">survey</span><span class="p">)[</span><span class="s2">"@type"</span><span class="p">]</span>  <span class="c1"># "Organization"</span>
 
@@ -600,7 +601,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="csljsontransform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.CSLJSONTransform" title="fairdm.contrib.contributors.utils.transforms.CSLJSONTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">CSLJSONTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: CSLJSONTransform" href="#csljsontransform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.CSLJSONTransform" title="fairdm.contributors.utils.transforms.CSLJSONTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">CSLJSONTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: CSLJSONTransform" href="#csljsontransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">CSLJSONTransform</span></code> reads and writes a CSL-JSON author.</p>
 <section id="csljsontransform-export">
 <span id="csljsontransformexport"></span><h3><code class="docutils literal notranslate"><span class="pre">CSLJSONTransform.export</span></code><a class="headerlink" aria-label="Link to this heading: CSLJSONTransform.export" href="#csljsontransform-export" title="Link to this heading">¶</a></h3>
@@ -622,7 +623,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">csl_json_author</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSLJSONTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSLJSONTransform</span>
 
     <span class="k">return</span> <span class="n">CSLJSONTransform</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
 
@@ -633,7 +634,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="orcidtransform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.ORCIDTransform" title="fairdm.contrib.contributors.utils.transforms.ORCIDTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">ORCIDTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: ORCIDTransform" href="#orcidtransform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.ORCIDTransform" title="fairdm.contributors.utils.transforms.ORCIDTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">ORCIDTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: ORCIDTransform" href="#orcidtransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ORCIDTransform</span></code> reads and writes an ORCID Public API v3.0 record, for <code class="docutils literal notranslate"><span class="pre">Person</span></code> only.</p>
 <section id="orcidtransform-fetch-from-api">
 <span id="orcidtransformfetch_from_api"></span><h3><code class="docutils literal notranslate"><span class="pre">ORCIDTransform.fetch_from_api</span></code><a class="headerlink" aria-label="Link to this heading: ORCIDTransform.fetch_from_api" href="#orcidtransform-fetch-from-api" title="Link to this heading">¶</a></h3>
@@ -685,7 +686,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_or_create_person</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCIDTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCIDTransform</span>
 
     <span class="k">return</span> <span class="n">ORCIDTransform</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span><span class="s2">"0000-0002-1825-0097"</span><span class="p">)</span>
 
@@ -696,7 +697,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="rortransform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.RORTransform" title="fairdm.contrib.contributors.utils.transforms.RORTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">RORTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: RORTransform" href="#rortransform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.RORTransform" title="fairdm.contributors.utils.transforms.RORTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">RORTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: RORTransform" href="#rortransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">RORTransform</span></code> reads and writes a ROR schema version 2 record, for <code class="docutils literal notranslate"><span class="pre">Organization</span></code> only.</p>
 <section id="rortransform-clean-ror-id">
 <span id="rortransformclean_ror_id"></span><h3><code class="docutils literal notranslate"><span class="pre">RORTransform.clean_ror_id</span></code><a class="headerlink" aria-label="Link to this heading: RORTransform.clean_ror_id" href="#rortransform-clean-ror-id" title="Link to this heading">¶</a></h3>
@@ -775,7 +776,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id7">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_or_create_organization</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">RORTransform</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">RORTransform</span>
 
     <span class="n">organization</span><span class="p">,</span> <span class="n">created</span> <span class="o">=</span> <span class="n">RORTransform</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span><span class="s2">"https://ror.org/02mhbdp94"</span><span class="p">)</span>
     <span class="n">bare</span> <span class="o">=</span> <span class="n">RORTransform</span><span class="o">.</span><span class="n">clean_ror_id</span><span class="p">(</span><span class="s2">"https://ror.org/02mhbdp94"</span><span class="p">)</span>  <span class="c1"># "02mhbdp94"</span>
@@ -791,7 +792,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Format functions<a class="headerlink" aria-label="Link to this heading: Format functions" href="#format-functions" title="Link to this heading">¶</a></h2>
 <p>Four functions wrap the three format transforms.</p>
 <section id="contributor-to-datacite">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.contributor_to_datacite" title="fairdm.contrib.contributors.utils.transforms.contributor_to_datacite"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_to_datacite()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_to_datacite()" href="#contributor-to-datacite" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.contributor_to_datacite" title="fairdm.contributors.utils.transforms.contributor_to_datacite"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_to_datacite()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_to_datacite()" href="#contributor-to-datacite" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">contributor_to_datacite(contributor)</span></code></p></li>
 <li><p><strong>What it does</strong>: Calls <code class="docutils literal notranslate"><span class="pre">DataCiteTransform().export(contributor)</span></code>.</p></li>
@@ -799,7 +800,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="contributor-to-schema-org">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.contributor_to_schema_org" title="fairdm.contrib.contributors.utils.transforms.contributor_to_schema_org"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_to_schema_org()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_to_schema_org()" href="#contributor-to-schema-org" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.contributor_to_schema_org" title="fairdm.contributors.utils.transforms.contributor_to_schema_org"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_to_schema_org()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_to_schema_org()" href="#contributor-to-schema-org" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">contributor_to_schema_org(contributor)</span></code></p></li>
 <li><p><strong>What it does</strong>: Calls <code class="docutils literal notranslate"><span class="pre">SchemaOrgTransform().export(contributor)</span></code>.</p></li>
@@ -807,7 +808,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="contributor-to-csljson">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.contributor_to_csljson" title="fairdm.contrib.contributors.utils.transforms.contributor_to_csljson"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_to_csljson()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_to_csljson()" href="#contributor-to-csljson" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.contributor_to_csljson" title="fairdm.contributors.utils.transforms.contributor_to_csljson"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_to_csljson()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_to_csljson()" href="#contributor-to-csljson" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">contributor_to_csljson(contributor)</span></code></p></li>
 <li><p><strong>What it does</strong>: Calls <code class="docutils literal notranslate"><span class="pre">CSLJSONTransform().export(contributor)</span></code>.</p></li>
@@ -815,7 +816,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="csljson-to-contributor">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.utils.transforms.html#fairdm.contrib.contributors.utils.transforms.csljson_to_contributor" title="fairdm.contrib.contributors.utils.transforms.csljson_to_contributor"><code class="xref py py-func docutils literal notranslate"><span class="pre">csljson_to_contributor()</span></code></a><a class="headerlink" aria-label="Link to this heading: csljson_to_contributor()" href="#csljson-to-contributor" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.csljson_to_contributor" title="fairdm.contributors.utils.transforms.csljson_to_contributor"><code class="xref py py-func docutils literal notranslate"><span class="pre">csljson_to_contributor()</span></code></a><a class="headerlink" aria-label="Link to this heading: csljson_to_contributor()" href="#csljson-to-contributor" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">csljson_to_contributor(data,</span> <span class="pre">save=True)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">save</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
@@ -825,7 +826,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id8">
 <div class="code-block-caption"><span class="caption-text">reference/transforms.py</span><a class="headerlink" aria-label="Link to this code: reference/transforms.py" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">csl_json_of</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">contributor_to_csljson</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">contributor_to_csljson</span>
 
     <span class="k">return</span> <span class="n">contributor_to_csljson</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
 </pre></div>

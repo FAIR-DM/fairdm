@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -459,7 +460,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">survey</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">Managing</span><span class="p">,</span>
         <span class="n">ManagingRefused</span><span class="p">,</span>
     <span class="p">)</span>
@@ -475,10 +476,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>The <a class="reference internal" href="../guides/contributors-and-credit.html#managing-organizations"><span class="std std-ref">contributors guide</span></a> teaches how the routes are used, and the <a class="reference internal" href="../guides/accounts-and-profiles.html#the-review-page"><span class="std std-ref">accounts guide</span></a> how a community manager decides the requests that go to them. The models are in <a class="reference internal" href="affiliation.html"><span class="std std-doc">Affiliation</span></a> and <a class="reference internal" href="organization-request.html"><span class="std std-doc">OrganizationRequest</span></a>, and a person’s address at an organization is found by <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.affiliating.html#fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at" title="fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">confirmed_email_at()</span></code></a>.</p>
+<p>The <a class="reference internal" href="../guides/contributors-and-credit.html#managing-organizations"><span class="std std-ref">contributors guide</span></a> teaches how the routes are used, and the <a class="reference internal" href="../guides/accounts-and-profiles.html#the-review-page"><span class="std std-ref">accounts guide</span></a> how a community manager decides the requests that go to them. The models are in <a class="reference internal" href="affiliation.html"><span class="std std-doc">Affiliation</span></a> and <a class="reference internal" href="organization-request.html"><span class="std std-doc">OrganizationRequest</span></a>, and a person’s address at an organization is found by <a class="reference internal" href="api/fairdm/fairdm.contributors.services.affiliating.html#fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at" title="fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">confirmed_email_at()</span></code></a>.</p>
 <section id="the-managing-class">
 <h2>The Managing class<a class="headerlink" aria-label="Link to this heading: The Managing class" href="#the-managing-class" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing" title="fairdm.contrib.contributors.services.managing.Managing"><code class="xref py py-class docutils literal notranslate"><span class="pre">Managing(organization,</span> <span class="pre">by=None)</span></code></a> takes the organization and the person acting, <code class="docutils literal notranslate"><span class="pre">None</span></code> when nobody acts. Every method that writes locks the organization’s row in a transaction and reads the route again inside it, so two people acting together get one answer. A database constraint that stops a write is a refusal as well.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing" title="fairdm.contributors.services.managing.Managing"><code class="xref py py-class docutils literal notranslate"><span class="pre">Managing(organization,</span> <span class="pre">by=None)</span></code></a> takes the organization and the person acting, <code class="docutils literal notranslate"><span class="pre">None</span></code> when nobody acts. Every method that writes locks the organization’s row in a transaction and reads the route again inside it, so two people acting together get one answer. A database constraint that stops a write is a refusal as well.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -499,7 +500,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <section id="route-for">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.route_for" title="fairdm.contrib.contributors.services.managing.Managing.route_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">route_for()</span></code></a><a class="headerlink" aria-label="Link to this heading: route_for()" href="#route-for" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.route_for" title="fairdm.contributors.services.managing.Managing.route_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">route_for()</span></code></a><a class="headerlink" aria-label="Link to this heading: route_for()" href="#route-for" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">route_for(person)</span></code></p></li>
 <li><p><strong>What it does</strong>: Reads the route that decides a request from the person and changes nothing. The first line that fits decides: <code class="docutils literal notranslate"><span class="pre">manager</span></code> when the person has a current owner or administrator affiliation (an ended one does not count), <code class="docutils literal notranslate"><span class="pre">managers</span></code> when the organization has managers (the person’s <code class="docutils literal notranslate"><span class="pre">email</span></code> is evidence only and never decides), <code class="docutils literal notranslate"><span class="pre">domain</span></code> when nobody manages the organization and the person has a verified address at one of its domains, and <code class="docutils literal notranslate"><span class="pre">community</span></code> otherwise.</p></li>
@@ -517,7 +518,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="has-waiting-request">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.has_waiting_request" title="fairdm.contrib.contributors.services.managing.Managing.has_waiting_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_waiting_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_waiting_request()" href="#has-waiting-request" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.has_waiting_request" title="fairdm.contributors.services.managing.Managing.has_waiting_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has_waiting_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_waiting_request()" href="#has-waiting-request" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_waiting_request(person)</span></code></p></li>
 <li><p><strong>What it does</strong>: Asks whether the person has a pending <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> for the organization.</p></li>
@@ -534,7 +535,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="take-control">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.take_control" title="fairdm.contrib.contributors.services.managing.Managing.take_control"><code class="xref py py-meth docutils literal notranslate"><span class="pre">take_control()</span></code></a><a class="headerlink" aria-label="Link to this heading: take_control()" href="#take-control" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.take_control" title="fairdm.contributors.services.managing.Managing.take_control"><code class="xref py py-meth docutils literal notranslate"><span class="pre">take_control()</span></code></a><a class="headerlink" aria-label="Link to this heading: take_control()" href="#take-control" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">take_control(person,</span> <span class="pre">position=&quot;&quot;,</span> <span class="pre">note=&quot;&quot;)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> are empty.</p></li>
@@ -556,7 +557,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="people-waiting">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.people_waiting" title="fairdm.contrib.contributors.services.managing.Managing.people_waiting"><code class="xref py py-meth docutils literal notranslate"><span class="pre">people_waiting()</span></code></a><a class="headerlink" aria-label="Link to this heading: people_waiting()" href="#people-waiting" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.people_waiting" title="fairdm.contributors.services.managing.Managing.people_waiting"><code class="xref py py-meth docutils literal notranslate"><span class="pre">people_waiting()</span></code></a><a class="headerlink" aria-label="Link to this heading: people_waiting()" href="#people-waiting" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">people_waiting()</span></code></p></li>
 <li><p><strong>What it does</strong>: Collects the current pending affiliations and the waiting requests that go to the managers, each oldest first.</p></li>
@@ -576,7 +577,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Changing people<a class="headerlink" aria-label="Link to this heading: Changing people" href="#changing-people" title="Link to this heading">¶</a></h3>
 <p>These methods act as <code class="docutils literal notranslate"><span class="pre">by</span></code>. Each takes the row as it was read, locks the organization, reads the row again, and refuses it when it is gone, belongs to another organization, is the acting person’s own or is the current owner’s. The caller decides who may use them. An affiliation must be current, with no end date.</p>
 <section id="list-as-member">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.list_as_member" title="fairdm.contrib.contributors.services.managing.Managing.list_as_member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list_as_member()</span></code></a><a class="headerlink" aria-label="Link to this heading: list_as_member()" href="#list-as-member" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.list_as_member" title="fairdm.contributors.services.managing.Managing.list_as_member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">list_as_member()</span></code></a><a class="headerlink" aria-label="Link to this heading: list_as_member()" href="#list-as-member" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">list_as_member(affiliation)</span></code></p></li>
 <li><p><strong>What it does</strong>: Changes a pending affiliation to member.</p></li>
@@ -594,7 +595,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="decline">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.decline" title="fairdm.contrib.contributors.services.managing.Managing.decline"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline()</span></code></a><a class="headerlink" aria-label="Link to this heading: decline()" href="#decline" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.decline" title="fairdm.contributors.services.managing.Managing.decline"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline()</span></code></a><a class="headerlink" aria-label="Link to this heading: decline()" href="#decline" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">decline(affiliation)</span></code></p></li>
 <li><p><strong>What it does</strong>: Deletes a pending affiliation.</p></li>
@@ -612,7 +613,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="make-manager">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.make_manager" title="fairdm.contrib.contributors.services.managing.Managing.make_manager"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_manager()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_manager()" href="#make-manager" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.make_manager" title="fairdm.contributors.services.managing.Managing.make_manager"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_manager()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_manager()" href="#make-manager" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">make_manager(affiliation)</span></code></p></li>
 <li><p><strong>What it does</strong>: Changes a member’s type to administrator.</p></li>
@@ -631,7 +632,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="make-member">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.make_member" title="fairdm.contrib.contributors.services.managing.Managing.make_member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_member()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_member()" href="#make-member" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.make_member" title="fairdm.contributors.services.managing.Managing.make_member"><code class="xref py py-meth docutils literal notranslate"><span class="pre">make_member()</span></code></a><a class="headerlink" aria-label="Link to this heading: make_member()" href="#make-member" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">make_member(affiliation)</span></code></p></li>
 <li><p><strong>What it does</strong>: Changes an administrator’s type to member and keeps the affiliation.</p></li>
@@ -649,7 +650,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="remove">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.remove" title="fairdm.contrib.contributors.services.managing.Managing.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a><a class="headerlink" aria-label="Link to this heading: remove()" href="#remove" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.remove" title="fairdm.contributors.services.managing.Managing.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a><a class="headerlink" aria-label="Link to this heading: remove()" href="#remove" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">remove(affiliation)</span></code></p></li>
 <li><p><strong>What it does</strong>: Deletes the affiliation of a member or a pending person.</p></li>
@@ -667,7 +668,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="hand-over">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.hand_over" title="fairdm.contrib.contributors.services.managing.Managing.hand_over"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hand_over()</span></code></a><a class="headerlink" aria-label="Link to this heading: hand_over()" href="#hand-over" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.hand_over" title="fairdm.contributors.services.managing.Managing.hand_over"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hand_over()</span></code></a><a class="headerlink" aria-label="Link to this heading: hand_over()" href="#hand-over" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">hand_over(affiliation)</span></code></p></li>
 <li><p><strong>What it does</strong>: Makes an administrator the owner and the former owner an administrator. <code class="docutils literal notranslate"><span class="pre">by</span></code> has to be the current owner.</p></li>
@@ -685,7 +686,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="approve-request">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.approve_request" title="fairdm.contrib.contributors.services.managing.Managing.approve_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">approve_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: approve_request()" href="#approve-request" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.approve_request" title="fairdm.contributors.services.managing.Managing.approve_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">approve_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: approve_request()" href="#approve-request" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">approve_request(request,</span> <span class="pre">decider=GoesTo.MANAGERS)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">decider</span></code> is <code class="docutils literal notranslate"><span class="pre">MANAGERS</span></code>, which is what the organization’s people page decides. The review page passes <code class="docutils literal notranslate"><span class="pre">COMMUNITY</span></code> through <code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request</span></code>.</p></li>
@@ -705,7 +706,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="decline-request">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.decline_request" title="fairdm.contrib.contributors.services.managing.Managing.decline_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: decline_request()" href="#decline-request" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.decline_request" title="fairdm.contributors.services.managing.Managing.decline_request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decline_request()</span></code></a><a class="headerlink" aria-label="Link to this heading: decline_request()" href="#decline-request" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">decline_request(request,</span> <span class="pre">note=&quot;&quot;,</span> <span class="pre">decider=GoesTo.MANAGERS)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">note</span></code> is empty and <code class="docutils literal notranslate"><span class="pre">decider</span></code> is <code class="docutils literal notranslate"><span class="pre">MANAGERS</span></code>.</p></li>
@@ -717,7 +718,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id13">
 <div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">decline_request</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span>
 
     <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">decline_request</span><span class="p">(</span>
         <span class="n">request</span><span class="p">,</span>
@@ -761,7 +762,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Helpers<a class="headerlink" aria-label="Link to this heading: Helpers" href="#helpers" title="Link to this heading">¶</a></h3>
 <p>The methods above are built from these helpers, and a project that adds its own change can call them.</p>
 <section id="changing">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.changing" title="fairdm.contrib.contributors.services.managing.Managing.changing"><code class="xref py py-meth docutils literal notranslate"><span class="pre">changing()</span></code></a><a class="headerlink" aria-label="Link to this heading: changing()" href="#changing" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.changing" title="fairdm.contributors.services.managing.Managing.changing"><code class="xref py py-meth docutils literal notranslate"><span class="pre">changing()</span></code></a><a class="headerlink" aria-label="Link to this heading: changing()" href="#changing" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">changing(row)</span></code></p></li>
 <li><p><strong>What it does</strong>: Opens the transaction, applies the shared checks above and reads the row again.</p></li>
@@ -780,7 +781,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="holds">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.holds" title="fairdm.contrib.contributors.services.managing.Managing.holds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds()</span></code></a><a class="headerlink" aria-label="Link to this heading: holds()" href="#holds" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.holds" title="fairdm.contributors.services.managing.Managing.holds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds()</span></code></a><a class="headerlink" aria-label="Link to this heading: holds()" href="#holds" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">holds(affiliation,</span> <span class="pre">*kinds)</span></code></p></li>
 <li><p><strong>What it does</strong>: Asks whether the affiliation has no end date and its type is one of <code class="docutils literal notranslate"><span class="pre">kinds</span></code>.</p></li>
@@ -789,7 +790,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id15">
 <div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">holds</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">affiliation</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
     <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">holds</span><span class="p">(</span><span class="n">affiliation</span><span class="p">,</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">MEMBER</span><span class="p">)</span>
 
@@ -799,7 +800,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="awaits">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.awaits" title="fairdm.contrib.contributors.services.managing.Managing.awaits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">awaits()</span></code></a><a class="headerlink" aria-label="Link to this heading: awaits()" href="#awaits" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.awaits" title="fairdm.contributors.services.managing.Managing.awaits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">awaits()</span></code></a><a class="headerlink" aria-label="Link to this heading: awaits()" href="#awaits" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">awaits(request,</span> <span class="pre">decider)</span></code></p></li>
 <li><p><strong>What it does</strong>: Asks whether the request is pending and goes to <code class="docutils literal notranslate"><span class="pre">decider</span></code>.</p></li>
@@ -808,7 +809,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id16">
 <div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">awaits</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationRequest</span>
 
     <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">awaits</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">OrganizationRequest</span><span class="o">.</span><span class="n">GoesTo</span><span class="o">.</span><span class="n">MANAGERS</span><span class="p">)</span>
 
@@ -818,7 +819,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="refuse-unless">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.refuse_unless" title="fairdm.contrib.contributors.services.managing.Managing.refuse_unless"><code class="xref py py-meth docutils literal notranslate"><span class="pre">refuse_unless()</span></code></a><a class="headerlink" aria-label="Link to this heading: refuse_unless()" href="#refuse-unless" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.refuse_unless" title="fairdm.contributors.services.managing.Managing.refuse_unless"><code class="xref py py-meth docutils literal notranslate"><span class="pre">refuse_unless()</span></code></a><a class="headerlink" aria-label="Link to this heading: refuse_unless()" href="#refuse-unless" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">refuse_unless(allowed,</span> <span class="pre">message)</span></code></p></li>
 <li><p><strong>What it does</strong>: Refuses when <code class="docutils literal notranslate"><span class="pre">allowed</span></code> is false.</p></li>
@@ -836,7 +837,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="lock">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.lock" title="fairdm.contrib.contributors.services.managing.Managing.lock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lock()</span></code></a><a class="headerlink" aria-label="Link to this heading: lock()" href="#lock" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.lock" title="fairdm.contributors.services.managing.Managing.lock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lock()</span></code></a><a class="headerlink" aria-label="Link to this heading: lock()" href="#lock" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">lock()</span></code></p></li>
 <li><p><strong>What it does</strong>: Locks the organization’s row until the surrounding transaction ends, so call it inside <code class="docutils literal notranslate"><span class="pre">transaction.atomic()</span></code>.</p></li>
@@ -856,7 +857,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="raise-affiliation">
-<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Managing.raise_affiliation" title="fairdm.contrib.contributors.services.managing.Managing.raise_affiliation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">raise_affiliation()</span></code></a><a class="headerlink" aria-label="Link to this heading: raise_affiliation()" href="#raise-affiliation" title="Link to this heading">¶</a></h4>
+<h4><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Managing.raise_affiliation" title="fairdm.contributors.services.managing.Managing.raise_affiliation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">raise_affiliation()</span></code></a><a class="headerlink" aria-label="Link to this heading: raise_affiliation()" href="#raise-affiliation" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">raise_affiliation(person,</span> <span class="pre">kind)</span></code></p></li>
 <li><p><strong>What it does</strong>: Gives the person a current affiliation of at least <code class="docutils literal notranslate"><span class="pre">kind</span></code>. An existing one has its end date cleared and keeps the higher type.</p></li>
@@ -865,7 +866,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id19">
 <div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id19" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">raise_affiliation</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Affiliation</span>
 
     <span class="k">return</span> <span class="n">managing</span><span class="o">.</span><span class="n">raise_affiliation</span><span class="p">(</span><span class="n">ada</span><span class="p">,</span> <span class="n">Affiliation</span><span class="o">.</span><span class="n">MembershipType</span><span class="o">.</span><span class="n">ADMIN</span><span class="p">)</span>
 
@@ -877,7 +878,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="route">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Route" title="fairdm.contrib.contributors.services.managing.Route"><code class="xref py py-class docutils literal notranslate"><span class="pre">Route</span></code></a><a class="headerlink" aria-label="Link to this heading: Route" href="#route" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Route" title="fairdm.contributors.services.managing.Route"><code class="xref py py-class docutils literal notranslate"><span class="pre">Route</span></code></a><a class="headerlink" aria-label="Link to this heading: Route" href="#route" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Type</strong>: A named tuple.</p></li>
 <li><p><strong>What it does</strong>: Is what <code class="docutils literal notranslate"><span class="pre">route_for</span></code> returns.</p></li>
@@ -917,7 +918,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="waiting">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Waiting" title="fairdm.contrib.contributors.services.managing.Waiting"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waiting</span></code></a><a class="headerlink" aria-label="Link to this heading: Waiting" href="#waiting" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.Waiting" title="fairdm.contributors.services.managing.Waiting"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waiting</span></code></a><a class="headerlink" aria-label="Link to this heading: Waiting" href="#waiting" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Type</strong>: A named tuple.</p></li>
 <li><p><strong>What it does</strong>: Is what <code class="docutils literal notranslate"><span class="pre">people_waiting</span></code> returns.</p></li>
@@ -957,7 +958,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="managingrefused">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.ManagingRefused" title="fairdm.contrib.contributors.services.managing.ManagingRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManagingRefused</span></code></a><a class="headerlink" aria-label="Link to this heading: ManagingRefused" href="#managingrefused" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.services.managing.html#fairdm.contributors.services.managing.ManagingRefused" title="fairdm.contributors.services.managing.ManagingRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">ManagingRefused</span></code></a><a class="headerlink" aria-label="Link to this heading: ManagingRefused" href="#managingrefused" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Type</strong>: An <code class="docutils literal notranslate"><span class="pre">Exception</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Carries the sentence the person reads, in their language, as its message.</p></li>
@@ -965,7 +966,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id22">
 <div class="code-block-caption"><span class="caption-text">reference/managing.py</span><a class="headerlink" aria-label="Link to this code: reference/managing.py" href="#id22" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refused_change</span><span class="p">(</span><span class="n">managing</span><span class="p">,</span> <span class="n">owner_affiliation</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManagingRefused</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.managing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ManagingRefused</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="n">managing</span><span class="o">.</span><span class="n">make_member</span><span class="p">(</span><span class="n">owner_affiliation</span><span class="p">)</span>

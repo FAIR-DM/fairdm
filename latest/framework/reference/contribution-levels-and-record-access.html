@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -452,7 +453,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A level follows <a class="reference internal" href="../../adr/0025-a-level-on-the-contribution-decides-rights-over-a-core-record.html"><span class="std std-doc">a rule recorded as a design decision</span></a>, which readers meet as <a class="reference internal" href="../../users/guides/access.html"><span class="std std-doc">who may open or change a record</span></a> and which the <a class="reference internal" href="../guides/permissions.html"><span class="std std-doc">permissions guide</span></a> shows how to apply. The methods of <a class="reference internal" href="crediting.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Crediting</span></code></span></a> change a level.</p>
 <section id="contributionlevel">
 <h2><code class="docutils literal notranslate"><span class="pre">ContributionLevel</span></code><a class="headerlink" aria-label="Link to this heading: ContributionLevel" href="#contributionlevel" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.choices.html#fairdm.contrib.contributors.choices.ContributionLevel" title="fairdm.contrib.contributors.choices.ContributionLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributionLevel</span></code></a> is an <code class="docutils literal notranslate"><span class="pre">IntegerChoices</span></code>. Each level includes the ones before it and the values are integers, so “at least this level” is a comparison. A level is stored in <code class="docutils literal notranslate"><span class="pre">Contribution.level</span></code>.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.choices.html#fairdm.contributors.choices.ContributionLevel" title="fairdm.contributors.choices.ContributionLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributionLevel</span></code></a> is an <code class="docutils literal notranslate"><span class="pre">IntegerChoices</span></code>. Each level includes the ones before it and the values are integers, so “at least this level” is a comparison. A level is stored in <code class="docutils literal notranslate"><span class="pre">Contribution.level</span></code>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
@@ -485,7 +486,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/contribution_levels_and_record_access.py</span><a class="headerlink" aria-label="Link to this code: reference/contribution_levels_and_record_access.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">compare_levels</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Compare two levels and read the label of one."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
 
     <span class="n">at_least</span> <span class="o">=</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span> <span class="o">&gt;=</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">VIEW</span>  <span class="c1"># True</span>
     <span class="n">label</span> <span class="o">=</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">MANAGE</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># "Can manage"</span>
@@ -498,7 +499,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="required-level">
 <span id="required_level"></span><h2><code class="docutils literal notranslate"><span class="pre">REQUIRED_LEVEL</span></code><a class="headerlink" aria-label="Link to this heading: REQUIRED_LEVEL" href="#required-level" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.access.html#fairdm.contrib.contributors.access.REQUIRED_LEVEL" title="fairdm.contrib.contributors.access.REQUIRED_LEVEL"><code class="xref py py-data docutils literal notranslate"><span class="pre">REQUIRED_LEVEL</span></code></a> maps each permission codename a core record type declares to the level that carries it. A codename not in the mapping is refused.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.access.html#fairdm.contributors.access.REQUIRED_LEVEL" title="fairdm.contributors.access.REQUIRED_LEVEL"><code class="xref py py-data docutils literal notranslate"><span class="pre">REQUIRED_LEVEL</span></code></a> maps each permission codename a core record type declares to the level that carries it. A codename not in the mapping is refused.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Level</p></th>
@@ -523,7 +524,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/contribution_levels_and_record_access.py</span><a class="headerlink" aria-label="Link to this code: reference/contribution_levels_and_record_access.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">level_a_permission_needs</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the level that carries a permission."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">REQUIRED_LEVEL</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">REQUIRED_LEVEL</span>
 
     <span class="k">return</span> <span class="n">REQUIRED_LEVEL</span><span class="p">[</span><span class="s2">"change_dataset"</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>  <span class="c1"># "EDIT"</span>
 
@@ -534,7 +535,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="recordaccess">
 <h2><code class="docutils literal notranslate"><span class="pre">RecordAccess</span></code><a class="headerlink" aria-label="Link to this heading: RecordAccess" href="#recordaccess" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.access.html#fairdm.contrib.contributors.access.RecordAccess" title="fairdm.contrib.contributors.access.RecordAccess"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordAccess</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record)</span></code> answers what people may do on one record from the levels on its contributions. <code class="docutils literal notranslate"><span class="pre">record</span></code> is a project, dataset, sample or measurement of any registered type.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.access.html#fairdm.contributors.access.RecordAccess" title="fairdm.contributors.access.RecordAccess"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordAccess</span></code></a> <code class="docutils literal notranslate"><span class="pre">(record)</span></code> answers what people may do on one record from the levels on its contributions. <code class="docutils literal notranslate"><span class="pre">record</span></code> is a project, dataset, sample or measurement of any registered type.</p>
 <section id="recordaccess-is-core-model">
 <span id="recordaccessis_core_model"></span><h3><code class="docutils literal notranslate"><span class="pre">RecordAccess.is_core_model</span></code><a class="headerlink" aria-label="Link to this heading: RecordAccess.is_core_model" href="#recordaccess-is-core-model" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -679,7 +680,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/contribution_levels_and_record_access.py</span><a class="headerlink" aria-label="Link to this code: reference/contribution_levels_and_record_access.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_a_record</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Ask what a user may do on a sample."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
 
     <span class="n">access</span> <span class="o">=</span> <span class="n">RecordAccess</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
     <span class="n">above</span> <span class="o">=</span> <span class="n">access</span><span class="o">.</span><span class="n">above</span>  <span class="c1"># [dataset, project]</span>
@@ -793,7 +794,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Filter datasets and samples by what a user may do with them."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributionLevel</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
     <span class="n">held</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>

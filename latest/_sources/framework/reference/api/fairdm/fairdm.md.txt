@@ -18,6 +18,7 @@ fairdm.forms
 fairdm.backups
 fairdm.management
 fairdm.autocomplete
+fairdm.contributors
 fairdm.views
 fairdm.factories
 fairdm.utils

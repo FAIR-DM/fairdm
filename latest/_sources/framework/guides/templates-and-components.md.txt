@@ -13,7 +13,7 @@ This guide builds on [Plugins](plugins.md) and adds a panel to the dashboard of 
 
 Every tag that starts with `c-` is a [django-cotton](https://django-cotton.com) component, a template found under a `cotton/` directory, with `/` in its path written as `.` in the tag. A page draws on three sets:
 
-- **FairDM's own**, in `fairdm/templates/cotton/` and in each `fairdm/contrib/*/templates/cotton/`: the overview panels, the dashboard panels, the contributor items. The [components reference](../reference/components.md) lists them with their attributes.
+- **FairDM's own**, in `fairdm/templates/cotton/` and in the `templates/cotton/` of each app, such as `fairdm/contributors/templates/cotton/`: the overview panels, the dashboard panels, the contributor items. The [components reference](../reference/components.md) lists them with their attributes.
 - **django-mvp's**, the `c-mvp.*` family for pages, forms and lists, and `c-card` with its `c-card.header`, `c-card.body` and `c-card.footer` parts.
 - **daisy_cotton's**, the small ones: `c-badge`, `c-button` and the rest of daisyUI.
 

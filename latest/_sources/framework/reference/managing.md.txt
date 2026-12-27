@@ -11,18 +11,18 @@ Its refusals are sentences a page can show as they are. A person asking to manag
 :end-before: def route_for(
 ```
 
-The [contributors guide](../guides/contributors-and-credit.md#managing-organizations) teaches how the routes are used, and the [accounts guide](../guides/accounts-and-profiles.md#the-review-page) how a community manager decides the requests that go to them. The models are in [Affiliation](affiliation.md) and [OrganizationRequest](organization-request.md), and a person's address at an organization is found by {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at`.
+The [contributors guide](../guides/contributors-and-credit.md#managing-organizations) teaches how the routes are used, and the [accounts guide](../guides/accounts-and-profiles.md#the-review-page) how a community manager decides the requests that go to them. The models are in [Affiliation](affiliation.md) and [OrganizationRequest](organization-request.md), and a person's address at an organization is found by {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at`.
 
 ## The Managing class
 
-{py:class}`Managing(organization, by=None) <fairdm.contrib.contributors.services.managing.Managing>` takes the organization and the person acting, `None` when nobody acts. Every method that writes locks the organization's row in a transaction and reads the route again inside it, so two people acting together get one answer. A database constraint that stops a write is a refusal as well.
+{py:class}`Managing(organization, by=None) <fairdm.contributors.services.managing.Managing>` takes the organization and the person acting, `None` when nobody acts. Every method that writes locks the organization's row in a transaction and reads the route again inside it, so two people acting together get one answer. A database constraint that stops a write is a refusal as well.
 
 | Attribute | Type | What it holds |
 |---|---|---|
 | `organization` | `Organization` | The organization |
 | `by` | `Person` or `None` | The person acting |
 
-### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.route_for`
+### {py:meth}`~fairdm.contributors.services.managing.Managing.route_for`
 
 - **Signature**: `route_for(person)`
 - **What it does**: Reads the route that decides a request from the person and changes nothing. The first line that fits decides: `manager` when the person has a current owner or administrator affiliation (an ended one does not count), `managers` when the organization has managers (the person's `email` is evidence only and never decides), `domain` when nobody manages the organization and the person has a verified address at one of its domains, and `community` otherwise.
@@ -36,7 +36,7 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 :end-before: def has_waiting_request(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.has_waiting_request`
+### {py:meth}`~fairdm.contributors.services.managing.Managing.has_waiting_request`
 
 - **Signature**: `has_waiting_request(person)`
 - **What it does**: Asks whether the person has a pending `OrganizationRequest` for the organization.
@@ -49,7 +49,7 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 :end-before: def take_control(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.take_control`
+### {py:meth}`~fairdm.contributors.services.managing.Managing.take_control`
 
 - **Signature**: `take_control(person, position="", note="")`
 - **Default**: `position` and `note` are empty.
@@ -65,7 +65,7 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 :end-before: def people_waiting(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.people_waiting`
+### {py:meth}`~fairdm.contributors.services.managing.Managing.people_waiting`
 
 - **Signature**: `people_waiting()`
 - **What it does**: Collects the current pending affiliations and the waiting requests that go to the managers, each oldest first.
@@ -82,7 +82,7 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 
 These methods act as `by`. Each takes the row as it was read, locks the organization, reads the row again, and refuses it when it is gone, belongs to another organization, is the acting person's own or is the current owner's. The caller decides who may use them. An affiliation must be current, with no end date.
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.list_as_member`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.list_as_member`
 
 - **Signature**: `list_as_member(affiliation)`
 - **What it does**: Changes a pending affiliation to member.
@@ -96,7 +96,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def decline(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.decline`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.decline`
 
 - **Signature**: `decline(affiliation)`
 - **What it does**: Deletes a pending affiliation.
@@ -110,7 +110,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def make_manager(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.make_manager`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.make_manager`
 
 - **Signature**: `make_manager(affiliation)`
 - **What it does**: Changes a member's type to administrator.
@@ -125,7 +125,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def make_member(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.make_member`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.make_member`
 
 - **Signature**: `make_member(affiliation)`
 - **What it does**: Changes an administrator's type to member and keeps the affiliation.
@@ -139,7 +139,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def remove(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.remove`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.remove`
 
 - **Signature**: `remove(affiliation)`
 - **What it does**: Deletes the affiliation of a member or a pending person.
@@ -153,7 +153,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def hand_over(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.hand_over`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.hand_over`
 
 - **Signature**: `hand_over(affiliation)`
 - **What it does**: Makes an administrator the owner and the former owner an administrator. `by` has to be the current owner.
@@ -167,7 +167,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def approve_request(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.approve_request`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.approve_request`
 
 - **Signature**: `approve_request(request, decider=GoesTo.MANAGERS)`
 - **Default**: `decider` is `MANAGERS`, which is what the organization's people page decides. The review page passes `COMMUNITY` through `Reviewing.decide_request`.
@@ -183,7 +183,7 @@ These methods act as `by`. Each takes the row as it was read, locks the organiza
 :end-before: def decline_request(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.decline_request`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.decline_request`
 
 - **Signature**: `decline_request(request, note="", decider=GoesTo.MANAGERS)`
 - **Default**: `note` is empty and `decider` is `MANAGERS`.
@@ -213,7 +213,7 @@ The checks every method shares refuse with these sentences:
 
 The methods above are built from these helpers, and a project that adds its own change can call them.
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.changing`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.changing`
 
 - **Signature**: `changing(row)`
 - **What it does**: Opens the transaction, applies the shared checks above and reads the row again.
@@ -226,7 +226,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def holds(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.holds`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.holds`
 
 - **Signature**: `holds(affiliation, *kinds)`
 - **What it does**: Asks whether the affiliation has no end date and its type is one of `kinds`.
@@ -239,7 +239,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def awaits(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.awaits`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.awaits`
 
 - **Signature**: `awaits(request, decider)`
 - **What it does**: Asks whether the request is pending and goes to `decider`.
@@ -252,7 +252,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def refuse_unless(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.refuse_unless`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.refuse_unless`
 
 - **Signature**: `refuse_unless(allowed, message)`
 - **What it does**: Refuses when `allowed` is false.
@@ -266,7 +266,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def raise_affiliation(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.lock`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.lock`
 
 - **Signature**: `lock()`
 - **What it does**: Locks the organization's row until the surrounding transaction ends, so call it inside `transaction.atomic()`.
@@ -279,7 +279,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def route_fields(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.services.managing.Managing.raise_affiliation`
+#### {py:meth}`~fairdm.contributors.services.managing.Managing.raise_affiliation`
 
 - **Signature**: `raise_affiliation(person, kind)`
 - **What it does**: Gives the person a current affiliation of at least `kind`. An existing one has its end date cleared and keeps the higher type.
@@ -292,7 +292,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def lock(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.services.managing.Route`
+## {py:class}`~fairdm.contributors.services.managing.Route`
 
 - **Type**: A named tuple.
 - **What it does**: Is what `route_for` returns.
@@ -310,7 +310,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def waiting_fields(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.services.managing.Waiting`
+## {py:class}`~fairdm.contributors.services.managing.Waiting`
 
 - **Type**: A named tuple.
 - **What it does**: Is what `people_waiting` returns.
@@ -328,7 +328,7 @@ The methods above are built from these helpers, and a project that adds its own 
 :end-before: def people_page_address(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.services.managing.ManagingRefused`
+## {py:class}`~fairdm.contributors.services.managing.ManagingRefused`
 
 - **Type**: An `Exception`.
 - **What it does**: Carries the sentence the person reads, in their language, as its message.

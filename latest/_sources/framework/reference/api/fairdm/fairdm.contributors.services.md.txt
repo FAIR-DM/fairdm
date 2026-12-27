@@ -1,0 +1,25 @@
+# {py:mod}`fairdm.contributors.services`
+
+```{py:module} fairdm.contributors.services
+```
+
+```{autodoc2-docstring} fairdm.contributors.services
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contributors.services.affiliating
+fairdm.contributors.services.crediting
+fairdm.contributors.services.claiming
+fairdm.contributors.services.merge
+fairdm.contributors.services.withholding
+fairdm.contributors.services.managing
+fairdm.contributors.services.matching
+fairdm.contributors.services.registries
+fairdm.contributors.services.identifying
+```

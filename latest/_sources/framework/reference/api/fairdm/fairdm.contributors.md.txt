@@ -1,0 +1,46 @@
+# {py:mod}`fairdm.contributors`
+
+```{py:module} fairdm.contributors
+```
+
+```{autodoc2-docstring} fairdm.contributors
+:allowtitles:
+```
+
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.contributors.forms
+fairdm.contributors.services
+fairdm.contributors.views
+fairdm.contributors.utils
+fairdm.contributors.plugins
+fairdm.contributors.templatetags
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contributors.access
+fairdm.contributors.receivers
+fairdm.contributors.resources
+fairdm.contributors.signals
+fairdm.contributors.admin
+fairdm.contributors.exceptions
+fairdm.contributors.adapters
+fairdm.contributors.profiles
+fairdm.contributors.urls
+fairdm.contributors.apps
+fairdm.contributors.managers
+fairdm.contributors.models
+fairdm.contributors.tasks
+fairdm.contributors.validators
+fairdm.contributors.filters
+fairdm.contributors.choices
+```

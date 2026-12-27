@@ -1,8 +1,0 @@
-# {py:mod}`fairdm.contrib.contributors.plugins.address`
-
-```{py:module} fairdm.contrib.contributors.plugins.address
-```
-
-```{autodoc2-docstring} fairdm.contrib.contributors.plugins.address
-:allowtitles:
-```

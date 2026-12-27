@@ -38,7 +38,7 @@
 `````{py:class} ProjectDataCiteTransform
 :canonical: fairdm.core.project.transforms.ProjectDataCiteTransform
 
-Bases: {py:obj}`fairdm.contrib.contributors.utils.transforms.BaseTransform`
+Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
 
 ```{autodoc2-docstring} fairdm.core.project.transforms.ProjectDataCiteTransform
 ```

@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -453,11 +454,11 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="orcid-and-ror-lookups">
 <h1>ORCID and ROR lookups<a class="headerlink" aria-label="Link to this heading: ORCID and ROR lookups" href="#orcid-and-ror-lookups" title="Link to this heading">¶</a></h1>
 <p>Every request to ORCID or ROR goes through one module, so all of them share its timeouts, its cache and its search limit.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Orcid</span></code> finds people in ORCID and <code class="docutils literal notranslate"><span class="pre">Ror</span></code> finds organizations in ROR. The lookups <a class="reference internal" href="../guides/accounts-and-profiles.html#orcid-identity"><span class="std std-ref">feed a profile</span></a>, and the how-to guide to <a class="reference internal" href="../how-to/import-people-from-orcid.html"><span class="std std-doc">import people from ORCID</span></a> uses them in bulk. All names on this page are in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.services.registries</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Orcid</span></code> finds people in ORCID and <code class="docutils literal notranslate"><span class="pre">Ror</span></code> finds organizations in ROR. The lookups <a class="reference internal" href="../guides/accounts-and-profiles.html#orcid-identity"><span class="std std-ref">feed a profile</span></a>, and the how-to guide to <a class="reference internal" href="../how-to/import-people-from-orcid.html"><span class="std std-doc">import people from ORCID</span></a> uses them in bulk. All names on this page are in <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.services.registries</span></code>.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">find_and_make_profiles</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span><span class="p">,</span> <span class="n">Ror</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span><span class="p">,</span> <span class="n">Ror</span>
 
     <span class="n">found</span> <span class="o">=</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"Byron"</span><span class="p">,</span> <span class="n">affiliation</span><span class="o">=</span><span class="s2">"Geological Survey"</span><span class="p">)</span>
     <span class="n">person</span> <span class="o">=</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">found</span><span class="p">[</span><span class="s2">"results"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
@@ -469,7 +470,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <section id="orcid">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.Orcid" title="fairdm.contrib.contributors.services.registries.Orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a><a class="headerlink" aria-label="Link to this heading: Orcid" href="#orcid" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.Orcid" title="fairdm.contributors.services.registries.Orcid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Orcid</span></code></a><a class="headerlink" aria-label="Link to this heading: Orcid" href="#orcid" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Orcid</span></code> has no base class and no constructor arguments. A record is a dictionary of <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">shown_id</span></code> (the ORCID iD), <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">given</span></code>, <code class="docutils literal notranslate"><span class="pre">family</span></code>, <code class="docutils literal notranslate"><span class="pre">employer</span></code> (the first current employer, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">detail</span></code> (what tells namesakes apart). A person is never matched by name, only by iD.</p>
 <section id="orcid-identifier-in">
 <span id="orcididentifier_in"></span><h3><code class="docutils literal notranslate"><span class="pre">Orcid.identifier_in</span></code><a class="headerlink" aria-label="Link to this heading: Orcid.identifier_in" href="#orcid-identifier-in" title="Link to this heading">¶</a></h3>
@@ -541,7 +542,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">orcid_id_in_address</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orcid</span>
 
     <span class="k">return</span> <span class="n">Orcid</span><span class="p">()</span><span class="o">.</span><span class="n">identifier_in</span><span class="p">(</span><span class="s2">"https://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>
 
@@ -552,7 +553,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="ror">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.Ror" title="fairdm.contrib.contributors.services.registries.Ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a><a class="headerlink" aria-label="Link to this heading: Ror" href="#ror" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.Ror" title="fairdm.contributors.services.registries.Ror"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ror</span></code></a><a class="headerlink" aria-label="Link to this heading: Ror" href="#ror" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Ror</span></code> has the same methods as <code class="docutils literal notranslate"><span class="pre">Orcid</span></code>, apart from <code class="docutils literal notranslate"><span class="pre">affiliations</span></code> and <code class="docutils literal notranslate"><span class="pre">queries_for</span></code>, and the same shape of result. A record is a dictionary of <code class="docutils literal notranslate"><span class="pre">id</span></code> (the ROR address), <code class="docutils literal notranslate"><span class="pre">shown_id</span></code> (the address without its scheme), <code class="docutils literal notranslate"><span class="pre">name</span></code> (ROR’s display name), <code class="docutils literal notranslate"><span class="pre">detail</span></code> (its kind and where it is), <code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code>, <code class="docutils literal notranslate"><span class="pre">parent</span></code> (the name of the organization it is part of, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">others</span></code> (aliases and acronyms) and <code class="docutils literal notranslate"><span class="pre">domains</span></code> (lower case).</p>
 <section id="ror-identifier-in">
 <span id="roridentifier_in"></span><h3><code class="docutils literal notranslate"><span class="pre">Ror.identifier_in</span></code><a class="headerlink" aria-label="Link to this heading: Ror.identifier_in" href="#ror-identifier-in" title="Link to this heading">¶</a></h3>
@@ -624,7 +625,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">resolve_grid_id</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ror</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ror</span>
 
     <span class="k">return</span> <span class="n">Ror</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="s2">"GRID"</span><span class="p">,</span> <span class="s2">"grid.10894.34"</span><span class="p">)</span>
 
@@ -636,7 +637,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="limits">
 <h2>Limits<a class="headerlink" aria-label="Link to this heading: Limits" href="#limits" title="Link to this heading">¶</a></h2>
-<p>Search terms go in a request’s parameters and never into its address. No identifier reaches an address unless it matches <code class="docutils literal notranslate"><span class="pre">ORCID_PATTERN</span></code> or <code class="docutils literal notranslate"><span class="pre">ROR_PATTERN</span></code> of <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.models</span></code>.</p>
+<p>Search terms go in a request’s parameters and never into its address. No identifier reaches an address unless it matches <code class="docutils literal notranslate"><span class="pre">ORCID_PATTERN</span></code> or <code class="docutils literal notranslate"><span class="pre">ROR_PATTERN</span></code> of <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.models</span></code>.</p>
 <section id="results-shown">
 <span id="results_shown"></span><h3><code class="docutils literal notranslate"><span class="pre">RESULTS_SHOWN</span></code><a class="headerlink" aria-label="Link to this heading: RESULTS_SHOWN" href="#results-shown" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -679,7 +680,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">limits</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">RESULTS_SHOWN</span><span class="p">,</span>
         <span class="n">SEARCHES_PER_MINUTE</span><span class="p">,</span>
     <span class="p">)</span>
@@ -696,7 +697,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
 <p>These four sit beside the two classes in the same module.</p>
 <section id="count-search">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.count_search" title="fairdm.contrib.contributors.services.registries.count_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_search()</span></code></a><a class="headerlink" aria-label="Link to this heading: count_search()" href="#count-search" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.count_search" title="fairdm.contributors.services.registries.count_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_search()</span></code></a><a class="headerlink" aria-label="Link to this heading: count_search()" href="#count-search" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">count_search(user)</span></code></p></li>
 <li><p><strong>What it does</strong>: Counts one search against the person in the default cache for the minute it began in. A cache that keeps nothing cannot count and never refuses.</p></li>
@@ -706,7 +707,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="ask">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.ask" title="fairdm.contrib.contributors.services.registries.ask"><code class="xref py py-func docutils literal notranslate"><span class="pre">ask()</span></code></a><a class="headerlink" aria-label="Link to this heading: ask()" href="#ask" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.ask" title="fairdm.contributors.services.registries.ask"><code class="xref py py-func docutils literal notranslate"><span class="pre">ask()</span></code></a><a class="headerlink" aria-label="Link to this heading: ask()" href="#ask" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">ask(address,</span> <span class="pre">parse,</span> <span class="pre">*,</span> <span class="pre">params=None,</span> <span class="pre">headers=None,</span> <span class="pre">missing_ok=False)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">params</span></code> and <code class="docutils literal notranslate"><span class="pre">headers</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code>, and <code class="docutils literal notranslate"><span class="pre">missing_ok</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
@@ -717,7 +718,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="fetch-record">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.fetch_record" title="fairdm.contrib.contributors.services.registries.fetch_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_record()</span></code></a><a class="headerlink" aria-label="Link to this heading: fetch_record()" href="#fetch-record" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.fetch_record" title="fairdm.contributors.services.registries.fetch_record"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_record()</span></code></a><a class="headerlink" aria-label="Link to this heading: fetch_record()" href="#fetch-record" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">fetch_record(address,</span> <span class="pre">headers=None)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">headers</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -728,7 +729,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="seconds-to-wait">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.seconds_to_wait" title="fairdm.contrib.contributors.services.registries.seconds_to_wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a><a class="headerlink" aria-label="Link to this heading: seconds_to_wait()" href="#seconds-to-wait" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.seconds_to_wait" title="fairdm.contributors.services.registries.seconds_to_wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">seconds_to_wait()</span></code></a><a class="headerlink" aria-label="Link to this heading: seconds_to_wait()" href="#seconds-to-wait" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">seconds_to_wait(retry_after)</span></code></p></li>
 <li><p><strong>What it does</strong>: Reads a <code class="docutils literal notranslate"><span class="pre">Retry-After</span></code> header as whole seconds that are never negative.</p></li>
@@ -738,7 +739,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_a_search</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">count_search</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="n">count_search</span>
 
     <span class="n">count_search</span><span class="p">(</span><span class="n">ada</span><span class="p">)</span>
 
@@ -752,21 +753,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Exceptions<a class="headerlink" aria-label="Link to this heading: Exceptions" href="#exceptions" title="Link to this heading">¶</a></h2>
 <p>Each is in the same module.</p>
 <section id="registryunavailable">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.RegistryUnavailable" title="fairdm.contrib.contributors.services.registries.RegistryUnavailable"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></a><a class="headerlink" aria-label="Link to this heading: RegistryUnavailable" href="#registryunavailable" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.RegistryUnavailable" title="fairdm.contributors.services.registries.RegistryUnavailable"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code></a><a class="headerlink" aria-label="Link to this heading: RegistryUnavailable" href="#registryunavailable" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>, an <code class="docutils literal notranslate"><span class="pre">Exception</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Is raised when a registry could not be asked, answered with a status other than success or answered in a form it does not document.</p></li>
 </ul>
 </section>
 <section id="searchlimitreached">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.SearchLimitReached" title="fairdm.contrib.contributors.services.registries.SearchLimitReached"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchLimitReached</span></code></a><a class="headerlink" aria-label="Link to this heading: SearchLimitReached" href="#searchlimitreached" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.SearchLimitReached" title="fairdm.contributors.services.registries.SearchLimitReached"><code class="xref py py-class docutils literal notranslate"><span class="pre">SearchLimitReached</span></code></a><a class="headerlink" aria-label="Link to this heading: SearchLimitReached" href="#searchlimitreached" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">SearchLimitReached</span></code>, a <code class="docutils literal notranslate"><span class="pre">RegistryUnavailable</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Is raised when a person searched more than <code class="docutils literal notranslate"><span class="pre">SEARCHES_PER_MINUTE</span></code> times in a minute.</p></li>
 </ul>
 </section>
 <section id="registryratelimited">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.services.registries.html#fairdm.contrib.contributors.services.registries.RegistryRateLimited" title="fairdm.contrib.contributors.services.registries.RegistryRateLimited"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code></a><a class="headerlink" aria-label="Link to this heading: RegistryRateLimited" href="#registryratelimited" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.registries.html#fairdm.contributors.services.registries.RegistryRateLimited" title="fairdm.contributors.services.registries.RegistryRateLimited"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code></a><a class="headerlink" aria-label="Link to this heading: RegistryRateLimited" href="#registryratelimited" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RegistryRateLimited</span></code>, a <code class="docutils literal notranslate"><span class="pre">requests.RequestException</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Is raised when a registry answered 429.</p></li>
@@ -775,7 +776,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">reference/orcid_and_ror_lookups.py</span><a class="headerlink" aria-label="Link to this code: reference/orcid_and_ror_lookups.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fetch_or_none</span><span class="p">(</span><span class="n">identifier</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.registries</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">RegistryUnavailable</span><span class="p">,</span>
         <span class="n">Ror</span><span class="p">,</span>
     <span class="p">)</span>

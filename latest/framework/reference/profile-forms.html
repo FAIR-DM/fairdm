@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/profile-forms.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting. The module fairdm.contrib.contributors.forms.profile holds the t..." />
-<meta name="description" content="A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting. The module fairdm.contrib.contributors.forms.profile holds the t..." />
+<meta property="og:description" content="A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting. The module fairdm.contributors.forms.profile holds the two forms..." />
+<meta name="description" content="A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting. The module fairdm.contributors.forms.profile holds the two forms..." />
 
     <title>Profile forms &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -447,7 +448,7 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="profile-forms">
 <h1>Profile forms<a class="headerlink" aria-label="Link to this heading: Profile forms" href="#profile-forms" title="Link to this heading">¶</a></h1>
 <p>A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting.</p>
-<p>The module <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#module-fairdm.contrib.contributors.forms.profile" title="fairdm.contrib.contributors.forms.profile"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile</span></code></a> holds the two forms and the field their lists are typed into. The forms are the <code class="docutils literal notranslate"><span class="pre">form_class</span></code> of the <code class="docutils literal notranslate"><span class="pre">Update</span></code> plugin, the editing page of every contributor. The guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches how a portal swaps in its own form.</p>
+<p>The module <a class="reference internal" href="api/fairdm/fairdm.contributors.forms.profile.html#module-fairdm.contributors.forms.profile" title="fairdm.contributors.forms.profile"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.forms.profile</span></code></a> holds the two forms and the field their lists are typed into. The forms are the <code class="docutils literal notranslate"><span class="pre">form_class</span></code> of the <code class="docutils literal notranslate"><span class="pre">Update</span></code> plugin, the editing page of every contributor. The guide to <a class="reference internal" href="../guides/accounts-and-profiles.html"><span class="std std-doc">accounts and profiles</span></a> teaches how a portal swaps in its own form.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">configured_forms</span><span class="p">():</span>
@@ -455,7 +456,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
 
     <span class="k">return</span> <span class="n">settings</span><span class="o">.</span><span class="n">FAIRDM_PROFILE_FORMS</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span>
-    <span class="c1"># "fairdm.contrib.contributors.forms.profile.PersonProfileForm"</span>
+    <span class="c1"># "fairdm.contributors.forms.profile.PersonProfileForm"</span>
 
 
 </pre></div>
@@ -465,7 +466,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="fairdm_profile_forms"></span><h2>FAIRDM_PROFILE_FORMS<a class="headerlink" aria-label="Link to this heading: FAIRDM_PROFILE_FORMS" href="#fairdm-profile-forms" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Type</strong>: A <code class="docutils literal notranslate"><span class="pre">dict</span></code>.</p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">person</span></code> is <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile.PersonProfileForm</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.forms.profile.OrganizationProfileForm</span></code>.</p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">person</span></code> is <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.forms.profile.PersonProfileForm</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code> is <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.forms.profile.OrganizationProfileForm</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Maps the kind of contributor to the form that edits it. A kind left out keeps the shipped form.</p></li>
 <li><p><strong>Accepts</strong>: The keys <code class="docutils literal notranslate"><span class="pre">person</span></code> and <code class="docutils literal notranslate"><span class="pre">organization</span></code>, each with the dotted path of a form class.</p></li>
 </ul>
@@ -478,7 +479,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="update">
 <h2>Update<a class="headerlink" aria-label="Link to this heading: Update" href="#update" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.update.html#fairdm.contrib.contributors.plugins.update.Update" title="fairdm.contrib.contributors.plugins.update.Update"><code class="xref py py-class docutils literal notranslate"><span class="pre">Update</span></code></a> is the editing page. It is an additional view of the overview plugin, so the navigation strip carries one entry for the whole collection.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.plugins.update.html#fairdm.contributors.plugins.update.Update" title="fairdm.contributors.plugins.update.Update"><code class="xref py py-class docutils literal notranslate"><span class="pre">Update</span></code></a> is the editing page. It is an additional view of the overview plugin, so the navigation strip carries one entry for the whole collection.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -522,7 +523,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">shipped_person_form</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the form the editing page uses for a kind the setting leaves out."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.plugins.update</span><span class="w"> </span><span class="kn">import</span> <span class="n">Update</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.plugins.update</span><span class="w"> </span><span class="kn">import</span> <span class="n">Update</span>
 
     <span class="k">return</span> <span class="n">Update</span><span class="o">.</span><span class="n">shipped_forms</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span>  <span class="c1"># PersonProfileForm</span>
 
@@ -563,7 +564,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="contributor-is-editable">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.plugins.update.html#fairdm.contrib.contributors.plugins.update.contributor_is_editable" title="fairdm.contrib.contributors.plugins.update.contributor_is_editable"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_is_editable()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_is_editable()" href="#contributor-is-editable" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.plugins.update.html#fairdm.contributors.plugins.update.contributor_is_editable" title="fairdm.contributors.plugins.update.contributor_is_editable"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_is_editable()</span></code></a><a class="headerlink" aria-label="Link to this heading: contributor_is_editable()" href="#contributor-is-editable" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">contributor_is_editable(request,</span> <span class="pre">contributor)</span></code></p></li>
 <li><p><strong>What it does</strong>: Is the check of the page. A visitor is sent to sign in, and a signed-in user who may not edit gets a 403.</p></li>
@@ -620,7 +621,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Pass one link through the validator every profile link passes."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_LINKS</span><span class="p">,</span> <span class="n">link_validator</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_LINKS</span><span class="p">,</span> <span class="n">link_validator</span>
 
     <span class="n">link_validator</span><span class="p">()(</span><span class="s2">"https://orcid.org/0000-0002-1825-0097"</span><span class="p">)</span>  <span class="c1"># accepted</span>
     <span class="k">try</span><span class="p">:</span>
@@ -635,7 +636,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="linesfield">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.LinesField" title="fairdm.contrib.contributors.forms.profile.LinesField"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinesField</span></code></a><a class="headerlink" aria-label="Link to this heading: LinesField" href="#linesfield" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.forms.profile.html#fairdm.contributors.forms.profile.LinesField" title="fairdm.contributors.forms.profile.LinesField"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinesField</span></code></a><a class="headerlink" aria-label="Link to this heading: LinesField" href="#linesfield" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">LinesField(*,</span> <span class="pre">entry_validator=None,</span> <span class="pre">max_entries=50,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">entry_validator</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> and <code class="docutils literal notranslate"><span class="pre">max_entries</span></code> is <code class="docutils literal notranslate"><span class="pre">50</span></code>. <code class="docutils literal notranslate"><span class="pre">widget</span></code> is a <code class="docutils literal notranslate"><span class="pre">Textarea</span></code> with 4 rows.</p></li>
@@ -667,7 +668,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clean_lines</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Clean three lines typed into a lines field, one of them twice."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinesField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinesField</span>
 
     <span class="k">return</span> <span class="n">LinesField</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span>
         <span class="s2">" Ada Lovelace </span><span class="se">\n\n</span><span class="s2">A. Lovelace</span><span class="se">\n</span><span class="s2">Ada Lovelace"</span>
@@ -680,7 +681,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="profileform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.ProfileForm" title="fairdm.contrib.contributors.forms.profile.ProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: ProfileForm" href="#profileform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.forms.profile.html#fairdm.contributors.forms.profile.ProfileForm" title="fairdm.contributors.forms.profile.ProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: ProfileForm" href="#profileform" title="Link to this heading">¶</a></h2>
 <p>The base of both forms. Subclass it for a profile form of your own. It draws no <code class="docutils literal notranslate"><span class="pre">&lt;form&gt;</span></code> tag, because the editing page supplies the tag and the buttons.</p>
 <section id="profileform-sections">
 <span id="profileformsections"></span><h3><code class="docutils literal notranslate"><span class="pre">ProfileForm.sections</span></code><a class="headerlink" aria-label="Link to this heading: ProfileForm.sections" href="#profileform-sections" title="Link to this heading">¶</a></h3>
@@ -710,7 +711,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">person_sections</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""List the headings of the sections of the person form."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
 
     <span class="k">return</span> <span class="p">[</span>
         <span class="nb">str</span><span class="p">(</span><span class="n">heading</span><span class="p">)</span> <span class="k">if</span> <span class="n">heading</span> <span class="k">else</span> <span class="kc">None</span>
@@ -725,7 +726,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="personprofileform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.PersonProfileForm" title="fairdm.contrib.contributors.forms.profile.PersonProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: PersonProfileForm" href="#personprofileform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.forms.profile.html#fairdm.contributors.forms.profile.PersonProfileForm" title="fairdm.contributors.forms.profile.PersonProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">PersonProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: PersonProfileForm" href="#personprofileform" title="Link to this heading">¶</a></h2>
 <p>A form on <code class="docutils literal notranslate"><span class="pre">Person</span></code>. The email, password, identifiers, affiliations, portal roles and account state are never on it.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -807,7 +808,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">insecure_link</span><span class="p">(</span><span class="n">ada</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Submit a person form with a link that is not an https address."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonProfileForm</span>
 
     <span class="n">form</span> <span class="o">=</span> <span class="n">PersonProfileForm</span><span class="p">(</span>
         <span class="p">{</span>
@@ -830,7 +831,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A portal drops a field by subclassing the form and naming the subclass in <code class="docutils literal notranslate"><span class="pre">FAIRDM_PROFILE_FORMS</span></code>. This one leaves out <code class="docutils literal notranslate"><span class="pre">lang</span></code>.</p>
 <div class="literal-block-wrapper docutils container" id="id8">
 <div class="code-block-caption"><span class="caption-text">loans/profile.py</span><a class="headerlink" aria-label="Link to this code: loans/profile.py" href="#id8" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PersonProfileForm</span> <span class="k">as</span> <span class="n">ShippedPersonProfileForm</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -848,7 +849,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 </section>
 <section id="organizationprofileform">
-<h2><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.OrganizationProfileForm" title="fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm" href="#organizationprofileform" title="Link to this heading">¶</a></h2>
+<h2><a class="reference internal" href="api/fairdm/fairdm.contributors.forms.profile.html#fairdm.contributors.forms.profile.OrganizationProfileForm" title="fairdm.contributors.forms.profile.OrganizationProfileForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationProfileForm</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationProfileForm" href="#organizationprofileform" title="Link to this heading">¶</a></h2>
 <p>A form on <code class="docutils literal notranslate"><span class="pre">Organization</span></code>. <code class="docutils literal notranslate"><span class="pre">website</span></code> and <code class="docutils literal notranslate"><span class="pre">links</span></code> are two fields over the one stored list <code class="docutils literal notranslate"><span class="pre">Organization.links</span></code>, the website first.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -954,7 +955,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/profile_forms.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_forms.py" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">website_and_links</span><span class="p">(</span><span class="n">gfz</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Submit an organization form with a website that is also among the links."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationProfileForm</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.forms.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrganizationProfileForm</span>
 
     <span class="n">form</span> <span class="o">=</span> <span class="n">OrganizationProfileForm</span><span class="p">(</span>
         <span class="p">{</span>

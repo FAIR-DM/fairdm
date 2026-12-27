@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -738,7 +739,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="the-team-page">
 <h2>The team page<a class="headerlink" aria-label="Link to this heading: The team page" href="#the-team-page" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView" title="fairdm.contrib.contributors.views.team.TeamView"><code class="xref py py-class docutils literal notranslate"><span class="pre">TeamView</span></code></a> renders the Team page of the Community menu, at <code class="docutils literal notranslate"><span class="pre">community/team/</span></code> under the URL name <code class="docutils literal notranslate"><span class="pre">team</span></code>. It lists each shipped role with the active people who hold it, in declaration order, and leaves out a role nobody holds. It shows portal roles only, because a role on a contribution is credit on a record and is never shown. The page is public, and what it lists is not configurable.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.views.team.html#fairdm.contributors.views.team.TeamView" title="fairdm.contributors.views.team.TeamView"><code class="xref py py-class docutils literal notranslate"><span class="pre">TeamView</span></code></a> renders the Team page of the Community menu, at <code class="docutils literal notranslate"><span class="pre">community/team/</span></code> under the URL name <code class="docutils literal notranslate"><span class="pre">team</span></code>. It lists each shipped role with the active people who hold it, in declaration order, and leaves out a role nobody holds. It shows portal roles only, because a role on a contribution is credit on a record and is never shown. The page is public, and what it lists is not configurable.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>
@@ -787,7 +788,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <section id="get-roles">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView.get_roles" title="fairdm.contrib.contributors.views.team.TeamView.get_roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_roles()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_roles()" href="#get-roles" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.views.team.html#fairdm.contributors.views.team.TeamView.get_roles" title="fairdm.contributors.views.team.TeamView.get_roles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_roles()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_roles()" href="#get-roles" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_roles()</span></code></p></li>
 <li><p><strong>What it does</strong>: Gives one entry per role that has active holders, in declaration order, in two queries however many roles or holders there are. The holders are ordered by name and prefetched with <code class="docutils literal notranslate"><span class="pre">for_cards()</span></code>.</p></li>
@@ -795,7 +796,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="get-context-data">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.views.team.html#fairdm.contrib.contributors.views.team.TeamView.get_context_data" title="fairdm.contrib.contributors.views.team.TeamView.get_context_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_context_data()" href="#get-context-data" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.views.team.html#fairdm.contributors.views.team.TeamView.get_context_data" title="fairdm.contributors.views.team.TeamView.get_context_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_context_data()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_context_data()" href="#get-context-data" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_context_data(**kwargs)</span></code></p></li>
 <li><p><strong>What it does</strong>: Adds <code class="docutils literal notranslate"><span class="pre">roles</span></code>, <code class="docutils literal notranslate"><span class="pre">list_item_template</span></code> and <code class="docutils literal notranslate"><span class="pre">grid_config</span></code>.</p></li>
@@ -804,7 +805,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="literal-block-wrapper docutils container" id="id8">
 <div class="code-block-caption"><span class="caption-text">reference/portal_roles.py</span><a class="headerlink" aria-label="Link to this code: reference/portal_roles.py" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">a_team_page_with_three_columns</span><span class="p">():</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.views.team</span><span class="w"> </span><span class="kn">import</span> <span class="n">TeamView</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.views.team</span><span class="w"> </span><span class="kn">import</span> <span class="n">TeamView</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">PortalTeamView</span><span class="p">(</span><span class="n">TeamView</span><span class="p">):</span>
         <span class="n">grid_config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cols"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"md"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"lg"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"gap"</span><span class="p">:</span> <span class="mi">6</span><span class="p">}</span>

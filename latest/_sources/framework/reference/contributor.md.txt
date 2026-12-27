@@ -1,6 +1,6 @@
 # Contributor
 
-{py:class}`~fairdm.contrib.contributors.models.Contributor` is the polymorphic base of {py:class}`~fairdm.contrib.contributors.models.Person` and {py:class}`~fairdm.contrib.contributors.models.Organization`. Query it to get everyone who can be credited on a record, each row returned as its own class.
+{py:class}`~fairdm.contributors.models.Contributor` is the polymorphic base of {py:class}`~fairdm.contributors.models.Person` and {py:class}`~fairdm.contributors.models.Organization`. Query it to get everyone who can be credited on a record, each row returned as its own class.
 
 ```{literalinclude} ../example/reference/contributor.py
 :language: python
@@ -9,7 +9,7 @@
 :end-before: def identify(
 ```
 
-The model has a table of its own and holds what a credit needs: a name, links, a profile text and the state of the last fetch from ORCID or ROR. Who is credited on what is {py:class}`~fairdm.contrib.contributors.models.Contribution`, and the guide to [contributors and credit](../guides/contributors-and-credit.md) teaches how the pieces fit together.
+The model has a table of its own and holds what a credit needs: a name, links, a profile text and the state of the last fetch from ORCID or ROR. Who is credited on what is {py:class}`~fairdm.contributors.models.Contribution`, and the guide to [contributors and credit](../guides/contributors-and-credit.md) teaches how the pieces fit together.
 
 ## Fields
 
@@ -32,7 +32,7 @@ Every contributor also carries `polymorphic_ctype`, the content type that tells 
 | `added` | `DateTimeField(auto_now_add=True)` | Set on creation | No, no | The date and time this record was added to the database. |
 | `modified` | `DateTimeField(auto_now=True)`, indexed | Set on every save | No, no | The date and time this record was last modified. |
 
-`Meta` orders rows by `name`, names the model "contributor" and sets `default_related_name` to `contributors`. The `choices` of `sync_status` are the members of `SyncStatus` in `fairdm.contrib.contributors.choices`.
+`Meta` orders rows by `name`, names the model "contributor" and sets `default_related_name` to `contributors`. The `choices` of `sync_status` are the members of `SyncStatus` in `fairdm.contributors.choices`.
 
 `links` and `lang` are stored as given. `Person.clean()` and `Organization.clean()` check every link, and `lang` is checked by its validator when the model is validated.
 
@@ -96,7 +96,7 @@ The members below name a contributor and say where its pages are.
 - **What it does**: Gives the address of the profile editing page, the URL name `contributor:overview-update`.
 - **Returns**: A `str`.
 
-### {py:meth}`~fairdm.contrib.contributors.models.Contributor.get_api_url`
+### {py:meth}`~fairdm.contributors.models.Contributor.get_api_url`
 
 - **Signature**: `get_api_url()`
 - **What it does**: Gives the address in the REST API, the URL name `api:<model>-detail` of the concrete class.
@@ -114,7 +114,7 @@ The members below name a contributor and say where its pages are.
 - **What it does**: Gives the base the polymorphic machinery requires.
 - **Returns**: `Contributor`.
 
-### {py:meth}`~fairdm.contrib.contributors.models.Contributor.is_editable_by`
+### {py:meth}`~fairdm.contributors.models.Contributor.is_editable_by`
 
 - **Signature**: `is_editable_by(user)`
 - **What it does**: Answers whether `user` may open and save the profile editing page. `Contributor` answers `False`, and `Person` and `Organization` override it. The rules are in [Person](person.md#who-may-edit-a-profile) and [Organization](organization.md#management-of-an-organization).
@@ -177,7 +177,7 @@ Three members reach the identifiers a contributor holds.
 
 - **Signature**: `get_default_identifier()`
 - **What it does**: Finds the identifier whose type is `DEFAULT_IDENTIFIER`. It reads `identifiers.all()`, so a queryset that prefetches `identifiers` costs no query per contributor.
-- **Returns**: A {py:class}`~fairdm.contrib.contributors.models.ContributorIdentifier` or `None`.
+- **Returns**: A {py:class}`~fairdm.contributors.models.ContributorIdentifier` or `None`.
 
 ### `default_identifier`
 
@@ -270,7 +270,7 @@ The credit itself is made and changed by the [Crediting service](crediting.md). 
 - **Default**: `roles` is `None`.
 - **What it does**: Credits the contributor through `Crediting.credit()`, adding the roles to a credit already there.
 - **Accepts**: `obj`, and role addresses.
-- **Returns**: A {py:class}`~fairdm.contrib.contributors.models.Contribution`.
+- **Returns**: A {py:class}`~fairdm.contributors.models.Contribution`.
 - **Raises**: What `Crediting.credit()` raises: a `ValidationError` for a superuser, the account that stands for visitors, or a role the record's type does not offer.
 
 ### `get_public_projects()`
@@ -369,7 +369,7 @@ A credit on a `SedimentSample` is stored under the `sedimentsample` content type
 
 The transforms behind these methods are in [JSON-LD](jsonld.md) and [DataCite](datacite.md).
 
-### {py:meth}`~fairdm.contrib.contributors.models.Contributor.to_datacite`
+### {py:meth}`~fairdm.contributors.models.Contributor.to_datacite`
 
 - **Signature**: `to_datacite()`
 - **What it does**: Writes the contributor as a DataCite 4.4 creator or contributor object.
@@ -381,7 +381,7 @@ The transforms behind these methods are in [JSON-LD](jsonld.md) and [DataCite](d
 - **What it does**: Writes the contributor as a Schema.org `Person` or `Organization` in JSON-LD.
 - **Returns**: A `dict`.
 
-### {py:meth}`~fairdm.contrib.contributors.models.Contributor.to_public_schema_org`
+### {py:meth}`~fairdm.contributors.models.Contributor.to_public_schema_org`
 
 - **Signature**: `to_public_schema_org()`
 - **What it does**: Writes the same without the email address, safe to publish on a page.

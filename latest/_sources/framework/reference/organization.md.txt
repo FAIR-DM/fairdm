@@ -1,6 +1,6 @@
 # Organization
 
-{py:class}`~fairdm.contrib.contributors.models.Organization` is a contributor that stands for a group of people, such as a university, an institute or a funder. It can be credited like a person and can hold members, a parent and a place on a map.
+{py:class}`~fairdm.contributors.models.Organization` is a contributor that stands for a group of people, such as a university, an institute or a funder. It can be credited like a person and can hold members, a parent and a place on a map.
 
 ```{literalinclude} ../example/reference/organization.py
 :language: python

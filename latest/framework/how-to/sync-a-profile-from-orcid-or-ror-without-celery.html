@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -435,8 +436,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </li>
 <li><p>Find the identifier and call the sync task as an ordinary function:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sync_contributor_identifier</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sync_contributor_identifier</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">identifier</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">type_id</span><span class="o">=</span><span class="n">ORCID</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"0000-0002-1825-0097"</span>
@@ -460,8 +461,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Sync an organization<a class="headerlink" aria-label="Link to this heading: Sync an organization" href="#sync-an-organization" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>Look up the ROR identifier the same way, and call the task on it:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sync_contributor_identifier</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sync_contributor_identifier</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROR</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">identifier</span> <span class="o">=</span> <span class="n">ContributorIdentifier</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">type_id</span><span class="o">=</span><span class="n">ROR</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"04aj4c181"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sync_contributor_identifier</span><span class="p">(</span><span class="n">identifier</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
@@ -482,7 +483,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Rewrite the whole profile<a class="headerlink" aria-label="Link to this heading: Rewrite the whole profile" href="#rewrite-the-whole-profile" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>Call the transform to overwrite the profile with the registry’s record instead. <code class="docutils literal notranslate"><span class="pre">force=True</span></code> fetches even when the profile was synced today:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.utils.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 <span class="gp">... </span>    <span class="n">ORCIDTransform</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">RORTransform</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>

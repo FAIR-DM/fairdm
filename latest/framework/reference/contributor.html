@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -477,12 +478,12 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="contributor">
 <h1>Contributor<a class="headerlink" aria-label="Link to this heading: Contributor" href="#contributor" title="Link to this heading">¶</a></h1>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor" title="fairdm.contrib.contributors.models.Contributor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contributor</span></code></a> is the polymorphic base of <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person" title="fairdm.contrib.contributors.models.Person"><code class="xref py py-class docutils literal notranslate"><span class="pre">Person</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Organization" title="fairdm.contrib.contributors.models.Organization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Organization</span></code></a>. Query it to get everyone who can be credited on a record, each row returned as its own class.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contributor" title="fairdm.contributors.models.Contributor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contributor</span></code></a> is the polymorphic base of <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><code class="xref py py-class docutils literal notranslate"><span class="pre">Person</span></code></a> and <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Organization" title="fairdm.contributors.models.Organization"><code class="xref py py-class docutils literal notranslate"><span class="pre">Organization</span></code></a>. Query it to get everyone who can be credited on a record, each row returned as its own class.</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id2" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">everyone</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Query the base class and get each row as its own class."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Contributor</span>
 
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">Contributor</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">),</span>  <span class="c1"># &lt;Person: Ada Lovelace&gt;</span>
@@ -493,7 +494,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>The model has a table of its own and holds what a credit needs: a name, links, a profile text and the state of the last fetch from ORCID or ROR. Who is credited on what is <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a>, and the guide to <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">contributors and credit</span></a> teaches how the pieces fit together.</p>
+<p>The model has a table of its own and holds what a credit needs: a name, links, a profile text and the state of the last fetch from ORCID or ROR. Who is credited on what is <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contribution" title="fairdm.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a>, and the guide to <a class="reference internal" href="../guides/contributors-and-credit.html"><span class="std std-doc">contributors and credit</span></a> teaches how the pieces fit together.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
 <p>Every contributor also carries <code class="docutils literal notranslate"><span class="pre">polymorphic_ctype</span></code>, the content type that tells a query which class to return. The table gives each field as the code declares it, with the help text verbatim.</p>
@@ -594,7 +595,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> orders rows by <code class="docutils literal notranslate"><span class="pre">name</span></code>, names the model “contributor” and sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span></code> to <code class="docutils literal notranslate"><span class="pre">contributors</span></code>. The <code class="docutils literal notranslate"><span class="pre">choices</span></code> of <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> are the members of <code class="docutils literal notranslate"><span class="pre">SyncStatus</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.choices</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Meta</span></code> orders rows by <code class="docutils literal notranslate"><span class="pre">name</span></code>, names the model “contributor” and sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span></code> to <code class="docutils literal notranslate"><span class="pre">contributors</span></code>. The <code class="docutils literal notranslate"><span class="pre">choices</span></code> of <code class="docutils literal notranslate"><span class="pre">sync_status</span></code> are the members of <code class="docutils literal notranslate"><span class="pre">SyncStatus</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.choices</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">links</span></code> and <code class="docutils literal notranslate"><span class="pre">lang</span></code> are stored as given. <code class="docutils literal notranslate"><span class="pre">Person.clean()</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization.clean()</span></code> check every link, and <code class="docutils literal notranslate"><span class="pre">lang</span></code> is checked by its validator when the model is validated.</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id3" title="Link to this code">¶</a></div>
@@ -645,7 +646,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">class_attributes</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read the attributes the concrete classes declare."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organization</span><span class="p">,</span> <span class="n">Person</span>
 
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">Person</span><span class="o">.</span><span class="n">is_organization</span><span class="p">,</span>  <span class="c1"># False</span>
@@ -685,7 +686,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="get-api-url">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.get_api_url" title="fairdm.contrib.contributors.models.Contributor.get_api_url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_api_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_api_url()" href="#get-api-url" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contributor.get_api_url" title="fairdm.contributors.models.Contributor.get_api_url"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_api_url()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_api_url()" href="#get-api-url" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_api_url()</span></code></p></li>
 <li><p><strong>What it does</strong>: Gives the address in the REST API, the URL name <code class="docutils literal notranslate"><span class="pre">api:&lt;model&gt;-detail</span></code> of the concrete class.</p></li>
@@ -709,7 +710,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="is-editable-by">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.is_editable_by" title="fairdm.contrib.contributors.models.Contributor.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contributor.is_editable_by" title="fairdm.contributors.models.Contributor.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></li>
 <li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may open and save the profile editing page. <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> answers <code class="docutils literal notranslate"><span class="pre">False</span></code>, and <code class="docutils literal notranslate"><span class="pre">Person</span></code> and <code class="docutils literal notranslate"><span class="pre">Organization</span></code> override it. The rules are in <a class="reference internal" href="person.html#who-may-edit-a-profile"><span class="std std-ref">Person</span></a> and <a class="reference internal" href="organization.html#management-of-an-organization"><span class="std std-ref">Organization</span></a>.</p></li>
@@ -796,7 +797,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_default_identifier()</span></code></p></li>
 <li><p><strong>What it does</strong>: Finds the identifier whose type is <code class="docutils literal notranslate"><span class="pre">DEFAULT_IDENTIFIER</span></code>. It reads <code class="docutils literal notranslate"><span class="pre">identifiers.all()</span></code>, so a queryset that prefetches <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> costs no query per contributor.</p></li>
-<li><p><strong>Returns</strong>: A <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.ContributorIdentifier" title="fairdm.contrib.contributors.models.ContributorIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.ContributorIdentifier" title="fairdm.contributors.models.ContributorIdentifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContributorIdentifier</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
 </section>
 <section id="id1">
@@ -817,7 +818,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/contributor.py</span><a class="headerlink" aria-label="Link to this code: reference/contributor.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">default_identifier</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Read a person's ORCID identifier without a query per person."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
 
     <span class="n">person</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s2">"identifiers"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">person</span><span class="o">.</span><span class="n">default_identifier</span>  <span class="c1"># her ORCID identifier, or None</span>
@@ -922,7 +923,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">roles</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Credits the contributor through <code class="docutils literal notranslate"><span class="pre">Crediting.credit()</span></code>, adding the roles to a credit already there.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">obj</span></code>, and role addresses.</p></li>
-<li><p><strong>Returns</strong>: A <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contribution" title="fairdm.contrib.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a>.</p></li>
+<li><p><strong>Returns</strong>: A <a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contribution" title="fairdm.contributors.models.Contribution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Contribution</span></code></a>.</p></li>
 <li><p><strong>Raises</strong>: What <code class="docutils literal notranslate"><span class="pre">Crediting.credit()</span></code> raises: a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> for a superuser, the account that stands for visitors, or a role the record’s type does not offer.</p></li>
 </ul>
 </section>
@@ -1060,7 +1061,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Metadata export<a class="headerlink" aria-label="Link to this heading: Metadata export" href="#metadata-export" title="Link to this heading">¶</a></h2>
 <p>The transforms behind these methods are in <a class="reference internal" href="jsonld.html"><span class="std std-doc">JSON-LD</span></a> and <a class="reference internal" href="datacite.html"><span class="std std-doc">DataCite</span></a>.</p>
 <section id="to-datacite">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.to_datacite" title="fairdm.contrib.contributors.models.Contributor.to_datacite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_datacite()</span></code></a><a class="headerlink" aria-label="Link to this heading: to_datacite()" href="#to-datacite" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contributor.to_datacite" title="fairdm.contributors.models.Contributor.to_datacite"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_datacite()</span></code></a><a class="headerlink" aria-label="Link to this heading: to_datacite()" href="#to-datacite" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">to_datacite()</span></code></p></li>
 <li><p><strong>What it does</strong>: Writes the contributor as a DataCite 4.4 creator or contributor object.</p></li>
@@ -1076,7 +1077,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="to-public-schema-org">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.to_public_schema_org" title="fairdm.contrib.contributors.models.Contributor.to_public_schema_org"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></a><a class="headerlink" aria-label="Link to this heading: to_public_schema_org()" href="#to-public-schema-org" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Contributor.to_public_schema_org" title="fairdm.contributors.models.Contributor.to_public_schema_org"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></a><a class="headerlink" aria-label="Link to this heading: to_public_schema_org()" href="#to-public-schema-org" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">to_public_schema_org()</span></code></p></li>
 <li><p><strong>What it does</strong>: Writes the same without the email address, safe to publish on a page.</p></li>

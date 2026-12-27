@@ -1,0 +1,64 @@
+# {py:mod}`fairdm.contributors.services.claiming`
+
+```{py:module} fairdm.contributors.services.claiming
+```
+
+```{autodoc2-docstring} fairdm.contributors.services.claiming
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`claim_via_orcid <fairdm.contributors.services.claiming.claim_via_orcid>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.claiming.claim_via_orcid
+    :summary:
+    ```
+* - {py:obj}`claim_via_email <fairdm.contributors.services.claiming.claim_via_email>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.claiming.claim_via_email
+    :summary:
+    ```
+* - {py:obj}`join_profile <fairdm.contributors.services.claiming.join_profile>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.claiming.join_profile
+    :summary:
+    ```
+* - {py:obj}`claim_via_token <fairdm.contributors.services.claiming.claim_via_token>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.claiming.claim_via_token
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} claim_via_orcid(person: fairdm.contributors.models.Person, sociallogin: allauth.socialaccount.models.SocialLogin) -> fairdm.contributors.models.Person
+:canonical: fairdm.contributors.services.claiming.claim_via_orcid
+
+```{autodoc2-docstring} fairdm.contributors.services.claiming.claim_via_orcid
+```
+````
+
+````{py:function} claim_via_email(person: fairdm.contributors.models.Person) -> fairdm.contributors.models.Person | None
+:canonical: fairdm.contributors.services.claiming.claim_via_email
+
+```{autodoc2-docstring} fairdm.contributors.services.claiming.claim_via_email
+```
+````
+
+````{py:function} join_profile(account: fairdm.contributors.models.Person, profile: fairdm.contributors.models.Person, method: str, initiated_by: fairdm.contributors.models.Person | None = None) -> fairdm.contributors.models.Person
+:canonical: fairdm.contributors.services.claiming.join_profile
+
+```{autodoc2-docstring} fairdm.contributors.services.claiming.join_profile
+```
+````
+
+````{py:function} claim_via_token(token_string: str, user: fairdm.contributors.models.Person) -> fairdm.contributors.models.Person
+:canonical: fairdm.contributors.services.claiming.claim_via_token
+
+```{autodoc2-docstring} fairdm.contributors.services.claiming.claim_via_token
+```
+````

@@ -694,7 +694,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: ``level`` is not one of the three.</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
 
     <span class="k">if</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">LEVEL_ACTIONS</span><span class="p">:</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">level</span><span class="si">!r}</span><span class="s2"> is not a level; use one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">LEVEL_ACTIONS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>

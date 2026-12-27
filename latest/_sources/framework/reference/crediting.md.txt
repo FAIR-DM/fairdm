@@ -15,13 +15,13 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 
 ## The Crediting class
 
-`Crediting(record)` takes a record of any registered type. A sample or measurement held as its base class is credited as its real type, so `Crediting(Sample.objects.get(pk=pk))` and `Crediting(sedimentsample)` change the same rows. Every method that changes a credit runs inside {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.locked`.
+`Crediting(record)` takes a record of any registered type. A sample or measurement held as its base class is credited as its real type, so `Crediting(Sample.objects.get(pk=pk))` and `Crediting(sedimentsample)` change the same rows. Every method that changes a credit runs inside {py:meth}`~fairdm.contributors.services.crediting.Crediting.locked`.
 
 | Attribute | Type | What it holds |
 |---|---|---|
 | `record` | model instance | The record, as its real type |
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.add`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.add`
 
 - **Signature**: `add(contributor, *, organization=None)`
 - **Default**: `organization` is `None`.
@@ -37,7 +37,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def credit(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credit`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.credit`
 
 - **Signature**: `credit(contributor, *, roles=(), organization=None)`
 - **Default**: `roles` is empty and `organization` is `None`.
@@ -53,7 +53,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def update(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.update`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.update`
 
 - **Signature**: `update(contribution, *, roles, level=None, organization=UNCHANGED)`
 - **Default**: `level` is `None`, which leaves it, and `organization` is `UNCHANGED`, which leaves it.
@@ -69,7 +69,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def remove(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.remove`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.remove`
 
 - **Signature**: `remove(contribution)`
 - **What it does**: Deletes the credit and the level it held.
@@ -84,7 +84,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def move(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.move`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.move`
 
 - **Signature**: `move(contribution, direction)`
 - **What it does**: Moves a credit one place earlier or later among the credits of its kind, so people move among people and organizations among organizations. The first moving earlier and the last moving later change nothing.
@@ -99,7 +99,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def make_creator(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.make_creator`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.make_creator`
 
 - **Signature**: `make_creator(user, *, roles=())`
 - **Default**: `roles` is empty.
@@ -114,7 +114,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def offered_roles(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.offered_roles`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.offered_roles`
 
 - **Signature**: `offered_roles()`
 - **What it does**: Reads the roles the record's `CONTRIBUTOR_ROLES` names.
@@ -127,7 +127,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def credited_from(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.credited_from`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.credited_from`
 
 - **Signature**: `credited_from()`
 - **What it does**: Groups the people credited from an organization on this record.
@@ -140,7 +140,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def list_organization(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.list_organization`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.list_organization`
 
 - **Signature**: `list_organization(organization)`
 - **What it does**: Lists the organization with `add` unless it already is listed.
@@ -153,7 +153,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def would_leave_no_manager(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.would_leave_no_manager`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.would_leave_no_manager`
 
 - **Signature**: `would_leave_no_manager(contribution, level=None)`
 - **What it does**: Asks whether removing the contribution, or giving it a `level` below manage, takes the record from one person who counts as able to manage it to none. A record that has no manager already may lose or raise anyone.
@@ -166,7 +166,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def last_manager_refusal(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.last_manager_refusal`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.last_manager_refusal`
 
 - **Signature**: `last_manager_refusal(contribution)`
 - **What it does**: Builds the refusal for the person who must stay.
@@ -179,7 +179,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 :end-before: def locked(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.locked`
+### {py:meth}`~fairdm.contributors.services.crediting.Crediting.locked`
 
 - **Signature**: `locked()`
 - **What it does**: Opens one transaction and holds the record's row for its length, so two changes to one record wait for each other. A private record is found too. Read the record's contributors only inside the block.
@@ -242,7 +242,7 @@ A record lists its people in one order and its organizations in another. `Contri
 
 ## The Contributors tab
 
-{py:class}`ContributionList <fairdm.contrib.contributors.plugins.tab.ContributionList>` is the plugin behind the **Contributors** tab. It is registered against `Project`, `Dataset`, `Sample` and `Measurement`, with the label "Contributors", the icon `users`, the path `contributors` and order `150`. Registered sample and measurement types inherit it.
+{py:class}`ContributionList <fairdm.contributors.plugins.tab.ContributionList>` is the plugin behind the **Contributors** tab. It is registered against `Project`, `Dataset`, `Sample` and `Measurement`, with the label "Contributors", the icon `users`, the path `contributors` and order `150`. Registered sample and measurement types inherit it.
 
 The tab is one page, `contributors/tab/page.html`, whose body is the cotton component `c-contributor.tab.region`. Every change answers with that region drawn again. The views share `ContributorsBase`, which opens only when the record's overview would. A view that changes anything answers 403 to a signed-in person who cannot manage the record, and sends a visitor to sign in.
 
@@ -273,7 +273,7 @@ Everyone added to a record whose type offers the role holds Project Member, tick
 
 A project that builds a step of its own on the tab can call the helpers the views use.
 
-### {py:func}`~fairdm.contrib.contributors.plugins.shared.level_choices`
+### {py:func}`~fairdm.contributors.plugins.shared.level_choices`
 
 - **Signature**: `level_choices(record, floor=None)`
 - **Default**: `floor` is `None`.
@@ -287,7 +287,7 @@ A project that builds a step of its own on the tab can call the helpers the view
 :end-before: def role_by_slug(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.plugins.tab_base.role_by_slug`
+### {py:func}`~fairdm.contributors.plugins.tab_base.role_by_slug`
 
 - **Signature**: `role_by_slug(slug)`
 - **Returns**: The contributor role with that slug, or `None`.
@@ -299,7 +299,7 @@ A project that builds a step of its own on the tab can call the helpers the view
 :end-before: def first_name_of(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.plugins.tab_base.first_name_of`
+### {py:func}`~fairdm.contributors.plugins.tab_base.first_name_of`
 
 - **Signature**: `first_name_of(person, new_name=None)`
 - **Default**: `new_name` is `None`.
@@ -313,7 +313,7 @@ A project that builds a step of its own on the tab can call the helpers the view
 :end-before: def initials_of(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.plugins.tab_base.initials_of`
+### {py:func}`~fairdm.contributors.plugins.tab_base.initials_of`
 
 - **Signature**: `initials_of(record, organization=False)`
 - **Default**: `organization` is `False`.
@@ -327,7 +327,7 @@ A project that builds a step of its own on the tab can call the helpers the view
 :end-before: def affiliation_choices(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.plugins.tab_base.affiliation_choices`
+### {py:func}`~fairdm.contributors.plugins.tab_base.affiliation_choices`
 
 - **Signature**: `affiliation_choices(person)`
 - **What it does**: Splits the organizations into the ones on the person's profile and the rest.
@@ -340,7 +340,7 @@ A project that builds a step of its own on the tab can call the helpers the view
 :end-before: def split_name(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.plugins.tab_people.split_name`
+### {py:func}`~fairdm.contributors.plugins.tab_people.split_name`
 
 - **Signature**: `split_name(typed)`
 - **What it does**: Splits a name typed whole, the last word being the family name.
@@ -353,7 +353,7 @@ A project that builds a step of its own on the tab can call the helpers the view
 :end-before: def portal_organization(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.plugins.tab_people.portal_organization`
+### {py:func}`~fairdm.contributors.plugins.tab_people.portal_organization`
 
 - **Signature**: `portal_organization(entry)`
 - **What it does**: Finds the portal's organization for one picked from ROR, by ROR ID and then by name, and makes it when neither matches.

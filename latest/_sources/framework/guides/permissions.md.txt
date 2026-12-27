@@ -9,7 +9,7 @@ This guide builds on [Plugins](plugins.md) and keeps to the loans addon, where t
 A person is credited on a record at a level: `VIEW`, `EDIT` or `MANAGE`. Each includes the ones before it, and the numbers let "at least this level" be a comparison:
 
 ```pycon
->>> from fairdm.contrib.contributors.choices import ContributionLevel
+>>> from fairdm.contributors.choices import ContributionLevel
 >>> [(level.name, level.value, level.label) for level in ContributionLevel]
 [('VIEW', 1, 'Can view'), ('EDIT', 2, 'Can edit'), ('MANAGE', 3, 'Can manage')]
 ```
@@ -17,7 +17,7 @@ A person is credited on a record at a level: `VIEW`, `EDIT` or `MANAGE`. Each in
 The level is the only thing stored. [`Crediting`](contributors-and-credit.md) is the one place that changes it. Everything else is derived by `RecordLevelBackend`, the backend that answers every `has_perm(perm, record)` question about a core record of any registered type. It looks up the level the permission needs in `REQUIRED_LEVEL` and compares:
 
 ```pycon
->>> from fairdm.contrib.contributors.access import REQUIRED_LEVEL
+>>> from fairdm.contributors.access import REQUIRED_LEVEL
 >>> REQUIRED_LEVEL["view_sample"], REQUIRED_LEVEL["change_sample"], REQUIRED_LEVEL["delete_sample"]
 (<ContributionLevel.VIEW: 1>, <ContributionLevel.EDIT: 2>, <ContributionLevel.MANAGE: 3>)
 ```
@@ -44,7 +44,7 @@ A permission stored with django-guardian for a project, dataset, sample or measu
 A level on a record applies to the records below it. A level on a project applies to its datasets, and a level on a dataset applies to its samples and measurements. `RecordAccess` lists the records a record takes its levels from, nearest first, and reads the highest level the person holds on any of them:
 
 ```pycon
->>> from fairdm.contrib.contributors.access import RecordAccess
+>>> from fairdm.contributors.access import RecordAccess
 >>> RecordAccess(sample).above == [sample.dataset, sample.dataset.project]
 True
 >>> RecordAccess(sample).level_of(person)

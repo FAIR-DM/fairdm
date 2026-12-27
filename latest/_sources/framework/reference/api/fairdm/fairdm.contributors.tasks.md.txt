@@ -1,0 +1,97 @@
+# {py:mod}`fairdm.contributors.tasks`
+
+```{py:module} fairdm.contributors.tasks
+```
+
+```{autodoc2-docstring} fairdm.contributors.tasks
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`sync_contributor_identifier <fairdm.contributors.tasks.sync_contributor_identifier>`
+  - ```{autodoc2-docstring} fairdm.contributors.tasks.sync_contributor_identifier
+    :summary:
+    ```
+* - {py:obj}`apply_orcid_record <fairdm.contributors.tasks.apply_orcid_record>`
+  - ```{autodoc2-docstring} fairdm.contributors.tasks.apply_orcid_record
+    :summary:
+    ```
+* - {py:obj}`apply_ror_record <fairdm.contributors.tasks.apply_ror_record>`
+  - ```{autodoc2-docstring} fairdm.contributors.tasks.apply_ror_record
+    :summary:
+    ```
+* - {py:obj}`refresh_all_contributors <fairdm.contributors.tasks.refresh_all_contributors>`
+  - ```{autodoc2-docstring} fairdm.contributors.tasks.refresh_all_contributors
+    :summary:
+    ```
+* - {py:obj}`detect_duplicate_contributors <fairdm.contributors.tasks.detect_duplicate_contributors>`
+  - ```{autodoc2-docstring} fairdm.contributors.tasks.detect_duplicate_contributors
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`logger <fairdm.contributors.tasks.logger>`
+  - ```{autodoc2-docstring} fairdm.contributors.tasks.logger
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} logger
+:canonical: fairdm.contributors.tasks.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} fairdm.contributors.tasks.logger
+```
+
+````
+
+````{py:function} sync_contributor_identifier(self, identifier_pk: int) -> bool
+:canonical: fairdm.contributors.tasks.sync_contributor_identifier
+
+```{autodoc2-docstring} fairdm.contributors.tasks.sync_contributor_identifier
+```
+````
+
+````{py:function} apply_orcid_record(data, person)
+:canonical: fairdm.contributors.tasks.apply_orcid_record
+
+```{autodoc2-docstring} fairdm.contributors.tasks.apply_orcid_record
+```
+````
+
+````{py:function} apply_ror_record(data, organization)
+:canonical: fairdm.contributors.tasks.apply_ror_record
+
+```{autodoc2-docstring} fairdm.contributors.tasks.apply_ror_record
+```
+````
+
+````{py:function} refresh_all_contributors() -> int
+:canonical: fairdm.contributors.tasks.refresh_all_contributors
+
+```{autodoc2-docstring} fairdm.contributors.tasks.refresh_all_contributors
+```
+````
+
+````{py:function} detect_duplicate_contributors() -> dict
+:canonical: fairdm.contributors.tasks.detect_duplicate_contributors
+
+```{autodoc2-docstring} fairdm.contributors.tasks.detect_duplicate_contributors
+```
+````

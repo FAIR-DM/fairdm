@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -1187,7 +1188,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p>Contributor</p></td>
 <td><p>Members, on organizations only</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.organisation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contributors.plugins.organisation</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Project</p></td>
 <td><p>Datasets</p></td>
@@ -1197,17 +1198,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p>Contributor</p></td>
 <td><p>Projects</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.person</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contributors.plugins.person</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Contributor</p></td>
 <td><p>Datasets</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">200</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.person</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contributors.plugins.person</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Project, dataset, sample, measurement</p></td>
 <td><p>Contributors</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">150</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.tab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fairdm.contributors.plugins.tab</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Dataset, project, contributor</p></td>
 <td><p>Samples</p></td>
@@ -1315,7 +1316,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="members">
 <h3>Members<a class="headerlink" aria-label="Link to this heading: Members" href="#members" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">OrganizationMembers</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.plugins.organisation</span></code> is registered on <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> with the <code class="docutils literal notranslate"><span class="pre">url_path</span></code> <code class="docutils literal notranslate"><span class="pre">members</span></code> and the URL name <code class="docutils literal notranslate"><span class="pre">contributor:organization-members</span></code>. Its check is <code class="docutils literal notranslate"><span class="pre">is_instance_of(Organization)</span></code>, so it is offered on an organization’s page only, and a person’s <code class="docutils literal notranslate"><span class="pre">members/</span></code> address answers 404. It subclasses <code class="docutils literal notranslate"><span class="pre">PersonListView</span></code>, so it takes that page’s cards, search and filters. It lists the organization’s current, verified members, the owner first, then administrators, then members, each by name.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OrganizationMembers</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.plugins.organisation</span></code> is registered on <code class="docutils literal notranslate"><span class="pre">Contributor</span></code> with the <code class="docutils literal notranslate"><span class="pre">url_path</span></code> <code class="docutils literal notranslate"><span class="pre">members</span></code> and the URL name <code class="docutils literal notranslate"><span class="pre">contributor:organization-members</span></code>. Its check is <code class="docutils literal notranslate"><span class="pre">is_instance_of(Organization)</span></code>, so it is offered on an organization’s page only, and a person’s <code class="docutils literal notranslate"><span class="pre">members/</span></code> address answers 404. It subclasses <code class="docutils literal notranslate"><span class="pre">PersonListView</span></code>, so it takes that page’s cards, search and filters. It lists the organization’s current, verified members, the owner first, then administrators, then members, each by name.</p>
 </section>
 </section>
 </section>

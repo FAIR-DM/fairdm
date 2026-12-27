@@ -265,6 +265,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -981,10 +982,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <p>FairDM’s list filters use these: the dataset list’s project filter, the sample list’s dataset filter, the measurement list’s dataset and sample filters, and the project list’s owner, contributor and tag filters. A filter generated for a registered type’s relation to a project, dataset, sample or measurement is a <code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code>.</p>
-<p>The People and Organizations lists get two more pieces from <a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.filters.html#module-fairdm.contrib.contributors.filters" title="fairdm.contrib.contributors.filters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.contributors.filters</span></code></a>.</p>
+<p>The People and Organizations lists get two more pieces from <a class="reference internal" href="api/fairdm/fairdm.contributors.filters.html#module-fairdm.contributors.filters" title="fairdm.contributors.filters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.filters</span></code></a>.</p>
 </section>
 <section id="organizationbyuuidfield">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.filters.html#fairdm.contrib.contributors.filters.OrganizationByUuidField" title="fairdm.contrib.contributors.filters.OrganizationByUuidField"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationByUuidField</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationByUuidField" href="#organizationbyuuidfield" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.filters.html#fairdm.contributors.filters.OrganizationByUuidField" title="fairdm.contributors.filters.OrganizationByUuidField"><code class="xref py py-class docutils literal notranslate"><span class="pre">OrganizationByUuidField</span></code></a><a class="headerlink" aria-label="Link to this heading: OrganizationByUuidField" href="#organizationbyuuidfield" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">OrganizationByUuidField</span></code></p></li>
 <li><p><strong>What it does</strong>: An <code class="docutils literal notranslate"><span class="pre">OrganizationMultipleChoiceField</span></code> whose values are each organization’s <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, with <code class="docutils literal notranslate"><span class="pre">search_in_list</span> <span class="pre">=</span> <span class="pre">False</span></code>.</p></li>
@@ -992,7 +993,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="country-filter">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.contributors.filters.html#fairdm.contrib.contributors.filters.country_filter" title="fairdm.contrib.contributors.filters.country_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">country_filter()</span></code></a><a class="headerlink" aria-label="Link to this heading: country_filter()" href="#country-filter" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.filters.html#fairdm.contributors.filters.country_filter" title="fairdm.contributors.filters.country_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">country_filter()</span></code></a><a class="headerlink" aria-label="Link to this heading: country_filter()" href="#country-filter" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">country_filter(**kwargs)</span></code></p></li>
 <li><p><strong>What it does</strong>: Returns a <code class="docutils literal notranslate"><span class="pre">ChoiceFilter</span></code> over django-countries’ list, drawn with django-mvp-forms’ <code class="docutils literal notranslate"><span class="pre">CountrySelect</span></code>, a searchable list with each country’s flag.</p></li>

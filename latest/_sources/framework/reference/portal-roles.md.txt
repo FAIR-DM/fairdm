@@ -168,7 +168,7 @@ The administration interface opens to the holders of a rights-carrying role, and
 
 ## The team page
 
-{py:class}`~fairdm.contrib.contributors.views.team.TeamView` renders the Team page of the Community menu, at `community/team/` under the URL name `team`. It lists each shipped role with the active people who hold it, in declaration order, and leaves out a role nobody holds. It shows portal roles only, because a role on a contribution is credit on a record and is never shown. The page is public, and what it lists is not configurable.
+{py:class}`~fairdm.contributors.views.team.TeamView` renders the Team page of the Community menu, at `community/team/` under the URL name `team`. It lists each shipped role with the active people who hold it, in declaration order, and leaves out a role nobody holds. It shows portal roles only, because a role on a contribution is credit on a record and is never shown. The page is public, and what it lists is not configurable.
 
 | Attribute | Type | Default | What it sets |
 |---|---|---|---|
@@ -180,13 +180,13 @@ The administration interface opens to the holders of a rights-carrying role, and
 | `page_info` | dictionary | A fixed `text` | The information text. |
 | `page_info_actions` | list of dictionaries | One link, "About portal roles" | The actions beside the information text. |
 
-### {py:meth}`~fairdm.contrib.contributors.views.team.TeamView.get_roles`
+### {py:meth}`~fairdm.contributors.views.team.TeamView.get_roles`
 
 - **Signature**: `get_roles()`
 - **What it does**: Gives one entry per role that has active holders, in declaration order, in two queries however many roles or holders there are. The holders are ordered by name and prefetched with `for_cards()`.
 - **Returns**: A list of `{"role": PortalRole, "holders": [Person]}`.
 
-### {py:meth}`~fairdm.contrib.contributors.views.team.TeamView.get_context_data`
+### {py:meth}`~fairdm.contributors.views.team.TeamView.get_context_data`
 
 - **Signature**: `get_context_data(**kwargs)`
 - **What it does**: Adds `roles`, `list_item_template` and `grid_config`.
