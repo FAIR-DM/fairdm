@@ -4,10 +4,10 @@ from django.urls import reverse
 from django.views.generic import RedirectView
 from shortuuid import ShortUUID
 
-from fairdm.contrib import CORE_MAPPING
 from fairdm.contrib.contributors.models import Contributor
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
+from fairdm.core.portal_ids import CORE_MAPPING
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
 
