@@ -1,6 +1,7 @@
 """Models for projects and their related descriptions, dates and identifiers."""
 
 from controlled_vocabularies.fields import ConceptField
+from django.core.exceptions import ValidationError
 from django.db.models import Count, Q
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
@@ -262,6 +263,28 @@ class ProjectDescription(AbstractDescription):
     class Meta(AbstractDescription.Meta):
         verbose_name = _("project description")
         verbose_name_plural = _("project descriptions")
+
+    def clean(self):
+        """Refuse a second description of a type the project already carries, naming the type."""
+        super().clean()
+        if self.related_id and self.type_id:
+            existing = (
+                ProjectDescription.objects.filter(
+                    related=self.related, type=self.type_id
+                )
+                .exclude(pk=self.pk)
+                .exists()
+            )
+            if existing:
+                raise ValidationError(
+                    {
+                        "type": _(
+                            "A description of type '%(type)s' already exists "
+                            "for this project."
+                        )
+                        % {"type": self.type}
+                    }
+                )
 
 
 class ProjectDate(AbstractDate):

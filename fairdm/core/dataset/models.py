@@ -2,6 +2,7 @@
 
 from controlled_vocabularies.fields import ConceptField
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
@@ -465,7 +466,7 @@ def prevent_published_dataset_deletion(sender, instance, **kwargs):
 class DatasetDescription(AbstractDescription):
     """Typed prose about a dataset, at most one description per type.
 
-    A database constraint enforces it, and a form reports a second one as a validation error.
+    A database constraint enforces it, and ``clean()`` names the type in the error a form shows.
     """
 
     type = ConceptField(
@@ -481,6 +482,28 @@ class DatasetDescription(AbstractDescription):
         help_text=_("The dataset this description belongs to."),
         on_delete=models.CASCADE,
     )
+
+    def clean(self):
+        """Refuse a second description of a type the dataset already carries, naming the type."""
+        super().clean()
+        if self.related_id and self.type_id:
+            existing = (
+                DatasetDescription.objects.filter(
+                    related=self.related, type=self.type_id
+                )
+                .exclude(pk=self.pk)
+                .exists()
+            )
+            if existing:
+                raise ValidationError(
+                    {
+                        "type": _(
+                            "A description of type '%(type)s' already exists "
+                            "for this dataset."
+                        )
+                        % {"type": self.type}
+                    }
+                )
 
 
 class DatasetDate(AbstractDate):
