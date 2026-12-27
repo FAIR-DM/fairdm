@@ -6,7 +6,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('project', '0016_shared_record_bases'),
+        ('project', '0017_remove_searching_for_collaborators_status'),
     ]
 
     operations = [
