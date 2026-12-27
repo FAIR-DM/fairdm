@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/template-tags.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A template reaches FairDM’s markdown, units, registry, fields, permissions and contributor names through three tag libraries. The fairdm library holds the general tags, plugin_tags the plugin addre..." />
-<meta name="description" content="A template reaches FairDM’s markdown, units, registry, fields, permissions and contributor names through three tag libraries. The fairdm library holds the general tags, plugin_tags the plugin addre..." />
+<meta property="og:description" content="A template reaches FairDM’s markdown, units, registry, fields, permissions, contributor names, recent activity and import dialog through five tag libraries. The fairdm library holds the general tag..." />
+<meta name="description" content="A template reaches FairDM’s markdown, units, registry, fields, permissions, contributor names, recent activity and import dialog through five tag libraries. The fairdm library holds the general tag..." />
 
     <title>Template tags &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -442,14 +442,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#split-contributors"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_contributors()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#recent-activity-tag">The <code class="docutils literal notranslate"><span class="pre">recent_activity_tags</span></code> library</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#recent-activity"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#import-chooser-tag">The <code class="docutils literal notranslate"><span class="pre">import_tags</span></code> library</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#import-chooser"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_chooser()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="template-tags">
 <h1>Template tags<a class="headerlink" aria-label="Link to this heading: Template tags" href="#template-tags" title="Link to this heading">¶</a></h1>
-<p>A template reaches FairDM’s markdown, units, registry, fields, permissions and contributor names through three tag libraries.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> library holds the general tags, <code class="docutils literal notranslate"><span class="pre">plugin_tags</span></code> the plugin addresses and the viewer’s level on a record, and <code class="docutils literal notranslate"><span class="pre">contributor_tags</span></code> the contributions, roles and names. A template loads a library before it uses its tags:</p>
+<p>A template reaches FairDM’s markdown, units, registry, fields, permissions, contributor names, recent activity and import dialog through five tag libraries.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fairdm</span></code> library holds the general tags, <code class="docutils literal notranslate"><span class="pre">plugin_tags</span></code> the plugin addresses and the viewer’s level on a record, and <code class="docutils literal notranslate"><span class="pre">contributor_tags</span></code> the contributions, roles and names. <code class="docutils literal notranslate"><span class="pre">recent_activity_tags</span></code> comes with <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity</span></code> and <code class="docutils literal notranslate"><span class="pre">import_tags</span></code> with <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.import_export</span></code>. A template loads a library before it uses its tags:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/templates/reference/tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/tags.html" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: load #}</span>
@@ -889,6 +897,51 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 </section>
+<section id="recent-activity-tag">
+<span id="the-recent-activity-tags-library"></span><span id="the-recent_activity_tags-library"></span><h2>The <code class="docutils literal notranslate"><span class="pre">recent_activity_tags</span></code> library<a class="headerlink" aria-label="Link to this heading: The recent_activity_tags library" href="#recent-activity-tag" title="Link to this heading">¶</a></h2>
+<p>Entries are in the order of <a class="reference internal" href="api/fairdm/fairdm.contrib.activity.templatetags.recent_activity_tags.html#module-fairdm.contrib.activity.templatetags.recent_activity_tags" title="fairdm.contrib.activity.templatetags.recent_activity_tags"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.activity.templatetags.recent_activity_tags</span></code></a>. The project and dataset overview pages call it in their <code class="docutils literal notranslate"><span class="pre">overview.activity</span></code> block.</p>
+<section id="recent-activity">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.templatetags.recent_activity_tags.html#fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity" title="fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a><a class="headerlink" aria-label="Link to this heading: recent_activity()" href="#recent-activity" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">recent_activity</span> <span class="pre">record</span> <span class="pre">%}</span></code>, a simple tag.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">record</span></code>, a project or dataset. It reads <code class="docutils literal notranslate"><span class="pre">request</span></code> from the context.</p></li>
+<li><p><strong>Returns</strong>: The context of the record’s Recent activity panel, as the <code class="docutils literal notranslate"><span class="pre">recent_activity</span></code> function on <a class="reference internal" href="recent-activity.html"><span class="std std-doc">Recent activity</span></a> builds it: <code class="docutils literal notranslate"><span class="pre">days</span></code>, the newest lines the viewer may see grouped by day, and <code class="docutils literal notranslate"><span class="pre">more_url</span></code>, the full list’s address when there are more lines and an empty string otherwise.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the context holds no <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id29">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/record_page_tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/record_page_tags.html" href="#id29" title="Link to this code">¶</a></div>
+<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: recent-activity #}</span>
+<span class="cp">{%</span> <span class="k">load</span> <span class="nv">recent_activity_tags</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">recent_activity</span> <span class="nv">dataset</span> <span class="k">as</span> <span class="nv">activity</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">for</span> <span class="nv">day</span> <span class="k">in</span> <span class="nv">activity.days</span> <span class="cp">%}{{</span> <span class="nv">day.day</span> <span class="cp">}}</span><span class="x">: </span><span class="cp">{{</span> <span class="nv">day.lines</span><span class="o">|</span><span class="nf">length</span> <span class="cp">}}{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">activity.more_url</span> <span class="cp">%}</span><span class="x">&lt;a href="</span><span class="cp">{{</span> <span class="nv">activity.more_url</span> <span class="cp">}}</span><span class="x">"&gt;See all&lt;/a&gt;</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="import-chooser-tag">
+<span id="the-import-tags-library"></span><span id="the-import_tags-library"></span><h2>The <code class="docutils literal notranslate"><span class="pre">import_tags</span></code> library<a class="headerlink" aria-label="Link to this heading: The import_tags library" href="#import-chooser-tag" title="Link to this heading">¶</a></h2>
+<p>Entries are in the order of <a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.templatetags.import_tags.html#module-fairdm.contrib.import_export.templatetags.import_tags" title="fairdm.contrib.import_export.templatetags.import_tags"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.templatetags.import_tags</span></code></a>. The dataset overview page calls it in its <code class="docutils literal notranslate"><span class="pre">overview.data</span></code> block.</p>
+<section id="import-chooser">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.templatetags.import_tags.html#fairdm.contrib.import_export.templatetags.import_tags.import_chooser" title="fairdm.contrib.import_export.templatetags.import_tags.import_chooser"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_chooser()</span></code></a><a class="headerlink" aria-label="Link to this heading: import_chooser()" href="#import-chooser" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">import_chooser</span> <span class="pre">dataset</span> <span class="pre">%}</span></code>, a simple tag.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, a dataset or <code class="docutils literal notranslate"><span class="pre">None</span></code>. It reads <code class="docutils literal notranslate"><span class="pre">request</span></code> from the context.</p></li>
+<li><p><strong>Returns</strong>: The data of the dialog that lists every sample and measurement type, as <a class="reference internal" href="records-import.html#import-chooser"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">import_chooser</span></code></span></a> builds it, for a viewer who holds <code class="docutils literal notranslate"><span class="pre">import_data</span></code> on the dataset. <code class="docutils literal notranslate"><span class="pre">None</span></code> for anyone else and when <code class="docutils literal notranslate"><span class="pre">dataset</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the context holds no <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id30">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/record_page_tags.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/record_page_tags.html" href="#id30" title="Link to this code">¶</a></div>
+<div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: import-chooser #}</span>
+<span class="cp">{%</span> <span class="k">load</span> <span class="nv">import_tags</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">import_chooser</span> <span class="nv">dataset</span> <span class="k">as</span> <span class="nv">import_chooser</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">import_chooser</span> <span class="cp">%}{{</span> <span class="nv">import_chooser.title</span> <span class="cp">}}{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
 </section>
 
         </article>
@@ -945,6 +998,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#as-contributors"><code class="xref py py-func docutils literal notranslate"><span class="pre">as_contributors()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#contributor-name"><code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#split-contributors"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_contributors()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#recent-activity-tag">The <code class="docutils literal notranslate"><span class="pre">recent_activity_tags</span></code> library</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#recent-activity"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#import-chooser-tag">The <code class="docutils literal notranslate"><span class="pre">import_tags</span></code> library</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#import-chooser"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_chooser()</span></code></a></li>
 </ul>
 </li>
 </ul>

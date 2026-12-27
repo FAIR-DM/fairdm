@@ -7,6 +7,15 @@
 :allowtitles:
 ```
 
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.contrib.import_export.templatetags
+```
+
 ## Submodules
 
 ```{toctree}

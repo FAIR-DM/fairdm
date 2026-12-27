@@ -686,7 +686,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3><a class="reference internal" href="api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.recent_activity" title="fairdm.contrib.activity.lines.recent_activity"><code class="xref py py-func docutils literal notranslate"><span class="pre">recent_activity()</span></code></a><a class="headerlink" aria-label="Link to this heading: recent_activity()" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">recent_activity(record,</span> <span class="pre">request)</span></code></p></li>
-<li><p><strong>What it does</strong>: Builds the panel’s context.</p></li>
+<li><p><strong>What it does</strong>: Builds the panel’s context. Templates reach it through the <a class="reference internal" href="template-tags.html#recent-activity-tag"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">recent_activity</span></code></span></a> tag of <code class="docutils literal notranslate"><span class="pre">recent_activity_tags</span></code>, which the project and dataset overview pages call.</p></li>
 <li><p><strong>Accepts</strong>: The project or dataset, and the request.</p></li>
 <li><p><strong>Returns</strong>: A dictionary with <code class="docutils literal notranslate"><span class="pre">days</span></code>, the newest lines grouped by day, and <code class="docutils literal notranslate"><span class="pre">more_url</span></code>, the full list’s address when there are more lines and an empty string otherwise.</p></li>
 </ul>

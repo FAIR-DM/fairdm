@@ -1,0 +1,53 @@
+# {py:mod}`fairdm.contrib.activity.templatetags.recent_activity_tags`
+
+```{py:module} fairdm.contrib.activity.templatetags.recent_activity_tags
+```
+
+```{autodoc2-docstring} fairdm.contrib.activity.templatetags.recent_activity_tags
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`recent_activity <fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity>`
+  - ```{autodoc2-docstring} fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`register <fairdm.contrib.activity.templatetags.recent_activity_tags.register>`
+  - ```{autodoc2-docstring} fairdm.contrib.activity.templatetags.recent_activity_tags.register
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} register
+:canonical: fairdm.contrib.activity.templatetags.recent_activity_tags.register
+:value: >
+   'Library(...)'
+
+```{autodoc2-docstring} fairdm.contrib.activity.templatetags.recent_activity_tags.register
+```
+
+````
+
+````{py:function} recent_activity(context, record)
+:canonical: fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity
+
+```{autodoc2-docstring} fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity
+```
+````

@@ -132,7 +132,7 @@ A dataclass that holds what one source found before the records it names are fet
 ### {py:func}`~fairdm.contrib.activity.lines.recent_activity`
 
 - **Signature**: `recent_activity(record, request)`
-- **What it does**: Builds the panel's context.
+- **What it does**: Builds the panel's context. Templates reach it through the [`recent_activity`](template-tags.md#recent-activity-tag) tag of `recent_activity_tags`, which the project and dataset overview pages call.
 - **Accepts**: The project or dataset, and the request.
 - **Returns**: A dictionary with `days`, the newest lines grouped by day, and `more_url`, the full list's address when there are more lines and an empty string otherwise.
 

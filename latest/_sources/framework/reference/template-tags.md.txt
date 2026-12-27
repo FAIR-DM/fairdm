@@ -1,8 +1,8 @@
 # Template tags
 
-A template reaches FairDM's markdown, units, registry, fields, permissions and contributor names through three tag libraries.
+A template reaches FairDM's markdown, units, registry, fields, permissions, contributor names, recent activity and import dialog through five tag libraries.
 
-The `fairdm` library holds the general tags, `plugin_tags` the plugin addresses and the viewer's level on a record, and `contributor_tags` the contributions, roles and names. A template loads a library before it uses its tags:
+The `fairdm` library holds the general tags, `plugin_tags` the plugin addresses and the viewer's level on a record, and `contributor_tags` the contributions, roles and names. `recent_activity_tags` comes with `fairdm.contrib.activity` and `import_tags` with `fairdm.contrib.import_export`. A template loads a library before it uses its tags:
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
@@ -387,4 +387,41 @@ Entries are in the order of {py:mod}`fairdm.contributors.templatetags.contributo
 :language: django
 :start-at: "{# example: split-contributors #}"
 :caption: reference/templates/reference/tags.html
+```
+
+(recent-activity-tag)=
+## The `recent_activity_tags` library
+
+Entries are in the order of {py:mod}`fairdm.contrib.activity.templatetags.recent_activity_tags`. The project and dataset overview pages call it in their `overview.activity` block.
+
+### {py:func}`~fairdm.contrib.activity.templatetags.recent_activity_tags.recent_activity`
+
+- **Signature**: `{% recent_activity record %}`, a simple tag.
+- **Accepts**: `record`, a project or dataset. It reads `request` from the context.
+- **Returns**: The context of the record's Recent activity panel, as the `recent_activity` function on [Recent activity](recent-activity.md) builds it: `days`, the newest lines the viewer may see grouped by day, and `more_url`, the full list's address when there are more lines and an empty string otherwise.
+- **Raises**: `KeyError` when the context holds no `request`.
+
+```{literalinclude} ../example/reference/templates/reference/record_page_tags.html
+:language: django
+:start-at: "{# example: recent-activity #}"
+:end-before: "{# example: import-chooser #}"
+:caption: reference/templates/reference/record_page_tags.html
+```
+
+(import-chooser-tag)=
+## The `import_tags` library
+
+Entries are in the order of {py:mod}`fairdm.contrib.import_export.templatetags.import_tags`. The dataset overview page calls it in its `overview.data` block.
+
+### {py:func}`~fairdm.contrib.import_export.templatetags.import_tags.import_chooser`
+
+- **Signature**: `{% import_chooser dataset %}`, a simple tag.
+- **Accepts**: `dataset`, a dataset or `None`. It reads `request` from the context.
+- **Returns**: The data of the dialog that lists every sample and measurement type, as [`import_chooser`](records-import.md#import_chooser) builds it, for a viewer who holds `import_data` on the dataset. `None` for anyone else and when `dataset` is `None`.
+- **Raises**: `KeyError` when the context holds no `request`.
+
+```{literalinclude} ../example/reference/templates/reference/record_page_tags.html
+:language: django
+:start-at: "{# example: import-chooser #}"
+:caption: reference/templates/reference/record_page_tags.html
 ```
