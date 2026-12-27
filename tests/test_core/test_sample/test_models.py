@@ -582,7 +582,6 @@ class TestSampleRelationRefusals:
                 source=sample_b, target=sample_a, type="child_of"
             )
 
-
     def test_a_three_sample_loop_is_refused_on_direct_save(self, dataset):
         sample_a = RockSampleFactory(dataset=dataset)
         sample_b = RockSampleFactory(dataset=dataset)

@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 import requests
 from bs4 import BeautifulSoup
-from django.core.management import call_command
 from django.contrib.sites.models import Site
+from django.core.management import call_command
 from django.core.signals import request_finished, request_started
 
 from fairdm.factories import DatasetFactory, ProjectFactory, UserFactory

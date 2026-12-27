@@ -27,7 +27,6 @@ from fairdm.factories import (
     MeasurementDescriptionFactory,
     PersonFactory,
 )
-from fairdm.utils.choices import Visibility
 
 
 @pytest.mark.django_db

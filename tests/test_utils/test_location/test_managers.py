@@ -16,11 +16,9 @@ from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,
-    DatasetFactory,
     OrganizationFactory,
     PersonFactory,
 )
-from fairdm.utils.choices import Visibility
 
 
 def at(longitude, latitude):
