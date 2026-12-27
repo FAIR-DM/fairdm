@@ -14,7 +14,7 @@ from licensing.fields import LicenseField
 from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
-from fairdm.contrib import portal_id_prefix
+from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
 from fairdm.db.models import QuerySet

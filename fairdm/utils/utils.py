@@ -10,7 +10,7 @@ from django.conf import settings
 from django.shortcuts import get_object_or_404
 from django.utils.text import slugify
 
-from fairdm.contrib import CORE_MAPPING
+from fairdm.core.portal_ids import CORE_MAPPING
 
 if TYPE_CHECKING:
     pass

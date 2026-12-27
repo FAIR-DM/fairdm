@@ -136,6 +136,7 @@ dev = [
     "frictionless>=5,<6",
     "jsonschema>=4,<5",
     "xmlschema>=4,<5",
+    "import-linter>=2.1,<3",
 ]
 docs = [
     "fairdm-docs",
@@ -156,6 +157,28 @@ packages = ["fairdm"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/fairdm", "/demo", "/README.md", "/LICENSE"]
+
+[tool.importlinter]
+root_package = "fairdm"
+
+# ADR 0059: the core never imports a contrib app. The exceptions predate the
+# rule and go app by app as each moves or is reached through a hook; one that
+# matches nothing fails the check, so the list only shrinks.
+[[tool.importlinter.contracts]]
+name = "fairdm.core never imports fairdm.contrib"
+type = "forbidden"
+source_modules = ["fairdm.core"]
+forbidden_modules = ["fairdm.contrib"]
+allow_indirect_imports = true
+ignored_imports = [
+    "fairdm.core.** -> fairdm.contrib.activity.**",
+    "fairdm.core.** -> fairdm.contrib.autocomplete.**",
+    "fairdm.core.** -> fairdm.contrib.contributors.**",
+    "fairdm.core.** -> fairdm.contrib.formats.**",
+    "fairdm.core.** -> fairdm.contrib.import_export.**",
+    "fairdm.core.** -> fairdm.contrib.plugins",
+    "fairdm.core.** -> fairdm.contrib.plugins.**",
+]
 
 [tool.ruff]
 extend = "ruff-base.toml"

@@ -65,4 +65,5 @@ do not restate earlier ones, only build past them.
 0056-an-installed-schema-package-is-found-through-an-entry-point-group
 0057-the-setting-up-panel-has-a-place-in-each-column
 0058-the-database-and-gpg-checks-run-once-at-web-start
+0059-the-core-never-imports-a-contrib-app
 ```

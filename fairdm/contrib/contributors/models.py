@@ -29,9 +29,9 @@ from mvp.models import PreferencesMixin
 from ordered_model.models import OrderedModel
 from shortuuid.django_fields import ShortUUIDField
 
-from fairdm.contrib import portal_id_prefix
 from fairdm.core.abstract import AbstractIdentifier
 from fairdm.core.overview import format_partial_date
+from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
 from fairdm.db import models
 from fairdm.db.fields import PartialDateField

@@ -73,10 +73,19 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      # The import contracts in `[tool.importlinter]` of pyproject.toml.
+      # They read the whole package, and an edit to the contracts changes no
+      # Python file, so the hook runs every time with no file list.
+      - id: import-linter
+        name: import-linter
+        entry: uv run lint-imports
+        language: system
+        pass_filenames: false
+        always_run: true
 
 # pre-commit.ci runs only the env-independent hooks; the local project-env hooks
 # run in each repo's own CI (the shared build workflow's Code Quality job).
 ci:
   autoupdate_schedule: monthly
-  skip: [ruff, ruff-format, mypy, deptry]
+  skip: [ruff, ruff-format, mypy, deptry, import-linter]
   submodules: false
