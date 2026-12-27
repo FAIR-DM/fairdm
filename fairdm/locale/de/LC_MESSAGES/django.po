@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FairDM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:29+0000\n"
+"POT-Creation-Date: 2026-12-27 10:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Machine-drafted, awaiting a native speaker's review\n"
 "Language-Team: German\n"
@@ -3343,7 +3343,6 @@ msgid "ROR has no organization by that name."
 msgstr "ROR kennt keine Organisation mit diesem Namen."
 
 #: contrib/contributors/templates/cotton/organization_card.html
-#: core/project/templates/project/project_detail.html
 msgid "View profile"
 msgstr "Profil ansehen"
 
@@ -7598,10 +7597,6 @@ msgstr "In Bearbeitung"
 msgid "Complete"
 msgstr "Abgeschlossen"
 
-#: core/choices.py
-msgid "Searching for collaborators"
-msgstr "Auf der Suche nach Mitwirkenden"
-
 #: core/dataset/admin.py
 msgid "Basic Information"
 msgstr "Grundlegende Informationen"
@@ -9084,15 +9079,6 @@ msgstr ""
 "Dieses Projekt ist privat. Nur Personen mit Zugriff darauf können diese "
 "Seite öffnen, und keiner seiner Datensätze ist für andere auffindbar, bis "
 "das Projekt öffentlich gemacht wird."
-
-#: core/project/templates/project/project_detail.html
-msgid "This project is looking for collaborators."
-msgstr "Dieses Projekt sucht Mitwirkende."
-
-#: core/project/templates/project/project_detail.html
-#, python-format
-msgid "Get in touch with %(name)s to take part."
-msgstr "Setzen Sie sich mit %(name)s in Verbindung, um mitzumachen."
 
 #: core/project/templates/project/project_detail.html
 msgid "Project at a glance"

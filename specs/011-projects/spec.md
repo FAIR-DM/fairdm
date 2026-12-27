@@ -13,7 +13,7 @@ Delivered before this spec was written; described from the code in https://githu
 **Acceptance scenarios**
 
 1. **Given** a project saved with a name and nothing else, **When** it is read, **Then** it is valid: its status is Concept, it is private, it has no owning organisation and no funding.
-2. **Given** the project statuses, **When** each is read, **Then** its label names the stage it stands for: Concept, Planning, In progress, Complete and Searching for collaborators.
+2. **Given** the project statuses, **When** each is read, **Then** its label names the stage it stands for: Concept, Planning, In progress and Complete.
 3. **Given** a project with no owning organisation, **When** it is validated, **Then** it is valid. **Given** one, **Then** it is an organisation in the portal.
 4. **Given** projects changed at different times, **When** they are read with no ordering applied, **Then** the most recently changed comes first.
 5. **Given** a project created outside the portal's pages, by an import, a fixture or the API, **When** no visibility is given, **Then** it is private. On the create page, public is chosen in advance (US-6).
@@ -107,12 +107,11 @@ Someone arrives at a project from a grant report or a paper. In one band across 
 5. **Given** a project whose datasets hold samples or measurements, **When** its page opens, **Then** it draws its records by type as bars in each type's colour, samples and measurements apart, and a chart of the running total of samples and measurements by the month each was added.
 6. **Given** any project, **When** its fact sheet is read, **Then** its details are its owning organisation, its status, the licences of its public datasets with how many carry each and how many carry none, when it was added and last updated, and its timeline.
 7. **Given** a project with a start and an end date, **When** it is opened before, during and after that period, **Then** its timeline says it has not started yet, which year of how many it is in, with a bar of how far through it is, or that it has finished.
-8. **Given** a project whose status is Searching for collaborators, **When** anyone opens it, **Then** a notice says the project is looking for collaborators and names whom to contact, its contact person or else its first leader, with a link to their page.
-9. **Given** a private project, **When** someone on its team opens it, **Then** a notice says it is private. What it says of the project's datasets is US-12.
-10. **Given** a project with no datasets, **When** someone on its team opens it, **Then** the datasets panel says what datasets are for and offers Add dataset, and no empty chart is drawn. **When** anyone else opens it, **Then** the panel says no datasets have been shared from it yet.
-11. **Given** someone on a project's team, **When** they use Add dataset, **Then** it leads to the create page for a dataset (FS-012), with the project named in its address.
-12. **Given** any project, **When** its page is rendered, **Then** its schema.org description is in the page head.
-13. **Given** any project, **When** its tabs are read, **Then** they are its overview, its datasets, its contributors (FS-008), its samples (FS-013) and its measurements (FS-014). **Given** the datasets tab, **Then** it lists the project's datasets the viewer may see.
+8. **Given** a private project, **When** someone on its team opens it, **Then** a notice says it is private. What it says of the project's datasets is US-12.
+9. **Given** a project with no datasets, **When** someone on its team opens it, **Then** the datasets panel says what datasets are for and offers Add dataset, and no empty chart is drawn. **When** anyone else opens it, **Then** the panel says no datasets have been shared from it yet.
+10. **Given** someone on a project's team, **When** they use Add dataset, **Then** it leads to the create page for a dataset (FS-012), with the project named in its address.
+11. **Given** any project, **When** its page is rendered, **Then** its schema.org description is in the page head.
+12. **Given** any project, **When** its tabs are read, **Then** they are its overview, its datasets, its contributors (FS-008), its samples (FS-013) and its measurements (FS-014). **Given** the datasets tab, **Then** it lists the project's datasets the viewer may see.
 
 ### US-9 — A user on a project's team sees what the project's record still lacks — **delivered**
 
@@ -180,8 +179,8 @@ A reader wants a project in numbers: what its datasets hold, field by field, and
 
 ### The project record
 
-- `Project` (`fairdm/core/project/models.py`) is a `BaseModel` (FS-007) with portal ID prefix `p`. Its own fields: `status`, an integer from `ProjectStatus` (`fairdm/core/choices.py`: Concept, Planning, In progress, Complete, Searching for collaborators; default Concept); `visibility`, from `Visibility` (private or public, default private; what it means is FS-008's); `owner`, an optional `Organization` (`PROTECT`, reverse `owned_projects`), so an organisation that owns a project cannot be deleted while it does; `funding`; and `created_by` (FS-007). `Meta.ordering` is `-modified`.
-- `STATUS_BADGE_VARIANTS` gives each status its badge colour; only Searching for collaborators has an attention colour. `open_to_everyone` and `is_active` read the visibility and the status.
+- `Project` (`fairdm/core/project/models.py`) is a `BaseModel` (FS-007) with portal ID prefix `p`. Its own fields: `status`, an integer from `ProjectStatus` (`fairdm/core/choices.py`: Concept, Planning, In progress, Complete; default Concept); `visibility`, from `Visibility` (private or public, default private; what it means is FS-008's); `owner`, an optional `Organization` (`PROTECT`, reverse `owned_projects`), so an organisation that owns a project cannot be deleted while it does; `funding`; and `created_by` (FS-007). `Meta.ordering` is `-modified`.
+- `STATUS_BADGE_VARIANTS` gives each status its badge colour. `open_to_everyone` and `is_active` read the visibility and the status.
 - `change_project_metadata` and `change_project_settings` are declared beside the standard permissions; the access rules answer them from a credit's level, and no page asks for them. Which rights a credit gives is FS-008's.
 - A project's descriptions, dates and identifiers are `ProjectDescription`, `ProjectDate` and `ProjectIdentifier`, described with every record's in FS-007: its description types include no methods, its date types are start and end, and its identifier types are DOI, grant number and proposal identifier.
 
@@ -226,7 +225,7 @@ A reader wants a project in numbers: what its datasets hold, field by field, and
 
 Full reasoning, rejected alternatives and history: [decisions.md](decisions.md). Research: [research.md](research.md).
 
-- **A project keeps the statuses portals use**: Concept, Planning, In progress, Complete and Searching for collaborators. On Hold and Cancelled were never asked for.
+- **A project keeps the statuses portals use**: Concept, Planning, In progress and Complete. On Hold and Cancelled were never asked for.
 - **An owning organisation is optional.** Creating a project is cheap, and many researchers have no single organisation to name.
 - **Funding is held in DataCite's shape and validated**, because handing it on is the only reason to hold it. It stays a JSON field until it becomes a model shared with datasets (#175), so no portal page edits it yet.
 - **The create page asks for three things and chooses Public; the model defaults to private.** A person choosing is encouraged to share; a record nobody chose for is not exposed (ADR 0009).
