@@ -264,6 +264,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../reference/api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -425,7 +426,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetChoiceField</span><span class="p">,</span> <span class="n">SampleChoiceField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetChoiceField</span><span class="p">,</span> <span class="n">SampleChoiceField</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
 
@@ -504,7 +505,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">guide_examples/borrowing.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/borrowing.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">projects_of</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Offer the projects of one person, their private ones to them alone."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectMultipleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectMultipleChoiceField</span>
 
     <span class="n">projects</span> <span class="o">=</span> <span class="n">ProjectMultipleChoiceField</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">person</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">projects</span>
@@ -530,7 +531,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">loans/anywhere_forms.py</span><a class="headerlink" aria-label="Link to this code: loans/anywhere_forms.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BorrowForm</span>
 
@@ -553,7 +554,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="kn">from</span><span class="w"> </span><span class="nn">loans.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">BorrowForm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">BorrowCoreForm</span><span class="p">(</span><span class="n">BorrowForm</span><span class="p">):</span>
@@ -575,8 +576,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">django_filters</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mvp.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchFilter</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetMultipleChoiceField</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordMultipleFilter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetMultipleChoiceField</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordMultipleFilter</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
 

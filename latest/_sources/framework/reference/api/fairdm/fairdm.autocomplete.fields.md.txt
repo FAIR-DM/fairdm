@@ -1,0 +1,559 @@
+# {py:mod}`fairdm.autocomplete.fields`
+
+```{py:module} fairdm.autocomplete.fields
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`RecordSelectMixin <fairdm.autocomplete.fields.RecordSelectMixin>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMixin
+    :summary:
+    ```
+* - {py:obj}`RecordSelectWidget <fairdm.autocomplete.fields.RecordSelectWidget>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectWidget
+    :summary:
+    ```
+* - {py:obj}`RecordSelectMultipleWidget <fairdm.autocomplete.fields.RecordSelectMultipleWidget>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMultipleWidget
+    :summary:
+    ```
+* - {py:obj}`RecordFieldMixin <fairdm.autocomplete.fields.RecordFieldMixin>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin
+    :summary:
+    ```
+* - {py:obj}`RecordChoiceFieldMixin <fairdm.autocomplete.fields.RecordChoiceFieldMixin>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RecordChoiceFieldMixin
+    :summary:
+    ```
+* - {py:obj}`RecordMultipleChoiceFieldMixin <fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin
+    :summary:
+    ```
+* - {py:obj}`PublicationChoiceField <fairdm.autocomplete.fields.PublicationChoiceField>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.PublicationChoiceField
+    :summary:
+    ```
+* - {py:obj}`TagsWidget <fairdm.autocomplete.fields.TagsWidget>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.TagsWidget
+    :summary:
+    ```
+* - {py:obj}`TagsField <fairdm.autocomplete.fields.TagsField>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField
+    :summary:
+    ```
+* - {py:obj}`RorChoiceField <fairdm.autocomplete.fields.RorChoiceField>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.RorChoiceField
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`record_fields <fairdm.autocomplete.fields.record_fields>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.fields.record_fields
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} RecordSelectMixin
+:canonical: fairdm.autocomplete.fields.RecordSelectMixin
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMixin
+```
+
+````{py:attribute} field
+:canonical: fairdm.autocomplete.fields.RecordSelectMixin.field
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMixin.field
+```
+
+````
+
+````{py:method} get_autocomplete_params()
+:canonical: fairdm.autocomplete.fields.RecordSelectMixin.get_autocomplete_params
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMixin.get_autocomplete_params
+```
+
+````
+
+````{py:method} get_context(name, value, attrs=None)
+:canonical: fairdm.autocomplete.fields.RecordSelectMixin.get_context
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMixin.get_context
+```
+
+````
+
+`````
+
+````{py:class} RecordSelectWidget(config: django_tomselect.app_settings.TomSelectConfig | dict[str, typing.Any] | None = None, **kwargs: typing.Any)
+:canonical: fairdm.autocomplete.fields.RecordSelectWidget
+
+Bases: {py:obj}`fairdm.autocomplete.fields.RecordSelectMixin`, {py:obj}`django_tomselect.widgets.TomSelectModelWidget`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectWidget
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectWidget.__init__
+```
+
+````
+
+````{py:class} RecordSelectMultipleWidget(config: django_tomselect.app_settings.TomSelectConfig | dict[str, typing.Any] | None = None, **kwargs: typing.Any)
+:canonical: fairdm.autocomplete.fields.RecordSelectMultipleWidget
+
+Bases: {py:obj}`fairdm.autocomplete.fields.RecordSelectMixin`, {py:obj}`django_tomselect.widgets.TomSelectModelMultipleWidget`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMultipleWidget
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordSelectMultipleWidget.__init__
+```
+
+````
+
+`````{py:class} RecordFieldMixin(*args, scope=None, owner=None, type=None, depends_on=None, prefer=None, **kwargs)
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.__init__
+```
+
+````{py:attribute} view_class
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.view_class
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.view_class
+```
+
+````
+
+````{py:attribute} given_request
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.given_request
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.given_request
+```
+
+````
+
+````{py:attribute} search_in_list
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.search_in_list
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.search_in_list
+```
+
+````
+
+````{py:attribute} kind
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.kind
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.kind
+```
+
+````
+
+````{py:attribute} scopes
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.scopes
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.scopes
+```
+
+````
+
+````{py:attribute} default_scope
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.default_scope
+:value: >
+   'view'
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.default_scope
+```
+
+````
+
+````{py:attribute} multiple
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.multiple
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.multiple
+```
+
+````
+
+````{py:attribute} label
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.label
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.label
+```
+
+````
+
+````{py:attribute} placeholder
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.placeholder
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.placeholder
+```
+
+````
+
+````{py:attribute} count_text
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.count_text
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.count_text
+```
+
+````
+
+````{py:method} build_config()
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.build_config
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.build_config
+```
+
+````
+
+````{py:method} type_filter()
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.type_filter
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.type_filter
+```
+
+````
+
+````{py:method} get_bound_field(form, field_name)
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.get_bound_field
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.get_bound_field
+```
+
+````
+
+````{py:property} request
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.request
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.request
+```
+
+````
+
+````{py:property} user
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.user
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.user
+```
+
+````
+
+````{py:method} view()
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.view
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.view
+```
+
+````
+
+````{py:method} narrowing()
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.narrowing
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.narrowing
+```
+
+````
+
+````{py:method} offered(narrowed=False)
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.offered
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.offered
+```
+
+````
+
+````{py:method} stored_pks()
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.stored_pks
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.stored_pks
+```
+
+````
+
+````{py:method} allowed()
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.allowed
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.allowed
+```
+
+````
+
+````{py:method} selected_options(value)
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.selected_options
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.selected_options
+```
+
+````
+
+`````
+
+`````{py:class} RecordChoiceFieldMixin(*args, scope=None, owner=None, type=None, depends_on=None, prefer=None, **kwargs)
+:canonical: fairdm.autocomplete.fields.RecordChoiceFieldMixin
+
+Bases: {py:obj}`fairdm.autocomplete.fields.RecordFieldMixin`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordChoiceFieldMixin
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordChoiceFieldMixin.__init__
+```
+
+````{py:method} clean(value)
+:canonical: fairdm.autocomplete.fields.RecordChoiceFieldMixin.clean
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordChoiceFieldMixin.clean
+```
+
+````
+
+`````
+
+`````{py:class} RecordMultipleChoiceFieldMixin(*args, scope=None, owner=None, type=None, depends_on=None, prefer=None, **kwargs)
+:canonical: fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin
+
+Bases: {py:obj}`fairdm.autocomplete.fields.RecordFieldMixin`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin.__init__
+```
+
+````{py:attribute} multiple
+:canonical: fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin.multiple
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin.multiple
+```
+
+````
+
+````{py:method} clean(value)
+:canonical: fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin.clean
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordMultipleChoiceFieldMixin.clean
+```
+
+````
+
+`````
+
+````{py:function} record_fields(view_class, kind, *, label, one_label, any_label, count_text, scopes=SCOPES)
+:canonical: fairdm.autocomplete.fields.record_fields
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.record_fields
+```
+````
+
+`````{py:class} PublicationChoiceField(**kwargs)
+:canonical: fairdm.autocomplete.fields.PublicationChoiceField
+
+Bases: {py:obj}`django_tomselect.forms.TomSelectModelChoiceField`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.PublicationChoiceField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.PublicationChoiceField.__init__
+```
+
+````{py:method} clean(value)
+:canonical: fairdm.autocomplete.fields.PublicationChoiceField.clean
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.PublicationChoiceField.clean
+```
+
+````
+
+`````
+
+`````{py:class} TagsWidget(config: django_tomselect.app_settings.TomSelectConfig | dict[str, typing.Any] | None = None, **kwargs: typing.Any)
+:canonical: fairdm.autocomplete.fields.TagsWidget
+
+Bases: {py:obj}`django_tomselect.widgets.TomSelectModelMultipleWidget`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsWidget
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsWidget.__init__
+```
+
+````{py:method} selected_tags(value)
+:canonical: fairdm.autocomplete.fields.TagsWidget.selected_tags
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsWidget.selected_tags
+```
+
+````
+
+````{py:method} get_context(name, value, attrs=None)
+:canonical: fairdm.autocomplete.fields.TagsWidget.get_context
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsWidget.get_context
+```
+
+````
+
+`````
+
+`````{py:class} TagsField(*, scope='view', allow_new=False, **kwargs)
+:canonical: fairdm.autocomplete.fields.TagsField
+
+Bases: {py:obj}`django.forms.Field`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.__init__
+```
+
+````{py:attribute} default_error_messages
+:canonical: fairdm.autocomplete.fields.TagsField.default_error_messages
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.default_error_messages
+```
+
+````
+
+````{py:attribute} given_request
+:canonical: fairdm.autocomplete.fields.TagsField.given_request
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.given_request
+```
+
+````
+
+````{py:property} user
+:canonical: fairdm.autocomplete.fields.TagsField.user
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.user
+```
+
+````
+
+````{py:method} to_python(value)
+:canonical: fairdm.autocomplete.fields.TagsField.to_python
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.to_python
+```
+
+````
+
+````{py:method} validate(value)
+:canonical: fairdm.autocomplete.fields.TagsField.validate
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.validate
+```
+
+````
+
+````{py:method} has_changed(initial, data)
+:canonical: fairdm.autocomplete.fields.TagsField.has_changed
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.TagsField.has_changed
+```
+
+````
+
+`````
+
+`````{py:class} RorChoiceField(**kwargs)
+:canonical: fairdm.autocomplete.fields.RorChoiceField
+
+Bases: {py:obj}`django_tomselect.forms.TomSelectChoiceField`
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RorChoiceField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RorChoiceField.__init__
+```
+
+````{py:attribute} default_error_messages
+:canonical: fairdm.autocomplete.fields.RorChoiceField.default_error_messages
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RorChoiceField.default_error_messages
+```
+
+````
+
+````{py:method} clean(value)
+:canonical: fairdm.autocomplete.fields.RorChoiceField.clean
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RorChoiceField.clean
+```
+
+````
+
+`````

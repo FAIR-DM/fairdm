@@ -1,0 +1,70 @@
+# {py:mod}`fairdm.autocomplete.apps`
+
+```{py:module} fairdm.autocomplete.apps
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.apps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`AutocompleteConfig <fairdm.autocomplete.apps.AutocompleteConfig>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.apps.AutocompleteConfig
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} AutocompleteConfig(app_name, app_module)
+:canonical: fairdm.autocomplete.apps.AutocompleteConfig
+
+Bases: {py:obj}`django.apps.AppConfig`
+
+```{autodoc2-docstring} fairdm.autocomplete.apps.AutocompleteConfig
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.apps.AutocompleteConfig.__init__
+```
+
+````{py:attribute} default_auto_field
+:canonical: fairdm.autocomplete.apps.AutocompleteConfig.default_auto_field
+:value: >
+   'django.db.models.BigAutoField'
+
+```{autodoc2-docstring} fairdm.autocomplete.apps.AutocompleteConfig.default_auto_field
+```
+
+````
+
+````{py:attribute} name
+:canonical: fairdm.autocomplete.apps.AutocompleteConfig.name
+:value: >
+   'fairdm.autocomplete'
+
+```{autodoc2-docstring} fairdm.autocomplete.apps.AutocompleteConfig.name
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.autocomplete.apps.AutocompleteConfig.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.apps.AutocompleteConfig.verbose_name
+```
+
+````
+
+`````

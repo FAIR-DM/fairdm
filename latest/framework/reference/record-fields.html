@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/record-fields.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A record field lets a person choose a record by searching, and offers only the records they may reach. The record fields are in fairdm.contrib.autocomplete.fields, with three more fields that choos..." />
-<meta name="description" content="A record field lets a person choose a record by searching, and offers only the records they may reach. The record fields are in fairdm.contrib.autocomplete.fields, with three more fields that choos..." />
+<meta property="og:description" content="A record field lets a person choose a record by searching, and offers only the records they may reach. The record fields are in fairdm.autocomplete.fields, with three more fields that choose a publ..." />
+<meta name="description" content="A record field lets a person choose a record by searching, and offers only the records they may reach. The record fields are in fairdm.autocomplete.fields, with three more fields that choose a publ..." />
 
     <title>Record fields &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -264,6 +264,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="api/fairdm/fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -462,10 +463,10 @@ commentsRunWhenDOMLoaded(addUtterances);
           <section id="record-fields">
 <h1>Record fields<a class="headerlink" aria-label="Link to this heading: Record fields" href="#record-fields" title="Link to this heading">¶</a></h1>
 <p>A record field lets a person choose a record by searching, and offers only the records they may reach.</p>
-<p>The record fields are in <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#module-fairdm.contrib.autocomplete.fields" title="fairdm.contrib.autocomplete.fields"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.fields</span></code></a>, with three more fields that choose a publication, tags or a ROR entry. Each sends its searches to an address FairDM provides, and the <a class="reference internal" href="../guides/record-fields.html"><span class="std std-doc">record fields guide</span></a> gives the reasons a field offers only what a person may reach.</p>
+<p>The record fields are in <a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#module-fairdm.autocomplete.fields" title="fairdm.autocomplete.fields"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete.fields</span></code></a>, with three more fields that choose a publication, tags or a ROR entry. Each sends its searches to an address FairDM provides, and the <a class="reference internal" href="../guides/record-fields.html"><span class="std std-doc">record fields guide</span></a> gives the reasons a field offers only what a person may reach.</p>
 <section id="the-fields">
 <h2>The fields<a class="headerlink" aria-label="Link to this heading: The fields" href="#the-fields" title="Link to this heading">¶</a></h2>
-<p>Each kind of record has a single field and a multiple field, both made by <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.record_fields" title="fairdm.contrib.autocomplete.fields.record_fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_fields()</span></code></a>.</p>
+<p>Each kind of record has a single field and a multiple field, both made by <a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#fairdm.autocomplete.fields.record_fields" title="fairdm.autocomplete.fields.record_fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_fields()</span></code></a>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Single field</p></th>
@@ -522,7 +523,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">DatasetChoiceField</span><span class="p">,</span>
         <span class="n">OrganizationMultipleChoiceField</span><span class="p">,</span>
         <span class="n">PersonChoiceField</span><span class="p">,</span>
@@ -546,7 +547,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="arguments">
 <h2>Arguments<a class="headerlink" aria-label="Link to this heading: Arguments" href="#arguments" title="Link to this heading">¶</a></h2>
-<p>A record field takes the arguments of Django’s <code class="docutils literal notranslate"><span class="pre">ModelChoiceField</span></code> or <code class="docutils literal notranslate"><span class="pre">ModelMultipleChoiceField</span></code>, except <code class="docutils literal notranslate"><span class="pre">queryset</span></code>, and the five below. They come from <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.RecordFieldMixin" title="fairdm.contrib.autocomplete.fields.RecordFieldMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordFieldMixin</span></code></a>.</p>
+<p>A record field takes the arguments of Django’s <code class="docutils literal notranslate"><span class="pre">ModelChoiceField</span></code> or <code class="docutils literal notranslate"><span class="pre">ModelMultipleChoiceField</span></code>, except <code class="docutils literal notranslate"><span class="pre">queryset</span></code>, and the five below. They come from <a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#fairdm.autocomplete.fields.RecordFieldMixin" title="fairdm.autocomplete.fields.RecordFieldMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordFieldMixin</span></code></a>.</p>
 <section id="scope">
 <h3><code class="docutils literal notranslate"><span class="pre">scope</span></code><a class="headerlink" aria-label="Link to this heading: scope" href="#scope" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -559,7 +560,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/record_fields.py</span><a class="headerlink" aria-label="Link to this code: reference/record_fields.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">scope_argument</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Narrow a field to the datasets a person may edit."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetChoiceField</span>
 
     <span class="k">return</span> <span class="n">DatasetChoiceField</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"edit"</span><span class="p">)</span>
 
@@ -580,7 +581,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/record_fields.py</span><a class="headerlink" aria-label="Link to this code: reference/record_fields.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">owner_argument</span><span class="p">(</span><span class="n">person</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Offer the projects one person is credited on."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectMultipleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectMultipleChoiceField</span>
 
     <span class="k">return</span> <span class="n">ProjectMultipleChoiceField</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">person</span><span class="p">)</span>
 
@@ -603,7 +604,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Offer sediment samples and nothing else."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
     <span class="k">return</span> <span class="n">SampleChoiceField</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">SedimentSample</span><span class="p">)</span>
 
@@ -624,7 +625,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/record_fields.py</span><a class="headerlink" aria-label="Link to this code: reference/record_fields.py" href="#id6" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">depends_on_argument</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Offer the samples of the dataset chosen in the form's dataset field."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
     <span class="k">return</span> <span class="n">SampleChoiceField</span><span class="p">(</span><span class="n">depends_on</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">)</span>
 
@@ -645,7 +646,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/record_fields.py</span><a class="headerlink" aria-label="Link to this code: reference/record_fields.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prefer_argument</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""List the samples of the chosen dataset first and offer all the others."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
     <span class="k">return</span> <span class="n">SampleChoiceField</span><span class="p">(</span><span class="n">prefer</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">)</span>
 
@@ -658,7 +659,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/record_fields.py</span><a class="headerlink" aria-label="Link to this code: reference/record_fields.py" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">refused_scope</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Create a field with a scope its kind does not offer."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
     <span class="k">return</span> <span class="n">SampleChoiceField</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"owner"</span><span class="p">)</span>
 
@@ -762,7 +763,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div class="code-block-caption"><span class="caption-text">reference/record_fields.py</span><a class="headerlink" aria-label="Link to this code: reference/record_fields.py" href="#id9" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">core_field_class</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Set the class attributes of a field of the portal's own."""</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleChoiceField</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">CoreChoiceField</span><span class="p">(</span><span class="n">SampleChoiceField</span><span class="p">):</span>
         <span class="n">placeholder</span> <span class="o">=</span> <span class="s2">"Choose a core"</span>
@@ -845,7 +846,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Other fields<a class="headerlink" aria-label="Link to this heading: Other fields" href="#other-fields" title="Link to this heading">¶</a></h2>
 <p>Three fields choose something other than a record. They share the module of the record fields.</p>
 <section id="publicationchoicefield">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.PublicationChoiceField" title="fairdm.contrib.autocomplete.fields.PublicationChoiceField"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicationChoiceField</span></code></a><a class="headerlink" aria-label="Link to this heading: PublicationChoiceField" href="#publicationchoicefield" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#fairdm.autocomplete.fields.PublicationChoiceField" title="fairdm.autocomplete.fields.PublicationChoiceField"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicationChoiceField</span></code></a><a class="headerlink" aria-label="Link to this heading: PublicationChoiceField" href="#publicationchoicefield" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">PublicationChoiceField(**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">label</span></code> is “Publication”, and the address is <code class="docutils literal notranslate"><span class="pre">autocomplete:publication</span></code>.</p></li>
@@ -858,7 +859,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Return a form that chooses the publication a core was described in."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublicationChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublicationChoiceField</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">CoreSourceForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">Form</span><span class="p">):</span>
         <span class="n">publication</span> <span class="o">=</span> <span class="n">PublicationChoiceField</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -871,11 +872,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="tagsfield">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.TagsField" title="fairdm.contrib.autocomplete.fields.TagsField"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagsField</span></code></a><a class="headerlink" aria-label="Link to this heading: TagsField" href="#tagsfield" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#fairdm.autocomplete.fields.TagsField" title="fairdm.autocomplete.fields.TagsField"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagsField</span></code></a><a class="headerlink" aria-label="Link to this heading: TagsField" href="#tagsfield" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">TagsField(*,</span> <span class="pre">scope=&quot;view&quot;,</span> <span class="pre">allow_new=False,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">label</span></code> is “Tags”.</p></li>
-<li><p><strong>What it does</strong>: Chooses tags, which are words and not records, drawn as chips with a button to remove each one by <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.TagsWidget" title="fairdm.contrib.autocomplete.fields.TagsWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagsWidget</span></code></a>. A tag is offered when it is in use on a project, dataset, sample or measurement that the record fields of the same scope would offer.</p></li>
+<li><p><strong>What it does</strong>: Chooses tags, which are words and not records, drawn as chips with a button to remove each one by <a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#fairdm.autocomplete.fields.TagsWidget" title="fairdm.autocomplete.fields.TagsWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagsWidget</span></code></a>. A tag is offered when it is in use on a project, dataset, sample or measurement that the record fields of the same scope would offer.</p></li>
 <li><p><strong>Accepts</strong>: The two arguments below, and the arguments of Django’s <code class="docutils literal notranslate"><span class="pre">Field</span></code>.</p></li>
 <li><p><strong>Returns</strong>: A list of strings with the spaces around each removed, empty entries dropped and repeats kept once, in the order given.</p></li>
 </ul>
@@ -887,7 +888,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Return a form that chooses tags and accepts new ones."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">TagsField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">TagsField</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">CoreTagsForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">Form</span><span class="p">):</span>
         <span class="n">tags</span> <span class="o">=</span> <span class="n">TagsField</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"public"</span><span class="p">,</span> <span class="n">allow_new</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -900,7 +901,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="rorchoicefield">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.fields.html#fairdm.contrib.autocomplete.fields.RorChoiceField" title="fairdm.contrib.autocomplete.fields.RorChoiceField"><code class="xref py py-class docutils literal notranslate"><span class="pre">RorChoiceField</span></code></a><a class="headerlink" aria-label="Link to this heading: RorChoiceField" href="#rorchoicefield" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.fields.html#fairdm.autocomplete.fields.RorChoiceField" title="fairdm.autocomplete.fields.RorChoiceField"><code class="xref py py-class docutils literal notranslate"><span class="pre">RorChoiceField</span></code></a><a class="headerlink" aria-label="Link to this heading: RorChoiceField" href="#rorchoicefield" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RorChoiceField(**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">label</span></code> is “ROR ID”.</p></li>
@@ -914,7 +915,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Return a form that looks a laboratory up in the ROR registry."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">RorChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">RorChoiceField</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">LabForm</span><span class="p">(</span><span class="n">forms</span><span class="o">.</span><span class="n">Form</span><span class="p">):</span>
         <span class="n">ror</span> <span class="o">=</span> <span class="n">RorChoiceField</span><span class="p">(</span><span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -929,9 +930,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="filters">
 <h2>Filters<a class="headerlink" aria-label="Link to this heading: Filters" href="#filters" title="Link to this heading">¶</a></h2>
-<p>Both filters are in <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.filters.html#module-fairdm.contrib.autocomplete.filters" title="fairdm.contrib.autocomplete.filters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.filters</span></code></a>. Choosing several records or tags keeps the rows that point at any of them, and a filter set must be built with the request or the filter offers and accepts nothing.</p>
+<p>Both filters are in <a class="reference internal" href="api/fairdm/fairdm.autocomplete.filters.html#module-fairdm.autocomplete.filters" title="fairdm.autocomplete.filters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete.filters</span></code></a>. Choosing several records or tags keeps the rows that point at any of them, and a filter set must be built with the request or the filter offers and accepts nothing.</p>
 <section id="recordmultiplefilter">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.filters.html#fairdm.contrib.autocomplete.filters.RecordMultipleFilter" title="fairdm.contrib.autocomplete.filters.RecordMultipleFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordMultipleFilter" href="#recordmultiplefilter" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.filters.html#fairdm.autocomplete.filters.RecordMultipleFilter" title="fairdm.autocomplete.filters.RecordMultipleFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordMultipleFilter" href="#recordmultiplefilter" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter(field_class,</span> <span class="pre">*,</span> <span class="pre">scope=&quot;public&quot;,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">scope</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;public&quot;</span></code>.</p></li>
@@ -940,7 +941,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="for-api">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.filters.html#fairdm.contrib.autocomplete.filters.RecordMultipleFilter.for_api" title="fairdm.contrib.autocomplete.filters.RecordMultipleFilter.for_api"><code class="xref py py-meth docutils literal notranslate"><span class="pre">for_api()</span></code></a><a class="headerlink" aria-label="Link to this heading: for_api()" href="#for-api" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.filters.html#fairdm.autocomplete.filters.RecordMultipleFilter.for_api" title="fairdm.autocomplete.filters.RecordMultipleFilter.for_api"><code class="xref py py-meth docutils literal notranslate"><span class="pre">for_api()</span></code></a><a class="headerlink" aria-label="Link to this heading: for_api()" href="#for-api" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">for_api()</span></code></p></li>
 <li><p><strong>What it does</strong>: Returns the plain <code class="docutils literal notranslate"><span class="pre">ModelMultipleChoiceFilter</span></code> the REST API uses in its place, over the records the filter offers at its scope.</p></li>
@@ -948,7 +949,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 <section id="tagfilter">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.filters.html#fairdm.contrib.autocomplete.filters.TagFilter" title="fairdm.contrib.autocomplete.filters.TagFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagFilter</span></code></a><a class="headerlink" aria-label="Link to this heading: TagFilter" href="#tagfilter" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.filters.html#fairdm.autocomplete.filters.TagFilter" title="fairdm.autocomplete.filters.TagFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagFilter</span></code></a><a class="headerlink" aria-label="Link to this heading: TagFilter" href="#tagfilter" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">TagFilter(*,</span> <span class="pre">scope=&quot;public&quot;,</span> <span class="pre">**kwargs)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">scope</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;public&quot;</span></code>.</p></li>
@@ -962,8 +963,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="kn">import</span><span class="w"> </span><span class="nn">django_filters</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetMultipleChoiceField</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordMultipleFilter</span><span class="p">,</span> <span class="n">TagFilter</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.fields</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetMultipleChoiceField</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordMultipleFilter</span><span class="p">,</span> <span class="n">TagFilter</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">CoreFilter</span><span class="p">(</span><span class="n">django_filters</span><span class="o">.</span><span class="n">FilterSet</span><span class="p">):</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">RecordMultipleFilter</span><span class="p">(</span><span class="n">DatasetMultipleChoiceField</span><span class="p">,</span> <span class="n">field_name</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">)</span>
@@ -1199,7 +1200,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="limits">
 <h2>Limits<a class="headerlink" aria-label="Link to this heading: Limits" href="#limits" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin" title="fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LimitedAutocompleteMixin</span></code></a> applies these to every view.</p>
+<p><a class="reference internal" href="api/fairdm/fairdm.autocomplete.views.html#fairdm.autocomplete.views.LimitedAutocompleteMixin" title="fairdm.autocomplete.views.LimitedAutocompleteMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">LimitedAutocompleteMixin</span></code></a> applies these to every view.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Limit</p></th>
@@ -1241,7 +1242,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 <section id="request-rates">
 <h3>Request rates<a class="headerlink" aria-label="Link to this heading: Request rates" href="#request-rates" title="Link to this heading">¶</a></h3>
-<p>Each address limits a caller with four throttles in <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.throttling.html#module-fairdm.contrib.autocomplete.throttling" title="fairdm.contrib.autocomplete.throttling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.throttling</span></code></a>, built on the classes in <a class="reference internal" href="api/fairdm/fairdm.throttling.html#module-fairdm.throttling" title="fairdm.throttling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a>. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is read from <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;DEFAULT_THROTTLE_RATES&quot;]</span></code>, and a scope left out uses the class’s <code class="docutils literal notranslate"><span class="pre">default_rate</span></code>.</p>
+<p>Each address limits a caller with four throttles in <a class="reference internal" href="api/fairdm/fairdm.autocomplete.throttling.html#module-fairdm.autocomplete.throttling" title="fairdm.autocomplete.throttling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete.throttling</span></code></a>, built on the classes in <a class="reference internal" href="api/fairdm/fairdm.throttling.html#module-fairdm.throttling" title="fairdm.throttling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a>. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is read from <code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;DEFAULT_THROTTLE_RATES&quot;]</span></code>, and a scope left out uses the class’s <code class="docutils literal notranslate"><span class="pre">default_rate</span></code>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Throttle class</p></th>
@@ -1273,7 +1274,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="classes-behind-the-fields">
 <h2>Classes behind the fields<a class="headerlink" aria-label="Link to this heading: Classes behind the fields" href="#classes-behind-the-fields" title="Link to this heading">¶</a></h2>
-<p>A field needs none of these to work. They matter to a portal that builds a field of its own on the same address and limits. The views are in <a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.views.html#module-fairdm.contrib.autocomplete.views" title="fairdm.contrib.autocomplete.views"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.views</span></code></a>.</p>
+<p>A field needs none of these to work. They matter to a portal that builds a field of its own on the same address and limits. The views are in <a class="reference internal" href="api/fairdm/fairdm.autocomplete.views.html#module-fairdm.autocomplete.views" title="fairdm.autocomplete.views"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete.views</span></code></a>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>View</p></th>
@@ -1327,7 +1328,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <section id="scoped-view">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.scoped_view" title="fairdm.contrib.autocomplete.views.scoped_view"><code class="xref py py-func docutils literal notranslate"><span class="pre">scoped_view()</span></code></a><a class="headerlink" aria-label="Link to this heading: scoped_view()" href="#scoped-view" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.autocomplete.views.html#fairdm.autocomplete.views.scoped_view" title="fairdm.autocomplete.views.scoped_view"><code class="xref py py-func docutils literal notranslate"><span class="pre">scoped_view()</span></code></a><a class="headerlink" aria-label="Link to this heading: scoped_view()" href="#scoped-view" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">scoped_view(view_class,</span> <span class="pre">scope)</span></code></p></li>
 <li><p><strong>What it does</strong>: Returns the subclass of a record view that serves one scope. <code class="docutils literal notranslate"><span class="pre">for_scope(scope)</span></code> on a view built on <code class="docutils literal notranslate"><span class="pre">ScopedAutocompleteMixin</span></code> does the same, and on every other view it returns the view itself, which serves every scope alike. Each scope is its own class because django-tomselect rebuilds a view without the arguments given to <code class="docutils literal notranslate"><span class="pre">as_view()</span></code> when it validates a value, as <a class="reference internal" href="../../adr/0038-each-autocomplete-scope-is-its-own-view.html"><span class="std std-doc">ADR 0038</span></a> records.</p></li>
@@ -1340,7 +1341,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Serve the samples a person may edit at an address of the portal's own."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">path</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib.autocomplete.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleAutocompleteView</span><span class="p">,</span> <span class="n">scoped_view</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.autocomplete.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">SampleAutocompleteView</span><span class="p">,</span> <span class="n">scoped_view</span>
 
     <span class="k">return</span> <span class="p">[</span>
         <span class="n">path</span><span class="p">(</span><span class="s2">"samples/edit/"</span><span class="p">,</span> <span class="n">scoped_view</span><span class="p">(</span><span class="n">SampleAutocompleteView</span><span class="p">,</span> <span class="s2">"edit"</span><span class="p">)</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
@@ -1348,10 +1349,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>These names in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.fields</span></code> stand behind the fields.</p>
+<p>These names in <code class="docutils literal notranslate"><span class="pre">fairdm.autocomplete.fields</span></code> stand behind the fields.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name in <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.fields</span></code></p></th>
+<tr class="row-odd"><th class="head"><p>Name in <code class="docutils literal notranslate"><span class="pre">fairdm.autocomplete.fields</span></code></p></th>
 <th class="head"><p>Is</p></th>
 </tr>
 </thead>

@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="fairdm.contrib.autocomplete.throttling" />
+<meta property="og:title" content="fairdm.autocomplete.filters" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.autocomplete.throttling.html" />
+<meta property="og:url" content="framework/reference/api/fairdm/fairdm.autocomplete.filters.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The limits on how often one caller may use the autocomplete addresses. They count callers the way the API’s limits do, and each has a scope of its own, so a person typing into a search box does not..." />
-<meta name="description" content="The limits on how often one caller may use the autocomplete addresses. They count callers the way the API’s limits do, and each has a scope of its own, so a person typing into a search box does not..." />
+<meta property="og:description" content="Filters that narrow a list by the records of one kind, chosen with a counted control. Module Contents: Classes:,, RecordMultipleFilter, Narrow a list to the records that point at any of several cho..." />
+<meta name="description" content="Filters that narrow a list by the records of one kind, chosen with a counted control. Module Contents: Classes:,, RecordMultipleFilter, Narrow a list to the records that point at any of several cho..." />
 
-    <title>fairdm.contrib.autocomplete.throttling &#8212; fairdm 0.11.0 documentation</title>
+    <title>fairdm.autocomplete.filters &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contrib.autocomplete.urls" href="fairdm.contrib.autocomplete.urls.html" />
-    <link rel="prev" title="fairdm.contrib.autocomplete" href="fairdm.contrib.autocomplete.html" /> 
+    <link rel="next" title="fairdm.views" href="fairdm.views.html" />
+    <link rel="prev" title="fairdm.autocomplete.views" href="fairdm.autocomplete.views.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -73,7 +73,7 @@ commentsRunWhenDOMLoaded(addUtterances);
   <script defer src="../../../../_static/scripts/navigation.js"></script>
   <script defer src="../../../../_static/scripts/theme-menu.js"></script>
   <script defer src="../../../../_static/scripts/page-toc.js"></script>
-  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.contrib.autocomplete.throttling">
+  </head><body class="bg-base-100 text-base-content antialiased" data-daisy-root="../../../../" data-daisy-suffix=".html" data-daisy-link-suffix=".html" data-daisy-builder="html" data-daisy-page="framework/reference/api/fairdm/fairdm.autocomplete.filters">
   <a href="#main-content" class="btn btn-primary btn-sm absolute -top-20 left-4 z-50 focus:top-2">Skip to content</a>
   <div class="daisy-layout" style='--daisy-areas-lg: "header header header" "primary main main" "primary footer footer"; --daisy-areas-xl: "header header header" "primary main secondary" "primary footer footer"; --daisy-primary-top: var(--daisy-header-height); --daisy-secondary-top: var(--daisy-header-height);' data-layout="hHh LpR lff" data-header-fixed data-primary-fixed data-secondary-fixed>
     <input id="daisy-drawer" type="checkbox" class="hidden" aria-hidden="true" tabindex="-1">
@@ -264,6 +264,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
@@ -271,7 +272,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backends.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
@@ -396,13 +397,12 @@ commentsRunWhenDOMLoaded(addUtterances);
     <li><a href="../../../index.html">Framework</a></li>
     <li><a href="../../python-api.html">Python API</a></li>
     <li><a href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a></li>
-    <li><a href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
-    <li><a href="fairdm.contrib.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete</span></code></a></li>
-    <li aria-current="page"><span class="truncate">fairdm.contrib.autocomplete.throttling</span></li>
+    <li><a href="fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
+    <li aria-current="page"><span class="truncate">fairdm.autocomplete.filters</span></li>
   </ul>
 </nav></div>
             <div class="flex shrink-0 items-center gap-1">
-              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.contrib.autocomplete.throttling.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
+              <a href="https://github.com/FAIR-DM/fairdm/edit/main/docs/framework/reference/api/fairdm/fairdm.autocomplete.filters.md" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left" data-tip="Edit this page" aria-label="Edit this page"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></a>
             </div>
           </div>
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
@@ -411,24 +411,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle.default_rate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter"><code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter.field"><code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter.field</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter.for_api"><code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter.for_api()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle.default_rate</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle.default_rate</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle.default_rate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.TagFilter"><code class="docutils literal notranslate"><span class="pre">TagFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.TagFilter.field_class"><code class="docutils literal notranslate"><span class="pre">TagFilter.field_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.TagFilter.field"><code class="docutils literal notranslate"><span class="pre">TagFilter.field</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -439,30 +429,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 </nav>
           </details>
         <article class="daisy-sphinx-content">
-          <section id="module-fairdm.contrib.autocomplete.throttling">
-<span id="fairdm-contrib-autocomplete-throttling"></span><h1><a class="reference internal" href="#module-fairdm.contrib.autocomplete.throttling" title="fairdm.contrib.autocomplete.throttling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.throttling</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib.autocomplete.throttling" href="#module-fairdm.contrib.autocomplete.throttling" title="Link to this heading">¶</a></h1>
-<p>The limits on how often one caller may use the autocomplete addresses.</p>
-<p>They count callers the way the API’s limits do, and each has a scope of its own, so a person
-typing into a search box does not use up an API allowance. Every rate is read from
-<code class="docutils literal notranslate"><span class="pre">REST_FRAMEWORK[&quot;DEFAULT_THROTTLE_RATES&quot;]</span></code> under the scope named on its class. A portal that
-replaced that dictionary without these scopes is limited at the class’s <code class="docutils literal notranslate"><span class="pre">default_rate</span></code>.</p>
+          <section id="module-fairdm.autocomplete.filters">
+<span id="fairdm-autocomplete-filters"></span><h1><a class="reference internal" href="#module-fairdm.autocomplete.filters" title="fairdm.autocomplete.filters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete.filters</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.autocomplete.filters" href="#module-fairdm.autocomplete.filters" title="Link to this heading">¶</a></h1>
+<p>Filters that narrow a list by the records of one kind, chosen with a counted control.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle" title="fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle</span></code></a></p></td>
-<td><p>Limit a visitor over a short window.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter" title="fairdm.autocomplete.filters.RecordMultipleFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code></a></p></td>
+<td><p>Narrow a list to the records that point at any of several chosen records.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle" title="fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle</span></code></a></p></td>
-<td><p>Limit a visitor over a day.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle" title="fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle</span></code></a></p></td>
-<td><p>Limit a signed-in caller over a short window.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle" title="fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle</span></code></a></p></td>
-<td><p>Limit a signed-in caller over a day.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.autocomplete.filters.TagFilter" title="fairdm.autocomplete.filters.TagFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TagFilter</span></code></a></p></td>
+<td><p>Narrow a list to the records that carry any of several chosen tags.</p></td>
 </tr>
 </tbody>
 </table>
@@ -471,81 +451,65 @@ replaced that dictionary without these scopes is limited at the class’s <code 
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AutocompleteAnonBurstThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/autocomplete/throttling.html#AutocompleteAnonBurstThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AutocompleteAnonBurstThrottle" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.DefaultRateMixin" title="fairdm.throttling.DefaultRateMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.DefaultRateMixin</span></code></a>, <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.AnonBurstThrottle" title="fairdm.throttling.AnonBurstThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.AnonBurstThrottle</span></code></a></p>
-<p>Limit a visitor over a short window.</p>
+<dt class="sig sig-object py" id="fairdm.autocomplete.filters.RecordMultipleFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordMultipleFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_class</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'public'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: RecordMultipleFilter" href="#fairdm.autocomplete.filters.RecordMultipleFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_filters.ModelMultipleChoiceFilter</span></code></p>
+<p>Narrow a list to the records that point at any of several chosen records.</p>
+<p>The control is the multiple record field of one kind, at <code class="docutils literal notranslate"><span class="pre">public</span></code> scope unless told
+otherwise, so a visitor and a signed-in researcher are offered the same records. The
+field validates what it is sent against its view, never against the page’s search.</p>
+<p>Args:
+field_class: The multiple record field to draw, such as <code class="docutils literal notranslate"><span class="pre">DatasetMultipleChoiceField</span></code>.
+scope: How much the person may be offered. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;public&quot;</span></code>.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">ModelMultipleChoiceFilter</span></code>. A <code class="docutils literal notranslate"><span class="pre">queryset</span></code> is not taken: the
+field’s view decides what is offered.</p>
+<p>Example:
+<code class="docutils literal notranslate"><span class="pre">python</span>&#160;&#160;&#160;&#160; <span class="pre">dataset</span> <span class="pre">=</span> <span class="pre">RecordMultipleFilter(DatasetMultipleChoiceField,</span> <span class="pre">field_name=&quot;dataset&quot;)</span>&#160;&#160;&#160;&#160; </code></p>
 <p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘autocomplete_anon_burst’</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.autocomplete.filters.RecordMultipleFilter.field">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">field</span></span><a class="headerlink" aria-label="Link to this definition: field" href="#fairdm.autocomplete.filters.RecordMultipleFilter.field" title="Link to this definition">¶</a></dt>
+<dd><p>Build the field, give it the request, and start it as soon as it is drawn.</p>
+<p>A list redraws its filters in place after each change, and a control that
+waits for the page to load would then start with none of the records chosen.</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.default_rate">
-<span class="sig-name descname"><span class="pre">default_rate</span></span><a class="headerlink" aria-label="Link to this definition: default_rate" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.default_rate" title="Link to this definition">¶</a></dt>
-<dd><p>‘60/minute’</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.autocomplete.filters.RecordMultipleFilter.for_api">
+<span class="sig-name descname"><span class="pre">for_api</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: for_api" href="#fairdm.autocomplete.filters.RecordMultipleFilter.for_api" title="Link to this definition">¶</a></dt>
+<dd><p>Return the plain filter the API uses in place of this one.</p>
+<p>The API matches records by short identifier and has no control to draw, so it takes
+a plain model filter over the records this filter offers at its scope.</p>
+<p>Returns:
+A <code class="docutils literal notranslate"><span class="pre">ModelMultipleChoiceFilter</span></code> over the same relation.</p>
 </dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AutocompleteAnonDailyThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/autocomplete/throttling.html#AutocompleteAnonDailyThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AutocompleteAnonDailyThrottle" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.DefaultRateMixin" title="fairdm.throttling.DefaultRateMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.DefaultRateMixin</span></code></a>, <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.AnonDailyThrottle" title="fairdm.throttling.AnonDailyThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.AnonDailyThrottle</span></code></a></p>
-<p>Limit a visitor over a day.</p>
+<dt class="sig sig-object py" id="fairdm.autocomplete.filters.TagFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TagFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'public'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: TagFilter" href="#fairdm.autocomplete.filters.TagFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_filters.Filter</span></code></p>
+<p>Narrow a list to the records that carry any of several chosen tags.</p>
+<p>The control is the tags field with no way to add a tag, at <code class="docutils literal notranslate"><span class="pre">public</span></code> scope unless told
+otherwise, so a visitor and a signed-in researcher are offered the same tags.</p>
+<p>Args:
+scope: How much the person may be offered. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;public&quot;</span></code>.
+**kwargs: Passed to <code class="docutils literal notranslate"><span class="pre">Filter</span></code>. <code class="docutils literal notranslate"><span class="pre">field_name</span></code> names the tag’s name, such as
+<code class="docutils literal notranslate"><span class="pre">&quot;tags__name&quot;</span></code>.</p>
+<p>Example:
+<code class="docutils literal notranslate"><span class="pre">python</span>&#160;&#160;&#160;&#160; <span class="pre">tags</span> <span class="pre">=</span> <span class="pre">TagFilter(field_name=&quot;tags__name&quot;)</span>&#160;&#160;&#160;&#160; </code></p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘autocomplete_anon_day’</p>
+<dt class="sig sig-object py" id="fairdm.autocomplete.filters.TagFilter.field_class">
+<span class="sig-name descname"><span class="pre">field_class</span></span><a class="headerlink" aria-label="Link to this definition: field_class" href="#fairdm.autocomplete.filters.TagFilter.field_class" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.default_rate">
-<span class="sig-name descname"><span class="pre">default_rate</span></span><a class="headerlink" aria-label="Link to this definition: default_rate" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.default_rate" title="Link to this definition">¶</a></dt>
-<dd><p>‘5000/day’</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AutocompleteUserBurstThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/autocomplete/throttling.html#AutocompleteUserBurstThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AutocompleteUserBurstThrottle" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.DefaultRateMixin" title="fairdm.throttling.DefaultRateMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.DefaultRateMixin</span></code></a>, <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.UserBurstThrottle" title="fairdm.throttling.UserBurstThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.UserBurstThrottle</span></code></a></p>
-<p>Limit a signed-in caller over a short window.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘autocomplete_user_burst’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.default_rate">
-<span class="sig-name descname"><span class="pre">default_rate</span></span><a class="headerlink" aria-label="Link to this definition: default_rate" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.default_rate" title="Link to this definition">¶</a></dt>
-<dd><p>‘240/minute’</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AutocompleteUserDailyThrottle</span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/autocomplete/throttling.html#AutocompleteUserDailyThrottle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AutocompleteUserDailyThrottle" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.DefaultRateMixin" title="fairdm.throttling.DefaultRateMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.DefaultRateMixin</span></code></a>, <a class="reference internal" href="fairdm.throttling.html#fairdm.throttling.UserDailyThrottle" title="fairdm.throttling.UserDailyThrottle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.throttling.UserDailyThrottle</span></code></a></p>
-<p>Limit a signed-in caller over a day.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.scope">
-<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" aria-label="Link to this definition: scope" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.scope" title="Link to this definition">¶</a></dt>
-<dd><p>‘autocomplete_user_day’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.default_rate">
-<span class="sig-name descname"><span class="pre">default_rate</span></span><a class="headerlink" aria-label="Link to this definition: default_rate" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.default_rate" title="Link to this definition">¶</a></dt>
-<dd><p>‘50000/day’</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.autocomplete.filters.TagFilter.field">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">field</span></span><a class="headerlink" aria-label="Link to this definition: field" href="#fairdm.autocomplete.filters.TagFilter.field" title="Link to this definition">¶</a></dt>
+<dd><p>Build the field and hand it the filter set’s request.</p>
 </dd></dl>
 
 </dd></dl>
@@ -557,12 +521,12 @@ replaced that dictionary without these scopes is limited at the class’s <code 
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contrib.autocomplete.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.autocomplete.views.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete.views</span></code></span></span>
               </a>
-              <a href="fairdm.contrib.autocomplete.urls.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib.autocomplete.urls</span></code></span></span>
+              <a href="fairdm.views.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -577,24 +541,14 @@ replaced that dictionary without these scopes is limited at the class’s <code 
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonBurstThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonBurstThrottle.default_rate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter"><code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter.field"><code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter.field</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.RecordMultipleFilter.for_api"><code class="docutils literal notranslate"><span class="pre">RecordMultipleFilter.for_api()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteAnonDailyThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteAnonDailyThrottle.default_rate</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserBurstThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserBurstThrottle.default_rate</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.scope"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle.scope</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.autocomplete.throttling.AutocompleteUserDailyThrottle.default_rate"><code class="docutils literal notranslate"><span class="pre">AutocompleteUserDailyThrottle.default_rate</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.TagFilter"><code class="docutils literal notranslate"><span class="pre">TagFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.TagFilter.field_class"><code class="docutils literal notranslate"><span class="pre">TagFilter.field_class</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.filters.TagFilter.field"><code class="docutils literal notranslate"><span class="pre">TagFilter.field</span></code></a></li>
 </ul>
 </li>
 </ul>

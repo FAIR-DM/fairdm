@@ -1,0 +1,1408 @@
+# {py:mod}`fairdm.autocomplete.views`
+
+```{py:module} fairdm.autocomplete.views
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`LimitedAutocompleteMixin <fairdm.autocomplete.views.LimitedAutocompleteMixin>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin
+    :summary:
+    ```
+* - {py:obj}`ScopedAutocompleteMixin <fairdm.autocomplete.views.ScopedAutocompleteMixin>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.ScopedAutocompleteMixin
+    :summary:
+    ```
+* - {py:obj}`RecordAutocompleteView <fairdm.autocomplete.views.RecordAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`DatasetAutocompleteView <fairdm.autocomplete.views.DatasetAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`ProjectAutocompleteView <fairdm.autocomplete.views.ProjectAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`DatasetRecordsAutocompleteView <fairdm.autocomplete.views.DatasetRecordsAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`SampleAutocompleteView <fairdm.autocomplete.views.SampleAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`MeasurementAutocompleteView <fairdm.autocomplete.views.MeasurementAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`ContributorAutocompleteView <fairdm.autocomplete.views.ContributorAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`PersonAutocompleteView <fairdm.autocomplete.views.PersonAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`OrganizationAutocompleteView <fairdm.autocomplete.views.OrganizationAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`PublicationAutocompleteView <fairdm.autocomplete.views.PublicationAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`TagAutocompleteView <fairdm.autocomplete.views.TagAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView
+    :summary:
+    ```
+* - {py:obj}`RorAutocompleteView <fairdm.autocomplete.views.RorAutocompleteView>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.RorAutocompleteView
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`scoped_view <fairdm.autocomplete.views.scoped_view>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.scoped_view
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`logger <fairdm.autocomplete.views.logger>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.logger
+    :summary:
+    ```
+* - {py:obj}`SCOPES <fairdm.autocomplete.views.SCOPES>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.SCOPES
+    :summary:
+    ```
+* - {py:obj}`PROFILE <fairdm.autocomplete.views.PROFILE>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.PROFILE
+    :summary:
+    ```
+* - {py:obj}`TAG_SCOPES <fairdm.autocomplete.views.TAG_SCOPES>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.TAG_SCOPES
+    :summary:
+    ```
+* - {py:obj}`DATASET_RECORD_FIELDS <fairdm.autocomplete.views.DATASET_RECORD_FIELDS>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.DATASET_RECORD_FIELDS
+    :summary:
+    ```
+* - {py:obj}`RECORD_VIEWS <fairdm.autocomplete.views.RECORD_VIEWS>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.views.RECORD_VIEWS
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} logger
+:canonical: fairdm.autocomplete.views.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.logger
+```
+
+````
+
+````{py:data} SCOPES
+:canonical: fairdm.autocomplete.views.SCOPES
+:value: >
+   ('public', 'view', 'edit')
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SCOPES
+```
+
+````
+
+````{py:data} PROFILE
+:canonical: fairdm.autocomplete.views.PROFILE
+:value: >
+   'profile'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PROFILE
+```
+
+````
+
+````{py:data} TAG_SCOPES
+:canonical: fairdm.autocomplete.views.TAG_SCOPES
+:value: >
+   ('public', 'view')
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TAG_SCOPES
+```
+
+````
+
+````{py:function} scoped_view(view_class, scope)
+:canonical: fairdm.autocomplete.views.scoped_view
+
+```{autodoc2-docstring} fairdm.autocomplete.views.scoped_view
+```
+````
+
+`````{py:class} LimitedAutocompleteMixin
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin
+```
+
+````{py:attribute} skip_authorization
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.skip_authorization
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.skip_authorization
+```
+
+````
+
+````{py:attribute} allow_anonymous
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.allow_anonymous
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.allow_anonymous
+```
+
+````
+
+````{py:attribute} page_size
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.page_size
+:value: >
+   20
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.page_size
+```
+
+````
+
+````{py:attribute} max_pages
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.max_pages
+:value: >
+   25
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.max_pages
+```
+
+````
+
+````{py:attribute} max_query_length
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.max_query_length
+:value: >
+   100
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.max_query_length
+```
+
+````
+
+````{py:attribute} allowed_filter_fields
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.allowed_filter_fields
+:type: list[str] | None
+:value: >
+   []
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.allowed_filter_fields
+```
+
+````
+
+````{py:attribute} allowed_ordering_fields
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.allowed_ordering_fields
+:type: list[str] | None
+:value: >
+   []
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.allowed_ordering_fields
+```
+
+````
+
+````{py:attribute} throttle_classes
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.throttle_classes
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.throttle_classes
+```
+
+````
+
+````{py:method} for_scope(scope)
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.for_scope
+:classmethod:
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.for_scope
+```
+
+````
+
+````{py:method} refusal(status)
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.refusal
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.refusal
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.dispatch
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.dispatch
+```
+
+````
+
+````{py:method} setup(request, *args, **kwargs)
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.setup
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.setup
+```
+
+````
+
+````{py:method} paginate_queryset(queryset)
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.paginate_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.paginate_queryset
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.autocomplete.views.LimitedAutocompleteMixin.get
+
+```{autodoc2-docstring} fairdm.autocomplete.views.LimitedAutocompleteMixin.get
+```
+
+````
+
+`````
+
+`````{py:class} ScopedAutocompleteMixin
+:canonical: fairdm.autocomplete.views.ScopedAutocompleteMixin
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ScopedAutocompleteMixin
+```
+
+````{py:method} for_scope(scope)
+:canonical: fairdm.autocomplete.views.ScopedAutocompleteMixin.for_scope
+:classmethod:
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ScopedAutocompleteMixin.for_scope
+```
+
+````
+
+`````
+
+`````{py:class} RecordAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.ScopedAutocompleteMixin`, {py:obj}`fairdm.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.__init__
+```
+
+````{py:attribute} scope
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.scope
+:value: >
+   'view'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.scope
+```
+
+````
+
+````{py:attribute} exact_lookups
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.exact_lookups
+:type: list[str]
+:value: >
+   []
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.exact_lookups
+```
+
+````
+
+````{py:attribute} noun_plural
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.noun_plural
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.noun_plural
+```
+
+````
+
+````{py:attribute} prefer_param
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.prefer_param
+:value: >
+   'prefer'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.prefer_param
+```
+
+````
+
+````{py:attribute} preferred_heading
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.preferred_heading
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.preferred_heading
+```
+
+````
+
+````{py:method} base_queryset()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.base_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.base_queryset
+```
+
+````
+
+````{py:method} public_q()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.public_q
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.public_q
+```
+
+````
+
+````{py:method} offered(user, *, owner=None, type=None, depends_on=None)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.offered
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.offered
+```
+
+````
+
+````{py:method} credited_to(user, owner)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.credited_to
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.credited_to
+```
+
+````
+
+````{py:method} requested_owner()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.requested_owner
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.requested_owner
+```
+
+````
+
+````{py:method} preference()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.preference
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.preference
+```
+
+````
+
+````{py:method} get_queryset()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.get_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.get_queryset
+```
+
+````
+
+````{py:method} exact_q(query)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.exact_q
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.exact_q
+```
+
+````
+
+````{py:method} matching(query)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.matching
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.matching
+```
+
+````
+
+````{py:method} search(queryset, query)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.search
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.search
+```
+
+````
+
+````{py:method} get_value_fields()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.get_value_fields
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.get_value_fields
+```
+
+````
+
+````{py:method} group_names()
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.group_names
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.group_names
+```
+
+````
+
+````{py:method} hook_prepare_results(results)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.hook_prepare_results
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.hook_prepare_results
+```
+
+````
+
+````{py:method} describe(result)
+:canonical: fairdm.autocomplete.views.RecordAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RecordAutocompleteView.describe
+```
+
+````
+
+`````
+
+`````{py:class} DatasetAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.RecordAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.model
+```
+
+````
+
+````{py:attribute} noun_plural
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.noun_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.noun_plural
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.search_lookups
+:value: >
+   'icontains(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} exact_lookups
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.exact_lookups
+:value: >
+   ['uuid__iexact']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.exact_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.value_fields
+:value: >
+   ['visibility', 'project__name', 'project__visibility']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.value_fields
+```
+
+````
+
+````{py:method} base_queryset()
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset
+```
+
+````
+
+````{py:method} public_q()
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.public_q
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.public_q
+```
+
+````
+
+````{py:method} describe(result)
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.describe
+```
+
+````
+
+`````
+
+`````{py:class} ProjectAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.RecordAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.model
+```
+
+````
+
+````{py:attribute} noun_plural
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView.noun_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.noun_plural
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView.search_lookups
+:value: >
+   'icontains(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} exact_lookups
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView.exact_lookups
+:value: >
+   ['uuid__iexact']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.exact_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView.value_fields
+:value: >
+   ['visibility', 'status']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.value_fields
+```
+
+````
+
+````{py:method} describe(result)
+:canonical: fairdm.autocomplete.views.ProjectAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ProjectAutocompleteView.describe
+```
+
+````
+
+`````
+
+````{py:data} DATASET_RECORD_FIELDS
+:canonical: fairdm.autocomplete.views.DATASET_RECORD_FIELDS
+:value: >
+   ['local_id', 'dataset__name', 'polymorphic_ctype']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DATASET_RECORD_FIELDS
+```
+
+````
+
+`````{py:class} DatasetRecordsAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.RecordAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.__init__
+```
+
+````{py:attribute} allowed_filter_fields
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.allowed_filter_fields
+:value: >
+   ['dataset', 'polymorphic_ctype']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.allowed_filter_fields
+```
+
+````
+
+````{py:attribute} preferred_heading
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.preferred_heading
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.preferred_heading
+```
+
+````
+
+````{py:method} public_q()
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.public_q
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.public_q
+```
+
+````
+
+````{py:method} requested_type()
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.requested_type
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.requested_type
+```
+
+````
+
+````{py:method} matching(query)
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.matching
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.matching
+```
+
+````
+
+````{py:method} get_value_fields()
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields
+```
+
+````
+
+````{py:method} describe(result)
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.describe
+```
+
+````
+
+`````
+
+`````{py:class} SampleAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.DatasetRecordsAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.model
+```
+
+````
+
+````{py:attribute} noun_plural
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.noun_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.noun_plural
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.search_lookups
+:value: >
+   'icontains(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} exact_lookups
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.exact_lookups
+:value: >
+   ['local_id__iexact', 'uuid__iexact']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.exact_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.value_fields
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.value_fields
+```
+
+````
+
+````{py:method} exact_q(query)
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.exact_q
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.exact_q
+```
+
+````
+
+````{py:method} matching(query)
+:canonical: fairdm.autocomplete.views.SampleAutocompleteView.matching
+
+```{autodoc2-docstring} fairdm.autocomplete.views.SampleAutocompleteView.matching
+```
+
+````
+
+`````
+
+`````{py:class} MeasurementAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.MeasurementAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.DatasetRecordsAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.MeasurementAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView.model
+```
+
+````
+
+````{py:attribute} noun_plural
+:canonical: fairdm.autocomplete.views.MeasurementAutocompleteView.noun_plural
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView.noun_plural
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.MeasurementAutocompleteView.search_lookups
+:value: >
+   'icontains(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} exact_lookups
+:canonical: fairdm.autocomplete.views.MeasurementAutocompleteView.exact_lookups
+:value: >
+   ['local_id__iexact', 'uuid__iexact']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView.exact_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.MeasurementAutocompleteView.value_fields
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.MeasurementAutocompleteView.value_fields
+```
+
+````
+
+`````
+
+````{py:data} RECORD_VIEWS
+:canonical: fairdm.autocomplete.views.RECORD_VIEWS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RECORD_VIEWS
+```
+
+````
+
+`````{py:class} ContributorAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.__init__
+```
+
+````{py:attribute} identifier_type
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.identifier_type
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.identifier_type
+```
+
+````
+
+````{py:attribute} near_heading
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.near_heading
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.near_heading
+```
+
+````
+
+````{py:attribute} far_heading
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.far_heading
+:value: <Multiline-String>
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.far_heading
+```
+
+````
+
+````{py:method} base_queryset()
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.base_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.base_queryset
+```
+
+````
+
+````{py:method} offered(user, *, depends_on=None)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.offered
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.offered
+```
+
+````
+
+````{py:method} nearby(user)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.nearby
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.nearby
+```
+
+````
+
+````{py:method} exact_q(query)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.exact_q
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.exact_q
+```
+
+````
+
+````{py:method} get_queryset()
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.get_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.get_queryset
+```
+
+````
+
+````{py:method} get_value_fields()
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.get_value_fields
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.get_value_fields
+```
+
+````
+
+````{py:method} loaded(ids)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.loaded
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.loaded
+```
+
+````
+
+````{py:method} describe(result, contributor)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.describe
+```
+
+````
+
+````{py:method} hook_prepare_results(results)
+:canonical: fairdm.autocomplete.views.ContributorAutocompleteView.hook_prepare_results
+
+```{autodoc2-docstring} fairdm.autocomplete.views.ContributorAutocompleteView.hook_prepare_results
+```
+
+````
+
+`````
+
+`````{py:class} PersonAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.model
+```
+
+````
+
+````{py:attribute} identifier_type
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.identifier_type
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.identifier_type
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.search_lookups
+:value: >
+   'icontains(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.value_fields
+:value: >
+   []
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.value_fields
+```
+
+````
+
+````{py:attribute} near_heading
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.near_heading
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.near_heading
+```
+
+````
+
+````{py:attribute} far_heading
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.far_heading
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.far_heading
+```
+
+````
+
+````{py:method} offered(user, *, depends_on=None)
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.offered
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.offered
+```
+
+````
+
+````{py:method} nearby(user)
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.nearby
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.nearby
+```
+
+````
+
+````{py:method} openable_credits(user)
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.openable_credits
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.openable_credits
+```
+
+````
+
+````{py:method} loaded(ids)
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.loaded
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.loaded
+```
+
+````
+
+````{py:method} describe(result, person)
+:canonical: fairdm.autocomplete.views.PersonAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.describe
+```
+
+````
+
+`````
+
+`````{py:class} OrganizationAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.model
+```
+
+````
+
+````{py:attribute} identifier_type
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.identifier_type
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.identifier_type
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.search_lookups
+:value: >
+   'icontains(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.value_fields
+:value: >
+   ['uuid']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.value_fields
+```
+
+````
+
+````{py:attribute} near_heading
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.near_heading
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.near_heading
+```
+
+````
+
+````{py:attribute} far_heading
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.far_heading
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.far_heading
+```
+
+````
+
+````{py:method} nearby(user)
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.nearby
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.nearby
+```
+
+````
+
+````{py:method} describe(result, organization)
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.describe
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.describe
+```
+
+````
+
+`````
+
+`````{py:class} PublicationAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.model
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView.search_lookups
+:value: >
+   ['title__icontains', 'item_names__name__family__icontains', 'item_names__name__literal__icontains']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView.value_fields
+:value: >
+   ['title']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.value_fields
+```
+
+````
+
+````{py:method} bare_doi(text)
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView.bare_doi
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.bare_doi
+```
+
+````
+
+````{py:method} get_queryset()
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView.get_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.get_queryset
+```
+
+````
+
+````{py:method} hook_prepare_results(results)
+:canonical: fairdm.autocomplete.views.PublicationAutocompleteView.hook_prepare_results
+
+```{autodoc2-docstring} fairdm.autocomplete.views.PublicationAutocompleteView.hook_prepare_results
+```
+
+````
+
+`````
+
+`````{py:class} TagAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.TagAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.ScopedAutocompleteMixin`, {py:obj}`fairdm.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteModelView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.autocomplete.views.TagAutocompleteView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.model
+```
+
+````
+
+````{py:attribute} search_lookups
+:canonical: fairdm.autocomplete.views.TagAutocompleteView.search_lookups
+:value: >
+   ['name__icontains']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.search_lookups
+```
+
+````
+
+````{py:attribute} value_fields
+:canonical: fairdm.autocomplete.views.TagAutocompleteView.value_fields
+:value: >
+   ['name']
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.value_fields
+```
+
+````
+
+````{py:attribute} scope
+:canonical: fairdm.autocomplete.views.TagAutocompleteView.scope
+:value: >
+   'view'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.scope
+```
+
+````
+
+````{py:method} offered(user, *, depends_on=None)
+:canonical: fairdm.autocomplete.views.TagAutocompleteView.offered
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.offered
+```
+
+````
+
+````{py:method} get_queryset()
+:canonical: fairdm.autocomplete.views.TagAutocompleteView.get_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.TagAutocompleteView.get_queryset
+```
+
+````
+
+`````
+
+`````{py:class} RorAutocompleteView(**kwargs)
+:canonical: fairdm.autocomplete.views.RorAutocompleteView
+
+Bases: {py:obj}`fairdm.autocomplete.views.LimitedAutocompleteMixin`, {py:obj}`django_tomselect.autocompletes.AutocompleteIterablesView`
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RorAutocompleteView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RorAutocompleteView.__init__
+```
+
+````{py:method} get_iterable()
+:canonical: fairdm.autocomplete.views.RorAutocompleteView.get_iterable
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RorAutocompleteView.get_iterable
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.autocomplete.views.RorAutocompleteView.get
+
+```{autodoc2-docstring} fairdm.autocomplete.views.RorAutocompleteView.get
+```
+
+````
+
+`````

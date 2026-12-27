@@ -19,7 +19,6 @@ fairdm.contrib.location
 fairdm.contrib.identity
 fairdm.contrib.onboarding
 fairdm.contrib.activity
-fairdm.contrib.autocomplete
 fairdm.contrib.contributors
 fairdm.contrib.admin
 fairdm.contrib.collections

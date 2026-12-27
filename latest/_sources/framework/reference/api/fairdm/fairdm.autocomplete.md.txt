@@ -1,0 +1,48 @@
+# {py:mod}`fairdm.autocomplete`
+
+```{py:module} fairdm.autocomplete
+```
+
+```{autodoc2-docstring} fairdm.autocomplete
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.autocomplete.throttling
+fairdm.autocomplete.urls
+fairdm.autocomplete.apps
+fairdm.autocomplete.fields
+fairdm.autocomplete.views
+fairdm.autocomplete.filters
+```
+
+## Package Contents
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`default_app_config <fairdm.autocomplete.default_app_config>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.default_app_config
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} default_app_config
+:canonical: fairdm.autocomplete.default_app_config
+:value: >
+   'fairdm.autocomplete.apps.AutocompleteConfig'
+
+```{autodoc2-docstring} fairdm.autocomplete.default_app_config
+```
+
+````
