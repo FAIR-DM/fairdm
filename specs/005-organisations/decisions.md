@@ -377,7 +377,7 @@ primary affiliation and the save of the new one either both happen or neither do
 natural way to make the second half of `Affiliation.save()` fail without a real, unrelated
 database error, so the test monkeypatches `django.db.models.Model.save` - confirmed by walking
 `Affiliation.__mro__` to be the first `save()` actually reached below `Affiliation`'s own override,
-since `fairdm.db.models.Model` (via `LifecycleModelMixin`) does not define its own `save()` - to
+since `fairdm.db.models.Model` does not define its own `save()` - to
 raise `IntegrityError`, then asserts the demotion `.update()` was rolled back with it.
 
 This is a legitimate use of a mock under the repository's testing rule ("mock only what is slow, non-deterministic,
