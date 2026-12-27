@@ -48,8 +48,8 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 - **Signature**: `{{ value|unit }}`, a filter.
 - **Accepts**: A unit string that the unit library understands, or a unit object.
-- **Returns**: The unit as plain text in its symbols, with powers as superscript digits. `"g/cm**3"` gives `g/cm³`.
-- **Raises**: `UndefinedUnitError` for a name the unit library does not know, and `UnboundLocalError` for a value that is neither a string nor a unit.
+- **Returns**: The unit as plain text in its symbols, with powers as superscript digits. `"g/cm**3"` gives `g/cm³`. A value that is neither a string nor a unit comes back unchanged.
+- **Raises**: `UndefinedUnitError` for a name the unit library does not know.
 
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
@@ -121,20 +121,6 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
 :start-at: "{# example: get-fields #}"
-:end-before: "{# example: edit-url #}"
-:caption: reference/templates/reference/tags.html
-```
-
-### {py:func}`~fairdm.templatetags.fairdm.edit_url`
-
-- **Signature**: `{% edit_url obj fields %}`, a simple tag. `fields` is optional.
-- **Accepts**: `obj`, a model instance with a `uuid`, and `fields`, an optional list of field names.
-- **Returns**: The address of the URL named `<model name>-update`, followed by `?fields=` and the names joined by commas when `fields` is given.
-- **Raises**: `NoReverseMatch` for every FairDM model, because FairDM defines no URL with a name of that form. [`plugin_url`](#plugin-tags-plugin-url) with an editing page's name reaches the pages FairDM does define, and [Record editing pages](record-editing-pages.md) lists them.
-
-```{literalinclude} ../example/reference/templates/reference/tags.html
-:language: django
-:start-at: "{# example: edit-url #}"
 :end-before: "{# example: avatar-url #}"
 :caption: reference/templates/reference/tags.html
 ```
@@ -163,18 +149,6 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
 :start-at: "{# example: thumbnail-url #}"
-:end-before: "{# example: plugin-url-deprecated #}"
-:caption: reference/templates/reference/tags.html
-```
-
-### {py:func}`~fairdm.templatetags.fairdm.plugin_url` (deprecated)
-
-- **Signature**: `{% plugin_url view_name %}`, a simple tag.
-- **What it does**: Repeats [`plugin_url`](#plugin-tags-plugin-url) of `plugin_tags`, which replaces it. Load the tag from `plugin_tags`.
-
-```{literalinclude} ../example/reference/templates/reference/tags.html
-:language: django
-:start-at: "{# example: plugin-url-deprecated #}"
 :end-before: "{# example: safe-markdown #}"
 :caption: reference/templates/reference/tags.html
 ```

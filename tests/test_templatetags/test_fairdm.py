@@ -179,6 +179,10 @@ class TestUnitFilter:
     def test_a_unit_object_renders_like_its_string(self):
         assert unit(fairdm_tags.ureg.Unit("m/s")) == unit("m/s")
 
+    def test_input_that_is_neither_a_string_nor_a_unit_is_left_as_it_is(self):
+        assert unit(3) == 3
+        assert unit(None) is None
+
     def test_markup_in_a_unit_symbol_is_escaped_in_the_quantity_widget(
         self, monkeypatch
     ):

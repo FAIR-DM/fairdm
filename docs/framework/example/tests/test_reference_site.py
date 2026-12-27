@@ -13,7 +13,7 @@ from django.db import transaction
 from django.template import Context, Template
 from django.template.loader_tags import BlockNode
 from django.test import RequestFactory
-from django.urls import NoReverseMatch, reverse
+from django.urls import reverse
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
@@ -250,8 +250,7 @@ def test_the_tag_examples_return_what_the_page_says():
         Exception, match="not defined in the unit registry|UndefinedUnit"
     ):
         render('{{ "nonesuch"|unit }}')
-    with pytest.raises(UnboundLocalError):
-        render("{{ value|unit }}", value=3)
+    assert render("{{ value|unit }}", value=3) == "3"
     assert (
         render("{% has_permission 'a.b' as x %}{{ x }}", user_permissions=["a.b"])
         == "True"
@@ -300,8 +299,6 @@ def test_the_field_tags_on_a_sediment_sample():
         )
         == "None"
     )
-    with pytest.raises(NoReverseMatch):
-        render("{% edit_url object %}", object=sample)
 
 
 def test_the_avatar_tag_falls_back_to_the_default_icon_markup():
