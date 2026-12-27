@@ -1,16 +1,5 @@
 """Helpers for core records: polymorphic-aware permissions and fieldsets."""
 
-from django.utils.translation import gettext_lazy as _
-
-UUID_RE_PATTERN = r"^(?P<uuid>[pdsmea-zA-Z0-9_-]{22})/$"
-"""A regex the matches the uuid of a core data object (project, sample, measurement, etc.) and captures it in a named group 'uuid'."""
-
-CORE_PERMISSIONS = [
-    ("add_contributor", _("Can add contributors")),
-    ("modify_contributor", _("Can modify contributors")),
-    ("modify_metadata", _("Can modify metadata")),
-]
-
 
 def get_non_polymorphic_instance(obj):
     """Return an object re-fetched through its polymorphic base's non-polymorphic manager.
@@ -178,57 +167,3 @@ def get_objects_for_user(user, perm, klass, **kwargs):
         user, base_perm, base_class._default_manager.all(), **kwargs
     ).values_list("pk", flat=True)
     return queryset.filter(pk__in=allowed_pks)
-
-
-def model_class_inheritance_to_fieldsets(obj_or_class):
-    """Group a sample model's own fields into fieldsets, one per class in its inheritance chain.
-
-    Each field appears once, under the first class in the chain that declares it, and the
-    bookkeeping fields every sample carries (``id``, ``local_id``, ``image`` and the like) are
-    left out. The most derived class's fields are then folded into the first group, and that
-    last group is dropped.
-
-    Args:
-        obj_or_class: A sample instance or sample model class.
-
-    Returns:
-        A list of ``(name, {"fields": [...]})`` pairs. ``name`` is the class's verbose name,
-        or ``None`` for ``Sample`` itself.
-    """
-    from .models import Sample
-
-    klass = obj_or_class if isinstance(obj_or_class, type) else obj_or_class.__class__
-    declared_fields = {
-        "id",
-        "local_id",
-        "sample_ptr",
-        "polymorphic_ctype",
-        "created",
-        "modified",
-        "options",
-        "path",
-        "depth",
-        "numchild",
-        "image",
-    }
-    result = []
-
-    for base in reversed(klass.__mro__):
-        if hasattr(base, "_meta") and issubclass(base, Sample):
-            declared_in_base = []
-            for field in base._meta.local_fields:
-                if field.name not in declared_fields:
-                    declared_fields.add(field.name)
-                    declared_in_base.append(field.name)
-
-            if declared_in_base:
-                name = base._meta.verbose_name if base != Sample else None
-                result.append((name, {"fields": declared_in_base}))
-
-    first_group = result[0][1]
-    last_group = result[-1][1]
-
-    first_group["fields"] += last_group["fields"]
-    del result[-1]
-
-    return result

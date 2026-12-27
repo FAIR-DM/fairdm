@@ -2,7 +2,7 @@
 
 A record holds its own place as a value, not as a row of a model of its own.
 
-A sample and a measurement carry `location`, `location_elevation` and `location_uncertainty`, an organization carries `location` alone and a person carries none. A measurement borrows its sample's place only for a viewer who may open the sample. `fairdm.contrib.location` has no model, and holds only the migrations of the shared `Point` model that the fields replaced.
+A sample and a measurement carry `location`, `location_elevation` and `location_uncertainty`, an organization carries `location` alone and a person carries none. A measurement borrows its sample's place only for a viewer who may open the sample. `fairdm.location` has no model, and holds only the migrations of the shared `Point` model that the fields replaced.
 
 ## Fields
 
@@ -25,12 +25,12 @@ A {py:class}`~fairdm.core.sample.models.Sample` and a {py:class}`~fairdm.core.me
 
 The database holds the rules. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. Each model lists the two constraints and an index in its own `Meta`, built with the helpers below.
 
-### {py:func}`~fairdm.utils.location.db.location_constraints`
+### {py:func}`~fairdm.location.db.location_constraints`
 
 - **Signature**: `location_constraints()`
 - **Returns**: Two check constraints named `<app_label>_<class>_uncertainty_not_negative` and `<app_label>_<class>_extras_need_location`.
 
-### {py:func}`~fairdm.utils.location.db.geography_index`
+### {py:func}`~fairdm.location.db.geography_index`
 
 - **Signature**: `geography_index(name)`
 - **Accepts**: A `name` of 30 characters or fewer.
@@ -45,7 +45,7 @@ The database holds the rules. An elevation or an uncertainty on a record with no
 
 ## Queryset methods
 
-{py:class}`~fairdm.utils.location.managers.LocatedQuerySet` gives the lookups to the querysets of `Sample` and `Organization`. Each returns a queryset that combines with any other filter, and none hides a private record, so `visible_to(user)` goes on before a result is shown. A point given without a reference system is read as WGS 84.
+{py:class}`~fairdm.location.managers.LocatedQuerySet` gives the lookups to the querysets of `Sample` and `Organization`. Each returns a queryset that combines with any other filter, and none hides a private record, so `visible_to(user)` goes on before a result is shown. A point given without a reference system is read as WGS 84.
 
 ### `inside()`
 
@@ -111,7 +111,7 @@ The database holds the rules. An elevation or an uncertainty on a record with no
 
 ## Expressions
 
-{py:class}`~fairdm.utils.location.managers.Spatial` groups the static methods the lookups share, and `WGS84` is `4326`.
+{py:class}`~fairdm.location.managers.Spatial` groups the static methods the lookups share, and `WGS84` is `4326`.
 
 ### `Spatial.polygon()`
 
@@ -149,14 +149,14 @@ The database holds the rules. An elevation or an uncertainty on a record with no
 
 Coverage is the smallest box around a set of places, which a dataset or a project reports for the records a viewer may see.
 
-### {py:func}`~fairdm.utils.location.coverage.spatial_coverage`
+### {py:func}`~fairdm.location.coverage.spatial_coverage`
 
 - **Signature**: `spatial_coverage(*querysets_and_fields)`
 - **Accepts**: `(queryset, field)` pairs.
 - **What it does**: Keeps the narrower of the box read as longitudes in -180 to 180 and as longitudes in 0 to 360, so places at 176 and -176 degrees give `west` greater than `east`. `Dataset.spatial_coverage(user)` and `Project.spatial_coverage(user)` call it for the records the viewer may see.
 - **Returns**: The smallest box that holds every point, or `None` when none is located.
 
-### {py:class}`~fairdm.utils.location.coverage.Coverage`
+### {py:class}`~fairdm.location.coverage.Coverage`
 
 - **Signature**: `Coverage(west, south, east, north)`
 - **What it does**: Is a named tuple of the four edges, in WGS 84 degrees.
@@ -170,15 +170,15 @@ Coverage is the smallest box around a set of places, which a dataset or a projec
 
 ## The input
 
-The input is how a form asks for a place. All the names below are in `fairdm.utils.location.forms`.
+The input is how a form asks for a place. All the names below are in `fairdm.location.forms`.
 
-### {py:class}`~fairdm.utils.location.forms.Location`
+### {py:class}`~fairdm.location.forms.Location`
 
 - **Signature**: `Location(point, elevation=None, uncertainty=None)`
 - **Default**: `elevation` and `uncertainty` are `None`.
 - **What it does**: Is a named tuple that the input cleans to.
 
-### {py:class}`~fairdm.utils.location.forms.LocationField`
+### {py:class}`~fairdm.location.forms.LocationField`
 
 - **Signature**: `LocationField(full=True, **kwargs)`
 - **What it does**: Is a field of a latitude and a longitude, and an elevation and an uncertainty unless `full=False`. It is not required unless told, and it cleans to `None` when every input is empty.
@@ -186,12 +186,12 @@ The input is how a form asks for a place. All the names below are in `fairdm.uti
 - **Returns**: A `Location`, or `None`.
 - **Raises**: `incomplete`, when one coordinate is given without the other, with the message "Enter both coordinates, or neither." And `no_point`, when an elevation or an uncertainty is given without coordinates, with the message "Enter the coordinates the elevation and uncertainty belong to."
 
-### {py:class}`~fairdm.utils.location.forms.LocationWidget`
+### {py:class}`~fairdm.location.forms.LocationWidget`
 
 - **Signature**: `LocationWidget(full=True, attrs=None)`
 - **What it does**: Draws the inputs with `location/widgets/location.html`, with `full` and `parts` in the context.
 
-### {py:class}`~fairdm.utils.location.forms.LocationFormMixin`
+### {py:class}`~fairdm.location.forms.LocationFormMixin`
 
 - **What it does**: Puts a full `LocationField` in place of `location` on a `ModelForm`, and drops `location_elevation` and `location_uncertainty` from its fields. `SampleFormMixin` and `MeasurementFormMixin` include it.
 
@@ -219,26 +219,26 @@ An export writes the record's own values and four empty cells for a record with 
 :caption: reference/data/cores.csv
 ```
 
-### {py:data}`~fairdm.utils.location.resources.LOCATION_COLUMNS`
+### {py:data}`~fairdm.location.resources.LOCATION_COLUMNS`
 
 - **What it does**: Names the four columns, in order.
 
-### {py:func}`~fairdm.utils.location.resources.location_fields`
+### {py:func}`~fairdm.location.resources.location_fields`
 
 - **Signature**: `location_fields()`
 - **Returns**: The four fields, keyed by column name.
 
-### {py:class}`~fairdm.utils.location.resources.LocatedResourceMixin`
+### {py:class}`~fairdm.location.resources.LocatedResourceMixin`
 
 - **What it does**: Replaces `location` among a resource's fields with the four columns, and has `expand_order(order)`, `set_location(instance, row)` and the import and export orders. `RecordResource` includes it.
 
-### {py:class}`~fairdm.utils.location.resources.CoordinateField`
+### {py:class}`~fairdm.location.resources.CoordinateField`
 
 - **Signature**: `CoordinateField(axis)`
 - **Accepts**: `axis` as `"lat"` or `"lon"`.
 - **What it does**: Is the `latitude` or `longitude` column. It reads `None` for a record with no point.
 
-### {py:class}`~fairdm.utils.location.resources.MeasureWidget`
+### {py:class}`~fairdm.location.resources.MeasureWidget`
 
 - **What it does**: Reads a number cell, writes the number or an empty cell, and refuses `nan` and infinite values.
 

@@ -30,8 +30,8 @@ A level follows [a rule recorded as a design decision](../../adr/0025-a-level-on
 | Level | Codenames |
 |---|---|
 | `VIEW` | `view_project`, `view_dataset`, `view_sample`, `view_measurement` |
-| `EDIT` | `add_` and `change_` for each of `project`, `dataset`, `sample` and `measurement`, and `import_data`, `modify_metadata`, `change_project_metadata`, `change_dataset_metadata` |
-| `MANAGE` | `delete_` for each of the four models, and `add_contributor`, `modify_contributor`, `change_project_settings`, `change_dataset_settings`, `can_publish` |
+| `EDIT` | `add_` and `change_` for each of `project`, `dataset`, `sample` and `measurement`, and `import_data` |
+| `MANAGE` | `delete_` for each of the four models |
 
 A registered type's own default permissions, such as `view_sedimentsample` of the `sediments` app, are read as the core model's. `FairDMObjectPermissions` asks for the concrete model's permission when an API viewset serves a proxy of a record type, so a proxy's reader is answered by the same levels. A permission that a record type adds in `Meta.permissions` must be added to `REQUIRED_LEVEL` with the level that carries it, or it is refused.
 

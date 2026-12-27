@@ -3,7 +3,6 @@
 from dataclasses import replace
 
 import django_filters as df
-from django import forms
 from django.db.models import Case, F, Value, When
 from django.utils.translation import gettext_lazy as _
 from django_countries import countries
@@ -14,7 +13,7 @@ from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort
 
-from .models import Contributor, Organization, Person
+from .models import Organization, Person
 
 
 class OrganizationByUuidField(OrganizationMultipleChoiceField):
@@ -130,47 +129,3 @@ class OrganizationFilter(df.FilterSet):
                     default=None,
                 )
             )
-
-
-class ContributorFilter(df.FilterSet):
-    """Filter contributors by name and by type."""
-
-    name = df.CharFilter(
-        lookup_expr="icontains",
-        widget=forms.TextInput(attrs={"placeholder": "Find a contributor..."}),
-    )
-
-    type = df.ChoiceFilter(
-        choices=[
-            ("active", "Active"),
-            ("persons", "Persons"),
-            ("organizations", "Organizations"),
-        ],
-        label=_("Type"),
-        method="filter_type",
-        widget=forms.Select,
-        empty_label=_("Type"),
-    )
-
-    class Meta:
-        model = Contributor
-        fields = ["name", "type"]
-
-    def filter_type(self, queryset, name, value):
-        """Narrow to active contributors, people or organisations.
-
-        Args:
-            queryset: The contributors to filter.
-            name: The filter's field name.
-            value: ``active``, ``persons`` or ``organizations``.
-
-        Returns:
-            The narrowed queryset, or the original for any other value.
-        """
-        if value == "active":
-            return queryset.active()
-        elif value == "persons":
-            return queryset.persons()
-        elif value == "organizations":
-            return queryset.organizations()
-        return queryset

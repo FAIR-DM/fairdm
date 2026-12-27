@@ -98,35 +98,3 @@ class DecimalField(forms.DecimalField):
         else:
             attrs["x-mask"] = self.mask
         return attrs
-
-
-class LatitudeField(DecimalField):
-    """Decimal field for a latitude, masked to seven digits with five decimal places.
-
-    Args:
-        *args: Passed to :class:`DecimalField`.
-        max_digits: Total number of digits allowed.
-        decimal_places: Number of digits after the decimal point.
-        **kwargs: Passed to :class:`DecimalField`.
-    """
-
-    def __init__(self, *args, max_digits=7, decimal_places=5, **kwargs):
-        super().__init__(
-            *args, max_digits=max_digits, decimal_places=decimal_places, **kwargs
-        )
-
-
-class LongitudeField(DecimalField):
-    """Decimal field for a longitude, masked to eight digits with five decimal places.
-
-    Args:
-        *args: Passed to :class:`DecimalField`.
-        max_digits: Total number of digits allowed.
-        decimal_places: Number of digits after the decimal point.
-        **kwargs: Passed to :class:`DecimalField`.
-    """
-
-    def __init__(self, *args, max_digits=8, decimal_places=5, **kwargs):
-        super().__init__(
-            *args, max_digits=max_digits, decimal_places=decimal_places, **kwargs
-        )

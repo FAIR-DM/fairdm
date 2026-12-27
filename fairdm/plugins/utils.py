@@ -1,4 +1,4 @@
-"""Helpers for plugin slugs, edit permission checks and address resolution."""
+"""Helpers for plugin slugs and address resolution."""
 
 from __future__ import annotations
 
@@ -24,61 +24,6 @@ def slugify(text: str) -> str:
         'my-plugin-name'
     """
     return django_slugify(camel_case_to_spaces(text).replace("_", " "))
-
-
-def class_to_slug(name: str | object | type) -> str:
-    """Convert a class, an instance or a string to a slug. Prefer ``slugify`` in new code.
-
-    Args:
-        name: A string, or an object whose ``__name__`` is used.
-
-    Returns:
-        The slug.
-    """
-    name_str = (
-        (name.__name__ if hasattr(name, "__name__") else str(name))
-        if not isinstance(name, str)
-        else name
-    )  # type: ignore[attr-defined,unused-ignore]
-    return slugify(name_str)
-
-
-def check_has_edit_permission(request, instance, **kwargs):
-    """Check whether the user may edit the object.
-
-    Args:
-        request: The current request.
-        instance: The object being edited.
-        **kwargs: Unused.
-
-    Returns:
-        True for a superuser or the object itself, otherwise the user's change permission
-        on the object. None when there is no object.
-    """
-    if request.user.is_superuser:
-        return True
-
-    if request.user == instance:
-        return True
-
-    if instance:
-        perm = f"{instance._meta.app_label}.change_{instance._meta.model_name}"
-        has_perm = request.user.has_perm(perm, instance)
-        return has_perm
-
-
-def sample_check_has_edit_permission(request, instance, **kwargs):
-    """Allow editing a sample.
-
-    Args:
-        request: The current request.
-        instance: The sample.
-        **kwargs: Unused.
-
-    Returns:
-        Always True.
-    """
-    return True
 
 
 def reverse(instance, view_name, *args, **kwargs):

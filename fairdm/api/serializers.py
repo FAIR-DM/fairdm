@@ -1278,16 +1278,3 @@ class OrganizationSerializer(ContributorDetailMixin, OrganizationListSerializer)
         serializer = MemberSerializer(current, many=True, context=self.context)
         members: list[dict] = list(serializer.data)
         return members
-
-
-class BaseSerializerMixin:
-    """Mixin that adds a ``url`` hyperlinked field to a serializer that sets its ``view_name``.
-
-    The ``url`` field uses ``lookup_field="uuid"`` to match the viewset's lookup.
-    """
-
-    url = serializers.HyperlinkedIdentityField(
-        view_name="",  # Set by the serializer that uses the mixin
-        lookup_field="uuid",
-        read_only=True,
-    )

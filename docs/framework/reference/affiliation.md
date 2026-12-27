@@ -2,7 +2,7 @@
 
 {py:class}`~fairdm.contributors.models.Affiliation` joins one person to one organization. Its type says how far the organization has verified the person and what the person may do there, and its dates say when.
 
-The rows are what `Organization.members`, `Person.primary_organization` and the `manage_organization` permission read. Joining and leaving are done by the [affiliating service](affiliating.md), and the guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches when each state applies. `OrganizationMember` is another name for the same class.
+The rows are what `Organization.members`, `Person.primary_organization` and the `manage_organization` permission read. Joining and leaving are done by the [affiliating service](affiliating.md), and the guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches when each state applies.
 
 ```{literalinclude} ../example/reference/affiliation.py
 :language: python

@@ -13,7 +13,7 @@ from shortuuid.django_fields import ShortUUIDField
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
-from fairdm.utils.location.db import geography_index, location_constraints
+from fairdm.location.db import geography_index, location_constraints
 
 from ..abstract import (
     AbstractDate,
@@ -22,7 +22,6 @@ from ..abstract import (
     BasePolymorphicModel,
     LocatedModel,
 )
-from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -112,10 +111,6 @@ class Sample(  # type: ignore[misc]
             geography_index("sample_location_geog_idx"),
         ]
         constraints = location_constraints()
-        permissions = [
-            *CORE_PERMISSIONS,
-            ("import_data", _("Can import sample data")),
-        ]
 
     def __str__(self):
         """Use the sample's name."""

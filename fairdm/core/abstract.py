@@ -97,10 +97,6 @@ class BaseModel(models.Model):
 
         return get_non_polymorphic_instance(self)
 
-    def get_absolute_url(self):
-        """Return the URL of the record's detail page."""
-        return reverse(f"{self._meta.model_name}-detail", kwargs={"uuid": self.uuid})
-
     def get_api_route_name(self):
         """Return the name of the route that serves this record in the API.
 
@@ -153,46 +149,6 @@ class BaseModel(models.Model):
             True when the user has a credit on this object.
         """
         return self.contributors.filter(contributor=user).exists()
-
-    def get_direct_contributors(self):
-        """Return the people and organizations directly listed as contributors.
-
-        Returns:
-            A queryset of contributors with a credit on this object.
-        """
-        from fairdm.contributors.models import Contributor
-
-        return Contributor.objects.filter(contributions__object_id=self.pk).distinct()
-
-    def get_affiliated_organizations(self):
-        """Return the organizations that appear as affiliations in person contributions.
-
-        Returns:
-            A queryset of organizations.
-        """
-        from fairdm.contributors.models import Organization, Person
-
-        return Organization.objects.filter(
-            pk__in=self.contributors.filter(
-                contributor__in=Person.objects.all()
-            ).values_list("affiliation_id", flat=True)
-        ).distinct()
-
-    def get_all_contributors(self):
-        """Return every direct contributor together with the organizations they are affiliated with.
-
-        Returns:
-            A queryset of contributors.
-        """
-        from fairdm.contributors.models import Contributor
-
-        direct = self.contributors.values_list("contributor_id", flat=True)
-        affiliated = self.contributors.exclude(affiliation__isnull=True).values_list(
-            "affiliation_id", flat=True
-        )
-
-        all_ids = set(direct) | set(affiliated)
-        return Contributor.objects.filter(pk__in=all_ids).distinct()
 
     def get_abstract(self):
         """Return the Abstract description, or ``None``.
@@ -277,7 +233,7 @@ class LocatedModel(Model):
     It declares the three location fields only. The two check constraints and the
     geography index go in each concrete model's own ``Meta``
     (``location_constraints()`` and ``geography_index()`` in
-    ``fairdm.utils.location.db``). A sample type that declares no ``Meta`` of its own
+    ``fairdm.location.db``). A sample type that declares no ``Meta`` of its own
     inherits the nearest abstract base's ``Meta``, and constraints there would land on
     a table without the columns.
 
@@ -472,9 +428,6 @@ class GenericModel(Model):
     collection of the vocabulary that its kind of record uses.
     """
 
-    modified = None
-    added = None
-
     objects = GenericModelManager()
 
     class Meta:
@@ -496,13 +449,6 @@ class GenericModel(Model):
     def __repr__(self):
         """Wrap the string form in angle brackets."""
         return f"<{self}>"
-
-    def get_update_url(self):
-        """Return the URL of the page that edits this row."""
-        return reverse(
-            f"{self._meta.model_name}-update",
-            kwargs={"uuid": self.uuid, "object_id": self.object_id},
-        )
 
     def verbose_name(self):
         """Return the model's singular verbose name.

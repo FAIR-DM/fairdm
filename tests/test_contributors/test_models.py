@@ -1,6 +1,5 @@
 """Tests for the contributor models."""
 
-import json
 from datetime import date
 
 import pytest
@@ -9,7 +8,6 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.forms import PasswordResetForm
 from django.contrib.auth.models import AnonymousUser, Group
 from django.contrib.contenttypes.models import ContentType
-from django.contrib.gis.geos import Point as GEOSPoint
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
@@ -704,52 +702,6 @@ class TestContributorCredits:
         assert dataset in person.datasets
         assert sample in person.samples
         assert measurement in person.measurements
-
-    @pytest.mark.django_db
-    def test_reports_counts_by_kind_of_public_records_only(self, person):
-        from fairdm.core.dataset.models import Dataset
-        from fairdm.core.project.models import Project
-        from fairdm.utils.choices import Visibility
-
-        person.add_to(ProjectFactory(visibility=Visibility.PUBLIC))
-        person.add_to(ProjectFactory(visibility=Visibility.PRIVATE))
-        person.add_to(DatasetFactory(project=None, visibility=Visibility.PUBLIC))
-        person.add_to(DatasetFactory(project=None, visibility=Visibility.PUBLIC))
-        person.add_to(DatasetFactory(project=None, visibility=Visibility.PRIVATE))
-
-        counts = person.get_credit_counts()
-
-        assert counts == {
-            Project._meta.verbose_name_plural: 1,
-            Dataset._meta.verbose_name_plural: 2,
-        }
-
-    @pytest.mark.django_db
-    def test_counts_by_kind_cost_the_same_queries_for_one_credit_or_three(self, person):
-        from django.db import connection
-        from django.test.utils import CaptureQueriesContext
-
-        from demo.factories import ExampleMeasurementFactory, RockSampleFactory
-
-        def credit_every_kind():
-            person.add_to(ProjectFactory())
-            person.add_to(DatasetFactory())
-            person.add_to(RockSampleFactory())
-            person.add_to(ExampleMeasurementFactory(sample=RockSampleFactory()))
-
-        def queries_for_the_counts():
-            with CaptureQueriesContext(connection) as captured:
-                person.get_credit_counts()
-            return len(captured)
-
-        credit_every_kind()
-        queries_for_the_counts()
-        with_one_of_each = queries_for_the_counts()
-        credit_every_kind()
-        credit_every_kind()
-
-        assert queries_for_the_counts() == with_one_of_each
-
 
 class TestCollaborators:
     @pytest.mark.django_db
@@ -1942,40 +1894,6 @@ class TestPersonLocationDisplay:
 
         with django_assert_num_queries(0):
             person.get_location_display()
-
-
-@pytest.mark.django_db
-class TestPersonPlacedOnAMap:
-    def test_a_person_is_placed_at_the_point_of_their_primary_affiliation_only(self):
-        person = PersonFactory()
-        AffiliationFactory(
-            person=person,
-            organization=OrganizationFactory(
-                location=GEOSPoint(2.35, 48.85, srid=4326)
-            ),
-            is_primary=False,
-        )
-        AffiliationFactory(
-            person=person,
-            organization=OrganizationFactory(
-                location=GEOSPoint(13.06566, 52.39886, srid=4326)
-            ),
-            is_primary=True,
-        )
-
-        feature = json.loads(person.as_geojson())
-
-        assert feature["geometry"]["coordinates"] == [13.06566, 52.39886]
-
-    def test_a_person_whose_organization_has_no_point_is_not_placed(self):
-        person = PersonFactory()
-        AffiliationFactory(
-            person=person,
-            organization=OrganizationFactory(location=None),
-            is_primary=True,
-        )
-
-        assert person.as_geojson() is None
 
 
 class TestProfileSafety:

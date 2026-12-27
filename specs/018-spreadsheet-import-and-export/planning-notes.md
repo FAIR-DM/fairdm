@@ -79,7 +79,7 @@ guide component rendered for `soilsample` on a page of the same width.
 
 PROTOTYPE.md: "`engine.py` and `resources.py` both know the location column names." The four
 location columns are declared once, in the column model, and everything else reads them from it.
-`fairdm/utils/location/` on `main` already holds the location input and the import columns
+`fairdm/location/` on `main` already holds the location input and the import columns
 (CONTEXT.md, Location): research whether the column model's location columns should be built from
 there rather than written again.
 

@@ -36,7 +36,7 @@
 | `facility` | Facility |
 | `other` | Other |
 
-`Meta` names the model "organization", sets `default_related_name` to `organizations` and adds a geography index on `location`. `is_organization` is `True`, `DEFAULT_IDENTIFIER` is the ROR type and `DEFAULT_IDENTIFIER_ICON` is `"ROR"`.
+`Meta` names the model "organization", sets `default_related_name` to `organizations` and adds a geography index on `location`. `is_organization` is `True` and `DEFAULT_IDENTIFIER` is the ROR type.
 
 ```{literalinclude} ../example/reference/organization.py
 :language: python
@@ -72,12 +72,6 @@ The members below read where an organisation is.
 - **Signature**: `summary`, a property.
 - **What it does**: Joins the type label and the place with ` · `.
 - **Returns**: A `str`, empty when neither is known.
-
-### `as_geojson()`
-
-- **Signature**: `as_geojson()`
-- **What it does**: Builds a GeoJSON feature at `location` with `name`, `description`, `icon` and `url` as properties.
-- **Returns**: A `str`, or `None` without a location.
 
 ### `icon()`
 
@@ -300,7 +294,7 @@ The members below check an organisation and build one from ROR.
 
 ## Manager and queryset
 
-`Organization.objects` is a polymorphic manager built from `OrganizationQuerySet`. The queryset adds the location lookups of {py:class}`~fairdm.utils.location.managers.LocatedQuerySet`, each returning a queryset that combines with any other filter. The lookups are taught in the guide to [locations](../guides/locations.md) and listed in [Location fields](location.md).
+`Organization.objects` is a polymorphic manager built from `OrganizationQuerySet`. The queryset adds the location lookups of {py:class}`~fairdm.location.managers.LocatedQuerySet`, each returning a queryset that combines with any other filter. The lookups are taught in the guide to [locations](../guides/locations.md) and listed in [Location fields](location.md).
 
 ### `inside()`
 

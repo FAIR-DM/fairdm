@@ -25,7 +25,6 @@ from ..abstract import (
 )
 from ..choices import ProjectStatus
 from ..managers import RecordLevelMixin
-from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -148,13 +147,6 @@ class Project(VisibleModel):
         blank=True,
     )
 
-    _metadata = {
-        "title": "name",
-        "description": "get_meta_description",
-        "image": "get_meta_image",
-        "type": "research.project",
-    }
-
     #: The theme colour each lifecycle stage carries on a project card.
     STATUS_BADGE_VARIANTS = {
         STATUS_CHOICES.CONCEPT: "neutral",
@@ -199,7 +191,7 @@ class Project(VisibleModel):
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample
-        from fairdm.utils.location.coverage import spatial_coverage
+        from fairdm.location.coverage import spatial_coverage
 
         openable = Q(visibility=Visibility.PUBLIC)
         if user is not None and user.is_authenticated:
@@ -233,11 +225,6 @@ class Project(VisibleModel):
             models.Index(fields=["status"], name="project_status_idx"),
             trigram_index("name", "project_name_trgm_idx"),
             trigram_index("uuid", "project_uuid_trgm_idx"),
-        ]
-        permissions = [
-            *CORE_PERMISSIONS,
-            ("change_project_metadata", _("Can edit project metadata")),
-            ("change_project_settings", _("Can change project settings")),
         ]
 
 

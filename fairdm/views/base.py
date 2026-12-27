@@ -44,10 +44,6 @@ class FairDMTemplateView(MetadataMixin, MVPTemplateView):
             description = "Learn about our research data portal."
     """
 
-    # Placeholder so a missing template_name does not 500. Remove once
-    # https://github.com/django-mvp/django-mvp/issues/187 is released.
-    template_name = "page_view.html"
-
 
 class FairDMListView(MetadataMixin, MVPListView):
     """Paginated, filterable list page with card layout and SEO metadata support.

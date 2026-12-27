@@ -1,7 +1,7 @@
 from django import forms
 
 from fairdm.contributors.models import Organization
-from fairdm.utils.location.forms import LocationField
+from fairdm.location.forms import LocationField
 
 
 class RepositoryForm(forms.ModelForm):

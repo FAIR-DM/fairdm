@@ -57,7 +57,7 @@ field. Avoid "coordinates" for the stored value, which is always WGS 84, as it w
 
 Declared on `Sample` and `Measurement` in `fairdm/core/sample/models.py` and
 `fairdm/core/measurement/models.py`, with the input, lookups and import columns in
-`fairdm/utils/location/`.
+`fairdm/location/`.
 
 ### Table schema
 
@@ -139,7 +139,7 @@ at its effective location, so one placed only by a sample the viewer may not ope
 
 Avoid "bounding box" for the stored value of a dataset: nothing stores it, and it differs by viewer.
 
-Implemented by `spatial_coverage` in `fairdm/utils/location/coverage.py`, and offered as
+Implemented by `spatial_coverage` in `fairdm/location/coverage.py`, and offered as
 `Dataset.spatial_coverage(user)` and `Project.spatial_coverage(user)`.
 
 ### Portal ID

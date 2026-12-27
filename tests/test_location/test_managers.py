@@ -1,4 +1,4 @@
-"""Tests for the location lookups in ``fairdm.utils.location.managers``."""
+"""Tests for the location lookups in ``fairdm.location.managers``."""
 
 import re
 

@@ -1127,16 +1127,6 @@ Components with no attribute table read what they need from the page's template 
 :end-before: "{# example:"
 ```
 
-### `c-components.object-card`
-
-- **What it does**: A horizontal card summarising a project, dataset, sample or measurement. It reads its inputs from the template context instead of declaring attributes: `object_type`, `object`, `image`, `title`, `date`, `subtitle`, `badge_text`, `description`, `tags`, `contributor` and `organization`.
-
-```{literalinclude} ../example/reference/templates/reference/components.html
-:language: django
-:caption: reference/templates/reference/components.html
-:start-after: "{# example: c-components.object-card #}"
-:end-before: "{# example:"
-```
 
 ### `c-date`
 
@@ -1165,27 +1155,6 @@ Components with no attribute table read what they need from the page's template 
 :end-before: "{# example:"
 ```
 
-### `c-link`
-
-- **What it does**: A link in one of the Bootstrap link colour variants, underlined only on hover when `subtle` is set. Other attributes go to the anchor.
-
-| Attribute | Type | Default | Accepts |
-|---|---|---|---|
-| `href` | string |  | The link target. |
-| `subtle` | boolean |  | Underline the link only when it is hovered. |
-| `variant` | string | `default` | The Bootstrap link colour variant, applied as the class `link-<variant>`. |
-| `class` | string |  | Extra CSS classes for the anchor. |
-
-| Slot | Holds |
-|---|---|
-| default | The link content. |
-
-```{literalinclude} ../example/reference/templates/reference/components.html
-:language: django
-:caption: reference/templates/reference/components.html
-:start-after: "{# example: c-link #}"
-:end-before: "{# example:"
-```
 
 ### `c-list`
 
@@ -1359,20 +1328,6 @@ The cards a listing draws live with their record type, in `fairdm/core/project/`
 :end-before: "{# example:"
 ```
 
-### `c-project.create-button`
-
-- **What it does**: A link to the create-project page that swaps only the page's main content. It reads `create_url` from the template context, not from an attribute.
-
-| Attribute | Type | Default | Accepts |
-|---|---|---|---|
-| `create_url` | string |  | The URL of the create page. Passed through the template context, not as an attribute. |
-
-```{literalinclude} ../example/reference/templates/reference/components.html
-:language: django
-:caption: reference/templates/reference/components.html
-:start-after: "{# example: c-project.create-button #}"
-:end-before: "{# example:"
-```
 
 ### `c-sample.card`
 

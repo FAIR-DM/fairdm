@@ -10,4 +10,3 @@ class FairDMSampleConfig(AppConfig):
     name = "fairdm.core.sample"
     label = "sample"
     verbose_name = _("Sample")
-    verbose_name_plural = _("Sample")

@@ -16,7 +16,7 @@ def create_core(dataset):
 
 
 def station_options():
-    from fairdm.utils.location.db import geography_index, location_constraints
+    from fairdm.location.db import geography_index, location_constraints
 
     # The two lists a model of your own puts in its Meta
     indexes = [geography_index("station_location_geog_idx")]
@@ -49,7 +49,7 @@ def coverage(dataset):
 
 
 def clean_location():
-    from fairdm.utils.location.forms import LocationField
+    from fairdm.location.forms import LocationField
 
     location = LocationField().clean(["49.0094", "8.4115", "112", "5"])
     return location.point.srid, location.elevation, location.uncertainty
@@ -59,7 +59,7 @@ def clean_location():
 def spatial_helpers():
     from django.contrib.gis.geos import Point
 
-    from fairdm.utils.location.managers import Spatial
+    from fairdm.location.managers import Spatial
 
     box = Spatial.polygon((170, -20, -170, -10))
     point = Spatial.point(Point(8.4037, 49.0069))
@@ -69,7 +69,7 @@ def spatial_helpers():
 
 
 def location_columns():
-    from fairdm.utils.location.resources import LOCATION_COLUMNS, location_fields
+    from fairdm.location.resources import LOCATION_COLUMNS, location_fields
 
     return LOCATION_COLUMNS, list(location_fields())
     # (("latitude", "longitude", "location_elevation", "location_uncertainty"), ...)

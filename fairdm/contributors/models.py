@@ -1,6 +1,5 @@
 """Models for people, organisations, their identifiers and their credits on research objects."""
 
-import json
 import logging
 from collections import Counter, defaultdict
 
@@ -13,7 +12,6 @@ from django.contrib.contenttypes.models import ContentType
 from django.contrib.gis.db.models import PointField
 from django.db.models import BigIntegerField, Count, Q
 from django.db.models.functions import Cast, Lower
-from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.encoding import force_str
@@ -22,7 +20,6 @@ from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
 from django_lifecycle import AFTER_CREATE, AFTER_UPDATE, hook
 from django_lifecycle.mixins import LifecycleModelMixin
-from easy_icons import icon
 from easy_thumbnails.fields import ThumbnailerImageField
 from model_utils import FieldTracker
 from mvp.models import PreferencesMixin
@@ -37,9 +34,9 @@ from fairdm.db import models
 from fairdm.db.fields import PartialDateField
 from fairdm.db.indexes import trigram_index
 from fairdm.db.models import PolymorphicModel, PrefetchPolymorphicManager
+from fairdm.location.db import geography_index
 from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility
-from fairdm.utils.location.db import geography_index
 from fairdm.utils.models import PolymorphicMixin
 from fairdm.utils.utils import default_image_path
 
@@ -307,14 +304,6 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
         """
         return False
 
-    def get_identifier_icon(self):
-        """Return the icon for the contributor's default identifier scheme.
-
-        Returns:
-            The rendered icon.
-        """
-        return icon(self.DEFAULT_IDENTIFIER_ICON)
-
     def get_default_identifier(self):
         """Return the contributor's identifier of the default scheme.
 
@@ -338,16 +327,6 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
     def primary_organization(self):
         """The organisation the contributor is shown with: None here, a person overrides it."""
         return None
-
-    def profile_image(self):
-        """Return the URL of the profile image, or of the brand icon when there is none.
-
-        Returns:
-            The image URL.
-        """
-        if self.image:
-            return self.image.url
-        return static("brand/icon.svg")
 
     def get_initials(self):
         """Return initials from the first letter of the first two words in the name.
@@ -514,14 +493,6 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
                 )
         return totals
 
-    def get_credit_counts(self):
-        """Count this contributor's credits for each kind of research output.
-
-        Returns:
-            A map of each credited model's plural verbose name to its count.
-        """
-        return {total["plural"]: total["count"] for total in self.get_credit_totals()}
-
     def to_datacite(self):
         """Export the contributor as a DataCite 4.4 creator or contributor object.
 
@@ -673,17 +644,6 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
             for role in contribution.roles.all()
         )
 
-    def get_recent_contributions(self, limit: int = 5):
-        """Return the contributor's most recent contributions.
-
-        Args:
-            limit: Maximum number of contributions to return.
-
-        Returns:
-            Contributions, newest first.
-        """
-        return self.contributions.select_related("content_type").order_by("-id")[:limit]
-
     def get_contributions_by_type(self, model_name: str):
         """Return the contributor's contributions to one type of object.
 
@@ -806,7 +766,6 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
 
     Attributes:
         DEFAULT_IDENTIFIER: The address of the identifier type shown by default.
-        DEFAULT_IDENTIFIER_ICON: The icon of that identifier type.
         objects: The person manager.
         email: Login address, null for an unclaimed profile created for attribution alone.
         is_claimed: Whether the person has claimed the account.
@@ -818,7 +777,6 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
     """
 
     DEFAULT_IDENTIFIER = ORCID
-    DEFAULT_IDENTIFIER_ICON = "ORCID"
 
     objects = UserManager()  # type: ignore[var-annotated]
 
@@ -1225,33 +1183,6 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
         person, _created = ORCIDTransform.update_or_create(orcid_id)
         return person
 
-    def as_geojson(self):
-        """Return the primary affiliation's organisation location as a GeoJSON feature.
-
-        Returns:
-            The feature as a JSON string, or None when there is no located affiliation.
-        """
-        aff = self.primary_affiliation()
-        if aff and aff.organization.location is not None:
-            org = aff.organization
-            return json.dumps(
-                {
-                    "type": "Feature",
-                    "geometry": {
-                        "type": "Point",
-                        "coordinates": [org.location.x, org.location.y],
-                    },
-                    "properties": {
-                        "name": self.name,
-                        "description": self.profile,
-                        "icon": self.icon(),
-                        "url": self.get_absolute_url(),
-                    },
-                },
-                default=float,
-            )
-        return None
-
     def get_location_display(self):
         """Return the city and country of the organisation the profile names as primary.
 
@@ -1429,9 +1360,6 @@ class Affiliation(models.Model):
         return f"{self.person} - {self.organization}"
 
 
-OrganizationMember = Affiliation
-
-
 class OrganizationRequest(models.Model):
     """A person's request to manage an organization, waiting for somebody to decide it.
 
@@ -1585,7 +1513,6 @@ class Organization(Contributor):
 
     Attributes:
         DEFAULT_IDENTIFIER: The address of the identifier type shown by default.
-        DEFAULT_IDENTIFIER_ICON: The icon of that identifier type.
         type: The kind of institution, from ROR's organisation types.
         members: The people affiliated with the organisation.
         parent: The organisation this one is part of.
@@ -1595,7 +1522,6 @@ class Organization(Contributor):
     """
 
     DEFAULT_IDENTIFIER = ROR
-    DEFAULT_IDENTIFIER_ICON = "ROR"
     is_organization = True
 
     objects = PrefetchPolymorphicManager.from_queryset(OrganizationQuerySet)()  # type: ignore[assignment,misc]
@@ -2056,31 +1982,6 @@ class Organization(Contributor):
             self.affiliations.owners().update(type=Affiliation.MembershipType.ADMIN)
             new_owner_affiliation.type = Affiliation.MembershipType.OWNER
             new_owner_affiliation.save()
-
-    def as_geojson(self):
-        """Return the organisation's location as a GeoJSON feature.
-
-        Returns:
-            The feature as a JSON string, or None when there is no location.
-        """
-        if self.location is None:
-            return None
-        return json.dumps(
-            {
-                "type": "Feature",
-                "geometry": {
-                    "type": "Point",
-                    "coordinates": [self.location.x, self.location.y],
-                },
-                "properties": {
-                    "name": self.name,
-                    "description": self.profile,
-                    "icon": self.icon(),
-                    "url": self.get_absolute_url(),
-                },
-            },
-            default=float,
-        )
 
     def get_location_display(self):
         """Return the organisation's city and country.
@@ -2614,37 +2515,3 @@ class ClaimingAuditLog(models.Model):
     def __str__(self):
         """Return the method, both people and the outcome."""
         return f"{self.method} | {self.source_person} → {self.target_person} | {'✓' if self.success else '✗'}"
-
-
-def forwards():
-    """Keep one primary email address for each user with several, preferring the one matching the user's email."""
-    EmailAddress = apps.get_model("account.EmailAddress")
-    User = apps.get_model(settings.AUTH_USER_MODEL)
-    user_email_field = getattr(settings, "ACCOUNT_USER_MODEL_EMAIL_FIELD", "email")
-
-    def get_users_with_multiple_primary_email():
-        user_uuids = []
-        for email_address_dict in (
-            EmailAddress.objects.filter(primary=True)
-            .values("user")
-            .annotate(Count("user"))
-            .filter(user__count__gt=1)
-        ):
-            user_uuids.append(email_address_dict["user"])
-        return User.objects.filter(uuid__in=user_uuids)
-
-    def unset_extra_primary_emails(user):
-        qs = EmailAddress.objects.filter(user=user, primary=True)
-        primary_email_addresses = list(qs)
-        if not primary_email_addresses:
-            return
-        primary_email_address = primary_email_addresses[0]
-        if user_email_field:
-            for address in primary_email_addresses:
-                if address.email.lower() == getattr(user, user_email_field, "").lower():
-                    primary_email_address = address
-                    break
-        qs.exclude(uuid=primary_email_address.uuid).update(primary=False)
-
-    for user in get_users_with_multiple_primary_email().iterator():
-        unset_extra_primary_emails(user)

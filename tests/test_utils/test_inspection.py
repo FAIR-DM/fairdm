@@ -88,9 +88,9 @@ class TestFieldInspector:
         assert not inspector.should_exclude_field("name")
         assert not inspector.should_exclude_field("collected_at")
 
-    def test_get_safe_fields(self):
+    def test_get_default_fields(self):
         inspector = FieldInspector(TestSampleModel)
-        safe_fields = inspector.get_safe_fields()
+        safe_fields = inspector.get_default_fields()
 
         assert "name" in safe_fields
         assert "description" in safe_fields
@@ -103,157 +103,13 @@ class TestFieldInspector:
         assert "analyzed_at" not in safe_fields  # auto_now_add
         assert "internal_id" not in safe_fields  # editable=False
 
-    def test_get_safe_fields_with_custom_exclude(self):
+    def test_get_default_fields_with_custom_exclude(self):
         inspector = FieldInspector(TestSampleModel)
-        safe_fields = inspector.get_safe_fields(exclude=["name", "description"])
+        safe_fields = inspector.get_default_fields(exclude=["name", "description"])
 
         assert "name" not in safe_fields
         assert "description" not in safe_fields
         assert "collected_at" in safe_fields
-
-    def test_get_date_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        date_fields = inspector.get_date_fields()
-
-        assert "collected_at" in date_fields
-        assert "analyzed_at" in date_fields
-        assert "modified" in date_fields
-        assert "name" not in date_fields
-
-    def test_get_choice_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        choice_fields = inspector.get_choice_fields()
-
-        assert "status" in choice_fields
-        assert "name" not in choice_fields
-
-    def test_get_relation_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        relation_fields = inspector.get_relation_fields()
-
-        assert "parent" in relation_fields
-        assert "name" not in relation_fields
-
-    def test_get_text_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        text_fields = inspector.get_text_fields()
-
-        assert "name" in text_fields
-        assert "description" in text_fields
-        assert "collected_at" not in text_fields
-
-    def test_get_boolean_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        boolean_fields = inspector.get_boolean_fields()
-
-        assert "is_published" in boolean_fields
-        assert "name" not in boolean_fields
-
-    def test_get_numeric_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        numeric_fields = inspector.get_numeric_fields()
-
-        assert "count" in numeric_fields
-        assert "measurement" in numeric_fields
-        assert "name" not in numeric_fields
-
-    def test_get_file_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        file_fields = inspector.get_file_fields()
-
-        assert "image" in file_fields
-        assert "document" in file_fields
-        assert "name" not in file_fields
-
-    def test_each_field_type_suggests_its_own_widget(self):
-        inspector = FieldInspector(TestSampleModel)
-        expected = {
-            "collected_at": "DateInput",
-            "analyzed_at": "SplitDateTimeWidget",
-            "image": "ImageWidget",
-            "document": "FileInput",
-            "parent": "Select",
-            "description": "Textarea",
-            "website": "URLInput",
-            "contact_email": "EmailInput",
-            "status": "RadioSelect",
-            "is_published": "CheckboxInput",
-        }
-
-        suggested = {name: inspector.suggest_widget(name) for name in expected}
-
-        assert suggested == expected
-
-    def test_each_field_type_suggests_its_own_filter(self):
-        inspector = FieldInspector(TestSampleModel)
-        expected = {
-            "collected_at": "DateFromToRangeFilter",
-            "is_published": "BooleanFilter",
-            "status": "MultipleChoiceFilter",
-            "parent": "ModelChoiceFilter",
-            "count": "RangeFilter",
-            "name": "CharFilter",
-        }
-
-        suggested = {name: inspector.suggest_filter_type(name) for name in expected}
-
-        assert suggested == expected
-
-    def test_get_default_list_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        list_fields = inspector.get_default_list_fields()
-
-        assert "name" in list_fields
-
-        assert "status" in list_fields
-
-        assert "description" not in list_fields
-
-        assert len(list_fields) <= 5
-
-    def test_get_default_filter_fields(self):
-        inspector = FieldInspector(TestSampleModel)
-        filter_fields = inspector.get_default_filter_fields()
-
-        assert "collected_at" in filter_fields
-
-        assert "status" in filter_fields
-
-        assert "is_published" in filter_fields
-
-        assert "parent" in filter_fields
-
-    def test_group_fields_for_admin(self):
-        inspector = FieldInspector(TestSampleModel)
-        groups = inspector.group_fields_for_admin()
-
-        assert "Basic Information" in groups
-        assert "Dates" in groups
-        assert "Status & Settings" in groups
-
-        assert "name" in groups["Basic Information"]
-        assert "collected_at" in groups["Dates"]
-        assert "status" in groups["Status & Settings"]
-
-    def test_get_field_info(self):
-        inspector = FieldInspector(TestSampleModel)
-
-        info = inspector.get_field_info("name")
-        assert info["exists"] is True
-        assert info["name"] == "name"
-        assert info["type"] == "CharField"
-        assert info["required"] is True
-        assert info["suggested_widget"] is None
-
-        info = inspector.get_field_info("collected_at")
-        assert info["exists"] is True
-        assert info["type"] == "DateField"
-        assert info["suggested_widget"] == "DateInput"
-        assert info["suggested_filter"] == "DateFromToRangeFilter"
-
-        info = inspector.get_field_info("nonexistent")
-        assert info["exists"] is False
-
 
 class TestDefaultFields:
     # Two divergent copies of this rule once ran in the same request path, so the API and the admin

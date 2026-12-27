@@ -82,7 +82,6 @@ class PortalRoles:
             "dataset.change_datasetidentifier",
             "dataset.delete_datasetidentifier",
             "dataset.import_data",
-            "dataset.can_publish",
             "sample.view_sample",
             "sample.add_sample",
             "sample.change_sample",
@@ -288,7 +287,6 @@ class PortalRoles:
         A declared permission with no matching row yet is skipped rather than raised on:
         `INSTALLED_APPS` lists `fairdm` before the apps whose permissions these roles need, so an
         early `post_migrate` pass sees an incomplete set and a later pass converges.
-        `dataset.can_publish` currently has no model declaring it and is skipped the same way.
 
         A role with no declared permissions (the Developer) returns early, because an empty `Q()`
         matches every `Permission` row rather than none.

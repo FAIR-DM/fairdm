@@ -1,6 +1,6 @@
 """Common utilities and helpers used throughout the FairDM framework.
 
-Includes form helpers, permission utilities and data processing functions. Names load lazily
+Includes form helpers and data processing functions. Names load lazily
 to avoid import cycles during Django startup.
 """
 

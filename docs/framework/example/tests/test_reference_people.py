@@ -155,12 +155,6 @@ def test_initials():
 
 
 @pytest.mark.django_db
-def test_profile_image_falls_back_to_the_brand_icon():
-    person = PersonFactory()
-    assert person.profile_image().endswith("brand/icon.svg")
-
-
-@pytest.mark.django_db
 def test_links_and_languages_are_shaped_for_display():
     person = PersonFactory(
         links=["https://www.github.com/ada", "javascript:alert(1)"], lang=["en", "xx"]
@@ -205,7 +199,7 @@ def test_default_identifier_reads_the_identifier_of_the_default_type():
 def test_credited_records_reach_the_contributor(core):
     person = PersonFactory()
     other = PersonFactory()
-    contribution = person.add_to(core, roles=[COLLECTION])
+    person.add_to(core, roles=[COLLECTION])
     other.add_to(core)
 
     assert person.has_contribution_to(core) is True
@@ -216,9 +210,7 @@ def test_credited_records_reach_the_contributor(core):
     assert person.get_credit_totals() == [
         {"singular": "sample", "plural": "samples", "count": 1}
     ]
-    assert person.get_credit_counts() == {"samples": 1}
     assert person.get_role_counts() == {"Collector": 1}
-    assert list(person.get_recent_contributions()) == [contribution]
     assert list(person.get_collaborators()) == [other]
     assert person.get_collaborators()[0].collaboration_count == 1
     assert [c.kind for c in person.get_visible_contributions(AnonymousUser())] == [
@@ -479,7 +471,6 @@ def test_orcid_icon_and_member_since():
     assert PersonFactory(is_claimed=True).member_since is not None
     assert person.portal_roles == []
     assert person.get_provider("orcid") is None
-    assert person.as_geojson() is None
 
 
 @pytest.mark.django_db
@@ -522,7 +513,6 @@ def test_organization_fields_declare_the_quoted_values():
     )
     assert field(Organization, "members").remote_field.through is Affiliation
     assert Organization._meta.default_related_name == "organizations"
-    assert Organization.DEFAULT_IDENTIFIER_ICON == "ROR"
 
 
 @pytest.mark.django_db
@@ -540,8 +530,6 @@ def test_organization_summary_location_and_coordinates():
     assert org.get_location_display() == "Potsdam, Germany"
     assert (org.lat, org.lon) == (52.39, 13.06)
     assert org.icon() == "organization"
-    assert '"type": "Feature"' in org.as_geojson()
-    assert Organization(name="X").as_geojson() is None
     assert Organization(name="X").get_location_display() is None
     assert Organization(name="X").summary == ""
     assert Organization(name="X").lat is None
@@ -738,9 +726,6 @@ def test_affiliation_fields():
         "unique_affiliation_person_organization",
         "unique_primary_affiliation_per_person",
     ]
-    from fairdm.contributors.models import OrganizationMember
-
-    assert OrganizationMember is Affiliation
 
 
 @pytest.mark.django_db
@@ -1087,7 +1072,6 @@ def test_identifier_resolver_urls_and_messages():
     )
     assert orcid.resolver_url == "https://orcid.org/0000-0002-1825-0097"
     assert orcid.get_root_url() == "https://orcid.org/"
-    assert person.get_identifier_icon() is not None
 
     org = OrganizationFactory()
     ror = ContributorIdentifier.objects.create(

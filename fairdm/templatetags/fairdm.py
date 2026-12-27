@@ -7,10 +7,8 @@ from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist
 from django.db import models
 from django.template.loader import render_to_string
-from django.urls import reverse
 from django.utils.safestring import mark_safe
 from mvp.templatetags.mvp import in_section
-from pint.delegates.formatter.plain import PrettyFormatter
 from quantityfield import settings as qsettings
 
 from fairdm.core.vocabularies import notation
@@ -20,37 +18,6 @@ from fairdm.views.permalink import get_permalink
 register = template.Library()
 logger = logging.getLogger(__name__)
 ureg = qsettings.DJANGO_PINT_UNIT_REGISTER
-
-
-class MyFormatter(PrettyFormatter):
-    """A pint formatter that prints quantities with two decimals and unit symbols."""
-
-    default_format = ".2f~P"
-
-    def format_uncertainty(
-        self,
-        uncertainty,
-        unc_spec: str = "",
-        sort_func=None,
-        **babel_kwds,
-    ) -> str:
-        """Format an uncertainty with spaces around the ``±`` sign."""
-        unc_spec = unc_spec.replace("~", "")
-        return format(uncertainty, unc_spec).replace("±", " ± ")
-
-    def format_measurement(
-        self,
-        measurement,
-        meas_spec="",
-        sort_func=None,
-        **babel_kwds,
-    ) -> str:
-        """Format a measurement without the surrounding parentheses."""
-        result = super().format_measurement(
-            measurement, meas_spec, sort_func, **babel_kwds
-        )
-        result = result.replace("(", "").replace(")", "")
-        return result
 
 
 @register.simple_tag(takes_context=True)
@@ -92,12 +59,14 @@ def unit(unit):
         unit: A unit, or a unit string such as ``"m"`` or ``"m/s"``.
 
     Returns:
-        The unit as text.
+        The unit as text, or the input unchanged when it is neither a string nor a unit.
     """
     if isinstance(unit, str):
         u = ureg.Unit(unit)
     elif isinstance(unit, ureg.Unit):
         u = unit
+    else:
+        return unit
 
     return f"{u:~P}"
 
@@ -194,23 +163,6 @@ def get_fields(obj, fields):
 
 
 @register.simple_tag
-def edit_url(obj, fields=None):
-    """Return the update URL for an instance.
-
-    Args:
-        obj: The model instance, which needs a ``uuid``.
-        fields: Field names to restrict the form to, sent as a ``fields`` query parameter.
-
-    Returns:
-        The update URL, with the ``fields`` query parameter when ``fields`` is given.
-    """
-    url = reverse(f"{obj._meta.model_name}-update", kwargs={"uuid": obj.uuid})
-    if fields:
-        return f"{url}?fields={','.join(fields)}"
-    return url
-
-
-@register.simple_tag
 def avatar_url(contributor, **kwargs):
     """Return the contributor's image URL, or the default user icon markup when there is none.
 
@@ -266,34 +218,6 @@ def thumbnail_url(source, alias):
         return ""
 
 
-@register.simple_tag(takes_context=True)
-def plugin_url(context, view_name, *args, **kwargs):
-    """Return the URL of a plugin view for the current object.
-
-    Deprecated: use ``{% plugin_url %}`` from
-    ``fairdm.plugins.templatetags.plugin_tags``, which replaces this tag.
-
-    Args:
-        context: The template context, which supplies the object.
-        view_name: The plugin view name.
-        *args: Positional arguments for the URL.
-        **kwargs: Keyword arguments for the URL.
-
-    Returns:
-        The URL, or an empty string when the context holds no object.
-    """
-    from fairdm.plugins.utils import reverse
-
-    obj = context.get("non_polymorphic_object")
-    if not obj:
-        obj = context.get("object")
-
-    if not obj:
-        return ""
-
-    return reverse(obj, view_name, *args, **kwargs)
-
-
 @register.filter
 def safe_markdown(content):
     """Render markdown to sanitised HTML, safe to output without further escaping.
@@ -305,42 +229,6 @@ def safe_markdown(content):
         The sanitised HTML, marked safe.
     """
     return mark_safe(markdownify(content))
-
-
-@register.filter
-def has_perms(permission_obj, perms):
-    """Check whether any of the comma-separated permissions is in the permission object.
-
-    Args:
-        permission_obj: A collection of permission names.
-        perms: Comma-separated permission names.
-
-    Returns:
-        ``True`` when at least one of them is present.
-    """
-    return any(perm in permission_obj for perm in perms.split(","))
-
-
-@register.simple_tag(takes_context=True)
-def has_permission(context, perms):
-    """Check whether the user holds any of the comma-separated permissions.
-
-    Checks the context's ``user_permissions`` first, then falls back to the user's own permissions.
-
-    Args:
-        context: The template context.
-        perms: Comma-separated permission names.
-
-    Returns:
-        ``True`` when at least one permission is held.
-    """
-    permission_obj = context.get("user_permissions", [])
-    if any(perm in permission_obj for perm in perms.split(",")):
-        return True
-    user = context.get("user", None)
-    if not user:
-        return False
-    return any(user.has_perm(perm) for perm in perms.split(","))
 
 
 @register.simple_tag

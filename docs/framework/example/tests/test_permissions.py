@@ -72,7 +72,6 @@ def test_each_permission_asks_for_one_level():
     assert REQUIRED_LEVEL["view_sample"] == ContributionLevel.VIEW
     assert REQUIRED_LEVEL["change_sample"] == ContributionLevel.EDIT
     assert REQUIRED_LEVEL["delete_sample"] == ContributionLevel.MANAGE
-    assert REQUIRED_LEVEL["add_contributor"] == ContributionLevel.MANAGE
 
 
 @pytest.mark.django_db

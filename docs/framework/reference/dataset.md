@@ -255,4 +255,4 @@ A published dataset cannot be deleted. An unpublished dataset is deleted, public
 
 ## Permissions
 
-A dataset declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `import_data`, `can_publish`, `change_dataset_metadata` and `change_dataset_settings`, beside Django's four. A person holds each one through the level they have on the dataset, as the [permissions guide](../guides/permissions.md) sets out.
+A dataset declares `import_data`, beside Django's four. A person holds each one through the level they have on the dataset, as the [permissions guide](../guides/permissions.md) sets out.

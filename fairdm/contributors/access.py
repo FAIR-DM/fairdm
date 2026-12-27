@@ -24,15 +24,7 @@ REQUIRED_LEVEL = {
         for action in ("add", "change")
     },
     "import_data": ContributionLevel.EDIT,
-    "modify_metadata": ContributionLevel.EDIT,
-    "change_project_metadata": ContributionLevel.EDIT,
-    "change_dataset_metadata": ContributionLevel.EDIT,
     **{f"delete_{model}": ContributionLevel.MANAGE for model in _CORE_MODELS},
-    "add_contributor": ContributionLevel.MANAGE,
-    "modify_contributor": ContributionLevel.MANAGE,
-    "change_project_settings": ContributionLevel.MANAGE,
-    "change_dataset_settings": ContributionLevel.MANAGE,
-    "can_publish": ContributionLevel.MANAGE,
 }
 
 

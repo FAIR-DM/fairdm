@@ -27,9 +27,9 @@ from quantityfield.fields import QuantityFieldMixin
 
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
+from fairdm.location.resources import LOCATION_COLUMNS
 from fairdm.registry.config import flatten_fields
 from fairdm.utils.inspection import FieldInspector
-from fairdm.utils.location.resources import LOCATION_COLUMNS
 
 KIND_LABELS = {
     "id": _("Portal ID"),

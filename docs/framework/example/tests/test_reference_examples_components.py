@@ -60,7 +60,7 @@ class OrganizationForm(forms.Form):
 PAGE_CONTEXT = {"c-onboarding.affiliation-details": {"form": OrganizationForm()}}
 
 # Entries whose own template names a component the package does not ship.
-BROKEN = {"c-organization-card", "c-project.create-button"}
+BROKEN = {"c-organization-card"}
 
 # Text an example gives a component as a plain value or as a slot.
 SHOWN = re.compile(

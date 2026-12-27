@@ -64,7 +64,7 @@ class TestBaseViews:
     def test_the_defaults_the_page_gives_are_the_ones_the_views_have(self):
         assert FairDMListView.paginate_by == 25
         assert FairDMTableView.paginate_by == 100
-        assert FairDMTemplateView.template_name == "page_view.html"
+        assert FairDMTemplateView.template_name == "mvp/placeholder_view.html"
         assert FairDMTableView.table_fit == "screen"
         assert FairDMTableView.table_filters_as == "drawer"
         assert FairDMDeleteView.show_related_objects is False

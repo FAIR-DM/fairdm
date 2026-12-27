@@ -21,11 +21,10 @@ def identify(ada):
 
 def class_attributes():
     """Read the attributes the concrete classes declare."""
-    from fairdm.contributors.models import Organization, Person
+    from fairdm.contributors.models import Person
 
     return (
         Person.is_organization,  # False
-        Organization.DEFAULT_IDENTIFIER_ICON,  # "ROR"
     )
 
 

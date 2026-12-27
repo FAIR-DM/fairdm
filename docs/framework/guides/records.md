@@ -44,7 +44,7 @@ The four models inherit one set of fields from `BaseModel` and `fairdm.db.models
 | `options` | A JSON value for settings of your own |
 | `added`, `modified` | When the record was created and last saved. Neither is editable |
 
-A record also answers `get_absolute_url()`, `get_api_url()` (`None` when its class has no API route), `get_abstract()` and the credit methods `add_contributor()`, `is_contributor()` and `get_direct_contributors()`. `add_contributor()` credits through [`Crediting`](contributors-and-credit.md), the one place a record's credit changes. The full signatures are in the [Python API](../reference/python-api.md), and the fields of [`Project`](../reference/project.md) and [`Dataset`](../reference/dataset.md) are on their pages.
+A record also answers `get_absolute_url()`, `get_api_url()` (`None` when its class has no API route), `get_abstract()` and the credit methods `add_contributor()` and `is_contributor()`. `add_contributor()` credits through [`Crediting`](contributors-and-credit.md), the one place a record's credit changes. The full signatures are in the [Python API](../reference/python-api.md), and the fields of [`Project`](../reference/project.md) and [`Dataset`](../reference/dataset.md) are on their pages.
 
 ## Samples and measurements
 

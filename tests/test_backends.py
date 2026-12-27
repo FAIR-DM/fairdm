@@ -101,9 +101,9 @@ class TestPortalRoleBackend:
 
 
 @pytest.mark.django_db
-class TestImportAndPublishGatePermissions:
-    # The import and publish gates ask has_perm(f"{app_label}.import_data", instance),
-    # the dotted spelling this backend requires. A bare codename is refused by design.
+class TestImportGatePermission:
+    # The import gate asks has_perm(f"{app_label}.import_data", instance), the dotted
+    # spelling this backend requires. A bare codename is refused by design.
     def test_a_data_curator_is_admitted_to_import_on_a_dataset_they_did_not_create(
         self,
     ):
@@ -129,17 +129,6 @@ class TestImportAndPublishGatePermissions:
         )
 
         assert contributor.has_perm("dataset.import_data", dataset)
-
-    def test_a_contributor_holding_the_object_level_row_is_admitted_to_publish(self):
-        contributor = PersonFactory()
-        dataset = DatasetFactory()
-        ContributionFactory(
-            content_object=dataset,
-            contributor=contributor,
-            level=ContributionLevel.MANAGE,
-        )
-
-        assert contributor.has_perm("dataset.can_publish", dataset)
 
 
 @pytest.mark.django_db

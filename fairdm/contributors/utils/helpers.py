@@ -1,4 +1,4 @@
-"""Helpers for contributor avatars, role checks and contributions."""
+"""Helper that resolves a contributor's avatar."""
 
 import logging
 
@@ -32,27 +32,3 @@ def avatar_url(contributor, size=None):
             exc_info=True,
         )
         return None
-
-
-def current_user_has_role(request, obj, role):
-    """Check whether the signed-in user holds any of the roles on an object.
-
-    Args:
-        request: The current request.
-        obj: A project, dataset or sample with contributors.
-        role: The address of a role, or a list of them.
-
-    Returns:
-        True when the user's contribution to the object includes any of the roles.
-    """
-    current_user = request.user
-    if not current_user.is_authenticated:
-        return False
-
-    if not isinstance(role, list):
-        role = [role]
-
-    if contribution_obj := obj.contributors.filter(contributor=current_user).first():
-        return contribution_obj.roles.filter(uri__in=role).exists()
-
-    return False

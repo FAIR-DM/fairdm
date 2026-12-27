@@ -6,13 +6,14 @@ This page is for maintainers who change the view classes in `fairdm/views/base.p
 
 Each of the seven classes is django-meta's `MetadataMixin` listed ahead of one django-mvp view. Add behaviour here only when every portal view should receive it. Behaviour that belongs to one page goes in that page's view.
 
-Three classes add nothing beyond the composition:
+Four classes add nothing beyond the composition:
 
+- `FairDMTemplateView`
 - `FairDMDetailView`
 - `FairDMCreateView`
 - `FairDMUpdateView`
 
-`FairDMTemplateView` sets a default `template_name`. `FairDMListView` and `FairDMTableView` set `paginate_by`. `FairDMDeleteView` adds only the metadata mixin to django-mvp's deletion page: django-mvp handles restricted relations and the `?back` address itself.
+`FairDMTemplateView` sets no `template_name`, so a view that names none shows django-mvp's placeholder page. `FairDMListView` and `FairDMTableView` set `paginate_by`. `FairDMDeleteView` adds only the metadata mixin to django-mvp's deletion page: django-mvp handles restricted relations and the `?back` address itself.
 
 ## Docstrings
 

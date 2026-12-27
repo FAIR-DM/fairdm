@@ -22,10 +22,7 @@ from fairdm.contributors.services.withholding import (
     Withholding,
     WithholdingRefused,
 )
-from fairdm.contributors.tasks import (
-    detect_duplicate_contributors,
-    sync_contributor_identifier,
-)
+from fairdm.contributors.tasks import sync_contributor_identifier
 from fairdm.contributors.utils.transforms import (
     contributor_to_csljson,
     contributor_to_datacite,
@@ -247,13 +244,11 @@ class TestDuplicateDetection:
         first = PersonFactory(name="Ada Twin", first_name="", last_name="")
         second = PersonFactory(name="Ada Twin", first_name="", last_name="")
         assert [c["person"] for c in find_duplicate_candidates(first)] == [second]
-        assert detect_duplicate_contributors()["groups_found"] == 1
 
         Withholding(first).withhold(by=decider)
         Withholding(second).withhold(by=decider)
 
         assert find_duplicate_candidates(first) == []
-        assert detect_duplicate_contributors()["groups_found"] == 0
 
 
 @pytest.mark.django_db

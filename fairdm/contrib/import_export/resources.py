@@ -18,7 +18,7 @@ from import_export import fields, resources
 
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
-from fairdm.utils.location.resources import (
+from fairdm.location.resources import (
     LOCATION_COLUMNS,
     LocatedResourceMixin,
     location_fields,

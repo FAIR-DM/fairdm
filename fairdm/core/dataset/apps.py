@@ -10,4 +10,3 @@ class FairDMDatasetConfig(AppConfig):
     name = "fairdm.core.dataset"
     label = "dataset"
     verbose_name = _("Dataset")
-    verbose_name_plural = _("Dataset")

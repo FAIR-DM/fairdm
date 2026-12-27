@@ -125,14 +125,10 @@
 <c-entrance.aside name="Sediment Cores" description="Cores from Lake Constance" authority="Institute of Limnology" authority_url="https://example.org" />
 {# example: c-actions.pending #}
 <c-actions.pending label="Publish" icon="upload" reason="Publishing is not available yet." />
-{# example: c-components.object-card #}
-<c-components.object-card />
 {# example: c-date #}
 <c-date :date="sample.collected" :precision="1" />
 {# example: c-icons.orcid #}
 <c-icons.orcid />
-{# example: c-link #}
-<c-link href="{{ sample.get_absolute_url }}" subtle>{{ sample.name }}</c-link>
 {# example: c-list #}
 <c-list title="Loans" label="Loans of this sample">
   <c-list.row>…</c-list.row>
@@ -160,8 +156,6 @@
 <c-dataset.card :object="dataset" />
 {# example: c-project.card #}
 <c-project.card :object="project" />
-{# example: c-project.create-button #}
-<c-project.create-button />
 {# example: c-sample.card #}
 <c-sample.card :object="sample" />
 {# example: c-mvp-community.activity.entry #}

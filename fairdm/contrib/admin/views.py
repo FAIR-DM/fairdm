@@ -4,25 +4,15 @@ import os
 import tempfile
 
 from django import forms
+from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth.decorators import user_passes_test
+from django.core.exceptions import PermissionDenied
 from django.core.management import call_command
 from django.shortcuts import redirect, render
-from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views import View
 
-
-def superuser_required(view_func):
-    """Restrict a view to active superusers.
-
-    Args:
-        view_func: The view to protect.
-
-    Returns:
-        The view wrapped so other users are sent to the login page.
-    """
-    return user_passes_test(lambda u: u.is_active and u.is_superuser)(view_func)
+from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS
 
 
 class FixtureUploadForm(forms.Form):
@@ -47,11 +37,41 @@ def get_full_extension(filename):
     return ext
 
 
-@method_decorator(superuser_required, name="dispatch")
 class FixtureUploadView(View):
-    """Upload a fixture file and load it with ``loaddata``."""
+    """Upload a fixture file and load it with ``loaddata``.
+
+    Only an active superuser may use it, and never on a production portal: a fixture
+    writes past every rule the forms apply and can overwrite accounts and permissions.
+    """
 
     template_name = "admin/fixture_upload_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Answer 403 in production and to anyone who is not an active superuser.
+
+        Args:
+            request: The incoming request.
+            *args: Positional URL arguments, passed on to the view.
+            **kwargs: Keyword URL arguments, passed on to the view.
+
+        Returns:
+            The response of the method that handles the request.
+
+        Raises:
+            PermissionDenied: The portal runs in production, or the user is not an
+                active superuser.
+        """
+        if (
+            getattr(settings, "DJANGO_ENV", "production")
+            not in NON_PRODUCTION_ENVIRONMENTS
+        ):
+            raise PermissionDenied(
+                _("Fixtures cannot be loaded on a production portal.")
+            )
+        user = request.user
+        if not (user.is_active and user.is_superuser):
+            raise PermissionDenied(_("Only a superuser may load a fixture."))
+        return super().dispatch(request, *args, **kwargs)
 
     def get(self, request):
         """Render the empty upload form."""
