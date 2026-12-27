@@ -1,8 +1,8 @@
 # 4. Publish the terms of use
 
-Your portal holds other people's work, so you ask everyone who signs in to agree to how it may be used. You publish the terms, and they are in force at once.
+Your portal holds other people's work, so you ask everyone who signs in to agree to how it may be used. The terms are in force the moment you publish them.
 
-In this part you write your portal's terms of use as a document, add its first version, check how it reads and publish it. You finish with your colleague asked to agree the next time they open a page.
+In this part you add a document for your terms of use, write its first version, preview it and publish it. You finish with your colleague asked to agree to the terms the next time they open a page.
 
 ## Add the document
 
@@ -11,7 +11,7 @@ In this part you write your portal's terms of use as a document, add its first v
 3. Leave **Kind** as **Agreed to** and **Enforced** ticked.
 4. Choose **Save and continue editing**.
 
-The page's address ends in the document's number, such as `/admin/mvp_compliance/document/1/change/`. Note the number.
+You see the message "The document “Terms of use” was added successfully. You may edit it again below." The page's address ends in the document's number, such as `/admin/mvp_compliance/document/1/change/`. Note the number.
 
 ## Write its first version
 
@@ -21,7 +21,7 @@ The page's address ends in the document's number, such as `/admin/mvp_compliance
    https://cores.example.org/admin/mvp_compliance/version/add/?document=1
    ```
 
-2. In **Markdown**, write the terms. A short text will do for now:
+2. In **Markdown**, write the terms. A short text is enough for now:
 
    ```markdown
    # Terms of use
@@ -30,19 +30,19 @@ The page's address ends in the document's number, such as `/admin/mvp_compliance
    reused by anyone under the licence you choose for it, with credit to you.
    ```
 
-3. Choose **Save**. The version is listed as a draft.
+3. Choose **Save**. You see the message "The version “Terms of use (draft)” was added successfully.", and the version is listed with the status **Draft**.
 
 ## Preview and publish
 
-1. Choose the draft, then **Preview**. The page shows the terms exactly as a reader will be served them.
-2. Go back to the draft and choose **Publish**. Read the confirmation page and choose **Publish** again.
+1. Choose the draft, then **Preview**. The page is headed "This is what a reader will be served" and shows the terms as a reader sees them.
+2. Choose **Back to this version**, then **Publish**. The page asks "Publish this version?". Choose **Publish** again.
 
 The page reads "Version 2026.1 of Terms of use is now published.", with the year it is now.
 
 ## See the result
 
-Open `https://cores.example.org/legal/terms-of-use/` in the private window, where you are signed in as yourself. Ask your colleague to open any page of the portal. They are taken to a page headed **Documents to agree to**, which lists the terms, and they return to where they were going once they choose **Agree and continue**.
+In the private window, where you are signed in as yourself, open `https://cores.example.org/legal/terms-of-use/`. It shows the terms as version 2026.1. Ask your colleague to open any page of your portal. They land on a page headed "Documents to agree to", which lists the terms. Once they tick **I agree** and choose **Agree and continue**, they go on to the page they asked for.
 
-To correct the terms later, you write their next version, because a published version never changes, as [Legal documents](../guides/legal-documents.md) describes.
+To correct the terms later, you write a new version, because a published version never changes, as [Legal documents](../guides/legal-documents.md) describes.
 
 In [part 5](5-check-the-configuration.md), you check what the portal's configuration still needs.

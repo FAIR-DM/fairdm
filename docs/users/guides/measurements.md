@@ -15,7 +15,7 @@ A measurement is one result: a pH value, an XRF reading, a grain-size curve. Eac
 
 You [import measurements from a spreadsheet](importing-records.md), one type to a file, and you can undo the whole import if something goes wrong.
 
-Every measurement has a type, chosen when you import it. Your portal defines the kinds of measurement its community makes, and each type adds the fields its result needs, such as a value, its uncertainty and its unit, or a detection limit. Where your portal describes a type, select the type's badge on a measurement's page to read about it, with the standard it follows and the protocol it cites.
+You choose a type for every measurement when you import it. The types your portal offers are the kinds of measurement its community makes, and each adds the fields its result needs, such as a value, its uncertainty and its unit, or a detection limit. Where your portal describes a type, select the type's badge on a measurement's page to read about it, with the standard it follows and the protocol it cites.
 
 Each row of your file names its sample in the [**Sample** column](../reference/import-file-columns.md), by the sample's **Local ID** when the sample is in the same dataset, or by its **Portal ID** when it's anywhere else. So import your samples before their measurements.
 
@@ -67,11 +67,11 @@ Only people who can open the sample see the location your measurement borrows fr
 
 ## Citing a measurement
 
-Most measurements are cited through their dataset, and a measurement's citation offers a **Cite the dataset** link for that. When a single measurement carries a DOI of its own, its citation points to the DOI. Add one with **Edit** beside **Identifiers** in the measurement's **Details** panel, [as on any record](editing-and-deleting.md#add-identifiers).
+You usually cite a measurement through its dataset, and a measurement's citation offers a **Cite the dataset** link for that. When a single measurement carries a DOI of its own, its citation points to the DOI. Add one with **Edit** beside **Identifiers** in the measurement's **Details** panel, [as on any record](editing-and-deleting.md#add-identifiers).
 
 ## Who can see it
 
-A measurement has no privacy setting of its own. It follows its dataset, so while the dataset is private, or public but not yet published, only the people credited on it or its project can open the measurement. You'll find only the measurements of published datasets in the **Measurements** list in the navigation, one table for each type. You find your own unpublished measurements on your dataset's **Measurements** tab.
+You never set privacy on a measurement. It follows its dataset, so while the dataset is private, or public but not yet published, only the people credited on it or its project can open the measurement. The **Measurements** list in the navigation holds only the measurements of published datasets, one table for each type. You find your own unpublished measurements on your dataset's **Measurements** tab.
 
 ## Delete a measurement
 

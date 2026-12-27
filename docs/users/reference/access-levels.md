@@ -13,26 +13,26 @@ Everyone credited on a project, dataset, sample or measurement holds one of thre
 
 ## Can view
 
-- **On screen**: **Open this … while it is private.**, with the kind of record in place of the dots.
-- **What it allows**: Opening the record and every page of it, even while it's private. On a dataset, that includes its samples and measurements before the dataset is published.
-- **What it doesn't**: Changing anything.
-- **Given**: To everyone you add as a contributor, until you choose another level.
+- On screen: **Open this … while it is private.**, with the kind of record in place of the dots.
+- What it allows: Opening the record and every page of it, even while it's private. On a dataset, that includes its samples and measurements before the dataset is published.
+- What it doesn't: Changing anything.
+- Given: To everyone you add as a contributor, until you choose another level.
 
 For example, give the external examiner of a thesis **Can view** on the Lake Aurelia sediment cores dataset, so they can read the data while it's still private.
 
 ## Can edit
 
-- **On screen**: **Also change this … and the data in it.**
-- **What it allows**: Everything **Can view** allows, and changing the record's details, descriptions, dates, identifiers and keywords. On a dataset, also importing samples and measurements into it, opening its past imports and undoing an import. On a dataset or sample, also adding records under it through the API.
-- **What it doesn't**: Changing who is credited, changing the record's visibility, moving it to another parent, or deleting it.
+- On screen: **Also change this … and the data in it.**
+- What it allows: Everything **Can view** allows, and changing the record's details, descriptions, dates, identifiers and keywords. On a dataset, also importing samples and measurements into it, opening its past imports and undoing an import. On a dataset or sample, also adding records under it through the API.
+- What it doesn't: Changing who is credited, changing the record's visibility, moving it to another parent, or deleting it.
 
 For example, give the student who logs the cores **Can edit** on the dataset, so they can import each new batch of samples without being able to delete anything.
 
 ## Can manage
 
-- **On screen**: **Also change its contributors and their access, change its visibility and delete it.**
-- **What it allows**: Everything **Can edit** allows, and adding, removing and reordering contributors, changing their roles and levels, switching the record between **Private** and **Public**, moving it to another project or dataset, and deleting it.
-- **Given**: To you, on every project or dataset you create, and on every record you create through the API. Samples and measurements you import aren't credited to anyone, and everyone's access to them comes from the dataset.
+- On screen: **Also change its contributors and their access, change its visibility and delete it.**
+- What it allows: Everything **Can edit** allows, and adding, removing and reordering contributors, changing their roles and levels, switching the record between **Private** and **Public**, moving it to another project or dataset, and deleting it.
+- Given: To you, on every project or dataset you create, and on every record you create through the API. Samples and measurements you import aren't credited to anyone, and everyone's access to them comes from the dataset.
 
 For example, give your co-investigator **Can manage** on the project, so either of you can add people and make datasets public.
 

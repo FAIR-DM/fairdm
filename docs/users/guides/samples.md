@@ -15,7 +15,7 @@ A sample is the thing your team looked at: a rock, a slice of a sediment core, a
 
 You [import samples from a spreadsheet](importing-records.md), one type to a file, and you can undo the whole import if something goes wrong.
 
-Every sample has a type, such as sediment sample or water sample, chosen when you import it. Your portal defines the types its research community collects, and each type adds the fields its community needs, such as a depth or a grain size. Where your portal describes a type, select the type's badge on a sample's page to read about it, with the standard it follows and the protocol it cites.
+You choose a type for every sample when you import it, such as sediment sample or water sample. The types your portal offers are the ones its research community collects, and each adds the fields that community needs, such as a depth or a grain size. Where your portal describes a type, select the type's badge on a sample's page to read about it, with the standard it follows and the protocol it cites.
 
 Give each sample a **Local ID**, the label your lab already uses for it, such as `C-14-30`. It only needs to be unique within its dataset. It lets you correct a file and import it again without adding the samples twice, and it's how a measurement file names the sample each measurement was made on.
 
@@ -29,7 +29,7 @@ You need the **Can edit** level on the sample, its dataset or its project. Witho
 
 You're back on the sample's page, with the message **Saved** followed by its name. If a value is refused, you see the reason beside the field, and nothing is saved.
 
-A sample stays in the dataset you imported it into, and you can't move it from its edit page. Its **Portal ID** never changes. It's not a DOI or an IGSN, but the permalink built from it works as a lasting link to the sample's page.
+A sample stays in the dataset you imported it into, and you can't move it from its edit page. Its **Portal ID** never changes. It's not a DOI or an IGSN, but the **Permalink** built from it keeps leading to the sample's page.
 
 ## Record its status
 
@@ -75,15 +75,15 @@ An IGSN gives your physical specimen an identifier that outlives the portal, and
 
 ## Subsamples
 
-A sample can be cut from another, as a thin section from a rock or a slice from a core. The sample it came from is its **Parent sample**, and you see both directions in the **Related samples** panel on each sample's page, with the other sample's dataset when it's a different one. You can't record these links from the sample's page. Ask whoever runs your portal to add them from its administration pages.
+When you cut a sample from another, as a thin section from a rock or a slice from a core, the sample it came from is its **Parent sample**. You see both directions in the **Related samples** panel on each sample's page, with the other sample's dataset when it's a different one. You can't record these links from the sample's page. Ask whoever runs your portal to add them from its administration pages.
 
 You see a related sample in a dataset you can't open only as a count, such as **1 related sample belongs to a dataset that hasn't been published yet.**
 
 ## Who can see it
 
-A sample has no privacy setting of its own. It follows the dataset it's in, so that you decide who sees your samples in one place. While the dataset is private, or public but not yet published, only the people credited on it or its project can open the sample, and its page reminds them with **Only people with access to this dataset can see this sample until it is published.**
+You never set privacy on a sample. It follows its dataset, so you decide who sees your samples in one place. While the dataset is private, or public but not yet published, only the people credited on it or its project can open the sample, and its page reminds them with **Only people with access to this dataset can see this sample until it is published.**
 
-You'll find only the samples of published datasets in the **Samples** list in the navigation, one table for each type, and everyone sees the same list. You find your own unpublished samples on your dataset's **Samples** tab.
+The **Samples** list in the navigation holds only the samples of published datasets, one table for each type, and everyone sees the same list. You find your own unpublished samples on your dataset's **Samples** tab.
 
 ## Delete a sample
 

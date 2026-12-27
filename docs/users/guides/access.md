@@ -20,11 +20,11 @@ A few people hold a role across the whole portal. A Data Curator can open, chang
 
 ## Why the dataset decides
 
-Samples and measurements have no privacy setting of their own. Each one follows the dataset that holds it, so you only ever decide privacy in one place. If your dataset is private, so is every sample and measurement in it.
+You never set privacy on a sample or a measurement. Each follows the dataset that holds it, so you decide in one place. If your dataset is private, so is every sample and measurement in it.
 
 A project works the same way one level up. A private project hides every dataset in it, even one you set to **Public**. Strangers can't open it, but anyone with a level on the dataset or the project still can.
 
-A measurement can be made on a sample that sits in someone else's dataset. The two datasets are judged separately. Your measurement follows your dataset, and the sample follows its own.
+If you make a measurement on a sample that sits in someone else's dataset, the two datasets are judged separately. Your measurement follows your dataset, and the sample follows its own.
 
 ## Keep work private
 
@@ -63,8 +63,8 @@ Under **Select their access**, a level your colleague already holds from the pro
 
 Do this when a collaborator leaves, or when someone should keep their credit but stop making changes.
 
-- **To stop them changing the record**, open the menu on their row, select **Edit**, choose **Can view** under **Select their access** and select **Save**. They stay credited and can still open it.
-- **To take them off entirely**, [remove them as a contributor](contributors.md#remove-a-contributor). They leave its citation, and if the record is private they can no longer open it.
+- To stop them changing the record, open the menu on their row, select **Edit**, choose **Can view** under **Select their access** and select **Save**. They stay credited and can still open it.
+- To take them off entirely, [remove them as a contributor](contributors.md#remove-a-contributor). They leave its citation, and if the record is private they can no longer open it.
 
 If they can still open the record afterwards, one of three things is the reason:
 
@@ -76,8 +76,8 @@ You can't remove or lower the last person who can manage a record. Give someone 
 
 ## Your work in lists
 
-Everyone sees the same lists of projects, datasets, samples and measurements, whether they're signed in or not. They hold only public projects and datasets, and only the samples and measurements of published datasets. Your own private and unpublished work doesn't appear there. You find it on **Home** once you've signed in, on the dataset's own page, or with the search in the header, which also finds private records you hold a level on.
+The lists of projects, datasets, samples and measurements look the same to everyone, signed in or not. They hold only public projects and datasets, and only the samples and measurements of published datasets, so your own private and unpublished work doesn't appear there. You find it on **Home** once you've signed in, on the dataset's own page, or with the search in the header, which also finds private records you hold a level on.
 
-A list never gives you a link to a record you can't open. In its place you see a placeholder, such as **Unpublished** in the **Sample** column of a measurement. Read it as "there's a record here that you can't open yet".
+In a list you never get a link to a record you can't open. In its place you see a placeholder, such as **Unpublished** in the **Sample** column of a measurement. Read it as "there's a record here that you can't open yet".
 
 When you're ready for everyone to read about your dataset, [make it public](publication.md#make-it-public).

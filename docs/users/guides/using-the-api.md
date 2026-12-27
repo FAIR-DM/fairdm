@@ -2,7 +2,7 @@
 
 Let a script do the work you would otherwise repeat by hand, such as pulling every sample of a dataset into your analysis or loading a lab system's output into the portal.
 
-Through the API, your scripts get the same records you see in the portal, as JSON, and can make the same changes you could make on the pages. They need the same access too, so a script can never do more than you could do yourself. Reading public records needs no account. To read your private records, or to change anything, your script needs a token. The examples use a dataset of Lake Aurelia sediment cores and a sample type called sediment samples. Replace the portal address, the portal IDs and the field names with your own, from the [addresses, fields and filters](../reference/api-endpoints.md) your portal serves.
+Your scripts can get the same records you see in the portal, as JSON, and make the same changes you could make on the pages. They have the same access you have, so a script can never do more than you could do yourself. Reading public records needs no account. To read your private records, or to change anything, your script needs a token. The examples use a dataset of Lake Aurelia sediment cores and a sample type called sediment samples. Replace the portal address, the portal IDs and the field names with your own, from the [addresses, fields and filters](../reference/api-endpoints.md) your portal serves.
 
 ## Get a token
 
@@ -17,7 +17,7 @@ A token is a long string that lets a script act as you without your password. Ma
 
 ```{admonition} You see the token once
 :class: warning
-The portal keeps only the first few characters of a token, so it can never show you the whole token again. If you lose it, revoke it and create another.
+You can't see the whole token again, because only its first few characters are kept. If you lose it, revoke it and create another.
 ```
 
 You can hold up to ten tokens unless your portal sets another number. At the limit, **Create token** disappears until you revoke one.
@@ -164,7 +164,7 @@ curl -s -H "Accept: application/ld+json" \
   https://portal.example.org/api/v1/datasets/dV4DYUk6ohGJdizhxJotoZ8/
 ```
 
-Add `download=1` to get the text as a file named after the record, such as `lake-aurelia-sediment-cores.bib`. A list answers in JSON only. A format the record's kind doesn't have, such as BibTeX for a person, gets `406`.
+Add `download=1` to get the text as a file named after the record, such as `lake-aurelia-sediment-cores.bib`. A list answers in JSON only, and asking one for another format gets `404`, as does a format key that doesn't exist. A format the record's kind doesn't have, such as BibTeX for a person, gets `406`.
 
 ## Create a record
 
