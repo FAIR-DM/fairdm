@@ -138,7 +138,7 @@ from fairdm.utils.choices import Visibility
 from .contributors import (
     OrganizationFactory,
 )
-from .utils import ConceptFieldFactory
+from .utils import ConceptFieldFactory, typed_rows
 
 
 class ProjectDescriptionFactory(ConceptFieldFactory):
@@ -214,65 +214,8 @@ class ProjectFactory(DjangoModelFactory):
 
     owner = SubFactory(OrganizationFactory)
 
-    @factory.post_generation
-    def descriptions(obj, create, extracted, **kwargs):
-        """Create descriptions. Pass count as int and optionally types via descriptions__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(
-                f"descriptions must be an int, got {type(extracted).__name__}"
-            )
-
-        valid_types = [
-            concept.uri for concept in ProjectDescription.get_type_concepts()
-        ]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid description types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} descriptions with only {len(types)} types provided. "
-                f"Pass descriptions__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            ProjectDescriptionFactory(related=obj, type=types[i])
-
-    @factory.post_generation
-    def dates(obj, create, extracted, **kwargs):
-        """Create dates. Pass count as int and optionally types via dates__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(f"dates must be an int, got {type(extracted).__name__}")
-
-        valid_types = [concept.uri for concept in ProjectDate.get_type_concepts()]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid date types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} dates with only {len(types)} types provided. "
-                f"Pass dates__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            ProjectDateFactory(related=obj, type=types[i])
+    descriptions = typed_rows(ProjectDescriptionFactory, "descriptions")
+    dates = typed_rows(ProjectDateFactory, "dates")
 
 
 class DatasetDescriptionFactory(ConceptFieldFactory):
@@ -408,65 +351,8 @@ class DatasetFactory(DjangoModelFactory):
         license_obj, _ = License.objects.get_or_create(name=name)
         return license_obj
 
-    @factory.post_generation
-    def descriptions(obj, create, extracted, **kwargs):
-        """Create descriptions. Pass count as int and optionally types via descriptions__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(
-                f"descriptions must be an int, got {type(extracted).__name__}"
-            )
-
-        valid_types = [
-            concept.uri for concept in DatasetDescription.get_type_concepts()
-        ]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid description types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} descriptions with only {len(types)} types provided. "
-                f"Pass descriptions__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            DatasetDescriptionFactory(related=obj, type=types[i])
-
-    @factory.post_generation
-    def dates(obj, create, extracted, **kwargs):
-        """Create dates. Pass count as int and optionally types via dates__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(f"dates must be an int, got {type(extracted).__name__}")
-
-        valid_types = [concept.uri for concept in DatasetDate.get_type_concepts()]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid date types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} dates with only {len(types)} types provided. "
-                f"Pass dates__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            DatasetDateFactory(related=obj, type=types[i])
+    descriptions = typed_rows(DatasetDescriptionFactory, "descriptions")
+    dates = typed_rows(DatasetDateFactory, "dates")
 
 
 class SampleDescriptionFactory(ConceptFieldFactory):
@@ -526,63 +412,8 @@ class SampleFactory(ConceptFieldFactory):
     dataset = SubFactory(DatasetFactory)
     location = None
 
-    @factory.post_generation
-    def descriptions(obj, create, extracted, **kwargs):
-        """Create descriptions. Pass count as int and optionally types via descriptions__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(
-                f"descriptions must be an int, got {type(extracted).__name__}"
-            )
-
-        valid_types = [concept.uri for concept in SampleDescription.get_type_concepts()]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid description types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} descriptions with only {len(types)} types provided. "
-                f"Pass descriptions__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            SampleDescriptionFactory(related=obj, type=types[i])
-
-    @factory.post_generation
-    def dates(obj, create, extracted, **kwargs):
-        """Create dates. Pass count as int and optionally types via dates__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(f"dates must be an int, got {type(extracted).__name__}")
-
-        valid_types = [concept.uri for concept in SampleDate.get_type_concepts()]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid date types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} dates with only {len(types)} types provided. "
-                f"Pass dates__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            SampleDateFactory(related=obj, type=types[i])
+    descriptions = typed_rows(SampleDescriptionFactory, "descriptions")
+    dates = typed_rows(SampleDateFactory, "dates")
 
 
 class MeasurementDescriptionFactory(ConceptFieldFactory):
@@ -646,65 +477,8 @@ class MeasurementFactory(DjangoModelFactory):
 
     dataset = SubFactory(DatasetFactory)
 
-    @factory.post_generation
-    def descriptions(obj, create, extracted, **kwargs):
-        """Create descriptions. Pass count as int and optionally types via descriptions__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(
-                f"descriptions must be an int, got {type(extracted).__name__}"
-            )
-
-        valid_types = [
-            concept.uri for concept in MeasurementDescription.get_type_concepts()
-        ]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid description types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} descriptions with only {len(types)} types provided. "
-                f"Pass descriptions__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            MeasurementDescriptionFactory(related=obj, type=types[i])
-
-    @factory.post_generation
-    def dates(obj, create, extracted, **kwargs):
-        """Create dates. Pass count as int and optionally types via dates__types."""
-        if not create or not extracted:
-            return
-
-        if not isinstance(extracted, int):
-            raise TypeError(f"dates must be an int, got {type(extracted).__name__}")
-
-        valid_types = [concept.uri for concept in MeasurementDate.get_type_concepts()]
-        types = kwargs.get("types", valid_types)
-
-        if "types" in kwargs:
-            invalid_types = [t for t in types if t not in valid_types]
-            if invalid_types:
-                raise ValueError(
-                    f"Invalid date types: {invalid_types}. Valid types are: {valid_types}"
-                )
-
-        if extracted > len(types):
-            raise ValueError(
-                f"Cannot create {extracted} dates with only {len(types)} types provided. "
-                f"Pass dates__types=[...] with at least {extracted} types."
-            )
-
-        for i in range(extracted):
-            MeasurementDateFactory(related=obj, type=types[i])
+    descriptions = typed_rows(MeasurementDescriptionFactory, "descriptions")
+    dates = typed_rows(MeasurementDateFactory, "dates")
 
 
 class SampleRelationFactory(DjangoModelFactory):

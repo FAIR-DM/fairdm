@@ -3,6 +3,7 @@
 import logging
 import random
 
+import factory
 import faker
 from controlled_vocabularies.fields import ConceptField
 from factory.django import DjangoModelFactory
@@ -144,3 +145,49 @@ class ConceptFieldFactory(DjangoModelFactory):
                 value = kwargs.pop(field.name)
                 kwargs.setdefault(field.attname, value)
         return kwargs
+
+
+def typed_rows(row_factory, name):
+    """Return the post-generation declaration that creates a record's typed rows on request.
+
+    ``ProjectFactory(descriptions=2)`` creates two rows. ``descriptions__types=[...]`` names the
+    types, which otherwise are the ones the row model's collection offers, in order.
+
+    Args:
+        row_factory: The factory for the row model, such as ``ProjectDescriptionFactory``.
+        name: The declaration's name, ``"descriptions"`` or ``"dates"``.
+
+    Returns:
+        A ``factory.PostGeneration`` to assign to ``name`` on the record's factory.
+    """
+    singular = name[:-1]
+
+    def create_rows(obj, create, extracted, **kwargs):
+        if not create or not extracted:
+            return
+
+        if not isinstance(extracted, int):
+            raise TypeError(f"{name} must be an int, got {type(extracted).__name__}")
+
+        valid_types = [
+            concept.uri for concept in row_factory._meta.model.get_type_concepts()
+        ]
+        types = kwargs.get("types", valid_types)
+
+        if "types" in kwargs:
+            invalid_types = [t for t in types if t not in valid_types]
+            if invalid_types:
+                raise ValueError(
+                    f"Invalid {singular} types: {invalid_types}. Valid types are: {valid_types}"
+                )
+
+        if extracted > len(types):
+            raise ValueError(
+                f"Cannot create {extracted} {name} with only {len(types)} types provided. "
+                f"Pass {name}__types=[...] with at least {extracted} types."
+            )
+
+        for i in range(extracted):
+            row_factory(related=obj, type=types[i])
+
+    return factory.PostGeneration(create_rows)
