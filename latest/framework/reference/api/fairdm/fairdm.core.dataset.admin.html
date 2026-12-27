@@ -418,25 +418,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline"><code class="docutils literal notranslate"><span class="pre">DescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.fk_name"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.fk_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.extra"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.get_formset"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInlineFormSet"><code class="docutils literal notranslate"><span class="pre">DateInlineFormSet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline"><code class="docutils literal notranslate"><span class="pre">DateInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.model"><code class="docutils literal notranslate"><span class="pre">DateInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.fk_name"><code class="docutils literal notranslate"><span class="pre">DateInline.fk_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.formset"><code class="docutils literal notranslate"><span class="pre">DateInline.formset</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.extra"><code class="docutils literal notranslate"><span class="pre">DateInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.get_formset"><code class="docutils literal notranslate"><span class="pre">DateInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline"><code class="docutils literal notranslate"><span class="pre">IdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.fk_name"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.fk_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.extra"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.get_formset"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -529,31 +520,13 @@ bulk action of its own, so visibility can only be changed one dataset at a time.
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DescriptionInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DescriptionInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DescriptionInline" href="#fairdm.core.dataset.admin.DescriptionInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for dataset descriptions, limited to one row per description type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DescriptionInline.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.dataset.admin.DescriptionInline.model" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DescriptionInline.fk_name">
-<span class="sig-name descname"><span class="pre">fk_name</span></span><a class="headerlink" aria-label="Link to this definition: fk_name" href="#fairdm.core.dataset.admin.DescriptionInline.fk_name" title="Link to this definition">¶</a></dt>
-<dd><p>‘related’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DescriptionInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.dataset.admin.DescriptionInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DescriptionInline.get_formset">
-<span class="sig-name descname"><span class="pre">get_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_formset" href="#fairdm.core.dataset.admin.DescriptionInline.get_formset" title="Link to this definition">¶</a></dt>
-<dd><p>Cap the formset at the number of description types.</p>
 </dd></dl>
 
 </dd></dl>
@@ -567,7 +540,7 @@ bulk action of its own, so visibility can only be changed one dataset at a time.
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DateInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DateInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DateInline" href="#fairdm.core.dataset.admin.DateInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for dataset dates, limited to one row per date type.</p>
 <p><code class="docutils literal notranslate"><span class="pre">DateInlineFormSet</span></code> also refuses a collection end date before the collection start date.</p>
 <p class="rubric">Initialization</p>
@@ -578,27 +551,9 @@ bulk action of its own, so visibility can only be changed one dataset at a time.
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DateInline.fk_name">
-<span class="sig-name descname"><span class="pre">fk_name</span></span><a class="headerlink" aria-label="Link to this definition: fk_name" href="#fairdm.core.dataset.admin.DateInline.fk_name" title="Link to this definition">¶</a></dt>
-<dd><p>‘related’</p>
-</dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DateInline.formset">
 <span class="sig-name descname"><span class="pre">formset</span></span><a class="headerlink" aria-label="Link to this definition: formset" href="#fairdm.core.dataset.admin.DateInline.formset" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DateInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.dataset.admin.DateInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DateInline.get_formset">
-<span class="sig-name descname"><span class="pre">get_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_formset" href="#fairdm.core.dataset.admin.DateInline.get_formset" title="Link to this definition">¶</a></dt>
-<dd><p>Cap the formset at the number of date types.</p>
 </dd></dl>
 
 </dd></dl>
@@ -606,31 +561,13 @@ bulk action of its own, so visibility can only be changed one dataset at a time.
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.IdentifierInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IdentifierInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: IdentifierInline" href="#fairdm.core.dataset.admin.IdentifierInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.TabularInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for dataset identifiers, limited to one row per identifier type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.IdentifierInline.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.dataset.admin.IdentifierInline.model" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.IdentifierInline.fk_name">
-<span class="sig-name descname"><span class="pre">fk_name</span></span><a class="headerlink" aria-label="Link to this definition: fk_name" href="#fairdm.core.dataset.admin.IdentifierInline.fk_name" title="Link to this definition">¶</a></dt>
-<dd><p>‘related’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.IdentifierInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.dataset.admin.IdentifierInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.IdentifierInline.get_formset">
-<span class="sig-name descname"><span class="pre">get_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_formset" href="#fairdm.core.dataset.admin.IdentifierInline.get_formset" title="Link to this definition">¶</a></dt>
-<dd><p>Cap the formset at the number of identifier types.</p>
 </dd></dl>
 
 </dd></dl>
@@ -758,25 +695,16 @@ Whether the user may delete.</p>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline"><code class="docutils literal notranslate"><span class="pre">DescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.fk_name"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.fk_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.extra"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DescriptionInline.get_formset"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInlineFormSet"><code class="docutils literal notranslate"><span class="pre">DateInlineFormSet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline"><code class="docutils literal notranslate"><span class="pre">DateInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.model"><code class="docutils literal notranslate"><span class="pre">DateInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.fk_name"><code class="docutils literal notranslate"><span class="pre">DateInline.fk_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.formset"><code class="docutils literal notranslate"><span class="pre">DateInline.formset</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.extra"><code class="docutils literal notranslate"><span class="pre">DateInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DateInline.get_formset"><code class="docutils literal notranslate"><span class="pre">DateInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline"><code class="docutils literal notranslate"><span class="pre">IdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.fk_name"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.fk_name</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.extra"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.IdentifierInline.get_formset"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

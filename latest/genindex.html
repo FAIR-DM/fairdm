@@ -604,14 +604,18 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.vocabularies.html#fairdm.core.vocabularies.ABSTRACT">ABSTRACT (in module fairdm.core.vocabularies)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.Meta.abstract">abstract (MeasurementFactory.Meta attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel.Meta.abstract">abstract (LocatedModel.Meta attribute)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.Meta.abstract">(MeasurementFactory.Meta attribute)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.db.models.html#fairdm.db.models.Model.Meta.abstract">(Model.Meta attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.db.models.html#fairdm.db.models.PolymorphicModel.Meta.abstract">(PolymorphicModel.Meta attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.Meta.abstract">(SampleFactory.Meta attribute)</a>
+</li>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel.Meta.abstract">(VisibleModel.Meta attribute)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.AbstractDate">AbstractDate (class in fairdm.core.abstract)</a>
@@ -858,10 +862,10 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation.MembershipType">Affiliation.MembershipType (class in fairdm.contrib.contributors.models)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation.Meta">Affiliation.Meta (class in fairdm.contrib.contributors.models)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Affiliation.Meta">Affiliation.Meta (class in fairdm.contrib.contributors.models)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.affiliation_choices">affiliation_choices() (in module fairdm.contrib.contributors.plugins.tab_base)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_people.html#fairdm.contrib.contributors.plugins.tab_people.AddPersonStep.affiliation_flow">affiliation_flow() (AddPersonStep method)</a>
@@ -1832,6 +1836,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.schema.html#fairdm.contrib.import_export.schema.TableSchema.columns">columns (TableSchema attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.backups.management.commands.backup.html#fairdm.backups.management.commands.backup.Command">Command (class in fairdm.backups.management.commands.backup)</a>
 
       <ul>
@@ -1854,8 +1860,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.management.commands.upgrade_vocabularies.html#fairdm.management.commands.upgrade_vocabularies.Command">(class in fairdm.management.commands.upgrade_vocabularies)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.BaseMeasurementSerializer.common_fields">common_fields (BaseMeasurementSerializer attribute)</a>
 
       <ul>
@@ -2011,7 +2015,11 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.ContributionFactory.Meta">ContributionFactory.Meta (class in fairdm.factories.contributors)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ContributionInline">ContributionInline (class in fairdm.contrib.contributors.admin)</a>
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.ContributionInline">(class in fairdm.core.inlines)</a>
 </li>
+      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.choices.html#fairdm.contrib.contributors.choices.ContributionLevel">ContributionLevel (class in fairdm.contrib.contributors.choices)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab.html#fairdm.contrib.contributors.plugins.tab.ContributionList">ContributionList (class in fairdm.contrib.contributors.plugins.tab)</a>
@@ -2116,16 +2124,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.ContributorReferenceSerializer">ContributorReferenceSerializer (class in fairdm.api.serializers)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.contributors">contributors (Dataset attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.BaseModel.contributors">contributors (BaseModel attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.contributors">(Measurement attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.contributors">(Project attribute)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordSerializer.contributors">(RecordSerializer attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.contributors">(Sample attribute)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.DataCite.contributors">contributors() (DataCite static method)</a>
@@ -2212,12 +2214,10 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.models.html#fairdm.contrib.onboarding.models.ProfileClaim.created">(ProfileClaim attribute)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.created_by">created_by (Dataset attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.models.html#fairdm.contrib.import_export.models.ImportJob.created_by">created_by (ImportJob attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.models.html#fairdm.contrib.import_export.models.ImportJob.created_by">(ImportJob attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.created_by">(Project attribute)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel.created_by">(VisibleModel attribute)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.views.mixins.html#fairdm.views.mixins.CreatedByUserMixin">CreatedByUserMixin (class in fairdm.views.mixins)</a>
@@ -2278,18 +2278,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab.html#fairdm.contrib.contributors.plugins.tab.ContributionList.Media.css">css (ContributionList.Media attribute)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementContributionInline.ct_field">ct_field (MeasurementContributionInline attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleContributionInline.ct_field">(SampleContributionInline attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.ContributionInline.ct_field">ct_field (ContributionInline attribute)</a>
 </li>
-      </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field">ct_fk_field (MeasurementContributionInline attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleContributionInline.ct_fk_field">(SampleContributionInline attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.ContributionInline.ct_fk_field">ct_fk_field (ContributionInline attribute)</a>
 </li>
-      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.managers.html#fairdm.contrib.contributors.managers.AffiliationQuerySet.current">current() (AffiliationQuerySet method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Person.current_affiliations">current_affiliations() (Person method)</a>
@@ -2347,6 +2339,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.BaseMeasurementSerializer.dataset">dataset (BaseMeasurementSerializer attribute)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel.dataset">(BasePolymorphicModel attribute)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.BaseSampleSerializer.dataset">(BaseSampleSerializer attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.BaseTable.dataset">(BaseTable attribute)</a>
@@ -2367,13 +2361,9 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.plugins.html#fairdm.contrib.import_export.plugins.ImportPage.dataset">(ImportPage property)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.dataset">(Measurement attribute)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.dataset">(MeasurementFactory attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.formats.publication.html#fairdm.contrib.formats.publication.MissingElement.dataset">(MissingElement attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.dataset">(Sample attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.dataset">(SampleFactory attribute)</a>
 </li>
@@ -2414,8 +2404,6 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetDate">DatasetDate (class in fairdm.core.dataset.models)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetDate.Meta">DatasetDate.Meta (class in fairdm.core.dataset.models)</a>
-</li>
       <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetDateFactory">DatasetDateFactory (class in fairdm.factories.core)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetDateFactory.Meta">DatasetDateFactory.Meta (class in fairdm.factories.core)</a>
@@ -2425,8 +2413,6 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.core.related_records.html#fairdm.core.related_records.DatasetDatesInline">DatasetDatesInline (class in fairdm.core.related_records)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetDescription">DatasetDescription (class in fairdm.core.dataset.models)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetDescription.Meta">DatasetDescription.Meta (class in fairdm.core.dataset.models)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetDescriptionFactory">DatasetDescriptionFactory (class in fairdm.factories.core)</a>
 </li>
@@ -2463,6 +2449,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.search.html#fairdm.search.DatasetKind">DatasetKind (class in fairdm.search)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.project.plugins.html#fairdm.core.project.plugins.DatasetList">DatasetList (class in fairdm.core.project.plugins)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.DatasetListFilter">DatasetListFilter (class in fairdm.core.inlines)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.views.html#fairdm.core.dataset.views.DatasetListView">DatasetListView (class in fairdm.core.dataset.views)</a>
 </li>
@@ -2544,20 +2532,20 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.DateInlineFormSet">(in module fairdm.core.project.admin)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordSerializer.dates">dates (RecordSerializer attribute)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.DataCite.dates">dates() (DataCite method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetFactory.dates">dates (DatasetFactory attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetFactory.dates">(DatasetFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.dates">(MeasurementFactory attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.dates">(MeasurementFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectFactory.dates">(ProjectFactory attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectFactory.dates">(ProjectFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordSerializer.dates">(RecordSerializer attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.dates">(SampleFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.dates">(SampleFactory attribute)</a>
 </li>
       </ul></li>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.formats.writers.datacite.html#fairdm.contrib.formats.writers.datacite.DataCite.dates">dates() (DataCite method)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.DateSerializer">DateSerializer (class in fairdm.api.serializers)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Day">Day (class in fairdm.contrib.activity.lines)</a>
@@ -2676,10 +2664,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DeleteRefused.default_code">default_code (DeleteRefused attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DeleteRefused.default_detail">default_detail (DeleteRefused attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.LinesField.default_error_messages">default_error_messages (LinesField attribute)</a>
 
       <ul>
@@ -2773,7 +2761,11 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.plugins.html#fairdm.contrib.import_export.plugins.DefinitionMixin">DefinitionMixin (class in fairdm.contrib.import_export.plugins)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.db.models.html#fairdm.db.models.PolymorphicQuerySet.delete">delete() (PolymorphicQuerySet method)</a>
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel.delete">(VisibleModel method)</a>
 </li>
+      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.undo.html#fairdm.contrib.import_export.undo.ImportUndo.delete_created">delete_created() (ImportUndo method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.runner.html#fairdm.contrib.import_export.runner.ImportRun.delete_file">delete_file() (ImportRun method)</a>
@@ -2890,18 +2882,18 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.DescriptionInline">(class in fairdm.core.project.admin)</a>
 </li>
       </ul></li>
+      <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetFactory.descriptions">descriptions (DatasetFactory attribute)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditDescriptions.DESCRIPTIONS">DESCRIPTIONS (EditDescriptions attribute)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordSerializer.descriptions">descriptions (RecordSerializer attribute)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.DatasetFactory.descriptions">descriptions() (DatasetFactory method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.descriptions">descriptions (MeasurementFactory attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementFactory.descriptions">(MeasurementFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectFactory.descriptions">(ProjectFactory attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.ProjectFactory.descriptions">(ProjectFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.RecordSerializer.descriptions">(RecordSerializer attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.descriptions">(SampleFactory method)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.descriptions">(SampleFactory attribute)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.DescriptionSerializer">DescriptionSerializer (class in fairdm.api.serializers)</a>
@@ -3210,14 +3202,14 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.models.html#fairdm.contrib.import_export.models.ImportJob.error">error (ImportJob attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.runner.html#fairdm.contrib.import_export.runner.ImportRun.error_problem">error_problem() (ImportRun method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.citation.html#fairdm.core.citation.escape_tex">escape_tex() (in module fairdm.core.citation)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.matching.html#fairdm.contrib.contributors.services.matching.Candidate.evidence">evidence (Candidate attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.services.managing.html#fairdm.contrib.contributors.services.managing.Evidence">Evidence (in module fairdm.contrib.contributors.services.managing)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.OrganizationRequest.evidence">evidence (OrganizationRequest attribute)</a>
@@ -3345,31 +3337,21 @@ window.runMermaid = runMermaid;</script>
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AffiliationInline.extra">(AffiliationInline attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ContributionInline.extra">(ContributionInline attribute)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ContributionInline.extra">(ContributionInline attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.ContributionInline.extra">[1]</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.ContributorInline.extra">(ContributorInline attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DateInline.extra">(DateInline attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DateInline.extra">[1]</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.DateInline.extra">[2]</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DateInline.extra">(DateInline attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DescriptionInline.extra">(DescriptionInline attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DescriptionInline.extra">[1]</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.DescriptionInline.extra">[2]</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DescriptionInline.extra">(DescriptionInline attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.IdentifierInline.extra">(IdentifierInline attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.IdentifierInline.extra">[1]</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.IdentifierInline.extra">[2]</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementContributionInline.extra">(MeasurementContributionInline attribute)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.IdentifierInline.extra">(IdentifierInline attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.MemberInline.extra">(MemberInline attribute)</a>
 </li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.OneRowPerTypeInline.extra">(OneRowPerTypeInline attribute)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline.extra">(OneRowPerTypeInline attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.related_records.html#fairdm.core.related_records.RelatedRecordInline.extra">(RelatedRecordInline attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleContributionInline.extra">(SampleContributionInline attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleDateInline.extra">(SampleDateInline attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleDescriptionInline.extra">(SampleDescriptionInline attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleIdentifierInline.extra">(SampleIdentifierInline attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleRelationInline.extra">(SampleRelationInline attribute)</a>
 </li>
@@ -5029,6 +5011,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    fairdm.core.inlines
+
+      <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#module-fairdm.core.inlines">module</a>
+</li>
+      </ul></li>
+      <li>
     fairdm.core.managers
 
       <ul>
@@ -5098,6 +5087,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.plugins.html#module-fairdm.core.measurement.plugins">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     fairdm.core.measurement.urls
 
@@ -5105,8 +5096,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.urls.html#module-fairdm.core.measurement.urls">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     fairdm.core.measurement.views
 
@@ -5922,12 +5911,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.autocomplete.filters.html#fairdm.contrib.autocomplete.filters.TagFilter.field">(TagFilter property)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices">field_choices() (MeasurementDatasetListFilter method)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleDatasetListFilter.field_choices">(SampleDatasetListFilter method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.DatasetListFilter.field_choices">field_choices() (DatasetListFilter method)</a>
 </li>
-      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.filters.html#fairdm.core.filters.ConceptTypeFilter.field_class">field_class (ConceptTypeFilter attribute)</a>
 
       <ul>
@@ -6200,15 +6185,9 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.FixtureUploadView">FixtureUploadView (class in fairdm.contrib.admin.views)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DateInline.fk_name">fk_name (DateInline attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.MemberInline.fk_name">fk_name (MemberInline attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DescriptionInline.fk_name">(DescriptionInline attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.IdentifierInline.fk_name">(IdentifierInline attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.MemberInline.fk_name">(MemberInline attribute)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleRelationInline.fk_name">(SampleRelationInline attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.SubOrganizationInline.fk_name">(SubOrganizationInline attribute)</a>
@@ -6959,19 +6938,7 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.AffiliationInline.get_formset">get_formset() (AffiliationInline method)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DateInline.get_formset">(DateInline method)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.DescriptionInline.get_formset">(DescriptionInline method)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.admin.html#fairdm.core.dataset.admin.IdentifierInline.get_formset">(IdentifierInline method)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.admin.html#fairdm.contrib.contributors.admin.MemberInline.get_formset">(MemberInline method)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleDateInline.get_formset">(SampleDateInline method)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleDescriptionInline.get_formset">(SampleDescriptionInline method)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleIdentifierInline.get_formset">(SampleIdentifierInline method)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.admin.views.html#fairdm.contrib.admin.views.get_full_extension">get_full_extension() (in module fairdm.contrib.admin.views)</a>
@@ -6996,11 +6963,9 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.LocatedResourceMixin.get_import_order">get_import_order() (LocatedResourceMixin method)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel.get_inheritance_chain">get_inheritance_chain() (BasePolymorphicModel class method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.utils.utils.html#fairdm.utils.utils.get_inheritance_chain">get_inheritance_chain() (in module fairdm.utils.utils)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.utils.utils.html#fairdm.utils.utils.get_inheritance_chain">(in module fairdm.utils.utils)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.utils.models.html#fairdm.utils.models.PolymorphicMixin.get_inheritance_chain">(PolymorphicMixin class method)</a>
 </li>
       </ul></li>
@@ -7018,8 +6983,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.editing.html#fairdm.core.editing.EditKeyDates.get_inlines">(EditKeyDates method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.admin.management.commands.createsuperuser.html#fairdm.contrib.admin.management.commands.createsuperuser.Command.get_input_data">get_input_data() (Command method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.resources.html#fairdm.contrib.contributors.resources.PersonResource.get_instance">get_instance() (PersonResource method)</a>
@@ -7030,6 +6993,8 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.RorAutocompleteView.get_iterable">get_iterable() (RorAutocompleteView method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView.get_landing_context">get_landing_context() (FairDMHomeView method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.get_language_names">get_language_names() (Contributor method)</a>
@@ -7076,7 +7041,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.plugins.html#fairdm.core.dataset.plugins.Overview.get_map_samples">get_map_samples() (Overview method)</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.plugins.html#fairdm.core.project.plugins.Overview.get_map_samples">[1]</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num">get_max_num() (OneRowPerTypeInline method)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline.get_max_num">get_max_num() (OneRowPerTypeInline method)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.sample.plugins.html#fairdm.core.sample.plugins.Overview.get_measurement_types">get_measurement_types() (Overview method)</a>
 </li>
@@ -7965,6 +7930,12 @@ window.runMermaid = runMermaid;</script>
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.core.vocabularies.html#fairdm.core.vocabularies.IDENTIFIER_TYPES">(in module fairdm.core.vocabularies)</a>
 </li>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES">(Measurement attribute)</a>
+</li>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.IDENTIFIER_TYPES">(Project attribute)</a>
+</li>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.IDENTIFIER_TYPES">(Sample attribute)</a>
+</li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.filters.html#fairdm.api.filters.IdentifierFilter">IdentifierFilter (class in fairdm.api.filters)</a>
 </li>
@@ -8146,6 +8117,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.plugins.tab_base.html#fairdm.contrib.contributors.plugins.tab_base.ContributorsBase.in_default_order">in_default_order() (ContributorsBase method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.GenericModelManager.in_order">in_order() (GenericModelManager method)</a>
 
       <ul>
@@ -8154,8 +8127,6 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.choices.html#fairdm.core.choices.ProjectStatus.IN_PROGRESS">IN_PROGRESS (ProjectStatus attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.ActivityLines.in_scope">in_scope() (ActivityLines method)</a>
 </li>
       <li><a href="reference/glossary.html#term-Inactive"><strong>Inactive</strong></a>
@@ -8178,10 +8149,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Contributor.Meta.indexes">(Contributor.Meta attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.Meta.indexes">(Dataset.Meta attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetDate.Meta.indexes">(DatasetDate.Meta attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetDescription.Meta.indexes">(DatasetDescription.Meta attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetIdentifier.Meta.indexes">(DatasetIdentifier.Meta attribute)</a>
 </li>
@@ -8954,15 +8921,17 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.conf.addons.html#fairdm.conf.addons.loaded_addons">loaded_addons (in module fairdm.conf.addons)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.local_id">local_id (Measurement attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel.local_id">local_id (BasePolymorphicModel attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.local_id">(Sample attribute)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.local_id">(SampleFactory attribute)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.conf.settings.apps.html#fairdm.conf.settings.apps.LOCALE_PATHS">LOCALE_PATHS (in module fairdm.conf.settings.apps)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel">LocatedModel (class in fairdm.core.abstract)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel.Meta">LocatedModel.Meta (class in fairdm.core.abstract)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.utils.location.managers.html#fairdm.utils.location.managers.LocatedQuerySet">LocatedQuerySet (class in fairdm.utils.location.managers)</a>
 </li>
@@ -8979,15 +8948,13 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.IndexEntry.location">location (IndexEntry attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.location">(Measurement attribute)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel.location">(LocatedModel attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.models.html#fairdm.contrib.contributors.models.Organization.location">(Organization attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.OrganizationListSerializer.location">(OrganizationListSerializer attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.forms.organization.html#fairdm.contrib.contributors.forms.organization.OrganizationProfileForm.location">(OrganizationProfileForm attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.OrganizationProfileForm.location">[1]</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.location">(Sample attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleFactory.location">(SampleFactory attribute)</a>
 </li>
@@ -8998,20 +8965,12 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.utils.location.db.html#fairdm.utils.location.db.location_constraints">location_constraints() (in module fairdm.utils.location.db)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.location_elevation">location_elevation (Measurement attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.location_elevation">(Sample attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel.location_elevation">location_elevation (LocatedModel attribute)</a>
 </li>
-      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.utils.location.resources.html#fairdm.utils.location.resources.location_fields">location_fields() (in module fairdm.utils.location.resources)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.Measurement.location_uncertainty">location_uncertainty (Measurement attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.Sample.location_uncertainty">(Sample attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel.location_uncertainty">location_uncertainty (LocatedModel attribute)</a>
 </li>
-      </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.location.apps.html#fairdm.contrib.location.apps.LocationConfig">LocationConfig (class in fairdm.contrib.location.apps)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.utils.location.forms.html#fairdm.utils.location.forms.LocationField">LocationField (class in fairdm.utils.location.forms)</a>
@@ -9246,12 +9205,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.forms.profile.html#fairdm.contrib.contributors.forms.profile.MAX_LINKS">MAX_LINKS (in module fairdm.contrib.contributors.forms.profile)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DateInline.max_num">max_num (DateInline attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.DateInline.max_num">[1]</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DateInline.max_num">max_num (DateInline attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DescriptionInline.max_num">(DescriptionInline attribute)</a>, <a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.DescriptionInline.max_num">[1]</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.project.admin.html#fairdm.core.project.admin.IdentifierInline.max_num">(IdentifierInline attribute)</a>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.admin.html#fairdm.core.admin.DescriptionInline.max_num">(DescriptionInline attribute)</a>
 </li>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.forms.html#fairdm.contrib.onboarding.forms.MAX_OTHER_NAMES">MAX_OTHER_NAMES (in module fairdm.contrib.onboarding.forms)</a>
@@ -9305,10 +9262,6 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementChildAdmin">MeasurementChildAdmin (class in fairdm.core.measurement.admin)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.MeasurementConfig">MeasurementConfig (class in fairdm.registry.config)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementContributionInline">MeasurementContributionInline (class in fairdm.core.measurement.admin)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementDatasetListFilter">MeasurementDatasetListFilter (class in fairdm.core.measurement.admin)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.MeasurementDate">MeasurementDate (class in fairdm.core.measurement.models)</a>
 </li>
@@ -9503,6 +9456,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.ContributionFactory.Meta.model">model (ContributionFactory.Meta attribute)</a>
 
       <ul>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.ContributionInline.model">(ContributionInline attribute)</a>
+</li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.contributors.html#fairdm.factories.contributors.ContributorFactory.Meta.model">(ContributorFactory.Meta attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.contributors.filters.html#fairdm.contrib.contributors.filters.ContributorFilter.Meta.model">(ContributorFilter.Meta attribute)</a>
@@ -9554,8 +9509,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.LiteratureItemFactory.Meta.model">(LiteratureItemFactory.Meta attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.MeasurementAutocompleteView.model">(MeasurementAutocompleteView attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.MeasurementContributionInline.model">(MeasurementContributionInline attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.MeasurementDateFactory.Meta.model">(MeasurementDateFactory.Meta attribute)</a>
 </li>
@@ -9654,8 +9607,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.activity.lines.html#fairdm.contrib.activity.lines.Row.model">(Row attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.contrib.autocomplete.views.html#fairdm.contrib.autocomplete.views.SampleAutocompleteView.model">(SampleAutocompleteView attribute)</a>
-</li>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleContributionInline.model">(SampleContributionInline attribute)</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleDateFactory.Meta.model">(SampleDateFactory.Meta attribute)</a>
 </li>
@@ -10197,6 +10148,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.identifiers.html#module-fairdm.core.identifiers">fairdm.core.identifiers</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.image_utils.html#module-fairdm.core.image_utils">fairdm.core.image_utils</a>
+</li>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#module-fairdm.core.inlines">fairdm.core.inlines</a>
 </li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.managers.html#module-fairdm.core.managers">fairdm.core.managers</a>
 </li>
@@ -10915,7 +10868,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.onboarding.middleware.html#fairdm.contrib.onboarding.middleware.OnboardingMiddleware">OnboardingMiddleware (class in fairdm.contrib.onboarding.middleware)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.admin.html#fairdm.core.measurement.admin.OneRowPerTypeInline">OneRowPerTypeInline (class in fairdm.core.measurement.admin)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline">OneRowPerTypeInline (class in fairdm.core.inlines)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.editing.html#fairdm.core.editing.RecordEditingPage.OPEN">OPEN (RecordEditingPage attribute)</a>
 </li>
@@ -11731,10 +11684,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="reference/glossary.html#term-Portal-role"><strong>Portal role</strong></a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/glossary.html#term-Portal-user"><strong>Portal user</strong></a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="framework/reference/api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.PORTAL_ADMINISTRATOR">PORTAL_ADMINISTRATOR (PortalRoles attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.models.html#fairdm.contrib.import_export.models.ImportRow.portal_id">portal_id (ImportRow attribute)</a>
@@ -11742,6 +11695,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.import_export.schema.html#fairdm.contrib.import_export.schema.PORTAL_ID_EXAMPLES">PORTAL_ID_EXAMPLES (in module fairdm.contrib.import_export.schema)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.views.permalink.html#fairdm.views.permalink.PORTAL_ID_PATTERN">PORTAL_ID_PATTERN (in module fairdm.views.permalink)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.contrib.html#fairdm.contrib.portal_id_prefix">portal_id_prefix() (in module fairdm.contrib)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.identity.models.html#fairdm.contrib.identity.models.Identity.portal_name">portal_name() (Identity class method)</a>
 </li>
@@ -13057,10 +13012,6 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.registry.config.html#fairdm.registry.config.SampleConfig">SampleConfig (class in fairdm.registry.config)</a>
 </li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleContributionInline">SampleContributionInline (class in fairdm.core.sample.admin)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.sample.admin.html#fairdm.core.sample.admin.SampleDatasetListFilter">SampleDatasetListFilter (class in fairdm.core.sample.admin)</a>
-</li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.SampleDate">SampleDate (class in fairdm.core.sample.models)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.factories.core.html#fairdm.factories.core.SampleDateFactory">SampleDateFactory (class in fairdm.factories.core)</a>
@@ -14339,6 +14290,8 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="framework/reference/api/fairdm/fairdm.contrib.collections.plugins.html#fairdm.contrib.collections.plugins.type_rows">type_rows() (in module fairdm.contrib.collections.plugins)</a>
 </li>
+      <li><a href="framework/reference/api/fairdm/fairdm.factories.utils.html#fairdm.factories.utils.typed_rows">typed_rows() (in module fairdm.factories.utils)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.TypeDescription">TypeDescription (class in fairdm.api.schema)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.schema.html#fairdm.api.schema.TypeDocumentation">TypeDocumentation (class in fairdm.api.schema)</a>
@@ -14398,8 +14351,6 @@ window.runMermaid = runMermaid;</script>
       <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetLiteratureRelation.Meta.unique_together">unique_together (DatasetLiteratureRelation.Meta attribute)</a>
 
       <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectDescription.Meta.unique_together">(ProjectDescription.Meta attribute)</a>
-</li>
         <li><a href="framework/reference/api/fairdm/fairdm.core.sample.models.html#fairdm.core.sample.models.SampleRelation.Meta.unique_together">(SampleRelation.Meta attribute)</a>
 </li>
       </ul></li>
@@ -14935,21 +14886,15 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.utils.choices.html#fairdm.utils.choices.Visibility">(class in fairdm.utils.choices)</a>
 </li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.visibility">visibility (Dataset attribute)</a>
-
-      <ul>
-        <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.forms.html#fairdm.core.dataset.forms.DatasetForm.visibility">(DatasetForm attribute)</a>
-</li>
-      </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.VISIBILITY">VISIBILITY (Project attribute)</a>
-</li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project.visibility">visibility (Project attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.forms.html#fairdm.core.dataset.forms.DatasetForm.visibility">visibility (DatasetForm attribute)</a>
 
       <ul>
         <li><a href="framework/reference/api/fairdm/fairdm.core.project.forms.html#fairdm.core.project.forms.ProjectForm.visibility">(ProjectForm attribute)</a>
 </li>
+        <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel.visibility">(VisibleModel attribute)</a>
+</li>
       </ul></li>
-      <li><a href="framework/reference/api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.VISIBILITY_CHOICES">VISIBILITY_CHOICES (Dataset attribute)</a>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel.VISIBILITY_CHOICES">VISIBILITY_CHOICES (VisibleModel attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.filters.html#fairdm.api.filters.DatasetFilterSet.visible">visible() (DatasetFilterSet method)</a>
 </li>
@@ -14965,6 +14910,10 @@ window.runMermaid = runMermaid;</script>
         <li><a href="framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.visible_to">(RecordVisibilityMixin method)</a>
 </li>
       </ul></li>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel">VisibleModel (class in fairdm.core.abstract)</a>
+</li>
+      <li><a href="framework/reference/api/fairdm/fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel.Meta">VisibleModel.Meta (class in fairdm.core.abstract)</a>
+</li>
       <li><a href="framework/reference/api/fairdm/fairdm.api.serializers.html#fairdm.api.serializers.KeywordSerializer.vocabulary">vocabulary (KeywordSerializer attribute)</a>
 </li>
       <li><a href="framework/reference/api/fairdm/fairdm.core.measurement.models.html#fairdm.core.measurement.models.MeasurementDate.VOCABULARY_NOUN">VOCABULARY_NOUN (MeasurementDate attribute)</a>

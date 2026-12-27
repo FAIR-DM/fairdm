@@ -411,8 +411,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#contributor-roles"><code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#date-types"><code class="docutils literal notranslate"><span class="pre">DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#description-types"><code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifier-types"><code class="docutils literal notranslate"><span class="pre">IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#status-choices"><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#visibility"><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#visibility-choices"><code class="docutils literal notranslate"><span class="pre">VISIBILITY_CHOICES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#status-badge-variants"><code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code></a></li>
 </ul>
 </li>
@@ -454,7 +455,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A project is one of the four <a class="reference internal" href="../guides/records.html"><span class="std std-doc">records</span></a>, so it has the fields every record has (<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">keywords</span></code>, <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">options</span></code>, <code class="docutils literal notranslate"><span class="pre">added</span></code> and <code class="docutils literal notranslate"><span class="pre">modified</span></code>) and the methods every record has, and <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.Project" title="fairdm.core.project.models.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a> adds what the entries below give. The <code class="docutils literal notranslate"><span class="pre">project</span></code> namespace and its pages are on <a class="reference internal" href="plugins.html"><span class="std std-doc">Plugins</span></a> and <a class="reference internal" href="overview-plugins.html"><span class="std std-doc">Overview plugins</span></a>, and who may see and change a project is on <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
-<p>A project declares these fields beyond the ones every record has.</p>
+<p>A project declares these fields beyond the ones every record has. <code class="docutils literal notranslate"><span class="pre">visibility</span></code> and <code class="docutils literal notranslate"><span class="pre">created_by</span></code> come from <code class="docutils literal notranslate"><span class="pre">VisibleModel</span></code>, the abstract model in <code class="docutils literal notranslate"><span class="pre">fairdm.core.abstract</span></code> that a project and a dataset share, so the two behave the same way.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -472,7 +473,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Not editable</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">visibility</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">IntegerField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IntegerField</span></code>, indexed</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Visibility.PRIVATE</span></code></p></td>
 <td><p>Whether the project is shown to everyone</p></td>
 <td><p>A <code class="docutils literal notranslate"><span class="pre">Visibility</span></code> value</p></td>
@@ -510,7 +511,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">tracker</span></code> is a <code class="docutils literal notranslate"><span class="pre">FieldTracker</span></code> that tells which fields a save changed, and adds no column. The model sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span> <span class="pre">=</span> <span class="pre">&quot;projects&quot;</span></code>, orders by <code class="docutils literal notranslate"><span class="pre">-modified</span></code>, and indexes <code class="docutils literal notranslate"><span class="pre">modified</span></code> as <code class="docutils literal notranslate"><span class="pre">project_modified_idx</span></code>, <code class="docutils literal notranslate"><span class="pre">visibility</span></code> as <code class="docutils literal notranslate"><span class="pre">project_visibility_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">status</span></code> as <code class="docutils literal notranslate"><span class="pre">project_status_idx</span></code>. The <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">uuid</span></code> carry trigram indexes, <code class="docutils literal notranslate"><span class="pre">project_name_trgm_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">project_uuid_trgm_idx</span></code>, which the list’s search reads.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tracker</span></code> is a <code class="docutils literal notranslate"><span class="pre">FieldTracker</span></code> that tells which fields a save changed, and adds no column. The model sets <code class="docutils literal notranslate"><span class="pre">default_related_name</span> <span class="pre">=</span> <span class="pre">&quot;projects&quot;</span></code>, orders by <code class="docutils literal notranslate"><span class="pre">-modified</span></code>, and indexes <code class="docutils literal notranslate"><span class="pre">modified</span></code> as <code class="docutils literal notranslate"><span class="pre">project_modified_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">status</span></code> as <code class="docutils literal notranslate"><span class="pre">project_status_idx</span></code>, and <code class="docutils literal notranslate"><span class="pre">visibility</span></code> is indexed on the column. The <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">uuid</span></code> carry trigram indexes, <code class="docutils literal notranslate"><span class="pre">project_name_trgm_idx</span></code> and <code class="docutils literal notranslate"><span class="pre">project_uuid_trgm_idx</span></code>, which the list’s search reads.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_project</span><span class="p">():</span>
@@ -637,6 +638,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>What it does</strong>: Holds the address of the project collection of the description types.</p></li>
 </ul>
 </section>
+<section id="identifier-types">
+<span id="identifier_types"></span><h3><code class="docutils literal notranslate"><span class="pre">IDENTIFIER_TYPES</span></code><a class="headerlink" aria-label="Link to this heading: IDENTIFIER_TYPES" href="#identifier-types" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: Holds the address of the project collection of the identifier types.</p></li>
+</ul>
+</section>
 <section id="status-choices">
 <span id="status_choices"></span><h3><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code><a class="headerlink" aria-label="Link to this heading: STATUS_CHOICES" href="#status-choices" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -644,10 +651,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">ProjectStatus</span></code>.</p></li>
 </ul>
 </section>
-<section id="visibility">
-<h3><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code><a class="headerlink" aria-label="Link to this heading: VISIBILITY" href="#visibility" title="Link to this heading">¶</a></h3>
+<section id="visibility-choices">
+<span id="visibility_choices"></span><h3><code class="docutils literal notranslate"><span class="pre">VISIBILITY_CHOICES</span></code><a class="headerlink" aria-label="Link to this heading: VISIBILITY_CHOICES" href="#visibility-choices" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>What it does</strong>: Names the choices of <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, which are in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.choices</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Names the choices of <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, which are in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.choices</span></code>. A dataset has the same name.</p></li>
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">Visibility</span></code>.</p></li>
 </ul>
 </section>
@@ -912,8 +919,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#contributor-roles"><code class="docutils literal notranslate"><span class="pre">CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#date-types"><code class="docutils literal notranslate"><span class="pre">DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#description-types"><code class="docutils literal notranslate"><span class="pre">DESCRIPTION_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#identifier-types"><code class="docutils literal notranslate"><span class="pre">IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#status-choices"><code class="docutils literal notranslate"><span class="pre">STATUS_CHOICES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#visibility"><code class="docutils literal notranslate"><span class="pre">VISIBILITY</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#visibility-choices"><code class="docutils literal notranslate"><span class="pre">VISIBILITY_CHOICES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#status-badge-variants"><code class="docutils literal notranslate"><span class="pre">STATUS_BADGE_VARIANTS</span></code></a></li>
 </ul>
 </li>

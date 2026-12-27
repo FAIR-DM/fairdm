@@ -19,6 +19,14 @@
   - ```{autodoc2-docstring} fairdm.core.abstract.BaseModel
     :summary:
     ```
+* - {py:obj}`LocatedModel <fairdm.core.abstract.LocatedModel>`
+  - ```{autodoc2-docstring} fairdm.core.abstract.LocatedModel
+    :summary:
+    ```
+* - {py:obj}`VisibleModel <fairdm.core.abstract.VisibleModel>`
+  - ```{autodoc2-docstring} fairdm.core.abstract.VisibleModel
+    :summary:
+    ```
 * - {py:obj}`BasePolymorphicModel <fairdm.core.abstract.BasePolymorphicModel>`
   - ```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel
     :summary:
@@ -123,6 +131,16 @@ Bases: {py:obj}`fairdm.db.models.Model`
    'JSONField(...)'
 
 ```{autodoc2-docstring} fairdm.core.abstract.BaseModel.options
+```
+
+````
+
+````{py:attribute} contributors
+:canonical: fairdm.core.abstract.BaseModel.contributors
+:value: >
+   'GenericRelation(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.BaseModel.contributors
 ```
 
 ````
@@ -283,10 +301,146 @@ Bases: {py:obj}`fairdm.db.models.Model`
 
 ``````
 
+``````{py:class} LocatedModel(*args, **kwargs)
+:canonical: fairdm.core.abstract.LocatedModel
+
+Bases: {py:obj}`django.db.models.Model`
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel.__init__
+```
+
+````{py:attribute} location
+:canonical: fairdm.core.abstract.LocatedModel.location
+:value: >
+   'PointField(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel.location
+```
+
+````
+
+````{py:attribute} location_elevation
+:canonical: fairdm.core.abstract.LocatedModel.location_elevation
+:value: >
+   'FloatField(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel.location_elevation
+```
+
+````
+
+````{py:attribute} location_uncertainty
+:canonical: fairdm.core.abstract.LocatedModel.location_uncertainty
+:value: >
+   'FloatField(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel.location_uncertainty
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.core.abstract.LocatedModel.Meta
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel.Meta
+```
+
+````{py:attribute} abstract
+:canonical: fairdm.core.abstract.LocatedModel.Meta.abstract
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.core.abstract.LocatedModel.Meta.abstract
+```
+
+````
+
+`````
+
+``````
+
+``````{py:class} VisibleModel(*args, **kwargs)
+:canonical: fairdm.core.abstract.VisibleModel
+
+Bases: {py:obj}`fairdm.core.abstract.BaseModel`
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.__init__
+```
+
+````{py:attribute} VISIBILITY_CHOICES
+:canonical: fairdm.core.abstract.VisibleModel.VISIBILITY_CHOICES
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.VISIBILITY_CHOICES
+```
+
+````
+
+````{py:attribute} visibility
+:canonical: fairdm.core.abstract.VisibleModel.visibility
+:value: >
+   'IntegerField(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.visibility
+```
+
+````
+
+````{py:attribute} created_by
+:canonical: fairdm.core.abstract.VisibleModel.created_by
+:value: >
+   'ForeignKey(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.created_by
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.core.abstract.VisibleModel.Meta
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.Meta
+```
+
+````{py:attribute} abstract
+:canonical: fairdm.core.abstract.VisibleModel.Meta.abstract
+:value: >
+   True
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.Meta.abstract
+```
+
+````
+
+`````
+
+````{py:method} delete(*args, **kwargs)
+:canonical: fairdm.core.abstract.VisibleModel.delete
+
+```{autodoc2-docstring} fairdm.core.abstract.VisibleModel.delete
+```
+
+````
+
+``````
+
 ``````{py:class} BasePolymorphicModel(*args, **kwargs)
 :canonical: fairdm.core.abstract.BasePolymorphicModel
 
-Bases: {py:obj}`fairdm.db.models.PolymorphicModel`, {py:obj}`fairdm.core.abstract.BaseModel`
+Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models.PolymorphicModel`, {py:obj}`fairdm.core.abstract.BaseModel`
 
 ```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel
 ```
@@ -297,11 +451,22 @@ Bases: {py:obj}`fairdm.db.models.PolymorphicModel`, {py:obj}`fairdm.core.abstrac
 ```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.__init__
 ```
 
-````{py:method} get_inheritance_chain()
-:canonical: fairdm.core.abstract.BasePolymorphicModel.get_inheritance_chain
-:classmethod:
+````{py:attribute} dataset
+:canonical: fairdm.core.abstract.BasePolymorphicModel.dataset
+:value: >
+   'ForeignKey(...)'
 
-```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.get_inheritance_chain
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.dataset
+```
+
+````
+
+````{py:attribute} local_id
+:canonical: fairdm.core.abstract.BasePolymorphicModel.local_id
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.local_id
 ```
 
 ````

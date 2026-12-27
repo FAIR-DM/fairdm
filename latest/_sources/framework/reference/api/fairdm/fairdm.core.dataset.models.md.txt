@@ -287,7 +287,7 @@ Bases: {py:obj}`models.Manager.from_queryset`\({py:obj}`DatasetQuerySet`\)
 ``````{py:class} Dataset(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.Dataset
 
-Bases: {py:obj}`fairdm.core.abstract.BaseModel`
+Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 
 ```{autodoc2-docstring} fairdm.core.dataset.models.Dataset
 ```
@@ -338,16 +338,6 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 
 ````
 
-````{py:attribute} VISIBILITY_CHOICES
-:canonical: fairdm.core.dataset.models.Dataset.VISIBILITY_CHOICES
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.VISIBILITY_CHOICES
-```
-
-````
-
 ````{py:attribute} objects
 :canonical: fairdm.core.dataset.models.Dataset.objects
 :value: >
@@ -388,42 +378,12 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 
 ````
 
-````{py:attribute} visibility
-:canonical: fairdm.core.dataset.models.Dataset.visibility
-:value: >
-   'IntegerField(...)'
-
-```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.visibility
-```
-
-````
-
 ````{py:attribute} published
 :canonical: fairdm.core.dataset.models.Dataset.published
 :value: >
    'BooleanField(...)'
 
 ```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.published
-```
-
-````
-
-````{py:attribute} contributors
-:canonical: fairdm.core.dataset.models.Dataset.contributors
-:value: >
-   'GenericRelation(...)'
-
-```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.contributors
-```
-
-````
-
-````{py:attribute} created_by
-:canonical: fairdm.core.dataset.models.Dataset.created_by
-:value: >
-   'ForeignKey(...)'
-
-```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.created_by
 ```
 
 ````
@@ -612,7 +572,7 @@ Bases: {py:obj}`Exception`
 ```
 ````
 
-``````{py:class} DatasetDescription(*args, **kwargs)
+`````{py:class} DatasetDescription(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.DatasetDescription
 
 Bases: {py:obj}`fairdm.core.abstract.AbstractDescription`
@@ -646,26 +606,6 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDescription`
 
 ````
 
-`````{py:class} Meta
-:canonical: fairdm.core.dataset.models.DatasetDescription.Meta
-
-Bases: {py:obj}`fairdm.core.abstract.AbstractDescription.Meta`
-
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetDescription.Meta
-```
-
-````{py:attribute} indexes
-:canonical: fairdm.core.dataset.models.DatasetDescription.Meta.indexes
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetDescription.Meta.indexes
-```
-
-````
-
-`````
-
 ````{py:method} clean()
 :canonical: fairdm.core.dataset.models.DatasetDescription.clean
 
@@ -674,9 +614,9 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDescription.Meta`
 
 ````
 
-``````
+`````
 
-``````{py:class} DatasetDate(*args, **kwargs)
+`````{py:class} DatasetDate(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.DatasetDate
 
 Bases: {py:obj}`fairdm.core.abstract.AbstractDate`
@@ -740,27 +680,7 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDate`
 
 ````
 
-`````{py:class} Meta
-:canonical: fairdm.core.dataset.models.DatasetDate.Meta
-
-Bases: {py:obj}`fairdm.core.abstract.AbstractDate.Meta`
-
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetDate.Meta
-```
-
-````{py:attribute} indexes
-:canonical: fairdm.core.dataset.models.DatasetDate.Meta.indexes
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetDate.Meta.indexes
-```
-
-````
-
 `````
-
-``````
 
 ``````{py:class} DatasetIdentifier(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.DatasetIdentifier

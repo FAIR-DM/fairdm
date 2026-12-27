@@ -28,6 +28,18 @@ fairdm.contrib.plugins
 
 ## Package Contents
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`portal_id_prefix <fairdm.contrib.portal_id_prefix>`
+  - ```{autodoc2-docstring} fairdm.contrib.portal_id_prefix
+    :summary:
+    ```
+````
+
 ### Data
 
 ````{list-table}
@@ -50,4 +62,11 @@ fairdm.contrib.plugins
 ```{autodoc2-docstring} fairdm.contrib.CORE_MAPPING
 ```
 
+````
+
+````{py:function} portal_id_prefix(model_label)
+:canonical: fairdm.contrib.portal_id_prefix
+
+```{autodoc2-docstring} fairdm.contrib.portal_id_prefix
+```
 ````

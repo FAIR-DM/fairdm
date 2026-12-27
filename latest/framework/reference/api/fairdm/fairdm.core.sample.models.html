@@ -417,14 +417,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Sample.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.DESCRIPTION_TYPES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.dataset"><code class="docutils literal notranslate"><span class="pre">Sample.dataset</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.uuid"><code class="docutils literal notranslate"><span class="pre">Sample.uuid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.local_id"><code class="docutils literal notranslate"><span class="pre">Sample.local_id</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.status"><code class="docutils literal notranslate"><span class="pre">Sample.status</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.location"><code class="docutils literal notranslate"><span class="pre">Sample.location</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.location_elevation"><code class="docutils literal notranslate"><span class="pre">Sample.location_elevation</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.location_uncertainty"><code class="docutils literal notranslate"><span class="pre">Sample.location_uncertainty</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.contributors"><code class="docutils literal notranslate"><span class="pre">Sample.contributors</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.related"><code class="docutils literal notranslate"><span class="pre">Sample.related</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.objects"><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta"><code class="docutils literal notranslate"><span class="pre">Sample.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -554,7 +549,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.models.Sample">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Sample" href="#fairdm.core.sample.models.Sample" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel" title="fairdm.core.abstract.BasePolymorphicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.BasePolymorphicModel</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel" title="fairdm.core.abstract.BasePolymorphicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.BasePolymorphicModel</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel" title="fairdm.core.abstract.LocatedModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.LocatedModel</span></code></a></p>
 <p>A physical or digital object that is part of a dataset.</p>
 <p>A polymorphic model: domain-specific sample types inherit from this base. The base <code class="docutils literal notranslate"><span class="pre">Sample</span></code>
 itself cannot be saved.</p>
@@ -592,9 +587,9 @@ objects: The manager, with the <code class="docutils literal notranslate"><span 
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.dataset">
-<span class="sig-name descname"><span class="pre">dataset</span></span><a class="headerlink" aria-label="Link to this definition: dataset" href="#fairdm.core.sample.models.Sample.dataset" title="Link to this definition">¶</a></dt>
-<dd><p>‘ForeignKey(…)’</p>
+<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.IDENTIFIER_TYPES">
+<span class="sig-name descname"><span class="pre">IDENTIFIER_TYPES</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIER_TYPES" href="#fairdm.core.sample.models.Sample.IDENTIFIER_TYPES" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -604,39 +599,9 @@ objects: The manager, with the <code class="docutils literal notranslate"><span 
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.local_id">
-<span class="sig-name descname"><span class="pre">local_id</span></span><a class="headerlink" aria-label="Link to this definition: local_id" href="#fairdm.core.sample.models.Sample.local_id" title="Link to this definition">¶</a></dt>
-<dd><p>‘CharField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.status">
 <span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" aria-label="Link to this definition: status" href="#fairdm.core.sample.models.Sample.status" title="Link to this definition">¶</a></dt>
 <dd><p>‘ConceptField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.location">
-<span class="sig-name descname"><span class="pre">location</span></span><a class="headerlink" aria-label="Link to this definition: location" href="#fairdm.core.sample.models.Sample.location" title="Link to this definition">¶</a></dt>
-<dd><p>‘PointField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.location_elevation">
-<span class="sig-name descname"><span class="pre">location_elevation</span></span><a class="headerlink" aria-label="Link to this definition: location_elevation" href="#fairdm.core.sample.models.Sample.location_elevation" title="Link to this definition">¶</a></dt>
-<dd><p>‘FloatField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.location_uncertainty">
-<span class="sig-name descname"><span class="pre">location_uncertainty</span></span><a class="headerlink" aria-label="Link to this definition: location_uncertainty" href="#fairdm.core.sample.models.Sample.location_uncertainty" title="Link to this definition">¶</a></dt>
-<dd><p>‘FloatField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.contributors">
-<span class="sig-name descname"><span class="pre">contributors</span></span><a class="headerlink" aria-label="Link to this definition: contributors" href="#fairdm.core.sample.models.Sample.contributors" title="Link to this definition">¶</a></dt>
-<dd><p>‘GenericRelation(…)’</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -942,7 +907,7 @@ modified: Unused, as the model records no modification time.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.sample.models.SampleRelation.clean">
 <span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.core.sample.models.SampleRelation.clean" title="Link to this definition">¶</a></dt>
-<dd><p>Refuse a self-reference or a two-step loop.</p>
+<dd><p>Refuse a self-reference or a loop of any length.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -987,14 +952,9 @@ modified: Unused, as the model records no modification time.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Sample.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.DESCRIPTION_TYPES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.dataset"><code class="docutils literal notranslate"><span class="pre">Sample.dataset</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Sample.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.uuid"><code class="docutils literal notranslate"><span class="pre">Sample.uuid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.local_id"><code class="docutils literal notranslate"><span class="pre">Sample.local_id</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.status"><code class="docutils literal notranslate"><span class="pre">Sample.status</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.location"><code class="docutils literal notranslate"><span class="pre">Sample.location</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.location_elevation"><code class="docutils literal notranslate"><span class="pre">Sample.location_elevation</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.location_uncertainty"><code class="docutils literal notranslate"><span class="pre">Sample.location_uncertainty</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.contributors"><code class="docutils literal notranslate"><span class="pre">Sample.contributors</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.related"><code class="docutils literal notranslate"><span class="pre">Sample.related</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.objects"><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta"><code class="docutils literal notranslate"><span class="pre">Sample.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

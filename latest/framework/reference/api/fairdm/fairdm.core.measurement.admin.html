@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.measurement.admin.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Django admin configuration for measurements. Module Contents: Classes:,, MeasurementDatasetListFilter, A dataset list filter offering every dataset, private ones included.,, OneRowPerTypeInline, In..." />
-<meta name="description" content="Django admin configuration for measurements. Module Contents: Classes:,, MeasurementDatasetListFilter, A dataset list filter offering every dataset, private ones included.,, OneRowPerTypeInline, In..." />
+<meta property="og:description" content="Django admin configuration for measurements. Module Contents: Classes:,, MeasurementDescriptionInline, Inline admin for measurement descriptions: one row at most per type.,, MeasurementDateInline, ..." />
+<meta name="description" content="Django admin configuration for measurements. Module Contents: Classes:,, MeasurementDescriptionInline, Inline admin for measurement descriptions: one row at most per type.,, MeasurementDateInline, ..." />
 
     <title>fairdm.core.measurement.admin &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -410,15 +410,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter"><code class="docutils literal notranslate"><span class="pre">MeasurementDatasetListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">MeasurementDatasetListFilter.field_choices()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline.extra"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline.get_max_num()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDescriptionInline"><code class="docutils literal notranslate"><span class="pre">MeasurementDescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">MeasurementDescriptionInline.model</span></code></a></li>
 </ul>
@@ -429,13 +420,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline"><code class="docutils literal notranslate"><span class="pre">MeasurementIdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">MeasurementIdentifierInline.model</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.model"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.extra"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.ct_field"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.ct_field</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.ct_fk_field</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementChildAdmin"><code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -475,12 +459,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter" title="fairdm.core.measurement.admin.MeasurementDatasetListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementDatasetListFilter</span></code></a></p></td>
-<td><p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline" title="fairdm.core.measurement.admin.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OneRowPerTypeInline</span></code></a></p></td>
-<td><p>Inline admin for typed records, capped at one row per vocabulary type.</p></td>
-</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementDescriptionInline" title="fairdm.core.measurement.admin.MeasurementDescriptionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementDescriptionInline</span></code></a></p></td>
 <td><p>Inline admin for measurement descriptions: one row at most per type.</p></td>
 </tr>
@@ -490,13 +468,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline" title="fairdm.core.measurement.admin.MeasurementIdentifierInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementIdentifierInline</span></code></a></p></td>
 <td><p>Inline admin for measurement identifiers, capped at one row per vocabulary type.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline" title="fairdm.core.measurement.admin.MeasurementContributionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementContributionInline</span></code></a></p></td>
-<td><p>Inline admin for measurement contributions, uncapped because each row credits a contributor.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementChildAdmin" title="fairdm.core.measurement.admin.MeasurementChildAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementChildAdmin" title="fairdm.core.measurement.admin.MeasurementChildAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code></a></p></td>
 <td><p>Base admin for measurement child models, with inlines for their related records.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementParentAdmin" title="fairdm.core.measurement.admin.MeasurementParentAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementParentAdmin</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.admin.MeasurementParentAdmin" title="fairdm.core.measurement.admin.MeasurementParentAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementParentAdmin</span></code></a></p></td>
 <td><p>Polymorphic parent admin registered for <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>.</p></td>
 </tr>
 </tbody>
@@ -506,46 +481,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementDatasetListFilter">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementDatasetListFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementDatasetListFilter" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.RelatedFieldListFilter</span></code></p>
-<p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Dataset</span></code>’s default manager excludes private datasets and the built-in filter draws its
-choices from it, so filtering by a private dataset would otherwise be unavailable. The admin
-needs to see everything, as in <code class="docutils literal notranslate"><span class="pre">DatasetAdmin.get_queryset</span></code>.</p>
-<p class="rubric">Initialization</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices">
-<span class="sig-name descname"><span class="pre">field_choices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: field_choices" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices" title="Link to this definition">¶</a></dt>
-<dd><p>List every dataset as a choice, using <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> to include private ones.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.OneRowPerTypeInline">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OneRowPerTypeInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OneRowPerTypeInline" href="#fairdm.core.measurement.admin.OneRowPerTypeInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
-<p>Inline admin for typed records, capped at one row per vocabulary type.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.OneRowPerTypeInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.measurement.admin.OneRowPerTypeInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num">
-<span class="sig-name descname"><span class="pre">get_max_num</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_max_num" href="#fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num" title="Link to this definition">¶</a></dt>
-<dd><p>Allow one row for each type the collection offers.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementDescriptionInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementDescriptionInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementDescriptionInline" href="#fairdm.core.measurement.admin.MeasurementDescriptionInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline" title="fairdm.core.measurement.admin.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.measurement.admin.OneRowPerTypeInline</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for measurement descriptions: one row at most per type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -559,7 +497,7 @@ needs to see everything, as in <code class="docutils literal notranslate"><span 
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementDateInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementDateInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementDateInline" href="#fairdm.core.measurement.admin.MeasurementDateInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline" title="fairdm.core.measurement.admin.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.measurement.admin.OneRowPerTypeInline</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for measurement dates, capped at one row per vocabulary type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -573,45 +511,13 @@ needs to see everything, as in <code class="docutils literal notranslate"><span 
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementIdentifierInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementIdentifierInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementIdentifierInline" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline" title="fairdm.core.measurement.admin.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.measurement.admin.OneRowPerTypeInline</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for measurement identifiers, capped at one row per vocabulary type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementIdentifierInline.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline.model" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementContributionInline">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementContributionInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementContributionInline" href="#fairdm.core.measurement.admin.MeasurementContributionInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.contenttypes.admin.GenericTabularInline</span></code></p>
-<p>Inline admin for measurement contributions, uncapped because each row credits a contributor.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementContributionInline.model">
-<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.measurement.admin.MeasurementContributionInline.model" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementContributionInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.measurement.admin.MeasurementContributionInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementContributionInline.ct_field">
-<span class="sig-name descname"><span class="pre">ct_field</span></span><a class="headerlink" aria-label="Link to this definition: ct_field" href="#fairdm.core.measurement.admin.MeasurementContributionInline.ct_field" title="Link to this definition">¶</a></dt>
-<dd><p>‘content_type’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field">
-<span class="sig-name descname"><span class="pre">ct_fk_field</span></span><a class="headerlink" aria-label="Link to this definition: ct_fk_field" href="#fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field" title="Link to this definition">¶</a></dt>
-<dd><p>‘object_id’</p>
 </dd></dl>
 
 </dd></dl>
@@ -748,15 +654,6 @@ registered subclass for editing. See docs/portal-administration/managing-measure
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter"><code class="docutils literal notranslate"><span class="pre">MeasurementDatasetListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">MeasurementDatasetListFilter.field_choices()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline.extra"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline.get_max_num()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDescriptionInline"><code class="docutils literal notranslate"><span class="pre">MeasurementDescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementDescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">MeasurementDescriptionInline.model</span></code></a></li>
 </ul>
@@ -767,13 +664,6 @@ registered subclass for editing. See docs/portal-administration/managing-measure
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline"><code class="docutils literal notranslate"><span class="pre">MeasurementIdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementIdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">MeasurementIdentifierInline.model</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.model"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.extra"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.ct_field"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.ct_field</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field"><code class="docutils literal notranslate"><span class="pre">MeasurementContributionInline.ct_fk_field</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.admin.MeasurementChildAdmin"><code class="docutils literal notranslate"><span class="pre">MeasurementChildAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

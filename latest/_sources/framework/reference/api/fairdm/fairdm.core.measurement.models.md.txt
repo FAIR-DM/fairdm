@@ -100,7 +100,7 @@ Bases: {py:obj}`typing.NamedTuple`
 ``````{py:class} Measurement(*args, **kwargs)
 :canonical: fairdm.core.measurement.models.Measurement
 
-Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
+Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`, {py:obj}`fairdm.core.abstract.LocatedModel`
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.Measurement
 ```
@@ -141,22 +141,22 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
 
 ````
 
+````{py:attribute} IDENTIFIER_TYPES
+:canonical: fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES
+```
+
+````
+
 ````{py:attribute} objects
 :canonical: fairdm.core.measurement.models.Measurement.objects
 :value: >
    '(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.objects
-```
-
-````
-
-````{py:attribute} dataset
-:canonical: fairdm.core.measurement.models.Measurement.dataset
-:value: >
-   'ForeignKey(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.dataset
 ```
 
 ````
@@ -171,62 +171,12 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
 
 ````
 
-````{py:attribute} contributors
-:canonical: fairdm.core.measurement.models.Measurement.contributors
-:value: >
-   'GenericRelation(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.contributors
-```
-
-````
-
 ````{py:attribute} sample
 :canonical: fairdm.core.measurement.models.Measurement.sample
 :value: >
    'ForeignKey(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.sample
-```
-
-````
-
-````{py:attribute} local_id
-:canonical: fairdm.core.measurement.models.Measurement.local_id
-:value: >
-   'CharField(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.local_id
-```
-
-````
-
-````{py:attribute} location
-:canonical: fairdm.core.measurement.models.Measurement.location
-:value: >
-   'PointField(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.location
-```
-
-````
-
-````{py:attribute} location_elevation
-:canonical: fairdm.core.measurement.models.Measurement.location_elevation
-:value: >
-   'FloatField(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.location_elevation
-```
-
-````
-
-````{py:attribute} location_uncertainty
-:canonical: fairdm.core.measurement.models.Measurement.location_uncertainty
-:value: >
-   'FloatField(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.location_uncertainty
 ```
 
 ````

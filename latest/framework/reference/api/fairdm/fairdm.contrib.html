@@ -407,9 +407,11 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#subpackages">Subpackages</a></li>
 <li><a class="daisy-toc-link reference internal" href="#package-contents">Package Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.CORE_MAPPING"><code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.portal_id_prefix"><code class="docutils literal notranslate"><span class="pre">portal_id_prefix()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -627,6 +629,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="package-contents">
 <h2>Package Contents<a class="headerlink" aria-label="Link to this heading: Package Contents" href="#package-contents" title="Link to this heading">¶</a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.portal_id_prefix" title="fairdm.contrib.portal_id_prefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">portal_id_prefix</span></code></a></p></td>
+<td><p>Return the letter a model’s portal IDs start with.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="data">
 <h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
@@ -644,6 +657,21 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.contrib.CORE_MAPPING">
 <span class="sig-name descname"><span class="pre">CORE_MAPPING</span></span><a class="headerlink" aria-label="Link to this definition: CORE_MAPPING" href="#fairdm.contrib.CORE_MAPPING" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.portal_id_prefix">
+<span class="sig-name descname"><span class="pre">portal_id_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib.html#portal_id_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: portal_id_prefix" href="#fairdm.contrib.portal_id_prefix" title="Link to this definition">¶</a></dt>
+<dd><p>Return the letter a model’s portal IDs start with.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code> is the one place the letters are declared. The models’ <code class="docutils literal notranslate"><span class="pre">uuid</span></code>
+fields and the permalink routes read them from it.</p>
+<p>Args:
+model_label: The model as <code class="docutils literal notranslate"><span class="pre">&quot;app_label.ModelName&quot;</span></code>, as <code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code>
+names it.</p>
+<p>Returns:
+The single letter.</p>
+<p>Raises:
+ValueError: <code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code> has no letter for the model.</p>
 </dd></dl>
 
 </section>
@@ -672,9 +700,11 @@ commentsRunWhenDOMLoaded(addUtterances);
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#subpackages">Subpackages</a></li>
 <li><a class="daisy-toc-link reference internal" href="#package-contents">Package Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.CORE_MAPPING"><code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.portal_id_prefix"><code class="docutils literal notranslate"><span class="pre">portal_id_prefix()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -102,7 +102,7 @@ Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.model
 ``````{py:class} Project(*args, **kwargs)
 :canonical: fairdm.core.project.models.Project
 
-Bases: {py:obj}`fairdm.core.abstract.BaseModel`
+Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 
 ```{autodoc2-docstring} fairdm.core.project.models.Project
 ```
@@ -143,22 +143,22 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 
 ````
 
+````{py:attribute} IDENTIFIER_TYPES
+:canonical: fairdm.core.project.models.Project.IDENTIFIER_TYPES
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.project.models.Project.IDENTIFIER_TYPES
+```
+
+````
+
 ````{py:attribute} STATUS_CHOICES
 :canonical: fairdm.core.project.models.Project.STATUS_CHOICES
 :value: >
    None
 
 ```{autodoc2-docstring} fairdm.core.project.models.Project.STATUS_CHOICES
-```
-
-````
-
-````{py:attribute} VISIBILITY
-:canonical: fairdm.core.project.models.Project.VISIBILITY
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.project.models.Project.VISIBILITY
 ```
 
 ````
@@ -193,16 +193,6 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
 
 ````
 
-````{py:attribute} visibility
-:canonical: fairdm.core.project.models.Project.visibility
-:value: >
-   'IntegerField(...)'
-
-```{autodoc2-docstring} fairdm.core.project.models.Project.visibility
-```
-
-````
-
 ````{py:attribute} funding
 :canonical: fairdm.core.project.models.Project.funding
 :value: >
@@ -219,26 +209,6 @@ Bases: {py:obj}`fairdm.core.abstract.BaseModel`
    'IntegerField(...)'
 
 ```{autodoc2-docstring} fairdm.core.project.models.Project.status
-```
-
-````
-
-````{py:attribute} contributors
-:canonical: fairdm.core.project.models.Project.contributors
-:value: >
-   'GenericRelation(...)'
-
-```{autodoc2-docstring} fairdm.core.project.models.Project.contributors
-```
-
-````
-
-````{py:attribute} created_by
-:canonical: fairdm.core.project.models.Project.created_by
-:value: >
-   'ForeignKey(...)'
-
-```{autodoc2-docstring} fairdm.core.project.models.Project.created_by
 ```
 
 ````
@@ -414,16 +384,6 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDescription.Meta`
 
 ```{autodoc2-docstring} fairdm.core.project.models.ProjectDescription.Meta
 ```
-
-````{py:attribute} unique_together
-:canonical: fairdm.core.project.models.ProjectDescription.Meta.unique_together
-:value: >
-   [('related', 'type')]
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectDescription.Meta.unique_together
-```
-
-````
 
 ````{py:attribute} verbose_name
 :canonical: fairdm.core.project.models.ProjectDescription.Meta.verbose_name

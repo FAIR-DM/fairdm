@@ -35,6 +35,10 @@
   - ```{autodoc2-docstring} fairdm.factories.utils.randint
     :summary:
     ```
+* - {py:obj}`typed_rows <fairdm.factories.utils.typed_rows>`
+  - ```{autodoc2-docstring} fairdm.factories.utils.typed_rows
+    :summary:
+    ```
 ````
 
 ### Data
@@ -151,3 +155,10 @@ Bases: {py:obj}`factory.django.DjangoModelFactory`
 `````
 
 ``````
+
+````{py:function} typed_rows(row_factory, name)
+:canonical: fairdm.factories.utils.typed_rows
+
+```{autodoc2-docstring} fairdm.factories.utils.typed_rows
+```
+````

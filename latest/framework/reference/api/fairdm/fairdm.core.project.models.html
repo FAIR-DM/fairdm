@@ -422,16 +422,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Project.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.DESCRIPTION_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.STATUS_CHOICES"><code class="docutils literal notranslate"><span class="pre">Project.STATUS_CHOICES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.VISIBILITY"><code class="docutils literal notranslate"><span class="pre">Project.VISIBILITY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.objects"><code class="docutils literal notranslate"><span class="pre">Project.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.tracker"><code class="docutils literal notranslate"><span class="pre">Project.tracker</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.uuid"><code class="docutils literal notranslate"><span class="pre">Project.uuid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.visibility"><code class="docutils literal notranslate"><span class="pre">Project.visibility</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.funding"><code class="docutils literal notranslate"><span class="pre">Project.funding</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.status"><code class="docutils literal notranslate"><span class="pre">Project.status</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.contributors"><code class="docutils literal notranslate"><span class="pre">Project.contributors</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.created_by"><code class="docutils literal notranslate"><span class="pre">Project.created_by</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.owner"><code class="docutils literal notranslate"><span class="pre">Project.owner</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.STATUS_BADGE_VARIANTS"><code class="docutils literal notranslate"><span class="pre">Project.STATUS_BADGE_VARIANTS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.open_to_everyone"><code class="docutils literal notranslate"><span class="pre">Project.open_to_everyone</span></code></a></li>
@@ -454,7 +451,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.type"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.related"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.related</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta.unique_together"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta.unique_together</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta.verbose_name_plural</span></code></a></li>
 </ul>
@@ -584,7 +580,7 @@ The queryset with the related records and count loaded.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.models.Project">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Project" href="#fairdm.core.project.models.Project" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.BaseModel" title="fairdm.core.abstract.BaseModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.BaseModel</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VisibleModel" title="fairdm.core.abstract.VisibleModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VisibleModel</span></code></a></p>
 <p>A collection of datasets and associated metadata.</p>
 <p>The top-level model in the FairDM schema hierarchy: datasets, samples and measurements
 should relate back to a project.</p>
@@ -608,14 +604,14 @@ should relate back to a project.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.Project.STATUS_CHOICES">
-<span class="sig-name descname"><span class="pre">STATUS_CHOICES</span></span><a class="headerlink" aria-label="Link to this definition: STATUS_CHOICES" href="#fairdm.core.project.models.Project.STATUS_CHOICES" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.core.project.models.Project.IDENTIFIER_TYPES">
+<span class="sig-name descname"><span class="pre">IDENTIFIER_TYPES</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIER_TYPES" href="#fairdm.core.project.models.Project.IDENTIFIER_TYPES" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.Project.VISIBILITY">
-<span class="sig-name descname"><span class="pre">VISIBILITY</span></span><a class="headerlink" aria-label="Link to this definition: VISIBILITY" href="#fairdm.core.project.models.Project.VISIBILITY" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.core.project.models.Project.STATUS_CHOICES">
+<span class="sig-name descname"><span class="pre">STATUS_CHOICES</span></span><a class="headerlink" aria-label="Link to this definition: STATUS_CHOICES" href="#fairdm.core.project.models.Project.STATUS_CHOICES" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
 </dd></dl>
 
@@ -638,12 +634,6 @@ should relate back to a project.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.Project.visibility">
-<span class="sig-name descname"><span class="pre">visibility</span></span><a class="headerlink" aria-label="Link to this definition: visibility" href="#fairdm.core.project.models.Project.visibility" title="Link to this definition">¶</a></dt>
-<dd><p>‘IntegerField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.models.Project.funding">
 <span class="sig-name descname"><span class="pre">funding</span></span><a class="headerlink" aria-label="Link to this definition: funding" href="#fairdm.core.project.models.Project.funding" title="Link to this definition">¶</a></dt>
 <dd><p>‘JSONField(…)’</p>
@@ -653,18 +643,6 @@ should relate back to a project.</p>
 <dt class="sig sig-object py" id="fairdm.core.project.models.Project.status">
 <span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" aria-label="Link to this definition: status" href="#fairdm.core.project.models.Project.status" title="Link to this definition">¶</a></dt>
 <dd><p>‘IntegerField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.Project.contributors">
-<span class="sig-name descname"><span class="pre">contributors</span></span><a class="headerlink" aria-label="Link to this definition: contributors" href="#fairdm.core.project.models.Project.contributors" title="Link to this definition">¶</a></dt>
-<dd><p>‘GenericRelation(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.Project.created_by">
-<span class="sig-name descname"><span class="pre">created_by</span></span><a class="headerlink" aria-label="Link to this definition: created_by" href="#fairdm.core.project.models.Project.created_by" title="Link to this definition">¶</a></dt>
-<dd><p>‘ForeignKey(…)’</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -783,12 +761,6 @@ the 180th meridian, or <code class="docutils literal notranslate"><span class="p
 <dt class="sig sig-object py" id="fairdm.core.project.models.ProjectDescription.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="headerlink" aria-label="Link to this definition: Meta" href="#fairdm.core.project.models.ProjectDescription.Meta" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDescription.Meta" title="fairdm.core.abstract.AbstractDescription.Meta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDescription.Meta</span></code></a></p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectDescription.Meta.unique_together">
-<span class="sig-name descname"><span class="pre">unique_together</span></span><a class="headerlink" aria-label="Link to this definition: unique_together" href="#fairdm.core.project.models.ProjectDescription.Meta.unique_together" title="Link to this definition">¶</a></dt>
-<dd><p>[(‘related’, ‘type’)]</p>
-</dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.models.ProjectDescription.Meta.verbose_name">
 <span class="sig-name descname"><span class="pre">verbose_name</span></span><a class="headerlink" aria-label="Link to this definition: verbose_name" href="#fairdm.core.project.models.ProjectDescription.Meta.verbose_name" title="Link to this definition">¶</a></dt>
@@ -974,16 +946,13 @@ PublicDatasetsProtect: The project has public datasets.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Project.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.DESCRIPTION_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.STATUS_CHOICES"><code class="docutils literal notranslate"><span class="pre">Project.STATUS_CHOICES</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.VISIBILITY"><code class="docutils literal notranslate"><span class="pre">Project.VISIBILITY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.objects"><code class="docutils literal notranslate"><span class="pre">Project.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.tracker"><code class="docutils literal notranslate"><span class="pre">Project.tracker</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.uuid"><code class="docutils literal notranslate"><span class="pre">Project.uuid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.visibility"><code class="docutils literal notranslate"><span class="pre">Project.visibility</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.funding"><code class="docutils literal notranslate"><span class="pre">Project.funding</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.status"><code class="docutils literal notranslate"><span class="pre">Project.status</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.contributors"><code class="docutils literal notranslate"><span class="pre">Project.contributors</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.created_by"><code class="docutils literal notranslate"><span class="pre">Project.created_by</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.owner"><code class="docutils literal notranslate"><span class="pre">Project.owner</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.STATUS_BADGE_VARIANTS"><code class="docutils literal notranslate"><span class="pre">Project.STATUS_BADGE_VARIANTS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.open_to_everyone"><code class="docutils literal notranslate"><span class="pre">Project.open_to_everyone</span></code></a></li>
@@ -1006,7 +975,6 @@ PublicDatasetsProtect: The project has public datasets.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.type"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.related"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.related</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta.unique_together"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta.unique_together</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectDescription.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">ProjectDescription.Meta.verbose_name_plural</span></code></a></li>
 </ul>

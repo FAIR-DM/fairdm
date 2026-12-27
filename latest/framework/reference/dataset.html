@@ -461,7 +461,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A dataset is one of the four <a class="reference internal" href="../guides/records.html"><span class="std std-doc">records</span></a>, so it has the fields and methods every record has, and <a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset" title="fairdm.core.dataset.models.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a> adds what the entries below give. Its pages are on <a class="reference internal" href="overview-plugins.html"><span class="std std-doc">Overview plugins</span></a>, and who may see and change it is on <a class="reference internal" href="contribution-levels-and-record-access.html"><span class="std std-doc">Contribution levels and record access</span></a>.</p>
 <section id="fields">
 <h2>Fields<a class="headerlink" aria-label="Link to this heading: Fields" href="#fields" title="Link to this heading">¶</a></h2>
-<p>A dataset declares these fields beyond the ones every record has.</p>
+<p>A dataset declares these fields beyond the ones every record has. <code class="docutils literal notranslate"><span class="pre">visibility</span></code> and <code class="docutils literal notranslate"><span class="pre">created_by</span></code> come from <code class="docutils literal notranslate"><span class="pre">VisibleModel</span></code>, the abstract model in <code class="docutils literal notranslate"><span class="pre">fairdm.core.abstract</span></code> that a project and a dataset share. It also deletes inside a savepoint, so a caught refusal to delete leaves the transaction usable.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
@@ -577,7 +577,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="visibility-choices">
 <span id="visibility_choices"></span><h3><code class="docutils literal notranslate"><span class="pre">VISIBILITY_CHOICES</span></code><a class="headerlink" aria-label="Link to this heading: VISIBILITY_CHOICES" href="#visibility-choices" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>What it does</strong>: Names the choices of <code class="docutils literal notranslate"><span class="pre">visibility</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Names the choices of <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, which are in <code class="docutils literal notranslate"><span class="pre">fairdm.utils.choices</span></code>. A project has the same name.</p></li>
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">Visibility</span></code>.</p></li>
 </ul>
 </section>

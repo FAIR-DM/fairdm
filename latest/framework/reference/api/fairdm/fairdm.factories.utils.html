@@ -428,6 +428,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.factories.utils.typed_rows"><code class="docutils literal notranslate"><span class="pre">typed_rows()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -461,6 +462,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.factories.utils.randint" title="fairdm.factories.utils.randint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">randint</span></code></a></p></td>
 <td><p>Return a callable that yields a random integer in a range.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.factories.utils.typed_rows" title="fairdm.factories.utils.typed_rows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">typed_rows</span></code></a></p></td>
+<td><p>Return the post-generation declaration that creates a record’s typed rows.</p></td>
 </tr>
 </tbody>
 </table>
@@ -582,6 +586,21 @@ to the field is refused, so an address given for one is stored through the field
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.factories.utils.typed_rows">
+<span class="sig-name descname"><span class="pre">typed_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_factory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: typed_rows" href="#fairdm.factories.utils.typed_rows" title="Link to this definition">¶</a></dt>
+<dd><p>Return the post-generation declaration that creates a record’s typed rows.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ProjectFactory(descriptions=2)</span></code> creates two rows. <code class="docutils literal notranslate"><span class="pre">descriptions__types=[...]</span></code>
+names the types, which otherwise are the ones the row model’s collection offers, in
+order.</p>
+<p>Args:
+row_factory: The factory for the row model, such as
+<code class="docutils literal notranslate"><span class="pre">ProjectDescriptionFactory</span></code>.
+name: The declaration’s name, <code class="docutils literal notranslate"><span class="pre">&quot;descriptions&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dates&quot;</span></code>.</p>
+<p>Returns:
+A <code class="docutils literal notranslate"><span class="pre">factory.PostGeneration</span></code> to assign to <code class="docutils literal notranslate"><span class="pre">name</span></code> on the record’s factory.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -628,6 +647,7 @@ to the field is refused, so an address given for one is stored through the field
 </li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.factories.utils.typed_rows"><code class="docutils literal notranslate"><span class="pre">typed_rows()</span></code></a></li>
 </ul>
 </li>
 </ul>

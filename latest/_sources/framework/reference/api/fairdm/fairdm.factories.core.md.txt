@@ -323,16 +323,20 @@ Bases: {py:obj}`factory.django.DjangoModelFactory`
 
 ````
 
-````{py:method} descriptions(create, extracted, **kwargs)
+````{py:attribute} descriptions
 :canonical: fairdm.factories.core.ProjectFactory.descriptions
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.ProjectFactory.descriptions
 ```
 
 ````
 
-````{py:method} dates(create, extracted, **kwargs)
+````{py:attribute} dates
 :canonical: fairdm.factories.core.ProjectFactory.dates
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.ProjectFactory.dates
 ```
@@ -703,16 +707,20 @@ Bases: {py:obj}`factory.django.DjangoModelFactory`
 
 ````
 
-````{py:method} descriptions(create, extracted, **kwargs)
+````{py:attribute} descriptions
 :canonical: fairdm.factories.core.DatasetFactory.descriptions
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.DatasetFactory.descriptions
 ```
 
 ````
 
-````{py:method} dates(create, extracted, **kwargs)
+````{py:attribute} dates
 :canonical: fairdm.factories.core.DatasetFactory.dates
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.DatasetFactory.dates
 ```
@@ -941,16 +949,20 @@ Bases: {py:obj}`fairdm.factories.utils.ConceptFieldFactory`
 
 ````
 
-````{py:method} descriptions(create, extracted, **kwargs)
+````{py:attribute} descriptions
 :canonical: fairdm.factories.core.SampleFactory.descriptions
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.SampleFactory.descriptions
 ```
 
 ````
 
-````{py:method} dates(create, extracted, **kwargs)
+````{py:attribute} dates
 :canonical: fairdm.factories.core.SampleFactory.dates
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.SampleFactory.dates
 ```
@@ -1159,16 +1171,20 @@ Bases: {py:obj}`factory.django.DjangoModelFactory`
 
 ````
 
-````{py:method} descriptions(create, extracted, **kwargs)
+````{py:attribute} descriptions
 :canonical: fairdm.factories.core.MeasurementFactory.descriptions
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.MeasurementFactory.descriptions
 ```
 
 ````
 
-````{py:method} dates(create, extracted, **kwargs)
+````{py:attribute} dates
 :canonical: fairdm.factories.core.MeasurementFactory.dates
+:value: >
+   'typed_rows(...)'
 
 ```{autodoc2-docstring} fairdm.factories.core.MeasurementFactory.dates
 ```

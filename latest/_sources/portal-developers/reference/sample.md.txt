@@ -21,8 +21,8 @@ A sample has the fields of [every record](../../framework/guides/records.md#what
 | Field | Type | Default | What it holds |
 |---|---|---|---|
 | `uuid` | `ShortUUIDField` | Generated, prefix `s` | The identifier used in addresses and the API. Not editable, and unique. |
-| `dataset` | `ForeignKey` to `dataset.Dataset` | None | The dataset the sample first appeared in. Related name `samples`. Deleting the dataset deletes the sample. Required. |
-| `local_id` | `CharField`, 255 characters | `None` | The creator's own identifier for the sample within its dataset, as text. It need not be unique. Optional. |
+| `dataset` | `ForeignKey` to `dataset.Dataset` | None | The dataset the sample belongs to. Related name `samples`. Deleting the dataset deletes the sample. Required. |
+| `local_id` | `CharField`, 255 characters, indexed | `None` | The creator's own identifier for the sample within its dataset, as text. It need not be unique. Optional. |
 | `status` | `ConceptField` on the sample status vocabulary | The address of `unknown` | The custody state of the physical specimen, as the address of a [status](#status). |
 | `location` | `PointField`, SRID 4326 | `None` | Where the sample was taken, as a point in WGS 84. Optional. |
 | `location_elevation` | `FloatField` | `None` | Metres above mean sea level. Negative below it. Needs a location. |
@@ -79,6 +79,7 @@ Each sample type inherits these from `Sample`.
 | `CONTRIBUTOR_ROLES` | The address of the sample collection of the contributor roles. |
 | `DATE_TYPES` | The address of the sample collection of the date types. |
 | `DESCRIPTION_TYPES` | The address of the sample collection of the description types. |
+| `IDENTIFIER_TYPES` | The address of the sample collection of the identifier types. |
 | `type_of` | `Sample`. A class property that polymorphic queries use. |
 
 ```{literalinclude} ../example/reference/sample.py

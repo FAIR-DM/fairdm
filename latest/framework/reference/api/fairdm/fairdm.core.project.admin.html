@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.project.admin.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Django admin configuration for projects. Module Contents: Classes:,, DescriptionInline, Inline admin for project descriptions.,, DateInline, Inline admin for project dates.,, IdentifierInline, Inli..." />
-<meta name="description" content="Django admin configuration for projects. Module Contents: Classes:,, DescriptionInline, Inline admin for project descriptions.,, DateInline, Inline admin for project dates.,, IdentifierInline, Inli..." />
+<meta property="og:description" content="Django admin configuration for projects. Module Contents: Classes:,, DescriptionInline, Inline admin for project descriptions, one row per description type.,, DateInline, Inline admin for project d..." />
+<meta name="description" content="Django admin configuration for projects. Module Contents: Classes:,, DescriptionInline, Inline admin for project descriptions, one row per description type.,, DateInline, Inline admin for project d..." />
 
     <title>fairdm.core.project.admin &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -415,22 +415,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.status_action_description"><code class="docutils literal notranslate"><span class="pre">status_action_description()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline"><code class="docutils literal notranslate"><span class="pre">DescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline.extra"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline.max_num"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.max_num</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInlineFormSet"><code class="docutils literal notranslate"><span class="pre">DateInlineFormSet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline"><code class="docutils literal notranslate"><span class="pre">DateInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.model"><code class="docutils literal notranslate"><span class="pre">DateInline.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.formset"><code class="docutils literal notranslate"><span class="pre">DateInline.formset</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.extra"><code class="docutils literal notranslate"><span class="pre">DateInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.max_num"><code class="docutils literal notranslate"><span class="pre">DateInline.max_num</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline"><code class="docutils literal notranslate"><span class="pre">IdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline.extra"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline.max_num"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.max_num</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.ProjectAdmin"><code class="docutils literal notranslate"><span class="pre">ProjectAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -470,13 +464,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.project.admin.DescriptionInline" title="fairdm.core.project.admin.DescriptionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DescriptionInline</span></code></a></p></td>
-<td><p>Inline admin for project descriptions.</p></td>
+<td><p>Inline admin for project descriptions, one row per description type.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.project.admin.DateInline" title="fairdm.core.project.admin.DateInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DateInline</span></code></a></p></td>
-<td><p>Inline admin for project dates.</p></td>
+<td><p>Inline admin for project dates, limited to one row per date type.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.project.admin.IdentifierInline" title="fairdm.core.project.admin.IdentifierInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentifierInline</span></code></a></p></td>
-<td><p>Inline admin for project identifiers.</p></td>
+<td><p>Inline admin for project identifiers, limited to one row per identifier type.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.project.admin.ProjectAdmin" title="fairdm.core.project.admin.ProjectAdmin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectAdmin</span></code></a></p></td>
 <td><p>Admin for projects, with bulk status changes and JSON and DataCite export.</p></td>
@@ -522,25 +516,13 @@ A lazily translated description.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.admin.DescriptionInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DescriptionInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DescriptionInline" href="#fairdm.core.project.admin.DescriptionInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
-<p>Inline admin for project descriptions.</p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
+<p>Inline admin for project descriptions, one row per description type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.admin.DescriptionInline.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.project.admin.DescriptionInline.model" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.admin.DescriptionInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.project.admin.DescriptionInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.admin.DescriptionInline.max_num">
-<span class="sig-name descname"><span class="pre">max_num</span></span><a class="headerlink" aria-label="Link to this definition: max_num" href="#fairdm.core.project.admin.DescriptionInline.max_num" title="Link to this definition">¶</a></dt>
-<dd><p>6</p>
 </dd></dl>
 
 </dd></dl>
@@ -554,8 +536,8 @@ A lazily translated description.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.admin.DateInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DateInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DateInline" href="#fairdm.core.project.admin.DateInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.TabularInline</span></code></p>
-<p>Inline admin for project dates.</p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
+<p>Inline admin for project dates, limited to one row per date type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.admin.DateInline.model">
@@ -569,42 +551,18 @@ A lazily translated description.</p>
 <dd><p>None</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.admin.DateInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.project.admin.DateInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.admin.DateInline.max_num">
-<span class="sig-name descname"><span class="pre">max_num</span></span><a class="headerlink" aria-label="Link to this definition: max_num" href="#fairdm.core.project.admin.DateInline.max_num" title="Link to this definition">¶</a></dt>
-<dd><p>10</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.admin.IdentifierInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IdentifierInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: IdentifierInline" href="#fairdm.core.project.admin.IdentifierInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.TabularInline</span></code></p>
-<p>Inline admin for project identifiers.</p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
+<p>Inline admin for project identifiers, limited to one row per identifier type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.project.admin.IdentifierInline.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.project.admin.IdentifierInline.model" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.admin.IdentifierInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.project.admin.IdentifierInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.admin.IdentifierInline.max_num">
-<span class="sig-name descname"><span class="pre">max_num</span></span><a class="headerlink" aria-label="Link to this definition: max_num" href="#fairdm.core.project.admin.IdentifierInline.max_num" title="Link to this definition">¶</a></dt>
-<dd><p>5</p>
 </dd></dl>
 
 </dd></dl>
@@ -749,22 +707,16 @@ status: The status to set.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.status_action_description"><code class="docutils literal notranslate"><span class="pre">status_action_description()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline"><code class="docutils literal notranslate"><span class="pre">DescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline.extra"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DescriptionInline.max_num"><code class="docutils literal notranslate"><span class="pre">DescriptionInline.max_num</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInlineFormSet"><code class="docutils literal notranslate"><span class="pre">DateInlineFormSet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline"><code class="docutils literal notranslate"><span class="pre">DateInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.model"><code class="docutils literal notranslate"><span class="pre">DateInline.model</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.formset"><code class="docutils literal notranslate"><span class="pre">DateInline.formset</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.extra"><code class="docutils literal notranslate"><span class="pre">DateInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.DateInline.max_num"><code class="docutils literal notranslate"><span class="pre">DateInline.max_num</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline"><code class="docutils literal notranslate"><span class="pre">IdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline.extra"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.IdentifierInline.max_num"><code class="docutils literal notranslate"><span class="pre">IdentifierInline.max_num</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.admin.ProjectAdmin"><code class="docutils literal notranslate"><span class="pre">ProjectAdmin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

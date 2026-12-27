@@ -15,14 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`MeasurementDatasetListFilter <fairdm.core.measurement.admin.MeasurementDatasetListFilter>`
-  - ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDatasetListFilter
-    :summary:
-    ```
-* - {py:obj}`OneRowPerTypeInline <fairdm.core.measurement.admin.OneRowPerTypeInline>`
-  - ```{autodoc2-docstring} fairdm.core.measurement.admin.OneRowPerTypeInline
-    :summary:
-    ```
 * - {py:obj}`MeasurementDescriptionInline <fairdm.core.measurement.admin.MeasurementDescriptionInline>`
   - ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDescriptionInline
     :summary:
@@ -33,10 +25,6 @@
     ```
 * - {py:obj}`MeasurementIdentifierInline <fairdm.core.measurement.admin.MeasurementIdentifierInline>`
   - ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementIdentifierInline
-    :summary:
-    ```
-* - {py:obj}`MeasurementContributionInline <fairdm.core.measurement.admin.MeasurementContributionInline>`
-  - ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline
     :summary:
     ```
 * - {py:obj}`MeasurementChildAdmin <fairdm.core.measurement.admin.MeasurementChildAdmin>`
@@ -51,68 +39,10 @@
 
 ### API
 
-`````{py:class} MeasurementDatasetListFilter(field, request, params, model, model_admin, field_path)
-:canonical: fairdm.core.measurement.admin.MeasurementDatasetListFilter
-
-Bases: {py:obj}`django.contrib.admin.RelatedFieldListFilter`
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDatasetListFilter
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDatasetListFilter.__init__
-```
-
-````{py:method} field_choices(field, request, model_admin)
-:canonical: fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDatasetListFilter.field_choices
-```
-
-````
-
-`````
-
-`````{py:class} OneRowPerTypeInline(parent_model, admin_site)
-:canonical: fairdm.core.measurement.admin.OneRowPerTypeInline
-
-Bases: {py:obj}`django.contrib.admin.StackedInline`
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.OneRowPerTypeInline
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.OneRowPerTypeInline.__init__
-```
-
-````{py:attribute} extra
-:canonical: fairdm.core.measurement.admin.OneRowPerTypeInline.extra
-:value: >
-   0
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.OneRowPerTypeInline.extra
-```
-
-````
-
-````{py:method} get_max_num(request, obj=None, **kwargs)
-:canonical: fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.OneRowPerTypeInline.get_max_num
-```
-
-````
-
-`````
-
 `````{py:class} MeasurementDescriptionInline(parent_model, admin_site)
 :canonical: fairdm.core.measurement.admin.MeasurementDescriptionInline
 
-Bases: {py:obj}`fairdm.core.measurement.admin.OneRowPerTypeInline`
+Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDescriptionInline
 ```
@@ -138,7 +68,7 @@ Bases: {py:obj}`fairdm.core.measurement.admin.OneRowPerTypeInline`
 `````{py:class} MeasurementDateInline(parent_model, admin_site)
 :canonical: fairdm.core.measurement.admin.MeasurementDateInline
 
-Bases: {py:obj}`fairdm.core.measurement.admin.OneRowPerTypeInline`
+Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementDateInline
 ```
@@ -164,7 +94,7 @@ Bases: {py:obj}`fairdm.core.measurement.admin.OneRowPerTypeInline`
 `````{py:class} MeasurementIdentifierInline(parent_model, admin_site)
 :canonical: fairdm.core.measurement.admin.MeasurementIdentifierInline
 
-Bases: {py:obj}`fairdm.core.measurement.admin.OneRowPerTypeInline`
+Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementIdentifierInline
 ```
@@ -181,62 +111,6 @@ Bases: {py:obj}`fairdm.core.measurement.admin.OneRowPerTypeInline`
    None
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementIdentifierInline.model
-```
-
-````
-
-`````
-
-`````{py:class} MeasurementContributionInline(parent_model, admin_site)
-:canonical: fairdm.core.measurement.admin.MeasurementContributionInline
-
-Bases: {py:obj}`django.contrib.contenttypes.admin.GenericTabularInline`
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline.__init__
-```
-
-````{py:attribute} model
-:canonical: fairdm.core.measurement.admin.MeasurementContributionInline.model
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline.model
-```
-
-````
-
-````{py:attribute} extra
-:canonical: fairdm.core.measurement.admin.MeasurementContributionInline.extra
-:value: >
-   0
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline.extra
-```
-
-````
-
-````{py:attribute} ct_field
-:canonical: fairdm.core.measurement.admin.MeasurementContributionInline.ct_field
-:value: >
-   'content_type'
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline.ct_field
-```
-
-````
-
-````{py:attribute} ct_fk_field
-:canonical: fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field
-:value: >
-   'object_id'
-
-```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementContributionInline.ct_fk_field
 ```
 
 ````

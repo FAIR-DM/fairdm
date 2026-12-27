@@ -76,7 +76,7 @@
 ``````{py:class} Sample(*args, **kwargs)
 :canonical: fairdm.core.sample.models.Sample
 
-Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
+Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`, {py:obj}`fairdm.core.abstract.LocatedModel`
 
 ```{autodoc2-docstring} fairdm.core.sample.models.Sample
 ```
@@ -117,12 +117,12 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
 
 ````
 
-````{py:attribute} dataset
-:canonical: fairdm.core.sample.models.Sample.dataset
+````{py:attribute} IDENTIFIER_TYPES
+:canonical: fairdm.core.sample.models.Sample.IDENTIFIER_TYPES
 :value: >
-   'ForeignKey(...)'
+   None
 
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.dataset
+```{autodoc2-docstring} fairdm.core.sample.models.Sample.IDENTIFIER_TYPES
 ```
 
 ````
@@ -137,62 +137,12 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`
 
 ````
 
-````{py:attribute} local_id
-:canonical: fairdm.core.sample.models.Sample.local_id
-:value: >
-   'CharField(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.local_id
-```
-
-````
-
 ````{py:attribute} status
 :canonical: fairdm.core.sample.models.Sample.status
 :value: >
    'ConceptField(...)'
 
 ```{autodoc2-docstring} fairdm.core.sample.models.Sample.status
-```
-
-````
-
-````{py:attribute} location
-:canonical: fairdm.core.sample.models.Sample.location
-:value: >
-   'PointField(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.location
-```
-
-````
-
-````{py:attribute} location_elevation
-:canonical: fairdm.core.sample.models.Sample.location_elevation
-:value: >
-   'FloatField(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.location_elevation
-```
-
-````
-
-````{py:attribute} location_uncertainty
-:canonical: fairdm.core.sample.models.Sample.location_uncertainty
-:value: >
-   'FloatField(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.location_uncertainty
-```
-
-````
-
-````{py:attribute} contributors
-:canonical: fairdm.core.sample.models.Sample.contributors
-:value: >
-   'GenericRelation(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.Sample.contributors
 ```
 
 ````

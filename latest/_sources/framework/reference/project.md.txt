@@ -6,19 +6,19 @@ A project is one of the four [records](../guides/records.md), so it has the fiel
 
 ## Fields
 
-A project declares these fields beyond the ones every record has.
+A project declares these fields beyond the ones every record has. `visibility` and `created_by` come from `VisibleModel`, the abstract model in `fairdm.core.abstract` that a project and a dataset share, so the two behave the same way.
 
 | Field | Type | Default | What it holds | Accepts |
 |---|---|---|---|---|
 | `uuid` | `ShortUUIDField` | Generated, prefix `p` | The project's short identifier, which its addresses use | Not editable |
-| `visibility` | `IntegerField` | `Visibility.PRIVATE` | Whether the project is shown to everyone | A `Visibility` value |
+| `visibility` | `IntegerField`, indexed | `Visibility.PRIVATE` | Whether the project is shown to everyone | A `Visibility` value |
 | `funding` | `JSONField` | `None` | Funding awards in the shape of DataCite's funding reference | `None`, or a list of funding objects |
 | `status` | `IntegerField` | `ProjectStatus.CONCEPT` | The project's stage | A `ProjectStatus` value |
 | `contributors` | `GenericRelation` to `contributors.Contribution` | | The project's credits | |
 | `created_by` | `ForeignKey` to `contributors.Person`, related name `created_projects` | `None` | Who created the project. Emptied when that person's account is removed | Not editable |
 | `owner` | `ForeignKey` to `contributors.Organization`, related name `owned_projects` | `None` | The organization that owns the project. Deleting an organization that owns a project is refused | An organization, or nothing |
 
-`tracker` is a `FieldTracker` that tells which fields a save changed, and adds no column. The model sets `default_related_name = "projects"`, orders by `-modified`, and indexes `modified` as `project_modified_idx`, `visibility` as `project_visibility_idx` and `status` as `project_status_idx`. The `name` and `uuid` carry trigram indexes, `project_name_trgm_idx` and `project_uuid_trgm_idx`, which the list's search reads.
+`tracker` is a `FieldTracker` that tells which fields a save changed, and adds no column. The model sets `default_related_name = "projects"`, orders by `-modified`, and indexes `modified` as `project_modified_idx` and `status` as `project_status_idx`, and `visibility` is indexed on the column. The `name` and `uuid` carry trigram indexes, `project_name_trgm_idx` and `project_uuid_trgm_idx`, which the list's search reads.
 
 ```{literalinclude} ../example/reference/project.py
 :language: python
@@ -75,14 +75,18 @@ Each attribute names the vocabulary collection or the choices the project's rows
 
 - **What it does**: Holds the address of the project collection of the description types.
 
+### `IDENTIFIER_TYPES`
+
+- **What it does**: Holds the address of the project collection of the identifier types.
+
 ### `STATUS_CHOICES`
 
 - **What it does**: Names the choices of `status`, which are in `fairdm.core.choices`.
 - **Returns**: `ProjectStatus`.
 
-### `VISIBILITY`
+### `VISIBILITY_CHOICES`
 
-- **What it does**: Names the choices of `visibility`, which are in `fairdm.utils.choices`.
+- **What it does**: Names the choices of `visibility`, which are in `fairdm.utils.choices`. A dataset has the same name.
 - **Returns**: `Visibility`.
 
 ### `STATUS_BADGE_VARIANTS`

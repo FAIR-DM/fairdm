@@ -64,7 +64,7 @@ Bases: {py:obj}`django.db.models.base.ModelBase`
 ``````{py:class} Model(*args, **kwargs)
 :canonical: fairdm.db.models.Model
 
-Bases: {py:obj}`django_lifecycle.LifecycleModelMixin`, {py:obj}`auto_prefetch.Model`
+Bases: {py:obj}`auto_prefetch.Model`
 
 ```{autodoc2-docstring} fairdm.db.models.Model
 ```

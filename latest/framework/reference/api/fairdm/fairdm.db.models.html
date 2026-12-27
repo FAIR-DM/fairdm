@@ -499,13 +499,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.db.models.Model">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Model" href="#fairdm.db.models.Model" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_lifecycle.LifecycleModelMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">auto_prefetch.Model</span></code></p>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">auto_prefetch.Model</span></code></p>
 <p>An abstract base model that replaces <code class="docutils literal notranslate"><span class="pre">django.db.models.Model</span></code> across the application.</p>
-<p>It inherits from:
-- LifecycleModelMixin: Declarative hooks for model events such as pre_save and post_save
-(https://rsinger86.github.io/django-lifecycle/).
-- auto_prefetch.Model: Utilities for optimising queryset prefetching
-(https://github.com/adamchainz/django-auto-prefetch).</p>
+<p>It inherits from <code class="docutils literal notranslate"><span class="pre">auto_prefetch.Model</span></code>, which optimises queryset prefetching
+(https://github.com/adamchainz/django-auto-prefetch). A model that uses django-lifecycle’s
+<code class="docutils literal notranslate"><span class="pre">&#64;hook</span></code> adds <code class="docutils literal notranslate"><span class="pre">LifecycleModelMixin</span></code> itself.</p>
 <p>Attributes:
 added: Set to the current date and time when the record is created.
 modified: Updated to the current date and time whenever the record is saved.</p>

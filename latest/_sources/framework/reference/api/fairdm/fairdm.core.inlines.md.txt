@@ -1,0 +1,146 @@
+# {py:mod}`fairdm.core.inlines`
+
+```{py:module} fairdm.core.inlines
+```
+
+```{autodoc2-docstring} fairdm.core.inlines
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OneRowPerTypeInline <fairdm.core.inlines.OneRowPerTypeInline>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.OneRowPerTypeInline
+    :summary:
+    ```
+* - {py:obj}`ContributionInline <fairdm.core.inlines.ContributionInline>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.ContributionInline
+    :summary:
+    ```
+* - {py:obj}`DatasetListFilter <fairdm.core.inlines.DatasetListFilter>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} OneRowPerTypeInline(parent_model, admin_site)
+:canonical: fairdm.core.inlines.OneRowPerTypeInline
+
+Bases: {py:obj}`django.contrib.admin.StackedInline`
+
+```{autodoc2-docstring} fairdm.core.inlines.OneRowPerTypeInline
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.inlines.OneRowPerTypeInline.__init__
+```
+
+````{py:attribute} extra
+:canonical: fairdm.core.inlines.OneRowPerTypeInline.extra
+:value: >
+   0
+
+```{autodoc2-docstring} fairdm.core.inlines.OneRowPerTypeInline.extra
+```
+
+````
+
+````{py:method} get_max_num(request, obj=None, **kwargs)
+:canonical: fairdm.core.inlines.OneRowPerTypeInline.get_max_num
+
+```{autodoc2-docstring} fairdm.core.inlines.OneRowPerTypeInline.get_max_num
+```
+
+````
+
+`````
+
+`````{py:class} ContributionInline(parent_model, admin_site)
+:canonical: fairdm.core.inlines.ContributionInline
+
+Bases: {py:obj}`django.contrib.contenttypes.admin.GenericTabularInline`
+
+```{autodoc2-docstring} fairdm.core.inlines.ContributionInline
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.inlines.ContributionInline.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.core.inlines.ContributionInline.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.core.inlines.ContributionInline.model
+```
+
+````
+
+````{py:attribute} extra
+:canonical: fairdm.core.inlines.ContributionInline.extra
+:value: >
+   0
+
+```{autodoc2-docstring} fairdm.core.inlines.ContributionInline.extra
+```
+
+````
+
+````{py:attribute} ct_field
+:canonical: fairdm.core.inlines.ContributionInline.ct_field
+:value: >
+   'content_type'
+
+```{autodoc2-docstring} fairdm.core.inlines.ContributionInline.ct_field
+```
+
+````
+
+````{py:attribute} ct_fk_field
+:canonical: fairdm.core.inlines.ContributionInline.ct_fk_field
+:value: >
+   'object_id'
+
+```{autodoc2-docstring} fairdm.core.inlines.ContributionInline.ct_fk_field
+```
+
+````
+
+`````
+
+`````{py:class} DatasetListFilter(field, request, params, model, model_admin, field_path)
+:canonical: fairdm.core.inlines.DatasetListFilter
+
+Bases: {py:obj}`django.contrib.admin.RelatedFieldListFilter`
+
+```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter.__init__
+```
+
+````{py:method} field_choices(field, request, model_admin)
+:canonical: fairdm.core.inlines.DatasetListFilter.field_choices
+
+```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter.field_choices
+```
+
+````
+
+`````

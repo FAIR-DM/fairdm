@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.sample.admin.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Django admin configuration for samples. Module Contents: Classes:,, SampleDatasetListFilter, A dataset list filter offering every dataset, private ones included.,, SampleDescriptionInline, Inline a..." />
-<meta name="description" content="Django admin configuration for samples. Module Contents: Classes:,, SampleDatasetListFilter, A dataset list filter offering every dataset, private ones included.,, SampleDescriptionInline, Inline a..." />
+<meta property="og:description" content="Django admin configuration for samples. Module Contents: Classes:,, SampleDescriptionInline, Inline admin for sample descriptions, capped at one row per vocabulary type.,, SampleDateInline, Inline ..." />
+<meta name="description" content="Django admin configuration for samples. Module Contents: Classes:,, SampleDescriptionInline, Inline admin for sample descriptions, capped at one row per vocabulary type.,, SampleDateInline, Inline ..." />
 
     <title>fairdm.core.sample.admin &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -410,33 +410,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDatasetListFilter"><code class="docutils literal notranslate"><span class="pre">SampleDatasetListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDatasetListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">SampleDatasetListFilter.field_choices()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline.get_formset"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline"><code class="docutils literal notranslate"><span class="pre">SampleDateInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline.model"><code class="docutils literal notranslate"><span class="pre">SampleDateInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleDateInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline.get_formset"><code class="docutils literal notranslate"><span class="pre">SampleDateInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline.get_formset"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline.get_formset()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.model"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.ct_field"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.ct_field</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.ct_fk_field"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.ct_fk_field</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleRelationInline"><code class="docutils literal notranslate"><span class="pre">SampleRelationInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -484,20 +467,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleDatasetListFilter" title="fairdm.core.sample.admin.SampleDatasetListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleDatasetListFilter</span></code></a></p></td>
-<td><p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline" title="fairdm.core.sample.admin.SampleDescriptionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleDescriptionInline</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline" title="fairdm.core.sample.admin.SampleDescriptionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleDescriptionInline</span></code></a></p></td>
 <td><p>Inline admin for sample descriptions, capped at one row per vocabulary type.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleDateInline" title="fairdm.core.sample.admin.SampleDateInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleDateInline</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleDateInline" title="fairdm.core.sample.admin.SampleDateInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleDateInline</span></code></a></p></td>
 <td><p>Inline admin for sample dates, capped at one row per vocabulary type.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline" title="fairdm.core.sample.admin.SampleIdentifierInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleIdentifierInline</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline" title="fairdm.core.sample.admin.SampleIdentifierInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleIdentifierInline</span></code></a></p></td>
 <td><p>Inline admin for sample identifiers, capped at one row per vocabulary type.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleContributionInline" title="fairdm.core.sample.admin.SampleContributionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleContributionInline</span></code></a></p></td>
-<td><p>Inline admin for sample contributions.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.sample.admin.SampleRelationInline" title="fairdm.core.sample.admin.SampleRelationInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleRelationInline</span></code></a></p></td>
 <td><p>Inline admin for sample-to-sample relationships.</p></td>
@@ -515,25 +492,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDatasetListFilter">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleDatasetListFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleDatasetListFilter" href="#fairdm.core.sample.admin.SampleDatasetListFilter" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.RelatedFieldListFilter</span></code></p>
-<p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p>
-<p>The stock filter reads through <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>’s privacy-first default manager, so for a portal
-whose datasets are still private it would offer no choices and never render.</p>
-<p class="rubric">Initialization</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDatasetListFilter.field_choices">
-<span class="sig-name descname"><span class="pre">field_choices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: field_choices" href="#fairdm.core.sample.admin.SampleDatasetListFilter.field_choices" title="Link to this definition">¶</a></dt>
-<dd><p>List every dataset as a choice, using <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> to include private ones.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDescriptionInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleDescriptionInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleDescriptionInline" href="#fairdm.core.sample.admin.SampleDescriptionInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for sample descriptions, capped at one row per vocabulary type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -542,24 +503,12 @@ whose datasets are still private it would offer no choices and never render.</p>
 <dd><p>None</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDescriptionInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.sample.admin.SampleDescriptionInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDescriptionInline.get_formset">
-<span class="sig-name descname"><span class="pre">get_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_formset" href="#fairdm.core.sample.admin.SampleDescriptionInline.get_formset" title="Link to this definition">¶</a></dt>
-<dd><p>Cap the formset at the number of description types.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDateInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleDateInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleDateInline" href="#fairdm.core.sample.admin.SampleDateInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for sample dates, capped at one row per vocabulary type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -568,74 +517,18 @@ whose datasets are still private it would offer no choices and never render.</p>
 <dd><p>None</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDateInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.sample.admin.SampleDateInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleDateInline.get_formset">
-<span class="sig-name descname"><span class="pre">get_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_formset" href="#fairdm.core.sample.admin.SampleDateInline.get_formset" title="Link to this definition">¶</a></dt>
-<dd><p>Cap the formset at the number of date types.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleIdentifierInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleIdentifierInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleIdentifierInline" href="#fairdm.core.sample.admin.SampleIdentifierInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.StackedInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.OneRowPerTypeInline" title="fairdm.core.inlines.OneRowPerTypeInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.OneRowPerTypeInline</span></code></a></p>
 <p>Inline admin for sample identifiers, capped at one row per vocabulary type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleIdentifierInline.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.sample.admin.SampleIdentifierInline.model" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleIdentifierInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.sample.admin.SampleIdentifierInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleIdentifierInline.get_formset">
-<span class="sig-name descname"><span class="pre">get_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_formset" href="#fairdm.core.sample.admin.SampleIdentifierInline.get_formset" title="Link to this definition">¶</a></dt>
-<dd><p>Cap the formset at the number of identifier types.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleContributionInline">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleContributionInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleContributionInline" href="#fairdm.core.sample.admin.SampleContributionInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.contenttypes.admin.GenericTabularInline</span></code></p>
-<p>Inline admin for sample contributions.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleContributionInline.model">
-<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" aria-label="Link to this definition: model" href="#fairdm.core.sample.admin.SampleContributionInline.model" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleContributionInline.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" aria-label="Link to this definition: extra" href="#fairdm.core.sample.admin.SampleContributionInline.extra" title="Link to this definition">¶</a></dt>
-<dd><p>0</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleContributionInline.ct_field">
-<span class="sig-name descname"><span class="pre">ct_field</span></span><a class="headerlink" aria-label="Link to this definition: ct_field" href="#fairdm.core.sample.admin.SampleContributionInline.ct_field" title="Link to this definition">¶</a></dt>
-<dd><p>‘content_type’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleContributionInline.ct_fk_field">
-<span class="sig-name descname"><span class="pre">ct_fk_field</span></span><a class="headerlink" aria-label="Link to this definition: ct_fk_field" href="#fairdm.core.sample.admin.SampleContributionInline.ct_fk_field" title="Link to this definition">¶</a></dt>
-<dd><p>‘object_id’</p>
 </dd></dl>
 
 </dd></dl>
@@ -809,33 +702,16 @@ registered subclass for editing.</p>
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDatasetListFilter"><code class="docutils literal notranslate"><span class="pre">SampleDatasetListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDatasetListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">SampleDatasetListFilter.field_choices()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline.model"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDescriptionInline.get_formset"><code class="docutils literal notranslate"><span class="pre">SampleDescriptionInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline"><code class="docutils literal notranslate"><span class="pre">SampleDateInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline.model"><code class="docutils literal notranslate"><span class="pre">SampleDateInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleDateInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleDateInline.get_formset"><code class="docutils literal notranslate"><span class="pre">SampleDateInline.get_formset()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline.model"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleIdentifierInline.get_formset"><code class="docutils literal notranslate"><span class="pre">SampleIdentifierInline.get_formset()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.model"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.model</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.extra"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.extra</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.ct_field"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.ct_field</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleContributionInline.ct_fk_field"><code class="docutils literal notranslate"><span class="pre">SampleContributionInline.ct_fk_field</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleRelationInline"><code class="docutils literal notranslate"><span class="pre">SampleRelationInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

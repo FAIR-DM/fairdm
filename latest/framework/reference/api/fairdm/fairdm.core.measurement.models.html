@@ -421,15 +421,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Measurement.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.DESCRIPTION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.DATE_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.objects"><code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.dataset"><code class="docutils literal notranslate"><span class="pre">Measurement.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.uuid"><code class="docutils literal notranslate"><span class="pre">Measurement.uuid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.contributors"><code class="docutils literal notranslate"><span class="pre">Measurement.contributors</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.sample"><code class="docutils literal notranslate"><span class="pre">Measurement.sample</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.local_id"><code class="docutils literal notranslate"><span class="pre">Measurement.local_id</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.location"><code class="docutils literal notranslate"><span class="pre">Measurement.location</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.location_elevation"><code class="docutils literal notranslate"><span class="pre">Measurement.location_elevation</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.location_uncertainty"><code class="docutils literal notranslate"><span class="pre">Measurement.location_uncertainty</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta.verbose_name_plural</span></code></a></li>
@@ -551,7 +546,7 @@ source: <code class="docutils literal notranslate"><span class="pre">&quot;own&q
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Measurement" href="#fairdm.core.measurement.models.Measurement" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel" title="fairdm.core.abstract.BasePolymorphicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.BasePolymorphicModel</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.BasePolymorphicModel" title="fairdm.core.abstract.BasePolymorphicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.BasePolymorphicModel</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.LocatedModel" title="fairdm.core.abstract.LocatedModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.LocatedModel</span></code></a></p>
 <p>A record of a specific observation or calculation made on a sample.</p>
 <p>A polymorphic model: domain-specific measurement types inherit from this base. Subclasses
 should define <code class="docutils literal notranslate"><span class="pre">value</span></code> and optionally <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code> fields for <code class="docutils literal notranslate"><span class="pre">get_value()</span></code> and
@@ -589,15 +584,15 @@ location_uncertainty: Metres within which the true place lies.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.objects">
-<span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" aria-label="Link to this definition: objects" href="#fairdm.core.measurement.models.Measurement.objects" title="Link to this definition">¶</a></dt>
-<dd><p>‘(…)’</p>
+<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES">
+<span class="sig-name descname"><span class="pre">IDENTIFIER_TYPES</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIER_TYPES" href="#fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES" title="Link to this definition">¶</a></dt>
+<dd><p>None</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.dataset">
-<span class="sig-name descname"><span class="pre">dataset</span></span><a class="headerlink" aria-label="Link to this definition: dataset" href="#fairdm.core.measurement.models.Measurement.dataset" title="Link to this definition">¶</a></dt>
-<dd><p>‘ForeignKey(…)’</p>
+<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" aria-label="Link to this definition: objects" href="#fairdm.core.measurement.models.Measurement.objects" title="Link to this definition">¶</a></dt>
+<dd><p>‘(…)’</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -607,39 +602,9 @@ location_uncertainty: Metres within which the true place lies.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.contributors">
-<span class="sig-name descname"><span class="pre">contributors</span></span><a class="headerlink" aria-label="Link to this definition: contributors" href="#fairdm.core.measurement.models.Measurement.contributors" title="Link to this definition">¶</a></dt>
-<dd><p>‘GenericRelation(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.sample">
 <span class="sig-name descname"><span class="pre">sample</span></span><a class="headerlink" aria-label="Link to this definition: sample" href="#fairdm.core.measurement.models.Measurement.sample" title="Link to this definition">¶</a></dt>
 <dd><p>‘ForeignKey(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.local_id">
-<span class="sig-name descname"><span class="pre">local_id</span></span><a class="headerlink" aria-label="Link to this definition: local_id" href="#fairdm.core.measurement.models.Measurement.local_id" title="Link to this definition">¶</a></dt>
-<dd><p>‘CharField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.location">
-<span class="sig-name descname"><span class="pre">location</span></span><a class="headerlink" aria-label="Link to this definition: location" href="#fairdm.core.measurement.models.Measurement.location" title="Link to this definition">¶</a></dt>
-<dd><p>‘PointField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.location_elevation">
-<span class="sig-name descname"><span class="pre">location_elevation</span></span><a class="headerlink" aria-label="Link to this definition: location_elevation" href="#fairdm.core.measurement.models.Measurement.location_elevation" title="Link to this definition">¶</a></dt>
-<dd><p>‘FloatField(…)’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.location_uncertainty">
-<span class="sig-name descname"><span class="pre">location_uncertainty</span></span><a class="headerlink" aria-label="Link to this definition: location_uncertainty" href="#fairdm.core.measurement.models.Measurement.location_uncertainty" title="Link to this definition">¶</a></dt>
-<dd><p>‘FloatField(…)’</p>
 </dd></dl>
 
 <dl class="py class">
@@ -884,15 +849,10 @@ member added for another record type (such as IGSN for samples) cannot leak in h
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Measurement.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.DESCRIPTION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.DATE_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.objects"><code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.dataset"><code class="docutils literal notranslate"><span class="pre">Measurement.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.uuid"><code class="docutils literal notranslate"><span class="pre">Measurement.uuid</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.contributors"><code class="docutils literal notranslate"><span class="pre">Measurement.contributors</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.sample"><code class="docutils literal notranslate"><span class="pre">Measurement.sample</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.local_id"><code class="docutils literal notranslate"><span class="pre">Measurement.local_id</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.location"><code class="docutils literal notranslate"><span class="pre">Measurement.location</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.location_elevation"><code class="docutils literal notranslate"><span class="pre">Measurement.location_elevation</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.location_uncertainty"><code class="docutils literal notranslate"><span class="pre">Measurement.location_uncertainty</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta.verbose_name_plural</span></code></a></li>

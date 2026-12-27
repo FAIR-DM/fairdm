@@ -90,7 +90,7 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 `````{py:class} DescriptionInline(parent_model, admin_site)
 :canonical: fairdm.core.dataset.admin.DescriptionInline
 
-Bases: {py:obj}`django.contrib.admin.StackedInline`
+Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.DescriptionInline
 ```
@@ -111,34 +111,6 @@ Bases: {py:obj}`django.contrib.admin.StackedInline`
 
 ````
 
-````{py:attribute} fk_name
-:canonical: fairdm.core.dataset.admin.DescriptionInline.fk_name
-:value: >
-   'related'
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DescriptionInline.fk_name
-```
-
-````
-
-````{py:attribute} extra
-:canonical: fairdm.core.dataset.admin.DescriptionInline.extra
-:value: >
-   0
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DescriptionInline.extra
-```
-
-````
-
-````{py:method} get_formset(request, obj=None, **kwargs)
-:canonical: fairdm.core.dataset.admin.DescriptionInline.get_formset
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DescriptionInline.get_formset
-```
-
-````
-
 `````
 
 ````{py:data} DateInlineFormSet
@@ -154,7 +126,7 @@ Bases: {py:obj}`django.contrib.admin.StackedInline`
 `````{py:class} DateInline(parent_model, admin_site)
 :canonical: fairdm.core.dataset.admin.DateInline
 
-Bases: {py:obj}`django.contrib.admin.StackedInline`
+Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.DateInline
 ```
@@ -175,16 +147,6 @@ Bases: {py:obj}`django.contrib.admin.StackedInline`
 
 ````
 
-````{py:attribute} fk_name
-:canonical: fairdm.core.dataset.admin.DateInline.fk_name
-:value: >
-   'related'
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DateInline.fk_name
-```
-
-````
-
 ````{py:attribute} formset
 :canonical: fairdm.core.dataset.admin.DateInline.formset
 :value: >
@@ -195,30 +157,12 @@ Bases: {py:obj}`django.contrib.admin.StackedInline`
 
 ````
 
-````{py:attribute} extra
-:canonical: fairdm.core.dataset.admin.DateInline.extra
-:value: >
-   0
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DateInline.extra
-```
-
-````
-
-````{py:method} get_formset(request, obj=None, **kwargs)
-:canonical: fairdm.core.dataset.admin.DateInline.get_formset
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DateInline.get_formset
-```
-
-````
-
 `````
 
 `````{py:class} IdentifierInline(parent_model, admin_site)
 :canonical: fairdm.core.dataset.admin.IdentifierInline
 
-Bases: {py:obj}`django.contrib.admin.TabularInline`
+Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.IdentifierInline
 ```
@@ -235,34 +179,6 @@ Bases: {py:obj}`django.contrib.admin.TabularInline`
    None
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.IdentifierInline.model
-```
-
-````
-
-````{py:attribute} fk_name
-:canonical: fairdm.core.dataset.admin.IdentifierInline.fk_name
-:value: >
-   'related'
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.IdentifierInline.fk_name
-```
-
-````
-
-````{py:attribute} extra
-:canonical: fairdm.core.dataset.admin.IdentifierInline.extra
-:value: >
-   0
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.IdentifierInline.extra
-```
-
-````
-
-````{py:method} get_formset(request, obj=None, **kwargs)
-:canonical: fairdm.core.dataset.admin.IdentifierInline.get_formset
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.IdentifierInline.get_formset
 ```
 
 ````
