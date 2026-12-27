@@ -25,11 +25,11 @@ from django.utils.translation import gettext_lazy as _
 from partial_dates.fields import PartialDateField
 from quantityfield.fields import QuantityFieldMixin
 
+from fairdm.contrib.location.resources import LOCATION_COLUMNS
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.registry.config import flatten_fields
 from fairdm.utils.inspection import FieldInspector
-from fairdm.contrib.location.resources import LOCATION_COLUMNS
 
 KIND_LABELS = {
     "id": _("Portal ID"),

@@ -175,4 +175,3 @@ def refresh_all_contributors() -> int:
 
     logger.info(f"Queued {count} contributor syncs")
     return count
-

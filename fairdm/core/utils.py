@@ -167,4 +167,3 @@ def get_objects_for_user(user, perm, klass, **kwargs):
         user, base_perm, base_class._default_manager.all(), **kwargs
     ).values_list("pk", flat=True)
     return queryset.filter(pk__in=allowed_pks)
-

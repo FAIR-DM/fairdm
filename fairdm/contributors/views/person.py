@@ -31,4 +31,3 @@ class PersonListView(FairDMListView):
     def get_queryset(self):
         """Prefetch what each person's card reads."""
         return super().get_queryset().for_cards()
-

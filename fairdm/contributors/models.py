@@ -26,6 +26,7 @@ from mvp.models import PreferencesMixin
 from ordered_model.models import OrderedModel
 from shortuuid.django_fields import ShortUUIDField
 
+from fairdm.contrib.location.db import geography_index
 from fairdm.core.abstract import AbstractIdentifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.portal_ids import portal_id_prefix
@@ -36,7 +37,6 @@ from fairdm.db.indexes import trigram_index
 from fairdm.db.models import PolymorphicModel, PrefetchPolymorphicManager
 from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location.db import geography_index
 from fairdm.utils.models import PolymorphicMixin
 from fairdm.utils.utils import default_image_path
 

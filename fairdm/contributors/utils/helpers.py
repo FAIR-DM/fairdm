@@ -32,4 +32,3 @@ def avatar_url(contributor, size=None):
             exc_info=True,
         )
         return None
-

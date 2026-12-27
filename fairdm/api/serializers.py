@@ -1278,5 +1278,3 @@ class OrganizationSerializer(ContributorDetailMixin, OrganizationListSerializer)
         serializer = MemberSerializer(current, many=True, context=self.context)
         members: list[dict] = list(serializer.data)
         return members
-
-

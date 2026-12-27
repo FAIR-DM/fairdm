@@ -98,4 +98,3 @@ class DecimalField(forms.DecimalField):
         else:
             attrs["x-mask"] = self.mask
         return attrs
-
