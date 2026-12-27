@@ -66,6 +66,47 @@ When the update moves the PostGIS tag to a new major version of PostgreSQL, the 
 Dependabot opens a pull request when FairDM publishes a release. Run `copier update` on that branch, as above, rather than merging the bump alone, which would move FairDM without its image and database.
 :::
 
+## Update code that uses a removed or moved name
+
+A release can remove or move a name that a portal imports. Search the portal's code for each name below and change it.
+
+1. Find the old import path of the location code, then replace it. The modules `coverage`, `db`, `forms`, `managers` and `resources` moved, and nothing stays at the old path:
+
+   ```bash
+   git grep --line-number 'fairdm.utils.location'
+   ```
+
+   Replace `fairdm.utils.location` with `fairdm.contrib.location`, so `from fairdm.utils.location.forms import LocationField` becomes `from fairdm.contrib.location.forms import LocationField`.
+
+2. Find the other removed names, which the release's changelog lists in full under **Removed**:
+
+   ```bash
+   git grep --line-number --extended-regexp 'fairdm\.utils\.permissions|fairdm\.core\.utils import .*CORE_PERMISSIONS|contributors\.utils import|get_direct_contributors|get_all_contributors|PersonCreateView|ContributorFilter|has_perms|has_permission|edit_url'
+   ```
+
+   Import the contributor transforms from `fairdm.contrib.contributors.utils.transforms` and `plugin_url` from `{% load plugin_tags %}`. Where a template used `{% has_permission %}` or `|has_perms`, ask the question in the view instead, or use `holds_level` from `plugin_tags`.
+
+3. If the portal's own models or code ask `has_perm()` for `add_contributor`, `modify_contributor`, `modify_metadata`, `can_publish`, `change_project_metadata`, `change_project_settings`, `change_dataset_metadata` or `change_dataset_settings`, ask for a level on the record instead. These permissions no longer exist, and a person's rights on a record come from their contribution level. `dataset.import_data` stays.
+
+4. Apply the migrations. Each of `project`, `dataset`, `sample` and `measurement` has one that changes its model options:
+
+   ```bash
+   docker compose exec django python manage.py migrate
+   ```
+
+   The permission rows the removed permissions leave in the database do nothing. List them, then delete them:
+
+   ```bash
+   docker compose exec django python manage.py cleanup_permissions --dry-run
+   docker compose exec django python manage.py cleanup_permissions
+   ```
+
+5. If the portal's administrators load fixtures at `/admin/upload-fixture/`, tell them that a production portal now refuses it with a 403 page. Load a fixture on the server instead:
+
+   ```bash
+   docker compose exec django python manage.py loaddata fixture.json
+   ```
+
 ## The result
 
 The sediment portal runs FairDM `v0.12.0` on the new image. `.copier-answers.yml` records that release, the tests pass, and the portal serves its records as before, with any new migration applied. Your own changes are still in the files, and the next update starts from this release.
