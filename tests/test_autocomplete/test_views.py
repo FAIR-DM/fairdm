@@ -134,7 +134,7 @@ class TestDatasetAutocompleteView:
     def test_a_page_past_the_first_is_served_on_request(
         self, researcher_client, researcher, make_dataset, monkeypatch
     ):
-        from fairdm.contrib.autocomplete.views import LimitedAutocompleteMixin
+        from fairdm.autocomplete.views import LimitedAutocompleteMixin
 
         monkeypatch.setattr(LimitedAutocompleteMixin, "page_size", 2)
         for number in range(3):
@@ -528,7 +528,7 @@ class TestMeasurementAutocompleteView:
 
 def every_address():
     """Return the kind and scope of each record address the app registers."""
-    from fairdm.contrib.autocomplete import urls
+    from fairdm.autocomplete import urls
 
     return [(kind, scope) for kind in urls.RECORD_VIEWS for scope in urls.SCOPES]
 
@@ -556,7 +556,7 @@ class TestLimitedAutocompleteMixin:
     def test_a_requested_page_size_is_ignored(
         self, researcher_client, researcher, make_record, monkeypatch, kind, scope
     ):
-        from fairdm.contrib.autocomplete.views import LimitedAutocompleteMixin
+        from fairdm.autocomplete.views import LimitedAutocompleteMixin
 
         monkeypatch.setattr(LimitedAutocompleteMixin, "page_size", 2)
         for number in range(3):
@@ -579,7 +579,7 @@ class TestLimitedAutocompleteMixin:
     def test_no_page_past_the_limit_is_served(
         self, researcher_client, researcher, make_record, monkeypatch, kind, scope
     ):
-        from fairdm.contrib.autocomplete.views import LimitedAutocompleteMixin
+        from fairdm.autocomplete.views import LimitedAutocompleteMixin
 
         monkeypatch.setattr(LimitedAutocompleteMixin, "page_size", 2)
         monkeypatch.setattr(LimitedAutocompleteMixin, "max_pages", 2)
@@ -637,7 +637,7 @@ class TestLimitedAutocompleteMixin:
     def test_a_failing_search_reveals_only_the_failure(
         self, researcher_client, monkeypatch, settings, kind, scope
     ):
-        from fairdm.contrib.autocomplete import urls
+        from fairdm.autocomplete import urls
 
         settings.DEBUG = True
 

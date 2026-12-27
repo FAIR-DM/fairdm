@@ -10,7 +10,7 @@ from django_filters import FilterSet
 
 from demo.models import ExampleMeasurement, RockSample
 from fairdm.api.serializers import BaseMeasurementSerializer, BaseSampleSerializer
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.config import BaseMeasurementConfiguration
 from fairdm.core.measurement.models import Measurement
@@ -286,7 +286,7 @@ class TestGeneratedFilterSetClass:
 class TestFormFactoryMeasurementBranch:
     def test_generated_form_uses_the_measurement_form_mixins_dataset_field(self):
         from demo.models import XRFMeasurement
-        from fairdm.contrib.autocomplete.fields import DatasetChoiceField
+        from fairdm.autocomplete.fields import DatasetChoiceField
 
         form_class = FormFactory(XRFMeasurement, fields=["name", "dataset"]).generate()
         form = form_class()
@@ -301,7 +301,7 @@ class TestGeneratedRelatedRecordForms:
     )
     def referrer(self, request):
         """A model with a foreign key to one kind of record, and the field class for it."""
-        from fairdm.contrib.autocomplete import fields
+        from fairdm.autocomplete import fields
 
         related = {
             "project": Project,
@@ -331,7 +331,7 @@ class TestGeneratedRelatedRecordForms:
 
     def test_the_dataset_a_measurement_sits_in_is_chosen_at_edit_scope(self):
         from demo.models import XRFMeasurement
-        from fairdm.contrib.autocomplete.fields import DatasetChoiceField
+        from fairdm.autocomplete.fields import DatasetChoiceField
 
         form = FormFactory(XRFMeasurement, fields=["name", "dataset"]).generate()()
 
@@ -339,7 +339,7 @@ class TestGeneratedRelatedRecordForms:
         assert form.fields["dataset"].scope == "edit"
 
     def test_the_project_a_dataset_sits_in_is_chosen_at_edit_scope(self):
-        from fairdm.contrib.autocomplete.fields import ProjectChoiceField
+        from fairdm.autocomplete.fields import ProjectChoiceField
 
         form = FormFactory(Dataset, fields=["name", "project"]).generate()()
 
@@ -380,7 +380,7 @@ class TestGeneratedRelatedRecordFilters:
     )
     def referrer(self, request):
         """A model with a foreign key to one kind of record, and the field class for it."""
-        from fairdm.contrib.autocomplete import fields
+        from fairdm.autocomplete import fields
 
         related = {
             "project": Project,

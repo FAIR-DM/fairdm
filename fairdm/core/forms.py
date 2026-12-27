@@ -9,7 +9,7 @@ from django.forms import ModelChoiceField, ModelForm, Select
 from django.forms.models import ModelChoiceIterator
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import TagsField
+from fairdm.autocomplete.fields import TagsField
 
 from .vocabularies import collection_members
 

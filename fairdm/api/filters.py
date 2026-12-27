@@ -20,7 +20,7 @@ from drf_spectacular.utils import extend_schema_field
 from guardian.conf import settings as guardian_settings
 from rest_framework.filters import BaseFilterBackend
 
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.contrib.contributors.access import RecordAccess
 from fairdm.contrib.contributors.choices import (
     ContributionLevel,

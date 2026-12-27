@@ -18,7 +18,7 @@ from django_tables2 import Table
 from django_tables2.tables import table_factory
 from mvp_forms.widgets import DateRangeInput, DateTimeRangeInput, RangeInput
 
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.searching import RankedSearchFilter
 from fairdm.utils.inspection import FieldInspector
 
@@ -152,7 +152,7 @@ class FormFactory(ComponentFactory):
         """
         from functools import partial
 
-        from fairdm.contrib.autocomplete import fields as record_fields
+        from fairdm.autocomplete import fields as record_fields
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.project.models import Project
@@ -667,7 +667,7 @@ class FilterFactory(ComponentFactory):
         Returns:
             The field class for a project, dataset, sample or measurement, otherwise ``None``.
         """
-        from fairdm.contrib.autocomplete import fields
+        from fairdm.autocomplete import fields
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.project.models import Project

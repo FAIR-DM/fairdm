@@ -22,7 +22,7 @@ from django_tables2.data import TableQuerysetData
 from django_tables2.views import MultiTableMixin
 
 from fairdm import plugins
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.contrib.collections.tables import MeasurementTable, SampleTable
 from fairdm.contrib.collections.views import (
     BOOKKEEPING_COLUMNS,

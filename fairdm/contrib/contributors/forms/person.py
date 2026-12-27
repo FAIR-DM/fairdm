@@ -4,7 +4,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import PersonChoiceField
+from fairdm.autocomplete.fields import PersonChoiceField
 
 User = get_user_model()
 

@@ -5,7 +5,7 @@ from django import forms
 from django.forms.models import BaseInlineFormSet
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import OrganizationChoiceField
+from fairdm.autocomplete.fields import OrganizationChoiceField
 from fairdm.core.forms import ConceptSelectField
 from fairdm.core.vocabularies import IDENTIFIER_TYPES, collection_members
 

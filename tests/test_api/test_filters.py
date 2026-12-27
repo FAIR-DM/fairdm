@@ -771,8 +771,8 @@ class TestRecordFiltersInTheApi:
     @pytest.fixture
     def probe(self):
         from fairdm.api.filters import DatasetFilterSet
-        from fairdm.contrib.autocomplete.fields import DatasetMultipleChoiceField
-        from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+        from fairdm.autocomplete.fields import DatasetMultipleChoiceField
+        from fairdm.autocomplete.filters import RecordMultipleFilter
         from fairdm.core.sample.models import Sample
 
         class ProbeFilterSet(DatasetFilterSet):

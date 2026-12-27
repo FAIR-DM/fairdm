@@ -14,8 +14,8 @@ from reference import record_editing_pages, record_fields, records_export
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.autocomplete import fields, filters
-from fairdm.contrib.autocomplete.views import SampleAutocompleteView
+from fairdm.autocomplete import fields, filters
+from fairdm.autocomplete.views import SampleAutocompleteView
 from fairdm.contrib.import_export.definitions import get_definition
 from fairdm.core.project.models import ProjectDate
 from fairdm.core.related_records import (

@@ -6,7 +6,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 from mvp_forms.widgets import ImageInput
 
-from fairdm.contrib.autocomplete.fields import OrganizationChoiceField
+from fairdm.autocomplete.fields import OrganizationChoiceField
 from fairdm.contrib.contributors.models import Organization
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.forms import ManagerOnlyFieldsMixin

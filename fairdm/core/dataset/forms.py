@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 from licensing.models import License
 from mvp_forms.widgets import ImageInput
 
-from fairdm.contrib.autocomplete.fields import (
+from fairdm.autocomplete.fields import (
     ProjectChoiceField,
     PublicationChoiceField,
 )

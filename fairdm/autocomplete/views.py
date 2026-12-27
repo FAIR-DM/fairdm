@@ -29,7 +29,7 @@ from literature.choices import IdentifierType
 from literature.models import Item, ItemIdentifier
 from taggit.models import Tag
 
-from fairdm.contrib.autocomplete.throttling import (
+from fairdm.autocomplete.throttling import (
     AutocompleteAnonBurstThrottle,
     AutocompleteAnonDailyThrottle,
     AutocompleteUserBurstThrottle,
@@ -114,8 +114,8 @@ class LimitedAutocompleteMixin:
     page_size = 20
     max_pages = 25
     max_query_length = 100
-    allowed_filter_fields: list[str] = []
-    allowed_ordering_fields: list[str] = []
+    allowed_filter_fields: list[str] | None = []
+    allowed_ordering_fields: list[str] | None = []
     throttle_classes = (
         AutocompleteAnonBurstThrottle,
         AutocompleteAnonDailyThrottle,
@@ -193,12 +193,21 @@ class LimitedAutocompleteMixin:
         django-tomselect checks only the first part of a lookup against the allow-list, so
         ``dataset__project__visibility`` would pass as ``dataset`` and let a request ask about
         any field the relation reaches. A lookup must be exactly an allowed field.
+
+        Args:
+            queryset: The records the search runs over.
+            filter_str: The filter as the request sends it, ``field=value``.
+            is_exclude: Whether the filter excludes rather than keeps the matches.
+
+        Returns:
+            The filtered queryset, or None when the filter is malformed or names a field
+            outside ``allowed_filter_fields``.
         """
         try:
             lookup_field, _value, _constant = self._parse_filter_string(filter_str)
         except ValueError:
             return None
-        if lookup_field not in self.allowed_filter_fields:
+        if lookup_field not in (self.allowed_filter_fields or ()):
             return None
         return super()._apply_single_filter(queryset, filter_str, is_exclude)
 
@@ -337,7 +346,7 @@ class RecordAutocompleteView(
         relation, _separator, value = self.request.GET.get(
             self.prefer_param, ""
         ).partition("=")
-        if relation not in self.allowed_filter_fields or not value:
+        if relation not in (self.allowed_filter_fields or ()) or not value:
             return None
         try:
             value = self.model._meta.get_field(relation).target_field.to_python(value)

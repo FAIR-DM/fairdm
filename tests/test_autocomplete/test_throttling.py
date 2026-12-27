@@ -26,7 +26,7 @@ OUT_OF_REACH = {
 
 def every_address():
     """Return the name of each record address the app registers."""
-    from fairdm.contrib.autocomplete import urls
+    from fairdm.autocomplete import urls
 
     return [
         f"autocomplete:{kind}-{scope}"
@@ -181,7 +181,7 @@ class TestAutocompleteThrottles:
     def test_a_portal_without_the_rates_still_limits_the_fields(
         self, client, settings, monkeypatch
     ):
-        from fairdm.contrib.autocomplete.throttling import AutocompleteAnonBurstThrottle
+        from fairdm.autocomplete.throttling import AutocompleteAnonBurstThrottle
 
         rates = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
         for scope in SCOPES:

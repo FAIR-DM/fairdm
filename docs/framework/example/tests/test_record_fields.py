@@ -12,7 +12,7 @@ from loans.models import Loan
 from sediments.factories import SedimentSampleFactory
 
 from demo.factories import RockSampleFactory
-from fairdm.contrib.autocomplete.fields import (
+from fairdm.autocomplete.fields import (
     DatasetChoiceField,
     OrganizationChoiceField,
     PersonChoiceField,

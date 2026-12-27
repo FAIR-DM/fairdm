@@ -5,7 +5,7 @@ from django import forms
 
 from demo.factories import RockSampleFactory
 from demo.models import RockSample
-from fairdm.contrib.autocomplete.fields import (
+from fairdm.autocomplete.fields import (
     DatasetChoiceField,
     DatasetMultipleChoiceField,
     PersonChoiceField,
@@ -337,7 +337,7 @@ class TestDependentFields:
 
 class TestPersonAndOrganizationFields:
     def test_a_person_or_organization_field_is_offered_at_one_scope_only(self):
-        from fairdm.contrib.autocomplete.fields import (
+        from fairdm.autocomplete.fields import (
             OrganizationChoiceField,
             PersonMultipleChoiceField,
         )

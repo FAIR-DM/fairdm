@@ -6,11 +6,11 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 from mvp_forms.widgets import TomSelectMultiple
 
-from fairdm.contrib.autocomplete.fields import (
+from fairdm.autocomplete.fields import (
     OrganizationMultipleChoiceField,
     PersonMultipleChoiceField,
 )
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter, TagFilter
+from fairdm.autocomplete.filters import RecordMultipleFilter, TagFilter
 from fairdm.core.filters import BaseListFilter
 from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort

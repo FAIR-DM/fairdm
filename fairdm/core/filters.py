@@ -9,8 +9,8 @@ from django_filters import rest_framework as df
 from django_filters.fields import ModelChoiceField
 from partial_dates import PartialDateField
 
-from fairdm.contrib.autocomplete.fields import DatasetMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.fields import DatasetMultipleChoiceField
+from fairdm.autocomplete.filters import RecordMultipleFilter
 
 from .forms import ConceptSelectField
 

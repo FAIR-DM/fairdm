@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import SampleChoiceField
+from fairdm.autocomplete.fields import SampleChoiceField
 
 from .forms import BorrowForm
 

@@ -3,8 +3,8 @@
 import django_filters
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import SampleMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.fields import SampleMultipleChoiceField
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import DatasetRecordFilterSet, RecordTypeFilter
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.searching import RankedSearchFilter, SearchFields

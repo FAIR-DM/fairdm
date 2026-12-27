@@ -46,7 +46,7 @@ urlpatterns = [
     # the same view, has to come after the include.
     path("account-center/", AccountCenterView.as_view(), name="account-center"),
     path("legal/", include("mvp_compliance.urls")),
-    path("autocomplete/", include("fairdm.contrib.autocomplete.urls")),
+    path("autocomplete/", include("fairdm.autocomplete.urls")),
     path("i18n/", include("django.conf.urls.i18n")),
     path("hijack/", include("hijack.urls")),
 ]

@@ -172,7 +172,6 @@ forbidden_modules = ["fairdm.contrib"]
 allow_indirect_imports = true
 ignored_imports = [
     "fairdm.core.** -> fairdm.contrib.activity.**",
-    "fairdm.core.** -> fairdm.contrib.autocomplete.**",
     "fairdm.core.** -> fairdm.contrib.contributors.**",
     "fairdm.core.** -> fairdm.contrib.formats.**",
     "fairdm.core.** -> fairdm.contrib.import_export.**",

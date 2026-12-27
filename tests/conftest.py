@@ -27,7 +27,7 @@ from fairdm.factories import (
     UserFactory,
 )
 from fairdm.utils.choices import Visibility
-from tests.test_contrib.test_autocomplete.conftest import in_request  # noqa: F401
+from tests.test_autocomplete.conftest import in_request  # noqa: F401
 
 
 def pytest_collection_modifyitems(items):
