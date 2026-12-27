@@ -5,9 +5,9 @@ import random
 from allauth.account.models import EmailAddress
 from django.contrib.auth.models import Group
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Person
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Person
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.management.commands.create_dev_accounts import (

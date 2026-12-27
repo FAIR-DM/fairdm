@@ -11,13 +11,13 @@ from django.urls import reverse
 from loans.models import Loan
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.choices import (
+from fairdm.contributors.choices import (
     AccountState,
     ContributionLevel,
     OrganizationType,
     SyncStatus,
 )
-from fairdm.contrib.contributors.forms.profile import (
+from fairdm.contributors.forms.profile import (
     MAX_LINKS,
     LinesField,
     OrganizationProfileForm,
@@ -26,7 +26,7 @@ from fairdm.contrib.contributors.forms.profile import (
     language_choices,
     link_validator,
 )
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     Contributor,
@@ -36,7 +36,7 @@ from fairdm.contrib.contributors.models import (
     Person,
     WithheldProfile,
 )
-from fairdm.contrib.contributors.profiles import (
+from fairdm.contributors.profiles import (
     active_then_recent,
     checklist,
     fill_slots,
@@ -44,8 +44,8 @@ from fairdm.contrib.contributors.profiles import (
     link_host,
     ranked_shares,
 )
-from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.contributors.services.withholding import (
+from fairdm.contributors.services.crediting import Crediting
+from fairdm.contributors.services.withholding import (
     WITHHELD_NAME,
     Withholding,
     WithholdingRefused,
@@ -738,7 +738,7 @@ def test_affiliation_fields():
         "unique_affiliation_person_organization",
         "unique_primary_affiliation_per_person",
     ]
-    from fairdm.contrib.contributors.models import OrganizationMember
+    from fairdm.contributors.models import OrganizationMember
 
     assert OrganizationMember is Affiliation
 
@@ -1133,7 +1133,7 @@ def test_a_new_identifier_queues_a_sync(
     monkeypatch, django_capture_on_commit_callbacks
 ):
     queued = []
-    from fairdm.contrib.contributors import tasks
+    from fairdm.contributors import tasks
 
     monkeypatch.setattr(
         tasks.sync_contributor_identifier, "delay", lambda pk: queued.append(pk)
@@ -1288,8 +1288,8 @@ def test_the_shipped_forms_and_their_sections():
     from django.conf import settings
 
     assert settings.FAIRDM_PROFILE_FORMS == {
-        "person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm",
-        "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm",
+        "person": "fairdm.contributors.forms.profile.PersonProfileForm",
+        "organization": "fairdm.contributors.forms.profile.OrganizationProfileForm",
     }
 
 
@@ -1390,7 +1390,7 @@ def test_a_form_reports_a_stored_failure_on_a_missing_field_as_non_field():
 
 @pytest.mark.django_db
 def test_the_update_plugin_reads_the_setting():
-    from fairdm.contrib.contributors.plugins.update import (
+    from fairdm.contributors.plugins.update import (
         Update,
         contributor_is_editable,
     )
@@ -1572,7 +1572,7 @@ def test_the_listed_resolver_roots():
 def test_the_sync_tasks_limits_and_apply_functions():
     from datetime import date, timedelta
 
-    from fairdm.contrib.contributors import tasks
+    from fairdm.contributors import tasks
 
     sync = tasks.sync_contributor_identifier
     assert (sync.max_retries, sync.rate_limit) == (3, "10/m")
@@ -1637,7 +1637,7 @@ def test_the_sync_tasks_limits_and_apply_functions():
 def test_the_weekly_refresh_is_seeded_on_monday_at_three():
     from django_celery_beat.models import PeriodicTask
 
-    from fairdm.contrib.contributors.receivers import REFRESH_TASK, seed_refresh_task
+    from fairdm.contributors.receivers import REFRESH_TASK, seed_refresh_task
 
     seed_refresh_task()
     task = PeriodicTask.objects.get(task=REFRESH_TASK)
@@ -1737,7 +1737,7 @@ def test_helpers_on_the_page_examples():
 def test_the_update_plugin_attributes_and_form_class():
     from django.utils.module_loading import import_string
 
-    from fairdm.contrib.contributors.plugins.update import Update
+    from fairdm.contributors.plugins.update import Update
 
     assert str(Update.page_title) == "Edit profile"
     assert str(Update.success_message) == "Your changes were saved."

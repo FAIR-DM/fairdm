@@ -2,7 +2,7 @@
 
 A profile is edited with one of two forms, and a portal changes the fields a profile offers by naming its own subclass in a setting.
 
-The module {py:mod}`fairdm.contrib.contributors.forms.profile` holds the two forms and the field their lists are typed into. The forms are the `form_class` of the `Update` plugin, the editing page of every contributor. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches how a portal swaps in its own form.
+The module {py:mod}`fairdm.contributors.forms.profile` holds the two forms and the field their lists are typed into. The forms are the `form_class` of the `Update` plugin, the editing page of every contributor. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches how a portal swaps in its own form.
 
 ```{literalinclude} ../example/reference/profile_forms.py
 :language: python
@@ -14,7 +14,7 @@ The module {py:mod}`fairdm.contrib.contributors.forms.profile` holds the two for
 ## FAIRDM_PROFILE_FORMS
 
 - **Type**: A `dict`.
-- **Default**: `person` is `fairdm.contrib.contributors.forms.profile.PersonProfileForm` and `organization` is `fairdm.contrib.contributors.forms.profile.OrganizationProfileForm`.
+- **Default**: `person` is `fairdm.contributors.forms.profile.PersonProfileForm` and `organization` is `fairdm.contributors.forms.profile.OrganizationProfileForm`.
 - **What it does**: Maps the kind of contributor to the form that edits it. A kind left out keeps the shipped form.
 - **Accepts**: The keys `person` and `organization`, each with the dotted path of a form class.
 
@@ -25,7 +25,7 @@ The module {py:mod}`fairdm.contrib.contributors.forms.profile` holds the two for
 
 ## Update
 
-{py:class}`~fairdm.contrib.contributors.plugins.update.Update` is the editing page. It is an additional view of the overview plugin, so the navigation strip carries one entry for the whole collection.
+{py:class}`~fairdm.contributors.plugins.update.Update` is the editing page. It is an additional view of the overview plugin, so the navigation strip carries one entry for the whole collection.
 
 | Attribute | Value | What it does |
 |---|---|---|
@@ -68,7 +68,7 @@ The module {py:mod}`fairdm.contrib.contributors.forms.profile` holds the two for
 - **What it does**: Adds `cancel_url` (the contributor's page), `account_centre_url` (the URL name `account-center`) and `is_own_profile`.
 - **Returns**: The template context.
 
-### {py:func}`~fairdm.contrib.contributors.plugins.update.contributor_is_editable`
+### {py:func}`~fairdm.contributors.plugins.update.contributor_is_editable`
 
 - **Signature**: `contributor_is_editable(request, contributor)`
 - **What it does**: Is the check of the page. A visitor is sent to sign in, and a signed-in user who may not edit gets a 403.
@@ -116,7 +116,7 @@ These names sit beside the forms in the module.
 :end-before: def clean_lines(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.forms.profile.LinesField`
+## {py:class}`~fairdm.contributors.forms.profile.LinesField`
 
 - **Signature**: `LinesField(*, entry_validator=None, max_entries=50, **kwargs)`
 - **Default**: `entry_validator` is `None` and `max_entries` is `50`. `widget` is a `Textarea` with 4 rows.
@@ -138,7 +138,7 @@ These names sit beside the forms in the module.
 :end-before: def person_sections(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.forms.profile.ProfileForm`
+## {py:class}`~fairdm.contributors.forms.profile.ProfileForm`
 
 The base of both forms. Subclass it for a profile form of your own. It draws no `<form>` tag, because the editing page supplies the tag and the buttons.
 
@@ -169,7 +169,7 @@ A stored record can fail the model's validation on a field the form does not car
 :end-before: def insecure_link(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.forms.profile.PersonProfileForm`
+## {py:class}`~fairdm.contributors.forms.profile.PersonProfileForm`
 
 A form on `Person`. The email, password, identifiers, affiliations, portal roles and account state are never on it.
 
@@ -211,7 +211,7 @@ A portal drops a field by subclassing the form and naming the subclass in `FAIRD
 :caption: loans/profile.py
 ```
 
-## {py:class}`~fairdm.contrib.contributors.forms.profile.OrganizationProfileForm`
+## {py:class}`~fairdm.contributors.forms.profile.OrganizationProfileForm`
 
 A form on `Organization`. `website` and `links` are two fields over the one stored list `Organization.links`, the website first.
 

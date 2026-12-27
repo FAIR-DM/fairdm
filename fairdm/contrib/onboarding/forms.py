@@ -16,14 +16,14 @@ from mvp_forms.widgets import (
     PartialDateInput,
 )
 
-from fairdm.contrib.contributors.choices import OrganizationType
-from fairdm.contrib.contributors.forms.profile import (
+from fairdm.contributors.choices import OrganizationType
+from fairdm.contributors.forms.profile import (
     MAX_LINKS,
     link_validator,
 )
-from fairdm.contrib.contributors.models import Person
-from fairdm.contrib.contributors.plugins.tab_people import split_name
-from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contributors.models import Person
+from fairdm.contributors.plugins.tab_people import split_name
+from fairdm.contributors.services.identifying import Identifying
 from fairdm.core.vocabularies import PERSON_IDENTIFIER_TYPES
 
 from .models import Invitation

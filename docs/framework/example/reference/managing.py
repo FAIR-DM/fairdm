@@ -2,7 +2,7 @@
 
 
 def start(survey, ada):
-    from fairdm.contrib.contributors.services.managing import (
+    from fairdm.contributors.services.managing import (
         Managing,
         ManagingRefused,
     )
@@ -62,7 +62,7 @@ def approve_request(managing, request):
 
 
 def decline_request(managing, request):
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     return managing.decline_request(
         request,
@@ -72,7 +72,7 @@ def decline_request(managing, request):
 
 
 def refused_change(managing, owner_affiliation):
-    from fairdm.contrib.contributors.services.managing import ManagingRefused
+    from fairdm.contributors.services.managing import ManagingRefused
 
     try:
         managing.make_member(owner_affiliation)
@@ -87,13 +87,13 @@ def changing(managing, affiliation):
 
 
 def holds(managing, affiliation):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     return managing.holds(affiliation, Affiliation.MembershipType.MEMBER)
 
 
 def awaits(managing, request):
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     return managing.awaits(request, OrganizationRequest.GoesTo.MANAGERS)
 
@@ -103,7 +103,7 @@ def refuse_unless(managing, allowed):
 
 
 def raise_affiliation(managing, ada):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     return managing.raise_affiliation(ada, Affiliation.MembershipType.ADMIN)
 

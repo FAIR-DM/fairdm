@@ -30,9 +30,8 @@ from demo.models import (
     XRFMeasurement,
 )
 from fairdm.contrib.collections.views import DataTableView
-from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.import_export.mixins import RecordExportMixin
-from fairdm.plugins import reverse as record_reverse
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,
@@ -40,6 +39,7 @@ from fairdm.factories import (
     PersonFactory,
     ProjectFactory,
 )
+from fairdm.plugins import reverse as record_reverse
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 

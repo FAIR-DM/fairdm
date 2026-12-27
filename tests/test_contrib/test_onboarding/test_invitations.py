@@ -6,9 +6,9 @@ import pytest
 from django.core import mail
 from django.utils import timezone
 
-from fairdm.contrib.contributors.models import Contribution, Person
 from fairdm.contrib.onboarding import invitations
 from fairdm.contrib.onboarding.models import Invitation
+from fairdm.contributors.models import Contribution, Person
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.utils.choices import Visibility
 

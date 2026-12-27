@@ -86,7 +86,7 @@ class RecordLevelMixin:
             The records the user holds the level on, on the record itself or from a record above.
             None for a visitor or an inactive user.
         """
-        from fairdm.contrib.contributors.models import Contribution
+        from fairdm.contributors.models import Contribution
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.project.models import Project
 
@@ -135,7 +135,7 @@ class RecordLevelMixin:
         Returns:
             The records the user may act on at that level.
         """
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
         from fairdm.portal_roles import PortalRoles
 
         if user is None or not (user.is_authenticated and user.is_active):
@@ -191,7 +191,7 @@ class RecordVisibilityMixin(RecordLevelMixin):
         Returns:
             The records the user may see.
         """
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
         from fairdm.portal_roles import PortalRoles
 
         released = released_to_everyone()

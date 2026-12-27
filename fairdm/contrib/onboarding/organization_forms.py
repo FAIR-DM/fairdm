@@ -7,10 +7,10 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.contributors.choices import OrganizationType
-from fairdm.contrib.contributors.models import Organization
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.choices import OrganizationType
+from fairdm.contributors.models import Organization
+from fairdm.contributors.services.affiliating import Affiliating
+from fairdm.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
     count_search,

@@ -4,7 +4,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from demo.factories import RockSampleFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, DatasetFactory, UserFactory
 
 

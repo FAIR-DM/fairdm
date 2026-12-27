@@ -3,14 +3,14 @@
 
 def sign_in_field():
     """Show that a person signs in by email and has no username."""
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     return Person.USERNAME_FIELD, Person.username  # ("email", None)
 
 
 def ghost_account():
     """Make a profile for credit alone and ask what its account can do."""
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     ghost = Person.objects.create_unclaimed("Ada", "Lovelace")
     return (
@@ -44,7 +44,7 @@ def claimed_without_email(ada):
 
 def name_forms():
     """Write one person's name in the three other forms."""
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     ada = Person(name="Ada L.", first_name="Ada", last_name="Lovelace")
     return (
@@ -56,7 +56,7 @@ def name_forms():
 
 def affiliations():
     """Read the primary organisation of a person without a query per person."""
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     ada = Person.objects.prefetch_related("affiliations__organization").get(
         name="Ada Lovelace"
@@ -76,7 +76,7 @@ def profile_completeness(ada):
 
 def queries():
     """Narrow people with the manager and make a ghost."""
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     ghosts = Person.objects.real().ghost()  # profiles made for credit alone
     cards = Person.objects.for_cards()  # a listing that costs no query per person

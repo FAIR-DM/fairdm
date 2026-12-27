@@ -2,7 +2,7 @@
 
 
 def start(ada, survey):
-    from fairdm.contrib.contributors.services.affiliating import (
+    from fairdm.contributors.services.affiliating import (
         Affiliating,
         AffiliationRefused,
     )
@@ -17,25 +17,25 @@ def start(ada, survey):
 
 
 def has_confirmed_email_at(ada, survey):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     return Affiliating(ada).has_confirmed_email_at(survey)
 
 
 def confirmed_email_at(ada, survey):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     return Affiliating(ada).confirmed_email_at(survey)  # "ada@survey.example"
 
 
 def create_organization(ada):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     return Affiliating(ada).create_organization("Core Library", "other", "Bern")
 
 
 def affiliate(grace, survey):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     return Affiliating(grace).affiliate(
         survey, department="", start="", end="", primary=False
@@ -43,37 +43,37 @@ def affiliate(grace, survey):
 
 
 def end(ada, affiliation):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     Affiliating(ada).end(affiliation)
 
 
 def remove(ada, affiliation):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     Affiliating(ada).remove(affiliation)
 
 
 def make_primary(ada, affiliation):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     Affiliating(ada).make_primary(affiliation)
 
 
 def require_theirs(ada, affiliation):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     Affiliating(ada).require_theirs(affiliation)
 
 
 def require_changeable(ada, affiliation):
-    from fairdm.contrib.contributors.services.affiliating import Affiliating
+    from fairdm.contributors.services.affiliating import Affiliating
 
     Affiliating(ada).require_changeable(affiliation, "end")
 
 
 def refused_removal(ada, owner_affiliation):
-    from fairdm.contrib.contributors.services.affiliating import (
+    from fairdm.contributors.services.affiliating import (
         Affiliating,
         AffiliationRefused,
     )
@@ -85,7 +85,7 @@ def refused_removal(ada, owner_affiliation):
 
 
 def managers(survey):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     return Affiliation.objects.filter(organization=survey).managers()
 

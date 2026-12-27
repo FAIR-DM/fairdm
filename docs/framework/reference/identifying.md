@@ -13,7 +13,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 
 ## The Identifying class
 
-{py:class}`Identifying(person) <fairdm.contrib.contributors.services.identifying.Identifying>` takes the person whose identifiers it reads and changes, and holds them as `person`.
+{py:class}`Identifying(person) <fairdm.contributors.services.identifying.Identifying>` takes the person whose identifiers it reads and changes, and holds them as `person`.
 
 ### FORMATS
 
@@ -32,7 +32,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def normalise(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.normalise`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.normalise`
 
 - **Signature**: `normalise(type_, value)`, a class method.
 - **What it does**: Upper-cases a typed value, removes its spaces and checks it against the type's pattern.
@@ -45,7 +45,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def shown(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.shown`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.shown`
 
 - **Signature**: `shown(type_, value)`, a static method.
 - **What it does**: Writes an ISNI of sixteen characters in four groups of four and any other value as it is.
@@ -58,7 +58,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def holder_of(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.holder_of`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.holder_of`
 
 - **Signature**: `holder_of(type_, value, exclude=None)`, a static method.
 - **Default**: `exclude` is `None`.
@@ -73,7 +73,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def orcid_account(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.orcid_account`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.orcid_account`
 
 - **Signature**: `orcid_account()`
 - **Returns**: The person's allauth `SocialAccount` of provider `orcid`, or `None`.
@@ -85,7 +85,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def orcid(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.orcid`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.orcid`
 
 - **Signature**: `orcid()`
 - **What it does**: Reads the iD only when the person has an ORCID account and their profile holds an ORCID identifier equal to its `uid`. An account with no matching identifier, or an identifier with no account, gives `None`.
@@ -98,7 +98,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def link_orcid(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.link_orcid`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.link_orcid`
 
 - **Signature**: `link_orcid(account)`
 - **What it does**: Puts the account's iD on the profile. When any profile already holds the iD, the person's own or another, nothing changes. Otherwise the person's own ORCID identifier takes the new value, or one is created. A save that loses a race for the same value leaves the profile as it was.
@@ -111,7 +111,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def unlink_orcid(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.unlink_orcid`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.unlink_orcid`
 
 - **Signature**: `unlink_orcid(account)`
 - **What it does**: Deletes the person's ORCID identifier whose value is the account's `uid`.
@@ -125,7 +125,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def other_identifiers(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.other_identifiers`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.other_identifiers`
 
 - **Signature**: `other_identifiers()`
 - **What it does**: Reads the person's `ContributorIdentifier` rows of the offered types, ordered by type.
@@ -138,7 +138,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def save_other_identifiers(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.identifying.Identifying.save_other_identifiers`
+### {py:meth}`~fairdm.contributors.services.identifying.Identifying.save_other_identifiers`
 
 - **Signature**: `save_other_identifiers(rows)`
 - **What it does**: In one transaction, updates or creates the identifier of each type given and deletes the offered types not given. A type that is not offered is never touched.
@@ -164,7 +164,7 @@ An iD counts only when the person [signed in with it](../guides/accounts-and-pro
 :end-before: def connect_receiver(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter`
+## {py:class}`~fairdm.contributors.adapters.SocialAccountAdapter`
 
 `SocialAccountAdapter.pre_social_login` treats an ORCID login whose process is `connect`, for a signed-in person, as a connect and never claims another profile. `guard_connect` decides the connect, and `refuse_connect` stops it with an error message and a redirect.
 
@@ -181,7 +181,7 @@ A refusal redirects to the address the person started from, which allauth keeps 
 
 Both receivers are connected in `ContributorsConfig.ready()`. Each acts only for the `orcid` provider and on the user of the login or account it was sent, never on `request.user`, because `request` is `None` when an ORCID sign-in claims an unclaimed profile.
 
-### {py:func}`~fairdm.contrib.contributors.signals.link_orcid_on_connect`
+### {py:func}`~fairdm.contributors.signals.link_orcid_on_connect`
 
 - **Signature**: `link_orcid_on_connect(sender, request=None, sociallogin=None, **kwargs)`
 - **What it does**: Receives allauth's `social_account_added` and calls `Identifying(user).link_orcid(account)`.
@@ -193,7 +193,7 @@ Both receivers are connected in `ContributorsConfig.ready()`. Each acts only for
 :end-before: def disconnect_receiver(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.signals.unlink_orcid_on_disconnect`
+### {py:func}`~fairdm.contributors.signals.unlink_orcid_on_disconnect`
 
 - **Signature**: `unlink_orcid_on_disconnect(sender, request=None, socialaccount=None, **kwargs)`
 - **What it does**: Receives allauth's `social_account_removed` and calls `Identifying(user).unlink_orcid(account)`.

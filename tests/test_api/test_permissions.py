@@ -7,7 +7,7 @@ from rest_framework.test import APIClient, APIRequestFactory, force_authenticate
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
 from fairdm.api.filters import FairDMVisibilityFilter
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,

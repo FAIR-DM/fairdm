@@ -28,11 +28,11 @@ from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
 from fairdm.api.schema import TypeDescription
-from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
-from fairdm.contrib.contributors.models import Person as PersonModel
-from fairdm.contrib.contributors.services.registries import Orcid
-from fairdm.contrib.contributors.tasks import sync_contributor_identifier
-from fairdm.contrib.contributors.utils.transforms import (
+from fairdm.contributors.models import ContributorIdentifier, Organization
+from fairdm.contributors.models import Person as PersonModel
+from fairdm.contributors.services.registries import Orcid
+from fairdm.contributors.tasks import sync_contributor_identifier
+from fairdm.contributors.utils.transforms import (
     BaseTransform,
     ORCIDTransform,
     RORTransform,
@@ -588,7 +588,7 @@ def test_a_new_identifier_queues_a_sync_when_the_transaction_commits(
     person = PersonFactory()
     with (
         mock.patch(
-            "fairdm.contrib.contributors.tasks.sync_contributor_identifier.delay"
+            "fairdm.contributors.tasks.sync_contributor_identifier.delay"
         ) as delay,
         django_capture_on_commit_callbacks(execute=True),
     ):
@@ -606,7 +606,7 @@ def test_a_sync_run_by_hand_fills_a_blank_name_and_dates_the_profile():
     identifier = person.identifiers.create(type_id=ORCID, value="0000-0002-1825-0097")
 
     with mock.patch(
-        "fairdm.contrib.contributors.services.registries.fetch_record",
+        "fairdm.contributors.services.registries.fetch_record",
         return_value=orcid_body(),
     ):
         assert sync_contributor_identifier(identifier.pk) is True
@@ -625,7 +625,7 @@ def test_a_sync_that_finds_no_record_returns_false_and_says_why():
     identifier = person.identifiers.create(type_id=ORCID, value="0000-0002-1825-0097")
 
     with mock.patch(
-        "fairdm.contrib.contributors.services.registries.fetch_record",
+        "fairdm.contributors.services.registries.fetch_record",
         return_value=None,
     ):
         assert sync_contributor_identifier(identifier.pk) is False
@@ -642,7 +642,7 @@ def test_a_network_error_in_a_sync_run_by_hand_is_raised():
 
     with (
         mock.patch(
-            "fairdm.contrib.contributors.services.registries.fetch_record",
+            "fairdm.contributors.services.registries.fetch_record",
             side_effect=requests.ConnectionError("down"),
         ),
         pytest.raises(requests.RequestException),
@@ -673,7 +673,7 @@ def test_a_ror_sync_run_by_hand_places_the_organization():
     }
 
     with mock.patch(
-        "fairdm.contrib.contributors.services.registries.fetch_record",
+        "fairdm.contributors.services.registries.fetch_record",
         return_value=record,
     ) as fetch:
         assert sync_contributor_identifier(identifier.pk) is True
@@ -693,12 +693,12 @@ def test_the_transform_rewrites_the_profile_and_force_fetches_again():
 
     with (
         mock.patch(
-            "fairdm.contrib.contributors.utils.transforms.fetch_record",
+            "fairdm.contributors.utils.transforms.fetch_record",
             return_value=orcid_body(),
             create=True,
         ),
         mock.patch(
-            "fairdm.contrib.contributors.services.registries.fetch_record",
+            "fairdm.contributors.services.registries.fetch_record",
             return_value=orcid_body(),
         ) as fetch,
     ):
@@ -725,7 +725,7 @@ def test_the_transform_blanks_a_biography_that_orcid_leaves_blank():
     body["person"]["biography"] = None
 
     with mock.patch(
-        "fairdm.contrib.contributors.services.registries.fetch_record",
+        "fairdm.contributors.services.registries.fetch_record",
         return_value=body,
     ):
         again = ORCIDTransform.update_or_create("0000-0002-1825-0097", force=True)[0]
@@ -742,7 +742,7 @@ def test_the_ror_transform_creates_the_organization_when_nothing_holds_the_id():
     }
 
     with mock.patch(
-        "fairdm.contrib.contributors.services.registries.fetch_record",
+        "fairdm.contributors.services.registries.fetch_record",
         return_value=record,
     ):
         organization, created = RORTransform.update_or_create("04aj4c181", force=True)

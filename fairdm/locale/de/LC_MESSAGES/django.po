@@ -267,8 +267,8 @@ msgstr "{contributor} ist {record} beigetreten"
 
 #: contrib/activity/plugins.py
 #: contrib/activity/templates/cotton/overview/activity.html
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Recent activity"
 msgstr "Letzte Aktivität"
 
@@ -276,13 +276,13 @@ msgstr "Letzte Aktivität"
 msgid "That page of activity does not exist."
 msgstr "Diese Aktivitätsseite existiert nicht."
 
-#: contrib/admin/admin.py contrib/contributors/receivers.py
+#: contrib/admin/admin.py contributors/receivers.py
 #, python-format
 msgid "FairDM requires the \"%(name)s\" role and refuses to rename it."
 msgstr ""
 "FairDM benötigt die Rolle „%(name)s“ und lehnt es ab, sie umzubenennen."
 
-#: contrib/admin/admin.py contrib/contributors/receivers.py
+#: contrib/admin/admin.py contributors/receivers.py
 #, python-format
 msgid "FairDM requires the \"%(name)s\" role and refuses to delete it."
 msgstr "FairDM benötigt die Rolle „%(name)s“ und lehnt es ab, sie zu löschen."
@@ -417,7 +417,7 @@ msgstr "Beliebige Person"
 msgid "people"
 msgstr "Personen"
 
-#: autocomplete/fields.py contrib/contributors/forms/forms.py
+#: autocomplete/fields.py contributors/forms/forms.py
 #: core/project/admin.py search.py
 msgid "Organization"
 msgstr "Organisation"
@@ -430,7 +430,7 @@ msgstr "Organisation auswählen"
 msgid "Any organization"
 msgstr "Beliebige Organisation"
 
-#: autocomplete/fields.py contrib/contributors/models.py
+#: autocomplete/fields.py contributors/models.py
 msgid "organizations"
 msgstr "Organisationen"
 
@@ -510,7 +510,7 @@ msgstr "Personen, mit denen Sie zusammengearbeitet haben"
 msgid "Everyone else"
 msgstr "Alle anderen"
 
-#: autocomplete/views.py contrib/contributors/admin.py
+#: autocomplete/views.py contributors/admin.py
 msgid "Unclaimed"
 msgstr "Nicht beansprucht"
 
@@ -519,8 +519,8 @@ msgid "Your organizations"
 msgstr "Ihre Organisationen"
 
 #: autocomplete/views.py
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/person_form.html
 msgid "Other organizations"
 msgstr "Andere Organisationen"
 
@@ -574,10 +574,10 @@ msgstr "Breitengrad"
 msgid "Longitude"
 msgstr "Längengrad"
 
-#: contrib/collections/tables.py contrib/contributors/filters.py
-#: contrib/contributors/forms/profile.py
-#: contrib/contributors/templates/contributors/admin/change_form.html
-#: contrib/contributors/templates/contributors/tab/sheets/orcid_matches.html
+#: contrib/collections/tables.py contributors/filters.py
+#: contributors/forms/profile.py
+#: contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/tab/sheets/orcid_matches.html
 #: contrib/identity/models.py contrib/onboarding/organization_forms.py
 #: contrib/onboarding/templates/onboarding/welcome/confirm.html
 #: core/dataset/forms.py
@@ -599,7 +599,7 @@ msgstr "Noch keine veröffentlichten %(type)s"
 msgid "There are no published %(type)s to show in this listing yet."
 msgstr "In dieser Liste gibt es noch keine veröffentlichten %(type)s."
 
-#: contrib/contributors/access.py
+#: contributors/access.py
 #, python-format
 msgid ""
 "Nobody who can sign in would be able to manage this %(kind)s there. Choose "
@@ -609,7 +609,7 @@ msgstr ""
 "Wählen Sie eine andere Option oder geben Sie zuerst jemandem die Stufe „Kann "
 "verwalten“ dafür."
 
-#: contrib/contributors/adapters.py
+#: contributors/adapters.py
 msgid ""
 "Another ORCID iD is already linked to your account. Unlink it before linking "
 "this one."
@@ -617,7 +617,7 @@ msgstr ""
 "Mit Ihrem Konto ist bereits eine andere ORCID iD verknüpft. Heben Sie diese "
 "Verknüpfung auf, bevor Sie diese verknüpfen."
 
-#: contrib/contributors/adapters.py
+#: contributors/adapters.py
 msgid ""
 "This ORCID iD is already held by another profile on this portal. Contact the "
 "portal's staff if it is yours."
@@ -625,7 +625,7 @@ msgstr ""
 "Diese ORCID iD gehört bereits zu einem anderen Profil auf diesem Portal. "
 "Wenden Sie sich an die Mitarbeitenden des Portals, falls es Ihre ist."
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 #, python-format
 msgid ""
 "You do not have permission to set this affiliation to Admin or Owner for "
@@ -634,7 +634,7 @@ msgstr ""
 "Sie haben nicht die Berechtigung, diese Zugehörigkeit für %(organization)s "
 "auf Admin oder Eigentümer zu setzen."
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 #, python-format
 msgid ""
 "You do not have permission to change this Admin or Owner affiliation with "
@@ -643,180 +643,180 @@ msgstr ""
 "Sie haben nicht die Berechtigung, diese Admin- oder Eigentümer-Zugehörigkeit "
 "zu %(organization)s zu ändern."
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Claimed Status"
 msgstr "Status der Beanspruchung"
 
-#: contrib/contributors/admin.py contrib/contributors/choices.py
+#: contributors/admin.py contributors/choices.py
 msgid "Claimed"
 msgstr "Beansprucht"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Sub-organization"
 msgstr "Untergeordnete Organisation"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Sub-organizations"
 msgstr "Untergeordnete Organisationen"
 
-#: contrib/contributors/admin.py templates/cotton/landing/footer.html
+#: contributors/admin.py templates/cotton/landing/footer.html
 msgid "Account"
 msgstr "Konto"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Account state"
 msgstr "Kontostatus"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Merge selected Person into another"
 msgstr "Ausgewählte Person mit einer anderen zusammenführen"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Please select exactly one Person to merge."
 msgstr "Bitte wählen Sie genau eine Person zum Zusammenführen aus."
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Send an invitation to the selected people"
 msgstr "Einladung an die ausgewählten Personen senden"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 #, python-format
 msgid "%(count)d invitation was sent."
 msgid_plural "%(count)d invitations were sent."
 msgstr[0] "%(count)d Einladung wurde gesendet."
 msgstr[1] "%(count)d Einladungen wurden gesendet."
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 #, python-format
 msgid "Successfully merged %(discard)s into %(keep)s."
 msgstr "%(discard)s wurde erfolgreich mit %(keep)s zusammengeführt."
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Merge Person"
 msgstr "Person zusammenführen"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "New owner"
 msgstr "Neuer Eigentümer"
 
-#: contrib/contributors/admin.py contrib/contributors/forms/profile.py
+#: contributors/admin.py contributors/forms/profile.py
 #: contrib/location/apps.py templates/cotton/card/location.html
 #: templates/cotton/overview/location.html
 msgid "Location"
 msgstr "Ort"
 
-#: contrib/contributors/admin.py
+#: contributors/admin.py
 msgid "Synchronisation"
 msgstr "Synchronisierung"
 
-#: contrib/contributors/apps.py menus.py
+#: contributors/apps.py menus.py
 #: templates/cotton/landing/community.html
 msgid "Community"
 msgstr "Gemeinschaft"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Education"
 msgstr "Bildung"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Funder"
 msgstr "Förderer"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Healthcare"
 msgstr "Gesundheitswesen"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Company"
 msgstr "Unternehmen"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Archive"
 msgstr "Archiv"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Nonprofit"
 msgstr "Gemeinnützig"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Government"
 msgstr "Behörde"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Facility"
 msgstr "Einrichtung"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Other"
 msgstr "Andere"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Succeeded"
 msgstr "Erfolgreich"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Can view"
 msgstr "Kann ansehen"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Can edit"
 msgstr "Kann bearbeiten"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Can manage"
 msgstr "Kann verwalten"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Ghost"
 msgstr "Geist"
 
-#: contrib/contributors/choices.py
+#: contributors/choices.py
 msgid "Invited"
 msgstr "Eingeladen"
 
-#: contrib/contributors/choices.py
-#: contrib/contributors/templates/cotton/person_card.html
+#: contributors/choices.py
+#: contributors/templates/cotton/person_card.html
 msgid "Inactive"
 msgstr "Inaktiv"
 
-#: contrib/contributors/filters.py contrib/contributors/forms/profile.py
+#: contributors/filters.py contributors/forms/profile.py
 msgid "Country"
 msgstr "Land"
 
-#: contrib/contributors/filters.py
+#: contributors/filters.py
 msgid "Search countries"
 msgstr "Länder suchen"
 
-#: contrib/contributors/filters.py
+#: contributors/filters.py
 msgid "Contributor Name"
 msgstr "Name des Beitragenden"
 
-#: contrib/contributors/filters.py contrib/contributors/forms/profile.py
+#: contributors/filters.py contributors/forms/profile.py
 #: contrib/onboarding/forms.py contrib/onboarding/organization_forms.py
 msgid "City"
 msgstr "Stadt"
 
-#: contrib/contributors/filters.py contrib/contributors/forms/contribution.py
-#: contrib/contributors/templates/contributors/tab/sheets/orcid_matches.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/filters.py contributors/forms/contribution.py
+#: contributors/templates/contributors/tab/sheets/orcid_matches.html
+#: contributors/templates/cotton/contributor/tab/person_form.html
 msgid "Affiliation"
 msgstr "Zugehörigkeit"
 
-#: contrib/contributors/filters.py
+#: contributors/filters.py
 msgid "Country (A-Z)"
 msgstr "Land (A–Z)"
 
-#: contrib/contributors/filters.py
+#: contributors/filters.py
 msgid "Country (Z-A)"
 msgstr "Land (Z–A)"
 
-#: contrib/contributors/filters.py contrib/contributors/forms/forms.py
-#: contrib/contributors/forms/profile.py
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/filters.py contributors/forms/forms.py
+#: contributors/forms/profile.py
+#: contributors/templates/contributors/admin/merge_person.html
 #: contrib/import_export/exports.py
 #: contrib/import_export/templates/import_export/import_job.html
 #: contrib/onboarding/forms.py
@@ -824,21 +824,21 @@ msgstr "Land (Z–A)"
 msgid "Type"
 msgstr "Typ"
 
-#: contrib/contributors/forms/account.py contrib/contributors/forms/profile.py
+#: contributors/forms/account.py contributors/forms/profile.py
 msgid "Display name"
 msgstr "Anzeigename"
 
-#: contrib/contributors/forms/account.py
+#: contributors/forms/account.py
 msgid "How you would like to be addressed within the portal."
 msgstr "Wie Sie im Portal angesprochen werden möchten."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 #: contrib/onboarding/templates/cotton/onboarding/orcid_panel.html
 #: contrib/onboarding/templates/onboarding/welcome/confirm.html
 msgid "ORCID iD"
 msgstr "ORCID iD"
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid ""
 "Enter the ORCID iD to automatically retrieve contributor information. Search "
 "for ORCIDs at https://orcid.org/orcid-search/search"
@@ -846,28 +846,28 @@ msgstr ""
 "Geben Sie die ORCID iD ein, um die Angaben zu den Beitragenden automatisch "
 "abzurufen. ORCIDs finden Sie unter https://orcid.org/orcid-search/search"
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Select the contributor's organizational affiliation."
 msgstr ""
 "Wählen Sie die organisatorische Zugehörigkeit der beitragenden Person aus."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Primary affiliation"
 msgstr "Hauptzugehörigkeit"
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Primary affiliation implies current affiliation."
 msgstr "Die Hauptzugehörigkeit setzt eine aktuelle Zugehörigkeit voraus."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Current affiliation"
 msgstr "Aktuelle Zugehörigkeit"
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Uncheck if this is a past affiliation."
 msgstr "Deaktivieren, wenn dies eine frühere Zugehörigkeit ist."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid ""
 "Full name as it should appear in citations. If blank, will be generated from "
 "first and last name."
@@ -875,48 +875,48 @@ msgstr ""
 "Vollständiger Name, wie er in Zitierungen erscheinen soll. Wenn leer, wird "
 "er aus Vor- und Nachname erzeugt."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Given name of the contributor."
 msgstr "Vorname der beitragenden Person."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Family name of the contributor."
 msgstr "Familienname der beitragenden Person."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "First name is required when adding manually."
 msgstr "Der Vorname ist bei manueller Eingabe erforderlich."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Last name is required when adding manually."
 msgstr "Der Nachname ist bei manueller Eingabe erforderlich."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Affiliation is required when adding manually."
 msgstr "Die Zugehörigkeit ist bei manueller Eingabe erforderlich."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "ORCID iD is required when searching ORCID."
 msgstr "Die ORCID iD ist für die Suche in ORCID erforderlich."
 
-#: contrib/contributors/forms/contribution.py
-#: contrib/contributors/templates/cotton/contributor/tab/roles_field.html
+#: contributors/forms/contribution.py
+#: contributors/templates/cotton/contributor/tab/roles_field.html
 msgid "Select roles"
 msgstr "Rollen auswählen"
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "No roles"
 msgstr "Keine Rollen"
 
-#: contrib/contributors/forms/contribution.py contrib/contributors/models.py
+#: contributors/forms/contribution.py contributors/models.py
 msgid "roles"
 msgstr "Rollen"
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid "Select one or more contributor roles."
 msgstr "Wählen Sie eine oder mehrere Rollen der Beitragenden aus."
 
-#: contrib/contributors/forms/contribution.py
+#: contributors/forms/contribution.py
 msgid ""
 "The contributor's organizational affiliation for this contribution. Past "
 "affiliations are acceptable."
@@ -924,41 +924,41 @@ msgstr ""
 "Die organisatorische Zugehörigkeit der beitragenden Person für diesen "
 "Beitrag. Frühere Zugehörigkeiten sind zulässig."
 
-#: contrib/contributors/forms/forms.py
+#: contributors/forms/forms.py
 msgid "Value"
 msgstr "Wert"
 
-#: contrib/contributors/forms/forms.py
+#: contributors/forms/forms.py
 msgid "Select an organization."
 msgstr "Wählen Sie eine Organisation aus."
 
-#: contrib/contributors/forms/forms.py
-#: contrib/contributors/templates/cotton/card/affiliations/row.html
+#: contributors/forms/forms.py
+#: contributors/templates/cotton/card/affiliations/row.html
 #: templates/cotton/dashboard/organizations.html
 msgid "Primary"
 msgstr "Primär"
 
-#: contrib/contributors/forms/forms.py
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
-#: contrib/contributors/templates/cotton/contributor/tab/pick.html
+#: contributors/forms/forms.py
+#: contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/templates/cotton/contributor/tab/pick.html
 msgid "Current"
 msgstr "Aktuell"
 
-#: contrib/contributors/forms/forms.py
+#: contributors/forms/forms.py
 msgid "Your primary affiliation."
 msgstr "Ihre Hauptzugehörigkeit."
 
-#: contrib/contributors/forms/forms.py
+#: contributors/forms/forms.py
 msgid "Is this affiliation ongoing?"
 msgstr "Besteht diese Zugehörigkeit weiterhin?"
 
-#: contrib/contributors/forms/organization.py
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/organization.py
+#: contributors/forms/profile.py
 msgid "Coordinates"
 msgstr "Koordinaten"
 
-#: contrib/contributors/forms/organization.py
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/organization.py
+#: contributors/forms/profile.py
 msgid ""
 "Where the organization is based. Organizations added from ROR get the "
 "coordinates ROR publishes."
@@ -966,57 +966,57 @@ msgstr ""
 "Wo die Organisation ihren Sitz hat. Aus ROR hinzugefügte Organisationen "
 "erhalten die von ROR veröffentlichten Koordinaten."
 
-#: contrib/contributors/forms/organization.py
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/organization.py
+#: contributors/forms/profile.py
 msgid "Logo"
 msgstr "Logo"
 
-#: contrib/contributors/forms/organization.py
-#: contrib/contributors/forms/profile.py
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/forms/organization.py
+#: contributors/forms/profile.py
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/person.html
 #: templates/cotton/overview/descriptions.html
 msgid "About"
 msgstr "Info"
 
-#: contrib/contributors/forms/organization.py
+#: contributors/forms/organization.py
 msgid "Upload an organization logo or representative image."
 msgstr ""
 "Laden Sie ein Logo oder ein repräsentatives Bild der Organisation hoch."
 
-#: contrib/contributors/forms/organization.py
+#: contributors/forms/organization.py
 msgid "Official name of the organization."
 msgstr "Offizieller Name der Organisation."
 
-#: contrib/contributors/forms/organization.py
+#: contributors/forms/organization.py
 msgid "Country where the organization is headquartered."
 msgstr "Land, in dem die Organisation ihren Hauptsitz hat."
 
-#: contrib/contributors/forms/organization.py
+#: contributors/forms/organization.py
 msgid "Brief description of the organization's purpose and activities."
 msgstr "Kurze Beschreibung des Zwecks und der Tätigkeiten der Organisation."
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid "First name"
 msgstr "Vorname"
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid "Your given name."
 msgstr "Ihr Vorname."
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid "Last name"
 msgstr "Nachname"
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid "Your family name."
 msgstr "Ihr Familienname."
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid "Merge into"
 msgstr "Zusammenführen mit"
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid ""
 "Select the Person record that should survive the merge. The current record "
 "will be deleted."
@@ -1024,217 +1024,217 @@ msgstr ""
 "Wählen Sie den Personeneintrag aus, der die Zusammenführung überdauern soll. "
 "Der aktuelle Eintrag wird gelöscht."
 
-#: contrib/contributors/forms/person.py
+#: contributors/forms/person.py
 msgid "A person cannot be merged into themselves."
 msgstr "Eine Person kann nicht mit sich selbst zusammengeführt werden."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Use the https:// address. Links on profiles must be secure."
 msgstr ""
 "Verwenden Sie die https://-Adresse. Links in Profilen müssen sicher sein."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 #, python-format
 msgid "“%(entry)s” is not valid."
 msgstr "„%(entry)s“ ist ungültig."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 #, python-format
 msgid "Enter no more than %(max)d links."
 msgstr "Geben Sie höchstens %(max)d Links ein."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 #, python-format
 msgid "Enter no more than %(max)d lines."
 msgstr "Geben Sie höchstens %(max)d Zeilen ein."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Photo"
 msgstr "Photo"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 #, python-brace-format
 msgid "JPEG, PNG or WebP, up to {size} MB."
 msgstr "JPEG, PNG oder WebP, bis zu {size} MB."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Alternative names"
 msgstr "Alternative Namen"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Other names you publish under, one per line."
 msgstr "Andere Namen, unter denen Sie veröffentlichen, einer pro Zeile."
 
-#: contrib/contributors/forms/profile.py
-#: contrib/contributors/templates/cotton/card/links.html
+#: contributors/forms/profile.py
+#: contributors/templates/cotton/card/links.html
 #: contrib/onboarding/templates/onboarding/welcome/about.html
 msgid "Links"
 msgstr "Links"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Web addresses of your other profiles, one per line."
 msgstr "Webadressen Ihrer anderen Profile, eine pro Zeile."
 
-#: contrib/contributors/forms/profile.py
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/forms/profile.py
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Languages"
 msgstr "Sprachen"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "The languages you work in."
 msgstr "Die Sprachen, in denen Sie arbeiten."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Given name"
 msgstr "Vorname"
 
-#: contrib/contributors/forms/profile.py
-#: contrib/contributors/templates/contributors/tab/sheets/confirm_name.html
+#: contributors/forms/profile.py
+#: contributors/templates/contributors/tab/sheets/confirm_name.html
 #: contrib/onboarding/forms.py
 msgid "Family name"
 msgstr "Familienname"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Biography"
 msgstr "Biografie"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Used with your family name in citations."
 msgstr "Wird zusammen mit Ihrem Familiennamen in Zitierungen verwendet."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Used with your given name in citations."
 msgstr "Wird zusammen mit Ihrem Vornamen in Zitierungen verwendet."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "The name you are publicly known by, as it appears on your credits."
 msgstr ""
 "Der Name, unter dem Sie öffentlich bekannt sind, wie er bei Ihren Nennungen "
 "erscheint."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "A few lines about your research. Markdown is supported."
 msgstr "Ein paar Zeilen über Ihre Forschung. Markdown wird unterstützt."
 
-#: contrib/contributors/forms/profile.py contrib/onboarding/steps.py
+#: contributors/forms/profile.py contrib/onboarding/steps.py
 #: contrib/onboarding/templates/onboarding/welcome/about.html
 #: contrib/onboarding/templates/onboarding/welcome/confirm.html
 msgid "About you"
 msgstr "Über Sie"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Other names the organization is known by, one per line."
 msgstr ""
 "Andere Namen, unter denen die Organisation bekannt ist, einer pro Zeile."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 #: contrib/onboarding/organization_forms.py contrib/onboarding/picker.py
 msgid "Part of"
 msgstr "Teil von"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "The organization this one belongs to, if any."
 msgstr "Die Organisation, zu der diese gehört, falls vorhanden."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 #: contrib/onboarding/organization_forms.py
 msgid "Website"
 msgstr "Website"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "The organization's own web address."
 msgstr "Die eigene Webadresse der Organisation."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Other links"
 msgstr "Weitere Links"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Web addresses of other pages about the organization, one per line."
 msgstr "Webadressen anderer Seiten über die Organisation, eine pro Zeile."
 
-#: contrib/contributors/forms/profile.py contrib/identity/models.py
+#: contributors/forms/profile.py contrib/identity/models.py
 msgid "Description"
 msgstr "Beschreibung"
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "The name the organization is publicly known by."
 msgstr "Der Name, unter dem die Organisation öffentlich bekannt ist."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "A few lines about what the organization does. Markdown is supported."
 msgstr ""
 "Ein paar Zeilen darüber, was die Organisation tut. Markdown wird unterstützt."
 
-#: contrib/contributors/forms/profile.py
+#: contributors/forms/profile.py
 msgid "Online"
 msgstr "Online"
 
-#: contrib/contributors/models.py core/dataset/models.py
+#: contributors/models.py core/dataset/models.py
 #: core/measurement/models.py core/project/models.py core/sample/models.py
 msgid "UUID"
 msgstr "UUID"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The contributor's public identifier."
 msgstr "Die öffentliche Kennung der beitragenden Person."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "profile image"
 msgstr "Profilbild"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "A profile image for the contributor. This is displayed in the contributor's "
 "profile."
 msgstr "Ein Profilbild der beitragenden Person. Es wird im Profil angezeigt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "preferred name"
 msgstr "bevorzugter Name"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The name by which the contributor is publicly known."
 msgstr "Der Name, unter dem die beitragende Person öffentlich bekannt ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "alternative names"
 msgstr "alternative Namen"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Any other names by which the contributor is known."
 msgstr "Alle anderen Namen, unter denen die beitragende Person bekannt ist."
 
-#: contrib/contributors/models.py contrib/onboarding/models.py
+#: contributors/models.py contrib/onboarding/models.py
 msgid "profile"
 msgstr "Profil"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "A free-text description of the contributor."
 msgstr "Eine Freitextbeschreibung der beitragenden Person."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "links"
 msgstr "Links"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "A list of online resources related to this contributor."
 msgstr "Eine Liste von Online-Ressourcen zu dieser beitragenden Person."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "language"
 msgstr "Sprache"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "ISO 639-1 language codes (e.g., 'en', 'es', 'fr')."
 msgstr "ISO-639-1-Sprachcodes (z. B. „en“, „es“, „fr“)."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "last synced"
 msgstr "zuletzt synchronisiert"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "The last time a record was fetched from the external provider (e.g. ORCID, "
 "ROR)."
@@ -1242,22 +1242,22 @@ msgstr ""
 "Der Zeitpunkt, zu dem ein Eintrag zuletzt vom externen Anbieter abgerufen "
 "wurde (z. B. ORCID, ROR)."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "synced data"
 msgstr "synchronisierte Daten"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "A JSON representation of the contributor's data from the external provider."
 msgstr ""
 "Eine JSON-Darstellung der Daten der beitragenden Person vom externen "
 "Anbieter."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "sync status"
 msgstr "Synchronisierungsstatus"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "Whether the last fetch from the external provider succeeded. Blank until one "
 "is tried."
@@ -1265,19 +1265,19 @@ msgstr ""
 "Ob der letzte Abruf vom externen Anbieter erfolgreich war. Leer, bis einer "
 "versucht wurde."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "sync error"
 msgstr "Synchronisierungsfehler"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Why the last fetch from the external provider failed."
 msgstr "Warum der letzte Abruf vom externen Anbieter fehlgeschlagen ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "configuration"
 msgstr "Konfiguration"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "Extra settings for this contributor, stored as JSON. Leave it empty unless a "
 "site extension tells you what to put here."
@@ -1286,36 +1286,36 @@ msgstr ""
 "gespeichert. Lassen Sie das Feld leer, sofern Ihnen keine Erweiterung der "
 "Website sagt, was hier einzutragen ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "date added"
 msgstr "hinzugefügt am"
 
-#: contrib/contributors/models.py db/models.py
+#: contributors/models.py db/models.py
 msgid "The date and time this record was added to the database."
 msgstr ""
 "Datum und Uhrzeit, zu denen dieser Eintrag zur Datenbank hinzugefügt wurde."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "last modified"
 msgstr "zuletzt geändert"
 
-#: contrib/contributors/models.py db/models.py
+#: contributors/models.py db/models.py
 msgid "The date and time this record was last modified."
 msgstr "Datum und Uhrzeit der letzten Änderung dieses Eintrags."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "contributor"
 msgstr "Beitragende(r)"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "contributors"
 msgstr "Beitragende"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "email address"
 msgstr "E-Mail-Adresse"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "The person's email address. Null for an unclaimed profile created for "
 "attribution alone."
@@ -1323,11 +1323,11 @@ msgstr ""
 "Die E-Mail-Adresse der Person. Leer bei einem nicht beanspruchten Profil, "
 "das nur zur Namensnennung erstellt wurde."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "is claimed"
 msgstr "ist beansprucht"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "Whether this person has taken over their profile by signing in. It is off "
 "for a profile that was created for them, or that they were invited to claim."
@@ -1336,89 +1336,89 @@ msgstr ""
 "ausgeschaltet bei einem Profil, das für sie erstellt wurde oder das sie "
 "beanspruchen sollte."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "A person with this email address already exists."
 msgstr "Eine Person mit dieser E-Mail-Adresse existiert bereits."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Claimed users cannot remove their email address."
 msgstr "Beanspruchte Benutzer können ihre E-Mail-Adresse nicht entfernen."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Enter a valid email address."
 msgstr "Bitte gültige E-Mail-Adresse eingeben."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "Invalid URL: %(url)s"
 msgstr "Ungültige URL: %(url)s"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "Invalid ORCID format: %(value)s. Expected format: 0000-0000-0000-0000"
 msgstr ""
 "Ungültiges ORCID-Format: %(value)s. Erwartetes Format: 0000-0000-0000-0000"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Pending"
 msgstr "Ausstehend"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Member"
 msgstr "Mitglied"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Admin"
 msgstr "Admin"
 
-#: contrib/contributors/models.py
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/cotton/card/records.html
+#: contributors/models.py
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/cotton/card/records.html
 #: contrib/onboarding/templates/onboarding/organizations/manage.html
 #: contrib/onboarding/templates/onboarding/organizations/people.html
 #: core/project/filters.py
 msgid "Owner"
 msgstr "Eigentümer"
 
-#: contrib/contributors/models.py contrib/formats/registry.py
+#: contributors/models.py contrib/formats/registry.py
 #: contrib/onboarding/models.py
 msgid "person"
 msgstr "Person"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person that is a member of the organization."
 msgstr "Die Person, die Mitglied der Organisation ist."
 
-#: contrib/contributors/models.py contrib/formats/registry.py
+#: contributors/models.py contrib/formats/registry.py
 msgid "organization"
 msgstr "Organisation"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The organization that the person is a member of."
 msgstr "Die Organisation, deren Mitglied die Person ist."
 
-#: contrib/contributors/models.py core/dataset/models.py
+#: contributors/models.py core/dataset/models.py
 #: core/measurement/models.py core/project/models.py core/sample/models.py
 msgid "type"
 msgstr "Typ"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The verification state / role of the person within the organization."
 msgstr "Der Bestätigungsstatus bzw. die Rolle der Person in der Organisation."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "primary organization"
 msgstr "Hauptorganisation"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Denotes whether this is the primary affiliation of the contributor."
 msgstr "Gibt an, ob dies die Hauptzugehörigkeit der beitragenden Person ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "start date"
 msgstr "Startdatum"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "When the affiliation began. Supports year, year-month, or full date "
 "precision."
@@ -1426,11 +1426,11 @@ msgstr ""
 "Wann die Zugehörigkeit begann. Unterstützt die Genauigkeit Jahr, Jahr-Monat "
 "oder vollständiges Datum."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "end date"
 msgstr "Enddatum"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "When the affiliation ended. Leave blank for active affiliations. Setting an "
 "end date ends any rights the affiliation's type would otherwise confer, such "
@@ -1440,153 +1440,153 @@ msgstr ""
 "einem Enddatum enden alle Rechte, die der Typ der Zugehörigkeit sonst "
 "gewähren würde, etwa manage_organization für einen Eigentümer."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "department"
 msgstr "Abteilung"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The department or group, for this organization only."
 msgstr "Die Abteilung oder Gruppe, nur für diese Organisation."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "affiliation"
 msgstr "Zugehörigkeit"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "affiliations"
 msgstr "Zugehörigkeiten"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "%(person)s is already a member of %(organization)s."
 msgstr "%(person)s ist bereits Mitglied von %(organization)s."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "An email address at the organization"
 msgstr "Eine E-Mail-Adresse bei der Organisation"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "My word"
 msgstr "Mein Wort"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The organization's managers"
 msgstr "Die Verwalter der Organisation"
 
-#: contrib/contributors/models.py templates/fairdm/dashboard.html
+#: contributors/models.py templates/fairdm/dashboard.html
 msgid "The community"
 msgstr "Die Gemeinschaft"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The owner of the email domain"
 msgstr "Der Inhaber der E-Mail-Domain"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Approved"
 msgstr "Freigegeben"
 
-#: contrib/contributors/models.py contrib/onboarding/models.py
+#: contributors/models.py contrib/onboarding/models.py
 msgid "Declined"
 msgstr "Abgelehnt"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person who asks to manage the organization."
 msgstr "Die Person, die die Verwaltung der Organisation beantragt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The organization the person asks to manage."
 msgstr "Die Organisation, deren Verwaltung die Person beantragt."
 
-#: contrib/contributors/models.py contrib/onboarding/models.py
+#: contributors/models.py contrib/onboarding/models.py
 msgid "evidence"
 msgstr "Nachweis"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "What the person gives as proof that they should manage it."
 msgstr "Was die Person als Beleg dafür angibt, dass sie sie verwalten sollte."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "evidence detail"
 msgstr "Nachweisdetail"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The email address the person gives as proof, empty for a word."
 msgstr ""
 "Die E-Mail-Adresse, die die Person als Beleg angibt, leer bei einem Wort."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "goes to"
 msgstr "geht an"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Who decides the request."
 msgstr "Wer über die Anfrage entscheidet."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "position"
 msgstr "Position"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person's role at the organization."
 msgstr "Die Rolle der Person in der Organisation."
 
-#: contrib/contributors/models.py contrib/import_export/models.py
+#: contributors/models.py contrib/import_export/models.py
 #: contrib/onboarding/models.py
 msgid "note"
 msgstr "Notiz"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "What the person adds for whoever decides the request."
 msgstr ""
 "Was die Person für diejenige Stelle ergänzt, die über die Anfrage "
 "entscheidet."
 
-#: contrib/contributors/models.py contrib/import_export/models.py
+#: contributors/models.py contrib/import_export/models.py
 #: contrib/onboarding/models.py core/project/models.py core/sample/models.py
 msgid "status"
 msgstr "Status"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Whether the request waits, is approved or is declined."
 msgstr "Ob die Anfrage wartet, freigegeben oder abgelehnt ist."
 
-#: contrib/contributors/models.py contrib/onboarding/models.py
+#: contributors/models.py contrib/onboarding/models.py
 msgid "decided by"
 msgstr "entschieden von"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person who decided the request."
 msgstr "Die Person, die über die Anfrage entschieden hat."
 
-#: contrib/contributors/models.py contrib/onboarding/models.py
+#: contributors/models.py contrib/onboarding/models.py
 msgid "decided"
 msgstr "entschieden"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "When the request was decided."
 msgstr "Wann über die Anfrage entschieden wurde."
 
-#: contrib/contributors/models.py contrib/onboarding/models.py
+#: contributors/models.py contrib/onboarding/models.py
 msgid "decision note"
 msgstr "Entscheidungsnotiz"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "What the person who decided adds for the person who asked."
 msgstr "Was die entscheidende Person für die anfragende Person ergänzt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "organization request"
 msgstr "Organisationsanfrage"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "organization requests"
 msgstr "Organisationsanfragen"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "organization type"
 msgstr "Organisationstyp"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "The kind of institution this organization is, drawn from ROR's set of "
 "organization types."
@@ -1594,52 +1594,52 @@ msgstr ""
 "Die Art der Einrichtung, die diese Organisation ist, aus den "
 "Organisationstypen von ROR."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "members"
 msgstr "Mitglieder"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "A list of personal contributors that are members of the organization."
 msgstr ""
 "Eine Liste persönlicher Beitragender, die Mitglieder der Organisation sind."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "parent organization"
 msgstr "übergeordnete Organisation"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The organization that this organization is a part of."
 msgstr "Die Organisation, zu der diese Organisation gehört."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "city"
 msgstr "Stadt"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The city where the organization is based."
 msgstr "Die Stadt, in der die Organisation ihren Sitz hat."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "(Select a country)"
 msgstr "(Land auswählen)"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "country"
 msgstr "Land"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The country where the organization is based."
 msgstr "Das Land, in dem die Organisation ihren Sitz hat."
 
-#: contrib/contributors/models.py core/abstract.py
+#: contributors/models.py core/abstract.py
 msgid "location"
 msgstr "Ort"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Where the organization is, as a point in WGS 84."
 msgstr "Wo sich die Organisation befindet, als Punkt in WGS 84."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "An organization cannot be part of itself or of one of its own sub-"
 "organizations."
@@ -1647,22 +1647,22 @@ msgstr ""
 "Eine Organisation kann nicht Teil von sich selbst oder einer ihrer eigenen "
 "untergeordneten Organisationen sein."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "Invalid ROR format: %(value)s. Expected format: 0xxxxxx00"
 msgstr "Ungültiges ROR-Format: %(value)s. Erwartetes Format: 0xxxxxx00"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "%(person)s is not a member of %(organization)s."
 msgstr "%(person)s ist kein Mitglied von %(organization)s."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "%(person)s's affiliation with %(organization)s has ended."
 msgstr "Die Zugehörigkeit von %(person)s zu %(organization)s ist beendet."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid ""
 "%(person)s's affiliation with %(organization)s is still pending verification."
@@ -1670,47 +1670,47 @@ msgstr ""
 "Die Zugehörigkeit von %(person)s zu %(organization)s wartet noch auf "
 "Bestätigung."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "%(person)s has not claimed their account."
 msgstr "%(person)s hat das Konto nicht beansprucht."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "%(person)s's account is deactivated."
 msgstr "Das Konto von %(person)s ist deaktiviert."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "This contributor is already credited on this object."
 msgstr "Diese beitragende Person ist bei diesem Objekt bereits genannt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "content type"
 msgstr "Inhaltstyp"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The type of object this contribution is attributed to."
 msgstr "Der Typ des Objekts, dem dieser Beitrag zugeordnet ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "object id"
 msgstr "Objekt-ID"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The id of the object this contribution is attributed to."
 msgstr "Die ID des Objekts, dem dieser Beitrag zugeordnet ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person or organisation that contributed to the project or dataset."
 msgstr ""
 "Die Person oder Organisation, die zum Projekt oder Datensatz beigetragen hat."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The roles assigned to the contributor for this contribution."
 msgstr ""
 "Die Rollen, die der beitragenden Person für diesen Beitrag zugewiesen sind."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "The organization that the contributor is affiliated with for this "
 "contribution."
@@ -1718,11 +1718,11 @@ msgstr ""
 "Die Organisation, der die beitragende Person für diesen Beitrag zugehörig "
 "ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "level"
 msgstr "Stufe"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "What the person may do on this record: view, edit or manage. Empty for an "
 "organization, which holds no access."
@@ -1730,11 +1730,11 @@ msgstr ""
 "Was die Person bei diesem Eintrag tun darf: ansehen, bearbeiten oder "
 "verwalten. Leer bei einer Organisation, die keinen Zugriff hat."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "in the citation"
 msgstr "in der Zitierung"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "Whether the person is named in the record's citation and in the creator "
 "lists of its metadata. When off, they are still credited and listed on the "
@@ -1744,15 +1744,15 @@ msgstr ""
 "Metadaten genannt wird. Ist die Option aus, wird sie dennoch genannt und im "
 "Eintrag aufgeführt. Eine Organisation wird immer genannt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "contribution"
 msgstr "Beitrag"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "contributions"
 msgstr "Beiträge"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "Superusers cannot be contributors. Please remove the superuser status or use "
 "a different account."
@@ -1760,28 +1760,28 @@ msgstr ""
 "Superuser können keine Beitragenden sein. Bitte entfernen Sie den Superuser-"
 "Status oder verwenden Sie ein anderes Konto."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The kind of identifier, from the contributor identifier types."
 msgstr "Die Art der Kennung, aus den Kennungstypen der Beitragenden."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The contributor this identifier belongs to."
 msgstr "Die beitragende Person, zu der diese Kennung gehört."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 #, python-format
 msgid "This contributor already has an identifier of type '%(type)s'."
 msgstr "Diese beitragende Person hat bereits eine Kennung vom Typ „%(type)s“."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person whose name and details are withheld."
 msgstr "Die Person, deren Name und Angaben zurückgehalten werden."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "details"
 msgstr "Details"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid ""
 "The values the profile held before they were withheld. They name the person, "
 "so they are never shown."
@@ -1789,186 +1789,186 @@ msgstr ""
 "Die Werte, die das Profil vor dem Zurückhalten enthielt. Sie nennen die "
 "Person und werden daher nie angezeigt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "withheld by"
 msgstr "zurückgehalten von"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The person who decided to withhold the name."
 msgstr "Die Person, die entschieden hat, den Namen zurückzuhalten."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "withheld profile"
 msgstr "zurückgehaltenes Profil"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "withheld profiles"
 msgstr "zurückgehaltene Profile"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "ORCID Social Login"
 msgstr "ORCID-Anmeldung über soziales Netzwerk"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Email Verification"
 msgstr "E-Mail-Verifizierung"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Claim Token Link"
 msgstr "Link mit Beanspruchungstoken"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Admin-Initiated Merge"
 msgstr "Von Administratoren ausgelöste Zusammenführung"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Admin Manual Activation"
 msgstr "Manuelle Aktivierung durch Administratoren"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "timestamp"
 msgstr "Zeitstempel"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "When the claim was attempted."
 msgstr "Wann die Beanspruchung versucht wurde."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "method"
 msgstr "Methode"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "How the claim was made."
 msgstr "Wie die Beanspruchung erfolgte."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "source person"
 msgstr "Ausgangsperson"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The unclaimed Person being claimed."
 msgstr "Die nicht beanspruchte Person, die beansprucht wird."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "target person"
 msgstr "Zielperson"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The resulting claimed Person."
 msgstr "Die resultierende beanspruchte Person."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "initiated by"
 msgstr "ausgelöst von"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Admin who initiated the claim, if admin-driven."
 msgstr ""
 "Administrator, der die Beanspruchung ausgelöst hat, falls von "
 "Administratoren veranlasst."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "IP address"
 msgstr "IP-Adresse"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "The address the claim request came from."
 msgstr "Die Adresse, von der die Beanspruchungsanfrage kam."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "success"
 msgstr "Erfolg"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Whether the claim went through."
 msgstr "Ob die Beanspruchung durchgegangen ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "failure reason"
 msgstr "Fehlergrund"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Why the claim was refused, when it failed."
 msgstr "Warum die Beanspruchung abgelehnt wurde, falls sie fehlgeschlagen ist."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "Further details of the attempt, kept for the record."
 msgstr "Weitere Details zum Versuch, für das Protokoll aufbewahrt."
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "claiming audit log"
 msgstr "Prüfprotokoll der Beanspruchung"
 
-#: contrib/contributors/models.py
+#: contributors/models.py
 msgid "claiming audit logs"
 msgstr "Prüfprotokolle der Beanspruchung"
 
-#: contrib/contributors/plugins/organisation.py
-#: contrib/contributors/templates/contributors/organization_detail.html
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/plugins/organisation.py
+#: contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/overview/organization.html
 #: contrib/onboarding/templates/onboarding/organizations/people.html
 msgid "Members"
 msgstr "Mitglieder"
 
-#: contrib/contributors/plugins/organisation.py
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/plugins/organisation.py
+#: contributors/templates/contributors/overview/organization.html
 msgid "Nobody has listed this organization as an affiliation yet."
 msgstr "Bisher hat niemand diese Organisation als Zugehörigkeit angegeben."
 
-#: contrib/contributors/plugins/overview.py core/dataset/plugins.py
+#: contributors/plugins/overview.py core/dataset/plugins.py
 #: core/measurement/plugins.py core/plugins.py core/project/plugins.py
 #: core/sample/plugins.py
 msgid "Overview"
 msgstr "Übersicht"
 
-#: contrib/contributors/plugins/overview.py
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
-#: contrib/contributors/views/organization.py menus.py search.py
+#: contributors/plugins/overview.py
+#: contributors/templates/cotton/contributor/tab/region.html
+#: contributors/views/organization.py menus.py search.py
 #: templates/cotton/landing/community.html templates/cotton/landing/footer.html
 #: views/generic.py
 msgid "Organizations"
 msgstr "Organisationen"
 
-#: contrib/contributors/plugins/overview.py
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
-#: contrib/contributors/views/person.py menus.py search.py
+#: contributors/plugins/overview.py
+#: contributors/templates/cotton/contributor/tab/region.html
+#: contributors/views/person.py menus.py search.py
 #: templates/cotton/card/people.html templates/cotton/landing/footer.html
 #: templates/cotton/overview/people.html views/generic.py
 msgid "People"
 msgstr "Personen"
 
-#: contrib/contributors/plugins/overview.py core/project/plugins.py
+#: contributors/plugins/overview.py core/project/plugins.py
 #: templates/cotton/card/readiness.html
 #: templates/cotton/overview/readiness.html
 #, python-format
 msgid "%(done)s of %(total)s in place"
 msgstr "%(done)s von %(total)s erledigt"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A profile photo"
 msgstr "Ein Profilfoto"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "ORCID iD connected by signing in with ORCID"
 msgstr "ORCID iD, verbunden durch Anmeldung mit ORCID"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A short biography"
 msgstr "Eine kurze Biografie"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A primary affiliation"
 msgstr "Eine Hauptzugehörigkeit"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "Links to your other profiles"
 msgstr "Links zu Ihren anderen Profilen"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "Your profile"
 msgstr "Ihr Profil"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid ""
 "A complete profile is how other researchers recognise your work and tell you "
 "apart from someone with the same name."
@@ -1976,39 +1976,39 @@ msgstr ""
 "Ein vollständiges Profil hilft anderen Forschenden, Ihre Arbeit zu erkennen "
 "und Sie von jemandem mit demselben Namen zu unterscheiden."
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "Only you can see this"
 msgstr "Nur Sie können dies sehen"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A ROR identifier"
 msgstr "Eine ROR-Kennung"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A logo"
 msgstr "Ein Logo"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "The type of organization"
 msgstr "Der Typ der Organisation"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "City and country"
 msgstr "Stadt und Land"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A description"
 msgstr "Eine Beschreibung"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "A website"
 msgstr "Eine Website"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "Organization record"
 msgstr "Organisationseintrag"
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid ""
 "A ROR identifier lets data repositories match this record to the same "
 "organization everywhere else."
@@ -2016,42 +2016,42 @@ msgstr ""
 "Mit einer ROR-Kennung können Daten-Repositorien diesen Eintrag überall mit "
 "derselben Organisation abgleichen."
 
-#: contrib/contributors/plugins/overview.py
+#: contributors/plugins/overview.py
 msgid "Only admin can see this"
 msgstr "Nur Admins können dies sehen"
 
-#: contrib/contributors/plugins/person.py
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/plugins/person.py
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/person.html
 #: core/project/apps.py menus.py search.py templates/cotton/app/dock.html
 #: templates/cotton/landing/footer.html
 msgid "Projects"
 msgstr "Projekte"
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 msgid "My Projects"
 msgstr "Meine Projekte"
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 msgid ""
 "The public projects you're credited on, as others see them on your profile."
 msgstr ""
 "Die öffentlichen Projekte, in denen Sie genannt sind, so wie andere sie in "
 "Ihrem Profil sehen."
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 #, python-format
 msgid "Public projects that %(name)s has contributed to."
 msgstr "Öffentliche Projekte, zu denen %(name)s beigetragen hat."
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 #, python-format
 msgid "Public projects %(name)s has worked on."
 msgstr "Öffentliche Projekte, an denen %(name)s gearbeitet hat."
 
-#: contrib/contributors/plugins/person.py
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/plugins/person.py
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/person.html
 #: core/dataset/views.py core/editing.py core/project/plugins.py
 #: core/project/templates/project/project_detail.html menus.py search.py
 #: templates/cotton/app/dock.html templates/cotton/landing/footer.html
@@ -2059,39 +2059,39 @@ msgstr "Öffentliche Projekte, an denen %(name)s gearbeitet hat."
 msgid "Datasets"
 msgstr "Datensätze"
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 msgid "My Datasets"
 msgstr "Meine Datensätze"
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 msgid ""
 "The public datasets you're credited on, as others see them on your profile."
 msgstr ""
 "Die öffentlichen Datensätze, in denen Sie genannt sind, so wie andere sie in "
 "Ihrem Profil sehen."
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 #, python-format
 msgid "Public datasets that %(name)s has contributed to."
 msgstr "Öffentliche Datensätze, zu denen %(name)s beigetragen hat."
 
-#: contrib/contributors/plugins/person.py
+#: contributors/plugins/person.py
 #, python-format
 msgid "Public datasets %(name)s helped create."
 msgstr "Öffentliche Datensätze, an deren Erstellung %(name)s mitgewirkt hat."
 
-#: contrib/contributors/plugins/shared.py
+#: contributors/plugins/shared.py
 #, python-format
 msgid "Open this %(kind)s while it is private."
 msgstr "Dieses Objekt (%(kind)s) öffnen, solange es privat ist."
 
-#: contrib/contributors/plugins/shared.py
+#: contributors/plugins/shared.py
 #, python-format
 msgid "Also change this %(kind)s and the data in it."
 msgstr ""
 "Zusätzlich dieses Objekt (%(kind)s) und die darin enthaltenen Daten ändern."
 
-#: contrib/contributors/plugins/shared.py
+#: contributors/plugins/shared.py
 msgid ""
 "Also change its contributors and their access, change its visibility and "
 "delete it."
@@ -2099,115 +2099,115 @@ msgstr ""
 "Zusätzlich die Beitragenden und deren Zugriff ändern, die Sichtbarkeit "
 "ändern und es löschen."
 
-#: contrib/contributors/plugins/shared.py plugins/base.py
+#: contributors/plugins/shared.py plugins/base.py
 #: plugins/mixins.py core/editing.py
 #, python-format
 msgid "No %(kind)s matches the given query."
 msgstr "Kein Treffer für %(kind)s zur angegebenen Abfrage."
 
-#: contrib/contributors/plugins/tab.py
-#: contrib/contributors/templates/cotton/contributor/byline.html
+#: contributors/plugins/tab.py
+#: contributors/templates/cotton/contributor/byline.html
 #: core/dataset/templates/dataset/dataset_detail.html
 #: core/project/templates/project/project_detail.html
 msgid "Contributors"
 msgstr "Beitragende"
 
-#: contrib/contributors/plugins/tab_base.py
+#: contributors/plugins/tab_base.py
 msgid "You are searching too fast. Wait a moment and try again."
 msgstr ""
 "Sie suchen zu schnell. Warten Sie einen Moment und versuchen Sie es erneut."
 
-#: contrib/contributors/plugins/tab_base.py
+#: contributors/plugins/tab_base.py
 #, python-format
 msgid "%(registry)s could not be reached. Try again."
 msgstr "%(registry)s war nicht erreichbar. Versuchen Sie es erneut."
 
-#: contrib/contributors/plugins/tab_credits.py
-#: contrib/contributors/templates/contributors/plugins/update.html
+#: contributors/plugins/tab_credits.py
+#: contributors/templates/contributors/plugins/update.html
 #: contrib/onboarding/templates/onboarding/welcome/confirm.html
 #: registry/factories.py
 msgid "Save"
 msgstr "Speichern"
 
-#: contrib/contributors/plugins/tab_credits.py
+#: contributors/plugins/tab_credits.py
 #, python-format
 msgid "%(name)s saved."
 msgstr "%(name)s gespeichert."
 
-#: contrib/contributors/plugins/tab_credits.py
+#: contributors/plugins/tab_credits.py
 #, python-format
 msgid "%(name)s removed."
 msgstr "%(name)s entfernt."
 
-#: contrib/contributors/plugins/tab_credits.py
+#: contributors/plugins/tab_credits.py
 #, python-format
 msgid "%(name)s is back."
 msgstr "%(name)s ist wieder da."
 
-#: contrib/contributors/plugins/tab_credits.py
+#: contributors/plugins/tab_credits.py
 msgid "Save order"
 msgstr "Reihenfolge speichern"
 
-#: contrib/contributors/plugins/tab_credits.py
+#: contributors/plugins/tab_credits.py
 msgid "Reorder people"
 msgstr "Personen neu anordnen"
 
-#: contrib/contributors/plugins/tab_credits.py
+#: contributors/plugins/tab_credits.py
 msgid "New order saved."
 msgstr "Neue Reihenfolge gespeichert."
 
-#: contrib/contributors/plugins/tab_organizations.py
+#: contributors/plugins/tab_organizations.py
 #, python-format
 msgid "Add an organization to this %(kind)s"
 msgstr "Organisation zu diesem Objekt (%(kind)s) hinzufügen"
 
-#: contrib/contributors/plugins/tab_organizations.py
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_organizations.py
+#: contributors/plugins/tab_people.py
 msgid "Add by name alone"
 msgstr "Nur über den Namen hinzufügen"
 
-#: contrib/contributors/plugins/tab_organizations.py
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_organizations.py
+#: contributors/plugins/tab_people.py
 msgid "Do you mean?"
 msgstr "Meinen Sie?"
 
-#: contrib/contributors/plugins/tab_organizations.py
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_organizations.py
+#: contributors/plugins/tab_people.py
 msgid "Powered by the Research Organization Registry (ROR)"
 msgstr "Bereitgestellt vom Research Organization Registry (ROR)"
 
-#: contrib/contributors/plugins/tab_organizations.py
+#: contributors/plugins/tab_organizations.py
 #, python-format
 msgid "Add to the %(kind)s"
 msgstr "Zu %(kind)s hinzufügen"
 
-#: contrib/contributors/plugins/tab_organizations.py
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_organizations.py
+#: contributors/plugins/tab_people.py
 #, python-format
 msgid "%(name)s added."
 msgstr "%(name)s hinzugefügt."
 
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_people.py
 #, python-format
 msgid "Add a person to this %(kind)s"
 msgstr "Person zu diesem Objekt (%(kind)s) hinzufügen"
 
-#: contrib/contributors/plugins/tab_people.py
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/plugins/tab_people.py
+#: contributors/templates/cotton/contributor/tab/person_form.html
 #: contrib/onboarding/templates/cotton/onboarding/claim_side.html
 msgid "No affiliation"
 msgstr "Keine Zugehörigkeit"
 
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_people.py
 #, python-format
 msgid "Add %(name)s"
 msgstr "%(name)s hinzufügen"
 
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_people.py
 msgid "Powered by ORCID"
 msgstr "Bereitgestellt von ORCID"
 
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_people.py
 #: contrib/onboarding/templates/onboarding/welcome/about.html
 #: contrib/onboarding/templates/onboarding/welcome/affiliations.html
 #: contrib/onboarding/templates/onboarding/welcome/identifiers.html
@@ -2216,56 +2216,56 @@ msgstr "Bereitgestellt von ORCID"
 msgid "Continue"
 msgstr "Fortfahren"
 
-#: contrib/contributors/plugins/tab_people.py
+#: contributors/plugins/tab_people.py
 msgid "Check their name"
 msgstr "Namen prüfen"
 
-#: contrib/contributors/plugins/update.py
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/plugins/update.py
+#: contributors/templates/contributors/overview/person.html
 msgid "Edit profile"
 msgstr "Profil bearbeiten"
 
-#: contrib/contributors/plugins/update.py
+#: contributors/plugins/update.py
 msgid "Your changes were saved."
 msgstr "Ihre Änderungen wurden gespeichert."
 
-#: contrib/contributors/plugins/update.py
+#: contributors/plugins/update.py
 msgid "Edit organization"
 msgstr "Organisation bearbeiten"
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 msgid ""
 "You cannot have left an organization you have just added. Leave Until empty."
 msgstr ""
 "Sie können eine Organisation, die Sie gerade hinzugefügt haben, nicht "
 "verlassen haben. Lassen Sie „Bis“ leer."
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 #, python-format
 msgid "You are already affiliated with %(organization)s."
 msgstr "Sie sind bereits %(organization)s zugehörig."
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 msgid "end"
 msgstr "Ende"
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 msgid "This affiliation has already ended."
 msgstr "Diese Zugehörigkeit ist bereits beendet."
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 msgid "remove"
 msgstr "entfernen"
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 msgid "An affiliation that has ended cannot be your primary one."
 msgstr "Eine beendete Zugehörigkeit kann nicht Ihre Hauptzugehörigkeit sein."
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 msgid "That affiliation is not yours to change."
 msgstr "Diese Zugehörigkeit können Sie nicht ändern."
 
-#: contrib/contributors/services/affiliating.py
+#: contributors/services/affiliating.py
 #, python-format
 msgid ""
 "You own %(organization)s. Hand it on to somebody else before you %(action)s "
@@ -2274,19 +2274,19 @@ msgstr ""
 "Sie sind Eigentümer von %(organization)s. Übergeben Sie sie an jemand "
 "anderen, bevor Sie Ihre Zugehörigkeit %(action)s."
 
-#: contrib/contributors/services/claiming.py
+#: contributors/services/claiming.py
 msgid "This profile has already been claimed."
 msgstr "Dieses Profil wurde bereits beansprucht."
 
-#: contrib/contributors/services/claiming.py
+#: contributors/services/claiming.py
 msgid "This profile is deactivated and cannot be claimed."
 msgstr "Dieses Profil ist deaktiviert und kann nicht beansprucht werden."
 
-#: contrib/contributors/services/claiming.py
+#: contributors/services/claiming.py
 msgid "A profile cannot be joined to itself."
 msgstr "Ein Profil kann nicht mit sich selbst verbunden werden."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 #, python-format
 msgid ""
 "%(name)s is the only person who can manage this %(kind)s. Give someone else "
@@ -2295,27 +2295,27 @@ msgstr ""
 "%(name)s ist die einzige Person, die dieses Objekt (%(kind)s) verwalten "
 "kann. Geben Sie zuerst jemand anderem „Kann verwalten“."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 #, python-format
 msgid "%(name)s is a superuser, and a superuser cannot be a contributor."
 msgstr ""
 "%(name)s ist ein Superuser, und ein Superuser kann kein Beitragender sein."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 msgid "The account that stands for visitors cannot be a contributor."
 msgstr "Das Konto, das für Besucher steht, kann kein Beitragender sein."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 #, python-format
 msgid "%(name)s is already a contributor on this record."
 msgstr "%(name)s ist bereits Beitragende(r) bei diesem Eintrag."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 msgid "Choose from the roles offered for this kind of record."
 msgstr ""
 "Wählen Sie aus den Rollen, die für diese Art von Eintrag angeboten werden."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 #, python-format
 msgid ""
 "They hold “%(level)s” from the %(kind)s above, and it cannot be lowered here."
@@ -2323,122 +2323,122 @@ msgstr ""
 "Die Person hat „%(level)s“ von oben (%(kind)s), und das kann hier nicht "
 "herabgesetzt werden."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 #, python-format
 msgid "%(name)s cannot be removed while %(names)s are credited from it."
 msgstr ""
 "%(name)s kann nicht entfernt werden, solange %(names)s darüber genannt "
 "werden."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 msgid "Choose to move earlier or later."
 msgstr "Wählen Sie, ob früher oder später verschoben werden soll."
 
-#: contrib/contributors/services/crediting.py
+#: contributors/services/crediting.py
 msgid "This contributor is not listed on this record."
 msgstr "Diese beitragende Person ist bei diesem Eintrag nicht aufgeführt."
 
-#: contrib/contributors/services/identifying.py
+#: contributors/services/identifying.py
 msgid "ResearcherID"
 msgstr "ResearcherID"
 
-#: contrib/contributors/services/identifying.py
+#: contributors/services/identifying.py
 msgid "ISNI"
 msgstr "ISNI"
 
-#: contrib/contributors/services/identifying.py
+#: contributors/services/identifying.py
 msgid "Another profile in the portal already holds one of these."
 msgstr "Ein anderes Profil im Portal besitzt bereits eine dieser Angaben."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 #, python-format
 msgid "You already manage %(organization)s."
 msgstr "Sie verwalten %(organization)s bereits."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 #, python-format
 msgid "You already have a request to manage %(organization)s waiting."
 msgstr ""
 "Sie haben bereits eine wartende Anfrage zur Verwaltung von %(organization)s."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "That change was already made by someone else."
 msgstr "Diese Änderung wurde bereits von jemand anderem vorgenommen."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 #, python-format
 msgid "That does not belong to %(organization)s."
 msgstr "Das gehört nicht zu %(organization)s."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "You cannot change your own standing."
 msgstr "Sie können Ihren eigenen Status nicht ändern."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 #, python-format
 msgid "The owner of %(organization)s cannot be changed here."
 msgstr "Der Eigentümer von %(organization)s kann hier nicht geändert werden."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "That change conflicts with one made at the same time."
 msgstr "Diese Änderung steht im Konflikt mit einer gleichzeitig vorgenommenen."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "That person is not waiting."
 msgstr "Diese Person wartet nicht."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "That request is decided."
 msgstr "Über diese Anfrage wurde bereits entschieden."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "Only a member can be made a manager."
 msgstr "Nur ein Mitglied kann zum Verwalter gemacht werden."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 #, python-format
 msgid "%(person)s has not joined, so cannot manage anything."
 msgstr "%(person)s ist nicht beigetreten und kann daher nichts verwalten."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "Only a manager can be made a member."
 msgstr "Nur ein Verwalter kann zum Mitglied gemacht werden."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "Only a member can be removed. Make a manager a member first."
 msgstr ""
 "Nur ein Mitglied kann entfernt werden. Machen Sie einen Verwalter zuerst zum "
 "Mitglied."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "Only the owner can hand over ownership."
 msgstr "Nur der Eigentümer kann das Eigentum übergeben."
 
-#: contrib/contributors/services/managing.py
+#: contributors/services/managing.py
 msgid "Ownership can only be handed to a manager."
 msgstr "Das Eigentum kann nur an einen Verwalter übergeben werden."
 
-#: contrib/contributors/services/matching.py
+#: contributors/services/matching.py
 msgid "ORCID iD match"
 msgstr "Übereinstimmung der ORCID iD"
 
-#: contrib/contributors/services/matching.py
+#: contributors/services/matching.py
 msgid "Email match"
 msgstr "Übereinstimmung der E-Mail-Adresse"
 
-#: contrib/contributors/services/matching.py
+#: contributors/services/matching.py
 msgid "Exact match"
 msgstr "Genaue Übereinstimmung"
 
-#: contrib/contributors/services/matching.py
+#: contributors/services/matching.py
 msgid "Loose match"
 msgstr "Ungefähre Übereinstimmung"
 
-#: contrib/contributors/services/matching.py
+#: contributors/services/matching.py
 msgid "Same organization"
 msgstr "Dieselbe Organisation"
 
-#: contrib/contributors/services/merge.py
+#: contributors/services/merge.py
 #, python-format
 msgid ""
 "Someone can sign in to %(person)s, so only a superuser may merge it into "
@@ -2447,7 +2447,7 @@ msgstr ""
 "Jemand kann sich bei %(person)s anmelden, daher darf nur ein Superuser diese "
 "Person mit einer anderen zusammenführen."
 
-#: contrib/contributors/services/merge.py
+#: contributors/services/merge.py
 #, python-format
 msgid ""
 "%(person)s holds a portal role. Take the role away before merging, so it is "
@@ -2457,7 +2457,7 @@ msgstr ""
 "Zusammenführen, damit sie nicht verloren geht oder durch die Zusammenführung "
 "an jemand anderen vergeben wird."
 
-#: contrib/contributors/services/merge.py
+#: contributors/services/merge.py
 #, python-format
 msgid ""
 "%(person)s has an organisation request waiting. Decide it before merging."
@@ -2465,29 +2465,29 @@ msgstr ""
 "Für %(person)s wartet eine Organisationsanfrage. Entscheiden Sie darüber vor "
 "dem Zusammenführen."
 
-#: contrib/contributors/services/registries.py
+#: contributors/services/registries.py
 msgid "No current employment listed"
 msgstr "Keine aktuelle Beschäftigung angegeben"
 
-#: contrib/contributors/services/withholding.py
+#: contributors/services/withholding.py
 msgid "Name withheld"
 msgstr "Name zurückgehalten"
 
-#: contrib/contributors/services/withholding.py
+#: contributors/services/withholding.py
 msgid "This profile's name is already withheld."
 msgstr "Der Name dieses Profils ist bereits zurückgehalten."
 
-#: contrib/contributors/services/withholding.py
+#: contributors/services/withholding.py
 msgid "Somebody can sign in to this profile, so its name cannot be withheld."
 msgstr ""
 "Jemand kann sich bei diesem Profil anmelden, daher kann sein Name nicht "
 "zurückgehalten werden."
 
-#: contrib/contributors/services/withholding.py
+#: contributors/services/withholding.py
 msgid "This profile's name is not withheld."
 msgstr "Der Name dieses Profils ist nicht zurückgehalten."
 
-#: contrib/contributors/services/withholding.py
+#: contributors/services/withholding.py
 msgid ""
 "An identifier of this profile is now held by another profile, so its name "
 "cannot be restored."
@@ -2495,11 +2495,11 @@ msgstr ""
 "Eine Kennung dieses Profils gehört jetzt einem anderen Profil, daher kann "
 "sein Name nicht wiederhergestellt werden."
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid "Possible Duplicate Persons"
 msgstr "Mögliche doppelte Personen"
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid ""
 "These persons have similar names and may be duplicates. Review and merge if "
 "appropriate."
@@ -2507,32 +2507,32 @@ msgstr ""
 "Diese Personen haben ähnliche Namen und sind möglicherweise Duplikate. "
 "Prüfen Sie sie und führen Sie sie gegebenenfalls zusammen."
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid "Email"
 msgstr "E-Mail"
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid "Similarity"
 msgstr "Ähnlichkeit"
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid "Actions"
 msgstr "Aktionen"
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid "Merge"
 msgstr "Zusammenführen"
 
-#: contrib/contributors/templates/contributors/admin/change_form.html
+#: contributors/templates/contributors/admin/change_form.html
 msgid "Dismiss"
 msgstr "Verwerfen"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 #, python-format
 msgid "Merge Person: %(name)s"
 msgstr "Person zusammenführen: %(name)s"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 msgid ""
 "Warning: This action is irreversible. The current Person record will be "
 "permanently deleted after the merge."
@@ -2540,7 +2540,7 @@ msgstr ""
 "Warnung: Diese Aktion kann nicht rückgängig gemacht werden. Der aktuelle "
 "Personeneintrag wird nach der Zusammenführung endgültig gelöscht."
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 msgid ""
 "All contributions, identifiers, affiliations, and allauth records will be "
 "transferred to the selected target Person."
@@ -2548,73 +2548,73 @@ msgstr ""
 "Alle Beiträge, Kennungen, Zugehörigkeiten und allauth-Einträge werden auf "
 "die ausgewählte Zielperson übertragen."
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 msgid "Confirm Merge"
 msgstr "Zusammenführung bestätigen"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
-#: contrib/contributors/templates/contributors/plugins/update.html
+#: contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/plugins/update.html
 #: contrib/onboarding/templates/onboarding/organizations/new.html
 #: contrib/onboarding/templates/onboarding/organizations/take_control.html
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 msgid "Data to be transferred from"
 msgstr "Zu übertragende Daten von"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 msgid "Count"
 msgstr "Anzahl"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 msgid "Contributions"
 msgstr "Beiträge"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/contributors/admin/merge_person.html
 #: core/editing.py templates/cotton/card/identifiers.html
 #: templates/cotton/overview/sheet.html
 msgid "Identifiers"
 msgstr "Kennungen"
 
-#: contrib/contributors/templates/contributors/admin/merge_person.html
-#: contrib/contributors/templates/cotton/card/affiliations.html
+#: contributors/templates/contributors/admin/merge_person.html
+#: contributors/templates/cotton/card/affiliations.html
 msgid "Affiliations"
 msgstr "Zugehörigkeiten"
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 msgid "Synced"
 msgstr "Synchronisiert"
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 #: db/models.py
 msgid "Date added"
 msgstr "Hinzugefügt am"
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 msgid "This profile was first added to the portal on this date."
 msgstr "Dieses Profil wurde an diesem Datum erstmals zum Portal hinzugefügt."
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 msgid "The number of community members associated with this organization."
 msgstr ""
 "Die Anzahl der Community-Mitglieder, die dieser Organisation zugeordnet sind."
 
-#: contrib/contributors/templates/contributors/organization_detail.html
-#: contrib/contributors/templates/cotton/person_card.html
+#: contributors/templates/contributors/organization_detail.html
+#: contributors/templates/cotton/person_card.html
 msgid "Active"
 msgstr "Aktiv"
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 msgid "This contributor is an active member of this online community."
 msgstr ""
 "Diese beitragende Person ist ein aktives Mitglied dieser Online-Community."
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 msgid "Last Synced"
 msgstr "Zuletzt synchronisiert"
 
-#: contrib/contributors/templates/contributors/organization_detail.html
+#: contributors/templates/contributors/organization_detail.html
 msgid ""
 "The date and time when this organization's data was last synchronized from "
 "an external source."
@@ -2622,45 +2622,45 @@ msgstr ""
 "Datum und Uhrzeit, zu denen die Daten dieser Organisation zuletzt aus einer "
 "externen Quelle synchronisiert wurden."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #, python-format
 msgid "ROR ID %(value)s"
 msgstr "ROR-ID %(value)s"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/cotton/contributor/name.html
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/cotton/contributor/name.html
 #, python-format
 msgid "ROR record of %(name)s"
 msgstr "ROR-Eintrag von %(name)s"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #: templates/cotton/overview/people.html
 msgid "Manage"
 msgstr "Verwalten"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #: core/editing.py templates/cotton/overview/sheet.html
 msgid "Edit details"
 msgstr "Details bearbeiten"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid "Manage members"
 msgstr "Mitglieder verwalten"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #: templates/cotton/card/placeholder.html
 msgid "Coming soon"
 msgstr "Demnächst verfügbar"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid "Update from ROR"
 msgstr "Von ROR aktualisieren"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid "Request to join"
 msgstr "Beitritt anfragen"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid ""
 "Ask the organization's administrators to add you as a member, so it shows as "
 "your affiliation."
@@ -2668,11 +2668,11 @@ msgstr ""
 "Bitten Sie die Administratoren der Organisation, Sie als Mitglied "
 "hinzuzufügen, damit sie als Ihre Zugehörigkeit angezeigt wird."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid "Organization at a glance"
 msgstr "Die Organisation im Überblick"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid ""
 "Nobody has described this organization yet. A short description tells "
 "visitors what it does and why its name appears on this portal's data."
@@ -2681,45 +2681,45 @@ msgstr ""
 "sagt Besuchern, was sie tut und warum ihr Name bei den Daten dieses Portals "
 "erscheint."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #: core/dataset/templates/dataset/dataset_detail.html
 msgid "Write a description"
 msgstr "Beschreibung verfassen"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #: core/dataset/templates/dataset/dataset_detail.html
 #: core/project/templates/project/project_detail.html
 msgid "No description has been added yet."
 msgstr "Es wurde noch keine Beschreibung hinzugefügt."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid "Current members"
 msgstr "Aktuelle Mitglieder"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #, python-format
 msgid "Since %(when)s"
 msgstr "Seit %(when)s"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid "Administrator"
 msgstr "Administrator"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #, python-format
 msgid "+%(counter)s other member"
 msgid_plural "+%(counter)s other members"
 msgstr[0] "+%(counter)s weiteres Mitglied"
 msgstr[1] "+%(counter)s weitere Mitglieder"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid ""
 "This organization doesn't own and isn't credited on any public project yet."
 msgstr ""
 "Diese Organisation besitzt noch kein öffentliches Projekt und wird bei "
 "keinem genannt."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid ""
 "No public dataset is credited to this organization or belongs to a project "
 "it owns yet."
@@ -2727,12 +2727,12 @@ msgstr ""
 "Bisher ist dieser Organisation kein öffentlicher Datensatz zugeordnet und "
 "keiner gehört zu einem Projekt, das sie besitzt."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Map"
 msgstr "Karte"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid ""
 "A map of every sample its members are credited on, to show where the "
 "organization works in the field."
@@ -2740,12 +2740,12 @@ msgstr ""
 "Eine Karte aller Proben, bei denen ihre Mitglieder genannt sind, um zu "
 "zeigen, wo die Organisation im Feld arbeitet."
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 #, python-format
 msgid "Map of where %(name)s is based"
 msgstr "Karte des Sitzes von %(name)s"
 
-#: contrib/contributors/templates/contributors/overview/organization.html
+#: contributors/templates/contributors/overview/organization.html
 msgid ""
 "The latest from its members: published datasets, new projects, people "
 "joining."
@@ -2753,7 +2753,7 @@ msgstr ""
 "Das Neueste von ihren Mitgliedern: veröffentlichte Datensätze, neue "
 "Projekte, neue Mitglieder."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 #, python-format
 msgid ""
 "%(name)s's account is no longer active. The profile stays so their work "
@@ -2762,7 +2762,7 @@ msgstr ""
 "Das Konto von %(name)s ist nicht mehr aktiv. Das Profil bleibt bestehen, "
 "damit die Arbeit weiterhin zugeordnet bleibt."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 #, python-format
 msgid ""
 "This profile was created so %(name)s could be credited for their work. They "
@@ -2771,57 +2771,57 @@ msgstr ""
 "Dieses Profil wurde erstellt, damit %(name)s für die Arbeit genannt werden "
 "kann. Es wurde noch nicht beansprucht."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Claim this profile"
 msgstr "Dieses Profil beanspruchen"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Sign in with ORCID to prove this profile is yours and take it over."
 msgstr ""
 "Melden Sie sich mit ORCID an, um nachzuweisen, dass dieses Profil Ihnen "
 "gehört, und es zu übernehmen."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Inactive account"
 msgstr "Inaktives Konto"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Unclaimed profile"
 msgstr "Nicht beanspruchtes Profil"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Claimed profile"
 msgstr "Beanspruchtes Profil"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 #, python-format
 msgid "ORCID iD %(value)s"
 msgstr "ORCID iD %(value)s"
 
-#: contrib/contributors/templates/contributors/overview/person.html
-#: contrib/contributors/templates/cotton/contributor/name.html
+#: contributors/templates/contributors/overview/person.html
+#: contributors/templates/cotton/contributor/name.html
 #, python-format
 msgid "ORCID iD %(value)s (unauthenticated)"
 msgstr "ORCID iD %(value)s (nicht authentifiziert)"
 
-#: contrib/contributors/templates/contributors/overview/person.html
-#: contrib/contributors/templates/cotton/contributor/name.html
+#: contributors/templates/contributors/overview/person.html
+#: contributors/templates/cotton/contributor/name.html
 #, python-format
 msgid "ORCID record of %(name)s"
 msgstr "ORCID-Eintrag von %(name)s"
 
-#: contrib/contributors/templates/contributors/overview/person.html
-#: contrib/contributors/templates/cotton/contributor/name.html
+#: contributors/templates/contributors/overview/person.html
+#: contributors/templates/cotton/contributor/name.html
 #, python-format
 msgid "ORCID record of %(name)s (unauthenticated)"
 msgstr "ORCID-Eintrag von %(name)s (nicht authentifiziert)"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 #: contrib/identity/models.py templates/cards/large.html
 msgid "Contact"
 msgstr "Kontakt"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid ""
 "Send a message through the portal, without either of you sharing an email "
 "address."
@@ -2829,19 +2829,19 @@ msgstr ""
 "Senden Sie eine Nachricht über das Portal, ohne dass einer von Ihnen eine E-"
 "Mail-Adresse preisgibt."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Profile at a glance"
 msgstr "Das Profil im Überblick"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Member since"
 msgstr "Mitglied seit"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Has no account on this portal"
 msgstr "Hat kein Konto in diesem Portal"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid ""
 "You haven't written a biography yet. A few lines on your research help "
 "visitors recognise your work and see why your data matters."
@@ -2850,15 +2850,15 @@ msgstr ""
 "helfen Besuchern, Ihre Arbeit zu erkennen und zu sehen, warum Ihre Daten "
 "wichtig sind."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Write your biography"
 msgstr "Biografie verfassen"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "No biography has been added yet."
 msgstr "Es wurde noch keine Biografie hinzugefügt."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid ""
 "You aren't credited on any public project yet. Credits are added by the "
 "people who manage each project."
@@ -2866,11 +2866,11 @@ msgstr ""
 "Sie sind bei keinem öffentlichen Projekt genannt. Die Nennungen werden von "
 "den Personen hinzugefügt, die das jeweilige Projekt verwalten."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Not credited on any public project yet."
 msgstr "Bei keinem öffentlichen Projekt genannt."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid ""
 "You aren't credited on any public dataset yet. Credits are added by the "
 "people who manage each dataset."
@@ -2878,15 +2878,15 @@ msgstr ""
 "Sie sind bei keinem öffentlichen Datensatz genannt. Die Nennungen werden von "
 "den Personen hinzugefügt, die den jeweiligen Datensatz verwalten."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Not credited on any public dataset yet."
 msgstr "Bei keinem öffentlichen Datensatz genannt."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Publications"
 msgstr "Veröffentlichungen"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid ""
 "Papers and datasets from their ORCID record, next to the work credited in "
 "this portal."
@@ -2894,19 +2894,19 @@ msgstr ""
 "Aufsätze und Datensätze aus ihrem ORCID-Eintrag, neben der in diesem Portal "
 "genannten Arbeit."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "A map of every sample they are credited on that has a location."
 msgstr "Eine Karte aller Proben mit Ortsangabe, bei denen sie genannt sind."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Frequent collaborators"
 msgstr "Häufige Mitwirkende"
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid "Nobody else is credited on the same records yet."
 msgstr "Bisher ist niemand sonst bei denselben Einträgen genannt."
 
-#: contrib/contributors/templates/contributors/overview/person.html
+#: contributors/templates/contributors/overview/person.html
 msgid ""
 "What they have added or changed lately: new samples, published datasets, "
 "projects joined."
@@ -2914,7 +2914,7 @@ msgstr ""
 "Was sie zuletzt hinzugefügt oder geändert haben: neue Proben, "
 "veröffentlichte Datensätze, beigetretene Projekte."
 
-#: contrib/contributors/templates/contributors/plugins/update.html
+#: contributors/templates/contributors/plugins/update.html
 #, python-format
 msgid ""
 "Your email address, password and connected sign-ins are managed in your <a "
@@ -2928,71 +2928,71 @@ msgstr ""
 "href=\"%(affiliations_url)s?next=profile\" class=\"link\">Schritt „Wo Sie "
 "arbeiten“</a>."
 
-#: contrib/contributors/templates/contributors/tab/head.html
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
-#: contrib/contributors/templates/cotton/contributor/tab/new_row.html
+#: contributors/templates/contributors/tab/head.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/new_row.html
 #: contrib/import_export/models.py contrib/import_export/plugins.py
 #: contrib/onboarding/templates/cotton/onboarding/affiliation_details.html
 #: templates/cotton/import/outcome_badge.html
 msgid "New"
 msgstr "Neu"
 
-#: contrib/contributors/templates/contributors/tab/sheets/affiliation_search.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/templates/contributors/tab/sheets/affiliation_search.html
+#: contributors/templates/cotton/contributor/tab/person_form.html
 #, python-format
 msgid "Select their affiliation on this %(kind)s"
 msgstr "Wählen Sie die Zugehörigkeit bei diesem Objekt (%(kind)s) aus"
 
-#: contrib/contributors/templates/contributors/tab/sheets/affiliation_search.html
-#: contrib/contributors/templates/cotton/contributor/tab/organization_search.html
+#: contributors/templates/contributors/tab/sheets/affiliation_search.html
+#: contributors/templates/cotton/contributor/tab/organization_search.html
 #: contrib/onboarding/templates/cotton/onboarding/affiliation_search.html
 msgid "Search organizations"
 msgstr "Organisationen suchen"
 
-#: contrib/contributors/templates/contributors/tab/sheets/confirm_name.html
+#: contributors/templates/contributors/tab/sheets/confirm_name.html
 #: contrib/onboarding/forms.py
 msgid "Given names"
 msgstr "Vornamen"
 
-#: contrib/contributors/templates/contributors/tab/sheets/orcid_matches.html
+#: contributors/templates/contributors/tab/sheets/orcid_matches.html
 msgid "Narrow the ORCID matches"
 msgstr "ORCID-Treffer eingrenzen"
 
-#: contrib/contributors/templates/contributors/tab/sheets/orcid_matches.html
+#: contributors/templates/contributors/tab/sheets/orcid_matches.html
 #: core/project/filters.py
 msgid "Any"
 msgstr "Beliebig"
 
-#: contrib/contributors/templates/contributors/tab/sheets/reorder.html
+#: contributors/templates/contributors/tab/sheets/reorder.html
 msgid "People, in order"
 msgstr "Personen, in Reihenfolge"
 
-#: contrib/contributors/templates/contributors/tab/sheets/reorder.html
+#: contributors/templates/contributors/tab/sheets/reorder.html
 msgid "Appears in the citation"
 msgstr "Erscheint in der Zitierung"
 
-#: contrib/contributors/templates/contributors/tab/sheets/reorder.html
+#: contributors/templates/contributors/tab/sheets/reorder.html
 #, python-format
 msgid "Cite %(name)s"
 msgstr "%(name)s zitieren"
 
-#: contrib/contributors/templates/cotton/card/affiliations.html
+#: contributors/templates/cotton/card/affiliations.html
 msgid "Previously"
 msgstr "Früher"
 
-#: contrib/contributors/templates/cotton/card/affiliations.html
+#: contributors/templates/cotton/card/affiliations.html
 msgid "No affiliations have been recorded."
 msgstr "Es wurden keine Zugehörigkeiten erfasst."
 
-#: contrib/contributors/templates/cotton/card/affiliations/row.html
+#: contributors/templates/cotton/card/affiliations/row.html
 msgid "present"
 msgstr "heute"
 
-#: contrib/contributors/templates/cotton/card/hierarchy.html
+#: contributors/templates/cotton/card/hierarchy.html
 msgid "Organization hierarchy"
 msgstr "Organisationshierarchie"
 
-#: contrib/contributors/templates/cotton/card/hierarchy.html
+#: contributors/templates/cotton/card/hierarchy.html
 msgid ""
 "No parent organization and no institutes, departments or groups are recorded "
 "for this organization."
@@ -3000,22 +3000,22 @@ msgstr ""
 "Für diese Organisation sind weder eine übergeordnete Organisation noch "
 "Institute, Abteilungen oder Gruppen erfasst."
 
-#: contrib/contributors/templates/cotton/card/links.html
+#: contributors/templates/cotton/card/links.html
 msgid "No links have been added."
 msgstr "Es wurden keine Links hinzugefügt."
 
-#: contrib/contributors/templates/cotton/card/records.html
+#: contributors/templates/cotton/card/records.html
 msgid "View all"
 msgstr "Alle anzeigen"
 
-#: contrib/contributors/templates/cotton/card/records.html
+#: contributors/templates/cotton/card/records.html
 #: core/project/templates/project/project_detail.html
 #, python-format
 msgid "Updated %(when)s"
 msgstr "Aktualisiert %(when)s"
 
-#: contrib/contributors/templates/cotton/card/records.html
-#: contrib/contributors/templates/cotton/contributor/byline.html
+#: contributors/templates/cotton/card/records.html
+#: contributors/templates/cotton/contributor/byline.html
 #: core/measurement/templates/measurement/measurement_overview.html
 #: core/sample/templates/sample/sample_overview.html
 #: templates/overview/page.html
@@ -3025,19 +3025,19 @@ msgid_plural "and %(counter)s more"
 msgstr[0] "und %(counter)s weitere"
 msgstr[1] "und %(counter)s weitere"
 
-#: contrib/contributors/templates/cotton/card/roles.html
-#: contrib/contributors/templates/cotton/contributor/tab/organization_row.html
+#: contributors/templates/cotton/card/roles.html
+#: contributors/templates/cotton/contributor/tab/organization_row.html
 msgid "Roles"
 msgstr "Rollen"
 
-#: contrib/contributors/templates/cotton/card/roles.html
+#: contributors/templates/cotton/card/roles.html
 #, python-format
 msgid "%(counter)s record"
 msgid_plural "%(counter)s records"
 msgstr[0] "%(counter)s Eintrag"
 msgstr[1] "%(counter)s Einträge"
 
-#: contrib/contributors/templates/cotton/card/roles.html
+#: contributors/templates/cotton/card/roles.html
 msgid ""
 "No roles recorded yet. Roles appear here once a credit says how the work was "
 "done."
@@ -3045,88 +3045,88 @@ msgstr ""
 "Noch keine Rollen erfasst. Rollen erscheinen hier, sobald eine Nennung "
 "angibt, wie die Arbeit erfolgte."
 
-#: contrib/contributors/templates/cotton/contributor/card/organization.html
+#: contributors/templates/cotton/contributor/card/organization.html
 #, python-format
 msgid "%(counter)s member"
 msgid_plural "%(counter)s members"
 msgstr[0] "%(counter)s Mitglied"
 msgstr[1] "%(counter)s Mitglieder"
 
-#: contrib/contributors/templates/cotton/contributor/card/organization.html
+#: contributors/templates/cotton/contributor/card/organization.html
 msgid "No members or credits yet"
 msgstr "Noch keine Mitglieder oder Nennungen"
 
-#: contrib/contributors/templates/cotton/contributor/icon.html
+#: contributors/templates/cotton/contributor/icon.html
 msgid "This ORCID is <em>authenticated</em>."
 msgstr "Diese ORCID ist <em>authentifiziert</em>."
 
-#: contrib/contributors/templates/cotton/contributor/icon.html
+#: contributors/templates/cotton/contributor/icon.html
 msgid "This ORCID is <em>unauthenticated</em>."
 msgstr "Diese ORCID ist <em>nicht authentifiziert</em>."
 
-#: contrib/contributors/templates/cotton/contributor/names.html
+#: contributors/templates/cotton/contributor/names.html
 msgid "and"
 msgstr "und"
 
-#: contrib/contributors/templates/cotton/contributor/names.html
+#: contributors/templates/cotton/contributor/names.html
 #, python-format
 msgid "%(counter)s other"
 msgid_plural "%(counter)s others"
 msgstr[0] "%(counter)s weitere"
 msgstr[1] "%(counter)s weitere"
 
-#: contrib/contributors/templates/cotton/contributor/stack.html
+#: contributors/templates/cotton/contributor/stack.html
 #, python-format
 msgid "%(counter)s more contributor"
 msgid_plural "%(counter)s more contributors"
 msgstr[0] "%(counter)s weitere beitragende Person"
 msgstr[1] "%(counter)s weitere Beitragende"
 
-#: contrib/contributors/templates/cotton/contributor/tab/access_row.html
+#: contributors/templates/cotton/contributor/tab/access_row.html
 #, python-format
 msgid "%(level)s access from the %(kind)s"
 msgstr "Zugriff „%(level)s“ vom Objekt (%(kind)s)"
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
 msgid "From their ORCID record"
 msgstr "Aus ihrem ORCID-Eintrag"
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/person_form.html
 msgid "From their profile"
 msgstr "Aus ihrem Profil"
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
 msgid "Organizations in the portal"
 msgstr "Organisationen im Portal"
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
-#: contrib/contributors/templates/cotton/contributor/tab/organization_results.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/organization_results.html
 #, python-format
 msgid "No organization called “%(query)s” is in the portal."
 msgstr "Im Portal gibt es keine Organisation mit dem Namen „%(query)s“."
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
 msgid "The portal has no organizations yet."
 msgstr "Das Portal hat noch keine Organisationen."
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
 #: contrib/onboarding/templates/cotton/onboarding/organization_results.html
 msgid "From the Research Organization Registry"
 msgstr "Aus dem Research Organization Registry"
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
-#: contrib/contributors/templates/cotton/contributor/tab/ror_match_list.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/ror_match_list.html
 msgid "Organizations found in ROR"
 msgstr "In ROR gefundene Organisationen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
+#: contributors/templates/cotton/contributor/tab/affiliation_results.html
 msgid "ROR could not be searched just now. Try again in a moment."
 msgstr ""
 "ROR konnte gerade nicht durchsucht werden. Versuchen Sie es gleich noch "
 "einmal."
 
-#: contrib/contributors/templates/cotton/contributor/tab/foot.html
+#: contributors/templates/cotton/contributor/tab/foot.html
 #: contrib/onboarding/templates/onboarding/welcome/about.html
 #: contrib/onboarding/templates/onboarding/welcome/affiliations.html
 #: contrib/onboarding/templates/onboarding/welcome/confirm.html
@@ -3135,172 +3135,172 @@ msgstr ""
 msgid "Back"
 msgstr "Zurück"
 
-#: contrib/contributors/templates/cotton/contributor/tab/levels_field.html
+#: contributors/templates/cotton/contributor/tab/levels_field.html
 msgid "Select their access"
 msgstr "Zugriff auswählen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/levels_field.html
+#: contributors/templates/cotton/contributor/tab/levels_field.html
 #, python-format
 msgid "They hold access from the %(source)s, which cannot be lowered here."
 msgstr ""
 "Die Person hat Zugriff über %(source)s, der hier nicht herabgesetzt werden "
 "kann."
 
-#: contrib/contributors/templates/cotton/contributor/tab/levels_field.html
+#: contributors/templates/cotton/contributor/tab/levels_field.html
 #, python-format
 msgid "What they may do on this %(kind)s."
 msgstr "Was sie bei diesem Objekt (%(kind)s) tun darf."
 
-#: contrib/contributors/templates/cotton/contributor/tab/new_row.html
+#: contributors/templates/cotton/contributor/tab/new_row.html
 msgid "Not in the portal yet"
 msgstr "Noch nicht im Portal"
 
-#: contrib/contributors/templates/cotton/contributor/tab/orcid_match_list.html
+#: contributors/templates/cotton/contributor/tab/orcid_match_list.html
 msgid "People found in ORCID"
 msgstr "In ORCID gefundene Personen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/orcid_match_list.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
-#: contrib/contributors/templates/cotton/contributor/tab/ror_match_list.html
+#: contributors/templates/cotton/contributor/tab/orcid_match_list.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/ror_match_list.html
 msgid "You have searched a lot just now. Try again in a minute."
 msgstr ""
 "Sie haben gerade sehr viel gesucht. Versuchen Sie es in einer Minute erneut."
 
-#: contrib/contributors/templates/cotton/contributor/tab/orcid_match_list.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/orcid_match_list.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 msgid "ORCID could not be reached."
 msgstr "ORCID war nicht erreichbar."
 
-#: contrib/contributors/templates/cotton/contributor/tab/orcid_match_list.html
+#: contributors/templates/cotton/contributor/tab/orcid_match_list.html
 msgid "ORCID has nobody by that name with that affiliation."
 msgstr "ORCID kennt niemanden mit diesem Namen und dieser Zugehörigkeit."
 
-#: contrib/contributors/templates/cotton/contributor/tab/orcid_match_list.html
+#: contributors/templates/cotton/contributor/tab/orcid_match_list.html
 msgid "ORCID has nobody by that name."
 msgstr "ORCID kennt niemanden mit diesem Namen."
 
-#: contrib/contributors/templates/cotton/contributor/tab/organization_results.html
+#: contributors/templates/cotton/contributor/tab/organization_results.html
 msgid "Organizations found"
 msgstr "Gefundene Organisationen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/organization_results.html
+#: contributors/templates/cotton/contributor/tab/organization_results.html
 msgid "Every organization in the portal is already on this record."
 msgstr "Jede Organisation im Portal ist bereits bei diesem Eintrag."
 
-#: contrib/contributors/templates/cotton/contributor/tab/organization_row.html
+#: contributors/templates/cotton/contributor/tab/organization_row.html
 msgid "Edit roles"
 msgstr "Rollen bearbeiten"
 
-#: contrib/contributors/templates/cotton/contributor/tab/organization_row.html
+#: contributors/templates/cotton/contributor/tab/organization_row.html
 #, python-format
 msgid "Edit the roles of %(name)s"
 msgstr "Rollen von %(name)s bearbeiten"
 
-#: contrib/contributors/templates/cotton/contributor/tab/organization_row.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_row.html
+#: contributors/templates/cotton/contributor/tab/organization_row.html
+#: contributors/templates/cotton/contributor/tab/person_row.html
 #: contrib/onboarding/templates/onboarding/organizations/people.html
 #: contrib/onboarding/templates/onboarding/welcome/affiliations.html
 msgid "Remove"
 msgstr "Ausgewählte entfernen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/organization_row.html
-#: contrib/contributors/templates/cotton/contributor/tab/person_row.html
+#: contributors/templates/cotton/contributor/tab/organization_row.html
+#: contributors/templates/cotton/contributor/tab/person_row.html
 #, python-format
 msgid "Remove %(name)s"
 msgstr "%(name)s entfernen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_form.html
+#: contributors/templates/cotton/contributor/tab/person_form.html
 msgid "Find an organization"
 msgstr "Organisation suchen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 msgid "People found"
 msgstr "Gefundene Personen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 #, python-format
 msgid "The person with that ORCID iD is already on this %(kind)s."
 msgstr ""
 "Die Person mit dieser ORCID iD ist bereits bei diesem Objekt (%(kind)s)."
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 msgid "ORCID has no public record under that iD."
 msgstr "ORCID hat keinen öffentlichen Eintrag unter dieser iD."
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 msgid "Nobody with that ORCID iD is in the portal."
 msgstr "Im Portal gibt es niemanden mit dieser ORCID iD."
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 #, python-format
 msgid "Nobody called “%(query)s” is in the portal."
 msgstr "Im Portal gibt es niemanden mit dem Namen „%(query)s“."
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_results.html
+#: contributors/templates/cotton/contributor/tab/person_results.html
 msgid "Everyone in the portal is already on this record."
 msgstr "Alle Personen im Portal sind bereits bei diesem Eintrag."
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_row.html
+#: contributors/templates/cotton/contributor/tab/person_row.html
 #: templates/cotton/overview/edit.html templates/overview/page.html
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_row.html
+#: contributors/templates/cotton/contributor/tab/person_row.html
 #, python-format
 msgid "Edit %(name)s"
 msgstr "%(name)s bearbeiten"
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_row.html
+#: contributors/templates/cotton/contributor/tab/person_row.html
 msgid "Reorder"
 msgstr "Neu anordnen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/person_search.html
+#: contributors/templates/cotton/contributor/tab/person_search.html
 msgid "Search by name or ORCID iD"
 msgstr "Nach Name oder ORCID iD suchen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 #, python-format
 msgid "%(n)s person"
 msgid_plural "%(n)s people"
 msgstr[0] "%(n)s Person"
 msgstr[1] "%(n)s Personen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 msgid "Add a person"
 msgstr "Person hinzufügen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 #: contrib/onboarding/views.py
 #: templates/forms/widgets/sortable_contributor.html
 #: templates/forms/widgets/sortable_contributor2.html
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 #, python-format
 msgid "Nobody is credited on this %(kind)s yet."
 msgstr "Bei diesem Objekt (%(kind)s) ist noch niemand genannt."
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 #, python-format
 msgid "%(n)s organization"
 msgid_plural "%(n)s organizations"
 msgstr[0] "%(n)s Organisation"
 msgstr[1] "%(n)s Organisationen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 msgid "Add an organization"
 msgstr "Organisation hinzufügen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 msgid "No organizations yet."
 msgstr "Noch keine Organisationen."
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 msgid "Access from other records"
 msgstr "Zugriff über andere Einträge"
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 #, python-format
 msgid ""
 "These people hold access to this %(kind)s from a record above it. They are "
@@ -3309,44 +3309,44 @@ msgstr ""
 "Diese Personen haben Zugriff auf dieses Objekt (%(kind)s) über einen "
 "übergeordneten Eintrag. Sie sind hier nicht genannt."
 
-#: contrib/contributors/templates/cotton/contributor/tab/region.html
+#: contributors/templates/cotton/contributor/tab/region.html
 msgid "Undo"
 msgstr "Rückgängig machen"
 
-#: contrib/contributors/templates/cotton/contributor/tab/roles_field.html
+#: contributors/templates/cotton/contributor/tab/roles_field.html
 #, python-format
 msgid "Roles say how this organization is credited on this %(kind)s."
 msgstr ""
 "Rollen geben an, wie diese Organisation bei diesem Objekt (%(kind)s) genannt "
 "wird."
 
-#: contrib/contributors/templates/cotton/contributor/tab/roles_field.html
+#: contributors/templates/cotton/contributor/tab/roles_field.html
 #, python-format
 msgid "Roles say how this person is credited on this %(kind)s."
 msgstr ""
 "Rollen geben an, wie diese Person bei diesem Objekt (%(kind)s) genannt wird."
 
-#: contrib/contributors/templates/cotton/contributor/tab/roles_field.html
+#: contributors/templates/cotton/contributor/tab/roles_field.html
 msgid "What each role means"
 msgstr "Was die einzelnen Rollen bedeuten"
 
-#: contrib/contributors/templates/cotton/contributor/tab/roles_field.html
+#: contributors/templates/cotton/contributor/tab/roles_field.html
 msgid "This kind of record offers no roles."
 msgstr "Diese Art von Eintrag bietet keine Rollen."
 
-#: contrib/contributors/templates/cotton/contributor/tab/ror_match_list.html
+#: contributors/templates/cotton/contributor/tab/ror_match_list.html
 msgid "ROR could not be reached."
 msgstr "ROR war nicht erreichbar."
 
-#: contrib/contributors/templates/cotton/contributor/tab/ror_match_list.html
+#: contributors/templates/cotton/contributor/tab/ror_match_list.html
 msgid "ROR has no organization by that name."
 msgstr "ROR kennt keine Organisation mit diesem Namen."
 
-#: contrib/contributors/templates/cotton/organization_card.html
+#: contributors/templates/cotton/organization_card.html
 msgid "View profile"
 msgstr "Profil ansehen"
 
-#: contrib/contributors/validators.py
+#: contributors/validators.py
 #, python-format
 msgid ""
 "'%(value)s' is not a valid ISO 639-1 language code. Please use a two-letter "
@@ -3355,11 +3355,11 @@ msgstr ""
 "„%(value)s“ ist kein gültiger ISO-639-1-Sprachcode. Bitte verwenden Sie "
 "einen zweistelligen Code (z. B. „en“, „es“, „fr“)."
 
-#: contrib/contributors/views/team.py
+#: contributors/views/team.py
 msgid "Portal Team"
 msgstr "Portal-Team"
 
-#: contrib/contributors/views/team.py
+#: contributors/views/team.py
 msgid ""
 "Meet the individuals that maintain this portal and keep the community "
 "thriving."
@@ -3367,7 +3367,7 @@ msgstr ""
 "Lernen Sie die Menschen kennen, die dieses Portal betreuen und die "
 "Gemeinschaft am Leben halten."
 
-#: contrib/contributors/views/team.py
+#: contributors/views/team.py
 msgid ""
 "Data portals don't run themselves! Behind every portal is a dedicated team "
 "of contributors who help maintain and improve the space for the benefit of "
@@ -3377,7 +3377,7 @@ msgstr ""
 "engagiertes Team von Beitragenden, das den Ort zum Nutzen der Gemeinschaft "
 "pflegt und verbessert. Vielen Dank an alle, die das möglich machen."
 
-#: contrib/contributors/views/team.py
+#: contributors/views/team.py
 msgid "About portal roles"
 msgstr "Über Portalrollen"
 

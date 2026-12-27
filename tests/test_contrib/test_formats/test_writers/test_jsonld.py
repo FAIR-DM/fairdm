@@ -12,14 +12,14 @@ from django.test import RequestFactory
 from django.utils.text import capfirst
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Contribution
-from fairdm.contrib.contributors.services.withholding import (
+from fairdm.contrib.formats.registry import KINDS, formats
+from fairdm.contrib.formats.writers import jsonld, overview_of
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Contribution
+from fairdm.contributors.services.withholding import (
     WITHHELD_NAME,
     Withholding,
 )
-from fairdm.contrib.formats.registry import KINDS, formats
-from fairdm.contrib.formats.writers import jsonld, overview_of
 from fairdm.core.dataset.models import DatasetDate
 from fairdm.core.vocabularies import (
     ABSTRACT,

@@ -328,7 +328,7 @@ FairDM uses `Person` as the `AUTH_USER_MODEL`. There are two patterns:
 
 **Claimed Users** (interactive portal access):
 ```python
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 
 # Create a claimed user
 person = Person.objects.create_user(
@@ -355,7 +355,7 @@ assert not unclaimed.is_claimed  # False: no email, no password, inactive
 Organizations use guardian permissions for ownership. The `Affiliation` type field determines permissions:
 
 ```python
-from fairdm.contrib.contributors.models import Organization, Affiliation
+from fairdm.contributors.models import Organization, Affiliation
 
 org = Organization.objects.create(name="Research Lab")
 person = Person.objects.get(email="researcher@example.com")
@@ -376,7 +376,7 @@ assert person.has_perm("contributors.manage_organization", org)  # True
 Export contributors to standard metadata formats:
 
 ```python
-from fairdm.contrib.contributors.utils.transforms import (
+from fairdm.contributors.utils.transforms import (
     DataCiteTransform,
     SchemaOrgTransform,
     CSLJSONTransform,

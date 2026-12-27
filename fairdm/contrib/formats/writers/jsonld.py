@@ -6,9 +6,9 @@ from collections import OrderedDict
 from django.db.models import prefetch_related_objects
 from django.utils.text import capfirst
 
-from fairdm.contrib.contributors.models import Person
 from fairdm.contrib.formats.registry import kind_of
 from fairdm.contrib.formats.writers import overview_of
+from fairdm.contributors.models import Person
 from fairdm.core.citation import CitedName
 from fairdm.core.overview import as_date
 from fairdm.core.vocabularies import ABSTRACT, CREATOR

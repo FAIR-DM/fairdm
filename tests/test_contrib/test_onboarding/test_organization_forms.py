@@ -6,22 +6,22 @@ from unittest import mock
 
 import pytest
 
-from fairdm.contrib.contributors.models import Affiliation, Organization
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.registries import (
-    RegistryUnavailable,
-    Ror,
-    SearchLimitReached,
-)
 from fairdm.contrib.onboarding.organization_forms import (
     NewOrganizationForm,
     TakeControlForm,
+)
+from fairdm.contributors.models import Affiliation, Organization
+from fairdm.contributors.services.affiliating import Affiliating
+from fairdm.contributors.services.registries import (
+    RegistryUnavailable,
+    Ror,
+    SearchLimitReached,
 )
 from fairdm.factories import OrganizationFactory, PersonFactory
 
 GFZ = "04z8jg394"
 RECORDED_ROR = (
-    Path(__file__).parents[1] / "test_contributors" / "recorded" / "ror-record.json"
+    Path(__file__).parents[2] / "test_contributors" / "recorded" / "ror-record.json"
 )
 
 

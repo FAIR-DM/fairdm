@@ -50,7 +50,7 @@ class TestContributorsAppRegistration:
 
         module = settings_module()
 
-        contributors_index = module.INSTALLED_APPS.index("fairdm.contrib.contributors")
+        contributors_index = module.INSTALLED_APPS.index("fairdm.contributors")
         auth_index = module.INSTALLED_APPS.index("django.contrib.auth")
 
         assert contributors_index > auth_index

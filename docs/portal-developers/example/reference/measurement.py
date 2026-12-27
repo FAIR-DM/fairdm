@@ -174,7 +174,7 @@ def measurements_for(user):
 
 from sediments.models import GrainSizeMeasurement
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 
 
 def measurements_user_edits(user):
@@ -185,7 +185,7 @@ def measurements_user_edits(user):
 
 from sediments.models import GrainSizeMeasurement
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 
 
 def measurements_user_may_edit(user):

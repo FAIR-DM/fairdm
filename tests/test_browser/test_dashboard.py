@@ -6,7 +6,7 @@ Narrowing the list as the person types happens in the browser only.
 import pytest
 from playwright.sync_api import expect
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,

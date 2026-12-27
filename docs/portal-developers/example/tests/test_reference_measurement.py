@@ -21,8 +21,8 @@ from reference import measurement as examples
 from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFactory
 from sediments.models import GrainSizeMeasurement
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.measurement.config import COMMON_FIELDS, BaseMeasurementConfiguration
 from fairdm.core.measurement.models import (
     EffectiveLocation,

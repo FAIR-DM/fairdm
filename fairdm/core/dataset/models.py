@@ -171,7 +171,7 @@ class DatasetQuerySet(RecordLevelMixin, QuerySet):
         Returns:
             The datasets the user may see.
         """
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
 
         held: DatasetQuerySet = self.accessible_to(user, ContributionLevel.VIEW)
         return self.get_visible() | held
@@ -383,7 +383,7 @@ class Dataset(VisibleModel):
     def clean(self):
         """Refuse a change of project that would leave the dataset with nobody to manage it."""
         super().clean()
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
 
         RecordAccess(self).refuse_move_without_manager("project")
 

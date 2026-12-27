@@ -9,7 +9,7 @@ from mvp.search import registry
 from rest_framework.test import APIClient
 
 from demo.factories import RockSampleFactory
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 from fairdm.core.dataset.filters import DatasetFilter
 from fairdm.core.project.filters import ProjectFilter
 from fairdm.core.project.models import Project

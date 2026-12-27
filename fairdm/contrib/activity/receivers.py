@@ -11,7 +11,7 @@ from actstream import action
 from django.contrib.contenttypes.models import ContentType
 from django.db import models, transaction
 
-from fairdm.contrib.contributors.models import Contribution
+from fairdm.contributors.models import Contribution
 from fairdm.core.dataset.models import (
     Dataset,
     DatasetDate,

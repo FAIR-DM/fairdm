@@ -141,7 +141,7 @@ def holds_level(request: HttpRequest, level: str, obj: Model | None) -> bool:
     Raises:
         ValueError: ``level`` is not one of the three.
     """
-    from fairdm.contrib.contributors.access import RecordAccess
+    from fairdm.contributors.access import RecordAccess
 
     if level not in LEVEL_ACTIONS:
         msg = f"{level!r} is not a level; use one of {', '.join(LEVEL_ACTIONS)}"

@@ -10,7 +10,7 @@ from loans.models import Loan
 from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.models import Organization
+from fairdm.contributors.models import Organization
 from fairdm.contrib.import_export.definitions import get_definition
 from fairdm.contrib.import_export.exports import TableExport
 from fairdm.contrib.import_export.matching import HeadingMatcher
@@ -318,8 +318,8 @@ def test_a_row_with_one_coordinate_is_a_problem_and_nothing_is_imported(
 def test_the_api_returns_a_geojson_point_and_ignores_a_place_sent_to_it(cores):
     from rest_framework.test import APIClient
 
-    from fairdm.contrib.contributors.choices import ContributionLevel
-    from fairdm.contrib.contributors.services.crediting import Crediting
+    from fairdm.contributors.choices import ContributionLevel
+    from fairdm.contributors.services.crediting import Crediting
 
     sample = cores["karlsruhe"]
     editor = PersonFactory()

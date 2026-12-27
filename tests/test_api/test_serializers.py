@@ -111,7 +111,7 @@ class TestRecordReferenceField:
     def test_a_record_the_caller_holds_the_view_level_on_is_returned(
         self, serializer_class
     ):
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
         from fairdm.factories import (
             ContributionFactory,
             DatasetFactory,

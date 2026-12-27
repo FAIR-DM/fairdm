@@ -10,7 +10,7 @@ from django.utils.timezone import localtime
 from licensing.models import License
 from pytest_django.asserts import assertContains, assertNotContains
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
@@ -457,7 +457,7 @@ class TestDatasetCreatePagePermissionAssignment:
     def test_the_creator_is_listed_at_the_manage_level_with_no_stored_row(self, client):
         from guardian.models import UserObjectPermission
 
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
 
         user = UserFactory()
         client.force_login(user)

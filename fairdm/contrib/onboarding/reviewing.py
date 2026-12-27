@@ -9,21 +9,21 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
-from fairdm.contrib.contributors.exceptions import ClaimingError
-from fairdm.contrib.contributors.models import (
+from fairdm.contrib.identity.models import Identity
+from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.models import (
     ClaimMethod,
     Organization,
     OrganizationRequest,
 )
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.claiming import join_profile
-from fairdm.contrib.contributors.services.identifying import Identifying
-from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
-from fairdm.contrib.contributors.services.withholding import (
+from fairdm.contributors.services.affiliating import Affiliating
+from fairdm.contributors.services.claiming import join_profile
+from fairdm.contributors.services.identifying import Identifying
+from fairdm.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contributors.services.withholding import (
     Withholding,
     WithholdingRefused,
 )
-from fairdm.contrib.identity.models import Identity
 
 from .joining import credits_of
 from .models import Invitation, ProfileClaim

@@ -21,7 +21,7 @@ from partial_dates import Precision
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from fairdm import plugins
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.dataset.models import (
     Dataset,
     DatasetDate,

@@ -7,7 +7,7 @@ falls back to, and the markup and slots a caller can rely on. Wording is never a
 
 import pytest
 
-from fairdm.contrib.contributors.models import Affiliation
+from fairdm.contributors.models import Affiliation
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES
 from fairdm.factories import (
     AffiliationFactory,
@@ -359,7 +359,7 @@ class TestCreditedFromNone:
     def test_a_person_given_as_a_plain_contributor_row_keeps_their_primary_organization(
         self, render_with, soup, component
     ):
-        from fairdm.contrib.contributors.models import Contributor
+        from fairdm.contributors.models import Contributor
 
         person = PersonFactory()
         primary = AffiliationFactory(person=person, is_primary=True)

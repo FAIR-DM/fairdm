@@ -19,7 +19,7 @@ from easy_thumbnails.fields import ThumbnailerImageField
 from partial_dates import Relation
 from taggit.managers import TaggableManager
 
-from fairdm.contrib.contributors.choices import IdentifierLookup
+from fairdm.contributors.choices import IdentifierLookup
 from fairdm.core.identifiers import normalise_identifier, validate_identifier
 from fairdm.db import models
 from fairdm.db.fields import PartialDateField
@@ -139,7 +139,7 @@ class BaseModel(models.Model):
             ValidationError: When ``Crediting.credit`` refuses: a superuser, the account
                 that stands for visitors, or a role this kind of record does not offer.
         """
-        from fairdm.contrib.contributors.services.crediting import Crediting
+        from fairdm.contributors.services.crediting import Crediting
 
         return Crediting(self).credit(contributor, roles=with_roles or ())
 
@@ -160,7 +160,7 @@ class BaseModel(models.Model):
         Returns:
             A queryset of contributors with a credit on this object.
         """
-        from fairdm.contrib.contributors.models import Contributor
+        from fairdm.contributors.models import Contributor
 
         return Contributor.objects.filter(contributions__object_id=self.pk).distinct()
 
@@ -170,7 +170,7 @@ class BaseModel(models.Model):
         Returns:
             A queryset of organizations.
         """
-        from fairdm.contrib.contributors.models import Organization, Person
+        from fairdm.contributors.models import Organization, Person
 
         return Organization.objects.filter(
             pk__in=self.contributors.filter(
@@ -184,7 +184,7 @@ class BaseModel(models.Model):
         Returns:
             A queryset of contributors.
         """
-        from fairdm.contrib.contributors.models import Contributor
+        from fairdm.contributors.models import Contributor
 
         direct = self.contributors.values_list("contributor_id", flat=True)
         affiliated = self.contributors.exclude(affiliation__isnull=True).values_list(

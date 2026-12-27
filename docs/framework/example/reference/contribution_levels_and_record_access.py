@@ -3,7 +3,7 @@
 
 def compare_levels():
     """Compare two levels and read the label of one."""
-    from fairdm.contrib.contributors.choices import ContributionLevel
+    from fairdm.contributors.choices import ContributionLevel
 
     at_least = ContributionLevel.EDIT >= ContributionLevel.VIEW  # True
     label = ContributionLevel.MANAGE.label  # "Can manage"
@@ -12,14 +12,14 @@ def compare_levels():
 
 def level_a_permission_needs():
     """Read the level that carries a permission."""
-    from fairdm.contrib.contributors.access import REQUIRED_LEVEL
+    from fairdm.contributors.access import REQUIRED_LEVEL
 
     return REQUIRED_LEVEL["change_dataset"].name  # "EDIT"
 
 
 def ask_a_record(sample, user):
     """Ask what a user may do on a sample."""
-    from fairdm.contrib.contributors.access import RecordAccess
+    from fairdm.contributors.access import RecordAccess
 
     access = RecordAccess(sample)
     above = access.above  # [dataset, project]
@@ -40,7 +40,7 @@ def filter_by_level(user):
     """Filter datasets and samples by what a user may do with them."""
     from sediments.models import SedimentSample
 
-    from fairdm.contrib.contributors.choices import ContributionLevel
+    from fairdm.contributors.choices import ContributionLevel
     from fairdm.core.dataset.models import Dataset
 
     held = Dataset.all_objects.with_level(user, ContributionLevel.EDIT)

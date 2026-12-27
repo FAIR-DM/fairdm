@@ -3,7 +3,7 @@
 
 def add_orcid(ada):
     """Give a person an ORCID iD, which queues a fetch of the record."""
-    from fairdm.contrib.contributors.models import ContributorIdentifier
+    from fairdm.contributors.models import ContributorIdentifier
     from fairdm.core.vocabularies import ORCID
 
     return ContributorIdentifier.objects.create(
@@ -13,7 +13,7 @@ def add_orcid(ada):
 
 def resolver_address():
     """Ask an identifier for the address it resolves to."""
-    from fairdm.contrib.contributors.models import ContributorIdentifier
+    from fairdm.contributors.models import ContributorIdentifier
     from fairdm.core.vocabularies import ORCID
 
     orcid = ContributorIdentifier.objects.get(
@@ -26,7 +26,7 @@ def second_of_a_type(ada):
     """Try to give a person a second identifier of one type."""
     from django.core.exceptions import ValidationError
 
-    from fairdm.contrib.contributors.models import ContributorIdentifier
+    from fairdm.contributors.models import ContributorIdentifier
     from fairdm.core.vocabularies import ORCID
 
     second = ContributorIdentifier(
@@ -41,14 +41,14 @@ def second_of_a_type(ada):
 
 def refresh():
     """Queue a sync for the identifiers that are due."""
-    from fairdm.contrib.contributors.tasks import refresh_all_contributors
+    from fairdm.contributors.tasks import refresh_all_contributors
 
     return refresh_all_contributors()  # the number of syncs queued
 
 
 def fill_a_name(person):
     """Fill the blank name of a person from an ORCID record, without saving."""
-    from fairdm.contrib.contributors.tasks import apply_orcid_record
+    from fairdm.contributors.tasks import apply_orcid_record
 
     record = {
         "person": {

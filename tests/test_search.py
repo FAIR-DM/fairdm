@@ -12,7 +12,7 @@ from django.urls import reverse
 from mvp.search import registry
 from rest_framework.throttling import SimpleRateThrottle
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,

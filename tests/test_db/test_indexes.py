@@ -4,7 +4,7 @@ import pytest
 from django.db import connection
 from mvp.filters import SearchFilter
 
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.core.searching import SearchFields

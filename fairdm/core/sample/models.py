@@ -124,7 +124,7 @@ class Sample(  # type: ignore[misc]
     def clean(self):
         """Refuse a bare ``Sample``, and a change of dataset that leaves nobody to manage it."""
         super().clean()
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
 
         RecordAccess(self).refuse_move_without_manager("dataset")
 

@@ -12,9 +12,9 @@ from rest_framework.test import APIClient
 from rest_framework.throttling import SimpleRateThrottle
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.registry import KINDS, formats, kind_of
 from fairdm.contrib.formats.writers.citation import written
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,

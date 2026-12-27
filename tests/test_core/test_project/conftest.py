@@ -3,7 +3,7 @@
 import pytest
 from django.db import transaction
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
 from fairdm.factories import ContributionFactory, ProjectFactory, UserFactory
 from fairdm.utils.choices import Visibility

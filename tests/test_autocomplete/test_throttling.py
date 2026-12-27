@@ -86,7 +86,7 @@ class TestEveryAddressIsThrottled:
     def test_every_address_refuses_a_caller_over_the_burst_rate(
         self, client, set_rates, counting_cache, monkeypatch
     ):
-        from fairdm.contrib.contributors.services.registries import Ror
+        from fairdm.contributors.services.registries import Ror
 
         monkeypatch.setattr(
             Ror, "search", lambda self, term: {"results": [], "more": False}

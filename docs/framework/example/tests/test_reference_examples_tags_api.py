@@ -26,7 +26,7 @@ from sediments.factories import (
 )
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.contrib.import_export.definitions import import_definitions
 from fairdm.contrib.import_export.matching import HeadingMatcher
 from fairdm.contrib.import_export.models import ImportJob

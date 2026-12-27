@@ -13,7 +13,7 @@ from demo.seed.record_search import (
     PRIVATE_PROJECT,
     RecordSearchSeed,
 )
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Person,
 )
 from fairdm.core.dataset.models import Dataset

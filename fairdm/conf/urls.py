@@ -8,7 +8,7 @@ from django.views.i18n import JavaScriptCatalog
 from mvp.views.account import AccountCenterView
 
 from fairdm import sitemaps
-from fairdm.contrib.contributors.views.orcid import orcid_callback, orcid_login
+from fairdm.contributors.views.orcid import orcid_callback, orcid_login
 from fairdm.plugins import registry
 from fairdm.views import search
 from fairdm.views.generic import FairDMHomeView
@@ -31,7 +31,7 @@ urlpatterns = [
     path("", include("fairdm.contrib.onboarding.urls")),
     path("", include("fairdm.core.urls")),
     path("", include("fairdm.contrib.collections.urls")),
-    path("", include("fairdm.contrib.contributors.urls")),
+    path("", include("fairdm.contributors.urls")),
     path("", include("fairdm.contrib.import_export.urls")),
     path("api/", include(("fairdm.api.urls", "api"), namespace="api")),
     path("account/tokens/", include("mvp_accounts.tokens.urls")),

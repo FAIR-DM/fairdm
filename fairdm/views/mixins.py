@@ -8,7 +8,7 @@ from django.db.models import Model
 from django.shortcuts import get_object_or_404
 from mvp.views import PageWidth
 
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.utils import get_non_polymorphic_instance
 from fairdm.core.vocabularies import CREATOR_ROLES
 from fairdm.utils import get_model_class

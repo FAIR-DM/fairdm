@@ -22,11 +22,9 @@ from pytest_django.asserts import assertContains
 
 from demo.factories import RockSampleFactory
 from fairdm import plugins
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.plugins.access import can_open
-from fairdm.plugins.base import Plugin
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import (
     Dataset,
     DatasetDescription,
@@ -51,6 +49,8 @@ from fairdm.factories import (
     ProjectFactory,
     UserFactory,
 )
+from fairdm.plugins.access import can_open
+from fairdm.plugins.base import Plugin
 from fairdm.utils.choices import Visibility
 
 # `DatasetFactory()` produces private datasets unless told otherwise.

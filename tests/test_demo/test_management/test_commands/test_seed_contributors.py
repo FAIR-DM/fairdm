@@ -8,16 +8,16 @@ from django.db import transaction
 from django.test import Client, override_settings
 
 from demo.seed.contributors import PROJECT, STEP_IN
-from fairdm.contrib.contributors.access import RecordAccess
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Contribution, Person
-from fairdm.plugins import reverse
+from fairdm.contributors.access import RecordAccess
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Contribution, Person
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.management.commands.create_dev_accounts import (
     DEV_ACCOUNT_PASSWORD,
     DEV_ACCOUNTS,
 )
+from fairdm.plugins import reverse
 from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility
 

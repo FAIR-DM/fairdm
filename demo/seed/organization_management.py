@@ -21,15 +21,15 @@ from allauth.account.models import EmailAddress
 from django.db import transaction
 
 from demo.seed.common import example_accounts
-from fairdm.contrib.contributors.choices import OrganizationType
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.choices import OrganizationType
+from fairdm.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,
     Person,
 )
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.managing import Managing
+from fairdm.contributors.services.affiliating import Affiliating
+from fairdm.contributors.services.managing import Managing
 from fairdm.core.vocabularies import ROR
 from fairdm.factories import (
     AffiliationFactory,

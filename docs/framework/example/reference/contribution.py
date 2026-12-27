@@ -3,15 +3,15 @@
 
 def at_least_edit():
     """Find the credits that let a person edit the record."""
-    from fairdm.contrib.contributors.choices import ContributionLevel
-    from fairdm.contrib.contributors.models import Contribution
+    from fairdm.contributors.choices import ContributionLevel
+    from fairdm.contributors.models import Contribution
 
     return Contribution.objects.filter(level__gte=ContributionLevel.EDIT)
 
 
 def credit_with_affiliation(ada, gfz, core):
     """Credit a person from an organisation, then credit the organisation."""
-    from fairdm.contrib.contributors.models import Contribution
+    from fairdm.contributors.models import Contribution
 
     credit = Contribution.add_to(ada, core, affiliation=gfz)
     return (
@@ -23,7 +23,7 @@ def credit_with_affiliation(ada, gfz, core):
 
 def read_a_credit():
     """Ask a credit about its contributor."""
-    from fairdm.contrib.contributors.models import Contribution
+    from fairdm.contributors.models import Contribution
 
     credit = Contribution.objects.get(contributor__name="Ada Lovelace")
     return (
@@ -34,7 +34,7 @@ def read_a_credit():
 
 def narrow_credits(core):
     """Narrow a record's credits with the manager."""
-    from fairdm.contrib.contributors.models import Contribution
+    from fairdm.contributors.models import Contribution
 
     collection = "https://w3id.org/fairdm/vocabularies/contributor-roles/collection"
     return (

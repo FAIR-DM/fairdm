@@ -6,12 +6,12 @@ def configured_forms():
     from django.conf import settings
 
     return settings.FAIRDM_PROFILE_FORMS["person"]
-    # "fairdm.contrib.contributors.forms.profile.PersonProfileForm"
+    # "fairdm.contributors.forms.profile.PersonProfileForm"
 
 
 def shipped_person_form():
     """Read the form the editing page uses for a kind the setting leaves out."""
-    from fairdm.contrib.contributors.plugins.update import Update
+    from fairdm.contributors.plugins.update import Update
 
     return Update.shipped_forms["person"]  # PersonProfileForm
 
@@ -20,7 +20,7 @@ def check_a_link():
     """Pass one link through the validator every profile link passes."""
     from django.core.exceptions import ValidationError
 
-    from fairdm.contrib.contributors.forms.profile import MAX_LINKS, link_validator
+    from fairdm.contributors.forms.profile import MAX_LINKS, link_validator
 
     link_validator()("https://orcid.org/0000-0002-1825-0097")  # accepted
     try:
@@ -31,7 +31,7 @@ def check_a_link():
 
 def clean_lines():
     """Clean three lines typed into a lines field, one of them twice."""
-    from fairdm.contrib.contributors.forms.profile import LinesField
+    from fairdm.contributors.forms.profile import LinesField
 
     return LinesField(required=False).clean(
         " Ada Lovelace \n\nA. Lovelace\nAda Lovelace"
@@ -41,7 +41,7 @@ def clean_lines():
 
 def person_sections():
     """List the headings of the sections of the person form."""
-    from fairdm.contrib.contributors.forms.profile import PersonProfileForm
+    from fairdm.contributors.forms.profile import PersonProfileForm
 
     return [
         str(heading) if heading else None
@@ -52,7 +52,7 @@ def person_sections():
 
 def insecure_link(ada):
     """Submit a person form with a link that is not an https address."""
-    from fairdm.contrib.contributors.forms.profile import PersonProfileForm
+    from fairdm.contributors.forms.profile import PersonProfileForm
 
     form = PersonProfileForm(
         {
@@ -71,7 +71,7 @@ def insecure_link(ada):
 
 def website_and_links(gfz):
     """Submit an organization form with a website that is also among the links."""
-    from fairdm.contrib.contributors.forms.profile import OrganizationProfileForm
+    from fairdm.contributors.forms.profile import OrganizationProfileForm
 
     form = OrganizationProfileForm(
         {

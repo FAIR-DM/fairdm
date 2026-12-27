@@ -41,8 +41,8 @@ from fairdm.api.serializers import (
     PersonSerializer,
     ProjectSerializer,
 )
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
 from fairdm.contrib.formats.rendering import FormatsViewSetMixin
+from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.core.dataset.models import PublishedDatasetProtect
 from fairdm.core.models import Dataset, Project
 from fairdm.core.project.models import PublicDatasetsProtect

@@ -11,14 +11,14 @@ from demo.seed.review_requests import (
     CLAIMED_WITHOUT_EVIDENCE,
     MANAGER_EMAIL,
 )
-from fairdm.contrib.contributors.models import (
+from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+from fairdm.contrib.onboarding.reviewing import Reviewing
+from fairdm.contributors.models import (
     Contribution,
     Organization,
     OrganizationRequest,
     Person,
 )
-from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
-from fairdm.contrib.onboarding.reviewing import Reviewing
 from fairdm.core.dataset.models import Dataset
 from fairdm.management.commands.create_dev_accounts import DEV_ACCOUNT_PASSWORD
 from fairdm.portal_roles import PortalRoles

@@ -1,4 +1,4 @@
-from fairdm.contrib.contributors.forms.profile import (
+from fairdm.contributors.forms.profile import (
     PersonProfileForm as ShippedPersonProfileForm,
 )
 

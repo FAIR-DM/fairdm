@@ -1,7 +1,7 @@
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from fairdm.contrib.contributors.models import ClaimingAuditLog
+from fairdm.contributors.models import ClaimingAuditLog
 
 from .models import Loan
 

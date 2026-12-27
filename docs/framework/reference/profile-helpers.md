@@ -2,13 +2,13 @@
 
 A profile page is built from small functions that take plain values, so you can call one in a test or a template tag without a request.
 
-The module {py:mod}`fairdm.contrib.contributors.profiles` holds the pure functions behind a profile page. None reads the database or a request. The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to [overview pages](../guides/overview-pages.md) teaches for any block.
+The module {py:mod}`fairdm.contributors.profiles` holds the pure functions behind a profile page. None reads the database or a request. The person and organization overview pages build their figures, lists and checklists from these, and the contributor model calls two of them. Import them into a profile block of your own, as the guide to [overview pages](../guides/overview-pages.md) teaches for any block.
 
 ## Functions
 
 Each function takes plain values and returns a new one, and leaves what it was given as it was.
 
-### {py:func}`~fairdm.contrib.contributors.profiles.link_host`
+### {py:func}`~fairdm.contributors.profiles.link_host`
 
 - **Signature**: `link_host(url)`
 - **What it does**: Names a link by the site it points at. `Contributor.get_links_display()` uses it.
@@ -22,7 +22,7 @@ Each function takes plain values and returns a new one, and leaves what it was g
 :end-before: def language_names(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.profiles.language_names`
+### {py:func}`~fairdm.contributors.profiles.language_names`
 
 - **Signature**: `language_names(codes)`
 - **What it does**: Names each ISO 639-1 code in the active language. `Contributor.get_language_names()` uses it.
@@ -36,7 +36,7 @@ Each function takes plain values and returns a new one, and leaves what it was g
 :end-before: def ranked_shares(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.profiles.ranked_shares`
+### {py:func}`~fairdm.contributors.profiles.ranked_shares`
 
 - **Signature**: `ranked_shares(counts)`
 - **What it does**: Ranks counts, largest first, each with its share of the largest. Pair it with `Contributor.get_role_counts()` to draw the roles a person holds.
@@ -50,7 +50,7 @@ Each function takes plain values and returns a new one, and leaves what it was g
 :end-before: def fill_slots(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.profiles.fill_slots`
+### {py:func}`~fairdm.contributors.profiles.fill_slots`
 
 - **Signature**: `fill_slots(items, slots, reserve=False)`
 - **Default**: `reserve` is `False`.
@@ -65,7 +65,7 @@ Each function takes plain values and returns a new one, and leaves what it was g
 :end-before: def active_then_recent(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.profiles.active_then_recent`
+### {py:func}`~fairdm.contributors.profiles.active_then_recent`
 
 - **Signature**: `active_then_recent(items, modified, active=None)`
 - **Default**: `active` is `None`.
@@ -80,7 +80,7 @@ Each function takes plain values and returns a new one, and leaves what it was g
 :end-before: def checklist(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.profiles.checklist`
+### {py:func}`~fairdm.contributors.profiles.checklist`
 
 - **Signature**: `checklist(items)`
 - **What it does**: Sums up a checklist.

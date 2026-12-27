@@ -9,7 +9,7 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.project.models import (
     Project,
@@ -89,7 +89,7 @@ class TestProjectPreDeleteSignal:
 @pytest.mark.django_db
 class TestProjectDescriptionModel:
     def test_duplicate_description_type_raises_validation_error(self):
-        from fairdm.contrib.contributors.models import Organization
+        from fairdm.contributors.models import Organization
 
         owner = Organization.objects.create(name="Test Organization")
         project = Project.objects.create(

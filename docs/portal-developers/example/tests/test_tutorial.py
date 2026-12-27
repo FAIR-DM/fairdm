@@ -18,7 +18,7 @@ from django.test import Client
 from mvp.config import MVP_CONFIG
 from sediments.models import GrainSizeMeasurement, SedimentSample
 
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.utils.choices import Visibility

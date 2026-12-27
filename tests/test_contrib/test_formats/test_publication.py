@@ -9,7 +9,6 @@ from django.urls import reverse
 from partial_dates import PartialDate
 
 from demo.factories import RockSampleFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.publication import (
     DATACITE_SCHEMA,
     PublisherSchema,
@@ -17,6 +16,7 @@ from fairdm.contrib.formats.publication import (
     publisher_schemas,
     what_is_missing,
 )
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.dataset.plugins import Overview
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES, DESCRIPTION_TYPES

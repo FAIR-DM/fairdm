@@ -23,7 +23,7 @@ from django.utils.safestring import SafeString
 from django.utils.translation import gettext, ngettext
 
 from fairdm.contrib.activity.receivers import EDITED, JOINED, PUBLISHED
-from fairdm.contrib.contributors.models import Contributor
+from fairdm.contributors.models import Contributor
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import safe_reverse

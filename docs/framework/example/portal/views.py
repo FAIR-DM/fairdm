@@ -1,4 +1,4 @@
-from fairdm.contrib.contributors.views.team import TeamView
+from fairdm.contributors.views.team import TeamView
 
 
 class PortalTeamView(TeamView):

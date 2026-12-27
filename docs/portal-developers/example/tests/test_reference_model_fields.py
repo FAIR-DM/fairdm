@@ -22,8 +22,8 @@ from reference import model_fields as examples
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SEDIMENT_TEXTURE, GrainSizeMeasurement, SedimentSample
 
-from fairdm.contrib.contributors.models import Contribution
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.models import Contribution
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.sample.models import Sample
 from fairdm.db import fields, models
 from fairdm.factories import PersonFactory

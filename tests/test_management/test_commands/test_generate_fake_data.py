@@ -7,7 +7,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import override_settings
 
-from fairdm.contrib.contributors.models import Contribution, Person
+from fairdm.contributors.models import Contribution, Person
 from fairdm.core.models import Dataset, Project
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.management.commands.generate_fake_data import Command

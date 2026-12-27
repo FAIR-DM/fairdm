@@ -102,7 +102,7 @@ def measurement_overview(measurement, request):
 
 def contributor_overview():
     """Read how many faces and records the contributor cards show."""
-    from fairdm.contrib.contributors.plugins.overview import Overview
+    from fairdm.contributors.plugins.overview import Overview
 
     return Overview.collaborators_shown, Overview.records_shown, Overview.member_slots
 
@@ -134,7 +134,7 @@ def citation_helpers():
 
 def profile_helpers():
     """Share out places on a profile card and rank counts."""
-    from fairdm.contrib.contributors.profiles import fill_slots, link_host
+    from fairdm.contributors.profiles import fill_slots, link_host
 
     slots = fill_slots(["a", "b", "c", "d"], 3, reserve=True)
     return slots, link_host("https://www.example.org/people/ada")

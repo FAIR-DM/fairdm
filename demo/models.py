@@ -133,7 +133,7 @@ improve performance. Use these patterns in your views and APIs:
        def get_queryset(self):
            if self.request.user.is_authenticated:
                # Datasets this user may edit, private ones included
-               from fairdm.contrib.contributors.choices import ContributionLevel
+               from fairdm.contributors.choices import ContributionLevel
 
                qs = Dataset.all_objects.accessible_to(
                    self.request.user, ContributionLevel.EDIT

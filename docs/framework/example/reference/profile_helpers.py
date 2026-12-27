@@ -2,7 +2,7 @@
 
 
 def link_host():
-    from fairdm.contrib.contributors.profiles import link_host
+    from fairdm.contributors.profiles import link_host
 
     return (
         link_host("https://www.github.com/someone"),  # "github.com"
@@ -11,13 +11,13 @@ def link_host():
 
 
 def language_names():
-    from fairdm.contrib.contributors.profiles import language_names
+    from fairdm.contributors.profiles import language_names
 
     return language_names(["en", "de", "xx"])  # ["English", "German", "xx"]
 
 
 def ranked_shares():
-    from fairdm.contrib.contributors.profiles import ranked_shares
+    from fairdm.contributors.profiles import ranked_shares
 
     return ranked_shares({"Collector": 4, "Preparer": 2})
     # [{"label": "Collector", "count": 4, "percent": 100},
@@ -25,7 +25,7 @@ def ranked_shares():
 
 
 def fill_slots():
-    from fairdm.contrib.contributors.profiles import fill_slots
+    from fairdm.contributors.profiles import fill_slots
 
     reserved = fill_slots(list(range(12)), 10, reserve=True)
     # {"shown": [0, 1, 2, 3, 4, 5, 6, 7, 8], "more": 3, "total": 12}
@@ -35,7 +35,7 @@ def fill_slots():
 
 
 def active_then_recent():
-    from fairdm.contrib.contributors.profiles import active_then_recent
+    from fairdm.contributors.profiles import active_then_recent
 
     loans = [
         {"sample": "C-12", "returned": 1, "open": True},
@@ -49,7 +49,7 @@ def active_then_recent():
 
 
 def checklist():
-    from fairdm.contrib.contributors.profiles import checklist
+    from fairdm.contributors.profiles import checklist
 
     return checklist(
         [{"label": "Photo", "done": True}, {"label": "Biography", "done": False}]

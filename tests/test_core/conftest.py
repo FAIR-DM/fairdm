@@ -2,7 +2,7 @@
 
 import pytest
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, PersonFactory
 
 

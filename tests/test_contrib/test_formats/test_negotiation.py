@@ -8,9 +8,9 @@ from django.test import Client
 from django.urls import reverse
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats, kind_of
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,

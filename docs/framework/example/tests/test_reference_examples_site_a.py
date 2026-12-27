@@ -15,7 +15,7 @@ from mvp.views import PageWidth
 from reference import base_views, dashboard_page, datacite, jsonld
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.project.forms import ProjectCreateForm
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.utils.choices import Visibility

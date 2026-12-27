@@ -7,7 +7,7 @@ from django.db.models import Count
 from django.test import override_settings
 
 from demo.seed.record_lists import MAIN
-from fairdm.contrib.contributors.models import Contribution
+from fairdm.contributors.models import Contribution
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 

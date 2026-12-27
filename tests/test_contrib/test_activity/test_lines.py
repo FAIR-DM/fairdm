@@ -21,7 +21,7 @@ from fairdm.contrib.activity.lines import (
     recent_activity,
 )
 from fairdm.contrib.activity.receivers import EDITED
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory

@@ -4,7 +4,7 @@ import pytest
 from django.contrib.auth import get_user_model
 
 from demo.factories import RockSampleFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.factories import ContributionFactory

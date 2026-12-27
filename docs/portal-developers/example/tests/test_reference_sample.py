@@ -19,8 +19,8 @@ from reference import sample as examples
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core import identifiers
 from fairdm.core.sample.config import BaseSampleConfiguration
 from fairdm.core.sample.models import (

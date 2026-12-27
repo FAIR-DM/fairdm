@@ -14,13 +14,12 @@ from django.urls import reverse
 from pybtex.database import parse_string
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization, Person
-from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.plugins import Plugin
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization, Person
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.plugins import RecordOverviewPlugin
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES
 from fairdm.factories import (
@@ -34,6 +33,7 @@ from fairdm.factories import (
     SampleIdentifierFactory,
     UserFactory,
 )
+from fairdm.plugins import Plugin
 from fairdm.utils.choices import Visibility
 from fairdm.utils.location.coverage import Coverage
 
@@ -599,7 +599,7 @@ class TestSamplePoints:
     def test_a_member_of_the_private_dataset_gets_its_samples_on_the_projects_address(
         self, client, mapped
     ):
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
         from fairdm.factories import ContributionFactory
 
         user = UserFactory()

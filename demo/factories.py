@@ -54,7 +54,7 @@ relation = DatasetLiteratureRelationFactory(
 
 import factory
 
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.factories import MeasurementFactory, SampleFactory
 
 from .models import (

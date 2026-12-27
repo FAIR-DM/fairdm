@@ -13,8 +13,8 @@ from reference import (
 )
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.choices import AccountState, ContributionLevel
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.choices import AccountState, ContributionLevel
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     Contributor,

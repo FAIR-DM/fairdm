@@ -20,8 +20,8 @@ import fairdm
 from fairdm.contrib.activity import lines, receivers
 from fairdm.contrib.activity.plugins import ActivityList
 from fairdm.contrib.collections.plugins import Measurements, SampleMeasurements, Samples
-from fairdm.contrib.contributors.models import Contributor
-from fairdm.contrib.contributors.plugins.organisation import OrganizationMembers
+from fairdm.contributors.models import Contributor
+from fairdm.contributors.plugins.organisation import OrganizationMembers
 from fairdm.plugins.base import Plugin, finish_trail, record_kind
 from fairdm.plugins.checks import PluginRegistrationError
 from fairdm.plugins.registration import PluginRegistry
@@ -342,7 +342,7 @@ def test_the_measurement_address_that_moved_is_redirected(client, db):
 
 
 def test_the_overview_attributes_have_the_defaults_the_page_gives():
-    from fairdm.contrib.contributors.plugins.overview import Overview as PersonOverview
+    from fairdm.contributors.plugins.overview import Overview as PersonOverview
     from fairdm.core.dataset.plugins import Overview as DatasetOverview
     from fairdm.core.measurement.plugins import Overview as MeasurementOverview
     from fairdm.core.project.plugins import Overview as ProjectOverview
@@ -379,7 +379,7 @@ def test_the_overview_attributes_have_the_defaults_the_page_gives():
 
 
 def test_the_overview_pages_and_their_extra_views_are_as_the_page_lists():
-    from fairdm.contrib.contributors.plugins.update import Update
+    from fairdm.contributors.plugins.update import Update
     from fairdm.core.dataset.plugins import Overview as DatasetOverview
     from fairdm.core.project.plugins import Overview as ProjectOverview
     from fairdm.core.sample.plugins import Overview as SampleOverview
@@ -447,7 +447,7 @@ def test_the_type_overview_names_the_templates_the_page_gives(sample):
 
 
 def test_the_helper_functions_do_what_the_page_says():
-    from fairdm.contrib.contributors import profiles
+    from fairdm.contributors import profiles
     from fairdm.core import citation, overview
 
     assert citation.publication_types("no-such-type") == ("misc", "GEN")
@@ -511,8 +511,10 @@ def test_the_blocks_each_record_template_adds_exist():
         "dataset": f"{root}/dataset/templates/dataset/dataset_detail.html",
         "sample": f"{root}/sample/templates/sample/sample_overview.html",
         "measurement": f"{root}/measurement/templates/measurement/measurement_overview.html",
-        "person": "fairdm/contrib/contributors/templates/contributors/overview/person.html",
-        "organization": "fairdm/contrib/contributors/templates/contributors/overview/organization.html",
+        "person": "fairdm/contributors/templates/contributors/overview/person.html",
+        "organization": (
+            "fairdm/contributors/templates/contributors/overview/organization.html"
+        ),
     }
     adds = {
         "project": "about datasets charts map activity",

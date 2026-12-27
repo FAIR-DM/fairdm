@@ -34,7 +34,7 @@ from demo.seed.common import (
     grant_team_rights,
     remove_own_projects,
 )
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import (

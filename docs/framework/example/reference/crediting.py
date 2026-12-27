@@ -5,7 +5,7 @@ def start(archivist):
     from loans.credits import ARCHIVIST
     from sediments.models import SedimentSample
 
-    from fairdm.contrib.contributors.services.crediting import Crediting
+    from fairdm.contributors.services.crediting import Crediting
 
     sample = SedimentSample.objects.get(core_number="C-14")
     crediting = Crediting(sample)
@@ -23,7 +23,7 @@ def credit(crediting, ada):
 
 
 def update(crediting, contribution):
-    from fairdm.contrib.contributors.choices import ContributionLevel
+    from fairdm.contributors.choices import ContributionLevel
 
     crediting.update(contribution, roles=[], level=ContributionLevel.EDIT)
 
@@ -70,7 +70,7 @@ def locked(crediting, ada, grace):
 
 
 def unchanged(crediting, contribution):
-    from fairdm.contrib.contributors.services.crediting import UNCHANGED
+    from fairdm.contributors.services.crediting import UNCHANGED
 
     crediting.update(contribution, roles=[], organization=UNCHANGED)
 
@@ -86,7 +86,7 @@ def error_codes(crediting, contribution):
 
 
 def ordering(sample):
-    from fairdm.contrib.contributors.models import Contribution
+    from fairdm.contributors.models import Contribution
 
     people = Contribution.objects.for_entity(sample).people()
     cited = Contribution.objects.for_entity(sample).cited()
@@ -105,44 +105,44 @@ def tab_addresses(sample, contribution):
 
 
 def level_choices(sample):
-    from fairdm.contrib.contributors.choices import ContributionLevel
-    from fairdm.contrib.contributors.plugins.shared import level_choices
+    from fairdm.contributors.choices import ContributionLevel
+    from fairdm.contributors.plugins.shared import level_choices
 
     return level_choices(sample, floor=ContributionLevel.EDIT)
 
 
 def role_by_slug():
-    from fairdm.contrib.contributors.plugins.tab_base import role_by_slug
+    from fairdm.contributors.plugins.tab_base import role_by_slug
 
     return role_by_slug("storage")
 
 
 def first_name_of(ada):
-    from fairdm.contrib.contributors.plugins.tab_base import first_name_of
+    from fairdm.contributors.plugins.tab_base import first_name_of
 
     return first_name_of(ada)
 
 
 def initials_of(record):
-    from fairdm.contrib.contributors.plugins.tab_base import initials_of
+    from fairdm.contributors.plugins.tab_base import initials_of
 
     return initials_of(record, organization=True)
 
 
 def affiliation_choices(ada):
-    from fairdm.contrib.contributors.plugins.tab_base import affiliation_choices
+    from fairdm.contributors.plugins.tab_base import affiliation_choices
 
     theirs, others = affiliation_choices(ada)
     return theirs, others
 
 
 def split_name():
-    from fairdm.contrib.contributors.plugins.tab_people import split_name
+    from fairdm.contributors.plugins.tab_people import split_name
 
     return split_name("Ada Augusta Byron")
 
 
 def portal_organization(entry):
-    from fairdm.contrib.contributors.plugins.tab_people import portal_organization
+    from fairdm.contributors.plugins.tab_people import portal_organization
 
     return portal_organization(entry)

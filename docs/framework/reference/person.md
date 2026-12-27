@@ -1,8 +1,8 @@
 # Person
 
-{py:class}`~fairdm.contrib.contributors.models.Person` is an individual contributor who can also sign in. It is the portal's user model, so one row serves as a credit, a profile and an account.
+{py:class}`~fairdm.contributors.models.Person` is an individual contributor who can also sign in. It is the portal's user model, so one row serves as a credit, a profile and an account.
 
-A person is credited on records through {py:class}`~fairdm.contrib.contributors.models.Contribution` and can borrow a sample as the `borrower` of a `Loan`. `Person` extends [Contributor](contributor.md) and Django's `AbstractUser`, so every member of both applies. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches how the states and rights fit together.
+A person is credited on records through {py:class}`~fairdm.contributors.models.Contribution` and can borrow a sample as the `borrower` of a `Loan`. `Person` extends [Contributor](contributor.md) and Django's `AbstractUser`, so every member of both applies. The guide to [accounts and profiles](../guides/accounts-and-profiles.md) teaches how the states and rights fit together.
 
 ## Fields
 
@@ -36,7 +36,7 @@ A person is in one of four states. `account_state` derives it and never stores i
 
 The members below answer questions about the account.
 
-### {py:attr}`~fairdm.contrib.contributors.models.Person.account_state`
+### {py:attr}`~fairdm.contributors.models.Person.account_state`
 
 - **Signature**: `account_state`, a property.
 - **What it does**: Derives the state in the table above.
@@ -48,7 +48,7 @@ The members below answer questions about the account.
 - **What it does**: Answers whether the person can sign in. An account made by `createsuperuser` is in use without being marked claimed, and this method counts it.
 - **Returns**: `True` when the account is active and the person has claimed it or has signed in.
 
-### {py:meth}`~fairdm.contrib.contributors.models.Person.holds_an_account`
+### {py:meth}`~fairdm.contributors.models.Person.holds_an_account`
 
 - **Signature**: `holds_an_account()`
 - **What it does**: Answers whether the person has an account of any kind. Deactivating does not change the answer.
@@ -71,7 +71,7 @@ The members below answer questions about the account.
 
 One method decides who may open and save the profile editing page.
 
-### {py:meth}`~fairdm.contrib.contributors.models.Person.is_editable_by`
+### {py:meth}`~fairdm.contributors.models.Person.is_editable_by`
 
 - **Signature**: `is_editable_by(user)`
 - **What it does**: Answers whether `user` may open and save the profile editing page. The answer is true for the person's own active account. It is also true for an active community manager, but only while nobody can sign in to the profile, as `can_sign_in()` says. A superuser, an administrator or the holder of any other portal role gets no right from that alone.
@@ -162,7 +162,7 @@ The members read the person's `affiliations`, so a queryset that prefetches `aff
 
 - **Signature**: `primary_affiliation()`
 - **What it does**: Finds the primary affiliation when it is verified and current.
-- **Returns**: An {py:class}`~fairdm.contrib.contributors.models.Affiliation` or `None`.
+- **Returns**: An {py:class}`~fairdm.contributors.models.Affiliation` or `None`.
 
 ### `primary_organization`
 
@@ -262,7 +262,7 @@ The members below read what a profile page shows. The ORCID lookup is in [ORCID 
 
 ## Manager and queryset
 
-`Person.objects` is a `UserManager`, which builds on {py:class}`~fairdm.contrib.contributors.managers.PersonQuerySet`. Every method of the queryset is also on the manager.
+`Person.objects` is a `UserManager`, which builds on {py:class}`~fairdm.contributors.managers.PersonQuerySet`. Every method of the queryset is also on the manager.
 
 ### `real()`
 

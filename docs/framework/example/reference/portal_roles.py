@@ -63,7 +63,7 @@ def may_sign_in_to_the_admin(request, person):
 
 
 def a_team_page_with_three_columns():
-    from fairdm.contrib.contributors.views.team import TeamView
+    from fairdm.contributors.views.team import TeamView
 
     class PortalTeamView(TeamView):
         grid_config = {"cols": 1, "md": 3, "lg": 3, "gap": 6}

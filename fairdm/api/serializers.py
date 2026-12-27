@@ -23,16 +23,16 @@ from rest_framework.reverse import reverse
 from rest_framework.utils.field_mapping import ClassLookupDict
 
 from fairdm.api.filters import FairDMVisibilityFilter, get_public_filter
-from fairdm.contrib.contributors.access import RecordAccess
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.access import RecordAccess
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     Contributor,
     Organization,
     Person,
 )
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.models import Dataset, Measurement, Project, Sample
 from fairdm.core.vocabularies import ROR, notation
 

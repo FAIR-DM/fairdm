@@ -17,7 +17,7 @@ from demo.factories import (
     ICP_MS_MeasurementFactory,
     RockSampleFactory,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.dataset.models import DatasetDescription
 from fairdm.core.measurement.models import MeasurementDescription
 from fairdm.core.models import Measurement

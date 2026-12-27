@@ -5,16 +5,16 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 from django.urls import reverse
 
-from fairdm.contrib.contributors.models import Affiliation
-from fairdm.contrib.contributors.services import registries
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contrib.onboarding import picker
+from fairdm.contrib.onboarding.picker import affiliation_results
+from fairdm.contributors.models import Affiliation
+from fairdm.contributors.services import registries
+from fairdm.contributors.services.registries import (
     Orcid,
     RegistryUnavailable,
     Ror,
     SearchLimitReached,
 )
-from fairdm.contrib.onboarding import picker
-from fairdm.contrib.onboarding.picker import affiliation_results
 from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.factories import (
     AffiliationFactory,

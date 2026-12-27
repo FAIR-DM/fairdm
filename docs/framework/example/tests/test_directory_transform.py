@@ -1,7 +1,7 @@
 import pytest
 from cores.transforms import DirectoryTransform
 
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 
 
 @pytest.mark.django_db

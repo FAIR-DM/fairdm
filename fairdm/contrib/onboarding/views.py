@@ -19,16 +19,16 @@ from django.utils.translation import ngettext
 from django.views import View
 from django.views.generic import TemplateView
 
-from fairdm.contrib.contributors.exceptions import ClaimingError
-from fairdm.contrib.contributors.models import Affiliation, Organization
-from fairdm.contrib.contributors.plugins.tab_base import initials_of
-from fairdm.contrib.contributors.services.affiliating import (
+from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.models import Affiliation, Organization
+from fairdm.contributors.plugins.tab_base import initials_of
+from fairdm.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
-from fairdm.contrib.contributors.services.identifying import Identifying
-from fairdm.contrib.contributors.services.matching import candidates_for
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.services.identifying import Identifying
+from fairdm.contributors.services.matching import candidates_for
+from fairdm.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
     count_search,

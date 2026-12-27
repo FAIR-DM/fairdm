@@ -22,10 +22,10 @@ from django.db import transaction
 from django.utils import timezone
 
 from demo.seed.common import create_accounts
-from fairdm.contrib.contributors.choices import OrganizationType
-from fairdm.contrib.contributors.models import Contribution, Organization, Person
-from fairdm.contrib.contributors.services.managing import Managing
 from fairdm.contrib.onboarding.models import Invitation
+from fairdm.contributors.choices import OrganizationType
+from fairdm.contributors.models import Contribution, Organization, Person
+from fairdm.contributors.services.managing import Managing
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.factories import (

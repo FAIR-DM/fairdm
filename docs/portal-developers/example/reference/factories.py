@@ -44,7 +44,7 @@ def dataset_in_a_project():
 
 
 # Example: a person who may edit a dataset
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, PersonFactory
 
 

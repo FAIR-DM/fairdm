@@ -10,7 +10,7 @@ from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from demo.models import ExampleMeasurement, RockSample
 from fairdm.contrib.collections.tables import BaseTable
 from fairdm.contrib.collections.views import DataTableView
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,

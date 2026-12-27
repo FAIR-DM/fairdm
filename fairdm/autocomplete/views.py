@@ -35,14 +35,14 @@ from fairdm.autocomplete.throttling import (
     AutocompleteUserBurstThrottle,
     AutocompleteUserDailyThrottle,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,
     Person,
 )
-from fairdm.contrib.contributors.services.registries import RegistryUnavailable, Ror
+from fairdm.contributors.services.registries import RegistryUnavailable, Ror
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.managers import no_private_project, released_to_everyone
 from fairdm.core.measurement.models import Measurement

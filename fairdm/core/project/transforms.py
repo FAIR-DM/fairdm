@@ -5,7 +5,7 @@
 written by ``fairdm.contrib.formats.writers.jsonld``.
 """
 
-from fairdm.contrib.contributors.utils.transforms import BaseTransform
+from fairdm.contributors.utils.transforms import BaseTransform
 from fairdm.core.vocabularies import ABSTRACT, CREATOR, DOI, notation
 
 # Each type and role is written as its concept's notation, which for every project role is

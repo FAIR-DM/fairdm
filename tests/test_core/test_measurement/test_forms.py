@@ -15,7 +15,7 @@ from demo.factories import (
 )
 from demo.models import ExampleMeasurement, ICP_MS_Measurement, XRFMeasurement
 from fairdm.autocomplete.fields import DatasetChoiceField, SampleChoiceField
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.measurement.forms import MeasurementFormMixin
 from fairdm.factories import (
     ContributionFactory,

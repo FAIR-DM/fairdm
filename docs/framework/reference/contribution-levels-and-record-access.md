@@ -6,7 +6,7 @@ A level follows [a rule recorded as a design decision](../../adr/0025-a-level-on
 
 ## `ContributionLevel`
 
-{py:class}`~fairdm.contrib.contributors.choices.ContributionLevel` is an `IntegerChoices`. Each level includes the ones before it and the values are integers, so "at least this level" is a comparison. A level is stored in `Contribution.level`.
+{py:class}`~fairdm.contributors.choices.ContributionLevel` is an `IntegerChoices`. Each level includes the ones before it and the values are integers, so "at least this level" is a comparison. A level is stored in `Contribution.level`.
 
 | Name | Value | Label | Lets its holder |
 |---|---|---|---|
@@ -25,7 +25,7 @@ A level follows [a rule recorded as a design decision](../../adr/0025-a-level-on
 
 ## `REQUIRED_LEVEL`
 
-{py:data}`~fairdm.contrib.contributors.access.REQUIRED_LEVEL` maps each permission codename a core record type declares to the level that carries it. A codename not in the mapping is refused.
+{py:data}`~fairdm.contributors.access.REQUIRED_LEVEL` maps each permission codename a core record type declares to the level that carries it. A codename not in the mapping is refused.
 
 | Level | Codenames |
 |---|---|
@@ -44,7 +44,7 @@ A registered type's own default permissions, such as `view_sedimentsample` of th
 
 ## `RecordAccess`
 
-{py:class}`~fairdm.contrib.contributors.access.RecordAccess` `(record)` answers what people may do on one record from the levels on its contributions. `record` is a project, dataset, sample or measurement of any registered type.
+{py:class}`~fairdm.contributors.access.RecordAccess` `(record)` answers what people may do on one record from the levels on its contributions. `record` is a project, dataset, sample or measurement of any registered type.
 
 ### `RecordAccess.is_core_model`
 

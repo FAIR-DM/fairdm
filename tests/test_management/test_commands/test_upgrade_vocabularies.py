@@ -10,7 +10,7 @@ from django.db import connection
 from django.db.migrations.recorder import MigrationRecorder
 from django.db.models import CharField
 
-from fairdm.contrib.contributors.models import Contribution
+from fairdm.contributors.models import Contribution
 from fairdm.core.project.models import ProjectDescription
 from fairdm.core.vocabularies import (
     ABSTRACT,

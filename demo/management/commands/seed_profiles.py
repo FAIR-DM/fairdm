@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw
 
 from demo.seed.common import example_accounts, profile_accounts
 from demo.seed.projects import SHOWCASE
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     Contributor,
@@ -36,7 +36,7 @@ from fairdm.contrib.contributors.models import (
     Organization,
     Person,
 )
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project

@@ -18,7 +18,7 @@ from factory.declarations import SubFactory
 from factory.django import DjangoModelFactory
 from factory.faker import Faker
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     Contributor,

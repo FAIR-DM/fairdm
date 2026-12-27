@@ -1,6 +1,6 @@
 import csv
 
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.services.registries import (
     Orcid,
     RegistryUnavailable,
 )

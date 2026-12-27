@@ -18,8 +18,8 @@ from sediments.factories import SedimentSampleFactory
 from sediments.models import GrainSizeMeasurement, SedimentSample
 from sediments.tables import GrainSizeMeasurementTable
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.sample.config import BaseSampleConfiguration
 from fairdm.core.vocabularies import DESCRIPTION_TYPES
 from fairdm.factories import (

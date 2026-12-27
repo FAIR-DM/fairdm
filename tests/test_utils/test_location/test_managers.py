@@ -10,8 +10,8 @@ from django.contrib.gis.measure import D
 from django.db import connection
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Contributor, Organization
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Contributor, Organization
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (

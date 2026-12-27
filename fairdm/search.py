@@ -13,8 +13,8 @@ from literature.ui.filters import ItemFilterSet
 from mvp.search import Kind, Result, register
 from mvp.search.registry import default_registry
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.filters import OrganizationFilter, PersonFilter
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.filters import OrganizationFilter, PersonFilter
 from fairdm.core.dataset.filters import DatasetFilter
 from fairdm.core.measurement.filters import MeasurementFilter
 from fairdm.core.project.filters import ProjectFilter
@@ -243,7 +243,7 @@ class PeopleKind(RecordKind):
 
     def records(self, user):
         """Return every person except superusers and the anonymous user."""
-        from fairdm.contrib.contributors.models import Person
+        from fairdm.contributors.models import Person
 
         return Person.objects.real()
 
@@ -264,7 +264,7 @@ class OrganizationKind(RecordKind):
 
     def records(self, user):
         """Return every organization."""
-        from fairdm.contrib.contributors.models import Organization
+        from fairdm.contributors.models import Organization
 
         return Organization.objects.all()
 

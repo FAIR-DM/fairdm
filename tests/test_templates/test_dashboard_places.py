@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from django.urls import reverse
 from django.utils import timezone
 
-from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contributors.services.identifying import Identifying
 from fairdm.factories import OnboardingFactory, UserFactory
 from fairdm.views.generic import FairDMHomeView
 

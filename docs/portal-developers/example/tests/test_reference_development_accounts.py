@@ -15,7 +15,7 @@ from django.urls import reverse
 
 from fairdm.conf.checks import check_dev_accounts_absent
 from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 from fairdm.management.commands.create_dev_accounts import (
     DEV_ACCOUNT_EMAILS,
     DEV_ACCOUNT_PASSWORD,

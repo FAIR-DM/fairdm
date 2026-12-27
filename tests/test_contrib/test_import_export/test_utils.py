@@ -16,12 +16,12 @@ from licensing.models import License
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from demo.models import RockSample
-from fairdm.contrib.contributors.models import Contribution
 from fairdm.contrib.formats.registry import formats as metadata_formats
 from fairdm.contrib.import_export.utils import (
     build_export_for_datatype,
     build_metadata,
 )
+from fairdm.contributors.models import Contribution
 from fairdm.core.dataset.models import DatasetDate
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DATE_TYPES
 from fairdm.factories import DatasetFactory, OrganizationFactory, PersonFactory

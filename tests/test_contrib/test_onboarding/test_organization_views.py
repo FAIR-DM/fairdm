@@ -13,23 +13,23 @@ from django.test import RequestFactory
 from django.urls import resolve, reverse
 from django_cotton import render_component
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contrib.onboarding import organization_views
+from fairdm.contributors.models import (
     Affiliation,
     Organization,
     OrganizationRequest,
 )
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.managing import (
+from fairdm.contributors.services.affiliating import Affiliating
+from fairdm.contributors.services.managing import (
     Managing,
     ManagingRefused,
     Route,
 )
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
     SearchLimitReached,
 )
-from fairdm.contrib.onboarding import organization_views
 from fairdm.factories import (
     AffiliationFactory,
     OrganizationFactory,
@@ -393,7 +393,7 @@ class TestOverviewLink:
 
 GFZ = "04z8jg394"
 RECORDED_ROR = (
-    Path(__file__).parents[1] / "test_contributors" / "recorded" / "ror-record.json"
+    Path(__file__).parents[2] / "test_contributors" / "recorded" / "ror-record.json"
 )
 HTMX = {"HX-Request": "true"}
 MANAGE_URL = "onboarding:organization-manage"

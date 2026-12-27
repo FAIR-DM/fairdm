@@ -1,6 +1,6 @@
 from django import forms
 
-from fairdm.contrib.contributors.models import Organization
+from fairdm.contributors.models import Organization
 from fairdm.utils.location.forms import LocationField
 
 

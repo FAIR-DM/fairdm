@@ -11,15 +11,15 @@ from django.test import RequestFactory
 from django.urls import reverse
 from mvp.menus import AppMenu
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+from fairdm.contrib.onboarding.review_views import ReviewRequestsView
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     OrganizationRequest,
     Person,
     WithheldProfile,
 )
-from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
-from fairdm.contrib.onboarding.review_views import ReviewRequestsView
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,
