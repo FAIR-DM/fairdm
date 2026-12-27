@@ -188,12 +188,6 @@ The members read the person's `affiliations`, so a queryset that prefetches `aff
 - **What it does**: Writes the city and country of the primary organisation. It gives an empty string when the organisation has neither, and `None` when there is no primary affiliation.
 - **Returns**: A `str` or `None`.
 
-### `as_geojson()`
-
-- **Signature**: `as_geojson()`
-- **What it does**: Builds a GeoJSON feature at the primary organisation's location.
-- **Returns**: A `str`, or `None` when it has no location.
-
 ```{literalinclude} ../example/reference/person.py
 :language: python
 :caption: reference/person.py

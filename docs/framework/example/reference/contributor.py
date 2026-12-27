@@ -25,7 +25,6 @@ def class_attributes():
 
     return (
         Person.is_organization,  # False
-        Organization.DEFAULT_IDENTIFIER_ICON,  # "ROR"
     )
 
 

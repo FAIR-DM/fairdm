@@ -7,6 +7,7 @@ from import_export.instance_loaders import ModelInstanceLoader
 
 from fairdm.contributors.models import ContributorIdentifier, Person
 from fairdm.contributors.resources import PersonResource
+from fairdm.contributors.utils.transforms import ORCIDTransform
 from fairdm.core.vocabularies import IDENTIFIER_TYPES
 from fairdm.factories import PersonFactory
 
@@ -32,8 +33,9 @@ def stub_orcid_creation(monkeypatch):
         return person, True
 
     monkeypatch.setattr(
-        "fairdm.contributors.resources.update_or_create_from_orcid",
-        fake_update_or_create_from_orcid,
+        ORCIDTransform,
+        "update_or_create",
+        staticmethod(fake_update_or_create_from_orcid),
     )
     return fake_update_or_create_from_orcid
 
@@ -46,8 +48,9 @@ def stub_orcid_match(monkeypatch):
             return person, False
 
         monkeypatch.setattr(
-            "fairdm.contributors.resources.update_or_create_from_orcid",
-            fake_update_or_create_from_orcid,
+            ORCIDTransform,
+            "update_or_create",
+            staticmethod(fake_update_or_create_from_orcid),
         )
 
     return make

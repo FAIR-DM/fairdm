@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from import_export import fields, resources
 
 from .models import Affiliation, Organization, Person
-from .utils import update_or_create_from_orcid, update_or_create_from_ror
+from .utils.transforms import ORCIDTransform, RORTransform
 
 
 class PersonResource(resources.ModelResource):
@@ -48,7 +48,7 @@ class PersonResource(resources.ModelResource):
         """Link the person to their affiliation's organisation, creating it if needed."""
         org = None
         if ror_id := row.get("ror_id"):
-            org, _ = update_or_create_from_ror(ror_id, name=row.get("affiliation"))
+            org, _ = RORTransform.update_or_create(ror_id, name=row.get("affiliation"))
 
         elif row.get("affiliation") and not ror_id:
             org, _created = Organization.objects.get_or_create(name=row["affiliation"])
@@ -75,7 +75,7 @@ class PersonResource(resources.ModelResource):
             ValidationError: The row matches an already-claimed person, which an import must not overwrite.
         """
         if orcid := row.get("orcid"):
-            # The person is found by the iD alone, as update_or_create_from_orcid finds
+            # The person is found by the iD alone, as ORCIDTransform.update_or_create finds
             # them: a row's other columns never pick which person it overwrites.
             if Person.objects.filter(
                 identifiers__value=orcid, is_claimed=True
@@ -84,7 +84,7 @@ class PersonResource(resources.ModelResource):
                     f"Row {row.get('name')!r}: ORCID {orcid} belongs to an "
                     "already-claimed person and cannot be modified by import."
                 )
-            person, created = update_or_create_from_orcid(orcid)
+            person, created = ORCIDTransform.update_or_create(orcid)
             if created:
                 # Same result as `UserManager.create_unclaimed`: unclaimed but active, so an invitation can still reach them.
                 person.email = None

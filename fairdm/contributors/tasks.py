@@ -176,35 +176,3 @@ def refresh_all_contributors() -> int:
     logger.info(f"Queued {count} contributor syncs")
     return count
 
-
-@shared_task
-def detect_duplicate_contributors() -> dict:
-    """Group people who share a lowercased, trimmed name.
-
-    Profiles with their name withheld are left out, since they all share one name.
-
-    Returns:
-        A dict with ``groups_found`` and ``total_duplicates``.
-    """
-    from .models import Person
-
-    duplicates = {}
-    persons = Person.objects.filter(withheld__isnull=True).values("pk", "name", "email")
-
-    for person in persons:
-        normalized_name = person["name"].lower().strip()
-        if normalized_name not in duplicates:
-            duplicates[normalized_name] = []
-        duplicates[normalized_name].append(person["pk"])
-
-    duplicate_groups = {k: v for k, v in duplicates.items() if len(v) >= 2}
-
-    total_duplicates = sum(len(v) for v in duplicate_groups.values())
-    logger.info(
-        f"Found {len(duplicate_groups)} potential duplicate groups with {total_duplicates} total persons"
-    )
-
-    return {
-        "groups_found": len(duplicate_groups),
-        "total_duplicates": total_duplicates,
-    }

@@ -73,12 +73,6 @@ The members below read where an organisation is.
 - **What it does**: Joins the type label and the place with ` · `.
 - **Returns**: A `str`, empty when neither is known.
 
-### `as_geojson()`
-
-- **Signature**: `as_geojson()`
-- **What it does**: Builds a GeoJSON feature at `location` with `name`, `description`, `icon` and `url` as properties.
-- **Returns**: A `str`, or `None` without a location.
-
 ### `icon()`
 
 - **Signature**: `icon()`

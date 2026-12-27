@@ -6,7 +6,6 @@ import pytest
 
 from fairdm.contributors.choices import AccountState
 from fairdm.contributors.models import Affiliation, Contribution, Person
-from fairdm.contributors.tasks import detect_duplicate_contributors
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
 
 
@@ -142,39 +141,6 @@ class TestContributionForEntity:
 
         other_qs = Contribution.objects.for_entity(other_project)
         assert contribution not in other_qs
-
-
-class TestDuplicateDetection:
-    @pytest.mark.django_db
-    def test_detect_duplicate_contributors(self):
-        Person.objects.create_unclaimed(
-            first_name="John",
-            last_name="Smith",
-        )
-        Person.objects.create_unclaimed(
-            first_name="John",
-            last_name="Smith",
-        )
-
-        result = detect_duplicate_contributors()
-
-        assert result["groups_found"] > 0
-        assert result["total_duplicates"] >= 2
-
-    @pytest.mark.django_db
-    def test_no_duplicates_when_names_differ(self):
-        Person.objects.create_unclaimed(
-            first_name="Alice",
-            last_name="Johnson",
-        )
-        Person.objects.create_unclaimed(
-            first_name="Bob",
-            last_name="Williams",
-        )
-
-        result = detect_duplicate_contributors()
-
-        assert result["total_duplicates"] == 0
 
 
 class TestAffiliationQuerysetMethods:
