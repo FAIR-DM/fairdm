@@ -13,6 +13,7 @@ from fairdm.core.vocabularies import ABSTRACT
 
 from ..choices import ProjectStatus
 from ..formsets import date_ordering_formset
+from ..inlines import OneRowPerTypeInline
 from .models import Project, ProjectDate, ProjectDescription, ProjectIdentifier
 from .transforms import to_datacite
 
@@ -29,12 +30,10 @@ def status_action_description(status):
     return format_lazy(_("Mark selected projects as {status}"), status=status.label)
 
 
-class DescriptionInline(admin.StackedInline):
-    """Inline admin for project descriptions."""
+class DescriptionInline(OneRowPerTypeInline):
+    """Inline admin for project descriptions, limited to one row per description type."""
 
     model = ProjectDescription
-    extra = 0
-    max_num = 6
 
 
 DateInlineFormSet = date_ordering_formset(
@@ -44,21 +43,17 @@ DateInlineFormSet = date_ordering_formset(
 )
 
 
-class DateInline(admin.TabularInline):
-    """Inline admin for project dates."""
+class DateInline(OneRowPerTypeInline):
+    """Inline admin for project dates, limited to one row per date type."""
 
     model = ProjectDate
     formset = DateInlineFormSet
-    extra = 0
-    max_num = 10
 
 
-class IdentifierInline(admin.TabularInline):
-    """Inline admin for project identifiers."""
+class IdentifierInline(OneRowPerTypeInline):
+    """Inline admin for project identifiers, limited to one row per identifier type."""
 
     model = ProjectIdentifier
-    extra = 0
-    max_num = 5
 
 
 @admin.register(Project)

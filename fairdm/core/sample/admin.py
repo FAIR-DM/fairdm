@@ -1,15 +1,13 @@
 """Django admin configuration for samples."""
 
 from django.contrib import admin
-from django.contrib.contenttypes.admin import GenericTabularInline
 from polymorphic.admin import (
     PolymorphicChildModelAdmin,
     PolymorphicChildModelFilter,
     PolymorphicParentModelAdmin,
 )
 
-from fairdm.contrib.contributors.models import Contribution
-
+from ..inlines import ContributionInline, DatasetListFilter, OneRowPerTypeInline
 from .models import (
     Sample,
     SampleDate,
@@ -19,74 +17,22 @@ from .models import (
 )
 
 
-class SampleDatasetListFilter(admin.RelatedFieldListFilter):
-    """A ``dataset`` list filter offering every dataset, private ones included.
-
-    The stock filter reads through ``Dataset``'s privacy-first default manager, so for a portal
-    whose datasets are still private it would offer no choices and never render.
-    """
-
-    def field_choices(self, field, request, model_admin):
-        """List every dataset as a choice, using ``all_objects`` to include private ones."""
-        from fairdm.core.dataset.models import Dataset
-
-        # `order_by()` with no arguments clears the model's default ordering, so an empty
-        # `ordering` must be left unapplied.
-        ordering = self.field_admin_ordering(field, request, model_admin)
-        queryset = (
-            Dataset.all_objects.order_by(*ordering)
-            if ordering
-            else Dataset.all_objects.all()
-        )
-        return [(dataset.pk, str(dataset)) for dataset in queryset]
-
-
-class SampleDescriptionInline(admin.StackedInline):
+class SampleDescriptionInline(OneRowPerTypeInline):
     """Inline admin for sample descriptions, capped at one row per vocabulary type."""
 
     model = SampleDescription
-    extra = 0
-
-    def get_formset(self, request, obj=None, **kwargs):
-        """Cap the formset at the number of description types."""
-        formset = super().get_formset(request, obj, **kwargs)
-        formset.max_num = len(self.model.get_type_concepts())
-        return formset
 
 
-class SampleDateInline(admin.StackedInline):
+class SampleDateInline(OneRowPerTypeInline):
     """Inline admin for sample dates, capped at one row per vocabulary type."""
 
     model = SampleDate
-    extra = 0
-
-    def get_formset(self, request, obj=None, **kwargs):
-        """Cap the formset at the number of date types."""
-        formset = super().get_formset(request, obj, **kwargs)
-        formset.max_num = len(self.model.get_type_concepts())
-        return formset
 
 
-class SampleIdentifierInline(admin.StackedInline):
+class SampleIdentifierInline(OneRowPerTypeInline):
     """Inline admin for sample identifiers, capped at one row per vocabulary type."""
 
     model = SampleIdentifier
-    extra = 0
-
-    def get_formset(self, request, obj=None, **kwargs):
-        """Cap the formset at the number of identifier types."""
-        formset = super().get_formset(request, obj, **kwargs)
-        formset.max_num = len(self.model.get_type_concepts())
-        return formset
-
-
-class SampleContributionInline(GenericTabularInline):
-    """Inline admin for sample contributions."""
-
-    model = Contribution
-    extra = 0
-    ct_field = "content_type"
-    ct_fk_field = "object_id"
 
 
 class SampleRelationInline(admin.TabularInline):
@@ -114,7 +60,7 @@ class SampleChildAdmin(PolymorphicChildModelAdmin):
         "added",
         "modified",
     ]
-    list_filter = [("dataset", SampleDatasetListFilter), "status", "added"]
+    list_filter = [("dataset", DatasetListFilter), "status", "added"]
     search_fields = ["name", "local_id", "uuid"]
     readonly_fields = ["uuid", "added", "modified"]
     autocomplete_fields = ["dataset"]
@@ -123,7 +69,7 @@ class SampleChildAdmin(PolymorphicChildModelAdmin):
         SampleDescriptionInline,
         SampleDateInline,
         SampleIdentifierInline,
-        SampleContributionInline,
+        ContributionInline,
         SampleRelationInline,
     ]
 
@@ -192,7 +138,7 @@ class SampleParentAdmin(PolymorphicParentModelAdmin):
     ]
     list_filter = [
         PolymorphicChildModelFilter,
-        ("dataset", SampleDatasetListFilter),
+        ("dataset", DatasetListFilter),
         "status",
         "added",
     ]

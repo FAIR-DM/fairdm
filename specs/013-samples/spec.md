@@ -228,7 +228,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### Administration
 
-- `SampleParentAdmin` is registered for `Sample`: it lists every sample with its name, dataset, status, type, location, added and modified, filters by type, dataset (`SampleDatasetListFilter`, every dataset), status and date added, searches `name`, `local_id` and `uuid`, and asks which registered type to add. `SampleChildAdmin` is the base each type's administration page uses: the same list, `uuid`, `added` and `modified` read-only, every dataset offered, and editors on the sample's own page for its descriptions, dates and identifiers (each capped at its vocabulary's number of types), its credits and its links to other samples, as the source.
+- `SampleParentAdmin` is registered for `Sample`: it lists every sample with its name, dataset, status, type, location, added and modified, filters by type, dataset (`DatasetListFilter`, every dataset), status and date added, searches `name`, `local_id` and `uuid`, and asks which registered type to add. `SampleChildAdmin` is the base each type's administration page uses: the same list, `uuid`, `added` and `modified` read-only, every dataset offered, and editors on the sample's own page for its descriptions, dates and identifiers (each capped at its vocabulary's number of types), its credits and its links to other samples, as the source.
 
 ### The sample's page
 
@@ -285,7 +285,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 ## Code
 
 - `fairdm/core/sample/models.py` (`Sample`, `SampleRelation`, `block_base_sample_creation`), `fairdm/core/sample/managers.py` (`SampleQuerySet`), `fairdm/core/managers.py` (`RecordVisibilityMixin`), `fairdm/core/vocabularies.py` (`SAMPLE_STATUS`, `SAMPLE_STATUS_DESTROYED`, `SAMPLE_STATUS_UNKNOWN`)
-- `fairdm/core/sample/admin.py` (`SampleParentAdmin`, `SampleChildAdmin`, `SampleDatasetListFilter`, the inlines)
+- `fairdm/core/sample/admin.py` (`SampleParentAdmin`, `SampleChildAdmin`, `DatasetListFilter`, the inlines)
 - `fairdm/core/sample/plugins.py` (`Overview`, `OverviewRedirect`), `fairdm/core/sample/templates/sample/sample_overview.html`, `fairdm/core/sample/urls.py`, `fairdm/core/plugins.py` (`TypedOverviewPlugin`)
 - `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`)
 - `fairdm/core/editing.py` (`DeleteRecord`), `fairdm/core/measurement/models.py` (`Measurement.sample`)

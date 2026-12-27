@@ -38,7 +38,7 @@ from fairdm.utils.choices import Visibility
 @pytest.mark.django_db
 class TestSampleDatasetListFilterOrdering:
     def test_falls_back_to_the_datasets_own_default_ordering(self):
-        from fairdm.core.sample.admin import SampleDatasetListFilter
+        from fairdm.core.inlines import DatasetListFilter
 
         early = DatasetFactory()
         late = DatasetFactory()
@@ -54,7 +54,7 @@ class TestSampleDatasetListFilterOrdering:
         field = Sample._meta.get_field("dataset")
         request = RequestFactory().get("/")
         model_admin = admin.site._registry[Sample]
-        list_filter = SampleDatasetListFilter.__new__(SampleDatasetListFilter)
+        list_filter = DatasetListFilter.__new__(DatasetListFilter)
 
         choices = list_filter.field_choices(field, request, model_admin)
         pks_in_order = [pk for pk, _label in choices]

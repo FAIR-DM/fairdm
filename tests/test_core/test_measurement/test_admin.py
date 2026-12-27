@@ -159,7 +159,7 @@ class TestMeasurementContributionInlineRoleVocabulary:
         contribution_inline = next(
             inline
             for inline in model_admin.get_inline_instances(request, xrf)
-            if inline.__class__.__name__ == "MeasurementContributionInline"
+            if inline.__class__.__name__ == "ContributionInline"
         )
         formset_class = contribution_inline.get_formset(request, xrf)
 
@@ -171,7 +171,7 @@ class TestMeasurementContributionInlineRoleVocabulary:
 @pytest.mark.django_db
 class TestMeasurementAdminInlineRowCaps:
     def test_a_typed_inline_allows_one_row_for_each_type_the_collection_offers(self):
-        from fairdm.core.measurement.admin import OneRowPerTypeInline
+        from fairdm.core.inlines import OneRowPerTypeInline
 
         class DateInline(OneRowPerTypeInline):
             model = MeasurementDate
@@ -181,9 +181,9 @@ class TestMeasurementAdminInlineRowCaps:
         )
 
     def test_contribution_inline_is_not_row_capped(self):
-        from fairdm.core.measurement.admin import MeasurementContributionInline
+        from fairdm.core.inlines import ContributionInline
 
-        assert MeasurementContributionInline.max_num is None
+        assert ContributionInline.max_num is None
 
 
 @pytest.mark.django_db

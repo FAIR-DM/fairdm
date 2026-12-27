@@ -13,6 +13,7 @@ from literature.models import Item
 from fairdm.core.vocabularies import ABSTRACT, DOI
 
 from ..formsets import date_ordering_formset
+from ..inlines import OneRowPerTypeInline
 from .models import Dataset, DatasetDate, DatasetDescription, DatasetIdentifier
 
 
@@ -24,19 +25,10 @@ class ItemAdmin(admin.ModelAdmin):
     list_display = ("title",)
 
 
-class DescriptionInline(admin.StackedInline):
+class DescriptionInline(OneRowPerTypeInline):
     """Inline admin for dataset descriptions, limited to one row per description type."""
 
     model = DatasetDescription
-    fk_name = "related"
-    extra = 0
-
-    def get_formset(self, request, obj=None, **kwargs):
-        """Cap the formset at the number of description types."""
-        formset = super().get_formset(request, obj, **kwargs)
-        vocabulary_size = len(self.model.get_type_concepts())
-        formset.max_num = vocabulary_size
-        return formset
 
 
 DateInlineFormSet = date_ordering_formset(
@@ -46,37 +38,20 @@ DateInlineFormSet = date_ordering_formset(
 )
 
 
-class DateInline(admin.StackedInline):
+class DateInline(OneRowPerTypeInline):
     """Inline admin for dataset dates, limited to one row per date type.
 
     ``DateInlineFormSet`` also refuses a collection end date before the collection start date.
     """
 
     model = DatasetDate
-    fk_name = "related"
     formset = DateInlineFormSet
-    extra = 0
-
-    def get_formset(self, request, obj=None, **kwargs):
-        """Cap the formset at the number of date types."""
-        formset = super().get_formset(request, obj, **kwargs)
-        vocabulary_size = len(self.model.get_type_concepts())
-        formset.max_num = vocabulary_size
-        return formset
 
 
-class IdentifierInline(admin.TabularInline):
+class IdentifierInline(OneRowPerTypeInline):
     """Inline admin for dataset identifiers, limited to one row per identifier type."""
 
     model = DatasetIdentifier
-    fk_name = "related"
-    extra = 0
-
-    def get_formset(self, request, obj=None, **kwargs):
-        """Cap the formset at the number of identifier types."""
-        formset = super().get_formset(request, obj, **kwargs)
-        formset.max_num = len(self.model.get_type_concepts())
-        return formset
 
 
 @admin.register(Dataset)
