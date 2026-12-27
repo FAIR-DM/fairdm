@@ -38,7 +38,7 @@ If you change the **License** of a dataset that carries a DOI, you see a warning
 
 ## Moving projects on together
 
-A project has one of five statuses: **Concept**, **Planning**, **In progress**, **Complete** and **Searching for collaborators**. A new project starts at **Concept**, and you change one project's status on its form, under the first section.
+A project has one of four statuses: **Concept**, **Planning**, **In progress** and **Complete**. A new project starts at **Concept**, and you change one project's status on its form, under the first section.
 
 When a group of projects moves on together, such as when a funding round ends, you change them in one go:
 
@@ -46,7 +46,7 @@ When a group of projects moves on together, such as when a funding round ends, y
 2. In the **Action** menu, choose **Mark selected projects as Concept**, **Mark selected projects as In progress** or **Mark selected projects as Complete**.
 3. Choose **Go**.
 
-The action runs at once and you see, for example, "3 project(s) marked as In progress." It changes the status and nothing else, not even the project's last-changed date, and keeps no record of the statuses it replaced. No action sets **Planning** or **Searching for collaborators**, so note which projects hold them before you run it.
+The action runs at once and you see, for example, "3 project(s) marked as In progress." It changes the status and nothing else, not even the project's last-changed date, and keeps no record of the statuses it replaced. No action sets **Planning**, so note which projects hold it before you run it.
 
 ## Recording funders
 

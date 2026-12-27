@@ -271,7 +271,7 @@ The project overview adds these entries to the shared ones.
 ### `get_team`
 
 - **Signature**: `get_team()`
-- **Returns**: `leads`, `contact`, `contact_is_lead`, `others`, `total`, `people`, `organizations`, `has_contact` and `reach`
+- **Returns**: `leads`, `contact`, `contact_is_lead`, `others`, `total`, `people`, `organizations` and `has_contact`
 
 ### `get_counts`
 

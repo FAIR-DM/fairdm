@@ -100,7 +100,6 @@ Each attribute names the vocabulary collection or the choices the project's rows
 | `PLANNING` | 1 | `info` |
 | `IN_PROGRESS` | 2 | `success` |
 | `COMPLETE` | 3 | `neutral` |
-| `SEARCHING_FOR_COLLABORATORS` | 4 | `accent` |
 
 ## Properties and methods
 

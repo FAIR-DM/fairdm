@@ -17,9 +17,8 @@ erDiagram
 
 A **project** is the research effort itself: a grant, a collaboration or a programme. It carries
 what is true of the whole effort, such as its descriptions, its funding, the organisation that owns it
-and a status that runs from concept and planning through to complete, with a further status for
-projects looking for collaborators. A project groups datasets, although a dataset doesn't have
-to belong to one.
+and a status that runs from concept and planning through to complete. A project groups
+datasets, although a dataset doesn't have to belong to one.
 
 A **dataset** is a coherent collection of results, and it is the unit that is cited, made public
 and, later, formally published. It carries what a data publisher needs to describe it, in the

@@ -77,14 +77,4 @@ Bases: {py:obj}`django.db.models.IntegerChoices`
 
 ````
 
-````{py:attribute} SEARCHING_FOR_COLLABORATORS
-:canonical: fairdm.core.choices.ProjectStatus.SEARCHING_FOR_COLLABORATORS
-:value: >
-   (4,)
-
-```{autodoc2-docstring} fairdm.core.choices.ProjectStatus.SEARCHING_FOR_COLLABORATORS
-```
-
-````
-
 `````
