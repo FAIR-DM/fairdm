@@ -5,7 +5,7 @@ from django.http import Http404
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
-from fairdm.contrib.plugins import Plugin, is_instance_of
+from fairdm.plugins import Plugin, is_instance_of
 
 from ..models import Affiliation, Contributor, Organization, Person
 from ..views.person import PersonListView

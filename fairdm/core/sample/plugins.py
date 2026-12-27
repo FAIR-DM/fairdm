@@ -10,8 +10,6 @@ from django.views.generic import RedirectView
 
 from fairdm import plugins
 from fairdm.contrib.formats.writers import jsonld
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins.access import has_perm
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import json_ld, safe_reverse, sentence_case
 from fairdm.core.plugins import CitationFile, TypedOverviewPlugin
@@ -24,6 +22,8 @@ from fairdm.core.vocabularies import (
     SAMPLE_STATUS_DESTROYED,
     SAMPLE_STATUS_UNKNOWN,
 )
+from fairdm.plugins import Plugin
+from fairdm.plugins.access import has_perm
 from fairdm.views.permalink import get_permalink
 
 from .models import Sample, SampleRelation

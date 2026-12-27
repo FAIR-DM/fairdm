@@ -2,8 +2,8 @@
 
 from django import template
 
-from fairdm.contrib.plugins import access
-from fairdm.contrib.plugins.utils import reverse
+from fairdm.plugins import access
+from fairdm.plugins.utils import reverse
 
 register = template.Library()
 
@@ -39,7 +39,7 @@ def plugin_url(context, view_name, *args, **kwargs):
 def holds_level(context, level, record):
     """Say whether the viewer holds a level on a project, dataset, sample or measurement.
 
-    Decided by :func:`~fairdm.contrib.plugins.access.holds_level`, the decision the record's
+    Decided by :func:`~fairdm.plugins.access.holds_level`, the decision the record's
     own pages are opened with.
 
     Args:

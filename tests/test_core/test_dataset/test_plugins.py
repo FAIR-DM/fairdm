@@ -25,8 +25,8 @@ from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.contrib.plugins.access import can_open
-from fairdm.contrib.plugins.base import Plugin
+from fairdm.plugins.access import can_open
+from fairdm.plugins.base import Plugin
 from fairdm.core.dataset.models import (
     Dataset,
     DatasetDescription,

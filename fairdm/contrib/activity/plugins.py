@@ -6,12 +6,12 @@ from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
 from fairdm.contrib.activity.lines import ActivityLines, group_days
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.dataset.plugins import dataset_is_visible
 from fairdm.core.project.models import Project
 from fairdm.core.project.plugins import project_is_visible
+from fairdm.plugins import Plugin
+from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.views import FairDMTemplateView
 
 

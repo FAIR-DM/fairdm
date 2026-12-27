@@ -20,10 +20,6 @@ from meta.views import MetadataMixin
 from mvp.views import MVPFormView
 
 from fairdm.contrib.contributors.access import RecordAccess
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins import registry as plugin_registry
-from fairdm.contrib.plugins import reverse as plugin_reverse
-from fairdm.contrib.plugins.access import can_open, has_perm
 from fairdm.core.dataset.forms import DatasetForm
 from fairdm.core.dataset.models import (
     Dataset,
@@ -51,6 +47,10 @@ from fairdm.core.related_records import (
     SampleIdentifierInline,
 )
 from fairdm.core.sample.models import Sample, SampleDescription, SampleRelation
+from fairdm.plugins import Plugin
+from fairdm.plugins import registry as plugin_registry
+from fairdm.plugins import reverse as plugin_reverse
+from fairdm.plugins.access import can_open, has_perm
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 from fairdm.views import FairDMDeleteView, FairDMUpdateView

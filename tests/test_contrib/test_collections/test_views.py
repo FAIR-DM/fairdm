@@ -32,7 +32,7 @@ from demo.models import (
 from fairdm.contrib.collections.views import DataTableView
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.import_export.mixins import RecordExportMixin
-from fairdm.contrib.plugins import reverse as record_reverse
+from fairdm.plugins import reverse as record_reverse
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,

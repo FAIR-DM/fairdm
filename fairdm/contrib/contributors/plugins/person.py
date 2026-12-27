@@ -4,9 +4,9 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
-from fairdm.contrib.plugins import Plugin
 from fairdm.core.dataset.views import DatasetListView
 from fairdm.core.project.views import ProjectListView
+from fairdm.plugins import Plugin
 
 from ..models import Contributor, Organization
 

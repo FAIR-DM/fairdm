@@ -21,7 +21,7 @@ The demo app showcases the FairDM plugin system with working examples. See [`dem
 
 ```python
 from fairdm import plugins
-from fairdm.contrib.plugins import Plugin
+from fairdm.plugins import Plugin
 from fairdm.core.plugins import BaseOverviewPlugin, BaseEditPlugin
 
 

@@ -397,7 +397,7 @@ def test_the_contributors_tab(sample):
         "undo": ("undo", True),
         "reorder": ("reorder", True),
     }
-    from fairdm.contrib.plugins import reverse as plugin_reverse
+    from fairdm.plugins import reverse as plugin_reverse
 
     assert plugin_reverse(sample, "contribution-list").endswith("/contributors/")
     assert plugin_reverse(sample, "contribution-list-add-person").endswith(

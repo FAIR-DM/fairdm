@@ -8,8 +8,6 @@ from demo.factories import RockSampleFactory
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Contributor
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
@@ -20,6 +18,8 @@ from fairdm.factories import (
     ProjectFactory,
     UserFactory,
 )
+from fairdm.plugins import Plugin
+from fairdm.plugins import reverse as plugin_reverse
 from fairdm.utils.choices import Visibility
 from tests.registry_models.models import Station
 

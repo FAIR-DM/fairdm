@@ -225,7 +225,7 @@ class ImportJob(models.Model):
         Returns:
             The address.
         """
-        from fairdm.contrib.plugins import reverse
+        from fairdm.plugins import reverse
 
         return reverse(self.dataset, "imports-job", job=self.pk)
 

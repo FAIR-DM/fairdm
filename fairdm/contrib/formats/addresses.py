@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from django.urls import NoReverseMatch
 
 from fairdm.contrib.formats.registry import MetadataFormat
-from fairdm.contrib.plugins import reverse as plugin_reverse
+from fairdm.plugins import reverse as plugin_reverse
 
 
 def format_address(record, metadata_format: MetadataFormat, download=False):

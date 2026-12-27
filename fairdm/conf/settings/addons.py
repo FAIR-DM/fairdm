@@ -34,7 +34,7 @@ WAFFLE_CREATE_MISSING_SAMPLES = True
 FLEX_MENUS = {
     "renderers": {
         "sidebar": "mvp.renderers.SidebarRenderer",
-        "plugin-menu-renderer": "fairdm.contrib.plugins.menus.PluginMenuRenderer",
+        "plugin-menu-renderer": "fairdm.plugins.menus.PluginMenuRenderer",
     }
 }
 

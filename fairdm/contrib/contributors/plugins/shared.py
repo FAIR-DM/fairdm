@@ -12,12 +12,12 @@ from django.shortcuts import get_object_or_404
 from django.utils.functional import cached_property
 from django.utils.translation import gettext as _
 
-from fairdm.contrib.plugins import Plugin, reverse
-from fairdm.contrib.plugins.access import can_open
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
+from fairdm.plugins import Plugin, reverse
+from fairdm.plugins.access import can_open
 from fairdm.views import FairDMTemplateView
 
 from ..access import RecordAccess

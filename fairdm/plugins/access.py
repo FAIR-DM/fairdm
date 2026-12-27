@@ -43,11 +43,11 @@ def record_is_visible(request: HttpRequest, obj: Model | None) -> bool:
 
     if obj is None or not isinstance(obj, (Project, Dataset, Sample, Measurement)):
         return True
-    memo = getattr(request, VISIBLE_MEMO_ATTR, None)
+    memo: dict[tuple[str, Any], bool] | None = getattr(request, VISIBLE_MEMO_ATTR, None)
     if memo is None:
         memo = {}
         setattr(request, VISIBLE_MEMO_ATTR, memo)
-    key = (obj._meta.concrete_model._meta.label, obj.pk)
+    key = (obj._meta.concrete_model._meta.label, obj.pk)  # type: ignore[union-attr]
     if key not in memo:
         if isinstance(obj, Project):
             memo[key] = project_is_visible(request, obj)
@@ -100,7 +100,7 @@ def has_perm(request: HttpRequest, permission: str, obj: Model | None = None) ->
         whole model. On a record, a model-wide grant counts only when it is held through a
         shipped portal role (:mod:`fairdm.backends`).
     """
-    cache: dict[tuple[Any, ...], bool] = getattr(request, _MEMO_ATTR, None)
+    cache: dict[tuple[Any, ...], bool] | None = getattr(request, _MEMO_ATTR, None)
     if cache is None:
         cache = {}
         setattr(request, _MEMO_ATTR, cache)
@@ -162,7 +162,10 @@ def resolve_check(view_class: type) -> Callable[..., bool] | bool:
     Returns:
         The ``check`` attribute, or True when the view declares none.
     """
-    return inspect.getattr_static(view_class, "check", True)
+    check: Callable[..., bool] | bool = inspect.getattr_static(
+        view_class, "check", True
+    )
+    return check
 
 
 def check_is_valid(check: Any) -> bool:

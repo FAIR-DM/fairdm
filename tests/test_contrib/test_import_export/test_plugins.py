@@ -24,7 +24,7 @@ from fairdm.contrib.import_export.models import ImportJob, ImportRow
 from fairdm.contrib.import_export.plugins import JobDetail, import_chooser
 from fairdm.contrib.import_export.runner import ImportRun
 from fairdm.contrib.import_export.undo import ImportUndo
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from fairdm.factories import ContributionFactory, DatasetFactory, PersonFactory
 from fairdm.registry import registry
 from tests.factories import ImportJobFactory, ImportRowFactory

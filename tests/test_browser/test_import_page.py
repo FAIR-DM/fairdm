@@ -8,7 +8,7 @@ import pytest
 from playwright.sync_api import expect
 
 from demo.models import RockSample  # noqa: F401
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from tests.conftest import requires_browser, wait_until_still
 
 pytestmark = requires_browser

@@ -10,7 +10,7 @@ from sediments.models import SedimentSample
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.plugins.checks import PluginRegistrationError
+from fairdm.plugins.checks import PluginRegistrationError
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.plugins import Plugin, reverse
@@ -220,7 +220,7 @@ def test_a_second_plugin_with_a_taken_name_is_refused_when_its_module_is_importe
 
     error = type(refused.value)
     assert f"{error.__module__}.{error.__name__}" == (
-        "fairdm.contrib.plugins.checks.PluginRegistrationError"
+        "fairdm.plugins.checks.PluginRegistrationError"
     )
     assert str(refused.value) == (
         "Measurements registered against Sample: "

@@ -16,14 +16,14 @@ FairDM serves the plugins of every model they are registered against, beneath th
 | `Measurement` | `/measurements/<uuid>/` | `measurement` |
 | `Contributor` | `/contributor/<uuid>/` | `contributor` |
 
-A sample or measurement type of a portal shares the namespace of its base type, so `SedimentSample` is served under `sample`. Register a plugin against `Sample` and narrow it to one type with {py:func}`~fairdm.contrib.plugins.access.is_instance_of`.
+A sample or measurement type of a portal shares the namespace of its base type, so `SedimentSample` is served under `sample`. Register a plugin against `Sample` and narrow it to one type with {py:func}`~fairdm.plugins.access.is_instance_of`.
 
 {py:class}`~fairdm.core.measurement.views.FormerAddressRedirect` answers the addresses a measurement's pages had under `/measurement/<uuid>/` with a permanent redirect to the same page under `/measurements/<uuid>/`, keeping the query string.
 
 ## `register`
 
 - **Signature**: `register(*models, label=None, icon="circle", order=0, menu=True)`
-- **What it does**: A decorator factory, `registry.register` under another name. It registers the decorated class against each model given and returns the class unchanged. FairDM imports the `plugins` module of every installed app at start-up, so a registration in `plugins.py` needs no other step. {py:meth}`~fairdm.contrib.plugins.registration.PluginRegistry.register` is the generated entry.
+- **What it does**: A decorator factory, `registry.register` under another name. It registers the decorated class against each model given and returns the class unchanged. FairDM imports the `plugins` module of every installed app at start-up, so a registration in `plugins.py` needs no other step. {py:meth}`~fairdm.plugins.registration.PluginRegistry.register` is the generated entry.
 
 ### `label`
 
@@ -62,7 +62,7 @@ Any other keyword is kept with the registration and has no effect.
 
 ## `Plugin`
 
-{py:class}`~fairdm.contrib.plugins.base.Plugin` extends Django's `PermissionRequiredMixin` and `View`. List it before the view class it is combined with, as `Loans(Plugin, FairDMListView)` does. A plugin's access follows the rules in [Who may open it](../guides/plugins.md#who-may-open-it).
+{py:class}`~fairdm.plugins.base.Plugin` extends Django's `PermissionRequiredMixin` and `View`. List it before the view class it is combined with, as `Loans(Plugin, FairDMListView)` does. A plugin's access follows the rules in [Who may open it](../guides/plugins.md#who-may-open-it).
 
 ### Attributes to set
 
@@ -145,57 +145,57 @@ An inner `Media` class, written as on a Django form, adds stylesheets and script
 
 The base class gives every plugin these.
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_name`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_name`
 
 - **Signature**: `get_name()` (class method)
 - **Returns**: `name`, or the slugified class name
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_url_path`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_url_path`
 
 - **Signature**: `get_url_path()` (class method)
 - **Returns**: The segment, or `None` when `url_path` is `None`
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_extra_views`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_extra_views`
 
 - **Signature**: `get_extra_views()` (class method)
 - **Returns**: A new list copied from `extra_views`
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_urls`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_urls`
 
 - **Signature**: `get_urls(menu_class=None, model=None)` (class method)
 - **Returns**: The URL patterns of the plugin and each page in `extra_views`
 
-#### {py:attr}`~fairdm.contrib.plugins.base.Plugin.base_object`
+#### {py:attr}`~fairdm.plugins.base.Plugin.base_object`
 
 - **Signature**: Cached property
 - **Returns**: The record, or `None` on a page mounted on no model. A missing record answers 404, and any other error in the lookup propagates
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_base_object`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_base_object`
 
 - **Signature**: `get_base_object()`
 - **Returns**: The record the address names, found through the model's `all_objects` manager when it has one. Raises `ValueError` when the mount has no model or the address has none of the model's lookup keywords
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_queryset`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_queryset`
 
 - **Signature**: `get_queryset()`
 - **Returns**: The view's own resolution when it sets `queryset` or names a `model` other than the one it is mounted on. Otherwise the served model's `all_objects`, so a plugin reads through the model it is registered against
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.has_permission`
+#### {py:meth}`~fairdm.plugins.base.Plugin.has_permission`
 
 - **Signature**: `has_permission()`
-- **Returns**: The answer of {py:func}`~fairdm.contrib.plugins.access.can_open` for the class, the request and the record. A mount whose record is not found answers 404
+- **Returns**: The answer of {py:func}`~fairdm.plugins.access.can_open` for the class, the request and the record. A mount whose record is not found answers 404
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.handle_no_permission`
+#### {py:meth}`~fairdm.plugins.base.Plugin.handle_no_permission`
 
 - **Signature**: `handle_no_permission()`
 - **Returns**: Raises 404 when the reader may not see the record, otherwise refuses as Django does: sign in for a visitor, 403 for a signed-in person
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_breadcrumbs`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_breadcrumbs`
 
 - **Signature**: `get_breadcrumbs()`
 - **Returns**: The trail: the plural name of the record's own type linked to its list, the record linked to its page, then `page_title`. A type with no list page falls back to the served model's list, and has no first step when neither exists
 
-#### {py:meth}`~fairdm.contrib.plugins.base.Plugin.get_finished_breadcrumbs`
+#### {py:meth}`~fairdm.plugins.base.Plugin.get_finished_breadcrumbs`
 
 - **Signature**: `get_finished_breadcrumbs()`
 - **Returns**: `get_breadcrumbs()` passed through `finish_trail`, the trail the page header and the `breadcrumbs` context key draw
@@ -207,11 +207,11 @@ The base class gives every plugin these.
 :caption: reference/plugins.py
 ```
 
-`base_object` is separate from `self.object`, which stays whatever the view class makes it. `finish_trail(trail, kind)` and `record_kind(model)` are in `fairdm.contrib.plugins.base`. `finish_trail` returns a copy of the trail with the record type's icon on the first step and no link on the last. `record_kind` returns `"project"`, `"dataset"`, `"sample"` or `"measurement"` for a model of that type and `""` for any other.
+`base_object` is separate from `self.object`, which stays whatever the view class makes it. `finish_trail(trail, kind)` and `record_kind(model)` are in `fairdm.plugins.base`. `finish_trail` returns a copy of the trail with the record type's icon on the first step and no link on the last. `record_kind` returns `"project"`, `"dataset"`, `"sample"` or `"measurement"` for a model of that type and `""` for any other.
 
 ### Context
 
-{py:meth}`~fairdm.contrib.plugins.base.Plugin.get_context_data` adds to the context of the view it is combined with:
+{py:meth}`~fairdm.plugins.base.Plugin.get_context_data` adds to the context of the view it is combined with:
 
 | Key | What it holds |
 |---|---|
@@ -250,11 +250,11 @@ A model with no attachment point is not served: an abstract model, a model with 
 
 ### The start-up report
 
-`manage.py check`, and so `runserver`, prints two information messages. `fairdm.I400` lists each model a plugin is registered against, the address it is served beneath and the plugins attached to it. `fairdm.I401` names each registration that attached nowhere, with the reason, and is absent when every registration attached. Both come from {py:func}`~fairdm.contrib.plugins.report.report_messages`, which the system check {py:func}`~fairdm.contrib.plugins.report.check_plugin_report` runs under the tag `plugin_report`.
+`manage.py check`, and so `runserver`, prints two information messages. `fairdm.I400` lists each model a plugin is registered against, the address it is served beneath and the plugins attached to it. `fairdm.I401` names each registration that attached nowhere, with the reason, and is absent when every registration attached. Both come from {py:func}`~fairdm.plugins.report.report_messages`, which the system check {py:func}`~fairdm.plugins.report.check_plugin_report` runs under the tag `plugin_report`.
 
 ## `registry`
 
-`registry` is the one {py:class}`~fairdm.contrib.plugins.registration.PluginRegistry` of the process. Import it with `from fairdm.plugins import registry`.
+`registry` is the one {py:class}`~fairdm.plugins.registration.PluginRegistry` of the process. Import it with `from fairdm.plugins import registry`.
 
 ### `register`
 
@@ -337,37 +337,37 @@ The default addressing is the route `<str:uuid>` with the lookup `{"uuid": "uuid
 
 A plugin's access checks and addresses are built from these functions.
 
-### {py:func}`~fairdm.contrib.plugins.access.is_instance_of`
+### {py:func}`~fairdm.plugins.access.is_instance_of`
 
 - **Signature**: `is_instance_of(*model_classes)`
 - **Returns**: A `check(request, obj)` that passes when `obj` is an instance of one of the classes, and when `obj` is `None`
 
-### {py:func}`~fairdm.contrib.plugins.access.has_perm`
+### {py:func}`~fairdm.plugins.access.has_perm`
 
 - **Signature**: `has_perm(request, permission, obj=None)`
 - **Returns**: Whether the user holds `permission` on `obj`, or on the whole model when `obj` is `None`. On a record a model-wide grant counts only through one of FairDM's portal roles. The answer is kept for the rest of the request
 
-### {py:func}`~fairdm.contrib.plugins.access.holds_level`
+### {py:func}`~fairdm.plugins.access.holds_level`
 
 - **Signature**: `holds_level(request, level, obj)`
 - **Returns**: Whether the viewer holds `"view"`, `"edit"` or `"manage"` on a project, dataset, sample or measurement, as the `view_`, `change_` and `delete_` permission of its model. `False` for a visitor and for any other record. Raises `ValueError` for any other level
 
-### {py:func}`~fairdm.contrib.plugins.access.record_is_visible`
+### {py:func}`~fairdm.plugins.access.record_is_visible`
 
 - **Signature**: `record_is_visible(request, obj)`
 - **Returns**: Whether the user may see the record by its own page's rule. Every other record, and `None`, passes. Kept on the request
 
-### {py:func}`~fairdm.contrib.plugins.access.can_open`
+### {py:func}`~fairdm.plugins.access.can_open`
 
 - **Signature**: `can_open(view_class, request, obj=None)`
 - **Returns**: Whether the record is visible, the class's `check` passes and every `permission` is held. It reads only the class it is given, so a page in `extra_views` takes nothing from its plugin
 
-### {py:func}`~fairdm.contrib.plugins.utils.reverse`
+### {py:func}`~fairdm.plugins.utils.reverse`
 
 - **Signature**: `reverse(instance, view_name, *args, **kwargs)`
 - **Returns**: The URL of a plugin for a record, in the record's `type_of` namespace when it has one, with the record's addressing keywords filled in
 
-### {py:func}`~fairdm.contrib.plugins.utils.slugify`
+### {py:func}`~fairdm.plugins.utils.slugify`
 
 - **Signature**: `slugify(text)`
 - **Returns**: The slug a class name becomes: `URLTestPlugin` becomes `url-test-plugin`
@@ -381,7 +381,7 @@ A plugin's access checks and addresses are built from these functions.
 
 ## Mixins
 
-`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin` answers a refused request for a non-public record with a 404, so the address does not confirm the record exists. A refusal on a public record is the usual one. It reads `open_to_everyone` from the record, so it suits projects and datasets. List it before `Plugin`:
+`fairdm.plugins.mixins.PrivateRecordNotFoundMixin` answers a refused request for a non-public record with a 404, so the address does not confirm the record exists. A refusal on a public record is the usual one. It reads `open_to_everyone` from the record, so it suits projects and datasets. List it before `Plugin`:
 
 ```{literalinclude} ../example/reference/plugins.py
 :language: python
@@ -392,7 +392,7 @@ A plugin's access checks and addresses are built from these functions.
 
 ## `PluginRegistrationError`
 
-{py:class}`~fairdm.contrib.plugins.checks.PluginRegistrationError` subclasses Django's `ImproperlyConfigured` and is raised when the module registering the plugin is imported. Its message reads `<plugin> registered against <model>: <problem>`. The guide shows [what the portal does then](../guides/plugins.md#mistakes-stop-the-portal).
+{py:class}`~fairdm.plugins.checks.PluginRegistrationError` subclasses Django's `ImproperlyConfigured` and is raised when the module registering the plugin is imported. Its message reads `<plugin> registered against <model>: <problem>`. The guide shows [what the portal does then](../guides/plugins.md#mistakes-stop-the-portal).
 
 | Refused | Problem in the message |
 |---|---|

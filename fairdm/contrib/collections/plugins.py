@@ -32,8 +32,6 @@ from fairdm.contrib.collections.views import (
 from fairdm.contrib.contributors.models import Contributor
 from fairdm.contrib.import_export.definitions import get_definition
 from fairdm.contrib.import_export.plugins import can_import, import_chooser
-from fairdm.contrib.plugins import Plugin, reverse
-from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.dataset.plugins import dataset_records_visible
 from fairdm.core.measurement.filters import MeasurementFilter
@@ -43,6 +41,8 @@ from fairdm.core.project.plugins import project_is_visible
 from fairdm.core.sample.filters import SampleFilter
 from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview as SampleOverview
+from fairdm.plugins import Plugin, reverse
+from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.registry import registry
 from fairdm.registry.config import ModelConfiguration
 from fairdm.registry.factories import PublishedChoicesMixin

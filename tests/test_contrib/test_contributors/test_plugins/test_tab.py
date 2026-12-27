@@ -12,7 +12,7 @@ from django.test import Client
 from django.test.utils import CaptureQueriesContext
 
 from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from fairdm.factories import ContributionFactory, OrganizationFactory, PersonFactory
 
 

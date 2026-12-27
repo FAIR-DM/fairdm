@@ -3,7 +3,7 @@
 from django.core import checks
 
 from fairdm import plugins
-from fairdm.contrib.plugins.report import PLUGIN_REPORT_TAG, report_messages
+from fairdm.plugins.report import PLUGIN_REPORT_TAG, report_messages
 from tests.registry_models.models import ConcreteSample, Station
 
 registry = plugins.registry

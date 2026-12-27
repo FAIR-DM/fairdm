@@ -36,7 +36,7 @@ INSTALLED_APPS = [
     # Ahead of FairDM's own apps so a portal's template or static file at the same path wins.
     *globals().get("FAIRDM_APPS", []),
     "fairdm",
-    "fairdm.contrib.plugins",
+    "fairdm.plugins",
     "fairdm.core.project",
     "fairdm.core.dataset",
     "fairdm.core.sample",

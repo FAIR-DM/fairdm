@@ -15,12 +15,12 @@ def overview_of(record, request):
         The record's overview plugin.
     """
     from fairdm.contrib.formats.registry import kind_of
-    from fairdm.contrib.plugins import registry
     from fairdm.core.dataset.models import Dataset
     from fairdm.core.measurement.models import Measurement
     from fairdm.core.plugins import RecordOverviewPlugin
     from fairdm.core.project.models import Project
     from fairdm.core.sample.models import Sample
+    from fairdm.plugins import registry
 
     model = {
         "project": Project,

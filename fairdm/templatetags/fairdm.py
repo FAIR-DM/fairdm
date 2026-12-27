@@ -270,8 +270,8 @@ def thumbnail_url(source, alias):
 def plugin_url(context, view_name, *args, **kwargs):
     """Return the URL of a plugin view for the current object.
 
-    Deprecated: use ``{% plugin_url %}`` from ``fairdm.contrib.plugins.templatetags.plugin_tags``,
-    which replaces this tag.
+    Deprecated: use ``{% plugin_url %}`` from
+    ``fairdm.plugins.templatetags.plugin_tags``, which replaces this tag.
 
     Args:
         context: The template context, which supplies the object.
@@ -282,7 +282,7 @@ def plugin_url(context, view_name, *args, **kwargs):
     Returns:
         The URL, or an empty string when the context holds no object.
     """
-    from fairdm.contrib.plugins.utils import reverse
+    from fairdm.plugins.utils import reverse
 
     obj = context.get("non_polymorphic_object")
     if not obj:

@@ -22,9 +22,9 @@ from fairdm.contrib.activity.plugins import ActivityList
 from fairdm.contrib.collections.plugins import Measurements, SampleMeasurements, Samples
 from fairdm.contrib.contributors.models import Contributor
 from fairdm.contrib.contributors.plugins.organisation import OrganizationMembers
-from fairdm.contrib.plugins.base import Plugin, finish_trail, record_kind
-from fairdm.contrib.plugins.checks import PluginRegistrationError
-from fairdm.contrib.plugins.registration import PluginRegistry
+from fairdm.plugins.base import Plugin, finish_trail, record_kind
+from fairdm.plugins.checks import PluginRegistrationError
+from fairdm.plugins.registration import PluginRegistry
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.editing import EDITING_PAGES, DeleteRecord, RecordEditingPage
 from fairdm.core.measurement.models import Measurement

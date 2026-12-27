@@ -54,7 +54,7 @@ class Plugin(PermissionRequiredMixin, View):
     name: ClassVar[str | None] = None
     url_path: ClassVar[str | None] = ""
     permission: ClassVar[str | None] = None
-    check: ClassVar[Callable[[HttpRequest, Model | None], bool] | None] = True
+    check: ClassVar[Callable[[HttpRequest, Model | None], bool] | bool | None] = True
     model: ClassVar[type[Model] | None] = None
     menu: ClassVar[dict[str, Any] | None] = None
     extra_views: ClassVar[list[type[Plugin]]] = []
@@ -144,6 +144,9 @@ class Plugin(PermissionRequiredMixin, View):
         Distinct from ``self.object``, which the view class manages for itself. An
         error raised while looking the record up propagates, so the page never opens
         without its record.
+
+        Returns:
+            The record, or None when the plugin is mounted on no model.
         """
         if not self.registered_model:
             return None
@@ -186,7 +189,8 @@ class Plugin(PermissionRequiredMixin, View):
         # `all_objects` skips the privacy-first default manager, so a reader with a
         # level on a private record reaches it. `can_open` applies visibility first.
         manager = getattr(self.registered_model, "all_objects", self.registered_model)
-        return get_object_or_404(manager, **filters)
+        record: Model = get_object_or_404(manager, **filters)
+        return record
 
     def get_queryset(self):
         """Resolve the view's own object as the view says, else through the served type.
@@ -196,14 +200,14 @@ class Plugin(PermissionRequiredMixin, View):
         the served model's ``all_objects`` manager, as ``get_base_object`` does.
         """
         if getattr(self, "queryset", None) is not None:
-            return super().get_queryset()  # type: ignore[misc]
+            return super().get_queryset()
         if self.model is not None and self.model is not self.registered_model:
-            return super().get_queryset()  # type: ignore[misc]
+            return super().get_queryset()
         model = self.registered_model or self.model
         manager = getattr(model, "all_objects", None) if model is not None else None
         if manager is not None:
             return manager.all()
-        return super().get_queryset()  # type: ignore[misc]
+        return super().get_queryset()
 
     def handle_no_permission(self):
         """Answer 404 to a reader who may not see the record.
@@ -224,7 +228,10 @@ class Plugin(PermissionRequiredMixin, View):
         return super().handle_no_permission()
 
     def has_permission(self) -> bool:
-        """Decide with :func:`~fairdm.contrib.plugins.access.can_open`, as the tab does.
+        """Decide with :func:`~fairdm.plugins.access.can_open`, as the tab does.
+
+        Returns:
+            Whether the reader may open the page.
 
         Raises:
             Http404: The page is mounted on a model and its record was not found.
@@ -238,6 +245,7 @@ class Plugin(PermissionRequiredMixin, View):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         """Add the core record, breadcrumbs, the plugin menu and the plugin's media."""
+        context: dict[str, Any]
         context = super().get_context_data(**kwargs)  # type: ignore[misc]
 
         context["base_object"] = self.base_object
@@ -261,7 +269,7 @@ class Plugin(PermissionRequiredMixin, View):
 
     def get_page_context(self) -> dict[str, Any]:
         """Draw the header's trail from :meth:`get_finished_breadcrumbs`."""
-        page = super().get_page_context()  # type: ignore[misc]
+        page: dict[str, Any] = super().get_page_context()  # type: ignore[misc]
         page["breadcrumbs"] = self.get_finished_breadcrumbs()
         return page
 

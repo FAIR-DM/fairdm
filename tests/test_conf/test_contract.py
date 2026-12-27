@@ -32,9 +32,9 @@ class TestAddonContract:
             ("fairdm.db.models", "CharField", True),
             ("fairdm.api", "router", True),
             ("fairdm.conf.environment", "NON_PRODUCTION_ENVIRONMENTS", False),
-            ("fairdm.contrib.plugins", "Plugin", False),
+            ("fairdm.plugins.base", "Plugin", False),
             ("fairdm.plugins", "", True),
-            ("fairdm.contrib.plugins", "", False),
+            ("fairdm.plugins.base", "", False),
         ],
     )
     def test_what_the_contract_lists_is_allowed(self, module, name, allowed):

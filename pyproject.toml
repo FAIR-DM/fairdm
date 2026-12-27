@@ -175,8 +175,6 @@ ignored_imports = [
     "fairdm.core.** -> fairdm.contrib.contributors.**",
     "fairdm.core.** -> fairdm.contrib.formats.**",
     "fairdm.core.** -> fairdm.contrib.import_export.**",
-    "fairdm.core.** -> fairdm.contrib.plugins",
-    "fairdm.core.** -> fairdm.contrib.plugins.**",
 ]
 
 [tool.ruff]

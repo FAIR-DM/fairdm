@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.plugins import Plugin
+from fairdm.plugins import Plugin
 from fairdm.views import FairDMUpdateView
 
 from ..forms.profile import OrganizationProfileForm, PersonProfileForm

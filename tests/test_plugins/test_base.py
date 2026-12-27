@@ -1,4 +1,4 @@
-"""Tests for fairdm.contrib.plugins.base.Plugin."""
+"""Tests for fairdm.plugins.base.Plugin."""
 
 import pytest
 from django.contrib.auth.models import Group
@@ -9,13 +9,13 @@ from django.urls import reverse
 from django.views.generic import DetailView, TemplateView, UpdateView
 
 from demo.factories import RockSampleFactory
-from fairdm.contrib.plugins import Plugin
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.plugins import OverviewPlugin
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory
 from fairdm.factories.contributors import UserFactory
+from fairdm.plugins import Plugin
 from fairdm.utils.choices import Visibility
 
 pytestmark = pytest.mark.django_db

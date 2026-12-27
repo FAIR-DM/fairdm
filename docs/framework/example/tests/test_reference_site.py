@@ -208,7 +208,7 @@ def registered(library):
 
 def test_every_tag_and_filter_of_the_three_libraries_has_an_entry():
     from fairdm.contrib.contributors.templatetags import contributor_tags
-    from fairdm.contrib.plugins.templatetags import plugin_tags
+    from fairdm.plugins.templatetags import plugin_tags
     from fairdm.templatetags import fairdm as fairdm_tags
 
     text = page("template-tags.md")

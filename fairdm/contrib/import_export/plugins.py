@@ -23,10 +23,10 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
 from fairdm import plugins
-from fairdm.contrib.plugins import reverse
-from fairdm.contrib.plugins.access import has_perm
-from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.core.dataset.models import Dataset
+from fairdm.plugins import reverse
+from fairdm.plugins.access import has_perm
+from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.registry import registry
 from fairdm.views import FairDMTemplateView
 

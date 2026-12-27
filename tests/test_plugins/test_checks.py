@@ -4,10 +4,10 @@ import pytest
 from django.views.generic import TemplateView
 
 from fairdm import plugins
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins.checks import PluginRegistrationError
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.sample.models import Sample
+from fairdm.plugins import Plugin
+from fairdm.plugins.checks import PluginRegistrationError
 
 
 class TestModelsAreRequired:
@@ -96,7 +96,7 @@ class TestUniqueness:
             PluginRegistrationError,
             match=(
                 r"Twice registered against Sample: "
-                r"tests\.test_contrib\.test_plugins\.test_checks\.[\w.<>]*Twice "
+                r"tests\.test_plugins\.test_checks\.[\w.<>]*Twice "
                 r"already uses the name 'twice'"
             ),
         ):

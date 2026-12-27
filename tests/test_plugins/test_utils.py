@@ -3,8 +3,8 @@
 import pytest
 from django.test import RequestFactory
 
-from fairdm.contrib.plugins.utils import check_has_edit_permission, slugify
 from fairdm.factories import DatasetFactory, PersonFactory
+from fairdm.plugins.utils import check_has_edit_permission, slugify
 from fairdm.portal_roles import PortalRoles
 
 

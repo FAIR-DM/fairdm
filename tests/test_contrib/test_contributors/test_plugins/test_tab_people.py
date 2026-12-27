@@ -11,7 +11,7 @@ from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import ContributorIdentifier, Person
 from fairdm.contrib.contributors.plugins.tab_base import MEMBER, role_by_slug
 from fairdm.contrib.contributors.services import registries
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from fairdm.factories import OrganizationFactory, PersonFactory
 
 ORCID_SEARCH = "https://pub.orcid.org/v3.0/expanded-search/"

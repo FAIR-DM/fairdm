@@ -10,7 +10,6 @@ from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
 from fairdm.contrib.formats.writers import jsonld
-from fairdm.contrib.plugins.access import has_perm
 from fairdm.core.overview import json_ld, safe_reverse, sentence_case
 from fairdm.core.plugins import TypedOverviewPlugin
 from fairdm.core.vocabularies import (
@@ -19,6 +18,7 @@ from fairdm.core.vocabularies import (
     DESCRIPTION_TYPES,
     DOI,
 )
+from fairdm.plugins.access import has_perm
 from fairdm.views.permalink import get_permalink
 
 from .models import Measurement

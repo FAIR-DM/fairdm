@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from django.test import Client
 
 from fairdm.contrib.contributors.models import Organization
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from fairdm.factories import OrganizationFactory
 
 ROR_SEARCH = "https://api.ror.org/v2/organizations"
