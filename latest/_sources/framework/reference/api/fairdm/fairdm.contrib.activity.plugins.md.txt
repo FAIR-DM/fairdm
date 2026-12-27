@@ -34,7 +34,7 @@
 `````{py:class} ActivityList(**kwargs)
 :canonical: fairdm.contrib.activity.plugins.ActivityList
 
-Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemplateView`
+Bases: {py:obj}`fairdm.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemplateView`
 
 ```{autodoc2-docstring} fairdm.contrib.activity.plugins.ActivityList
 ```

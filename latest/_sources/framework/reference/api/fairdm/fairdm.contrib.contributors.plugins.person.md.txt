@@ -30,7 +30,7 @@
 `````{py:class} ContributorProjects(**kwargs)
 :canonical: fairdm.contrib.contributors.plugins.person.ContributorProjects
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.core.project.views.ProjectListView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.core.project.views.ProjectListView`
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.person.ContributorProjects
 ```
@@ -80,7 +80,7 @@ Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.core.project.vie
 `````{py:class} ContributorDatasets(**kwargs)
 :canonical: fairdm.contrib.contributors.plugins.person.ContributorDatasets
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.core.dataset.views.DatasetListView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.core.dataset.views.DatasetListView`
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.person.ContributorDatasets
 ```

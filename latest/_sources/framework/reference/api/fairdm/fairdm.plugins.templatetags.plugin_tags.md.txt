@@ -1,0 +1,64 @@
+# {py:mod}`fairdm.plugins.templatetags.plugin_tags`
+
+```{py:module} fairdm.plugins.templatetags.plugin_tags
+```
+
+```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`plugin_url <fairdm.plugins.templatetags.plugin_tags.plugin_url>`
+  - ```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags.plugin_url
+    :summary:
+    ```
+* - {py:obj}`holds_level <fairdm.plugins.templatetags.plugin_tags.holds_level>`
+  - ```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags.holds_level
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`register <fairdm.plugins.templatetags.plugin_tags.register>`
+  - ```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags.register
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} register
+:canonical: fairdm.plugins.templatetags.plugin_tags.register
+:value: >
+   'Library(...)'
+
+```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags.register
+```
+
+````
+
+````{py:function} plugin_url(context, view_name, *args, **kwargs)
+:canonical: fairdm.plugins.templatetags.plugin_tags.plugin_url
+
+```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags.plugin_url
+```
+````
+
+````{py:function} holds_level(context, level, record)
+:canonical: fairdm.plugins.templatetags.plugin_tags.holds_level
+
+```{autodoc2-docstring} fairdm.plugins.templatetags.plugin_tags.holds_level
+```
+````

@@ -26,7 +26,7 @@
 `````{py:class} OrganizationMembers(**kwargs)
 :canonical: fairdm.contrib.contributors.plugins.organisation.OrganizationMembers
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.contrib.contributors.views.person.PersonListView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.contrib.contributors.views.person.PersonListView`
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.organisation.OrganizationMembers
 ```

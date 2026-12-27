@@ -1,0 +1,17 @@
+# {py:mod}`fairdm.plugins.templatetags`
+
+```{py:module} fairdm.plugins.templatetags
+```
+
+```{autodoc2-docstring} fairdm.plugins.templatetags
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.plugins.templatetags.plugin_tags
+```

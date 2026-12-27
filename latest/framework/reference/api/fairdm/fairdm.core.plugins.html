@@ -270,13 +270,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backends.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
@@ -514,7 +514,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.plugins.OverviewPlugin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OverviewPlugin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OverviewPlugin" href="#fairdm.core.plugins.OverviewPlugin" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.Plugin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMTemplateView</span></code></p>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.plugins.Plugin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMTemplateView</span></code></p>
 <p>Reusable overview plugin for displaying object details.</p>
 <p>This base class provides a standard overview/detail view for any model.
 Portal developers can inherit from this and customize:</p>
@@ -576,7 +576,7 @@ keyword arguments, and other things.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.plugins.CitationFile">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CitationFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: CitationFile" href="#fairdm.core.plugins.CitationFile" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.Plugin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.views.View</span></code></p>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.plugins.Plugin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.views.View</span></code></p>
 <p>One format of a record’s citation as a file, at <code class="docutils literal notranslate"><span class="pre">&lt;record&gt;/cite/&lt;format&gt;/</span></code>.</p>
 <p>The record’s overview answers who may open it, and this view asks that overview, so
 a private record answers a stranger as its page does and an unknown record is not
@@ -937,7 +937,7 @@ months.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.plugins.SamplePoints">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SamplePoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SamplePoints" href="#fairdm.core.plugins.SamplePoints" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.Plugin</span></code></p>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.plugins.Plugin</span></code></p>
 <p>Answer a record’s located samples as GeoJSON, for its overview page’s map.</p>
 <p>It decides nothing itself. The owning overview plugin says who may open the record
 and which of its samples the viewer sees, so this address answers exactly as the

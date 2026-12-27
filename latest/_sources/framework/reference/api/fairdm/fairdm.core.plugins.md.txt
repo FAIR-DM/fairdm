@@ -42,7 +42,7 @@
 `````{py:class} OverviewPlugin(**kwargs)
 :canonical: fairdm.core.plugins.OverviewPlugin
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemplateView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemplateView`
 
 ```{autodoc2-docstring} fairdm.core.plugins.OverviewPlugin
 ```
@@ -96,7 +96,7 @@ Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemp
 `````{py:class} CitationFile(**kwargs)
 :canonical: fairdm.core.plugins.CitationFile
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`django.views.View`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`django.views.View`
 
 ```{autodoc2-docstring} fairdm.core.plugins.CitationFile
 ```
@@ -394,7 +394,7 @@ Bases: {py:obj}`fairdm.contrib.formats.negotiation.FormatRedirectMixin`, {py:obj
 `````{py:class} SamplePoints(**kwargs)
 :canonical: fairdm.core.plugins.SamplePoints
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`
+Bases: {py:obj}`fairdm.plugins.Plugin`
 
 ```{autodoc2-docstring} fairdm.core.plugins.SamplePoints
 ```

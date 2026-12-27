@@ -30,7 +30,7 @@
 `````{py:class} OverviewRedirect(**kwargs)
 :canonical: fairdm.core.sample.plugins.OverviewRedirect
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`django.views.generic.RedirectView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`django.views.generic.RedirectView`
 
 ```{autodoc2-docstring} fairdm.core.sample.plugins.OverviewRedirect
 ```

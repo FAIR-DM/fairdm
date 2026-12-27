@@ -78,7 +78,7 @@
 `````{py:class} Overview(**kwargs)
 :canonical: fairdm.core.dataset.plugins.Overview
 
-Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.core.plugins.RecordOverviewPlugin`
+Bases: {py:obj}`fairdm.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.core.plugins.RecordOverviewPlugin`
 
 ```{autodoc2-docstring} fairdm.core.dataset.plugins.Overview
 ```

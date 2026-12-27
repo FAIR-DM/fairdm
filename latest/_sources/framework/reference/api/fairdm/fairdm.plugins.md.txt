@@ -6,3 +6,29 @@
 ```{autodoc2-docstring} fairdm.plugins
 :allowtitles:
 ```
+
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.plugins.templatetags
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.plugins.utils
+fairdm.plugins.report
+fairdm.plugins.access
+fairdm.plugins.mixins
+fairdm.plugins.menus
+fairdm.plugins.checks
+fairdm.plugins.apps
+fairdm.plugins.registration
+fairdm.plugins.base
+```

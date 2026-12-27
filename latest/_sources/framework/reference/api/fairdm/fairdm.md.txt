@@ -23,6 +23,7 @@ fairdm.factories
 fairdm.utils
 fairdm.core
 fairdm.api
+fairdm.plugins
 fairdm.db
 fairdm.templatetags
 fairdm.contrib
@@ -37,7 +38,6 @@ fairdm.registry
 
 fairdm.throttling
 fairdm.backends
-fairdm.plugins
 fairdm.menus
 fairdm.apps
 fairdm.models

@@ -22,5 +22,4 @@ fairdm.contrib.activity
 fairdm.contrib.contributors
 fairdm.contrib.admin
 fairdm.contrib.collections
-fairdm.contrib.plugins
 ```

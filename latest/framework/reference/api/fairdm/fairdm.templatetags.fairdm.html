@@ -270,13 +270,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backends.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
@@ -723,8 +723,8 @@ Exception: The thumbnail could not be made and <code class="docutils literal not
 <dt class="sig sig-object py" id="fairdm.templatetags.fairdm.plugin_url">
 <span class="sig-name descname"><span class="pre">plugin_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: plugin_url" href="#fairdm.templatetags.fairdm.plugin_url" title="Link to this definition">¶</a></dt>
 <dd><p>Return the URL of a plugin view for the current object.</p>
-<p>Deprecated: use <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">plugin_url</span> <span class="pre">%}</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.plugins.templatetags.plugin_tags</span></code>,
-which replaces this tag.</p>
+<p>Deprecated: use <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">plugin_url</span> <span class="pre">%}</span></code> from
+<code class="docutils literal notranslate"><span class="pre">fairdm.plugins.templatetags.plugin_tags</span></code>, which replaces this tag.</p>
 <p>Args:
 context: The template context, which supplies the object.
 view_name: The plugin view name.

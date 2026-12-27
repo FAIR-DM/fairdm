@@ -125,7 +125,7 @@
 `````{py:class} ImportPage(**kwargs)
 :canonical: fairdm.contrib.import_export.plugins.ImportPage
 
-Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemplateView`
+Bases: {py:obj}`fairdm.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.views.FairDMTemplateView`
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.ImportPage
 ```

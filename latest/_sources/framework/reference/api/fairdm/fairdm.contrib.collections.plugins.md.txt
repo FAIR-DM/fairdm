@@ -357,7 +357,7 @@ Bases: {py:obj}`django_tables2.Column`
 `````{py:class} RecordsTab(**kwargs)
 :canonical: fairdm.contrib.collections.plugins.RecordsTab
 
-Bases: {py:obj}`fairdm.contrib.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.contrib.collections.views.DataTableView`
+Bases: {py:obj}`fairdm.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.contrib.collections.views.DataTableView`
 
 ```{autodoc2-docstring} fairdm.contrib.collections.plugins.RecordsTab
 ```
@@ -730,7 +730,7 @@ Bases: {py:obj}`fairdm.contrib.collections.plugins.RecordsTab`
 `````{py:class} SampleMeasurements(**kwargs)
 :canonical: fairdm.contrib.collections.plugins.SampleMeasurements
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`django_tables2.views.MultiTableMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`django_tables2.views.MultiTableMixin`, {py:obj}`fairdm.views.FairDMTemplateView`
 
 ```{autodoc2-docstring} fairdm.contrib.collections.plugins.SampleMeasurements
 ```

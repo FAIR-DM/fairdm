@@ -207,7 +207,7 @@ These settings shape the page every screen shares and the portal's branding. The
 ### `FLEX_MENUS`
 
 - **Type**: `dict`
-- **Default**: `{"renderers": {...}}` with two renderers. `sidebar` is `mvp.renderers.SidebarRenderer` and `plugin-menu-renderer` is `fairdm.contrib.plugins.menus.PluginMenuRenderer`.
+- **Default**: `{"renderers": {...}}` with two renderers. `sidebar` is `mvp.renderers.SidebarRenderer` and `plugin-menu-renderer` is `fairdm.plugins.menus.PluginMenuRenderer`.
 - **What it does**: Names the renderers that django-flex-menus uses to draw FairDM's menus.
 - **Accepts**: The format django-flex-menus reads. Add a renderer by assigning an item of `FLEX_MENUS["renderers"]`. Removing one of the two breaks the menu that uses it. FairDM declares its mobile dock in `fairdm/templates/cotton/app/dock.html`, so no `dock` renderer is listed.
 

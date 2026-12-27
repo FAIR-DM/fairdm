@@ -45,7 +45,7 @@
 `````{py:class} Update(**kwargs)
 :canonical: fairdm.contrib.contributors.plugins.update.Update
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`, {py:obj}`fairdm.views.FairDMUpdateView`
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.views.FairDMUpdateView`
 
 ```{autodoc2-docstring} fairdm.contrib.contributors.plugins.update.Update
 ```

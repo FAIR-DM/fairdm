@@ -36,7 +36,7 @@ It builds each card from the same components FairDM's pages use, `c-card` with i
 The loans addon wants a button on the overview of every sample, whatever its type. It has two obvious routes and both are closed. A second `Overview` plugin on `Sample` is refused, because the name `overview` is taken:
 
 ```text
-fairdm.contrib.plugins.checks.PluginRegistrationError: Overview registered against Sample: fairdm.core.sample.plugins.Overview already uses the name 'overview'
+fairdm.plugins.checks.PluginRegistrationError: Overview registered against Sample: fairdm.core.sample.plugins.Overview already uses the name 'overview'
 ```
 
 A template of the addon's own at `sample/sample_overview.html` is never found. A portal that names an addon in `fairdm.setup(addons=...)` gets its app added to `INSTALLED_APPS` after FairDM's, as `loans/fdm_setup.py` does, and Django returns the first template of a name it finds. A portal's own apps are placed ahead of FairDM's by [ADR 0004](../../adr/0004-portal-apps-precede-framework-apps.md), so a portal can shadow a FairDM template and an addon can't.
@@ -52,7 +52,7 @@ FairDM draws an action only for someone who may use it. The header's **Edit** is
 :caption: loans/overview.py
 ```
 
-{py:func}`~fairdm.contrib.plugins.access.can_open` is the question the request page itself asks. It checks that the viewer may see the sample, then the page's own `check`, which for `LoanRequest` is `signed_in`. So a visitor is offered nothing, a signed-in person is offered the page, and nobody is offered a page for a sample they can't see. `loan_links` returns an address or nothing, as `edit_links` does. A template can't call it directly, so a tag reaches it with the request from the context:
+{py:func}`~fairdm.plugins.access.can_open` is the question the request page itself asks. It checks that the viewer may see the sample, then the page's own `check`, which for `LoanRequest` is `signed_in`. So a visitor is offered nothing, a signed-in person is offered the page, and nobody is offered a page for a sample they can't see. `loan_links` returns an address or nothing, as `edit_links` does. A template can't call it directly, so a tag reaches it with the request from the context:
 
 ```{literalinclude} ../example/loans/templatetags/loans.py
 :language: python

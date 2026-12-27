@@ -74,7 +74,7 @@
 `````{py:class} RecordEditingPage(**kwargs)
 :canonical: fairdm.core.editing.RecordEditingPage
 
-Bases: {py:obj}`fairdm.contrib.plugins.Plugin`
+Bases: {py:obj}`fairdm.plugins.Plugin`
 
 ```{autodoc2-docstring} fairdm.core.editing.RecordEditingPage
 ```
