@@ -372,6 +372,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -454,15 +455,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 <section id="portal-id-prefix">
-<h3><a class="reference internal" href="api/fairdm/fairdm.contrib.html#fairdm.contrib.portal_id_prefix" title="fairdm.contrib.portal_id_prefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">portal_id_prefix()</span></code></a><a class="headerlink" aria-label="Link to this heading: portal_id_prefix()" href="#portal-id-prefix" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.portal_ids.html#fairdm.core.portal_ids.portal_id_prefix" title="fairdm.core.portal_ids.portal_id_prefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">portal_id_prefix()</span></code></a><a class="headerlink" aria-label="Link to this heading: portal_id_prefix()" href="#portal-id-prefix" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">portal_id_prefix(model_label)</span></code></p></li>
 <li><p><strong>Accepts</strong>: The model as <code class="docutils literal notranslate"><span class="pre">&quot;app_label.ModelName&quot;</span></code>, such as <code class="docutils literal notranslate"><span class="pre">&quot;sample.Sample&quot;</span></code>.</p></li>
 <li><p><strong>Returns</strong>: The single letter that model’s portal IDs start with.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when the model is not one of the five that have a portal ID.</p></li>
-<li><p><strong>What it does</strong>: Reads the letter from <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.CORE_MAPPING</span></code>, the one place the letters are declared. The <code class="docutils literal notranslate"><span class="pre">uuid</span></code> fields of the core models call it for their <code class="docutils literal notranslate"><span class="pre">prefix</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Reads the letter from <code class="docutils literal notranslate"><span class="pre">fairdm.core.portal_ids.CORE_MAPPING</span></code>, the one place the letters are declared. The <code class="docutils literal notranslate"><span class="pre">uuid</span></code> fields of the core models call it for their <code class="docutils literal notranslate"><span class="pre">prefix</span></code>.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">portal_id_prefix</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.portal_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">portal_id_prefix</span>
 
 <span class="n">portal_id_prefix</span><span class="p">(</span><span class="s2">"dataset.Dataset"</span><span class="p">)</span>  <span class="c1"># "d"</span>
 </pre></div>

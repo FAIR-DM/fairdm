@@ -21,6 +21,8 @@ flowchart TD
 
 `fairdm.contrib` holds the apps built around the records: contributors and credit, the plugin system, collections, import and export, metadata formats, activity, autocomplete, identity, onboarding and the admin. The core says what a record is, and each contrib app says one thing a portal does with records, so a part of FairDM you change is found by what it does and not by which model it touches. `fairdm.contrib.location` holds no model of its own, because [a location is a value on each record](../../adr/0032-a-location-is-a-value-on-each-record.md).
 
+Every contrib app is installed in every portal, and [the core never imports one](../../adr/0059-the-core-never-imports-a-contrib-app.md): a contrib app builds on the records, and the records do not depend on it. That keeps a contrib app that a portal can run without free to move out to an addon of its own. An app the core cannot run without moves up to `fairdm/` beside the core instead. An import-linter contract in `pyproject.toml` holds the rule, and lists the imports from before it, which go one app at a time.
+
 ## The registry
 
 A portal registers a sample or measurement type once, and the registry hands every other part of FairDM that type's configuration. The form, table, filter set, serializer and admin page are built from it, so framework code never names a type and a type needs no code to appear everywhere. Framework code asks the registry for a part with the calls in [the registry guide](../guides/the-registry.md#reading-the-registry).

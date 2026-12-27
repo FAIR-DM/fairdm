@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Bundled first-party apps and the short-code map for core models. Subpackages: fairdm.contrib.import_export- fairdm.contrib.import_export.utils, fairdm.contrib.import_export.resources, fairdm.contri..." />
-<meta name="description" content="Bundled first-party apps and the short-code map for core models. Subpackages: fairdm.contrib.import_export- fairdm.contrib.import_export.utils, fairdm.contrib.import_export.resources, fairdm.contri..." />
+<meta property="og:description" content="Bundled first-party apps. Every app here is installed in every portal. An app here may import fairdm.core, and fairdm.core never imports an app here (ADR 0059). Subpackages: fairdm.contrib.import_e..." />
+<meta name="description" content="Bundled first-party apps. Every app here is installed in every portal. An app here may import fairdm.core, and fairdm.core never imports an app here (ADR 0059). Subpackages: fairdm.contrib.import_e..." />
 
     <title>fairdm.contrib &#8212; fairdm 0.11.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -372,6 +372,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0056-an-installed-schema-package-is-found-through-an-entry-point-group.html">ADR 0056 — An installed schema package is found through an entry point group</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -406,23 +407,15 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#subpackages">Subpackages</a></li>
-<li><a class="daisy-toc-link reference internal" href="#package-contents">Package Contents</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
-<li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.CORE_MAPPING"><code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.portal_id_prefix"><code class="docutils literal notranslate"><span class="pre">portal_id_prefix()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 </nav>
           </details>
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.contrib">
 <span id="fairdm-contrib"></span><h1><a class="reference internal" href="#module-fairdm.contrib" title="fairdm.contrib"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.contrib" href="#module-fairdm.contrib" title="Link to this heading">¶</a></h1>
-<p>Bundled first-party apps and the short-code map for core models.</p>
+<p>Bundled first-party apps.</p>
+<p>Every app here is installed in every portal. An app here may import
+<code class="docutils literal notranslate"><span class="pre">fairdm.core</span></code>, and <code class="docutils literal notranslate"><span class="pre">fairdm.core</span></code> never imports an app here (ADR 0059).</p>
 <section id="subpackages">
 <h2>Subpackages<a class="headerlink" aria-label="Link to this heading: Subpackages" href="#subpackages" title="Link to this heading">¶</a></h2>
 <div class="toctree-wrapper compound">
@@ -627,55 +620,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </div>
 </section>
-<section id="package-contents">
-<h2>Package Contents<a class="headerlink" aria-label="Link to this heading: Package Contents" href="#package-contents" title="Link to this heading">¶</a></h2>
-<section id="functions">
-<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.portal_id_prefix" title="fairdm.contrib.portal_id_prefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">portal_id_prefix</span></code></a></p></td>
-<td><p>Return the letter a model’s portal IDs start with.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="data">
-<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.CORE_MAPPING" title="fairdm.contrib.CORE_MAPPING"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code></a></p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="api">
-<h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py data">
-<dt class="sig sig-object py" id="fairdm.contrib.CORE_MAPPING">
-<span class="sig-name descname"><span class="pre">CORE_MAPPING</span></span><a class="headerlink" aria-label="Link to this definition: CORE_MAPPING" href="#fairdm.contrib.CORE_MAPPING" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.contrib.portal_id_prefix">
-<span class="sig-name descname"><span class="pre">portal_id_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib.html#portal_id_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: portal_id_prefix" href="#fairdm.contrib.portal_id_prefix" title="Link to this definition">¶</a></dt>
-<dd><p>Return the letter a model’s portal IDs start with.</p>
-<p><code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code> is the one place the letters are declared. The models’ <code class="docutils literal notranslate"><span class="pre">uuid</span></code>
-fields and the permalink routes read them from it.</p>
-<p>Args:
-model_label: The model as <code class="docutils literal notranslate"><span class="pre">&quot;app_label.ModelName&quot;</span></code>, as <code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code>
-names it.</p>
-<p>Returns:
-The single letter.</p>
-<p>Raises:
-ValueError: <code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code> has no letter for the model.</p>
-</dd></dl>
-
-</section>
-</section>
 </section>
 
         </article>
@@ -699,16 +643,6 @@ ValueError: <code class="docutils literal notranslate"><span class="pre">CORE_MA
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#subpackages">Subpackages</a></li>
-<li><a class="daisy-toc-link reference internal" href="#package-contents">Package Contents</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
-<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
-<li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.CORE_MAPPING"><code class="docutils literal notranslate"><span class="pre">CORE_MAPPING</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.portal_id_prefix"><code class="docutils literal notranslate"><span class="pre">portal_id_prefix()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 
 </nav></div>
