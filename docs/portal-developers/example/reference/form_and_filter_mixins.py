@@ -38,7 +38,7 @@ def offers_dataset(request, sample):
 from django import forms
 from sediments.models import SedimentSample
 
-from fairdm.contrib.location.forms import LocationFormMixin
+from fairdm.location.forms import LocationFormMixin
 
 
 class SedimentSampleLocationForm(LocationFormMixin, forms.ModelForm):

@@ -232,8 +232,8 @@ page the user cannot open, and the intersection hides one they can.
 ### 3. How location plugins mount
 
 **`Point` has no `uuid` field.** It is identified by `unique_together = ("x", "y")`
-(`fairdm/contrib/location/models.py:42`), and `PointDetailView.get_object` resolves it from `lon`
-and `lat` kwargs (`fairdm/contrib/location/views.py:11`).
+(`fairdm/location/models.py:42`), and `PointDetailView.get_object` resolves it from `lon`
+and `lat` kwargs (`fairdm/location/views.py:11`).
 
 The plugin system assumes `uuid` in three places: `Plugin.slug_field`/`slug_url_kwarg`
 (`base.py:48-49`), `get_base_object`, which tries `pk` then `uuid` and otherwise raises

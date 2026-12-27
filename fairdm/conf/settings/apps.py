@@ -41,12 +41,12 @@ INSTALLED_APPS = [
     "fairdm.core.dataset",
     "fairdm.core.sample",
     "fairdm.core.measurement",
+    "fairdm.location",
     "fairdm.contrib.activity",
     "fairdm.autocomplete",
     "fairdm.contrib.collections",
     "fairdm.contributors",
     "fairdm.contrib.import_export",
-    "fairdm.contrib.location",
     "fairdm.contrib.identity",
     "fairdm.contrib.onboarding",
     # Ahead of allauth and mvp: it replaces templates both of them ship, and Django takes

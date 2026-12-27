@@ -58,7 +58,7 @@ prototype branch `prototype-import-export`, read with `git show` and never merge
   the prefix and add their own parts.
 - **N5 (table roles on divs).** Adopted as decision D7, resolved in the plan: native table elements
   that keep their table roles explicitly, checked in Chrome's accessibility tree at both widths.
-- **N6 (duplication to remove).** Adopted. `fairdm/utils/location/resources.py` already knows the
+- **N6 (duplication to remove).** Adopted. `fairdm/location/resources.py` already knows the
   four location columns. It gains `LOCATION_COLUMNS` and builds `location_fields()` from it, and the
   column model reads the names from there. The column model adds only what the guide needs on top of
   the names (label, description, range, example), which that module has no use for.
@@ -87,13 +87,13 @@ One line per new piece of code, the first place on the list where the search sto
 
 | New piece | Where the search stopped |
 |---|---|
-| A way to read a number cell | New code. `import_export.widgets.FloatWidget` and `DecimalWidget` accept a decimal comma through Django's number localisation and give no range or places check, so a refusal with the point-written number is new code. `fairdm/utils/location/resources.py` `MeasureWidget` reads finite numbers only and is not reused: it has no range. |
+| A way to read a number cell | New code. `import_export.widgets.FloatWidget` and `DecimalWidget` accept a decimal comma through Django's number localisation and give no range or places check, so a refusal with the point-written number is new code. `fairdm/location/resources.py` `MeasureWidget` reads finite numbers only and is not reused: it has no range. |
 | Boolean, date, time, partial date, choice, concept, sample, quantity cell widgets | New code on `import_export.widgets.Widget`, the package's own base. `BooleanWidget`, `DateWidget` and `ForeignKeyWidget` were read and do not refuse with a reason a person can act on or accept the forms the spec lists. |
 | Which fields of a type a person can type into a file | This repo: `fairdm/utils/inspection.py` `FieldInspector.should_exclude_field`, the one rule for it. The prototype's `SKIPPED` set is not carried over. |
 | The kind of a model field, the unit in a label, an example from a kind | New code. `kind_of` maps field classes to the spec's thirteen kinds, which nothing in the repo or in django-import-export does. The unit parse is one regular expression. `example_for` is a table of fixed examples. |
 | `render_cell` and the text widget | New code on `import_export.widgets.Widget`. `CharWidget` was the candidate for text and does not strip, check the length or give a reason. |
-| The four location columns' names | This repo: `fairdm/utils/location/resources.py`, made a constant there. |
-| Latitude and longitude ranges | This repo: `fairdm/utils/location/forms.py` `LocationField` holds the rule. The column model takes -90 to 90 and -180 to 180 as written in the specification and the widget does not repeat `LocationField`'s other rules (they apply to the point as a whole, which is #697's). |
+| The four location columns' names | This repo: `fairdm/location/resources.py`, made a constant there. |
+| Latitude and longitude ranges | This repo: `fairdm/location/forms.py` `LocationField` holds the rule. The column model takes -90 to 90 and -180 to 180 as written in the specification and the widget does not repeat `LocationField`'s other rules (they apply to the point as a whole, which is #697's). |
 | Concept values of a field | `controlled_vocabularies.models.Record` filtered by `ConceptField.resolve_restriction()`, the package's own. |
 | Quantity conversion | `quantityfield`'s `ureg` and `base_units` on the field, the package's own. |
 | Which samples a person may see | This repo: `fairdm/core/managers.py` `visible_to(user)`. |
@@ -213,7 +213,7 @@ Each assumption the specification makes about what already works, checked agains
   `fairdm/registry/factories.py` and is the default for `resource_class` in
   `fairdm/registry/config.py`.
 - **The location defect is real.** `LocatedResourceMixin.import_instance`
-  (`fairdm/utils/location/resources.py`) catches the field errors into `errors`, then returns
+  (`fairdm/location/resources.py`) catches the field errors into `errors`, then returns
   when no location column is in the row, before `raise ValidationError(errors)`. A row with
   invalid fields and no location columns is therefore reported valid. The fix is a requirement
   of this feature (FR-017).

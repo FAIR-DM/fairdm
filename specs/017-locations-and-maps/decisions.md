@@ -232,8 +232,8 @@ in that column, so a migration run in order behaves as it did.
 **Decision:** `LocatedRecord` is removed. `Sample` and `Measurement` declare `location`,
 `location_elevation` and `location_uncertainty` themselves and call `location_constraints()` and
 `geography_index()` in their own `Meta`. The form field and widget, form mixin, queryset lookups,
-coverage, import columns and widget template move to `fairdm/utils/location/` and
-`fairdm/templates/location/`. `fairdm.contrib.location` stays installed with only
+coverage, import columns and widget template move to `fairdm/location/` and
+`fairdm/templates/location/`. `fairdm.location` stays installed with only
 `__init__.py`, `apps.py` and `migrations/`. The tests moved to `tests/test_utils/test_location/`.
 
 **Why:** The maintainer, when the change was reviewed for merging: the code is utilities, not an app, and nothing but two
@@ -380,7 +380,7 @@ the dataset model has never had, and that reference goes.
 ### D17. `Dataset.bbox` reads the samples' points until the spatial coverage replaces it
 
 **Decision:** `Dataset.bbox` aggregates `Extent("location")` over the dataset's samples and returns
-the four bounds, or None. `fairdm/contrib/location/utils.py` is deleted as planned.
+the four bounds, or None. `fairdm/location/utils.py` is deleted as planned.
 
 **Why:** The DataCite template and an existing test read `dataset.bbox`, and its helper read the
 removed `Point` rows. The spatial coverage of plan D6 is a later story.
@@ -420,7 +420,7 @@ as it is.
 ### D23. The geometry helpers sit on one class, and the DataCite template reads the coverage
 
 **Decision:** The lookups' input readers and the geography cast are static methods of `Spatial` in
-`fairdm/utils/location/managers.py`, so they are not public methods of every queryset that mixes
+`fairdm/location/managers.py`, so they are not public methods of every queryset that mixes
 the lookups in. `datacite44.xml` reads `dataset.spatial_coverage` (no viewer) for the box and leaves
 its `centroid` block for the DataCite story.
 
@@ -826,10 +826,10 @@ Checked against the code on this branch. Each item names the material above that
 
 ### Locations on records
 
-- **There is no shared base model for the three fields** (D16: "`LocatedRecord.Meta` declares only `abstract = True`. `Sample.Meta` and `Measurement.Meta` each set `constraints = location_constraints()`"). `LocatedRecord` no longer exists. `Sample` and `Measurement` declare `location`, `location_elevation` and `location_uncertainty` themselves, and each `Meta` lists `location_constraints()` and `geography_index()` from `fairdm/utils/location/db.py`. Why: D30, in the same change that built the feature ("Capture, store and query locations as geospatial data", #501).
+- **There is no shared base model for the three fields** (D16: "`LocatedRecord.Meta` declares only `abstract = True`. `Sample.Meta` and `Measurement.Meta` each set `constraints = location_constraints()`"). `LocatedRecord` no longer exists. `Sample` and `Measurement` declare `location`, `location_elevation` and `location_uncertainty` themselves, and each `Meta` lists `location_constraints()` and `geography_index()` from `fairdm/location/db.py`. Why: D30, in the same change that built the feature ("Capture, store and query locations as geospatial data", #501).
 - **No admin class is a GIS admin** (research, "What already exists": "The admin — GeoDjango's `GISModelAdmin`"). No class in `fairdm/` derives from `GISModelAdmin`; `SampleChildAdmin` and `MeasurementChildAdmin` (django-polymorphic's child admin over Django's own) list the three fields in a fieldset, as D15 (ARCH-007) decided.
 - **`declare_addressing` has no caller and no test** (D18). It is still defined in `fairdm/contrib/plugins/registration.py`, and nothing in `fairdm/` or `tests/` calls it, as D18 records.
-- **The historical migrations still name `Point`** (SC-007 of 030: "no module … refers to `Point`"). `fairdm/contrib/contributors/migrations/0008_migrate_to_location_model.py` and the migrations of `fairdm.contrib.location` name it, which is why D30 keeps the app installed; the changelog names the removed settings, as D15 reads SC-007. No other module, setting or template does.
+- **The historical migrations still name `Point`** (SC-007 of 030: "no module … refers to `Point`"). `fairdm/contrib/contributors/migrations/0008_migrate_to_location_model.py` and the migrations of `fairdm.location` name it, which is why D30 keeps the app installed; the changelog names the removed settings, as D15 reads SC-007. No other module, setting or template does.
 
 ### Entering a location
 

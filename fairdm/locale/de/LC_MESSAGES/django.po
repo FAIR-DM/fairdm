@@ -700,7 +700,7 @@ msgid "New owner"
 msgstr "Neuer Eigentümer"
 
 #: contributors/admin.py contributors/forms/profile.py
-#: contrib/location/apps.py templates/cotton/card/location.html
+#: location/apps.py templates/cotton/card/location.html
 #: templates/cotton/overview/location.html
 msgid "Location"
 msgstr "Ort"
@@ -11482,15 +11482,15 @@ msgstr "Zhuang"
 msgid "Zulu"
 msgstr "Zulu"
 
-#: utils/location/forms.py
+#: location/forms.py
 msgid "Enter the coordinates the elevation and uncertainty belong to."
 msgstr "Geben Sie die Koordinaten ein, zu denen Höhe und Unsicherheit gehören."
 
-#: utils/location/forms.py
+#: location/forms.py
 msgid "Enter both coordinates, or neither."
 msgstr "Geben Sie beide Koordinaten ein oder keine."
 
-#: utils/location/resources.py
+#: location/resources.py
 #, python-format
 msgid "“%(value)s” is not a number a measurement can have."
 msgstr "„%(value)s“ ist keine Zahl, die eine Messung haben kann."

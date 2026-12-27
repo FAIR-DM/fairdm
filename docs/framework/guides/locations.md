@@ -15,9 +15,9 @@ Where a core was cut matters to everyone who later uses it, and a portal's recor
 
 A `Sample` and a `Measurement` declare `location`, a point in WGS 84 with the longitude first, `location_elevation` in metres above mean sea level and `location_uncertainty` in metres. All three are optional, and they are declared on the two models themselves, so a type you register inherits them. An `Organization` has `location` alone, and a `Person` has none. An organization also has the properties `lat` and `lon`, which are `None` without a point.
 
-The database holds the rules, so no code path can break them. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. `fairdm.contrib.location.db` gives a model of your own that holds a `location` the same two pieces for its `Meta`: `location_constraints()` and `geography_index(name)`, the index the distance lookups read.
+The database holds the rules, so no code path can break them. An elevation or an uncertainty on a record with no point is refused, and so is a negative uncertainty. `fairdm.location.db` gives a model of your own that holds a `location` the same two pieces for its `Meta`: `location_constraints()` and `geography_index(name)`, the index the distance lookups read.
 
-`fairdm.contrib.location` holds the location code described here: the input, the lookups, the coverage and the import columns. It has no model. Its two migrations create and then delete the table of the shared `Point` model the fields replaced, which older databases still need.
+`fairdm.location` holds the location code described here: the input, the lookups, the coverage and the import columns. It has no model. Its two migrations create and then delete the table of the shared `Point` model the fields replaced, which older databases still need.
 
 ## Finding records by place
 
@@ -70,14 +70,14 @@ A dataset or project says where its records are as a `Coverage`, the smallest bo
 :start-at: def the_box_around
 ```
 
-A box across the 180th meridian has `west` greater than `east`, so places at 176 and -176 degrees give a narrow box. `spatial_coverage(*pairs)`, in `fairdm.contrib.location.coverage`, does the same for any querysets, and a dataset's DataCite record carries its box as one `geoLocationBox`.
+A box across the 180th meridian has `west` greater than `east`, so places at 176 and -176 degrees give a narrow box. `spatial_coverage(*pairs)`, in `fairdm.location.coverage`, does the same for any querysets, and a dataset's DataCite record carries its box as one `geoLocationBox`.
 
 ## The input
 
 A form takes a place through `LocationField`. It reads a latitude and a longitude and, by default, an elevation and an uncertainty, and cleans to a `Location` or to `None` when every input is empty:
 
 ```pycon
->>> from fairdm.contrib.location.forms import LocationField
+>>> from fairdm.location.forms import LocationField
 >>> location = LocationField().clean(["49.0094", "8.4115", "112", "5"])
 >>> location.point.srid, location.elevation, location.uncertainty
 (4326, 112.0, 5.0)

@@ -114,7 +114,7 @@ def overview_helpers(contributors):
         format_authors,
         sentence_case,
     )
-    from fairdm.contrib.location.coverage import Coverage
+    from fairdm.location.coverage import Coverage
 
     coverage = Coverage(south=48.8, north=49.2, west=7.8, east=8.7)
     return (

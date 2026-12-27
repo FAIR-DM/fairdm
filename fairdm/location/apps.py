@@ -7,6 +7,6 @@ from django.utils.translation import gettext_lazy as _
 class LocationConfig(AppConfig):
     """Configuration for the location app."""
 
-    name = "fairdm.contrib.location"
+    name = "fairdm.location"
     label = "fairdm_location"
     verbose_name = _("Location")

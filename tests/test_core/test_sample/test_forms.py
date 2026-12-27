@@ -18,9 +18,9 @@ from fairdm.factories import (
     ProjectFactory,
     UserFactory,
 )
+from fairdm.location.forms import LocationField
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location.forms import LocationField
 from tests.test_core.test_editing import form_payload, main_form
 
 

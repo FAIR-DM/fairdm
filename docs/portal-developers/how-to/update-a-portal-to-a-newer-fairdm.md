@@ -76,7 +76,7 @@ A release can remove or move a name that a portal imports. Search the portal's c
    git grep --line-number 'fairdm.utils.location'
    ```
 
-   Replace `fairdm.utils.location` with `fairdm.contrib.location`, so `from fairdm.utils.location.forms import LocationField` becomes `from fairdm.contrib.location.forms import LocationField`.
+   Replace `fairdm.utils.location` with `fairdm.location`, so `from fairdm.utils.location.forms import LocationField` becomes `from fairdm.location.forms import LocationField`. A portal that lists an app for the location code in `INSTALLED_APPS` lists `fairdm.location`.
 
 2. Find the other removed names, which the release's changelog lists in full under **Removed**:
 

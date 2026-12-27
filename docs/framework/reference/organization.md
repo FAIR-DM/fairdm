@@ -294,7 +294,7 @@ The members below check an organisation and build one from ROR.
 
 ## Manager and queryset
 
-`Organization.objects` is a polymorphic manager built from `OrganizationQuerySet`. The queryset adds the location lookups of {py:class}`~fairdm.contrib.location.managers.LocatedQuerySet`, each returning a queryset that combines with any other filter. The lookups are taught in the guide to [locations](../guides/locations.md) and listed in [Location fields](location.md).
+`Organization.objects` is a polymorphic manager built from `OrganizationQuerySet`. The queryset adds the location lookups of {py:class}`~fairdm.location.managers.LocatedQuerySet`, each returning a queryset that combines with any other filter. The lookups are taught in the guide to [locations](../guides/locations.md) and listed in [Location fields](location.md).
 
 ### `inside()`
 

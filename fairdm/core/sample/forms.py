@@ -9,10 +9,10 @@ from mvp_forms.widgets import ImageInput
 
 from fairdm.autocomplete.fields import DatasetChoiceField
 from fairdm.contributors.choices import ContributionLevel
-from fairdm.location.forms import LocationFormMixin
 from fairdm.core.forms import ConceptSelectField, ManagerOnlyFieldsMixin
 from fairdm.core.image_utils import IMAGE_HELP_TEXT, validate_image_file_size
 from fairdm.core.vocabularies import SAMPLE_STATUS_UNKNOWN
+from fairdm.location.forms import LocationFormMixin
 
 from .models import Sample
 

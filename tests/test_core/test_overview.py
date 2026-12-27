@@ -9,7 +9,7 @@ from partial_dates import PartialDate
 
 from fairdm.core.overview import as_date, describe_coverage, format_authors, json_ld
 from fairdm.factories import OrganizationFactory, PersonFactory
-from fairdm.contrib.location.coverage import Coverage
+from fairdm.location.coverage import Coverage
 
 
 @pytest.mark.django_db

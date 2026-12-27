@@ -1,4 +1,4 @@
-"""Tests for spatial coverage in ``fairdm.contrib.location.coverage``."""
+"""Tests for spatial coverage in ``fairdm.location.coverage``."""
 
 import pytest
 from django.contrib.gis.geos import Point
@@ -7,8 +7,8 @@ from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory
+from fairdm.location.coverage import Coverage, spatial_coverage
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location.coverage import Coverage, spatial_coverage
 
 
 def at(longitude, latitude):

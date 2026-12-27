@@ -450,7 +450,7 @@ Checked against the code on this branch. Each item names the material above that
   location record has the same shape but no wiring at all", D5, research §3, and "Not settled
   here" on the mount shape for location plugins). `docs/adr/0032-a-location-is-a-value-on-each-record.md`
   replaced the `Point` model with location fields on `Sample`, `Measurement` and `Organization`;
-  `fairdm.contrib.location` holds only the old model's migrations. So D5 is obsolete. Research
+  `fairdm.location` holds only the old model's migrations. So D5 is obsolete. Research
   §3's general answer is what was built: `registry.declare_addressing(model, route, lookup)`
   declares how a record of a model appears in an address, the default is the route `<str:uuid>`
   with the lookup `{"uuid": "uuid"}`, `Plugin.get_base_object` finds the record by the declared

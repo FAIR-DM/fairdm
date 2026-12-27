@@ -16,13 +16,13 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 from import_export import fields, resources
 
-from fairdm.contrib.location.resources import (
+from fairdm.core.measurement.models import Measurement
+from fairdm.core.sample.models import Sample
+from fairdm.location.resources import (
     LOCATION_COLUMNS,
     LocatedResourceMixin,
     location_fields,
 )
-from fairdm.core.measurement.models import Measurement
-from fairdm.core.sample.models import Sample
 
 from .widgets import CellWidget, render_cell
 

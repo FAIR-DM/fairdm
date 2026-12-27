@@ -42,7 +42,7 @@ from fairdm.factories import (
     MeasurementDateFactory,
     PersonFactory,
 )
-from fairdm.contrib.location.forms import LocationField, LocationFormMixin
+from fairdm.location.forms import LocationField, LocationFormMixin
 
 EXAMPLE = Path(__file__).resolve().parents[1]
 PAGE = EXAMPLE.parent / "reference" / "form-and-filter-mixins.md"

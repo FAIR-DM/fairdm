@@ -7,7 +7,7 @@ from django.utils.translation import gettext as _
 from import_export.fields import Field
 from import_export.widgets import FloatWidget
 
-from fairdm.contrib.location.forms import LocationField
+from fairdm.location.forms import LocationField
 
 LOCATION_COLUMNS = (
     "latitude",

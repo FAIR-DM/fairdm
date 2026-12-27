@@ -56,14 +56,14 @@ from fairdm.core.project.validators import (
 from fairdm.core.sample.models import Sample
 from fairdm.core.vocabularies import PROJECT_END, PROJECT_START
 from fairdm.factories import DatasetFactory, OrganizationFactory, ProjectFactory
+from fairdm.location import forms as location_forms
+from fairdm.location import managers as location_managers
+from fairdm.location import resources as location_resources
+from fairdm.location.coverage import Coverage
+from fairdm.location.db import geography_index, location_constraints
+from fairdm.location.managers import Spatial
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location import forms as location_forms
-from fairdm.contrib.location import managers as location_managers
-from fairdm.contrib.location import resources as location_resources
-from fairdm.contrib.location.coverage import Coverage
-from fairdm.contrib.location.db import geography_index, location_constraints
-from fairdm.contrib.location.managers import Spatial
 
 
 def ident(concept):

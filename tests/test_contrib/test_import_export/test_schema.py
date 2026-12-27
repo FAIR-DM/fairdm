@@ -27,9 +27,9 @@ from fairdm.contrib.import_export.schema import (
 from fairdm.contrib.import_export.widgets import render_cell
 from fairdm.core.models import Measurement, Sample
 from fairdm.factories import DatasetFactory
+from fairdm.location.resources import LOCATION_COLUMNS
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location.resources import LOCATION_COLUMNS
 
 ROCK_OWN = [
     "rock_type",

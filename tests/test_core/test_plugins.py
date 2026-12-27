@@ -33,9 +33,9 @@ from fairdm.factories import (
     SampleIdentifierFactory,
     UserFactory,
 )
+from fairdm.location.coverage import Coverage
 from fairdm.plugins import Plugin
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location.coverage import Coverage
 
 
 def _plugin_for(record):

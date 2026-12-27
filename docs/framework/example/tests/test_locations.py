@@ -25,9 +25,9 @@ from fairdm.factories import (
     PersonFactory,
     ProjectFactory,
 )
+from fairdm.location.coverage import spatial_coverage
+from fairdm.location.forms import LocationField
 from fairdm.utils.choices import Visibility
-from fairdm.contrib.location.coverage import spatial_coverage
-from fairdm.contrib.location.forms import LocationField
 
 KARLSRUHE = Point(8.4037, 49.0069, srid=4326)
 
@@ -367,7 +367,7 @@ def test_a_box_across_the_180th_meridian_has_its_west_beyond_its_east(dataset):
 def test_the_sample_forms_carry_the_location_input():
     from fairdm.core.measurement.forms import MeasurementFormMixin
     from fairdm.core.sample.forms import SampleFormMixin
-    from fairdm.contrib.location.forms import LocationFormMixin
+    from fairdm.location.forms import LocationFormMixin
 
     assert issubclass(SampleFormMixin, LocationFormMixin)
     assert issubclass(MeasurementFormMixin, LocationFormMixin)
