@@ -1,13 +1,5 @@
 """Helpers for core records: polymorphic-aware permissions and fieldsets."""
 
-from django.utils.translation import gettext_lazy as _
-
-CORE_PERMISSIONS = [
-    ("add_contributor", _("Can add contributors")),
-    ("modify_contributor", _("Can modify contributors")),
-    ("modify_metadata", _("Can modify metadata")),
-]
-
 
 def get_non_polymorphic_instance(obj):
     """Return an object re-fetched through its polymorphic base's non-polymorphic manager.

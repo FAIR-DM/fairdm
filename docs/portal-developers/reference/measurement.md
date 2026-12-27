@@ -337,7 +337,6 @@ A measurement follows its own dataset for access, not its sample's. The visibili
 |---|---|
 | `ordering` | `["-modified"]` |
 | `default_related_name` | `measurements` |
-| `permissions` | `add_contributor`, `modify_contributor`, `modify_metadata` |
 
 ## Base configuration
 

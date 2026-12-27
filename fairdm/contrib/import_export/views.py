@@ -3,62 +3,15 @@
 from io import StringIO
 
 from django.http import Http404, JsonResponse
-from django.utils.translation import gettext as _
-from django.views.generic import FormView, View
+from django.views.generic import View
 from django.views.generic.detail import SingleObjectMixin
 from django_downloadview import VirtualDownloadView
 
 from fairdm.contrib.import_export.utils import build_metadata
 from fairdm.core.models import Dataset
-from fairdm.forms import Form
-from fairdm.utils.utils import user_guide
 
 from .definitions import get_definition
 from .utils import DataPackage
-
-
-class DatasetPublishConfirm(FormView):
-    """Ask the user to confirm publishing a dataset."""
-
-    name = "get-published"
-    title = _("Get Published")
-    heading_config = {
-        "title": _("Publish your dataset"),
-        "description": _(
-            "Get your dataset formally published. A data repository gives it a DOI (Digital Object Identifier), which you record on the dataset's identifiers page so that the dataset is discoverable and citable in the academic community."
-        ),
-        "links": [
-            {
-                "text": _("Learn more"),
-                "href": user_guide("dataset/get-published"),
-                "icon": "documentation",
-            }
-        ],
-    }
-    sections = {
-        "components.form.default",
-    }
-    form_class = Form
-    form_config = {
-        "submit_button": {
-            "text": _("Confirm submission"),
-            "icon": "fa-solid fa-file-export",
-        },
-    }
-
-    @staticmethod
-    def check(request, instance, **kwargs):
-        """Allow users holding the dataset's publish permission."""
-        user = request.user
-        if not user.is_authenticated:
-            return False
-        return user.has_perm(f"{instance._meta.app_label}.can_publish", instance)
-
-    def get_context_data(self, **kwargs):
-        """Add an empty confirmation form."""
-        context = super().get_context_data(**kwargs)
-        context["form"] = self.form_class()
-        return context
 
 
 class DatasetPackageDownloadView(SingleObjectMixin, VirtualDownloadView):

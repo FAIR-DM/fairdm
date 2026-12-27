@@ -307,42 +307,6 @@ def safe_markdown(content):
     return mark_safe(markdownify(content))
 
 
-@register.filter
-def has_perms(permission_obj, perms):
-    """Check whether any of the comma-separated permissions is in the permission object.
-
-    Args:
-        permission_obj: A collection of permission names.
-        perms: Comma-separated permission names.
-
-    Returns:
-        ``True`` when at least one of them is present.
-    """
-    return any(perm in permission_obj for perm in perms.split(","))
-
-
-@register.simple_tag(takes_context=True)
-def has_permission(context, perms):
-    """Check whether the user holds any of the comma-separated permissions.
-
-    Checks the context's ``user_permissions`` first, then falls back to the user's own permissions.
-
-    Args:
-        context: The template context.
-        perms: Comma-separated permission names.
-
-    Returns:
-        ``True`` when at least one permission is held.
-    """
-    permission_obj = context.get("user_permissions", [])
-    if any(perm in permission_obj for perm in perms.split(",")):
-        return True
-    user = context.get("user", None)
-    if not user:
-        return False
-    return any(user.has_perm(perm) for perm in perms.split(","))
-
-
 @register.simple_tag
 def get_related_field(obj, field_name):
     """Drill down an object's attributes using Django-style double-underscore notation.

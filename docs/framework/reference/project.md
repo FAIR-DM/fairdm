@@ -235,4 +235,4 @@ A project that still has a public dataset cannot be deleted. A project with only
 
 ## Permissions
 
-A project declares `add_contributor`, `modify_contributor` and `modify_metadata`, from `CORE_PERMISSIONS` in `fairdm.core.utils`, and adds `change_project_metadata` and `change_project_settings`, beside Django's four. Who holds each on a record follows the level a person has on it, which the [permissions guide](../guides/permissions.md) sets out.
+A project declares only Django's four. Who holds each on a record follows the level a person has on it, which the [permissions guide](../guides/permissions.md) sets out.

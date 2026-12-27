@@ -75,7 +75,10 @@ def somebody(db):
 def store(user_or_group, codename, record, *, under=None):
     """Store a django-guardian row for a record, under its own type or the one given."""
     content_type = ContentType.objects.get_for_model(under or record)
-    permission = Permission.objects.get(content_type=content_type, codename=codename)
+    # Portals upgrading still hold rows for permissions the models no longer declare.
+    permission, _ = Permission.objects.get_or_create(
+        content_type=content_type, codename=codename, defaults={"name": codename}
+    )
     model = (
         GroupObjectPermission
         if isinstance(user_or_group, Group)

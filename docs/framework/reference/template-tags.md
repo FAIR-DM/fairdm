@@ -188,32 +188,6 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 ```{literalinclude} ../example/reference/templates/reference/tags.html
 :language: django
 :start-at: "{# example: safe-markdown #}"
-:end-before: "{# example: has-perms #}"
-:caption: reference/templates/reference/tags.html
-```
-
-### {py:func}`~fairdm.templatetags.fairdm.has_perms`
-
-- **Signature**: `{{ permissions|has_perms:names }}`, a filter.
-- **Accepts**: A collection of permission names, and permission names separated by commas with no spaces.
-- **Returns**: `True` when the collection holds at least one of them.
-
-```{literalinclude} ../example/reference/templates/reference/tags.html
-:language: django
-:start-at: "{# example: has-perms #}"
-:end-before: "{# example: has-permission #}"
-:caption: reference/templates/reference/tags.html
-```
-
-### {py:func}`~fairdm.templatetags.fairdm.has_permission`
-
-- **Signature**: `{% has_permission names %}`, a simple tag.
-- **Accepts**: Permission names separated by commas with no spaces.
-- **Returns**: `True` when `user_permissions` in the context holds one of them, or failing that when `user` holds one for the whole portal. It never asks about a particular record, and [`holds_level`](#holds-level-tag) does.
-
-```{literalinclude} ../example/reference/templates/reference/tags.html
-:language: django
-:start-at: "{# example: has-permission #}"
 :end-before: "{# example: get-related-field #}"
 :caption: reference/templates/reference/tags.html
 ```

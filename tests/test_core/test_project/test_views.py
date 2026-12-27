@@ -273,8 +273,6 @@ class TestProjectCreateViewExtended:
             "view_project",
             "change_project",
             "delete_project",
-            "change_project_metadata",
-            "change_project_settings",
         ]
         for perm in expected_perms:
             assert user.has_perm(perm, project), f"Missing permission: {perm}"

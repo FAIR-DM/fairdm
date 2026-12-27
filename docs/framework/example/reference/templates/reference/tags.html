@@ -42,12 +42,6 @@
 {# example: safe-markdown #}
 {{ project.description|safe_markdown }}
 
-{# example: has-perms #}
-{% if perms_list|has_perms:"project.change_project,project.delete_project" %}Editor{% endif %}
-
-{# example: has-permission #}
-{% has_permission "dataset.change_dataset" as may_edit %}
-
 {# example: get-related-field #}
 {% get_related_field sample "dataset__project__name" as found %}
 

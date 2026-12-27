@@ -416,7 +416,6 @@ Every sample type inherits these methods. The examples call them on a core and o
 |---|---|
 | `ordering` | `["added"]` |
 | `default_related_name` | `samples` |
-| `permissions` | `add_contributor`, `modify_contributor`, `modify_metadata`, `import_data` |
 
 ## Base configuration
 

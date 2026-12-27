@@ -23,7 +23,6 @@ You give roles on a person's page, as [Portal roles](../guides/portal-roles.md) 
 | Can view, add, change and delete | Literature items |
 | Can view, add, change and delete | Contributions, the credits that carry a level |
 | Can import data into dataset | Datasets |
-| Can publish dataset | Datasets |
 
 ## Community Manager
 

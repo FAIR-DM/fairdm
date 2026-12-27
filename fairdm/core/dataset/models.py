@@ -27,7 +27,6 @@ from ..abstract import (
     VisibleModel,
 )
 from ..managers import RecordLevelMixin, no_private_project
-from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -350,11 +349,7 @@ class Dataset(VisibleModel):
             trigram_index("uuid", "dataset_uuid_trgm_idx"),
         ]
         permissions = [
-            *CORE_PERMISSIONS,
             ("import_data", _("Can import data into dataset")),
-            ("can_publish", _("Can publish dataset")),
-            ("change_dataset_metadata", _("Can edit dataset metadata")),
-            ("change_dataset_settings", _("Can change dataset settings")),
         ]
 
     @property

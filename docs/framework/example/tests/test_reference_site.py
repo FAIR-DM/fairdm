@@ -256,8 +256,6 @@ def test_the_tag_examples_return_what_the_page_says():
         render("{% has_permission 'a.b' as x %}{{ x }}", user_permissions=["a.b"])
         == "True"
     )
-    assert render("{{ perms|has_perms:'a.b,c.d' }}", perms=["c.d"]) == "True"
-    assert render("{{ perms|has_perms:'a.b' }}", perms=["c.d"]) == "False"
 
 
 @pytest.mark.django_db
@@ -1102,20 +1100,8 @@ def test_each_codename_needs_the_level_the_table_gives():
         for a in ("add", "change")
         for m in ("project", "dataset", "sample", "measurement")
     }
-    edit |= {
-        "import_data",
-        "modify_metadata",
-        "change_project_metadata",
-        "change_dataset_metadata",
-    }
+    edit |= {"import_data"}
     manage = {f"delete_{m}" for m in ("project", "dataset", "sample", "measurement")}
-    manage |= {
-        "add_contributor",
-        "modify_contributor",
-        "change_project_settings",
-        "change_dataset_settings",
-        "can_publish",
-    }
     for level, names in (
         (ContributionLevel.VIEW, view),
         (ContributionLevel.EDIT, edit),

@@ -23,7 +23,6 @@ from ..abstract import (
     LocatedModel,
 )
 from ..managers import PolymorphicManager
-from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -115,9 +114,6 @@ class Measurement(  # type: ignore[misc]
             geography_index("measurement_location_geog_idx"),
         ]
         constraints = location_constraints()
-        permissions = [
-            *CORE_PERMISSIONS,
-        ]
 
     def __str__(self):
         """Show the measurement's value, else its name, else its portal ID."""

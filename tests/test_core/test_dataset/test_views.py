@@ -447,8 +447,6 @@ class TestDatasetCreatePagePermissionAssignment:
             "view_dataset",
             "change_dataset",
             "delete_dataset",
-            "change_dataset_metadata",
-            "change_dataset_settings",
         ]:
             assert user.has_perm(f"dataset.{perm}", dataset), (
                 f"Missing permission: {perm}"

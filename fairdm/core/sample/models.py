@@ -22,7 +22,6 @@ from ..abstract import (
     BasePolymorphicModel,
     LocatedModel,
 )
-from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -112,10 +111,6 @@ class Sample(  # type: ignore[misc]
             geography_index("sample_location_geog_idx"),
         ]
         constraints = location_constraints()
-        permissions = [
-            *CORE_PERMISSIONS,
-            ("import_data", _("Can import sample data")),
-        ]
 
     def __str__(self):
         """Use the sample's name."""

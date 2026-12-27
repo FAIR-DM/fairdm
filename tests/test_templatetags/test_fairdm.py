@@ -14,7 +14,6 @@ from easy_thumbnails.exceptions import InvalidImageFormatError
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.templatetags import fairdm as fairdm_tags
 from fairdm.templatetags.fairdm import (
-    has_permission,
     on_menu_page,
     on_own_profile,
     safe_markdown,
@@ -36,40 +35,6 @@ class TestSafeMarkdown:
 
         assert "<strong>bold</strong>" in rendered
         assert "&lt;strong&gt;" not in rendered
-
-
-@pytest.mark.django_db
-class TestHasPermissionTag:
-    def test_a_permission_named_in_the_context_list_is_admitted(self):
-        assert has_permission(
-            {"user_permissions": ["dataset.change_dataset"]}, "dataset.change_dataset"
-        )
-
-    def test_no_user_in_context_is_refused(self):
-        assert not has_permission({}, "dataset.change_dataset")
-
-    def test_belonging_to_a_group_named_data_administrators_grants_nothing_on_its_own(
-        self,
-    ):
-        from django.contrib.auth.models import Group
-
-        legacy_named_group = Group.objects.create(name="Data Administrators")
-        member = PersonFactory()
-        member.groups.add(legacy_named_group)
-
-        assert not has_permission({"user": member}, "dataset.change_dataset")
-
-    def test_a_person_actually_holding_the_permission_is_admitted(self):
-        from django.contrib.auth.models import Permission
-
-        person = PersonFactory()
-        person.user_permissions.add(
-            Permission.objects.get(
-                content_type__app_label="dataset", codename="change_dataset"
-            )
-        )
-
-        assert has_permission({"user": person}, "dataset.change_dataset")
 
 
 @pytest.mark.django_db

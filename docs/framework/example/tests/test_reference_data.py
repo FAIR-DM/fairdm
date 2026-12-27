@@ -119,13 +119,7 @@ def test_the_project_fields_are_the_ones_the_page_lists():
         "project_name_trgm_idx",
         "project_uuid_trgm_idx",
     ]
-    assert {codename for codename, _ in Project._meta.permissions} == {
-        "add_contributor",
-        "modify_contributor",
-        "modify_metadata",
-        "change_project_metadata",
-        "change_project_settings",
-    }
+    assert Project._meta.permissions == []
 
 
 def test_the_status_choices_and_badge_colours():
@@ -321,15 +315,7 @@ def test_the_dataset_fields_are_the_ones_the_page_lists():
         "dataset_name_trgm_idx",
         "dataset_uuid_trgm_idx",
     ]
-    assert {codename for codename, _ in Dataset._meta.permissions} == {
-        "add_contributor",
-        "modify_contributor",
-        "modify_metadata",
-        "import_data",
-        "can_publish",
-        "change_dataset_metadata",
-        "change_dataset_settings",
-    }
+    assert {codename for codename, _ in Dataset._meta.permissions} == {"import_data"}
 
 
 @pytest.mark.django_db
