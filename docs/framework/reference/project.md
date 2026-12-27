@@ -6,7 +6,7 @@ A project is one of the four [records](../guides/records.md), so it has the fiel
 
 ## Fields
 
-A project declares these fields beyond the ones every record has.
+A project declares these fields beyond the ones every record has. `visibility` and `created_by` come from `VisibleModel`, the abstract model in `fairdm.core.abstract` that a project and a dataset share, so the two behave the same way.
 
 | Field | Type | Default | What it holds | Accepts |
 |---|---|---|---|---|

@@ -25,6 +25,20 @@ A portal ID is the record's `uuid`, and the first letter says which kind of reco
 :end-before: def follow_permalink
 ```
 
+### {py:func}`~fairdm.contrib.portal_id_prefix`
+
+- **Signature**: `portal_id_prefix(model_label)`
+- **Accepts**: The model as `"app_label.ModelName"`, such as `"sample.Sample"`.
+- **Returns**: The single letter that model's portal IDs start with.
+- **Raises**: `ValueError` when the model is not one of the five that have a portal ID.
+- **What it does**: Reads the letter from `fairdm.contrib.CORE_MAPPING`, the one place the letters are declared. The `uuid` fields of the core models call it for their `prefix`.
+
+```python
+from fairdm.contrib import portal_id_prefix
+
+portal_id_prefix("dataset.Dataset")  # "d"
+```
+
 ### `OVERVIEW_URL_NAMES`
 
 - **Type**: A dict from the letter of a portal ID to the URL name of that kind of record's overview.

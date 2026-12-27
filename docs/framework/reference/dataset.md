@@ -6,7 +6,7 @@ A dataset is one of the four [records](../guides/records.md), so it has the fiel
 
 ## Fields
 
-A dataset declares these fields beyond the ones every record has.
+A dataset declares these fields beyond the ones every record has. `visibility` and `created_by` come from `VisibleModel`, the abstract model in `fairdm.core.abstract` that a project and a dataset share. It also deletes inside a savepoint, so a caught refusal to delete leaves the transaction usable.
 
 | Field | Type | Default | What it holds | Accepts |
 |---|---|---|---|---|

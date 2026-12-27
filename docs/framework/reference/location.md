@@ -14,7 +14,7 @@ Three fields hold a place, and a model that declares them has the queryset metho
 | `location_elevation` | `FloatField` | `None` | Metres above mean sea level, negative below it | Any number. Needs a `location` |
 | `location_uncertainty` | `FloatField` | `None` | Metres from the point within which the true place lies | Zero or more. Needs a `location` |
 
-A {py:class}`~fairdm.core.sample.models.Sample` and a {py:class}`~fairdm.core.measurement.models.Measurement` declare all three, so every type registered from either inherits them. A portal's own type may not declare a field with one of these names. {py:class}`~fairdm.contrib.contributors.models.Organization` declares `location`, and has the properties `lat` and `lon`, which are `None` while it has no point.
+A {py:class}`~fairdm.core.sample.models.Sample` and a {py:class}`~fairdm.core.measurement.models.Measurement` get all three by extending `LocatedModel`, an abstract model in `fairdm.core.abstract` that declares the fields and nothing else. Every type registered from either inherits them. `LocatedModel` leaves the two constraints and the index to each concrete model's own `Meta`, so a sample type that declares a `Meta` of its own lists them there. A portal's own type may not declare a field with one of these names. {py:class}`~fairdm.contrib.contributors.models.Organization` declares `location`, and has the properties `lat` and `lon`, which are `None` while it has no point.
 
 ```{literalinclude} ../example/reference/location.py
 :language: python

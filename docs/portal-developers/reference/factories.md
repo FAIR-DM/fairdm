@@ -24,6 +24,14 @@ Every factory on this page is imported from `fairdm.factories`. Each factory is 
 - A record holds one description and one date of each type, which is why the types differ.
 - The factories do not create identifiers, keywords or credits. Use the metadata factories below, or `ContributionFactory`.
 
+All four factories build these arguments with one function, `typed_rows(row_factory, name)` in `fairdm.factories.utils`. It returns the post-generation declaration for `name`, which is `"descriptions"` or `"dates"`, from the factory for the row model. A type's own factory needs nothing of it, because `SampleFactory` and `MeasurementFactory` already declare both arguments. Use `typed_rows` for a factory of your own that does not extend them, and that makes a record with typed rows:
+
+```python
+from fairdm.factories.utils import typed_rows
+
+descriptions = typed_rows(ProjectDescriptionFactory, "descriptions")
+```
+
 The valid types for each record kind, by identifier, are:
 
 | Record | `descriptions__types` | `dates__types` |
