@@ -583,6 +583,21 @@ class TestSampleRelationRefusals:
             )
 
 
+    def test_a_three_sample_loop_is_refused_on_direct_save(self, dataset):
+        sample_a = RockSampleFactory(dataset=dataset)
+        sample_b = RockSampleFactory(dataset=dataset)
+        sample_c = RockSampleFactory(dataset=dataset)
+        SampleRelation.objects.create(source=sample_a, target=sample_b, type="child_of")
+        SampleRelation.objects.create(source=sample_b, target=sample_c, type="child_of")
+
+        with pytest.raises(ValidationError):
+            SampleRelation.objects.create(
+                source=sample_c, target=sample_a, type="child_of"
+            )
+
+        assert not SampleRelation.objects.filter(source=sample_c).exists()
+
+
 @pytest.mark.django_db
 class TestSingleTraversalImplementation:
     def test_get_descendants_matches_the_queryset(self, sample_hierarchy_chain):
