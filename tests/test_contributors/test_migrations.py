@@ -45,9 +45,7 @@ def historical_apps():
 @pytest.fixture
 def upgrade(historical_apps):
     """Run the data step against the historical models, as the executor does."""
-    module = importlib.import_module(
-        f"fairdm.contributors.migrations.{MIGRATION}"
-    )
+    module = importlib.import_module(f"fairdm.contributors.migrations.{MIGRATION}")
 
     def run():
         module.convert_stored_permissions(
@@ -526,11 +524,21 @@ class TestDeleteCreditsWithNoContributor:
 
 @pytest.mark.django_db
 class TestScheduledTasksFollowTheMovedApp:
-    @staticmethod
-    def migration():
-        return importlib.import_module(
-            "fairdm.contributors.migrations.0037_scheduled_tasks_follow_the_moved_app"
+    MIGRATION = "0037_scheduled_tasks_follow_the_moved_app"
+
+    @pytest.fixture(scope="class")
+    def historical(self):
+        with override_settings(MIGRATION_MODULES={}):
+            loader = MigrationLoader(None, ignore_no_migrations=True)
+            return loader.project_state(
+                ("contributors", self.MIGRATION), at_end=False
+            ).apps
+
+    def run(self, historical, direction):
+        module = importlib.import_module(
+            f"fairdm.contributors.migrations.{self.MIGRATION}"
         )
+        getattr(module, direction)(historical, SimpleNamespace(connection=connection))
 
     @staticmethod
     def schedule(name, task):
@@ -539,27 +547,27 @@ class TestScheduledTasksFollowTheMovedApp:
         every = IntervalSchedule.objects.get_or_create(every=1, period="days")[0]
         return PeriodicTask.objects.create(name=name, task=task, interval=every)
 
-    def test_a_schedule_of_the_old_path_names_the_new_one(self):
-        from django.apps import apps
+    def test_a_schedule_of_the_old_path_names_the_new_one(self, historical):
+        from django_celery_beat.models import PeriodicTasks
 
         moved = self.schedule(
             "moved", "fairdm.contrib.contributors.tasks.refresh_all_contributors"
         )
         other = self.schedule("other", "fairdm.contrib.import_export.tasks.discard")
+        before = PeriodicTasks.last_change()
 
-        self.migration().forwards(apps, None)
+        self.run(historical, "forwards")
 
         moved.refresh_from_db()
         other.refresh_from_db()
         assert moved.task == "fairdm.contributors.tasks.refresh_all_contributors"
         assert other.task == "fairdm.contrib.import_export.tasks.discard"
+        assert PeriodicTasks.last_change() != before
 
-    def test_reversing_restores_the_old_path(self):
-        from django.apps import apps
-
+    def test_reversing_restores_the_old_path(self, historical):
         moved = self.schedule("moved", "fairdm.contributors.tasks.sync_identifier")
 
-        self.migration().backwards(apps, None)
+        self.run(historical, "backwards")
 
         moved.refresh_from_db()
         assert moved.task == "fairdm.contrib.contributors.tasks.sync_identifier"

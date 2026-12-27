@@ -221,7 +221,7 @@ def _reassign_affiliations(keep: Person, discard: Person) -> None:
 
 
 def _reassign_allauth_records(keep: Person, discard: Person) -> None:
-    """Transfer allauth EmailAddress and SocialAccount records to person_keep.
+    """Transfer allauth EmailAddress and SocialAccount records to keep.
 
     The kept person's primary address stays their only primary one. The address the
     discarded person was credited under becomes an unconfirmed address of the kept
@@ -288,7 +288,7 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
 
 
 def _invalidate_sessions(person: Person) -> None:
-    """End every session person_discard is signed in with.
+    """End every session the discarded person is signed in with.
 
     allauth records each sign-in against the account, so only that person's sessions
     are read.
