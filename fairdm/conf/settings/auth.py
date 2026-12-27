@@ -35,13 +35,12 @@ AUTH_PASSWORD_VALIDATORS = [
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
-    # Replaces raw guardian: normalises a polymorphic instance to its base before the
-    # object-level check. Registered directly so it does not depend on the backends below.
-    "fairdm.core.permissions.PolymorphicObjectPermissionBackend",
-    "fairdm.contrib.contributors.permissions.OrganizationPermissionBackend",
-    "fairdm.contrib.contributors.permissions.RecordLevelBackend",
+    # Replaces guardian's own backend: normalises a polymorphic instance to its base
+    # before the object-level check, and derives manage_organization on an organisation.
+    "fairdm.backends.PolymorphicObjectPermissionBackend",
+    "fairdm.backends.RecordLevelBackend",
     # Registered last: a portal role's rights apply to records its members are not listed on.
-    "fairdm.permissions.PortalRolePermissionBackend",
+    "fairdm.backends.PortalRolePermissionBackend",
 ]
 
 # guardian.W001 compares backend paths as strings and cannot see the subclasses listed above.

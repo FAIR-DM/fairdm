@@ -6,6 +6,7 @@ import re
 import threading
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import requests
@@ -14,7 +15,17 @@ from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.core.signals import request_finished, request_started
 
-from fairdm.factories import DatasetFactory, ProjectFactory, UserFactory
+from demo.factories import ExampleMeasurementFactory, RockSampleFactory
+from fairdm.contrib.contributors.models import Affiliation
+from fairdm.factories import (
+    AffiliationFactory,
+    ContributionFactory,
+    DatasetFactory,
+    OrganizationFactory,
+    PersonFactory,
+    ProjectFactory,
+    UserFactory,
+)
 from fairdm.utils.choices import Visibility
 from tests.test_contrib.test_autocomplete.conftest import in_request  # noqa: F401
 
@@ -487,3 +498,70 @@ def resolver(monkeypatch):
     stub = ResolverStub()
     monkeypatch.setattr("fairdm.core.identifiers.requests.head", stub.head)
     return stub
+
+
+@pytest.fixture
+def person(db):
+    p = PersonFactory(email="claimed@example.com", is_active=True, is_claimed=True)
+    p.set_password("testpass123")
+    p.save()
+    return p
+
+
+@pytest.fixture
+def organization(db):
+    return OrganizationFactory(name="Test University")
+
+
+@pytest.fixture
+def record_chain(db):
+    """A project, a dataset in it, a sample in that dataset, and a measurement of the
+    sample.
+
+    The measurement belongs to a second dataset of the same project, so it is not in
+    its sample's dataset.
+    """
+    project = ProjectFactory()
+    dataset = DatasetFactory(project=project)
+    other_dataset = DatasetFactory(project=project)
+    sample = RockSampleFactory(dataset=dataset)
+    measurement = ExampleMeasurementFactory(dataset=other_dataset, sample=sample)
+    return SimpleNamespace(
+        project=project,
+        dataset=dataset,
+        other_dataset=other_dataset,
+        sample=sample,
+        measurement=measurement,
+    )
+
+
+@pytest.fixture
+def grant():
+    """Credit a person on a record at a level, and return the contribution."""
+
+    def give(record, person, level):
+        return ContributionFactory(
+            content_object=record, contributor=person, level=level
+        )
+
+    return give
+
+
+@pytest.fixture
+def superuser(db):
+    return UserFactory(
+        email="admin@example.com",
+        is_staff=True,
+        is_superuser=True,
+        is_active=True,
+    )
+
+
+@pytest.fixture
+def owner_affiliation(db, person, organization):
+    return AffiliationFactory(
+        person=person,
+        organization=organization,
+        type=Affiliation.MembershipType.OWNER,
+        is_primary=True,
+    )

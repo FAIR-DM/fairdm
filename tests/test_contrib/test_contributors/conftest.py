@@ -59,14 +59,6 @@ def off_vocabulary_role(db):
 
 
 @pytest.fixture
-def person(db):
-    p = PersonFactory(email="claimed@example.com", is_active=True, is_claimed=True)
-    p.set_password("testpass123")
-    p.save()
-    return p
-
-
-@pytest.fixture
 def unclaimed_person(db):
     return Person.objects.create_unclaimed(
         first_name="Jane",
@@ -83,24 +75,9 @@ def community_manager(db):
 
 
 @pytest.fixture
-def superuser(db):
-    return UserFactory(
-        email="admin@example.com",
-        is_staff=True,
-        is_superuser=True,
-        is_active=True,
-    )
-
-
-@pytest.fixture
 def admin_client(client, superuser):
     client.force_login(superuser)
     return client
-
-
-@pytest.fixture
-def organization(db):
-    return OrganizationFactory(name="Test University")
 
 
 @pytest.fixture
@@ -125,16 +102,6 @@ def affiliation(db, person, organization):
         person=person,
         organization=organization,
         type=Affiliation.MembershipType.MEMBER,
-    )
-
-
-@pytest.fixture
-def owner_affiliation(db, person, organization):
-    return AffiliationFactory(
-        person=person,
-        organization=organization,
-        type=Affiliation.MembershipType.OWNER,
-        is_primary=True,
     )
 
 
@@ -400,40 +367,6 @@ def organization_profile_data():
         "website": "https://example.org",
         "links": "https://example.net/wiki\nhttps://example.org/news",
     }
-
-
-@pytest.fixture
-def record_chain(db):
-    """A project, a dataset in it, a sample in that dataset, and a measurement of the
-    sample.
-
-    The measurement belongs to a second dataset of the same project, so it is not in its
-    sample's dataset.
-    """
-    project = ProjectFactory()
-    dataset = DatasetFactory(project=project)
-    other_dataset = DatasetFactory(project=project)
-    sample = RockSampleFactory(dataset=dataset)
-    measurement = ExampleMeasurementFactory(dataset=other_dataset, sample=sample)
-    return SimpleNamespace(
-        project=project,
-        dataset=dataset,
-        other_dataset=other_dataset,
-        sample=sample,
-        measurement=measurement,
-    )
-
-
-@pytest.fixture
-def grant():
-    """Credit a person on a record at a level, and return the contribution."""
-
-    def give(record, person, level):
-        return ContributionFactory(
-            content_object=record, contributor=person, level=level
-        )
-
-    return give
 
 
 class FakeResponse:

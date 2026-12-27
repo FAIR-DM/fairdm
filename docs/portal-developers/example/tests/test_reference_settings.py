@@ -785,10 +785,9 @@ class TestListsInOrder:
         assert production()["AUTHENTICATION_BACKENDS"] == [
             "django.contrib.auth.backends.ModelBackend",
             "allauth.account.auth_backends.AuthenticationBackend",
-            "fairdm.core.permissions.PolymorphicObjectPermissionBackend",
-            "fairdm.contrib.contributors.permissions.OrganizationPermissionBackend",
-            "fairdm.contrib.contributors.permissions.RecordLevelBackend",
-            "fairdm.permissions.PortalRolePermissionBackend",
+            "fairdm.backends.PolymorphicObjectPermissionBackend",
+            "fairdm.backends.RecordLevelBackend",
+            "fairdm.backends.PortalRolePermissionBackend",
         ]
 
     def test_password_hashers_and_validators(self):

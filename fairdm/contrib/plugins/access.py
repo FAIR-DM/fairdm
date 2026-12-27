@@ -98,7 +98,7 @@ def has_perm(request: HttpRequest, permission: str, obj: Model | None = None) ->
     Returns:
         True when the user holds the permission on the record, or with no record, for the
         whole model. On a record, a model-wide grant counts only when it is held through a
-        shipped portal role (:mod:`fairdm.permissions`).
+        shipped portal role (:mod:`fairdm.backends`).
     """
     cache: dict[tuple[Any, ...], bool] = getattr(request, _MEMO_ATTR, None)
     if cache is None:
