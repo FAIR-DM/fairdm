@@ -8,6 +8,7 @@ from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db.models import PointField
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
+from django.db import transaction
 from django.db.models import Manager, Model, QuerySet
 from django.urls import NoReverseMatch, reverse
 from django.utils.functional import Promise, cached_property
@@ -350,6 +351,15 @@ class VisibleModel(BaseModel):
 
     class Meta:
         abstract = True
+
+    def delete(self, *args, **kwargs):
+        """Delete the record in its own savepoint.
+
+        Deleting a published dataset, or a project with public datasets, is refused from a
+        ``pre_delete`` receiver. The savepoint keeps a transaction that catches the refusal usable.
+        """
+        with transaction.atomic():
+            return super().delete(*args, **kwargs)
 
 
 # PolymorphicModel must be listed first, or polymorphic behaviour breaks across relations and queries.

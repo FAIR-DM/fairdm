@@ -14,7 +14,6 @@ A registered sample or measurement type's viewset is built by
 
 from __future__ import annotations
 
-from django.db import transaction
 from django.db.models import (
     Prefetch,
     ProtectedError,
@@ -109,10 +108,7 @@ class BaseViewSet(FormatsViewSetMixin, ModelViewSet):
         if not self.request.user or not self.request.user.is_authenticated:
             raise PermissionDenied("Authentication is required to delete objects.")
         try:
-            # A refusal raised inside the delete would otherwise leave an enclosing transaction
-            # unusable, so the delete runs in its own savepoint.
-            with transaction.atomic():
-                instance.delete()
+            instance.delete()
         except PublishedDatasetProtect as error:
             if isinstance(instance, Dataset):
                 reason = _("A published dataset cannot be deleted.")

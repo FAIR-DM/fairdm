@@ -11,7 +11,6 @@ from collections import Counter
 from typing import ClassVar
 
 from django.contrib import messages
-from django.db import transaction
 from django.forms import modelform_factory
 from django.http import Http404
 from django.urls import reverse
@@ -644,10 +643,7 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
     def form_valid(self, form):
         """Draw the page again in its protected state when a dataset blocks deleting."""
         try:
-            # The refusal is raised from inside the delete, so it runs in its own savepoint and
-            # the page can still query once the refusal is caught.
-            with transaction.atomic():
-                return super().form_valid(form)
+            return super().form_valid(form)
         except PublishedDatasetProtect:
             # The dataset may have been published after this request read it.
             if isinstance(self.base_object, Dataset):
