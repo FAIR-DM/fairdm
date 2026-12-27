@@ -4,6 +4,7 @@ from django.urls import reverse
 from django.views.generic import RedirectView
 from shortuuid import ShortUUID
 
+from fairdm.contrib import CORE_MAPPING
 from fairdm.contrib.contributors.models import Contributor
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
@@ -23,11 +24,8 @@ PORTAL_ID_PATTERN = (
 )
 
 OVERVIEW_URL_NAMES = {
-    "p": "project:overview",
-    "d": "dataset:overview",
-    "s": "sample:overview",
-    "m": "measurement:overview",
-    "c": "contributor:overview",
+    letter: f"{label.split('.')[1].lower()}:overview"
+    for letter, label in CORE_MAPPING.items()
 }
 
 

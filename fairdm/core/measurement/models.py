@@ -4,13 +4,13 @@ from typing import NamedTuple
 
 from controlled_vocabularies.fields import ConceptField
 from controlled_vocabularies.models import Record
-from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis import geos
 from django.utils.functional import Promise, classproperty
 from django.utils.translation import gettext_lazy as _
 from pint.errors import DimensionalityError
 from shortuuid.django_fields import ShortUUIDField
 
+from fairdm.contrib import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
 from fairdm.utils.location.db import geography_index, location_constraints
@@ -74,29 +74,20 @@ class Measurement(BasePolymorphicModel, LocatedModel):
     CONTRIBUTOR_ROLES = f"{CONTRIBUTOR_ROLES}/measurement"
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/measurement"
     DATE_TYPES = f"{DATE_TYPES}/measurement"
+    IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/measurement"
 
     objects = PolymorphicManager.from_queryset(MeasurementQuerySet)()  # type: ignore[assignment,misc]
-
-    dataset = models.ForeignKey(
-        "dataset.Dataset",
-        verbose_name=_("dataset"),
-        help_text=_("The original dataset this measurement first appeared in."),
-        related_name="measurements",
-        on_delete=models.CASCADE,
-    )
 
     uuid = ShortUUIDField(
         editable=False,
         unique=True,
-        prefix="m",
+        prefix=portal_id_prefix("measurement.Measurement"),
         verbose_name=_("UUID"),
         help_text=_(
             "A short, unique identifier generated automatically when the "
             "measurement is created. Cannot be edited afterwards."
         ),
     )
-
-    contributors = GenericRelation("contributors.Contribution")
 
     sample = models.ForeignKey(
         "sample.Sample",
@@ -105,17 +96,6 @@ class Measurement(BasePolymorphicModel, LocatedModel):
         # RESTRICT, not PROTECT: PROTECT refuses even when the measurement is deleted in the
         # same operation, so no dataset holding samples and measurements could be deleted.
         on_delete=models.RESTRICT,
-    )
-
-    local_id = models.CharField(
-        _("Local ID"),
-        max_length=255,
-        help_text=_(
-            "An alphanumeric identifier used by the creator/s to identify this measurement within the context of a specific dataset"
-        ),
-        null=True,
-        blank=True,
-        db_index=True,
     )
 
     class Meta:

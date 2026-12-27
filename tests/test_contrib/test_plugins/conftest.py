@@ -23,7 +23,7 @@ def user(db):
 def project(db):
     return Project.objects.create(
         name="Test Project",
-        visibility=Project.VISIBILITY.PUBLIC,
+        visibility=Project.VISIBILITY_CHOICES.PUBLIC,
         status=Project.STATUS_CHOICES.IN_PROGRESS,
     )
 

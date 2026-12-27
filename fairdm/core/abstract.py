@@ -4,12 +4,12 @@ import re
 from html import unescape
 
 from controlled_vocabularies.fields import MultiConceptField
+from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db.models import PointField
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
 from django.db.models import Manager, Model, QuerySet
 from django.urls import NoReverseMatch, reverse
-from django.utils.decorators import classonlymethod
 from django.utils.functional import Promise, cached_property
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
@@ -24,8 +24,10 @@ from fairdm.db import models
 from fairdm.db.fields import PartialDateField
 from fairdm.db.models import PolymorphicModel
 from fairdm.models import TaggedItem
-from fairdm.utils import default_image_path, get_inheritance_chain
+from fairdm.utils import default_image_path
+from fairdm.utils.choices import Visibility
 from fairdm.utils.markdown import markdownify
+from fairdm.utils.models import PolymorphicMixin
 
 from .vocabularies import ABSTRACT, ISNI, collection_members
 
@@ -60,6 +62,9 @@ class BaseModel(models.Model):
         help_text=_("Settings a portal stores on the record for its own use."),
         null=True,
         blank=True,
+    )
+    contributors = GenericRelation(
+        "contributors.Contribution", related_query_name="%(class)s"
     )
 
     class Meta:
@@ -309,18 +314,70 @@ class LocatedModel(models.Model):
         abstract = True
 
 
+class VisibleModel(BaseModel):
+    """Abstract base for the records that carry their own visibility: projects and datasets.
+
+    Attributes:
+        VISIBILITY_CHOICES: The values ``visibility`` takes.
+        visibility: Who may see the record's metadata. A record is private until it is set otherwise.
+        created_by: The person who created the record, set by the server and never editable.
+    """
+
+    VISIBILITY_CHOICES = Visibility
+
+    visibility = models.IntegerField(
+        _("visibility"),
+        choices=VISIBILITY_CHOICES,
+        default=VISIBILITY_CHOICES.PRIVATE,
+        db_index=True,
+        help_text=_("Whether the record is private to its team or public."),
+    )
+    # Not editable: the creator is written server-side only, never through a form, the admin
+    # or a serializer field.
+    created_by = models.ForeignKey(
+        "contributors.Person",
+        on_delete=models.SET_NULL,
+        related_name="created_%(class)ss",
+        verbose_name=_("created by"),
+        help_text=_(
+            "The user who created this record. Left unset if that user's account has since "
+            "been removed."
+        ),
+        null=True,
+        blank=True,
+        editable=False,
+    )
+
+    class Meta:
+        abstract = True
+
+
 # PolymorphicModel must be listed first, or polymorphic behaviour breaks across relations and queries.
-class BasePolymorphicModel(PolymorphicModel, BaseModel):  # type: ignore[misc]
-    """Abstract base for the polymorphic core records (samples and measurements)."""
+class BasePolymorphicModel(PolymorphicMixin, PolymorphicModel, BaseModel):  # type: ignore[misc]
+    """Abstract base for the polymorphic core records (samples and measurements).
 
-    @classonlymethod
-    def get_inheritance_chain(cls):
-        """Return the chain of classes from the concrete model up to its polymorphic base.
+    Attributes:
+        dataset: The dataset the record belongs to.
+        local_id: The creators' own identifier for the record within its dataset.
+    """
 
-        Returns:
-            The classes in the inheritance chain.
-        """
-        return get_inheritance_chain(cls, cls.type_of)
+    dataset = models.ForeignKey(
+        "dataset.Dataset",
+        verbose_name=_("dataset"),
+        help_text=_("The dataset this record belongs to."),
+        related_name="%(class)ss",
+        on_delete=models.CASCADE,
+    )
+    local_id = models.CharField(
+        _("Local ID"),
+        max_length=255,
+        help_text=_(
+            "An alphanumeric identifier the creators use for this record within its dataset."
+        ),
+        null=True,
+        blank=True,
+        db_index=True,
+    )
 
     def get_api_route_name(self):
         """Return the route of the record's own type: ``samples-<plural name>``.

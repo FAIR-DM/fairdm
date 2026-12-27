@@ -29,6 +29,7 @@ from mvp.models import PreferencesMixin
 from ordered_model.models import OrderedModel
 from shortuuid.django_fields import ShortUUIDField
 
+from fairdm.contrib import portal_id_prefix
 from fairdm.core.abstract import AbstractIdentifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
@@ -102,7 +103,7 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
     uuid = ShortUUIDField(
         editable=False,
         unique=True,
-        prefix="c",
+        prefix=portal_id_prefix("contributors.Contributor"),
         verbose_name=_("UUID"),
         help_text=_("The contributor's public identifier."),
     )

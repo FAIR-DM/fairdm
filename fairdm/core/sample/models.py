@@ -1,7 +1,6 @@
 """Models for samples and their related descriptions, dates, identifiers and relations."""
 
 from controlled_vocabularies.fields import ConceptField
-from django.contrib.contenttypes.fields import GenericRelation
 from django.core.exceptions import ValidationError
 from django.db import models as django_models
 from django.db.models.signals import pre_save
@@ -11,6 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from polymorphic.managers import PolymorphicManager
 from shortuuid.django_fields import ShortUUIDField
 
+from fairdm.contrib import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
 from fairdm.utils.location.db import geography_index, location_constraints
@@ -63,33 +63,17 @@ class Sample(BasePolymorphicModel, LocatedModel):
     CONTRIBUTOR_ROLES = f"{CONTRIBUTOR_ROLES}/sample"
     DATE_TYPES = f"{DATE_TYPES}/sample"
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/sample"
-
-    dataset = models.ForeignKey(
-        "dataset.Dataset",
-        verbose_name=_("dataset"),
-        help_text=_("The original dataset this sample first appeared in."),
-        related_name="samples",
-        on_delete=models.CASCADE,
-    )
+    IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/sample"
 
     uuid = ShortUUIDField(
         editable=False,
         unique=True,
-        prefix="s",
+        prefix=portal_id_prefix("sample.Sample"),
         verbose_name=_("UUID"),
         help_text=_(
             "A unique identifier generated automatically when the sample is created. It cannot "
             "be edited."
         ),
-    )
-    local_id = models.CharField(
-        _("Local ID"),
-        max_length=255,
-        help_text=_(
-            "An alphanumeric identifier used by the creator/s to identify the sample within the context of a specific dataset"
-        ),
-        null=True,
-        blank=True,
     )
     status = ConceptField(
         verbose_name=_("status"),
@@ -98,8 +82,6 @@ class Sample(BasePolymorphicModel, LocatedModel):
         default=SAMPLE_STATUS_UNKNOWN,
         related_name="+",
     )
-
-    contributors = GenericRelation("contributors.Contribution")
 
     related = models.ManyToManyField(
         "self",
@@ -371,17 +353,18 @@ class SampleRelation(models.Model):
         return f"{self.source} {self.type} {self.target}"
 
     def _refuse_self_reference_and_loop(self):
-        """Raise if this relationship is a self-reference or a two-step loop.
+        """Raise if this relationship is a self-reference or closes a loop.
 
         Both ``clean()`` and ``save()`` call this, so the refusal holds when saved directly.
 
         Raises:
-            ValidationError: The sample relates to itself, or the reverse relationship exists.
+            ValidationError: The sample relates to itself, the reverse relationship exists, or
+                the target already descends from the source through other samples.
         """
         if self.source_id and self.target_id and self.source_id == self.target_id:
             raise ValidationError(_("Sample cannot relate to itself"))
 
-        if self.source_id and self.target_id and self.type:  # noqa: SIM102
+        if self.source_id and self.target_id and self.type:
             if (
                 SampleRelation.objects.filter(
                     source_id=self.target_id, target_id=self.source_id, type=self.type
@@ -395,9 +378,20 @@ class SampleRelation(models.Model):
                         f"has {self.type} relationship to {self.source}"
                     )
                 )
+            if (
+                self.type == "child_of"
+                and Sample.objects.get_ancestors(self.target)
+                .filter(pk=self.source_id)
+                .exists()
+            ):
+                raise ValidationError(
+                    _(
+                        "Circular relationship detected: the samples would descend from each other."
+                    )
+                )
 
     def clean(self):
-        """Refuse a self-reference or a two-step loop."""
+        """Refuse a self-reference or a loop of any length."""
         self._refuse_self_reference_and_loop()
 
     def save(self, *args, **kwargs):

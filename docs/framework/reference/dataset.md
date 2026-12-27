@@ -51,7 +51,7 @@ Each attribute names the vocabulary collection or the choices the dataset's rows
 
 ### `VISIBILITY_CHOICES`
 
-- **What it does**: Names the choices of `visibility`.
+- **What it does**: Names the choices of `visibility`, which are in `fairdm.utils.choices`. A project has the same name.
 - **Returns**: `Visibility`.
 
 ## Properties and methods
