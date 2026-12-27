@@ -134,14 +134,12 @@ def test_the_status_choices_and_badge_colours():
         ("PLANNING", 1),
         ("IN_PROGRESS", 2),
         ("COMPLETE", 3),
-        ("SEARCHING_FOR_COLLABORATORS", 4),
     ]
     assert Project.STATUS_BADGE_VARIANTS == {
         ProjectStatus.CONCEPT: "neutral",
         ProjectStatus.PLANNING: "info",
         ProjectStatus.IN_PROGRESS: "success",
         ProjectStatus.COMPLETE: "neutral",
-        ProjectStatus.SEARCHING_FOR_COLLABORATORS: "accent",
     }
     assert Project(status=ProjectStatus.IN_PROGRESS).is_active
     assert Project.STATUS_CHOICES is ProjectStatus

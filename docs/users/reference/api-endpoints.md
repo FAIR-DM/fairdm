@@ -36,7 +36,7 @@ Example: `curl -s https://portal.example.org/api/v1/`
 - Address: `/api/v1/projects/`
 - Methods: `GET`, `POST` on the list. `GET`, `PUT`, `PATCH`, `DELETE` on one project.
 - Main fields: `name`, `status`, `visibility`, `funding`, `owner`, `image` (read only).
-- Field values: `status` is `0` Concept, `1` Planning, `2` In progress, `3` Complete or `4` Searching for collaborators. `visibility` is `0` Private or `1` Public. `owner` is an organization's portal ID.
+- Field values: `status` is `0` Concept, `1` Planning, `2` In progress or `3` Complete. `visibility` is `0` Private or `1` Public. `owner` is an organization's portal ID.
 - Filters: `contributor`, a person's or organization's portal ID, which gives only the public projects they're credited on.
 - Ordering: `name`, `added`, `modified`, `status`, `uuid`.
 - Who may write: Anyone signed in may create a project. Changing one needs **Can edit**, and changing `visibility` or `owner` or deleting it needs **Can manage**.

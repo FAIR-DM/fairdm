@@ -54,7 +54,7 @@ A project, dataset, sample or measurement is returned whole, on its own address 
 | Field | Value | Meaning |
 |---|---|---|
 | `visibility` | `0`, `1` | Private, Public. |
-| `status` | `0` to `4` | Concept, Planning, In progress, Complete, Searching for collaborators. |
+| `status` | `0` to `3` | Concept, Planning, In progress, Complete. |
 
 Every record also carries metadata, which is read-only.
 

@@ -605,6 +605,22 @@ class TestProjectMetaDescription:
         assert project.get_meta_description() is None
 
 
+class TestProjectStatus:
+    def test_a_project_has_the_four_stages_from_concept_to_complete(self):
+        assert [(m.name, m.value) for m in ProjectStatus] == [
+            ("CONCEPT", 0),
+            ("PLANNING", 1),
+            ("IN_PROGRESS", 2),
+            ("COMPLETE", 3),
+        ]
+
+    def test_the_withdrawn_status_is_refused(self):
+        field = Project._meta.get_field("status")
+
+        with pytest.raises(ValidationError):
+            field.clean(4, None)
+
+
 @pytest.mark.django_db
 class TestProjectIsActive:
     def test_a_project_in_progress_is_active(self):

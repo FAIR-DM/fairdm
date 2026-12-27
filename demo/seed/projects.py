@@ -451,7 +451,7 @@ class ProjectSeed(BaseCommand):
     def sparse(self, users):
         project = Project.objects.create(
             name=SPARSE,
-            status=ProjectStatus.SEARCHING_FOR_COLLABORATORS,
+            status=ProjectStatus.IN_PROGRESS,
             visibility=Visibility.PUBLIC,
             owner=self.organization("Universität Tübingen"),
             created_by=users["super.user"],

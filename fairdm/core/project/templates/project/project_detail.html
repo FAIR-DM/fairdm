@@ -38,14 +38,6 @@
       <c-button href="{{ urls.update }}" text="{% translate 'Change visibility' %}" size="sm" />
     </c-alert>
   {% endif %}
-  {% if project.status == project.STATUS_CHOICES.SEARCHING_FOR_COLLABORATORS %}
-    {% with person=team.reach %}
-      <c-alert variant="info" icon="people" soft>
-        <span>{% translate "This project is looking for collaborators." %}{% if person %} {% blocktranslate with name=person %}Get in touch with {{ name }} to take part.{% endblocktranslate %}{% endif %}</span>
-        {% if person %}<c-button href="{{ person.get_absolute_url }}" text="{% translate 'View profile' %}" size="sm" />{% endif %}
-      </c-alert>
-    {% endwith %}
-  {% endif %}
 {% endblock overview.notices %}
 
 {% block overview.figures %}

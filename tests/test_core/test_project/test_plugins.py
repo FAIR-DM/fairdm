@@ -508,46 +508,6 @@ class TestOverviewNotices:
 
         assert response.page.select('[role="alert"]') == []
 
-    def test_a_project_searching_for_collaborators_names_who_to_contact(self, client):
-        project = ProjectFactory(
-            visibility=Visibility.PUBLIC,
-            status=Project.STATUS_CHOICES.SEARCHING_FOR_COLLABORATORS,
-        )
-        contact = PersonFactory(name="Contact Person", is_active=True)
-        project.add_contributor(
-            contact, with_roles=[f"{CONTRIBUTOR_ROLES}/contact-person"]
-        )
-
-        response = _page(client, project)
-
-        alerts = response.page.select('[role="alert"]')
-        assert any(alert.find("a", href=contact.get_absolute_url()) for alert in alerts)
-
-    def test_without_a_contact_person_the_notice_names_the_first_leader(self, client):
-        project = ProjectFactory(
-            visibility=Visibility.PUBLIC,
-            status=Project.STATUS_CHOICES.SEARCHING_FOR_COLLABORATORS,
-        )
-        leader = PersonFactory(name="Lead Person", is_active=True)
-        project.add_contributor(
-            leader, with_roles=[f"{CONTRIBUTOR_ROLES}/project-leader"]
-        )
-
-        response = _page(client, project)
-
-        alerts = response.page.select('[role="alert"]')
-        assert any(alert.find("a", href=leader.get_absolute_url()) for alert in alerts)
-
-    def test_a_project_in_any_other_state_shows_no_collaborators_notice(self, client):
-        project = ProjectFactory(
-            visibility=Visibility.PUBLIC,
-            status=Project.STATUS_CHOICES.IN_PROGRESS,
-        )
-
-        response = _page(client, project)
-
-        assert response.page.select('[role="alert"]') == []
-
 
 @pytest.mark.django_db
 class TestOverviewPeople:

@@ -271,9 +271,8 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         """Name the leads and the contact person, and count everyone else.
 
         Returns:
-            The leads, the contact person, the other contributors, the counts of people and
-            organisations, and who a would-be collaborator writes to: the contact person, else the
-            first lead.
+            The leads, the contact person, the other contributors, and the counts
+            of people and organisations.
         """
         contributions = self.get_contributions()
         ranked_leads, contact, others = [], None, []
@@ -303,9 +302,6 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
             "people": sum(1 for c in contributions if c.is_person()),
             "organizations": sum(1 for c in contributions if not c.is_person()),
             "has_contact": contact is not None,
-            "reach": (contact or (leads[0] if leads else None) or {}).get(
-                "contributor"
-            ),
         }
 
     def get_counts(self, datasets, samples, measurements, can_manage):

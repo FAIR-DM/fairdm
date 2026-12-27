@@ -39,9 +39,7 @@ You write descriptions, add keywords, record dates and add identifiers [the same
 
 ## Choose a status
 
-Your project's status tells visitors what stage your research is at. They see it as a badge on your project's page and on its card in the projects list. Choose from Concept, Planning, In progress, Complete and Searching for collaborators, and change it whenever the project moves on.
-
-Choose **Searching for collaborators** when you'd like other researchers to get in touch. Visitors then see **This project is looking for collaborators.** at the top of your project's page, with a **View profile** button for the person to contact. That's the person credited as Contact Person, or the first project leader when nobody is. Check who that is on the **Contributors** tab before you choose this status, so that people write to someone who expects them.
+Your project's status tells visitors what stage your research is at. They see it as a badge on your project's page and on its card in the projects list. Choose from Concept, Planning, In progress and Complete, and change it whenever the project moves on.
 
 ## Change its details
 
