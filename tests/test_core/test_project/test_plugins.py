@@ -1278,17 +1278,6 @@ class TestOverviewSampleMap:
         )
 
 
-@pytest.fixture
-def portal_name(db):
-    """Name the site, which a citation gives as its publisher."""
-    Site.objects.filter(pk=Site.objects.get_current().pk).update(
-        name="Acme Data Portal"
-    )
-    Site.objects.clear_cache()
-    yield "Acme Data Portal"
-    Site.objects.clear_cache()
-
-
 @pytest.mark.django_db
 class TestOverviewCitationFormats:
     """The project's citation as BibTeX and RIS, as the Metadata viewer offers it."""

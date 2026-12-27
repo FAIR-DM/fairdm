@@ -128,12 +128,6 @@ def _team_member(dataset):
 
 
 @pytest.fixture
-def released():
-    """A public, published dataset."""
-    return _dataset()
-
-
-@pytest.fixture
 def rock(released):
     return RockSampleFactory(dataset=released, name="Zq-4471 rift core")
 
@@ -762,17 +756,6 @@ class TestOverviewEditingLinks:
 
         page_hrefs = {a.get("href") for a in response.page.select("a")}
         assert not page_hrefs & set(self._addresses(rock))
-
-
-@pytest.fixture
-def portal_name(db):
-    """Name the site, which a citation gives as its publisher."""
-    Site.objects.filter(pk=Site.objects.get_current().pk).update(
-        name="Acme Data Portal"
-    )
-    Site.objects.clear_cache()
-    yield "Acme Data Portal"
-    Site.objects.clear_cache()
 
 
 @pytest.mark.django_db

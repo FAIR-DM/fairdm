@@ -11,9 +11,11 @@ import pytest
 import requests
 from bs4 import BeautifulSoup
 from django.core.management import call_command
+from django.contrib.sites.models import Site
 from django.core.signals import request_finished, request_started
 
 from fairdm.factories import DatasetFactory, ProjectFactory, UserFactory
+from fairdm.utils.choices import Visibility
 from tests.test_contrib.test_autocomplete.conftest import in_request  # noqa: F401
 
 
@@ -103,6 +105,29 @@ def authenticated_client(client, user):
 @pytest.fixture
 def project(user):
     return ProjectFactory(owner=user)
+
+
+@pytest.fixture
+def released(db):
+    """A public, published dataset."""
+    return DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+
+
+@pytest.fixture
+def hidden(db):
+    """A private, unpublished dataset."""
+    return DatasetFactory(visibility=Visibility.PRIVATE, published=False)
+
+
+@pytest.fixture
+def portal_name(db):
+    """Name the site, which a citation gives as its publisher."""
+    Site.objects.filter(pk=Site.objects.get_current().pk).update(
+        name="Acme Data Portal"
+    )
+    Site.objects.clear_cache()
+    yield "Acme Data Portal"
+    Site.objects.clear_cache()
 
 
 @pytest.fixture

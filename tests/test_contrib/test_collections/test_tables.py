@@ -205,14 +205,6 @@ class TestOrdering:
 class TestLocationColumns:
     """FS-017 US-6 scenario 10 and US-7 scenario 5: latitude and longitude read the record's location."""
 
-    @pytest.fixture
-    def released(self):
-        return DatasetFactory(published=True, visibility=Visibility.PUBLIC)
-
-    @pytest.fixture
-    def hidden(self):
-        return DatasetFactory(published=False, visibility=Visibility.PRIVATE)
-
     @staticmethod
     def cells(response, record):
         table = response.context["table"]

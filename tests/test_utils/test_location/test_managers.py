@@ -27,16 +27,6 @@ def at(longitude, latitude):
     return Point(longitude, latitude, srid=4326)
 
 
-@pytest.fixture
-def released(db):
-    return DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-
-
-@pytest.fixture
-def hidden(db):
-    return DatasetFactory(visibility=Visibility.PRIVATE, published=False)
-
-
 @pytest.mark.django_db
 class TestSampleInside:
     """FS-017 US-2 scenarios 1 and 4: an area returns exactly the samples inside it, edge included."""
