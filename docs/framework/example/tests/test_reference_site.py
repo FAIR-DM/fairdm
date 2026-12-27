@@ -55,6 +55,7 @@ def component_tag(path, root):
 def component_templates():
     roots = [FAIRDM / "templates" / "cotton"]
     roots += sorted((FAIRDM / "core").glob("*/templates/cotton"))
+    roots += sorted(FAIRDM.glob("*/templates/cotton"))
     roots += sorted((FAIRDM / "contrib").glob("*/templates/cotton"))
     found = {}
     for root in roots:
