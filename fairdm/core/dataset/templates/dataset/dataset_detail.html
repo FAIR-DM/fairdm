@@ -1,5 +1,5 @@
 {% extends "overview/page.html" %}
-{% load i18n humanize fairdm %}
+{% load i18n humanize fairdm recent_activity_tags import_tags %}
 {% comment %}
   The dataset's overview page.
 
@@ -122,7 +122,7 @@
         <div class="ov-empty-block">
           {% if can_manage %}
             <p class="ov-empty">{% translate "This dataset holds no samples or measurements yet. Import a spreadsheet or add records by hand to start building it." %}</p>
-            {% if import_chooser %}
+            {% import_chooser dataset as import_chooser %}{% if import_chooser %}
               {% translate "Import data" as label %}
               <c-import.import-menu :chooser="import_chooser" label="{{ label }}" />
             {% endif %}
@@ -162,7 +162,7 @@
   {% endblock overview.map %}
 
   {% block overview.activity %}
-    <c-overview.activity :days="activity.days" more_url="{{ activity.more_url }}" />
+    {% recent_activity dataset as activity %}<c-overview.activity :days="activity.days" more_url="{{ activity.more_url }}" />
   {% endblock overview.activity %}
 {% endblock overview.main %}
 

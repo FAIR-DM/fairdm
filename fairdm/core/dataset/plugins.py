@@ -10,11 +10,9 @@ from django.utils.translation import gettext_lazy as _
 from partial_dates import Precision
 
 from fairdm import plugins
-from fairdm.contrib.activity.lines import recent_activity
 from fairdm.contrib.formats.publication import DATACITE_SCHEMA, unmet
 from fairdm.contrib.formats.writers import jsonld
 from fairdm.contrib.formats.writers.datacite import DataCite
-from fairdm.contrib.import_export.plugins import can_import, import_chooser
 from fairdm.core.citation import CitedName, publication_types
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import (
@@ -194,13 +192,6 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         if can_manage and not dataset.data_is_public:
             page["readiness"] = self.get_readiness(page)
         page.update(self.get_shared_context(page))
-
-        page["activity"] = recent_activity(dataset, self.request)
-        page["import_chooser"] = (
-            import_chooser(dataset)
-            if shows_records and not data_types and can_import(self.request, dataset)
-            else None
-        )
 
         context["dataset"] = dataset
         context.update(page)

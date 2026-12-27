@@ -1,5 +1,5 @@
 {% extends "overview/page.html" %}
-{% load i18n humanize fairdm %}
+{% load i18n humanize fairdm recent_activity_tags %}
 {% comment %}
   The project's overview page: the landing page people reach from a grant report, a group
   website or a paper.
@@ -133,7 +133,7 @@
   {% endblock overview.map %}
 
   {% block overview.activity %}
-    <c-overview.activity :days="activity.days" more_url="{{ activity.more_url }}" />
+    {% recent_activity project as activity %}<c-overview.activity :days="activity.days" more_url="{{ activity.more_url }}" />
   {% endblock overview.activity %}
 {% endblock overview.main %}
 
