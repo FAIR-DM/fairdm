@@ -36,7 +36,7 @@
 | `facility` | Facility |
 | `other` | Other |
 
-`Meta` names the model "organization", sets `default_related_name` to `organizations` and adds a geography index on `location`. `is_organization` is `True`, `DEFAULT_IDENTIFIER` is the ROR type and `DEFAULT_IDENTIFIER_ICON` is `"ROR"`.
+`Meta` names the model "organization", sets `default_related_name` to `organizations` and adds a geography index on `location`. `is_organization` is `True` and `DEFAULT_IDENTIFIER` is the ROR type.
 
 ```{literalinclude} ../example/reference/organization.py
 :language: python

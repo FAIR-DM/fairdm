@@ -15,7 +15,7 @@ GROUP_FIXTURE = json.dumps(
 )
 
 
-def _upload(client):
+def post_fixture(client):
     return client.post(
         reverse("admin:upload_fixture"),
         {"fixture_file": SimpleUploadedFile("groups.json", GROUP_FIXTURE.encode())},
@@ -28,7 +28,7 @@ class TestFixtureUpload:
         client.force_login(admin_user)
 
         assert client.get(reverse("admin:upload_fixture")).status_code == 200
-        response = _upload(client)
+        response = post_fixture(client)
 
         assert response.status_code == 302
         assert Group.objects.filter(name="Loaded group").exists()
@@ -43,7 +43,7 @@ class TestFixtureUpload:
         if method == "get":
             response = client.get(reverse("admin:upload_fixture"))
         else:
-            response = _upload(client)
+            response = post_fixture(client)
 
         assert response.status_code == 403
         assert not Group.objects.filter(name="Loaded group").exists()
@@ -56,7 +56,7 @@ class TestFixtureUpload:
         person.groups.add(Group.objects.get(name=PortalRoles.PORTAL_ADMINISTRATOR.name))
         client.force_login(person)
 
-        response = _upload(client)
+        response = post_fixture(client)
 
         assert response.status_code == 403
         assert not Group.objects.filter(name="Loaded group").exists()

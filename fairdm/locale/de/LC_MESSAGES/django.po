@@ -312,6 +312,26 @@ msgstr "Fixture erfolgreich geladen."
 msgid "Error loading fixture: %(error)s"
 msgstr "Fehler beim Laden der Fixture: %(error)s"
 
+#: contrib/admin/views.py
+msgid "Fixtures cannot be loaded on a production portal."
+msgstr "Fixtures können auf einem Produktivportal nicht geladen werden."
+
+#: contrib/admin/views.py
+msgid "Only a superuser may load a fixture."
+msgstr "Nur ein Superuser darf eine Fixture laden."
+
+#: contrib/admin/templates/admin/fixture_upload_form.html
+msgid ""
+"Warning: this upload will overwrite existing content with the same primary "
+"keys."
+msgstr ""
+"Warnung: Dieser Upload überschreibt vorhandene Inhalte mit denselben "
+"Primärschlüsseln."
+
+#: contrib/admin/templates/admin/fixture_upload_form.html
+msgid "Back to admin"
+msgstr "Zurück zur Verwaltung"
+
 #: autocomplete/apps.py
 msgid "Autocomplete"
 msgstr "Autovervollständigung"

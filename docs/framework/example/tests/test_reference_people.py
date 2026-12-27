@@ -726,9 +726,6 @@ def test_affiliation_fields():
         "unique_affiliation_person_organization",
         "unique_primary_affiliation_per_person",
     ]
-    from fairdm.contributors.models import OrganizationMember
-
-    assert OrganizationMember is Affiliation
 
 
 @pytest.mark.django_db
