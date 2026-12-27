@@ -22,7 +22,7 @@ from django.db.models import (
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import serializers, status
-from rest_framework.exceptions import APIException, PermissionDenied
+from rest_framework.exceptions import APIException
 from rest_framework.permissions import AllowAny
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
@@ -83,30 +83,15 @@ class BaseViewSet(FormatsViewSetMixin, ModelViewSet):
 
     lookup_field = "uuid"
 
-    def perform_create(self, serializer: serializers.BaseSerializer) -> None:
-        """Require an authenticated user before saving."""
-        if not self.request.user or not self.request.user.is_authenticated:
-            raise PermissionDenied("Authentication is required to create objects.")
-        serializer.save()
-
-    def perform_update(self, serializer: serializers.BaseSerializer) -> None:
-        """Require an authenticated user before saving."""
-        if not self.request.user or not self.request.user.is_authenticated:
-            raise PermissionDenied("Authentication is required to update objects.")
-        serializer.save()
-
     def perform_destroy(self, instance) -> None:
-        """Require an authenticated user before deleting, and refuse what the portal refuses.
+        """Delete the record, and refuse what the portal refuses.
 
         Raises:
-            PermissionDenied: When the caller is not signed in.
             DeleteRefused: When the record is a published dataset, holds one, has public
                 datasets, or other records depend on it.
                 The reason is written here and names no other record, which the caller may not
                 be allowed to see.
         """
-        if not self.request.user or not self.request.user.is_authenticated:
-            raise PermissionDenied("Authentication is required to delete objects.")
         try:
             instance.delete()
         except PublishedDatasetProtect as error:
@@ -150,8 +135,6 @@ class ProjectViewSet(BaseViewSet):
         """Save a new project, recording the request user as its creator."""
         # `created_by` is set in the same save, not a second
         # write that re-fires signals.
-        if not self.request.user or not self.request.user.is_authenticated:
-            raise PermissionDenied("Authentication is required to create objects.")
         serializer.save(created_by=self.request.user)
 
 
@@ -175,8 +158,6 @@ class DatasetViewSet(BaseViewSet):
 
     def perform_create(self, serializer: serializers.BaseSerializer) -> None:
         """Save a new dataset, recording the request user as its creator."""
-        if not self.request.user or not self.request.user.is_authenticated:
-            raise PermissionDenied("Authentication is required to create objects.")
         serializer.save(created_by=self.request.user)
 
 
