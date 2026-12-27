@@ -390,21 +390,6 @@ FAIRDM_CONFIG = {
         "primary": "#18366a",
         "secondary": "#8045e5",
     },
-    "home": {
-        "explore": [
-            "fdm.dashboard.research-projects",
-            "fdm.dashboard.latest-activity",
-        ],
-        "create": [
-            "fdm.dashboard.create-project",
-            "fdm.dashboard.create-dataset",
-        ],
-        "more": [
-            "fdm.dashboard.login-signup",
-            "fdm.dashboard.user-guide",
-            "fdm.dashboard.fairdm-framework",
-        ],
-    },
     "external_links": [
         {
             "url": "https://fairdm.org/",

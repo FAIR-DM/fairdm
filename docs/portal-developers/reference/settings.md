@@ -200,7 +200,7 @@ These settings shape the page every screen shares and the portal's branding. The
 ### `FAIRDM_CONFIG`
 
 - **Type**: `dict`
-- **Default**: A dictionary with the keys `colors`, `home`, `external_links`, `icon_links`, `logo`, `announcement`, `footer_start`, `footer_center` and `back_to_top_button`.
+- **Default**: A dictionary with the keys `colors`, `external_links`, `icon_links`, `logo`, `announcement`, `footer_start`, `footer_center` and `back_to_top_button`.
 - **What it does**: FairDM passes the dictionary to every template as `theme_options`. No template that FairDM ships reads it.
 - **Accepts**: Any dictionary. Changing it affects only the templates that read `theme_options`.
 

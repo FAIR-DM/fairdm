@@ -553,7 +553,7 @@ def test_the_page_defaults_table_matches_the_views():
     assert FairDMDeleteView.page_class == "mvp-delete-page"
     assert FairDMTemplateView.page_info == {}
     assert FairDMTemplateView.page_info_actions == []
-    assert FairDMTemplateView.template_name == "page_view.html"
+    assert FairDMTemplateView.template_name == "mvp/placeholder_view.html"
 
 
 def test_the_list_and_table_attributes_have_the_defaults_the_page_gives():
