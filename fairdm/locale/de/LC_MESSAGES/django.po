@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FairDM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 05:20+0000\n"
+"POT-Creation-Date: 2026-12-27 01:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Machine-drafted, awaiting a native speaker's review\n"
 "Language-Team: German\n"
@@ -1631,8 +1631,7 @@ msgstr "Land"
 msgid "The country where the organization is based."
 msgstr "Das Land, in dem die Organisation ihren Sitz hat."
 
-#: contrib/contributors/models.py core/measurement/models.py
-#: core/sample/models.py
+#: contrib/contributors/models.py core/abstract.py
 msgid "location"
 msgstr "Ort"
 
@@ -3391,9 +3390,8 @@ msgstr "Metadatenformate"
 msgid "project"
 msgstr "Projekt"
 
-#: contrib/formats/registry.py contrib/import_export/models.py
-#: core/dataset/models.py core/measurement/models.py core/sample/models.py
-#: templates/cotton/dashboard/work.html
+#: contrib/formats/registry.py contrib/import_export/models.py core/abstract.py
+#: core/dataset/models.py templates/cotton/dashboard/work.html
 msgid "dataset"
 msgid_plural "datasets"
 msgstr[0] "Datensatz"
@@ -5096,8 +5094,7 @@ msgid "updates the record it names, which must be in this dataset."
 msgstr "aktualisiert den genannten Eintrag, der in diesem Datensatz sein muss."
 
 #: contrib/import_export/templates/import_export/import_start.html
-#: core/measurement/models.py core/sample/models.py
-#: core/sample/templates/sample/sample_overview.html
+#: core/abstract.py core/sample/templates/sample/sample_overview.html
 #: templates/cotton/card/identifiers.html templates/cotton/overview/sheet.html
 msgid "Local ID"
 msgstr "Lokale ID"
@@ -7475,6 +7472,66 @@ msgid "Settings a portal stores on the record for its own use."
 msgstr ""
 "Einstellungen, die ein Portal für den eigenen Gebrauch am Eintrag speichert."
 
+#: core/abstract.py
+msgid "Where the record is, as a point in WGS 84."
+msgstr "Wo sich der Eintrag befindet, als Punkt in WGS 84."
+
+#: core/abstract.py
+msgid "elevation"
+msgstr "Höhe"
+
+#: core/abstract.py
+msgid ""
+"Metres above mean sea level, and a negative number below it. Needs a "
+"location."
+msgstr ""
+"Meter über dem mittleren Meeresspiegel, eine negative Zahl darunter. "
+"Erfordert einen Ort."
+
+#: core/abstract.py
+msgid "uncertainty"
+msgstr "Unsicherheit"
+
+#: core/abstract.py
+msgid ""
+"The distance in metres from the location within which the true place lies. "
+"Needs a location."
+msgstr ""
+"Der Abstand in Metern vom Ort, innerhalb dessen der tatsächliche Ort liegt. "
+"Erfordert einen Ort."
+
+#: core/abstract.py
+msgid "visibility"
+msgstr "Sichtbarkeit"
+
+#: core/abstract.py
+msgid "Whether the record is private to its team or public."
+msgstr "Ob der Eintrag nur für sein Team sichtbar oder öffentlich ist."
+
+#: core/abstract.py
+msgid "created by"
+msgstr "erstellt von"
+
+#: core/abstract.py
+msgid ""
+"The user who created this record. Left unset if that user's account has "
+"since been removed."
+msgstr ""
+"Der Benutzer, der diesen Eintrag erstellt hat. Bleibt leer, wenn das Konto "
+"dieses Benutzers inzwischen entfernt wurde."
+
+#: core/abstract.py
+msgid "The dataset this record belongs to."
+msgstr "Der Datensatz, zu dem dieser Eintrag gehört."
+
+#: core/abstract.py
+msgid ""
+"An alphanumeric identifier the creators use for this record within its "
+"dataset."
+msgstr ""
+"Eine alphanumerische Kennung, mit der die Urheber diesen Eintrag innerhalb "
+"seines Datensatzes bezeichnen."
+
 #: core/abstract.py core/measurement/models.py
 msgid "description"
 msgstr "Beschreibung"
@@ -7823,14 +7880,6 @@ msgstr ""
 "Eine kurze, eindeutige Kennung, die beim Erstellen des Datensatzes "
 "automatisch erzeugt wird. Sie kann danach nicht bearbeitet werden."
 
-#: core/dataset/models.py core/project/models.py
-msgid "visibility"
-msgstr "Sichtbarkeit"
-
-#: core/dataset/models.py core/project/models.py
-msgid "Visibility within the application."
-msgstr "Sichtbarkeit innerhalb der Anwendung."
-
 #: core/dataset/models.py
 msgid "published"
 msgstr "veröffentlicht"
@@ -7843,18 +7892,6 @@ msgstr ""
 "Ob die Daten unterhalb dieses Datensatzes öffentlich angezeigt werden "
 "dürfen. Unabhängig von der Sichtbarkeit, die nur die Metadaten regelt. Wird "
 "im Django-Admin festgelegt."
-
-#: core/dataset/models.py core/project/models.py
-msgid "created by"
-msgstr "erstellt von"
-
-#: core/dataset/models.py
-msgid ""
-"The user who created this dataset. Left unset if that user's account has "
-"since been removed."
-msgstr ""
-"Der Benutzer, der diesen Datensatz erstellt hat. Bleibt leer, wenn das Konto "
-"dieses Benutzers inzwischen entfernt wurde."
 
 #: core/dataset/models.py
 msgid "The project associated with the dataset."
@@ -8383,8 +8420,8 @@ msgid ""
 "'%(value)s' is not a valid DOI. Expected the form 10.<registrant>/<suffix>, "
 "for example 10.1000/xyz123."
 msgstr ""
-"„%(value)s“ ist kein gültiger DOI. Erwartet wird die Form "
-"10.<registrant>/<suffix>, zum Beispiel 10.1000/xyz123."
+"„%(value)s“ ist kein gültiger DOI. Erwartet wird die Form 10.<registrant>/"
+"<suffix>, zum Beispiel 10.1000/xyz123."
 
 #: core/identifiers.py
 #, python-format
@@ -8395,8 +8432,8 @@ msgid ""
 msgstr ""
 "„%(value)s“ ist keine gültige IGSN. Erwartet wird ein DataCite-DOI in der "
 "Form 10.<registrant>/<suffix> (zum Beispiel 10.60516/AU1101) oder ein "
-"älteres IGSN-Handle in der Form 10273/<suffix> (zum Beispiel "
-"10273/BGRB5054RX05201)."
+"älteres IGSN-Handle in der Form 10273/<suffix> (zum Beispiel 10273/"
+"BGRB5054RX05201)."
 
 #: core/image_utils.py
 msgid ""
@@ -8464,10 +8501,6 @@ msgid "Keywords or tags for categorization."
 msgstr "Schlagwörter zur Kategorisierung."
 
 #: core/measurement/models.py
-msgid "The original dataset this measurement first appeared in."
-msgstr "Der ursprüngliche Datensatz, in dem diese Messung zuerst erschien."
-
-#: core/measurement/models.py
 msgid ""
 "A short, unique identifier generated automatically when the measurement is "
 "created. Cannot be edited afterwards."
@@ -8478,42 +8511,6 @@ msgstr ""
 #: core/measurement/models.py
 msgid "The sample on which the measurement was made."
 msgstr "Die Probe, an der die Messung erfolgte."
-
-#: core/measurement/models.py
-msgid ""
-"An alphanumeric identifier used by the creator/s to identify this "
-"measurement within the context of a specific dataset"
-msgstr ""
-"Eine alphanumerische Kennung, mit der die Urheber diese Messung im Kontext "
-"eines bestimmten Datensatzes identifizieren"
-
-#: core/measurement/models.py core/sample/models.py
-msgid "Where the record is, as a point in WGS 84."
-msgstr "Wo sich der Eintrag befindet, als Punkt in WGS 84."
-
-#: core/measurement/models.py core/sample/models.py
-msgid "elevation"
-msgstr "Höhe"
-
-#: core/measurement/models.py core/sample/models.py
-msgid ""
-"Metres above mean sea level, and a negative number below it. Needs a "
-"location."
-msgstr ""
-"Meter über dem mittleren Meeresspiegel, eine negative Zahl darunter. "
-"Erfordert einen Ort."
-
-#: core/measurement/models.py core/sample/models.py
-msgid "uncertainty"
-msgstr "Unsicherheit"
-
-#: core/measurement/models.py core/sample/models.py
-msgid ""
-"The distance in metres from the location within which the true place lies. "
-"Needs a location."
-msgstr ""
-"Der Abstand in Metern vom Ort, innerhalb dessen der tatsächliche Ort liegt. "
-"Erfordert einen Ort."
 
 #: core/measurement/models.py
 #, python-format
@@ -8844,14 +8841,6 @@ msgstr ""
 #: core/project/models.py
 msgid "The current lifecycle stage of the project."
 msgstr "Die aktuelle Phase im Lebenszyklus des Projekts."
-
-#: core/project/models.py
-msgid ""
-"The user who created this project. Left unset if that user's account has "
-"since been removed."
-msgstr ""
-"Der Benutzer, der dieses Projekt erstellt hat. Bleibt leer, wenn das Konto "
-"dieses Benutzers inzwischen entfernt wurde."
 
 #: core/project/models.py
 msgid "The organization that owns the project."
@@ -9266,24 +9255,12 @@ msgstr ""
 "spezifische Unterklasse des Probentyps."
 
 #: core/sample/models.py
-msgid "The original dataset this sample first appeared in."
-msgstr "Der ursprüngliche Datensatz, in dem diese Probe zuerst erschien."
-
-#: core/sample/models.py
 msgid ""
 "A unique identifier generated automatically when the sample is created. It "
 "cannot be edited."
 msgstr ""
 "Eine eindeutige Kennung, die beim Erstellen der Probe automatisch erzeugt "
 "wird. Sie kann nicht bearbeitet werden."
-
-#: core/sample/models.py
-msgid ""
-"An alphanumeric identifier used by the creator/s to identify the sample "
-"within the context of a specific dataset"
-msgstr ""
-"Eine alphanumerische Kennung, mit der die Urheber die Probe im Kontext eines "
-"bestimmten Datensatzes identifizieren"
 
 #: core/sample/models.py
 msgid "The current custody status of the physical specimen."
@@ -9361,6 +9338,12 @@ msgstr "Probenbeziehungen"
 #: core/sample/models.py
 msgid "Sample cannot relate to itself"
 msgstr "Eine Probe kann nicht zu sich selbst in Beziehung stehen"
+
+#: core/sample/models.py
+msgid ""
+"Circular relationship detected: the samples would descend from each other."
+msgstr ""
+"Zirkuläre Beziehung erkannt: Die Proben würden voneinander abstammen."
 
 #: core/sample/plugins.py
 msgid "Created"
