@@ -1,0 +1,10 @@
+{# example: recent-activity #}
+{% load recent_activity_tags %}
+{% recent_activity dataset as activity %}
+{% for day in activity.days %}{{ day.day }}: {{ day.lines|length }}{% endfor %}
+{% if activity.more_url %}<a href="{{ activity.more_url }}">See all</a>{% endif %}
+
+{# example: import-chooser #}
+{% load import_tags %}
+{% import_chooser dataset as import_chooser %}
+{% if import_chooser %}{{ import_chooser.title }}{% endif %}

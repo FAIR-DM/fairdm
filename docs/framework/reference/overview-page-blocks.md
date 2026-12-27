@@ -166,7 +166,6 @@ The loans addon fills `overview.manage` to put **Request a loan** beside the hea
 | `json_ld` | The page head. A project, dataset, sample or measurement overview gets it from the [JSON-LD writer](jsonld.md). |
 | `has_charts` | `overview.chart_library` and the chart scripts. |
 | `has_map` | `overview.map_library`. |
-| `activity` | `overview.activity`, on the project and dataset pages: `days` and `more_url`. |
 
 ## Blocks the record templates add
 
@@ -192,6 +191,8 @@ The person page's `overview.future` holds the publications and map cards and the
 
 `overview.map` on the project and dataset pages draws [`c-overview.coverage`](components.md#c-overviewcoverage) from `sample_map` when the viewer may open at least one sample.
 
-`overview.activity` on the project and dataset pages draws [`c-overview.activity`](components.md#c-overviewactivity) from `activity`, which the overview plugin sets with `fairdm.contrib.activity.lines.recent_activity(record, request)`: `days`, the newest 8 lines the viewer may see grouped by day, and `more_url`, the record's full list at `<record address>activity/` (`project:activity`, `dataset:activity`) when there are more.
+`overview.activity` on the project and dataset pages draws [`c-overview.activity`](components.md#c-overviewactivity) from `activity`, which the block sets with the [`recent_activity`](template-tags.md#recent-activity-tag) tag, `{% recent_activity project as activity %}` or `{% recent_activity dataset as activity %}`: `days`, the newest 8 lines the viewer may see grouped by day, and `more_url`, the record's full list at `<record address>activity/` (`project:activity`, `dataset:activity`) when there are more. A template that overrides the block loads `recent_activity_tags` and calls the tag itself.
+
+`overview.data` on the dataset page draws the empty card while the viewer may see the records and the dataset holds none. For the team it carries Import data, [`c-import.import-menu`](components.md#c-importimport-menu) drawn from `import_chooser`, which the block sets with the [`import_chooser`](template-tags.md#import-chooser-tag) tag, `{% import_chooser dataset as import_chooser %}`. The tag gives `None` to a viewer who may not import, and then the button is left out.
 
 The project page's datasets panel carries Add dataset beside "See all" for the team, and its timeline row in the fact sheet carries the key dates' Edit. The dataset page's timeline panel carries the key dates' Edit and its readiness panel carries Publish.
