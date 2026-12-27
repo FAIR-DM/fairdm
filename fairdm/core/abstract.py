@@ -271,7 +271,7 @@ class BaseModel(models.Model):
         return self._meta.verbose_name_plural
 
 
-class LocatedModel(models.Model):
+class LocatedModel(Model):
     """Abstract base for records that can be placed on a map: samples and measurements.
 
     It declares the three location fields only. The two check constraints and the geography

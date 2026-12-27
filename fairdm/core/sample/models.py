@@ -38,7 +38,9 @@ BASE_SAMPLE_ERROR = _(
 )
 
 
-class Sample(BasePolymorphicModel, LocatedModel):
+# PolymorphicModel and BaseModel both define prefetch_manager; mypy flags the clash, as on
+# BasePolymorphicModel.
+class Sample(BasePolymorphicModel, LocatedModel):  # type: ignore[misc]
     """A physical or digital object that is part of a dataset.
 
     A polymorphic model: domain-specific sample types inherit from this base. The base ``Sample``

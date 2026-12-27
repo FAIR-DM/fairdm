@@ -49,7 +49,9 @@ class EffectiveLocation(NamedTuple):
     source: str
 
 
-class Measurement(BasePolymorphicModel, LocatedModel):
+# PolymorphicModel and BaseModel both define prefetch_manager; mypy flags the clash, as on
+# BasePolymorphicModel.
+class Measurement(BasePolymorphicModel, LocatedModel):  # type: ignore[misc]
     """A record of a specific observation or calculation made on a sample.
 
     A polymorphic model: domain-specific measurement types inherit from this base. Subclasses
