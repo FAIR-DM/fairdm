@@ -126,7 +126,7 @@ class TestContributorExamples:
         assert (uuid[0], len(uuid), status) == ("c", 23, "")
 
     def test_the_class_attributes(self):
-        assert contributor.class_attributes() == (False, "ROR")
+        assert contributor.class_attributes() == (False,)
 
     def test_the_addresses_of_a_person(self, ada):
         url, kind, editable = contributor.addresses(Contributor.objects.get(pk=ada.pk))

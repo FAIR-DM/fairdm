@@ -251,10 +251,6 @@ def test_the_tag_examples_return_what_the_page_says():
     ):
         render('{{ "nonesuch"|unit }}')
     assert render("{{ value|unit }}", value=3) == "3"
-    assert (
-        render("{% has_permission 'a.b' as x %}{{ x }}", user_permissions=["a.b"])
-        == "True"
-    )
 
 
 @pytest.mark.django_db

@@ -10,7 +10,7 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('sample', '0016_shared_record_bases'),
+        ('sample', '0017_remove_unused_permissions'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

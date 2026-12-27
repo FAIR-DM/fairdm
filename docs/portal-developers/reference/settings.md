@@ -1108,13 +1108,6 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 - **What it does**: A form whose extra fields are added to the signup form.
 - **Accepts**: The dotted path of a form class.
 
-### `ACCOUNT_USER_MODEL_EMAIL_FIELD`
-
-- **Type**: `str`
-- **Default**: Not set by FairDM. FairDM reads it as `"email"` when it is absent.
-- **What it does**: The name of the email field on the user model. FairDM reads it when it matches a person to an email address.
-- **Accepts**: A field name.
-
 ### `ACCOUNT_USER_MODEL_USERNAME_FIELD`
 
 - **Type**: `str` or `None`

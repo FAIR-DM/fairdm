@@ -550,12 +550,10 @@ class TestQueryset:
 class TestMetaAndBaseConfiguration:
     def test_the_meta_table_gives_the_model_s_options(self):
         rows = {codes(row[0])[0]: row[1] for row in table("## Meta")}
-        permissions = [codename for codename, _ in Sample._meta.permissions]
 
         assert rows["ordering"] == f"`{Sample._meta.ordering}`".replace("'", '"')
         assert codes(rows["default_related_name"]) == ["samples"]
         assert Sample._meta.default_related_name == "samples"
-        assert codes(rows["permissions"]) == permissions
 
     def test_the_base_configuration_sets_only_fields(self):
         rows = {codes(row[0])[0]: row[1] for row in table("## Base configuration")}

@@ -64,7 +64,7 @@ class TestTemplateTagExamples:
     def test_every_example_has_a_marker_and_a_body(self):
         found = snippets(TAGS)
 
-        assert len(found) == 28
+        assert len(found) == 24
         assert all(found.values())
 
     def test_is_active_marks_the_current_section(self):
@@ -123,15 +123,6 @@ class TestTemplateTagExamples:
 
         assert "<strong>bold</strong>" in render("safe-markdown", project=project)
 
-    def test_permission_tags(self):
-        both = ["project.change_project"]
-
-        assert render("has-perms", perms_list=both) == "Editor"
-        held = ["dataset.change_dataset"]
-        assert (
-            render("has-permission", "{{ may_edit }}", user_permissions=held) == "True"
-        )
-
     def test_avatar_falls_back_to_the_icon(self):
         assert "<svg" in render("avatar-url", person=None)
 
@@ -152,7 +143,6 @@ class TestTemplateTagExamples:
         request.user = AnonymousUser()
 
         assert str(sample.uuid) in render("plugin-url", object=sample)
-        assert str(sample.uuid) in render("plugin-url-deprecated", object=sample)
         held = render("holds-level", "{{ can_edit }}", object=sample, request=request)
         assert held == "False"
 

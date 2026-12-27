@@ -1060,12 +1060,6 @@ class TestSettingsReadWithAFallback:
     def test_the_settings_fairdm_reads_with_a_default(self):
         assert (
             fallback(
-                "fairdm.contributors.models", "ACCOUNT_USER_MODEL_EMAIL_FIELD"
-            )
-            == '"email"'
-        )
-        assert (
-            fallback(
                 "fairdm.management.commands.generate_fake_data", "FAIRDM_FACTORIES"
             )
             == "{}"
