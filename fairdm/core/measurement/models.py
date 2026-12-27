@@ -6,7 +6,6 @@ from controlled_vocabularies.fields import ConceptField
 from controlled_vocabularies.models import Record
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis import geos
-from django.contrib.gis.db.models import PointField
 from django.utils.functional import Promise, classproperty
 from django.utils.translation import gettext_lazy as _
 from pint.errors import DimensionalityError
@@ -21,6 +20,7 @@ from ..abstract import (
     AbstractDescription,
     AbstractIdentifier,
     BasePolymorphicModel,
+    LocatedModel,
 )
 from ..managers import PolymorphicManager
 from ..utils import CORE_PERMISSIONS
@@ -49,7 +49,7 @@ class EffectiveLocation(NamedTuple):
     source: str
 
 
-class Measurement(BasePolymorphicModel):
+class Measurement(BasePolymorphicModel, LocatedModel):
     """A record of a specific observation or calculation made on a sample.
 
     A polymorphic model: domain-specific measurement types inherit from this base. Subclasses
@@ -116,31 +116,6 @@ class Measurement(BasePolymorphicModel):
         null=True,
         blank=True,
         db_index=True,
-    )
-
-    location = PointField(
-        srid=4326,
-        verbose_name=_("location"),
-        help_text=_("Where the record is, as a point in WGS 84."),
-        null=True,
-        blank=True,
-    )
-    location_elevation = models.FloatField(
-        verbose_name=_("elevation"),
-        help_text=_(
-            "Metres above mean sea level, and a negative number below it. Needs a location."
-        ),
-        null=True,
-        blank=True,
-    )
-    location_uncertainty = models.FloatField(
-        verbose_name=_("uncertainty"),
-        help_text=_(
-            "The distance in metres from the location within which the true place lies. "
-            "Needs a location."
-        ),
-        null=True,
-        blank=True,
     )
 
     class Meta:

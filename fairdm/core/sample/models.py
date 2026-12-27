@@ -2,7 +2,6 @@
 
 from controlled_vocabularies.fields import ConceptField
 from django.contrib.contenttypes.fields import GenericRelation
-from django.contrib.gis.db.models import PointField
 from django.core.exceptions import ValidationError
 from django.db import models as django_models
 from django.db.models.signals import pre_save
@@ -21,6 +20,7 @@ from ..abstract import (
     AbstractDescription,
     AbstractIdentifier,
     BasePolymorphicModel,
+    LocatedModel,
 )
 from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
@@ -38,7 +38,7 @@ BASE_SAMPLE_ERROR = _(
 )
 
 
-class Sample(BasePolymorphicModel):
+class Sample(BasePolymorphicModel, LocatedModel):
     """A physical or digital object that is part of a dataset.
 
     A polymorphic model: domain-specific sample types inherit from this base. The base ``Sample``
@@ -97,31 +97,6 @@ class Sample(BasePolymorphicModel):
         vocabulary=SAMPLE_STATUS,
         default=SAMPLE_STATUS_UNKNOWN,
         related_name="+",
-    )
-
-    location = PointField(
-        srid=4326,
-        verbose_name=_("location"),
-        help_text=_("Where the record is, as a point in WGS 84."),
-        null=True,
-        blank=True,
-    )
-    location_elevation = models.FloatField(
-        verbose_name=_("elevation"),
-        help_text=_(
-            "Metres above mean sea level, and a negative number below it. Needs a location."
-        ),
-        null=True,
-        blank=True,
-    )
-    location_uncertainty = models.FloatField(
-        verbose_name=_("uncertainty"),
-        help_text=_(
-            "The distance in metres from the location within which the true place lies. "
-            "Needs a location."
-        ),
-        null=True,
-        blank=True,
     )
 
     contributors = GenericRelation("contributors.Contribution")

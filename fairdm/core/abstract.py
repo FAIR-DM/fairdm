@@ -4,6 +4,7 @@ import re
 from html import unescape
 
 from controlled_vocabularies.fields import MultiConceptField
+from django.contrib.gis.db.models import PointField
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
 from django.db.models import Manager, Model, QuerySet
@@ -262,6 +263,50 @@ class BaseModel(models.Model):
             The plural verbose name from the model options.
         """
         return self._meta.verbose_name_plural
+
+
+class LocatedModel(models.Model):
+    """Abstract base for records that can be placed on a map: samples and measurements.
+
+    It declares the three location fields only. The two check constraints and the geography
+    index go in each concrete model's own ``Meta`` (``location_constraints()`` and
+    ``geography_index()`` in ``fairdm.utils.location.db``). A sample type that declares no
+    ``Meta`` of its own inherits the nearest abstract base's ``Meta``, and constraints there
+    would land on a table without the columns.
+
+    Attributes:
+        location: The point where the record is, in WGS 84.
+        location_elevation: Metres above mean sea level.
+        location_uncertainty: Metres within which the true place lies.
+    """
+
+    location = PointField(
+        srid=4326,
+        verbose_name=_("location"),
+        help_text=_("Where the record is, as a point in WGS 84."),
+        null=True,
+        blank=True,
+    )
+    location_elevation = models.FloatField(
+        verbose_name=_("elevation"),
+        help_text=_(
+            "Metres above mean sea level, and a negative number below it. Needs a location."
+        ),
+        null=True,
+        blank=True,
+    )
+    location_uncertainty = models.FloatField(
+        verbose_name=_("uncertainty"),
+        help_text=_(
+            "The distance in metres from the location within which the true place lies. "
+            "Needs a location."
+        ),
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        abstract = True
 
 
 # PolymorphicModel must be listed first, or polymorphic behaviour breaks across relations and queries.
