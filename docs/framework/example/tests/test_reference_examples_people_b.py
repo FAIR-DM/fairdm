@@ -5,7 +5,7 @@ import pytest
 from django.db import IntegrityError
 from reference import organization_request, profile_helpers, withheld_profile
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     ContributorIdentifier,
     OrganizationRequest,
     Person,

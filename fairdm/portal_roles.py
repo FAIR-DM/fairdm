@@ -1,7 +1,7 @@
 """The four roles FairDM ships, declared once, and their installation into every portal.
 
 The module is named ``portal_roles``, not ``roles``, because the bare word "role" already
-names a :class:`~fairdm.contrib.contributors.models.Contribution`'s role (see CONTEXT.md).
+names a :class:`~fairdm.contributors.models.Contribution`'s role (see CONTEXT.md).
 """
 
 from typing import NamedTuple

@@ -23,10 +23,9 @@ from pytest_django.asserts import assertContains
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from fairdm import plugins
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.plugins.access import can_open
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.core.project.plugins import Overview
@@ -41,6 +40,7 @@ from fairdm.factories import (
     ProjectIdentifierFactory,
     UserFactory,
 )
+from fairdm.plugins.access import can_open
 from fairdm.utils.choices import Visibility
 
 # `ProjectFactory()` produces private projects unless told otherwise.

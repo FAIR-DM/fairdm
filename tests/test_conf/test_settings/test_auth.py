@@ -47,6 +47,6 @@ class TestAccountModel:
         from django.apps import apps
         from django.conf import settings
 
-        from fairdm.contrib.contributors.models import Person
+        from fairdm.contributors.models import Person
 
         assert apps.get_model(settings.AUTH_USER_MODEL) is Person

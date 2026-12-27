@@ -195,7 +195,7 @@ class Project(VisibleModel):
             A ``Coverage`` in WGS 84 degrees, with ``west`` greater than ``east`` when it crosses
             the 180th meridian, or ``None`` when nothing the viewer may see is located.
         """
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample

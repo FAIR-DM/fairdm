@@ -11,8 +11,8 @@ from django.urls import resolve, reverse
 from django.utils import timezone
 from pytest_django.asserts import assertContains, assertNotContains
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.project.models import Project
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, DESCRIPTION_TYPES
@@ -284,7 +284,7 @@ class TestProjectCreateViewExtended:
     ):
         from guardian.models import UserObjectPermission
 
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
 
         client.force_login(user)
         response = client.post(

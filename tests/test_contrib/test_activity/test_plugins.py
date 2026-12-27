@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from fairdm.contrib.activity.lines import ActivityLines
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.utils.choices import Visibility

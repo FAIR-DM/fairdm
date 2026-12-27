@@ -17,15 +17,15 @@ from openpyxl import load_workbook
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from demo.models import RockSample, XRFMeasurement
-from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.import_export import tasks
 from fairdm.contrib.import_export.definitions import import_definitions
 from fairdm.contrib.import_export.models import ImportJob, ImportRow
 from fairdm.contrib.import_export.plugins import JobDetail, import_chooser
 from fairdm.contrib.import_export.runner import ImportRun
 from fairdm.contrib.import_export.undo import ImportUndo
-from fairdm.plugins import reverse
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, DatasetFactory, PersonFactory
+from fairdm.plugins import reverse
 from fairdm.registry import registry
 from tests.factories import ImportJobFactory, ImportRowFactory
 

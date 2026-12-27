@@ -48,7 +48,7 @@ AUTHENTICATION_BACKENDS = [
 SILENCED_SYSTEM_CHECKS = ["guardian.W001"]
 
 
-ACCOUNT_ADAPTER = "fairdm.contrib.contributors.adapters.AccountAdapter"
+ACCOUNT_ADAPTER = "fairdm.contributors.adapters.AccountAdapter"
 ACCOUNT_ALLOW_REGISTRATION = True
 ACCOUNT_CONFIRM_EMAIL_ON_GET = True
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 3
@@ -59,7 +59,7 @@ ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
 ACCOUNT_LOGOUT_ON_GET = False
 ACCOUNT_MAX_EMAIL_ADDRESSES = 4
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
-ACCOUNT_SIGNUP_FORM_CLASS = "fairdm.contrib.contributors.forms.person.SignupExtraForm"
+ACCOUNT_SIGNUP_FORM_CLASS = "fairdm.contributors.forms.person.SignupExtraForm"
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 
 SOCIALACCOUNT_AUTO_SIGNUP = True
@@ -71,24 +71,24 @@ SOCIALACCOUNT_PROVIDERS = {
     }
 }
 
-SOCIALACCOUNT_ADAPTER = "fairdm.contrib.contributors.adapters.SocialAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "fairdm.contributors.adapters.SocialAccountAdapter"
 
 # When True, self-service signup is closed and administrators create accounts (#266).
 FAIRDM_INVITATION_ONLY_SIGNUP = env("FAIRDM_INVITATION_ONLY_SIGNUP")
 
 ACCOUNT_FORMS = {
-    "login": "fairdm.contrib.contributors.forms.account.LoginForm",
-    "signup": "fairdm.contrib.contributors.forms.account.SignupForm",
-    "user_token": "fairdm.contrib.contributors.forms.account.UserTokenForm",
+    "login": "fairdm.contributors.forms.account.LoginForm",
+    "signup": "fairdm.contributors.forms.account.SignupForm",
+    "user_token": "fairdm.contributors.forms.account.UserTokenForm",
 }
 
 SOCIALACCOUNT_FORMS = {
-    "signup": "fairdm.contrib.contributors.forms.account.SocialSignupForm",
+    "signup": "fairdm.contributors.forms.account.SocialSignupForm",
 }
 
 # The form each kind of profile is edited with. A portal names its own subclass to change the
 # fields; a kind left out keeps the shipped form.
 FAIRDM_PROFILE_FORMS = {
-    "person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm",
-    "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm",
+    "person": "fairdm.contributors.forms.profile.PersonProfileForm",
+    "organization": "fairdm.contributors.forms.profile.OrganizationProfileForm",
 }

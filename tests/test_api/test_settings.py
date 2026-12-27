@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, ProjectFactory, UserFactory
 from fairdm.utils.choices import Visibility
 

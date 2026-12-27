@@ -218,7 +218,7 @@ These checks look at what your portal and its addons are built from.
 
 - **Reports**: An addon your portal loads, a schema package included, imports a FairDM name outside what an addon may rely on, so a later FairDM release may break it. The check reads the addon's files and runs none of them, and reports each import with its file and line.
 - **Fix**: You ask the addon's maintainers to import a name the addon contract lists, or to ask for the name to be added to it.
-- **Example**: `Addon 'cores' imports 'merge_persons' from 'fairdm.contrib.contributors.services.merge', which is outside what an addon may rely on (merging.py, line 3).`
+- **Example**: `Addon 'cores' imports 'merge_persons' from 'fairdm.contributors.services.merge', which is outside what an addon may rely on (merging.py, line 3).`
 
 ### `fairdm.I400` and `fairdm.I401`
 

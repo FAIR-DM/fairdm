@@ -7,7 +7,7 @@ from django.contrib.contenttypes.models import ContentType
 
 from fairdm.contrib.activity import receivers
 from fairdm.contrib.activity.receivers import EDITED, JOINED, PUBLISHED
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.project.models import Project
 from fairdm.factories import (
     DatasetDateFactory,

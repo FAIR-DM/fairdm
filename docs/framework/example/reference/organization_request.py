@@ -2,7 +2,7 @@
 
 
 def ask_to_manage(ada, gfz):
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     return OrganizationRequest.objects.create(
         person=ada,
@@ -17,7 +17,7 @@ def pending_requests(ada):
 
 
 def read_the_choices():
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     return (
         OrganizationRequest.Status.PENDING.value,  # "pending"
@@ -28,7 +28,7 @@ def read_the_choices():
 def ask_twice(ada, gfz):
     from django.db import IntegrityError, transaction
 
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     try:
         with transaction.atomic():
@@ -44,6 +44,6 @@ def ask_twice(ada, gfz):
 
 
 def waiting_for_managers():
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     return OrganizationRequest.objects.waiting_for(OrganizationRequest.GoesTo.MANAGERS)

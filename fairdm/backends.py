@@ -18,7 +18,7 @@ everywhere but the one place that derives it.
 from django.contrib.auth.backends import BaseBackend
 from guardian.backends import ObjectPermissionBackend
 
-from fairdm.contrib.contributors.access import RecordAccess
+from fairdm.contributors.access import RecordAccess
 from fairdm.core.utils import get_non_polymorphic_instance, get_permission_target
 from fairdm.portal_roles import PortalRoles
 
@@ -67,7 +67,7 @@ class PolymorphicObjectPermissionBackend(ObjectPermissionBackend):
         if RecordAccess.is_core_record(obj):
             return False
 
-        from fairdm.contrib.contributors.models import Affiliation, Organization
+        from fairdm.contributors.models import Affiliation, Organization
 
         if perm in MANAGE_ORGANIZATION and isinstance(obj, Organization):
             if not user_obj.is_authenticated or not user_obj.is_active:

@@ -11,8 +11,8 @@ from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFacto
 from sediments.models import GrainSizeMeasurement, SedimentSample
 
 from fairdm.contrib.activity.lines import PANEL_LINES, ActivityLines
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample, SampleRelation

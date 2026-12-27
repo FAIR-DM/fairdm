@@ -19,7 +19,7 @@ from django.utils.translation import gettext_lazy as _
 from meta.views import MetadataMixin
 from mvp.views import MVPFormView
 
-from fairdm.contrib.contributors.access import RecordAccess
+from fairdm.contributors.access import RecordAccess
 from fairdm.core.dataset.forms import DatasetForm
 from fairdm.core.dataset.models import (
     Dataset,

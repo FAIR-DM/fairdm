@@ -3,9 +3,9 @@
 from django.db import transaction
 from django.utils import timezone
 
-from fairdm.contrib.contributors.models import ClaimMethod
-from fairdm.contrib.contributors.services.claiming import join_profile
-from fairdm.contrib.contributors.services.matching import Candidate
+from fairdm.contributors.models import ClaimMethod
+from fairdm.contributors.services.claiming import join_profile
+from fairdm.contributors.services.matching import Candidate
 
 from .models import ProfileClaim
 

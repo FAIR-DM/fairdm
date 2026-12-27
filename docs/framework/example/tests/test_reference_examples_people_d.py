@@ -6,8 +6,8 @@ from reference import contribution_levels_and_record_access as levels
 from reference import profile_forms
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.factories import OrganizationFactory, PersonFactory
 
 

@@ -22,8 +22,8 @@ A development portal with `REDIS_URL` unset runs tasks in the web process alread
 2. Find the identifier and call the sync task as an ordinary function:
 
    ```pycon
-   >>> from fairdm.contrib.contributors.models import ContributorIdentifier
-   >>> from fairdm.contrib.contributors.tasks import sync_contributor_identifier
+   >>> from fairdm.contributors.models import ContributorIdentifier
+   >>> from fairdm.contributors.tasks import sync_contributor_identifier
    >>> from fairdm.core.vocabularies import ORCID
    >>> identifier = ContributorIdentifier.objects.get(
    ...     type_id=ORCID, value="0000-0002-1825-0097"
@@ -47,8 +47,8 @@ A development portal with `REDIS_URL` unset runs tasks in the web process alread
 1. Look up the ROR identifier the same way, and call the task on it:
 
    ```pycon
-   >>> from fairdm.contrib.contributors.models import ContributorIdentifier
-   >>> from fairdm.contrib.contributors.tasks import sync_contributor_identifier
+   >>> from fairdm.contributors.models import ContributorIdentifier
+   >>> from fairdm.contributors.tasks import sync_contributor_identifier
    >>> from fairdm.core.vocabularies import ROR
    >>> identifier = ContributorIdentifier.objects.get(type_id=ROR, value="04aj4c181")
    >>> sync_contributor_identifier(identifier.pk)
@@ -68,7 +68,7 @@ A development portal with `REDIS_URL` unset runs tasks in the web process alread
 1. Call the transform to overwrite the profile with the registry's record instead. `force=True` fetches even when the profile was synced today:
 
    ```pycon
-   >>> from fairdm.contrib.contributors.utils.transforms import (
+   >>> from fairdm.contributors.utils.transforms import (
    ...     ORCIDTransform,
    ...     RORTransform,
    ... )

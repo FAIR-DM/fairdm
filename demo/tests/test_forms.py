@@ -6,7 +6,7 @@ from django_tomselect.middleware import _request_local
 
 from demo.factories import RockSampleFactory, WaterSampleFactory
 from demo.forms import SampleReferenceFormExample
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, DatasetFactory, UserFactory
 
 

@@ -79,7 +79,7 @@ def kind_of(record) -> str | None:
         The kind's name, or ``None`` when the object is not a record of one of the six
         kinds.
     """
-    from fairdm.contrib.contributors.models import Organization, Person
+    from fairdm.contributors.models import Organization, Person
     from fairdm.core.dataset.models import Dataset
     from fairdm.core.measurement.models import Measurement
     from fairdm.core.project.models import Project

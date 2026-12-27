@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 from mvp_forms.widgets import ImageInput
 
 from fairdm.autocomplete.fields import DatasetChoiceField
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.forms import ConceptSelectField, ManagerOnlyFieldsMixin
 from fairdm.core.image_utils import IMAGE_HELP_TEXT, validate_image_file_size
 from fairdm.core.vocabularies import SAMPLE_STATUS_UNKNOWN

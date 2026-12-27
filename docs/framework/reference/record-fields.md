@@ -303,15 +303,15 @@ Both filters are in {py:mod}`fairdm.autocomplete.filters`. Choosing several reco
 
 FairDM's list filters use these: the dataset list's project filter, the sample list's dataset filter, the measurement list's dataset and sample filters, and the project list's owner, contributor and tag filters. A filter generated for a registered type's relation to a project, dataset, sample or measurement is a `RecordMultipleFilter`.
 
-The People and Organizations lists get two more pieces from {py:mod}`fairdm.contrib.contributors.filters`.
+The People and Organizations lists get two more pieces from {py:mod}`fairdm.contributors.filters`.
 
-### {py:class}`~fairdm.contrib.contributors.filters.OrganizationByUuidField`
+### {py:class}`~fairdm.contributors.filters.OrganizationByUuidField`
 
 - **Signature**: `OrganizationByUuidField`
 - **What it does**: An `OrganizationMultipleChoiceField` whose values are each organization's `uuid`, with `search_in_list = False`.
 - **Accepts**: Give it to a `RecordMultipleFilter` whose `field_name` ends in `__uuid`, so a list's address names organizations the way their pages do.
 
-### {py:func}`~fairdm.contrib.contributors.filters.country_filter`
+### {py:func}`~fairdm.contributors.filters.country_filter`
 
 - **Signature**: `country_filter(**kwargs)`
 - **What it does**: Returns a `ChoiceFilter` over django-countries' list, drawn with django-mvp-forms' `CountrySelect`, a searchable list with each country's flag.

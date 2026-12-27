@@ -13,7 +13,7 @@ from rest_framework.test import APIClient
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.models import Organization
+from fairdm.contributors.models import Organization
 from fairdm.contrib.formats.writers import datacite
 from fairdm.contrib.import_export import exports, tasks, widgets
 from fairdm.contrib.import_export.definitions import (

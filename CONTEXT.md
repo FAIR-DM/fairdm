@@ -197,7 +197,7 @@ contributor. Collaborators are ranked by how many records they share with that c
 only records the viewer may open count: someone who shares nothing but a private record is not a
 collaborator on a profile page. A collaborator may be a person or an organization.
 
-Implemented by `Contributor.get_collaborators()` in `fairdm/contrib/contributors/models.py`.
+Implemented by `Contributor.get_collaborators()` in `fairdm/contributors/models.py`.
 
 ### Profile maintainer
 
@@ -207,7 +207,7 @@ yet signed in, or whose account has been deactivated) it is any person holding t
 role. For an organization it is its owner and administrators with a current affiliation, and any
 Community Manager. A superuser and the other portal roles are not profile maintainers.
 
-Implemented by `Contributor.is_editable_by()` in `fairdm/contrib/contributors/models.py`.
+Implemented by `Contributor.is_editable_by()` in `fairdm/contributors/models.py`.
 
 ### Member
 

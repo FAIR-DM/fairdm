@@ -13,9 +13,9 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 
 ## The Affiliating class
 
-{py:class}`Affiliating(person) <fairdm.contrib.contributors.services.affiliating.Affiliating>` takes the person whose affiliations it changes, and holds them as `person`.
+{py:class}`Affiliating(person) <fairdm.contributors.services.affiliating.Affiliating>` takes the person whose affiliations it changes, and holds them as `person`.
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.has_confirmed_email_at`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.has_confirmed_email_at`
 
 - **Signature**: `has_confirmed_email_at(organization)`
 - **What it does**: Asks whether `confirmed_email_at` finds an address.
@@ -28,7 +28,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def confirmed_email_at(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.confirmed_email_at`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at`
 
 - **Signature**: `confirmed_email_at(organization)`
 - **What it does**: Reads the person's verified addresses in the order they were added, and stops at the first one at one of `organization.domains()`. An unverified address never counts.
@@ -41,7 +41,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def create_organization(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.create_organization`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.create_organization`
 
 - **Signature**: `create_organization(name, kind, city, *, parent=None, website="", profile="", department="", start="", end="", primary=False)`
 - **Default**: `parent` is `None`, and the other keywords are empty or `False`.
@@ -57,7 +57,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def affiliate(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.affiliate`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.affiliate`
 
 - **Signature**: `affiliate(organization, *, department, start, end, primary)`
 - **What it does**: Adds the affiliation. Its type is member when the person has a verified address at the organization or nobody else manages it, and pending otherwise. It is the person's primary affiliation when they have no current one or `primary` is set, and never when it has ended.
@@ -72,7 +72,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def end(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.end`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.end`
 
 - **Signature**: `end(affiliation)`
 - **What it does**: Sets Until to the current year and clears primary. No other affiliation becomes primary.
@@ -85,7 +85,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def remove(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.remove`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.remove`
 
 - **Signature**: `remove(affiliation)`
 - **What it does**: Deletes the affiliation.
@@ -98,7 +98,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def make_primary(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.make_primary`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.make_primary`
 
 - **Signature**: `make_primary(affiliation)`
 - **What it does**: Makes a current affiliation the person's only primary one.
@@ -111,7 +111,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def require_theirs(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.require_theirs`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.require_theirs`
 
 - **Signature**: `require_theirs(affiliation)`
 - **What it does**: Checks that the affiliation is the person's.
@@ -125,7 +125,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def require_changeable(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.affiliating.Affiliating.require_changeable`
+### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.require_changeable`
 
 - **Signature**: `require_changeable(affiliation, action)`
 - **What it does**: Checks that the affiliation is the person's and is not an owner's.
@@ -140,7 +140,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 :end-before: def refused_removal(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.services.affiliating.AffiliationRefused`
+## {py:class}`~fairdm.contributors.services.affiliating.AffiliationRefused`
 
 - **Type**: An `Exception`.
 - **What it does**: Carries the sentence the person reads as its message. It has no code.
@@ -165,7 +165,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 
 An address is at an organization when its whole host, in lower case, equals one of the organization's domains or ends with a dot and one of them. `user@mail.example.org` is at `example.org`, while `user@evil-example.org` and `user@example.org.evil.net` are not.
 
-### {py:meth}`~fairdm.contrib.contributors.managers.AffiliationQuerySet.managers`
+### {py:meth}`~fairdm.contributors.managers.AffiliationQuerySet.managers`
 
 - **Signature**: `AffiliationQuerySet.managers()`
 - **What it does**: Keeps the current owner and administrator affiliations. An ended one is not a manager. A caller leaves out the person adding with `.exclude(person=...)`.

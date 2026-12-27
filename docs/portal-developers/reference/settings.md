@@ -214,7 +214,7 @@ These settings shape the page every screen shares and the portal's branding. The
 ### `MVP_CONFIG`
 
 - **Type**: `dict`
-- **Default**: `{"site_name": <SITE_NAME>, "brand": {"avatar_resolver": "fairdm.contrib.contributors.utils.helpers.avatar_url", "icon_resolver": "fairdm.utils.brand.icon_url"}, "theme": {"default": "fairdm", "dark": "fairdm-dark"}, "layout": {"sidebar": {"resizable": True}, "navbar": {"end": ["mvp.actions.search"], "actions": ["mvp.actions.theme-cycle", "mvp.actions.language-switcher-modal"], "mobile": {"sidebar_toggle": False}}}, "pwa": {"theme_color": "#F3F6F8"}}`
+- **Default**: `{"site_name": <SITE_NAME>, "brand": {"avatar_resolver": "fairdm.contributors.utils.helpers.avatar_url", "icon_resolver": "fairdm.utils.brand.icon_url"}, "theme": {"default": "fairdm", "dark": "fairdm-dark"}, "layout": {"sidebar": {"resizable": True}, "navbar": {"end": ["mvp.actions.search"], "actions": ["mvp.actions.theme-cycle", "mvp.actions.language-switcher-modal"], "mobile": {"sidebar_toggle": False}}}, "pwa": {"theme_color": "#F3F6F8"}}`
 - **What it does**: Configures django-mvp's page shell. `site_name` is the name at the end of every page title and the name of the installed app. It is [`SITE_NAME`](#site_name), because django-mvp would otherwise read the `Site` record, which a new portal leaves as `example.com`. `brand.avatar_resolver` is the function that returns the image of an avatar. The FairDM function returns the contributor's 150 by 150 thumbnail for sizes up to `md`, the 600 by 600 thumbnail for `lg` and larger, and `None` when the contributor has no image. `brand.icon_resolver` returns `brand/favicon.svg` for the browser tab and django-mvp's `brand/icon.svg` everywhere else. `layout.sidebar.resizable` lets a visitor drag the sidebar wider or narrower. `layout.navbar.end` puts the site search in the header, before its buttons. `layout.navbar.actions` holds two buttons: one that steps through the light, dark and automatic themes on each click, and one that opens a dialog for choosing the language. `layout.navbar.mobile.sidebar_toggle` is `False` because, below the sidebar's breakpoint, the mobile dock carries the button that opens the sidebar. `theme` names the `fairdm` and `fairdm-dark` themes, defined in `fairdm/static/css/fairdm-theme.css`. `pwa` makes the portal installable as an app. Its `theme_color` is the `fairdm` theme's header colour, and the app's four images are FairDM's mark in `fairdm/static/brand/pwa/`. The **Install the app** entry under **Resources** in the sidebar menu opens the page that tells a visitor how to install it. Set `MVP_CONFIG["pwa"] = False` to turn this off, which also removes the entry and its heading.
 - **Accepts**: The format django-mvp reads. Assign items, as the sediment portal does for `theme` in the example above. The avatar resolver is a dotted path to a function that takes the object and a size and returns an address or `None`.
 
@@ -1020,7 +1020,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 ### `ACCOUNT_ADAPTER`
 
 - **Type**: `str`
-- **Default**: `"fairdm.contrib.contributors.adapters.AccountAdapter"`
+- **Default**: `"fairdm.contributors.adapters.AccountAdapter"`
 - **What it does**: The allauth adapter. It opens signup only while the `allow_signup` django-waffle switch is on, and then either when the visitor's email is verified or when [`FAIRDM_INVITATION_ONLY_SIGNUP`](#fairdm_invitation_only_signup) is `False`.
 - **Accepts**: The dotted path of a subclass of the FairDM adapter.
 
@@ -1062,7 +1062,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 ### `ACCOUNT_FORMS`
 
 - **Type**: `dict[str, str]`
-- **Default**: `login` is `fairdm.contrib.contributors.forms.account.LoginForm`, `signup` is `fairdm.contrib.contributors.forms.account.SignupForm` and `user_token` is `fairdm.contrib.contributors.forms.account.UserTokenForm`.
+- **Default**: `login` is `fairdm.contributors.forms.account.LoginForm`, `signup` is `fairdm.contributors.forms.account.SignupForm` and `user_token` is `fairdm.contributors.forms.account.UserTokenForm`.
 - **What it does**: The allauth forms FairDM replaces. `UserTokenForm` checks a password-reset link and refuses one for a profile nobody has claimed, so keep it when you set this dictionary.
 - **Accepts**: allauth's format. Subclass the FairDM form, so its fields stay.
 
@@ -1104,7 +1104,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 ### `ACCOUNT_SIGNUP_FORM_CLASS`
 
 - **Type**: `str`
-- **Default**: `"fairdm.contrib.contributors.forms.person.SignupExtraForm"`
+- **Default**: `"fairdm.contributors.forms.person.SignupExtraForm"`
 - **What it does**: A form whose extra fields are added to the signup form.
 - **Accepts**: The dotted path of a form class.
 
@@ -1181,7 +1181,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 ### `SOCIALACCOUNT_ADAPTER`
 
 - **Type**: `str`
-- **Default**: `"fairdm.contrib.contributors.adapters.SocialAccountAdapter"`
+- **Default**: `"fairdm.contributors.adapters.SocialAccountAdapter"`
 - **What it does**: The allauth adapter for social sign-in. It requires the `allow_signup` switch and links a sign-in with ORCID to the profile that holds the same ORCID iD.
 - **Accepts**: The dotted path of a subclass of the FairDM adapter.
 
@@ -1195,7 +1195,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 ### `SOCIALACCOUNT_FORMS`
 
 - **Type**: `dict[str, str]`
-- **Default**: `{"signup": "fairdm.contrib.contributors.forms.account.SocialSignupForm"}`
+- **Default**: `{"signup": "fairdm.contributors.forms.account.SocialSignupForm"}`
 - **What it does**: The allauth form shown after a social sign-in that needs more details.
 - **Accepts**: allauth's format. Subclass the FairDM form.
 
@@ -1233,7 +1233,7 @@ These settings control how a person claims a profile. A portal changes one by as
 ### `FAIRDM_PROFILE_FORMS`
 
 - **Type**: `dict[str, str]`
-- **Default**: `{"person": "fairdm.contrib.contributors.forms.profile.PersonProfileForm", "organization": "fairdm.contrib.contributors.forms.profile.OrganizationProfileForm"}`
+- **Default**: `{"person": "fairdm.contributors.forms.profile.PersonProfileForm", "organization": "fairdm.contributors.forms.profile.OrganizationProfileForm"}`
 - **What it does**: The form each kind of profile is edited with.
 - **Accepts**: A dictionary with the keys `person` and `organization`, each a dotted path to a form class. A kind left out keeps the shipped form. [A profile form of your own](../../framework/guides/accounts-and-profiles.md#the-profile-form) replaces one.
 

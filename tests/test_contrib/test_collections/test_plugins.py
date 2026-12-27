@@ -24,8 +24,8 @@ from demo.models import (
 )
 from fairdm.contrib.collections.plugins import Measurements, SampleMeasurements
 from fairdm.contrib.collections.tables import MeasurementTable, SampleTable
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     AffiliationFactory,

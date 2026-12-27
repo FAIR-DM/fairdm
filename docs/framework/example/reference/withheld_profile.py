@@ -2,8 +2,8 @@
 
 
 def withhold_a_name(community_manager):
-    from fairdm.contrib.contributors.models import Person
-    from fairdm.contrib.contributors.services.withholding import Withholding
+    from fairdm.contributors.models import Person
+    from fairdm.contributors.services.withholding import Withholding
 
     ghost = Person.objects.create_unclaimed("Ada", "Lovelace")
     Withholding(ghost).withhold(by=community_manager)
@@ -11,7 +11,7 @@ def withhold_a_name(community_manager):
 
 
 def read_the_kept_details():
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     person = Person.objects.get(name="Name withheld")
     return (
@@ -21,21 +21,21 @@ def read_the_kept_details():
 
 
 def withhold(ghost, community_manager):
-    from fairdm.contrib.contributors.services.withholding import Withholding
+    from fairdm.contributors.services.withholding import Withholding
 
     kept = Withholding(ghost).withhold(by=community_manager)
     return kept.details["name"], ghost.name  # ("Ada Lovelace", "Name withheld")
 
 
 def restore(ghost):
-    from fairdm.contrib.contributors.services.withholding import Withholding
+    from fairdm.contributors.services.withholding import Withholding
 
     person = Withholding(ghost).restore()
     return person.name  # "Ada Lovelace"
 
 
 def refused(claimed_person):
-    from fairdm.contrib.contributors.services.withholding import (
+    from fairdm.contributors.services.withholding import (
         Withholding,
         WithholdingRefused,
     )
@@ -48,6 +48,6 @@ def refused(claimed_person):
 
 
 def placeholder_name():
-    from fairdm.contrib.contributors.services.withholding import WITHHELD_NAME
+    from fairdm.contributors.services.withholding import WITHHELD_NAME
 
     return str(WITHHELD_NAME)  # "Name withheld"

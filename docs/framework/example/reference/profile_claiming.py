@@ -2,52 +2,52 @@
 
 
 def start(account, ghost):
-    from fairdm.contrib.contributors.models import ClaimMethod
-    from fairdm.contrib.contributors.services.claiming import join_profile
+    from fairdm.contributors.models import ClaimMethod
+    from fairdm.contributors.services.claiming import join_profile
 
     return join_profile(account, ghost, ClaimMethod.EMAIL)
 
 
 def claim_via_orcid(ghost, sociallogin):
-    from fairdm.contrib.contributors.services.claiming import claim_via_orcid
+    from fairdm.contributors.services.claiming import claim_via_orcid
 
     return claim_via_orcid(ghost, sociallogin)
 
 
 def claim_via_email(ghost):
-    from fairdm.contrib.contributors.services.claiming import claim_via_email
+    from fairdm.contributors.services.claiming import claim_via_email
 
     return claim_via_email(ghost)
 
 
 def claim_via_token(token, account):
-    from fairdm.contrib.contributors.services.claiming import claim_via_token
+    from fairdm.contributors.services.claiming import claim_via_token
 
     return claim_via_token(token, account)
 
 
 def join_profile(account, ghost):
-    from fairdm.contrib.contributors.models import ClaimMethod
-    from fairdm.contrib.contributors.services.claiming import join_profile
+    from fairdm.contributors.models import ClaimMethod
+    from fairdm.contributors.services.claiming import join_profile
 
     return join_profile(account, ghost, ClaimMethod.ORCID)
 
 
 def generate_claim_token(ghost):
-    from fairdm.contrib.contributors.utils.tokens import generate_claim_token
+    from fairdm.contributors.utils.tokens import generate_claim_token
 
     return generate_claim_token(ghost)
 
 
 def validate_claim_token(token):
-    from fairdm.contrib.contributors.utils.tokens import validate_claim_token
+    from fairdm.contributors.utils.tokens import validate_claim_token
 
     return validate_claim_token(token)
 
 
 def claiming_error(ghost):
-    from fairdm.contrib.contributors.exceptions import ClaimingError
-    from fairdm.contrib.contributors.services.claiming import claim_via_email
+    from fairdm.contributors.exceptions import ClaimingError
+    from fairdm.contributors.services.claiming import claim_via_email
 
     try:
         claim_via_email(ghost)
@@ -56,19 +56,19 @@ def claiming_error(ghost):
 
 
 def merge_persons(account, ghost, superuser):
-    from fairdm.contrib.contributors.services.merge import merge_persons
+    from fairdm.contributors.services.merge import merge_persons
 
     return merge_persons(account, ghost, initiated_by=superuser)
 
 
 def may_merge_away(ghost, request):
-    from fairdm.contrib.contributors.services.merge import may_merge_away
+    from fairdm.contributors.services.merge import may_merge_away
 
     return may_merge_away(ghost, request.user)
 
 
 def merge_refusals():
-    from fairdm.contrib.contributors.services.merge import (
+    from fairdm.contributors.services.merge import (
         ACCOUNT_MERGE_REFUSAL,
         REQUEST_MERGE_REFUSAL,
         ROLE_MERGE_REFUSAL,
@@ -78,7 +78,7 @@ def merge_refusals():
 
 
 def candidates_for(account):
-    from fairdm.contrib.contributors.services.matching import candidates_for
+    from fairdm.contributors.services.matching import candidates_for
 
     return [candidate.profile for candidate in candidates_for(account)]
 
@@ -95,43 +95,43 @@ def candidate(candidate):
 
 
 def name_match():
-    from fairdm.contrib.contributors.services.matching import name_match
+    from fairdm.contributors.services.matching import name_match
 
     return name_match("Ada Byron", "Byron, Ada"), name_match("A. Byron", "Ada Byron")
 
 
 def fold():
-    from fairdm.contrib.contributors.services.matching import fold
+    from fairdm.contributors.services.matching import fold
 
     return fold("Ada  Lovelace-Byron")  # "ada lovelace-byron"
 
 
 def name_parts():
-    from fairdm.contrib.contributors.services.matching import name_parts
+    from fairdm.contributors.services.matching import name_parts
 
     return name_parts("Ada Augusta Byron")  # ("ada", "byron")
 
 
 def names_of(ada):
-    from fairdm.contrib.contributors.services.matching import names_of
+    from fairdm.contributors.services.matching import names_of
 
     return names_of(ada)
 
 
 def main_organization(ghost):
-    from fairdm.contrib.contributors.services.matching import main_organization
+    from fairdm.contributors.services.matching import main_organization
 
     return main_organization(ghost)
 
 
 def organizations_of(ghost):
-    from fairdm.contrib.contributors.services.matching import organizations_of
+    from fairdm.contributors.services.matching import organizations_of
 
     return organizations_of(ghost)
 
 
 def find_duplicate_candidates(ghost):
-    from fairdm.contrib.contributors.services.matching import find_duplicate_candidates
+    from fairdm.contributors.services.matching import find_duplicate_candidates
 
     return find_duplicate_candidates(ghost, threshold=0.9)
 
@@ -207,97 +207,97 @@ def invitation_refused(claimed, manager, request):
 
 
 def is_open_for_signup(request):
-    from fairdm.contrib.contributors.adapters import AccountAdapter
+    from fairdm.contributors.adapters import AccountAdapter
 
     return AccountAdapter().is_open_for_signup(request)
 
 
 def new_user(request):
-    from fairdm.contrib.contributors.adapters import AccountAdapter
+    from fairdm.contributors.adapters import AccountAdapter
 
     return AccountAdapter().new_user(request)
 
 
 def save_user(request, user, form):
-    from fairdm.contrib.contributors.adapters import AccountAdapter
+    from fairdm.contributors.adapters import AccountAdapter
 
     return AccountAdapter().save_user(request, user, form)
 
 
 def signup_redirect_url(request):
-    from fairdm.contrib.contributors.adapters import AccountAdapter
+    from fairdm.contributors.adapters import AccountAdapter
 
     return AccountAdapter().get_signup_redirect_url(request)
 
 
 def signed_up_signal():
-    from fairdm.contrib.contributors.adapters import AccountAdapter
+    from fairdm.contributors.adapters import AccountAdapter
 
     return AccountAdapter().get_user_signed_up_signal()
 
 
 def send_password_reset_mail(ghost):
-    from fairdm.contrib.contributors.adapters import AccountAdapter
+    from fairdm.contributors.adapters import AccountAdapter
 
     AccountAdapter().send_password_reset_mail(ghost, ghost.email, {})
 
 
 def social_is_open_for_signup(request, sociallogin):
-    from fairdm.contrib.contributors.adapters import SocialAccountAdapter
+    from fairdm.contributors.adapters import SocialAccountAdapter
 
     return SocialAccountAdapter().is_open_for_signup(request, sociallogin)
 
 
 def signup_initial_data(sociallogin):
-    from fairdm.contrib.contributors.adapters import SocialAccountAdapter
+    from fairdm.contributors.adapters import SocialAccountAdapter
 
     return SocialAccountAdapter().get_signup_form_initial_data(sociallogin)
 
 
 def get_db_user_by_orcid():
-    from fairdm.contrib.contributors.adapters import SocialAccountAdapter
+    from fairdm.contributors.adapters import SocialAccountAdapter
 
     return SocialAccountAdapter().get_db_user_by_orcid("0000-0002-1825-0097")
 
 
 def pre_social_login(request, sociallogin):
-    from fairdm.contrib.contributors.adapters import SocialAccountAdapter
+    from fairdm.contributors.adapters import SocialAccountAdapter
 
     SocialAccountAdapter().pre_social_login(request, sociallogin)
 
 
 def social_save_user(request, sociallogin):
-    from fairdm.contrib.contributors.adapters import SocialAccountAdapter
+    from fairdm.contributors.adapters import SocialAccountAdapter
 
     return SocialAccountAdapter().save_user(request, sociallogin)
 
 
 def populate_user(request, sociallogin):
-    from fairdm.contrib.contributors.adapters import SocialAccountAdapter
+    from fairdm.contributors.adapters import SocialAccountAdapter
 
     return SocialAccountAdapter().populate_user(request, sociallogin, {})
 
 
 def is_provider(sociallogin):
-    from fairdm.contrib.contributors.adapters import is_provider
+    from fairdm.contributors.adapters import is_provider
 
     return is_provider("orcid", sociallogin)
 
 
 def credited_profile():
-    from fairdm.contrib.contributors.adapters import credited_profile
+    from fairdm.contributors.adapters import credited_profile
 
     return credited_profile("Ada@Survey.example")
 
 
 def profile_to_take_over(request):
-    from fairdm.contrib.contributors.adapters import profile_to_take_over
+    from fairdm.contributors.adapters import profile_to_take_over
 
     return profile_to_take_over(request, "ada@survey.example")
 
 
 def apply_pending_password(request, ghost):
-    from fairdm.contrib.contributors.adapters import apply_pending_password
+    from fairdm.contributors.adapters import apply_pending_password
 
     apply_pending_password(request, ghost, ghost.email)
 
@@ -307,19 +307,19 @@ def validate_unique_email(form):
 
 
 def handle_email_confirmed(request, email_address):
-    from fairdm.contrib.contributors.signals import handle_email_confirmed
+    from fairdm.contributors.signals import handle_email_confirmed
 
     handle_email_confirmed(sender=None, request=request, email_address=email_address)
 
 
 def claim_verified_sign_up(request, ghost):
-    from fairdm.contrib.contributors.signals import claim_verified_sign_up
+    from fairdm.contributors.signals import claim_verified_sign_up
 
     claim_verified_sign_up(sender=None, request=request, user=ghost)
 
 
 def wrapped_orcid_view():
-    from fairdm.contrib.contributors.views.orcid import (
+    from fairdm.contributors.views.orcid import (
         not_found_without_application,
     )
 
@@ -342,45 +342,45 @@ def waiting_invitations():
 
 
 def waiting_requests():
-    from fairdm.contrib.contributors.models import OrganizationRequest
+    from fairdm.contributors.models import OrganizationRequest
 
     managers = OrganizationRequest.GoesTo.MANAGERS
     return OrganizationRequest.objects.waiting_for(managers)
 
 
 def claim_methods():
-    from fairdm.contrib.contributors.models import ClaimMethod
+    from fairdm.contributors.models import ClaimMethod
 
     return ClaimMethod.ORCID.value, ClaimMethod.ORCID.label  # "orcid"
 
 
 def for_person(ghost):
-    from fairdm.contrib.contributors.models import ClaimingAuditLog
+    from fairdm.contributors.models import ClaimingAuditLog
 
     return ClaimingAuditLog.objects.for_person(ghost.pk)
 
 
 def failures():
-    from fairdm.contrib.contributors.models import ClaimingAuditLog
+    from fairdm.contributors.models import ClaimingAuditLog
 
     return ClaimingAuditLog.objects.failures()
 
 
 def by_method():
-    from fairdm.contrib.contributors.models import ClaimingAuditLog, ClaimMethod
+    from fairdm.contributors.models import ClaimingAuditLog, ClaimMethod
 
     return ClaimingAuditLog.objects.by_method(ClaimMethod.EMAIL)
 
 
 def recent():
-    from fairdm.contrib.contributors.models import ClaimingAuditLog
+    from fairdm.contributors.models import ClaimingAuditLog
 
     return ClaimingAuditLog.objects.recent(days=7)
 
 
 def log_claiming_event(ghost, account):
-    from fairdm.contrib.contributors.models import ClaimMethod
-    from fairdm.contrib.contributors.utils.audit import log_claiming_event
+    from fairdm.contributors.models import ClaimMethod
+    from fairdm.contributors.utils.audit import log_claiming_event
 
     return log_claiming_event(
         method=ClaimMethod.ADMIN_MANUAL, source=ghost, target=account, success=True

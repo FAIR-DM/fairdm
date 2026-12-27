@@ -16,13 +16,13 @@ from django.test import RequestFactory, override_settings
 from jsonschema import validators
 
 from demo.factories import RockSampleFactory, XRFMeasurementFactory
-from fairdm.contrib.contributors.models import Contribution, Contributor
-from fairdm.contrib.contributors.services.withholding import (
+from fairdm.contrib.formats.registry import formats
+from fairdm.contrib.formats.writers.datacite import DataCite
+from fairdm.contributors.models import Contribution, Contributor
+from fairdm.contributors.services.withholding import (
     WITHHELD_NAME,
     Withholding,
 )
-from fairdm.contrib.formats.registry import formats
-from fairdm.contrib.formats.writers.datacite import DataCite
 from fairdm.core.citation import CitedName
 from fairdm.core.dataset.models import Dataset, DatasetDate
 from fairdm.core.dataset.plugins import Overview as DatasetOverview

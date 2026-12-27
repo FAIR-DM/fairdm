@@ -2,7 +2,7 @@
 
 A person who asks not to be named keeps their credits and loses their name.
 
-{py:class}`~fairdm.contrib.contributors.models.WithheldProfile` keeps the name and personal details of that person. The person's own row holds only a placeholder, so everything that reads a person gives the placeholder. Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads `details`. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows `details`. A person credited on sediment samples stays credited on them under the placeholder. The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches when a name is withheld, and [ADR 0052](../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md) records why the details move.
+{py:class}`~fairdm.contributors.models.WithheldProfile` keeps the name and personal details of that person. The person's own row holds only a placeholder, so everything that reads a person gives the placeholder. Every page, list, search, citation, API response and metadata export reads the placeholder. Only the service that restores a name reads `details`. The merge, claiming and matching code and the sync task check only whether a row exists, and the admin lists the rows and never shows `details`. A person credited on sediment samples stays credited on them under the placeholder. The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches when a name is withheld, and [ADR 0052](../../adr/0052-withholding-a-name-moves-the-details-and-leaves-a-placeholder.md) records why the details move.
 
 ```{literalinclude} ../example/reference/withheld_profile.py
 :language: python
@@ -57,7 +57,7 @@ A person who asks not to be named keeps their credits and loses their name.
 :start-at: def placeholder_name(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.withholding.Withholding.withhold`
+### {py:meth}`~fairdm.contributors.services.withholding.Withholding.withhold`
 
 - **Signature**: `withhold(by)`
 - **What it does**: In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows, empties the names, biography, links, image reference and synced data, and sets `name` to `WITHHELD_NAME`. The image file stays on disk and only the reference goes.
@@ -72,7 +72,7 @@ A person who asks not to be named keeps their credits and loses their name.
 :end-before: def restore(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.services.withholding.Withholding.restore`
+### {py:meth}`~fairdm.contributors.services.withholding.Withholding.restore`
 
 - **Signature**: `restore()`
 - **What it does**: Copies the details back, recreates the identifiers and deletes the `WithheldProfile`. Recreating an identifier queues a sync, as any new identifier does.
@@ -86,7 +86,7 @@ A person who asks not to be named keeps their credits and loses their name.
 :end-before: def refused(
 ```
 
-### {py:class}`~fairdm.contrib.contributors.services.withholding.WithholdingRefused`
+### {py:class}`~fairdm.contributors.services.withholding.WithholdingRefused`
 
 - **Signature**: `WithholdingRefused`, an `Exception`.
 - **What it does**: Carries the sentence the person reads, in their language, as its message.

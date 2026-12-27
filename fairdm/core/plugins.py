@@ -19,10 +19,10 @@ from partial_dates import Precision
 from pyecharts import options as opts
 from pyecharts.charts import Line
 
-from fairdm.contrib.contributors.models import Contribution, Contributor
 from fairdm.contrib.formats.negotiation import FormatRedirectMixin
 from fairdm.contrib.formats.registry import formats
 from fairdm.contrib.formats.writers.citation import written
+from fairdm.contributors.models import Contribution, Contributor
 from fairdm.core.citation import Citation, CitedName
 from fairdm.core.identifiers import resolver_link
 from fairdm.core.overview import (
@@ -171,7 +171,7 @@ class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
         The People panel's link to the Contributors tab, each panel's Edit link, the word for the
         record's kind, and the record's image, which fills the header's trailing side.
         """
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
         from fairdm.core.editing import edit_links
 
         record = self.base_object

@@ -10,9 +10,9 @@ from loans.paper_register import record_a_paper_loan
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.access import RecordAccess
-from fairdm.contrib.contributors.choices import AccountState, ContributionLevel
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.access import RecordAccess
+from fairdm.contributors.choices import AccountState, ContributionLevel
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     Contributor,
@@ -20,12 +20,12 @@ from fairdm.contrib.contributors.models import (
     OrganizationRequest,
     Person,
 )
-from fairdm.contrib.contributors.services.affiliating import (
+from fairdm.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
-from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contributors.services.crediting import Crediting
+from fairdm.contributors.services.managing import Managing, ManagingRefused
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     DatasetFactory,

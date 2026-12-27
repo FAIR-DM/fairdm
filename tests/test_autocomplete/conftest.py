@@ -3,7 +3,7 @@
 import pytest
 from django.contrib.auth.models import Group
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.sample.models import SampleIdentifier
 from fairdm.core.vocabularies import IDENTIFIER_TYPES
 from fairdm.factories import (
@@ -259,7 +259,7 @@ class FakeRor:
 @pytest.fixture
 def fake_ror(monkeypatch):
     """Replace ``Ror.search`` so that no test reaches ROR."""
-    from fairdm.contrib.contributors.services.registries import Ror
+    from fairdm.contributors.services.registries import Ror
 
     fake = FakeRor()
     monkeypatch.setattr(Ror, "search", lambda self, term: fake.search(term))

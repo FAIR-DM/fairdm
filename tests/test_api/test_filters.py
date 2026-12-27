@@ -4,7 +4,7 @@ import pytest
 from django.urls import reverse
 from rest_framework.test import APIClient
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.vocabularies import IDENTIFIER_TYPES
 from fairdm.factories import (
     ContributionFactory,
@@ -342,7 +342,7 @@ class TestPeopleFilters:
     def test_organization_returns_people_with_a_verified_affiliation_that_has_not_ended(
         self,
     ):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
         from fairdm.factories import AffiliationFactory, OrganizationFactory
 
         institute = OrganizationFactory()
@@ -491,7 +491,7 @@ class TestOrganizationFilters:
         return {row["uuid"] for row in response.json()["results"]}
 
     def test_type_returns_only_organizations_of_that_stored_code(self):
-        from fairdm.contrib.contributors.choices import OrganizationType
+        from fairdm.contributors.choices import OrganizationType
         from fairdm.factories import OrganizationFactory
 
         university = OrganizationFactory(type=OrganizationType.EDUCATION)

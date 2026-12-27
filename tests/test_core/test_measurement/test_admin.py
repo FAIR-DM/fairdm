@@ -77,7 +77,7 @@ class TestMeasurementContributionInlineRoleVocabulary:
         self, admin_client, sample
     ):
         from demo.models import XRFMeasurement
-        from fairdm.contrib.contributors.models import Contribution
+        from fairdm.contributors.models import Contribution
 
         xrf = XRFMeasurement.objects.create(
             name="XRF Test",

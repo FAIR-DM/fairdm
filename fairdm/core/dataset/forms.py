@@ -10,7 +10,7 @@ from fairdm.autocomplete.fields import (
     ProjectChoiceField,
     PublicationChoiceField,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.forms import ManagerOnlyFieldsMixin
 from fairdm.core.image_utils import IMAGE_HELP_TEXT, validate_image_file_size
 from fairdm.core.models import Project

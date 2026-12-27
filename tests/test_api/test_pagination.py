@@ -3,7 +3,7 @@
 import pytest
 from django.urls import reverse
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, ProjectFactory
 from fairdm.utils.choices import Visibility
 

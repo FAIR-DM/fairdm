@@ -9,7 +9,10 @@ from django.core import mail
 from django.core.mail.backends.locmem import EmailBackend
 from django.utils import timezone
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contrib.onboarding.joining import credits_of
+from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
+from fairdm.contributors.models import (
     Affiliation,
     ClaimingAuditLog,
     ClaimMethod,
@@ -19,10 +22,7 @@ from fairdm.contrib.contributors.models import (
     Person,
     WithheldProfile,
 )
-from fairdm.contrib.contributors.services.withholding import Withholding
-from fairdm.contrib.onboarding.joining import credits_of
-from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
-from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused
+from fairdm.contributors.services.withholding import Withholding
 from fairdm.factories import (
     AffiliationFactory,
     ContributorIdentifierFactory,

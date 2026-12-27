@@ -105,7 +105,7 @@ class TestSampleAdminInlines:
     def test_every_inline_can_be_saved_from_the_specimens_own_page(self, admin_client):
         from controlled_vocabularies.models import Record
 
-        from fairdm.contrib.contributors.models import Contribution
+        from fairdm.contributors.models import Contribution
         from fairdm.factories import PersonFactory
 
         dataset = DatasetFactory(visibility=Visibility.PUBLIC)
@@ -187,7 +187,7 @@ class TestSampleContributionInlineRoleVocabulary:
     def test_posting_an_off_vocabulary_role_is_a_form_error_not_a_500(
         self, admin_client
     ):
-        from fairdm.contrib.contributors.models import Contribution
+        from fairdm.contributors.models import Contribution
         from fairdm.factories import PersonFactory
 
         sample = RockSampleFactory(dataset=DatasetFactory(visibility=Visibility.PUBLIC))

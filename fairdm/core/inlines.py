@@ -3,7 +3,7 @@
 from django.contrib import admin
 from django.contrib.contenttypes.admin import GenericTabularInline
 
-from fairdm.contrib.contributors.models import Contribution
+from fairdm.contributors.models import Contribution
 
 
 class OneRowPerTypeInline(admin.StackedInline):

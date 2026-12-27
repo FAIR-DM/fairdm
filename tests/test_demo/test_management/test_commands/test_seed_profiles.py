@@ -6,8 +6,8 @@ from django.core.management.base import CommandError
 from django.db import transaction
 from django.test import override_settings
 
-from fairdm.contrib.contributors.choices import AccountState
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contributors.choices import AccountState
+from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.factories import PersonFactory
 from fairdm.management.commands.create_dev_accounts import DEV_ACCOUNT_PASSWORD
 from fairdm.portal_roles import PortalRoles

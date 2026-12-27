@@ -8,8 +8,8 @@ from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
 from fairdm import plugins
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.plugins.checks import PluginRegistrationError
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory

@@ -29,9 +29,9 @@ from fairdm.contrib.collections.views import (
     DataTableView,
     hidden_columns,
 )
-from fairdm.contrib.contributors.models import Contributor
 from fairdm.contrib.import_export.definitions import get_definition
 from fairdm.contrib.import_export.plugins import can_import, import_chooser
+from fairdm.contributors.models import Contributor
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.dataset.plugins import dataset_records_visible
 from fairdm.core.measurement.filters import MeasurementFilter

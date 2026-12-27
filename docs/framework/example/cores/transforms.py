@@ -1,10 +1,10 @@
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Contributor,
     ContributorIdentifier,
     Organization,
     Person,
 )
-from fairdm.contrib.contributors.utils.transforms import BaseTransform
+from fairdm.contributors.utils.transforms import BaseTransform
 from fairdm.core.vocabularies import ORCID
 
 

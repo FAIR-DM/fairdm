@@ -9,7 +9,7 @@ from django.test import RequestFactory
 
 from demo.factories import RockSampleFactory
 from demo.models import RockSample
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, UserFactory
 from fairdm.registry.config import ModelConfiguration
 from fairdm.utils.location.forms import (

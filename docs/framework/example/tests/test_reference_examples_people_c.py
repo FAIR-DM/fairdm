@@ -16,13 +16,13 @@ from reference import (
     transforms,
 )
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     OrganizationRequest,
     Person,
 )
-from fairdm.contrib.contributors.services import registries
-from fairdm.contrib.contributors.services.matching import Candidate
+from fairdm.contributors.services import registries
+from fairdm.contributors.services.matching import Candidate
 from fairdm.contrib.onboarding.joining import ask
 from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
 from fairdm.contrib.onboarding.reviewing import OWN_CLAIM_REFUSAL

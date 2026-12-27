@@ -44,7 +44,7 @@ INSTALLED_APPS = [
     "fairdm.contrib.activity",
     "fairdm.autocomplete",
     "fairdm.contrib.collections",
-    "fairdm.contrib.contributors",
+    "fairdm.contributors",
     "fairdm.contrib.import_export",
     "fairdm.contrib.location",
     "fairdm.contrib.identity",

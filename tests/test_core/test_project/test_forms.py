@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.choices import ProjectStatus
 from fairdm.factories import ContributionFactory, UserFactory
 from fairdm.utils.choices import Visibility
@@ -52,7 +52,7 @@ class TestProjectUpdateForm:
             assert name not in form.fields
 
     def test_edit_form_allows_all_fields_for_active_project(self):
-        from fairdm.contrib.contributors.models import Organization
+        from fairdm.contributors.models import Organization
         from fairdm.core.project.forms import ProjectForm
         from fairdm.core.project.models import Project
 
@@ -90,7 +90,7 @@ class TestProjectUpdateForm:
 @pytest.mark.django_db
 class TestProjectOwnerField:
     def test_the_chosen_owner_is_saved(self, in_request):
-        from fairdm.contrib.contributors.models import Organization
+        from fairdm.contributors.models import Organization
         from fairdm.core.project.forms import ProjectForm
         from fairdm.core.project.models import Project
 

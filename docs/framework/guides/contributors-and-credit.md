@@ -14,7 +14,7 @@ A credit does two jobs. It names who did the work, with the roles they held, and
 `Contributor` is the base of `Person` and `Organization`, and a query on it returns each row as its own type. A `Person` is also the portal's user model, so a person who can sign in and a person who is only named on a record are the same kind of row. An `Organization` is a contributor that holds no level, because an organization has no account to sign in with.
 
 ```pycon
->>> from fairdm.contrib.contributors.models import Contributor
+>>> from fairdm.contributors.models import Contributor
 >>> type(Contributor.objects.get(name="Geological Survey")).__name__
 'Organization'
 ```
@@ -37,7 +37,7 @@ A ghost is a person with a name and no email address, made so that someone can b
 - **`add(contributor, organization=None)`** lists a contributor last among their kind. A person starts at the view level and an organization at no level.
 - **`credit(contributor, roles=(), organization=None)`** adds roles to a credit already there, or lists the contributor with `add` first. A person already listed keeps their level, organization and place.
 
-`lend` above uses `credit`, so a decider who is already on the sample's team keeps their level and gains the role. `update`, `remove`, `move` and `make_creator` cover the rest of a credit's life, and {py:class}`~fairdm.contrib.contributors.services.crediting.Crediting` lists them all with their arguments. The person's shortcuts `person.add_to(record, roles=[...])`, `Contribution.add_to` and the `add_contributor` method of every record all call `credit`.
+`lend` above uses `credit`, so a decider who is already on the sample's team keeps their level and gains the role. `update`, `remove`, `move` and `make_creator` cover the rest of a credit's life, and {py:class}`~fairdm.contributors.services.crediting.Crediting` lists them all with their arguments. The person's shortcuts `person.add_to(record, roles=[...])`, `Contribution.add_to` and the `add_contributor` method of every record all call `credit`.
 
 ## Roles and levels
 

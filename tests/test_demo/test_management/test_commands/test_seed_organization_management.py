@@ -15,13 +15,13 @@ from demo.seed.organization_management import (
     OWNED,
     PEOPLE,
 )
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     Organization,
     OrganizationRequest,
     Person,
 )
-from fairdm.contrib.contributors.services.managing import Managing
+from fairdm.contributors.services.managing import Managing
 
 REGULAR = "regular.user@example.com"
 

@@ -35,7 +35,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS
-from fairdm.contrib.contributors.models import Contribution, Organization, Person
+from fairdm.contributors.models import Contribution, Organization, Person
 from fairdm.core.dataset.models import DatasetDate, DatasetDescription
 from fairdm.core.measurement.models import MeasurementDate, MeasurementDescription
 from fairdm.core.models import Dataset, Measurement, Project, Sample

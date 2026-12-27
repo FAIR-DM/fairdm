@@ -13,7 +13,7 @@ The services, adapters, receivers, finders, invitation functions and models that
 
 ## Claiming services
 
-Every outcome, failures included, is written to the [audit log](#claimingauditlog). The functions live in `fairdm.contrib.contributors.services.claiming`.
+Every outcome, failures included, is written to the [audit log](#claimingauditlog). The functions live in `fairdm.contributors.services.claiming`.
 
 | Function | Returns | Saves |
 |---|---|---|
@@ -22,7 +22,7 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 | `claim_via_token(token_string, user)` | `Person` | What `join_profile` moves |
 | `join_profile(account, profile, method, initiated_by=None)` | `Person` | What `merge_persons` moves |
 
-### {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_orcid`
+### {py:func}`~fairdm.contributors.services.claiming.claim_via_orcid`
 
 - **Signature**: `claim_via_orcid(person, sociallogin)`
 - **What it does**: Marks an unclaimed person claimed and active through an ORCID sign-in and connects the social login to them.
@@ -36,7 +36,7 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 :end-before: def claim_via_email(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_email`
+### {py:func}`~fairdm.contributors.services.claiming.claim_via_email`
 
 - **Signature**: `claim_via_email(person)`
 - **What it does**: Marks an unclaimed person claimed and active after their address is confirmed. It does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking.
@@ -50,7 +50,7 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 :end-before: def claim_via_token(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.services.claiming.claim_via_token`
+### {py:func}`~fairdm.contributors.services.claiming.claim_via_token`
 
 - **Signature**: `claim_via_token(token_string, user)`
 - **What it does**: Validates a signed token from `generate_claim_token` and joins the profile it names to `user` with `join_profile` and `ClaimMethod.TOKEN`. A token failure is logged and raised as the `ClaimingError` of `validate_claim_token`. Nothing in the portal issues a token.
@@ -63,7 +63,7 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 :end-before: def join_profile(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.services.claiming.join_profile`
+### {py:func}`~fairdm.contributors.services.claiming.join_profile`
 
 - **Signature**: `join_profile(account, profile, method, initiated_by=None)`
 - **Default**: `initiated_by` is the account.
@@ -87,9 +87,9 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 
 ### Token functions
 
-The token functions live in `fairdm.contrib.contributors.utils.tokens`.
+The token functions live in `fairdm.contributors.utils.tokens`.
 
-#### {py:func}`~fairdm.contrib.contributors.utils.tokens.generate_claim_token`
+#### {py:func}`~fairdm.contributors.utils.tokens.generate_claim_token`
 
 - **Signature**: `generate_claim_token(person)`
 - **What it does**: Signs and time-stamps the person's key. Nothing is stored.
@@ -102,7 +102,7 @@ The token functions live in `fairdm.contrib.contributors.utils.tokens`.
 :end-before: def validate_claim_token(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.utils.tokens.validate_claim_token`
+#### {py:func}`~fairdm.contributors.utils.tokens.validate_claim_token`
 
 - **Signature**: `validate_claim_token(token_string)`
 - **What it does**: Reads the unclaimed person the token names. The salt is `CLAIM_TOKEN_SALT`, default `fairdm.contributor.claim`.
@@ -116,7 +116,7 @@ The token functions live in `fairdm.contrib.contributors.utils.tokens`.
 :end-before: def claiming_error(
 ```
 
-## {py:class}`~fairdm.contrib.contributors.exceptions.ClaimingError`
+## {py:class}`~fairdm.contributors.exceptions.ClaimingError`
 
 - **Type**: An `Exception`.
 - **What it does**: Marks an expected, user-facing claiming failure, so its message is safe to show. Programmer errors are other exceptions.
@@ -130,9 +130,9 @@ The token functions live in `fairdm.contrib.contributors.utils.tokens`.
 
 ## Merge service
 
-The merge service lives in `fairdm.contrib.contributors.services.merge`.
+The merge service lives in `fairdm.contributors.services.merge`.
 
-### {py:func}`~fairdm.contrib.contributors.services.merge.merge_persons`
+### {py:func}`~fairdm.contributors.services.merge.merge_persons`
 
 - **Signature**: `merge_persons(person_keep, person_discard, method=None, initiated_by=None)`
 - **Default**: `method` is `ClaimMethod.ADMIN_MERGE`.
@@ -167,7 +167,7 @@ What moves from the discarded person to the kept person:
 | guardian `UserObjectPermission` | Copied for objects that are not projects, datasets, samples or measurements |
 | `profile`, `image` and other empty fields | Copied when the kept person's field is empty |
 
-### {py:func}`~fairdm.contrib.contributors.services.merge.may_merge_away`
+### {py:func}`~fairdm.contributors.services.merge.may_merge_away`
 
 - **Signature**: `may_merge_away(person, by)`
 - **What it does**: Asks whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes.
@@ -182,7 +182,7 @@ What moves from the discarded person to the kept person:
 
 ### Refusal messages
 
-- **What it does**: Names the three sentences a refusal carries. They live in `fairdm.contrib.contributors.services.merge`.
+- **What it does**: Names the three sentences a refusal carries. They live in `fairdm.contributors.services.merge`.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
 :language: python
@@ -199,9 +199,9 @@ What moves from the discarded person to the kept person:
 
 ## Matching
 
-The finders live in `fairdm.contrib.contributors.services.matching`.
+The finders live in `fairdm.contributors.services.matching`.
 
-### {py:func}`~fairdm.contrib.contributors.services.matching.candidates_for`
+### {py:func}`~fairdm.contributors.services.matching.candidates_for`
 
 - **Signature**: `candidates_for(person, exclude=())`
 - **Default**: `exclude` is empty.
@@ -216,7 +216,7 @@ The finders live in `fairdm.contrib.contributors.services.matching`.
 :end-before: def candidate(
 ```
 
-### {py:class}`~fairdm.contrib.contributors.services.matching.Candidate`
+### {py:class}`~fairdm.contributors.services.matching.Candidate`
 
 - **Type**: A frozen dataclass.
 
@@ -238,7 +238,7 @@ The finders live in `fairdm.contrib.contributors.services.matching`.
 :end-before: def name_match(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.services.matching.name_match`
+### {py:func}`~fairdm.contributors.services.matching.name_match`
 
 - **Signature**: `name_match(mine, theirs)`
 - **What it does**: Compares two names. `EXACT` when the names have the same folded words in any order, or when the family names are at most one letter apart and the written-out first given names are the same. `LOOSE` when the family names are at most one letter apart and the first given names share an initial, one being only an initial. Two different written-out given names never match.
@@ -255,7 +255,7 @@ The finders live in `fairdm.contrib.contributors.services.matching`.
 
 The finders are built from these functions.
 
-#### {py:func}`~fairdm.contrib.contributors.services.matching.fold`
+#### {py:func}`~fairdm.contributors.services.matching.fold`
 
 - **Signature**: `fold(text)`
 - **Returns**: The text lower-cased, without accents, with punctuation other than hyphens replaced by spaces.
@@ -267,7 +267,7 @@ The finders are built from these functions.
 :end-before: def name_parts(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.services.matching.name_parts`
+#### {py:func}`~fairdm.contributors.services.matching.name_parts`
 
 - **Signature**: `name_parts(name)`
 - **Returns**: `(first_given_name, family_name)`, folded.
@@ -279,7 +279,7 @@ The finders are built from these functions.
 :end-before: def names_of(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.services.matching.names_of`
+#### {py:func}`~fairdm.contributors.services.matching.names_of`
 
 - **Signature**: `names_of(person)`
 - **Returns**: The person's name, other names and `Family, Given`.
@@ -291,7 +291,7 @@ The finders are built from these functions.
 :end-before: def main_organization(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.services.matching.main_organization`
+#### {py:func}`~fairdm.contributors.services.matching.main_organization`
 
 - **Signature**: `main_organization(profile)`
 - **Returns**: The name of the primary current organization, else the one the profile is credited at most often, else `""`.
@@ -303,7 +303,7 @@ The finders are built from these functions.
 :end-before: def organizations_of(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.services.matching.organizations_of`
+#### {py:func}`~fairdm.contributors.services.matching.organizations_of`
 
 - **Signature**: `organizations_of(profile)`
 - **Returns**: The keys of the organizations the profile works at or is credited at.
@@ -315,7 +315,7 @@ The finders are built from these functions.
 :end-before: def find_duplicate_candidates(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.services.matching.find_duplicate_candidates`
+### {py:func}`~fairdm.contributors.services.matching.find_duplicate_candidates`
 
 - **Signature**: `find_duplicate_candidates(person, threshold=0.85)`
 - **Default**: `threshold` is `0.85`.
@@ -495,13 +495,13 @@ The page lists only records anyone can see, counts the others, shows `masked` of
 
 ## Adapters
 
-`AccountAdapter` is the value of `ACCOUNT_ADAPTER` and `SocialAccountAdapter` of `SOCIALACCOUNT_ADAPTER`, both in `fairdm.contrib.contributors.adapters`.
+`AccountAdapter` is the value of `ACCOUNT_ADAPTER` and `SocialAccountAdapter` of `SOCIALACCOUNT_ADAPTER`, both in `fairdm.contributors.adapters`.
 
 ### Account adapter
 
 The account adapter opens sign-up and takes over credited profiles.
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.AccountAdapter.is_open_for_signup`
+#### {py:meth}`~fairdm.contributors.adapters.AccountAdapter.is_open_for_signup`
 
 - **Signature**: `is_open_for_signup(request)`
 - **What it does**: Answers `False` when the `allow_signup` switch is off and `True` when the session holds a verified address in `account_verified_email`. Otherwise `True` unless `FAIRDM_INVITATION_ONLY_SIGNUP` is set.
@@ -514,7 +514,7 @@ The account adapter opens sign-up and takes over credited profiles.
 :end-before: def new_user(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.AccountAdapter.new_user`
+#### {py:meth}`~fairdm.contributors.adapters.AccountAdapter.new_user`
 
 - **Signature**: `new_user(request)`
 - **What it does**: Takes over the profile `profile_to_take_over` finds for the posted email, which stays unclaimed until its address is confirmed. Otherwise it builds a new person marked claimed.
@@ -527,7 +527,7 @@ The account adapter opens sign-up and takes over credited profiles.
 :end-before: def save_user(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.AccountAdapter.save_user`
+#### {py:meth}`~fairdm.contributors.adapters.AccountAdapter.save_user`
 
 - **Signature**: `save_user(request, user, form, commit=True)`
 - **What it does**: Keeps a taken-over profile's stored names. Without a verified address in the session it keeps the chosen password's hash under `PENDING_SIGN_UP` and leaves the profile with an unusable password.
@@ -540,7 +540,7 @@ The account adapter opens sign-up and takes over credited profiles.
 :end-before: def signup_redirect_url(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.AccountAdapter.get_signup_redirect_url`
+#### {py:meth}`~fairdm.contributors.adapters.AccountAdapter.get_signup_redirect_url`
 
 - **Signature**: `get_signup_redirect_url(request)`
 - **Returns**: The address of `onboarding:name`.
@@ -552,7 +552,7 @@ The account adapter opens sign-up and takes over credited profiles.
 :end-before: def signed_up_signal(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.AccountAdapter.get_user_signed_up_signal`
+#### {py:meth}`~fairdm.contributors.adapters.AccountAdapter.get_user_signed_up_signal`
 
 - **Signature**: `get_user_signed_up_signal()`
 - **Returns**: allauth's `user_signed_up`.
@@ -564,7 +564,7 @@ The account adapter opens sign-up and takes over credited profiles.
 :end-before: def send_password_reset_mail(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.AccountAdapter.send_password_reset_mail`
+#### {py:meth}`~fairdm.contributors.adapters.AccountAdapter.send_password_reset_mail`
 
 - **Signature**: `send_password_reset_mail(user, email, context)`
 - **What it does**: Sends the mail unless `user.can_reset_password()` is false.
@@ -580,7 +580,7 @@ The account adapter opens sign-up and takes over credited profiles.
 
 The social account adapter claims or links a profile when someone signs in with ORCID.
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter.is_open_for_signup`
+#### {py:meth}`~fairdm.contributors.adapters.SocialAccountAdapter.is_open_for_signup`
 
 - **Signature**: `is_open_for_signup(request, sociallogin)`
 - **What it does**: Answers `True` when the `allow_signup` switch is active and allauth agrees.
@@ -593,7 +593,7 @@ The social account adapter claims or links a profile when someone signs in with 
 :end-before: def signup_initial_data(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter.get_signup_form_initial_data`
+#### {py:meth}`~fairdm.contributors.adapters.SocialAccountAdapter.get_signup_form_initial_data`
 
 - **Signature**: `get_signup_form_initial_data(sociallogin)`
 - **Returns**: The name from the social login, with allauth's initial data.
@@ -605,7 +605,7 @@ The social account adapter claims or links a profile when someone signs in with 
 :end-before: def get_db_user_by_orcid(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter.get_db_user_by_orcid`
+#### {py:meth}`~fairdm.contributors.adapters.SocialAccountAdapter.get_db_user_by_orcid`
 
 - **Signature**: `get_db_user_by_orcid(orcid_id)`
 - **Returns**: The contributor that holds the iD in a `ContributorIdentifier`, or `None`.
@@ -617,7 +617,7 @@ The social account adapter claims or links a profile when someone signs in with 
 :end-before: def pre_social_login(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter.pre_social_login`
+#### {py:meth}`~fairdm.contributors.adapters.SocialAccountAdapter.pre_social_login`
 
 - **Signature**: `pre_social_login(request, sociallogin)`
 - **What it does**: For an ORCID sign-in finds the holder of the iD. An unclaimed holder is claimed with `claim_via_orcid` and the response redirects to sign-up. When `claim_via_orcid` refuses, the response is allauth's authentication error page. A claimed holder is left to allauth, and an account already connected to a person signs that person in. A connect by a signed-in person goes to `guard_connect`, described under [Identifying](identifying.md#socialaccountadapter).
@@ -629,7 +629,7 @@ The social account adapter claims or links a profile when someone signs in with 
 :end-before: def social_save_user(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter.save_user`
+#### {py:meth}`~fairdm.contributors.adapters.SocialAccountAdapter.save_user`
 
 - **Signature**: `save_user(request, sociallogin, form=None)`
 - **What it does**: Adopts the unclaimed, active profile that holds the iD. A deactivated or claimed one is never adopted. When none holds it, creates the user and attaches the iD.
@@ -642,7 +642,7 @@ The social account adapter claims or links a profile when someone signs in with 
 :end-before: def populate_user(
 ```
 
-#### {py:meth}`~fairdm.contrib.contributors.adapters.SocialAccountAdapter.populate_user`
+#### {py:meth}`~fairdm.contributors.adapters.SocialAccountAdapter.populate_user`
 
 - **Signature**: `populate_user(request, sociallogin, data)`
 - **What it does**: Fills the user from the ORCID record with `ORCIDTransform`.
@@ -659,7 +659,7 @@ The social account adapter claims or links a profile when someone signs in with 
 
 The module also holds four functions.
 
-#### {py:func}`~fairdm.contrib.contributors.adapters.is_provider`
+#### {py:func}`~fairdm.contributors.adapters.is_provider`
 
 - **Signature**: `is_provider(name, sociallogin)`
 - **Returns**: `True` when the login's provider is `name`.
@@ -671,7 +671,7 @@ The module also holds four functions.
 :end-before: def credited_profile(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.adapters.credited_profile`
+#### {py:func}`~fairdm.contributors.adapters.credited_profile`
 
 - **Signature**: `credited_profile(email)`
 - **What it does**: Finds the profile credited under the email, matched ignoring case. A deactivated, claimed, signed-in or name-withheld profile is never returned.
@@ -684,7 +684,7 @@ The module also holds four functions.
 :end-before: def profile_to_take_over(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.adapters.profile_to_take_over`
+#### {py:func}`~fairdm.contributors.adapters.profile_to_take_over`
 
 - **Signature**: `profile_to_take_over(request, email)`
 - **What it does**: With `account_verified_email` in the session, finds `credited_profile(email)` only when `email` is that address. Without it, finds `credited_profile(email)` only while `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`.
@@ -697,7 +697,7 @@ The module also holds four functions.
 :end-before: def apply_pending_password(
 ```
 
-#### {py:func}`~fairdm.contrib.contributors.adapters.apply_pending_password`
+#### {py:func}`~fairdm.contributors.adapters.apply_pending_password`
 
 - **Signature**: `apply_pending_password(request, person, email)`
 - **What it does**: Gives the person the password kept under `PENDING_SIGN_UP` when this session signed up as them with `email`.
@@ -709,9 +709,9 @@ The module also holds four functions.
 :end-before: def validate_unique_email(
 ```
 
-### {py:meth}`~fairdm.contrib.contributors.forms.account.SignupForm.validate_unique_email`
+### {py:meth}`~fairdm.contributors.forms.account.SignupForm.validate_unique_email`
 
-- **Signature**: `validate_unique_email(value)`, on `SignupForm` in `fairdm.contrib.contributors.forms.account`
+- **Signature**: `validate_unique_email(value)`, on `SignupForm` in `fairdm.contributors.forms.account`
 - **What it does**: Accepts an email that `credited_profile` finds, which allauth would refuse as taken.
 - **Returns**: The address.
 
@@ -724,9 +724,9 @@ The module also holds four functions.
 
 ## Receivers
 
-The receivers live in `fairdm.contrib.contributors.signals`.
+The receivers live in `fairdm.contributors.signals`.
 
-### {py:func}`~fairdm.contrib.contributors.signals.handle_email_confirmed`
+### {py:func}`~fairdm.contributors.signals.handle_email_confirmed`
 
 - **Signature**: `handle_email_confirmed(sender, request=None, email_address=None, **kwargs)`
 - **What it does**: Receives allauth's `email_confirmed`. Does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`. Applies the pending password, then calls `claim_via_email` for the unclaimed person with the address. A failure is logged and not raised.
@@ -738,7 +738,7 @@ The receivers live in `fairdm.contrib.contributors.signals`.
 :end-before: def claim_verified_sign_up(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.signals.claim_verified_sign_up`
+### {py:func}`~fairdm.contributors.signals.claim_verified_sign_up`
 
 - **Signature**: `claim_verified_sign_up(sender, request=None, user=None, **kwargs)`
 - **What it does**: Receives allauth's `user_signed_up` and claims an unclaimed person who holds a verified address equal to their `email`. A sign-up that took over a profile through an invitation reaches it, because allauth sends no `email_confirmed` for an address the session holds verified.
@@ -756,7 +756,7 @@ The receivers live in `fairdm.contrib.contributors.signals`.
 
 `fairdm.conf.urls` routes `account-center/orcid/login/` to `orcid_login` and `account-center/orcid/login/callback/` to `orcid_callback`, ahead of allauth's own routes.
 
-### {py:func}`~fairdm.contrib.contributors.views.orcid.not_found_without_application`
+### {py:func}`~fairdm.contributors.views.orcid.not_found_without_application`
 
 - **Signature**: `not_found_without_application(view)`
 - **What it does**: Wraps allauth's view and turns `SocialApp.DoesNotExist` into a 404, so the addresses answer 404 until a portal configures an ORCID application.
@@ -811,7 +811,7 @@ The page that decides what waits is in [Review requests](review-requests.md).
 
 ## ClaimMethod
 
-`ClaimMethod` is a `TextChoices` in `fairdm.contrib.contributors.models`.
+`ClaimMethod` is a `TextChoices` in `fairdm.contributors.models`.
 
 | Name | Value | Label | Written by |
 |---|---|---|---|
@@ -895,7 +895,7 @@ The manager has four methods.
 :end-before: def log_claiming_event(
 ```
 
-### {py:func}`~fairdm.contrib.contributors.utils.audit.log_claiming_event`
+### {py:func}`~fairdm.contributors.utils.audit.log_claiming_event`
 
 - **Signature**: `log_claiming_event(method, source, target, initiated_by=None, ip_address=None, success=True, failure_reason="", details=None)`
 - **What it does**: Creates a `ClaimingAuditLog` row.

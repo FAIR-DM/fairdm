@@ -127,7 +127,7 @@ def add_metadata():
     """Return a function recording one of each kind of metadata on a record."""
     from controlled_vocabularies.models import Record
 
-    from fairdm.contrib.contributors.choices import ContributionLevel
+    from fairdm.contributors.choices import ContributionLevel
     from fairdm.core.models import Dataset, Measurement, Project, Sample
     from fairdm.factories import (
         ContributionFactory,

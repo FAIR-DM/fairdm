@@ -2,7 +2,7 @@
 
 
 def start(ada, survey):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     return Affiliation.objects.create(
         person=ada,
@@ -13,21 +13,21 @@ def start(ada, survey):
 
 
 def fields(ada):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     affiliation = Affiliation.objects.get(person=ada)
     return affiliation.type, affiliation.is_primary  # 1, True
 
 
 def membership_types():
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     verified = Affiliation.objects.filter(type__gte=Affiliation.MembershipType.MEMBER)
     return verified, Affiliation.MembershipType.OWNER.label  # "Owner"
 
 
 def display_dates(grace):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     past = Affiliation.objects.get(person=grace, end_date__isnull=False)
     return past.start_display, past.end_display  # "2015", "May 2019"
@@ -47,7 +47,7 @@ def text(affiliation):
 
 
 def primary(ada):
-    from fairdm.contrib.contributors.models import Affiliation
+    from fairdm.contributors.models import Affiliation
 
     return Affiliation.objects.filter(person=ada).primary()
 

@@ -10,8 +10,8 @@ from rest_framework.test import APIClient
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.registry import MetadataFormat, formats
 from fairdm.contrib.import_export.definitions import (
     ImportDefinition,

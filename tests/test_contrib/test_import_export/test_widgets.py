@@ -18,9 +18,9 @@ from demo.models import (
     SoilSample,
     XRFMeasurement,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.import_export.schema import field_column
 from fairdm.contrib.import_export.widgets import SampleCellWidget, widget_for
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, DatasetFactory, PersonFactory
 from fairdm.utils.choices import Visibility
 

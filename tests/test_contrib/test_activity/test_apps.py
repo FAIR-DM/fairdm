@@ -7,7 +7,7 @@ from django.urls import URLPattern, URLResolver, get_resolver
 from mvp_community.integrations.activity import views as community_views
 
 from fairdm.contrib.activity.receivers import EDITED
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 
 pytestmark = pytest.mark.django_db

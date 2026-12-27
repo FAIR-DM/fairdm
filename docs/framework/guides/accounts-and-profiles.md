@@ -5,7 +5,7 @@ A person's account and their profile are one record, and FairDM moves it between
 A person can be named on a record long before they have an account, as a [ghost](contributors-and-credit.md#ghost-people) made by crediting or an import. This guide shows how that profile becomes theirs, and builds on the loans addon of the [plugins guide](plugins.md), whose borrowers are people. [Your profile](../../users/guides/your-profile.md) tells the same story from the person's side.
 
 ```pycon
->>> from fairdm.contrib.contributors.models import Person
+>>> from fairdm.contributors.models import Person
 >>> ghost = Person.objects.create_unclaimed(first_name="Jane", last_name="Doe")
 >>> ghost.account_state.value
 'ghost'
@@ -42,7 +42,7 @@ An ORCID iD proves who someone is only when they signed in to ORCID, so FairDM c
 
 ```pycon
 >>> from allauth.socialaccount.models import SocialAccount
->>> from fairdm.contrib.contributors.services.identifying import Identifying
+>>> from fairdm.contributors.services.identifying import Identifying
 >>> account = SocialAccount.objects.create(
 ...     user=person, provider="orcid", uid="0000-0002-1825-0097"
 ... )

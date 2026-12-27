@@ -578,7 +578,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         Returns:
             The project and how many other datasets in it the viewer may see, or ``None``.
         """
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
         from fairdm.core.project.plugins import project_is_visible
 
         dataset = self.base_object

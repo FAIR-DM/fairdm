@@ -9,10 +9,10 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from mvp.views import MVPHomeView
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization, Person
 from fairdm.contrib.identity.models import Authority, Identity
 from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization, Person
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import safe_reverse

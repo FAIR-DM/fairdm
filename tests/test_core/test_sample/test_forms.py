@@ -8,7 +8,7 @@ from django.urls import reverse
 from demo.factories import RockSampleFactory
 from demo.models import RockSample, WaterSample
 from fairdm.autocomplete.fields import DatasetChoiceField
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.sample.forms import SampleFormMixin
 from fairdm.core.vocabularies import SAMPLE_STATUS
 from fairdm.factories import (

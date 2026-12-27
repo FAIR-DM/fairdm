@@ -9,14 +9,14 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views import View
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     Organization,
     OrganizationRequest,
 )
-from fairdm.contrib.contributors.services.affiliating import Affiliating
-from fairdm.contrib.contributors.services.managing import Managing, ManagingRefused
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.services.affiliating import Affiliating
+from fairdm.contributors.services.managing import Managing, ManagingRefused
+from fairdm.contributors.services.registries import (
     RegistryUnavailable,
     Ror,
     count_search,

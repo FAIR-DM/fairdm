@@ -19,8 +19,8 @@ from fairdm.autocomplete.fields import (
     ProjectMultipleChoiceField,
     SampleChoiceField,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.filters import ProjectFilter
 from fairdm.core.project.models import Project

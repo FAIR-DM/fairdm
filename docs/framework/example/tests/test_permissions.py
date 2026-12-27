@@ -8,10 +8,10 @@ from django.test import RequestFactory
 from loans.models import Loan
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.access import REQUIRED_LEVEL, RecordAccess
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.access import REQUIRED_LEVEL, RecordAccess
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.utils import (
     assign_perm,
     get_objects_for_user,

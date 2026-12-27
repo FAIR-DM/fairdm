@@ -528,7 +528,7 @@ class TestTheRefusals:
             build(admin_class=PlainAdmin)
 
     def test_the_registry_refuses_models_it_cannot_register(self):
-        from fairdm.contrib.contributors.models import Person
+        from fairdm.contributors.models import Person
         from fairdm.core.abstract import BaseModel
 
         for model in (BaseModel, Sample, Measurement, Person):

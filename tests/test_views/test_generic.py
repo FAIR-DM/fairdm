@@ -11,11 +11,11 @@ from django.utils import timezone
 
 from demo.factories import RockSampleFactory, SoilSampleFactory, WaterSampleFactory
 from demo.models import RockSample, SoilSample, WaterSample
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Affiliation
-from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.identity.models import Identity
 from fairdm.contrib.onboarding.models import Onboarding
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Affiliation
+from fairdm.contributors.services.identifying import Identifying
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     AffiliationFactory,

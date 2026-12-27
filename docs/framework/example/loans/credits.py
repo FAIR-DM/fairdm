@@ -1,4 +1,4 @@
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
 
 from .models import Loan

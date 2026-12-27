@@ -16,7 +16,7 @@ from django.core.management import call_command
 from django.core.signals import request_finished, request_started
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
-from fairdm.contrib.contributors.models import Affiliation
+from fairdm.contributors.models import Affiliation
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
@@ -148,7 +148,7 @@ def disconnect_shipped_role_guard():
     from django.contrib.auth.models import Group
     from django.db.models.signals import pre_delete, pre_save
 
-    from fairdm.contrib.contributors.receivers import (
+    from fairdm.contributors.receivers import (
         refuse_shipped_role_deletion,
         refuse_shipped_role_rename,
     )

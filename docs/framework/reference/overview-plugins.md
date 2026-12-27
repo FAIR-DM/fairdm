@@ -15,7 +15,7 @@ The entries below give which plugin computes what, the attribute that tunes it a
 | `Overview` | `fairdm.core.dataset.plugins` | `Dataset` | `dataset/dataset_detail.html` |
 | `Overview` | `fairdm.core.sample.plugins` | `Sample` | A type's own, then `sample/sample_overview.html` |
 | `Overview` | `fairdm.core.measurement.plugins` | `Measurement` | A type's own, then `measurement/measurement_overview.html` |
-| `Overview` | `fairdm.contrib.contributors.plugins.overview` | `Contributor` | `contributors/overview/person.html` or `organization.html` |
+| `Overview` | `fairdm.contributors.plugins.overview` | `Contributor` | `contributors/overview/person.html` or `organization.html` |
 
 Each core `Overview` has `url_path = None`, so the overview sits at the record's own address, and each is registered at `order=0`. `OverviewPlugin` sets `page_lead = "Overview"` and `page_icon = "overview"`, and takes its page title from the record's string form.
 
@@ -26,7 +26,7 @@ Pages in each overview's `extra_views`:
 | `CitationFile` | `fairdm.core.plugins` | `cite/<format>/` | `<namespace>:overview-citation` | Project, dataset, sample, measurement |
 | `SamplePoints` | `fairdm.core.plugins` | `sample-points/` | `<namespace>:overview-sample-points` | Project, dataset |
 | `OverviewRedirect` | `fairdm.core.sample.plugins` | `overview/` | `sample:overview-redirect` | Sample |
-| `Update` | `fairdm.contrib.contributors.plugins.update` | `update/` | `contributor:overview-update` | Contributor |
+| `Update` | `fairdm.contributors.plugins.update` | `update/` | `contributor:overview-update` | Contributor |
 
 `SamplePoints` answers the samples the page's map draws as GeoJSON, from the overview's `get_map_samples()` through `get_sample_points()`, and answers "not found" wherever the overview does. `OverviewRedirect` sends a sample's `overview/` address to the record's own with a permanent redirect. `RecordOverviewPlugin` sets `extra_views` to `[CitationFile]`, the sample overview to `[OverviewRedirect, CitationFile]` and the project and dataset overviews add `SamplePoints` in `get_extra_views()`. A subclass that sets its own `extra_views` keeps the addresses only by listing these pages again.
 
@@ -695,34 +695,34 @@ Person context: `person`, `is_self`, `can_edit`, `update_url`, `is_unclaimed`, `
 :caption: reference/overview_plugins.py
 ```
 
-`fairdm.contrib.contributors.profiles`:
+`fairdm.contributors.profiles`:
 
-### {py:func}`~fairdm.contrib.contributors.profiles.ranked_shares`
+### {py:func}`~fairdm.contributors.profiles.ranked_shares`
 
 - **Signature**: `ranked_shares(counts)`
 - **Returns**: `label`, `count` and `percent` for each count, largest first, where the largest is 100
 
-### {py:func}`~fairdm.contrib.contributors.profiles.fill_slots`
+### {py:func}`~fairdm.contributors.profiles.fill_slots`
 
 - **Signature**: `fill_slots(items, slots, reserve=False)`
 - **Returns**: `shown`, `more` and `total`. With `reserve`, the last slot is kept for a "+n more" entry
 
-### {py:func}`~fairdm.contrib.contributors.profiles.active_then_recent`
+### {py:func}`~fairdm.contributors.profiles.active_then_recent`
 
 - **Signature**: `active_then_recent(items, modified, active=None)`
 - **Returns**: The items with active ones first, each group most recently updated first
 
-### {py:func}`~fairdm.contrib.contributors.profiles.checklist`
+### {py:func}`~fairdm.contributors.profiles.checklist`
 
 - **Signature**: `checklist(items)`
 - **Returns**: The items with `done`, `total` and whether all are done
 
-### {py:func}`~fairdm.contrib.contributors.profiles.link_host`
+### {py:func}`~fairdm.contributors.profiles.link_host`
 
 - **Signature**: `link_host(url)`
 - **Returns**: The host without a leading `www.`, or the link as written when it has none
 
-### {py:func}`~fairdm.contrib.contributors.profiles.language_names`
+### {py:func}`~fairdm.contributors.profiles.language_names`
 
 - **Signature**: `language_names(codes)`
 - **Returns**: The name of each ISO 639-1 code in the active language

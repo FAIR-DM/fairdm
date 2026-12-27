@@ -1,6 +1,6 @@
 # ContributorIdentifier
 
-{py:class}`~fairdm.contrib.contributors.models.ContributorIdentifier` is an external identifier of a contributor, such as a person's ORCID iD or an organization's ROR ID. Saving one queues a fetch of the contributor's record from the registry that issued it.
+{py:class}`~fairdm.contributors.models.ContributorIdentifier` is an external identifier of a contributor, such as a person's ORCID iD or an organization's ROR ID. Saving one queues a fetch of the contributor's record from the registry that issued it.
 
 The class extends `AbstractIdentifier`, the base of every identifier model in FairDM, so `value`, `get_root_url()` and `get_absolute_url()` come from there. A contributor reads its identifiers as `identifiers`. How a person claims a profile with an ORCID iD is taught in the guide to [accounts and profiles](../guides/accounts-and-profiles.md), and the lookups themselves are in [ORCID and ROR lookups](orcid-and-ror-lookups.md).
 
@@ -47,7 +47,7 @@ The members below turn an identifier into an address and check it.
 ### `get_root_url()`
 
 - **Signature**: `get_root_url()`
-- **What it does**: Gives the resolver's base address for the type, from `IdentifierLookup` in `fairdm.contrib.contributors.choices`.
+- **What it does**: Gives the resolver's base address for the type, from `IdentifierLookup` in `fairdm.contributors.choices`.
 - **Returns**: A `str` or `None`.
 
 ### `get_absolute_url()`
@@ -84,7 +84,7 @@ The members below turn an identifier into an address and check it.
 
 ## Syncing
 
-Creating an identifier, or changing its `value` or `type`, queues {py:func}`~fairdm.contrib.contributors.tasks.sync_contributor_identifier` once the transaction commits. The hook is `dispatch_sync_task()`, which logs a warning and queues nothing when the task cannot be dispatched. The task reads the registry that matches the type, ORCID or ROR, and ignores any other.
+Creating an identifier, or changing its `value` or `type`, queues {py:func}`~fairdm.contributors.tasks.sync_contributor_identifier` once the transaction commits. The hook is `dispatch_sync_task()`, which logs a warning and queues nothing when the task cannot be dispatched. The task reads the registry that matches the type, ORCID or ROR, and ignores any other.
 
 ### `sync_contributor_identifier`
 
@@ -106,14 +106,14 @@ Creating an identifier, or changing its `value` or `type`, queues {py:func}`~fai
 :end-before: def fill_a_name(
 ```
 
-A fetched record changes the contributor through two functions in `fairdm.contrib.contributors.tasks`. Neither saves.
+A fetched record changes the contributor through two functions in `fairdm.contributors.tasks`. Neither saves.
 
-### {py:func}`~fairdm.contrib.contributors.tasks.apply_orcid_record`
+### {py:func}`~fairdm.contributors.tasks.apply_orcid_record`
 
 - **Signature**: `apply_orcid_record(data, person)`
 - **What it does**: Fills a blank `name`, and the first and last names, from the ORCID record.
 
-### {py:func}`~fairdm.contrib.contributors.tasks.apply_ror_record`
+### {py:func}`~fairdm.contributors.tasks.apply_ror_record`
 
 - **Signature**: `apply_ror_record(data, organization)`
 - **What it does**: Sets the city, country and location from the ROR record's first place, and fills a blank name.

@@ -2,7 +2,7 @@
 
 A transform converts a `Contributor` to and from an external metadata format, with the same two methods whatever the format: `export` and `import_data`.
 
-FairDM ships five transforms, and a transform of your own subclasses `BaseTransform`. Every transform is in `fairdm.contrib.contributors.utils.transforms`, and the steps to [add one for another format](../how-to/add-a-transform-for-another-format.md) show how to write your own.
+FairDM ships five transforms, and a transform of your own subclasses `BaseTransform`. Every transform is in `fairdm.contributors.utils.transforms`, and the steps to [add one for another format](../how-to/add-a-transform-for-another-format.md) show how to write your own.
 
 ```{literalinclude} ../example/reference/transforms.py
 :language: python
@@ -11,7 +11,7 @@ FairDM ships five transforms, and a transform of your own subclasses `BaseTransf
 :end-before: def import_organization
 ```
 
-## {py:class}`~fairdm.contrib.contributors.utils.transforms.BaseTransform`
+## {py:class}`~fairdm.contributors.utils.transforms.BaseTransform`
 
 `BaseTransform` is the base class. A transform is an instance, so you call `DataCiteTransform().export(...)`.
 
@@ -54,7 +54,7 @@ FairDM ships five transforms, and a transform of your own subclasses `BaseTransf
 :end-before: def datacite_name_type
 ```
 
-## {py:class}`~fairdm.contrib.contributors.utils.transforms.DataCiteTransform`
+## {py:class}`~fairdm.contributors.utils.transforms.DataCiteTransform`
 
 `DataCiteTransform` reads and writes a DataCite Metadata Schema 4.4 creator or contributor.
 
@@ -79,7 +79,7 @@ FairDM ships five transforms, and a transform of your own subclasses `BaseTransf
 :end-before: def schema_org_type
 ```
 
-## {py:class}`~fairdm.contrib.contributors.utils.transforms.SchemaOrgTransform`
+## {py:class}`~fairdm.contributors.utils.transforms.SchemaOrgTransform`
 
 `SchemaOrgTransform` reads and writes a Schema.org `Person` or `Organization` as JSON-LD.
 
@@ -110,7 +110,7 @@ A page uses `Contributor.to_public_schema_org()` instead, which leaves the addre
 :end-before: def csl_json_author
 ```
 
-## {py:class}`~fairdm.contrib.contributors.utils.transforms.CSLJSONTransform`
+## {py:class}`~fairdm.contributors.utils.transforms.CSLJSONTransform`
 
 `CSLJSONTransform` reads and writes a CSL-JSON author.
 
@@ -135,7 +135,7 @@ A page uses `Contributor.to_public_schema_org()` instead, which leaves the addre
 :end-before: def get_or_create_person
 ```
 
-## {py:class}`~fairdm.contrib.contributors.utils.transforms.ORCIDTransform`
+## {py:class}`~fairdm.contributors.utils.transforms.ORCIDTransform`
 
 `ORCIDTransform` reads and writes an ORCID Public API v3.0 record, for `Person` only.
 
@@ -184,7 +184,7 @@ A page uses `Contributor.to_public_schema_org()` instead, which leaves the addre
 :end-before: def get_or_create_organization
 ```
 
-## {py:class}`~fairdm.contrib.contributors.utils.transforms.RORTransform`
+## {py:class}`~fairdm.contributors.utils.transforms.RORTransform`
 
 `RORTransform` reads and writes a ROR schema version 2 record, for `Organization` only.
 
@@ -258,25 +258,25 @@ A page uses `Contributor.to_public_schema_org()` instead, which leaves the addre
 
 Four functions wrap the three format transforms.
 
-### {py:func}`~fairdm.contrib.contributors.utils.transforms.contributor_to_datacite`
+### {py:func}`~fairdm.contributors.utils.transforms.contributor_to_datacite`
 
 - **Signature**: `contributor_to_datacite(contributor)`
 - **What it does**: Calls `DataCiteTransform().export(contributor)`.
 - **Returns**: A `dict`.
 
-### {py:func}`~fairdm.contrib.contributors.utils.transforms.contributor_to_schema_org`
+### {py:func}`~fairdm.contributors.utils.transforms.contributor_to_schema_org`
 
 - **Signature**: `contributor_to_schema_org(contributor)`
 - **What it does**: Calls `SchemaOrgTransform().export(contributor)`.
 - **Returns**: A `dict`.
 
-### {py:func}`~fairdm.contrib.contributors.utils.transforms.contributor_to_csljson`
+### {py:func}`~fairdm.contributors.utils.transforms.contributor_to_csljson`
 
 - **Signature**: `contributor_to_csljson(contributor)`
 - **What it does**: Calls `CSLJSONTransform().export(contributor)`.
 - **Returns**: A `dict`.
 
-### {py:func}`~fairdm.contrib.contributors.utils.transforms.csljson_to_contributor`
+### {py:func}`~fairdm.contributors.utils.transforms.csljson_to_contributor`
 
 - **Signature**: `csljson_to_contributor(data, save=True)`
 - **Default**: `save` is `True`.

@@ -16,7 +16,7 @@ class ActivityConfig(AppConfig):
         """Register the recorded models and connect the receivers."""
         from actstream import registry
 
-        from fairdm.contrib.contributors.models import Contributor, Organization, Person
+        from fairdm.contributors.models import Contributor, Organization, Person
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.project.models import Project
 

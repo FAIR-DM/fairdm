@@ -20,22 +20,22 @@ from django_cotton import render_component
 from PIL import Image
 from waffle.testutils import override_switch
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contrib.onboarding import invitations, picker, views
+from fairdm.contrib.onboarding.models import Invitation, Onboarding
+from fairdm.contrib.onboarding.steps import STEPS
+from fairdm.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,
     Person,
 )
-from fairdm.contrib.contributors.services import registries
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.services import registries
+from fairdm.contributors.services.registries import (
     Orcid,
     RegistryUnavailable,
     Ror,
     SearchLimitReached,
 )
-from fairdm.contrib.onboarding import invitations, picker, views
-from fairdm.contrib.onboarding.models import Invitation, Onboarding
-from fairdm.contrib.onboarding.steps import STEPS
 from fairdm.core.vocabularies import (
     ISNI,
     ORCID,
@@ -62,7 +62,7 @@ IDENTITY_URL = "onboarding:identity"
 GFZ = "04z8jg394"
 ORCID_ID = "0000-0002-1825-0097"
 RECORDED_ROR = (
-    Path(__file__).parents[1] / "test_contributors" / "recorded" / "ror-record.json"
+    Path(__file__).parents[2] / "test_contributors" / "recorded" / "ror-record.json"
 )
 HTMX = {"HX-Request": "true"}
 
@@ -2229,7 +2229,7 @@ class TestIdentifiersStepRefuses:
             raise ValidationError("Another profile holds one of these.")
 
         monkeypatch.setattr(
-            "fairdm.contrib.contributors.services.identifying.Identifying."
+            "fairdm.contributors.services.identifying.Identifying."
             "save_other_identifiers",
             refuse,
         )
@@ -2625,7 +2625,7 @@ class TestIdentifierRowsSave(IdentityPage):
             raise ValidationError("Another profile holds one of these.")
 
         monkeypatch.setattr(
-            "fairdm.contrib.contributors.services.identifying.Identifying."
+            "fairdm.contributors.services.identifying.Identifying."
             "save_other_identifiers",
             refuse,
         )
@@ -2669,7 +2669,7 @@ class TestIdentityMenuEntry(IdentityPage):
 
 def credited_profile(first_name, last_name, email=None):
     """Return an unclaimed profile credited on one project."""
-    from fairdm.contrib.contributors.models import Contribution, Person
+    from fairdm.contributors.models import Contribution, Person
     from fairdm.factories import ProjectFactory
 
     profile = Person.objects.create_unclaimed(
@@ -2723,8 +2723,8 @@ class TestProfilesStepJoins:
     def test_a_profile_matched_by_a_confirmed_email_joins_at_once(
         self, client, named, confirmed_email
     ):
-        from fairdm.contrib.contributors.models import Contribution, Person
         from fairdm.contrib.onboarding.models import ProfileClaim
+        from fairdm.contributors.models import Contribution, Person
 
         profile = credited_profile("Someone", "Else", email=confirmed_email)
         pk = profile.pk
@@ -2743,8 +2743,8 @@ class TestProfilesStepJoins:
     def test_a_profile_matched_only_by_name_waits_for_a_community_manager(
         self, client, named
     ):
-        from fairdm.contrib.contributors.models import Person
         from fairdm.contrib.onboarding.models import ProfileClaim
+        from fairdm.contributors.models import Person
 
         profile = credited_profile(named.person.first_name, named.person.last_name)
 
@@ -2861,7 +2861,7 @@ class TestProfilesStepJoins:
         assert [c.profile_name for c in response.context["pending"]] == [profile.name]
 
     def test_a_profile_that_is_not_offered_cannot_be_posted(self, client, named):
-        from fairdm.contrib.contributors.models import Person
+        from fairdm.contributors.models import Person
 
         stranger = credited_profile("Zed", "Quux")
 

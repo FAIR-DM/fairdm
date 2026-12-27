@@ -1,6 +1,6 @@
 # Contribution
 
-{py:class}`~fairdm.contrib.contributors.models.Contribution` is one contributor's credit on one project, dataset, sample or measurement. It carries the roles, the level of access a person has and whether they appear in the citation.
+{py:class}`~fairdm.contributors.models.Contribution` is one contributor's credit on one project, dataset, sample or measurement. It carries the roles, the level of access a person has and whether they appear in the citation.
 
 A credit is created and changed through the [Crediting service](crediting.md), which `add_to()` calls. The model is an `OrderedModel`, so every row also has an `order`. The guide to [contributors and credit](../guides/contributors-and-credit.md) teaches how credits, roles and levels work together, and [Contribution levels and record access](contribution-levels-and-record-access.md) lists what each level allows.
 
@@ -57,7 +57,7 @@ One class method makes a credit.
 
 - **Signature**: `add_to(contributor, obj, roles=None, affiliation=None)`, a class method.
 - **Default**: `roles` and `affiliation` are `None`.
-- **What it does**: Credits `contributor` on `obj` through `Crediting.credit()`. A credit already there is kept and the roles are added to it. `affiliation` is set only on a credit this call creates, and is listed on the record too when it is not already. A person credited for the first time starts at `VIEW`, and an organization has no level. A sample or measurement held as its base class is credited under its real type. {py:meth}`Contributor.add_to() <fairdm.contrib.contributors.models.Contributor.add_to>` and the `add_contributor(contributor, with_roles=None)` method that every project, dataset, sample and measurement has make the same call, so crediting the same contributor again adds roles and never a second row.
+- **What it does**: Credits `contributor` on `obj` through `Crediting.credit()`. A credit already there is kept and the roles are added to it. `affiliation` is set only on a credit this call creates, and is listed on the record too when it is not already. A person credited for the first time starts at `VIEW`, and an organization has no level. A sample or measurement held as its base class is credited under its real type. {py:meth}`Contributor.add_to() <fairdm.contributors.models.Contributor.add_to>` and the `add_contributor(contributor, with_roles=None)` method that every project, dataset, sample and measurement has make the same call, so crediting the same contributor again adds roles and never a second row.
 - **Accepts**: A contributor, a record, role addresses and an organization.
 - **Returns**: The `Contribution`.
 - **Raises**: A `ValidationError` for a superuser and for the account that stands for visitors. For a role the record's type does not offer it has the code `role_not_offered`.
@@ -127,7 +127,7 @@ Move a credit through the [Crediting service](crediting.md). `OrderedModel` supp
 
 ## Manager
 
-`Contribution.objects` is a `ContributionManager`, built from {py:class}`~fairdm.contrib.contributors.managers.ContributionQuerySet` and the ordered-model manager. A record's `contributors` relation uses the same manager, so `dataset.contributors.people()` works.
+`Contribution.objects` is a `ContributionManager`, built from {py:class}`~fairdm.contributors.managers.ContributionQuerySet` and the ordered-model manager. A record's `contributors` relation uses the same manager, so `dataset.contributors.people()` works.
 
 ### `cited()`
 

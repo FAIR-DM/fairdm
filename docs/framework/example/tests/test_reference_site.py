@@ -17,8 +17,8 @@ from django.urls import NoReverseMatch, reverse
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.utils.choices import Visibility
 
@@ -207,7 +207,7 @@ def registered(library):
 
 
 def test_every_tag_and_filter_of_the_three_libraries_has_an_entry():
-    from fairdm.contrib.contributors.templatetags import contributor_tags
+    from fairdm.contributors.templatetags import contributor_tags
     from fairdm.plugins.templatetags import plugin_tags
     from fairdm.templatetags import fairdm as fairdm_tags
 
@@ -835,7 +835,7 @@ def test_the_filters_default_to_public_scope_and_the_api_gets_a_plain_filter():
 
 
 def test_the_contributor_filter_helpers_are_the_ones_the_page_names():
-    from fairdm.contrib.contributors.filters import (
+    from fairdm.contributors.filters import (
         OrganizationByUuidField,
         country_filter,
     )
@@ -1047,7 +1047,7 @@ def test_the_admin_site_admits_a_rights_carrying_role_without_the_staff_flag():
 def test_the_team_page_lists_holders_by_role_in_a_fixed_number_of_queries(
     django_assert_num_queries, django_assert_max_num_queries
 ):
-    from fairdm.contrib.contributors.views.team import TeamView
+    from fairdm.contributors.views.team import TeamView
     from fairdm.portal_roles import PortalRoles
 
     PortalRoles.reconcile()
@@ -1093,7 +1093,7 @@ def test_the_levels_have_the_values_and_labels_the_page_gives():
 
 
 def test_each_codename_needs_the_level_the_table_gives():
-    from fairdm.contrib.contributors.access import REQUIRED_LEVEL
+    from fairdm.contributors.access import REQUIRED_LEVEL
 
     view = {f"view_{m}" for m in ("project", "dataset", "sample", "measurement")}
     edit = {
@@ -1128,7 +1128,7 @@ def test_each_codename_needs_the_level_the_table_gives():
 
 @pytest.mark.django_db
 def test_record_access_answers_as_the_page_says():
-    from fairdm.contrib.contributors.access import RecordAccess
+    from fairdm.contributors.access import RecordAccess
 
     project = ProjectFactory(visibility=Visibility.PUBLIC)
     dataset = DatasetFactory(
@@ -1170,7 +1170,7 @@ def test_record_access_answers_as_the_page_says():
 
 @pytest.mark.django_db
 def test_a_move_that_leaves_nobody_to_manage_is_refused_with_no_manager():
-    from fairdm.contrib.contributors.access import RecordAccess
+    from fairdm.contributors.access import RecordAccess
 
     first = DatasetFactory()
     second = DatasetFactory()

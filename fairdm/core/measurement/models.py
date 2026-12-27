@@ -131,7 +131,7 @@ class Measurement(  # type: ignore[misc]
         super().clean()
         from django.core.exceptions import ValidationError
 
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
 
         RecordAccess(self).refuse_move_without_manager("dataset")
 

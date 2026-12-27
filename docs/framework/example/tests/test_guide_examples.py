@@ -22,8 +22,8 @@ from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFacto
 from sediments.forms import SedimentSampleForm
 from sediments.models import SedimentSample
 
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.models import Affiliation, Organization, Person
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.contrib.onboarding.models import ProfileClaim
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.sample.models import SampleRelation

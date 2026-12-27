@@ -16,7 +16,7 @@ from literature.models import Item
 
 from demo.models import RockSample
 from demo.seed.common import example_accounts, grant_team_rights
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     Affiliation,
     ContributorIdentifier,
     Organization,

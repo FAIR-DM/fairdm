@@ -12,13 +12,13 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
-from fairdm.contrib.contributors.models import ContributorIdentifier, Organization
-from fairdm.contrib.contributors.plugins.tab_base import (
+from fairdm.contributors.models import ContributorIdentifier, Organization
+from fairdm.contributors.plugins.tab_base import (
     affiliation_choices,
     initials_of,
 )
-from fairdm.contrib.contributors.plugins.tab_people import PORTAL_RESULTS
-from fairdm.contrib.contributors.services.registries import (
+from fairdm.contributors.plugins.tab_people import PORTAL_RESULTS
+from fairdm.contributors.services.registries import (
     Orcid,
     RegistryUnavailable,
     Ror,

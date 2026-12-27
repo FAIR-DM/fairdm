@@ -16,15 +16,15 @@ from mvp_compliance.exceptions import PublishError
 from mvp_compliance.models import Document
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors import signals
-from fairdm.contrib.contributors.access import RecordAccess
-from fairdm.contrib.contributors.adapters import (
+from fairdm.contributors import signals
+from fairdm.contributors.access import RecordAccess
+from fairdm.contributors.adapters import (
     credited_profile,
     profile_to_take_over,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.exceptions import ClaimingError
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.models import (
     Affiliation,
     ClaimingAuditLog,
     ClaimMethod,
@@ -32,54 +32,54 @@ from fairdm.contrib.contributors.models import (
     OrganizationRequest,
     Person,
 )
-from fairdm.contrib.contributors.plugins.shared import level_choices
-from fairdm.contrib.contributors.plugins.tab import ContributionList
-from fairdm.contrib.contributors.plugins.tab_credits import UNDO_SECONDS
-from fairdm.contrib.contributors.plugins.tab_people import split_name
-from fairdm.contrib.contributors.services import registries
-from fairdm.contrib.contributors.services.affiliating import (
+from fairdm.contributors.plugins.shared import level_choices
+from fairdm.contributors.plugins.tab import ContributionList
+from fairdm.contributors.plugins.tab_credits import UNDO_SECONDS
+from fairdm.contributors.plugins.tab_people import split_name
+from fairdm.contributors.services import registries
+from fairdm.contributors.services.affiliating import (
     Affiliating,
     AffiliationRefused,
 )
-from fairdm.contrib.contributors.services.claiming import (
+from fairdm.contributors.services.claiming import (
     claim_via_email,
     claim_via_orcid,
     claim_via_token,
     join_profile,
 )
-from fairdm.contrib.contributors.services.crediting import UNCHANGED, Crediting
-from fairdm.contrib.contributors.services.identifying import Identifying
-from fairdm.contrib.contributors.services.managing import (
+from fairdm.contributors.services.crediting import UNCHANGED, Crediting
+from fairdm.contributors.services.identifying import Identifying
+from fairdm.contributors.services.managing import (
     Managing,
     ManagingRefused,
     Route,
     Waiting,
 )
-from fairdm.contrib.contributors.services.matching import (
+from fairdm.contributors.services.matching import (
     EXACT,
     LOOSE,
     Candidate,
     find_duplicate_candidates,
     name_match,
 )
-from fairdm.contrib.contributors.services.merge import (
+from fairdm.contributors.services.merge import (
     ACCOUNT_MERGE_REFUSAL,
     REQUEST_MERGE_REFUSAL,
     ROLE_MERGE_REFUSAL,
     may_merge_away,
     merge_persons,
 )
-from fairdm.contrib.contributors.services.withholding import (
+from fairdm.contributors.services.withholding import (
     WITHHELD_NAME,
     Withholding,
     WithholdingRefused,
 )
-from fairdm.contrib.contributors.utils.audit import log_claiming_event
-from fairdm.contrib.contributors.utils.tokens import (
+from fairdm.contributors.utils.audit import log_claiming_event
+from fairdm.contributors.utils.tokens import (
     generate_claim_token,
     validate_claim_token,
 )
-from fairdm.contrib.contributors.utils.transforms import (
+from fairdm.contributors.utils.transforms import (
     BaseTransform,
     CSLJSONTransform,
     DataCiteTransform,
@@ -1729,7 +1729,7 @@ def test_fetch_record_reads_a_429(monkeypatch):
 
 
 def test_the_orcid_affiliation_rows_have_dates(monkeypatch):
-    from fairdm.contrib.contributors.services import registries as r
+    from fairdm.contributors.services import registries as r
 
     body = {
         "employments": {

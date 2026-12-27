@@ -20,7 +20,7 @@ from django.core.management import (
 from django.core.management.base import BaseCommand
 from licensing.models import License
 
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 from fairdm.management.commands.create_dev_accounts import SEED_ACCOUNTS
 
 ROOT = Path(__file__).resolve().parents[4]

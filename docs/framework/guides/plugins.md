@@ -59,7 +59,7 @@ The keywords given to `register` make the tab: `label` is its text, `icon` one o
 | Tab | Registered by | `order` |
 |---|---|---|
 | Overview | `fairdm.core.sample.plugins` | `0` |
-| Contributors | `fairdm.contrib.contributors` | `150` |
+| Contributors | `fairdm.contributors` | `150` |
 | Measurements | `fairdm.contrib.collections` | `400` |
 | Loans | `loans.plugins` | `500` |
 

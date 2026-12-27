@@ -15,8 +15,8 @@ from fairdm.autocomplete.fields import (
     SampleChoiceField,
     SampleMultipleChoiceField,
 )
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.services.registries import RegistryUnavailable, Ror
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.registries import RegistryUnavailable, Ror
 from fairdm.factories import UserFactory
 from fairdm.utils.choices import Visibility
 from tests.factories import ConcreteSampleFactory

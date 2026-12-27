@@ -3,8 +3,8 @@
 import pytest
 from django.urls import reverse
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Affiliation
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Affiliation
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
@@ -1099,7 +1099,7 @@ class TestRorAutocompleteView:
     def test_ror_not_answering_is_a_503_with_no_results(
         self, researcher_client, fake_ror
     ):
-        from fairdm.contrib.contributors.services.registries import RegistryUnavailable
+        from fairdm.contributors.services.registries import RegistryUnavailable
 
         fake_ror.error = RegistryUnavailable("down")
 

@@ -3,9 +3,9 @@
 
 def join(account, profile):
     """Join an unclaimed profile to a signed-in account and read a refusal."""
-    from fairdm.contrib.contributors.exceptions import ClaimingError
-    from fairdm.contrib.contributors.models import ClaimMethod
-    from fairdm.contrib.contributors.services.claiming import join_profile
+    from fairdm.contributors.exceptions import ClaimingError
+    from fairdm.contributors.models import ClaimMethod
+    from fairdm.contributors.services.claiming import join_profile
 
     try:
         join_profile(account, profile, ClaimMethod.EMAIL)

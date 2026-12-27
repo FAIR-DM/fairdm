@@ -861,7 +861,7 @@ class TestDictionaries:
         assert (FAIRDM / "templates" / "cotton" / "app" / "dock.html").is_file()
 
     def test_mvp_config_files_and_functions(self):
-        from fairdm.contrib.contributors.utils.helpers import avatar_url  # noqa: F401
+        from fairdm.contributors.utils.helpers import avatar_url  # noqa: F401
         from fairdm.utils.brand import FAVICON_HEIGHT, icon_url  # noqa: F401
 
         assert FAVICON_HEIGHT == "16px"
@@ -1032,7 +1032,7 @@ class TestDictionaries:
 
 class TestSettingsReadWithAFallback:
     def test_claim_tokens(self):
-        from fairdm.contrib.contributors.utils import tokens
+        from fairdm.contributors.utils import tokens
 
         assert tokens._DEFAULT_MAX_AGE == 604800
         assert tokens._DEFAULT_SALT == "fairdm.contributor.claim"
@@ -1060,7 +1060,7 @@ class TestSettingsReadWithAFallback:
     def test_the_settings_fairdm_reads_with_a_default(self):
         assert (
             fallback(
-                "fairdm.contrib.contributors.models", "ACCOUNT_USER_MODEL_EMAIL_FIELD"
+                "fairdm.contributors.models", "ACCOUNT_USER_MODEL_EMAIL_FIELD"
             )
             == '"email"'
         )

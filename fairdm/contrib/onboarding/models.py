@@ -6,7 +6,7 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contributors.services.identifying import Identifying
 
 from .steps import STEPS
 

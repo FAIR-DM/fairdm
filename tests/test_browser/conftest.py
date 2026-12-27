@@ -7,7 +7,7 @@ from pytest_django.plugin import blocking_manager_key
 
 from demo.factories import RockSampleFactory
 from demo.models import RockSample
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import ContributionFactory, DatasetFactory, PersonFactory
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility

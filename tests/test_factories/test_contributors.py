@@ -2,7 +2,7 @@
 
 import pytest
 
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.models import (
     ContributorIdentifier,
     Person,
 )

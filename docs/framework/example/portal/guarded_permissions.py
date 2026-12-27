@@ -3,7 +3,7 @@
 
 def grant_and_read(archivist, repository):
     """Give a person a permission on one organization and read it back."""
-    from fairdm.contrib.contributors.models import Organization
+    from fairdm.contributors.models import Organization
     from fairdm.core.utils import (
         assign_perm,
         get_objects_for_user,

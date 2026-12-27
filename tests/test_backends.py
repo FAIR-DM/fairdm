@@ -9,8 +9,8 @@ from guardian.shortcuts import assign_perm
 from partial_dates import PartialDate
 
 from fairdm.backends import PortalRolePermissionBackend, RecordLevelBackend
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,
@@ -659,7 +659,7 @@ class TestRecordLevelBackend:
             type=Affiliation.MembershipType.OWNER,
             is_primary=True,
         )
-        from fairdm.contrib.contributors.services.crediting import Crediting
+        from fairdm.contributors.services.crediting import Crediting
 
         Crediting(record_chain.dataset).add(organization)
 

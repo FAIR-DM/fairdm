@@ -2,7 +2,7 @@
 
 import pytest
 
-from fairdm.contrib.contributors.filters import OrganizationFilter, PersonFilter
+from fairdm.contributors.filters import OrganizationFilter, PersonFilter
 from fairdm.core.dataset.filters import DatasetFilter
 from fairdm.core.project.filters import ProjectFilter
 

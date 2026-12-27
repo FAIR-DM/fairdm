@@ -35,8 +35,8 @@ from demo.factories import (
     XRFMeasurementFactory,
 )
 from demo.seed.common import example_accounts, grant_team_rights, remove_own_projects
-from fairdm.contrib.contributors.models import Organization
-from fairdm.contrib.contributors.services.crediting import Crediting
+from fairdm.contributors.models import Organization
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project

@@ -7,7 +7,7 @@ from django.urls import clear_url_caches, resolve, reverse
 from shortuuid import ShortUUID
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,

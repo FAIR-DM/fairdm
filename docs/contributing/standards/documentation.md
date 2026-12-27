@@ -175,7 +175,7 @@ the settings, the management commands, a configuration class.
   example:
 
   ```markdown
-  ### {py:meth}`~fairdm.contrib.contributors.services.crediting.Crediting.add`
+  ### {py:meth}`~fairdm.contributors.services.crediting.Crediting.add`
 
   - **Signature**: `add(contributor, *, organization=None)`
   - **Default**: `organization` is `None`.

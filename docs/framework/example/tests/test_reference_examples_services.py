@@ -14,14 +14,14 @@ from reference import managing as managing_examples
 from reference import profile_claiming as claiming_examples
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import (
     Affiliation,
     Contribution,
     OrganizationRequest,
 )
-from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.contributors.services.managing import (
+from fairdm.contributors.services.crediting import Crediting
+from fairdm.contributors.services.managing import (
     Managing,
     ManagingRefused,
     Route,
@@ -547,7 +547,7 @@ class TestAffiliationExamples:
 
 
 def claiming_candidates(person):
-    from fairdm.contrib.contributors.services.matching import candidates_for
+    from fairdm.contributors.services.matching import candidates_for
 
     return candidates_for(person)
 
@@ -561,7 +561,7 @@ class TestProfileClaimingExamples:
 
     @pytest.fixture
     def ghost(self):
-        from fairdm.contrib.contributors.models import Person
+        from fairdm.contributors.models import Person
 
         ghost = Person.objects.create_unclaimed(first_name="A.", last_name="Byron")
         ghost.email = "ada@survey.example"
@@ -671,7 +671,7 @@ class TestProfileClaimingExamples:
         assert claim.note == "I was credited as A. Byron"
 
     def test_a_strong_match_joins(self, ada, ghost):
-        from fairdm.contrib.contributors.services.matching import Candidate
+        from fairdm.contributors.services.matching import Candidate
 
         strong = Candidate(
             profile=ghost, evidence=Candidate.EMAIL, match=None, same_organization=False
@@ -712,7 +712,7 @@ class TestProfileClaimingExamples:
         assert claiming_examples.signed_up_signal() is not None
 
     def test_the_pending_password_and_the_receivers(self, ghost, request_with_session):
-        from fairdm.contrib.contributors.adapters import PENDING_SIGN_UP
+        from fairdm.contributors.adapters import PENDING_SIGN_UP
 
         request_with_session.session[PENDING_SIGN_UP] = {
             "pk": ghost.pk,
@@ -778,7 +778,7 @@ class TestProfileClaimingExamples:
         def missing(request):
             raise SocialApp.DoesNotExist
 
-        from fairdm.contrib.contributors.views.orcid import (
+        from fairdm.contributors.views.orcid import (
             not_found_without_application,
         )
 

@@ -26,7 +26,7 @@ from django_tomselect.widgets import (
 )
 from literature.models import Item
 
-from fairdm.contrib.contributors.services.registries import Ror
+from fairdm.contributors.services.registries import Ror
 
 from .views import (
     PROFILE,

@@ -33,7 +33,7 @@ class ManagerOnlyFieldsMixin:
         Args:
             request: The current request, or None, which counts as someone who cannot manage it.
         """
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
 
         user = getattr(request, "user", None)
         if self.instance.pk is None or (

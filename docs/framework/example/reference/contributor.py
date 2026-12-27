@@ -3,7 +3,7 @@
 
 def everyone():
     """Query the base class and get each row as its own class."""
-    from fairdm.contrib.contributors.models import Contributor
+    from fairdm.contributors.models import Contributor
 
     return (
         Contributor.objects.get(name="Ada Lovelace"),  # <Person: Ada Lovelace>
@@ -21,7 +21,7 @@ def identify(ada):
 
 def class_attributes():
     """Read the attributes the concrete classes declare."""
-    from fairdm.contrib.contributors.models import Organization, Person
+    from fairdm.contributors.models import Organization, Person
 
     return (
         Person.is_organization,  # False
@@ -47,7 +47,7 @@ def links_display(ada):
 
 def default_identifier():
     """Read a person's ORCID identifier without a query per person."""
-    from fairdm.contrib.contributors.models import Person
+    from fairdm.contributors.models import Person
 
     person = Person.objects.prefetch_related("identifiers").get(name="Ada Lovelace")
     return person.default_identifier  # her ORCID identifier, or None

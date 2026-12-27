@@ -13,9 +13,9 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
 
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Affiliation
-from fairdm.contrib.contributors.services.identifying import Identifying
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Affiliation
+from fairdm.contributors.services.identifying import Identifying
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,

@@ -310,9 +310,9 @@ The levels are defined in [Contribution levels and record access](contribution-l
 
 ## The `contributor_tags` library
 
-Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.contributor_tags`. A role's address is its concept's URI in the contributor roles vocabulary, such as `https://w3id.org/fairdm/vocabularies/contributor-roles/creator`.
+Entries are in the order of {py:mod}`fairdm.contributors.templatetags.contributor_tags`. A role's address is its concept's URI in the contributor roles vocabulary, such as `https://w3id.org/fairdm/vocabularies/contributor-roles/creator`.
 
-### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.by_role`
+### {py:func}`~fairdm.contributors.templatetags.contributor_tags.by_role`
 
 - **Signature**: `{{ contributions|by_role:roles }}`, a filter.
 - **Accepts**: A queryset of contributions, and role addresses separated by commas or a list of addresses.
@@ -325,7 +325,7 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 :caption: reference/templates/reference/tags.html
 ```
 
-### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.has_role`
+### {py:func}`~fairdm.contributors.templatetags.contributor_tags.has_role`
 
 - **Signature**: `{{ contribution|has_role:roles }}`, a filter.
 - **Accepts**: One contribution, and role addresses separated by commas or a list of addresses.
@@ -338,7 +338,7 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 :caption: reference/templates/reference/tags.html
 ```
 
-### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.as_contributor`
+### {py:func}`~fairdm.contributors.templatetags.contributor_tags.as_contributor`
 
 - **Signature**: `{{ value|as_contributor }}`, a filter.
 - **Accepts**: A contribution, a contributor or `None`.
@@ -351,7 +351,7 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 :caption: reference/templates/reference/tags.html
 ```
 
-### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.as_contributors`
+### {py:func}`~fairdm.contributors.templatetags.contributor_tags.as_contributors`
 
 - **Signature**: `{{ values|as_contributors }}`, a filter.
 - **Accepts**: A list of contributions or contributors, or `None`.
@@ -364,7 +364,7 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 :caption: reference/templates/reference/tags.html
 ```
 
-### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.contributor_name`
+### {py:func}`~fairdm.contributors.templatetags.contributor_tags.contributor_name`
 
 - **Signature**: `{% contributor_name contributor name_format %}`, a simple tag. `name_format` is optional.
 - **Accepts**: `contributor`, a person or organization, and `name_format`, an optional format as the `format` attribute of [`c-contributor.name`](components.md#c-contributor-name) accepts.
@@ -377,7 +377,7 @@ Entries are in the order of {py:mod}`fairdm.contrib.contributors.templatetags.co
 :caption: reference/templates/reference/tags.html
 ```
 
-### {py:func}`~fairdm.contrib.contributors.templatetags.contributor_tags.split_contributors`
+### {py:func}`~fairdm.contributors.templatetags.contributor_tags.split_contributors`
 
 - **Signature**: `{% split_contributors values limit total %}`, a simple tag. `total` is optional.
 - **Accepts**: `values`, contributions or contributors, `limit`, how many to show, where `0` shows everyone, and `total`, the real count when `values` is already cut short.

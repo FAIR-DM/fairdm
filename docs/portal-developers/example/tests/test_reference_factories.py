@@ -18,8 +18,8 @@ from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFacto
 from sediments.models import GrainSizeMeasurement, SedimentSample
 
 import fairdm.factories as factories
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization, Person
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization, Person
 from fairdm.contrib.onboarding.models import ProfileClaim
 from fairdm.core.dataset.models import DatasetDate, DatasetDescription
 from fairdm.core.measurement.models import MeasurementDate, MeasurementDescription

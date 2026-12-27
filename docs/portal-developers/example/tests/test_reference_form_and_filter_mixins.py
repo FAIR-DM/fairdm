@@ -22,7 +22,7 @@ from sediments.filters import GrainSizeMeasurementFilter
 from sediments.forms import GrainSizeMeasurementForm, SedimentSampleForm
 from sediments.models import GrainSizeMeasurement, SedimentSample
 
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.filters import (
     ConceptTypeFilter,
     DatasetRecordFilterSet,

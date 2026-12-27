@@ -7,8 +7,8 @@ import pytest
 from django.urls import reverse
 
 from demo.models import RockSample, XRFMeasurement
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Organization, Person
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Organization, Person
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.core.vocabularies import (
@@ -339,7 +339,7 @@ class TestCompleteRecord:
     def test_a_level_on_the_dataset_alone_does_not_name_its_private_project(
         self, url_of
     ):
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
 
         project = ProjectFactory(visibility=Visibility.PRIVATE)
         dataset = DatasetFactory(
@@ -358,7 +358,7 @@ class TestCompleteRecord:
         self, api_client, url_of, make_record
     ):
         from demo.models import ExampleMeasurement, RockSample
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
 
         elsewhere = DatasetFactory(visibility=Visibility.PRIVATE)
         sample = make_record(RockSample, elsewhere)
@@ -376,7 +376,7 @@ class TestCompleteRecord:
         assert viewer_sees["uuid"] == sample.uuid
 
     def test_a_list_hides_the_parent_it_would_otherwise_name(self, url_of):
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
 
         project = ProjectFactory(visibility=Visibility.PRIVATE)
         dataset = DatasetFactory(
@@ -1298,7 +1298,7 @@ class TestPeopleList:
     def test_a_primary_affiliation_that_is_pending_or_ended_gives_no_primary_affiliation(
         self, listed, state
     ):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
         from fairdm.factories import AffiliationFactory
 
         person = PersonFactory()
@@ -1556,7 +1556,7 @@ class TestPerson:
     def test_an_affiliation_names_its_organization_and_gives_its_kind_and_dates(
         self, api_client, person
     ):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
         from fairdm.factories import AffiliationFactory
 
         institute = OrganizationFactory()
@@ -1619,7 +1619,7 @@ class TestPerson:
         assert entry["end"] is None
 
     def test_a_pending_affiliation_is_absent(self, api_client, person):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
         from fairdm.factories import AffiliationFactory
 
         verified = OrganizationFactory()
@@ -1779,7 +1779,7 @@ class TestOrganizationsList:
         assert set(entry).isdisjoint(LEFT_OUT_OF_A_LIST)
 
     def test_type_and_country_are_the_stored_codes(self, listed):
-        from fairdm.contrib.contributors.choices import OrganizationType
+        from fairdm.contributors.choices import OrganizationType
 
         organization = OrganizationFactory(
             type=OrganizationType.EDUCATION, country="AU"
@@ -2057,7 +2057,7 @@ class TestOrganization:
     def test_a_member_names_the_person_and_gives_the_kind_of_affiliation(
         self, api_client, organization
     ):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
 
         person = self.join(organization, type=Affiliation.MembershipType.ADMIN)
 
@@ -2090,7 +2090,7 @@ class TestOrganization:
     def test_the_people_who_run_the_organization_come_first_then_by_name(
         self, api_client, organization
     ):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
 
         MemberType = Affiliation.MembershipType
         for name, level in (
@@ -2113,7 +2113,7 @@ class TestOrganization:
         ]
 
     def test_a_pending_member_is_absent(self, api_client, organization):
-        from fairdm.contrib.contributors.models import Affiliation
+        from fairdm.contributors.models import Affiliation
 
         verified = self.join(organization)
         pending = self.join(organization, type=Affiliation.MembershipType.PENDING)
@@ -2312,7 +2312,7 @@ class TestContributorRecordAddresses:
 
 def routable_models():
     """Every model with a list and record route: the core kinds and the registered types."""
-    from fairdm.contrib.contributors.models import Organization, Person
+    from fairdm.contributors.models import Organization, Person
 
     return [
         Project,
@@ -2329,7 +2329,7 @@ class TestListAndRecordRoutes:
     @pytest.fixture
     def a_record_of(self, make_record):
         """Return a function building a public record of a routable model."""
-        from fairdm.contrib.contributors.models import Organization, Person
+        from fairdm.contributors.models import Organization, Person
 
         def a_record_of(model):
             if model is Project:
@@ -2492,7 +2492,7 @@ class TestFiltering:
         self, url_of, make_record
     ):
         from demo.models import RockSample
-        from fairdm.contrib.contributors.choices import ContributionLevel
+        from fairdm.contributors.choices import ContributionLevel
 
         private = DatasetFactory(visibility=Visibility.PRIVATE)
         viewer = person_at(private, ContributionLevel.VIEW)
@@ -2784,7 +2784,7 @@ class TestCreatorIsCredited:
     def test_the_creator_is_listed_at_the_manage_level(
         self, url_of, member_at, signed_in, body_for, kind
     ):
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
         from fairdm.factories import PersonFactory
 
         creator = PersonFactory(is_active=True, is_claimed=True)
@@ -2825,7 +2825,7 @@ class TestCreatorIsCredited:
     def test_a_person_named_as_created_by_is_not_credited(
         self, url_of, member_at, signed_in, body_for, kind
     ):
-        from fairdm.contrib.contributors.access import RecordAccess
+        from fairdm.contributors.access import RecordAccess
         from fairdm.factories import PersonFactory
 
         creator = PersonFactory(is_active=True, is_claimed=True)
@@ -3263,7 +3263,7 @@ class TestNoServerErrors:
     @pytest.fixture
     def a_record_of(self, make_record):
         """Return a function building a public record of a routable model."""
-        from fairdm.contrib.contributors.models import Organization, Person
+        from fairdm.contributors.models import Organization, Person
 
         def a_record_of(model):
             if model is Project:
@@ -3288,7 +3288,7 @@ class TestNoServerErrors:
     @pytest.fixture
     def bodies(self, body_for):
         """Return a function giving the bodies to send to the routes of a model, as a dict."""
-        from fairdm.contrib.contributors.models import Organization, Person
+        from fairdm.contributors.models import Organization, Person
         from fairdm.core.models import Measurement
         from fairdm.registry import registry
 

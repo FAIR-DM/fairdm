@@ -13,19 +13,19 @@ from loans.models import Loan
 from mvp_compliance.models import Document
 from sediments.factories import SedimentSampleFactory
 
-from fairdm.contrib.contributors.choices import AccountState
-from fairdm.contrib.contributors.exceptions import ClaimingError
-from fairdm.contrib.contributors.models import (
+from fairdm.contributors.choices import AccountState
+from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.models import (
     ClaimingAuditLog,
     ClaimMethod,
     Contribution,
     Person,
 )
-from fairdm.contrib.contributors.services.claiming import claim_via_email, join_profile
-from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.contributors.services.identifying import Identifying
-from fairdm.contrib.contributors.services.matching import Candidate, candidates_for
-from fairdm.contrib.contributors.services.merge import merge_persons
+from fairdm.contributors.services.claiming import claim_via_email, join_profile
+from fairdm.contributors.services.crediting import Crediting
+from fairdm.contributors.services.identifying import Identifying
+from fairdm.contributors.services.matching import Candidate, candidates_for
+from fairdm.contributors.services.merge import merge_persons
 from fairdm.contrib.onboarding.joining import ask
 from fairdm.contrib.onboarding.models import Onboarding, ProfileClaim
 from fairdm.contrib.onboarding.reviewing import Reviewing, ReviewRefused

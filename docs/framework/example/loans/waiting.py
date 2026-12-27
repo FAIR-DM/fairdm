@@ -1,4 +1,4 @@
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.sample.models import Sample
 
 from .models import Loan

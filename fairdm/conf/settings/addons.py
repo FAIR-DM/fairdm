@@ -44,7 +44,7 @@ MVP_CONFIG = {
     "site_name": SITE_NAME,  # noqa: F821 - SITE_NAME is defined in apps.py
     # `c-mvp.avatar :for="contributor"` draws the contributor's photo or logo.
     "brand": {
-        "avatar_resolver": "fairdm.contrib.contributors.utils.helpers.avatar_url",
+        "avatar_resolver": "fairdm.contributors.utils.helpers.avatar_url",
         "icon_resolver": "fairdm.utils.brand.icon_url",
     },
     # The pair `css/fairdm-theme.css` defines.

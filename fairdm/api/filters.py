@@ -21,13 +21,13 @@ from guardian.conf import settings as guardian_settings
 from rest_framework.filters import BaseFilterBackend
 
 from fairdm.autocomplete.filters import RecordMultipleFilter
-from fairdm.contrib.contributors.access import RecordAccess
-from fairdm.contrib.contributors.choices import (
+from fairdm.contributors.access import RecordAccess
+from fairdm.contributors.choices import (
     ContributionLevel,
     IdentifierLookup,
     OrganizationType,
 )
-from fairdm.contrib.contributors.models import Affiliation, Organization, Person
+from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.core.managers import no_private_project, released_to_everyone
 from fairdm.core.models import Dataset, Project, Sample
 from fairdm.core.searching import RankedSearchFilter, SearchFields

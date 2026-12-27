@@ -34,7 +34,7 @@ def decide_request(manager, organization_request):
 
 
 def withhold_and_restore(ghost, manager):
-    from fairdm.contrib.contributors.services.withholding import Withholding
+    from fairdm.contributors.services.withholding import Withholding
 
     Withholding(ghost).withhold(manager)
     return Withholding(ghost).restore()

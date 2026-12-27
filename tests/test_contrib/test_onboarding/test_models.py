@@ -7,11 +7,11 @@ from allauth.account.signals import user_signed_up
 from allauth.socialaccount.models import SocialAccount
 from django.utils import timezone
 
-from fairdm.contrib.contributors.models import Person
-from fairdm.contrib.contributors.services.identifying import Identifying
 from fairdm.contrib.onboarding import models
 from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
 from fairdm.contrib.onboarding.steps import STEPS, Step
+from fairdm.contributors.models import Person
+from fairdm.contributors.services.identifying import Identifying
 from fairdm.factories import (
     InvitationFactory,
     OnboardingFactory,

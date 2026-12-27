@@ -99,12 +99,12 @@ dependencies = [
     "django-mvp-forms (>=0.12.0,<0.13)",
     "django-object-preferences (>=0.3.1,<0.4.0)",
     # Imported directly (fairdm/contrib/collections/tables.py,
-    # fairdm/contrib/contributors/models.py) and registered as a template
+    # fairdm/contributors/models.py) and registered as a template
     # builtin, so it is declared here rather than relied on transitively.
     "django-easy-icons (>=0.7.0,<0.8)",
     # Imported directly rather than reached through another package: pint via
     # fairdm/templatetags/fairdm.py, partial_dates via fairdm/db/fields.py and
-    # fairdm/forms/, requests via fairdm/contrib/contributors/tasks.py.
+    # fairdm/forms/, requests via fairdm/contributors/tasks.py.
     "pint (>=0.26.1,<1.0)",
     "requests (>=2.32,<3.0)",
     # Imported directly by demo/management/commands/seed_profiles.py, and needed at run time by
@@ -172,7 +172,6 @@ forbidden_modules = ["fairdm.contrib"]
 allow_indirect_imports = true
 ignored_imports = [
     "fairdm.core.** -> fairdm.contrib.activity.**",
-    "fairdm.core.** -> fairdm.contrib.contributors.**",
     "fairdm.core.** -> fairdm.contrib.formats.**",
     "fairdm.core.** -> fairdm.contrib.import_export.**",
 ]
@@ -187,7 +186,7 @@ extend-ignore = [
     # (fairdm/factories, generate_fake_data command), never security-sensitive.
     "S311",
     # Star imports: plugin registries and the models shim re-export by design
-    # (fairdm/plugins.py, contrib/contributors/plugins, db/models.py).
+    # (fairdm/plugins.py, contributors/plugins, db/models.py).
     "F403",
     "F405",
 ]
@@ -278,7 +277,9 @@ exclude = [
     "migrations/",
     "tests/settings.py",
     "fairdm/conf/*",
-    "fairdm/contrib/*",
+    "^fairdm/contrib/",
+    # Excluded while it was in fairdm/contrib; it reports 72 errors when checked.
+    "^fairdm/contributors/",
     ".*/plugins\\.py$",
 ]
 plugins = ["mypy_django_plugin.main"]

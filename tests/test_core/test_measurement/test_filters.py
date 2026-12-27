@@ -9,7 +9,7 @@ from django.test import RequestFactory
 from demo.factories import RockSampleFactory
 from demo.models import ICP_MS_Measurement, XRFMeasurement
 from fairdm.autocomplete.filters import RecordMultipleFilter
-from fairdm.contrib.contributors.choices import ContributionLevel
+from fairdm.contributors.choices import ContributionLevel
 from fairdm.core.measurement.filters import MeasurementFilter, MeasurementFilterMixin
 from fairdm.core.measurement.models import (
     Measurement,

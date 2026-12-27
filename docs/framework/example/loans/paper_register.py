@@ -1,4 +1,4 @@
-from fairdm.contrib.contributors.models import Person
+from fairdm.contributors.models import Person
 
 from .models import Loan
 

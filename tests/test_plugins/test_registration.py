@@ -6,8 +6,8 @@ from django.views.generic import TemplateView
 
 from demo.factories import RockSampleFactory
 from fairdm import plugins
-from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.contributors.models import Contributor
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Contributor
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project

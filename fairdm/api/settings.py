@@ -124,7 +124,7 @@ SPECTACULAR_SETTINGS = {
     # keeps each enum's component name from depending on a hash.
     "ENUM_NAME_OVERRIDES": {
         "ProjectStatusEnum": "fairdm.core.choices.ProjectStatus",
-        "OrganizationTypeEnum": "fairdm.contrib.contributors.choices.OrganizationType",
+        "OrganizationTypeEnum": "fairdm.contributors.choices.OrganizationType",
         "AffiliationTypeEnum": ["member", "admin", "owner"],
     },
     "POSTPROCESSING_HOOKS": [
