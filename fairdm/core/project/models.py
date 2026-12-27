@@ -155,14 +155,12 @@ class Project(VisibleModel):
         "type": "research.project",
     }
 
-    #: The theme colour each lifecycle stage carries on a project card. Only
-    #: `SEARCHING_FOR_COLLABORATORS` is a call to action, so only it gets an attention colour.
+    #: The theme colour each lifecycle stage carries on a project card.
     STATUS_BADGE_VARIANTS = {
         STATUS_CHOICES.CONCEPT: "neutral",
         STATUS_CHOICES.PLANNING: "info",
         STATUS_CHOICES.IN_PROGRESS: "success",
         STATUS_CHOICES.COMPLETE: "neutral",
-        STATUS_CHOICES.SEARCHING_FOR_COLLABORATORS: "accent",
     }
 
     @property

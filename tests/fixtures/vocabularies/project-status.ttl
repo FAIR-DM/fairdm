@@ -23,8 +23,7 @@ fairdm:project-status
         :complete ,
         :concept ,
         :in-progress ,
-        :planning ,
-        :searching-for-collaborators ;
+        :planning ;
     skos:prefLabel "Project status"@en ;
 .
 
@@ -61,14 +60,5 @@ fairdm:project-status
     skos:inScheme fairdm:project-status ;
     skos:notation "1" ;
     skos:prefLabel "Planning"@en ;
-    skos:topConceptOf fairdm:project-status ;
-.
-
-:searching-for-collaborators
-    a skos:Concept ;
-    skos:definition "The project is looking for people or organizations to take part in it."@en ;
-    skos:inScheme fairdm:project-status ;
-    skos:notation "4" ;
-    skos:prefLabel "Searching for collaborators"@en ;
     skos:topConceptOf fairdm:project-status ;
 .

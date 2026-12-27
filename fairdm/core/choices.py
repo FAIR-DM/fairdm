@@ -11,4 +11,3 @@ class ProjectStatus(models.IntegerChoices):
     PLANNING = 1, _("Planning")
     IN_PROGRESS = 2, _("In progress")
     COMPLETE = 3, _("Complete")
-    SEARCHING_FOR_COLLABORATORS = 4, _("Searching for collaborators")
