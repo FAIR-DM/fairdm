@@ -43,7 +43,7 @@ class ComponentFactory:
         """Return the fields to use.
 
         Explicitly provided fields win, then the model's safe fields as found by
-        ``inspector.get_safe_fields()``.
+        ``inspector.get_default_fields()``.
 
         Returns:
             The field names to use.
@@ -51,7 +51,7 @@ class ComponentFactory:
         if self.fields is not None:
             return self.fields
 
-        return cast(list[str], self.inspector.get_safe_fields())
+        return cast(list[str], self.inspector.get_default_fields())
 
     def generate(self) -> Any:
         """Generate the component. Subclasses must implement it.

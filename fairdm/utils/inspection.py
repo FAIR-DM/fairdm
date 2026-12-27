@@ -1,7 +1,7 @@
 """Field inspection and smart defaults for FairDM models.
 
-Provides the FieldInspector class that introspects Django models to detect field types,
-suggest widgets and filters, and provide smart defaults for configuration.
+Provides the FieldInspector class that introspects Django models to find their fields, resolve
+field paths and choose the default fields to show.
 """
 
 import difflib
@@ -15,8 +15,8 @@ from django.db.models.constants import LOOKUP_SEP
 class FieldInspector:
     """Introspects Django models to provide smart field detection and configuration.
 
-    The FieldInspector analyzes a model's fields and provides intelligent defaults for forms,
-    tables, filters, and admin interfaces based on field types and patterns.
+    The FieldInspector analyzes a model's fields and provides the defaults the registry builds
+    forms, tables and filters from.
 
     Args:
         model: The Django model class to inspect.
@@ -25,15 +25,11 @@ class FieldInspector:
         ALWAYS_EXCLUDE: Field names always left out of auto-detection.
         EXCLUDE_SUFFIXES: Name suffixes left out of auto-detection.
         NEVER_DEFAULT: Names never included by default, whatever their type.
-        DATE_PATTERNS: Name fragments that mark a date field for grouping.
-        STATUS_PATTERNS: Name fragments that mark a status field for grouping.
-        RELATION_TYPES: The field classes that count as relations.
 
     Example:
         >>> inspector = FieldInspector(MySampleModel)
-        >>> safe_fields = inspector.get_safe_fields()
-        >>> date_fields = inspector.get_date_fields()
-        >>> widget = inspector.suggest_widget("collected_at")
+        >>> default_fields = inspector.get_default_fields()
+        >>> resolves, reason = inspector.resolve_path("dataset__name")
     """
 
     ALWAYS_EXCLUDE = [
@@ -50,10 +46,6 @@ class FieldInspector:
 
     # Named rather than inferred from a substring, so `password_hint` is not caught by accident.
     NEVER_DEFAULT = ("password",)
-
-    DATE_PATTERNS = ["_at", "_date", "date_", "created", "modified", "updated"]
-    STATUS_PATTERNS = ["status", "state", "published", "active", "enabled"]
-    RELATION_TYPES = (models.ForeignKey, models.OneToOneField, models.ManyToManyField)
 
     def __init__(self, model: type[models.Model]):
         self.model = model
@@ -168,10 +160,6 @@ class FieldInspector:
 
         return safe_fields
 
-    def get_safe_fields(self, exclude: list[str] | None = None) -> list[str]:
-        """Deprecated name for :meth:`get_default_fields`."""
-        return self.get_default_fields(exclude=exclude)
-
     def resolve_path(self, path: str) -> tuple[bool, str | None]:
         """Walk a field path, one segment at a time.
 
@@ -216,320 +204,3 @@ class FieldInspector:
         return difflib.get_close_matches(
             name, [f.name for f in self._get_all_fields()], n=limit, cutoff=0.6
         )
-
-    def get_all_field_names(self) -> list[str]:
-        """Get all field names on the model.
-
-        Returns:
-            All field names.
-        """
-        return [f.name for f in self._get_all_fields()]
-
-    def get_date_fields(self) -> list[str]:
-        """Get fields that represent dates or datetimes.
-
-        Returns:
-            The date, datetime and time field names.
-        """
-        date_fields = []
-        for field in self._get_all_fields():
-            if isinstance(
-                field, (models.DateField, models.DateTimeField, models.TimeField)
-            ):
-                date_fields.append(field.name)
-        return date_fields
-
-    def get_choice_fields(self) -> list[str]:
-        """Get fields that have choices defined.
-
-        Returns:
-            The names of fields with choices.
-        """
-        choice_fields = []
-        for field in self._get_all_fields():
-            if hasattr(field, "choices") and field.choices:
-                choice_fields.append(field.name)
-        return choice_fields
-
-    def get_relation_fields(self) -> list[str]:
-        """Get foreign key and many-to-many relationship fields.
-
-        Returns:
-            The relationship field names.
-        """
-        relation_fields = []
-        for field in self._get_all_fields():
-            if isinstance(field, tuple(self.RELATION_TYPES)):
-                relation_fields.append(field.name)
-        return relation_fields
-
-    def get_text_fields(self) -> list[str]:
-        """Get text fields (CharField, TextField).
-
-        Returns:
-            The text field names.
-        """
-        text_fields = []
-        for field in self._get_all_fields():
-            if isinstance(field, (models.CharField, models.TextField)):
-                text_fields.append(field.name)
-        return text_fields
-
-    def get_boolean_fields(self) -> list[str]:
-        """Get boolean fields.
-
-        Returns:
-            The boolean field names.
-        """
-        boolean_fields = []
-        for field in self._get_all_fields():
-            if isinstance(field, models.BooleanField):
-                boolean_fields.append(field.name)
-        return boolean_fields
-
-    def get_numeric_fields(self) -> list[str]:
-        """Get numeric fields (Integer, Float, Decimal).
-
-        Returns:
-            The numeric field names.
-        """
-        numeric_fields = []
-        for field in self._get_all_fields():
-            if isinstance(
-                field,
-                (
-                    models.IntegerField,
-                    models.BigIntegerField,
-                    models.SmallIntegerField,
-                    models.PositiveIntegerField,
-                    models.PositiveSmallIntegerField,
-                    models.FloatField,
-                    models.DecimalField,
-                ),
-            ):
-                numeric_fields.append(field.name)
-        return numeric_fields
-
-    def get_file_fields(self) -> list[str]:
-        """Get file and image fields.
-
-        Returns:
-            The file field names.
-        """
-        file_fields = []
-        for field in self._get_all_fields():
-            if isinstance(field, (models.FileField, models.ImageField)):
-                file_fields.append(field.name)
-        return file_fields
-
-    def suggest_widget(self, field_name: str) -> str | None:
-        """Suggest an appropriate widget for a field.
-
-        Args:
-            field_name: Name of the field.
-
-        Returns:
-            The widget class name, or ``None`` for the default.
-        """
-        field = self.get_field(field_name)
-        if field is None:
-            return None
-
-        # DateTimeField subclasses DateField, so it is checked first.
-        if isinstance(field, models.DateTimeField):
-            return "SplitDateTimeWidget"
-        if isinstance(field, models.TimeField):
-            return "TimeInput"
-        if isinstance(field, models.DateField):
-            return "DateInput"
-
-        if isinstance(field, models.ImageField):
-            return "ImageWidget"
-        if isinstance(field, models.FileField):
-            return "FileInput"
-
-        if isinstance(field, models.ForeignKey):
-            return "Select"
-        if isinstance(field, models.ManyToManyField):
-            return "SelectMultiple"
-
-        if isinstance(field, models.TextField):
-            return "Textarea"
-        if isinstance(field, models.URLField):
-            return "URLInput"
-        if isinstance(field, models.EmailField):
-            return "EmailInput"
-
-        if hasattr(field, "choices") and field.choices:
-            choice_count = len(field.choices)
-            if choice_count <= 5:
-                return "RadioSelect"
-            return "Select"
-
-        if isinstance(field, models.BooleanField):
-            return "CheckboxInput"
-
-        return None
-
-    def suggest_filter_type(self, field_name: str) -> str | None:
-        """Suggest an appropriate filter type for a field.
-
-        Args:
-            field_name: Name of the field.
-
-        Returns:
-            The filter class name, or ``None`` for the default.
-        """
-        field = self.get_field(field_name)
-        if field is None:
-            return None
-
-        if isinstance(field, (models.DateField, models.DateTimeField)):
-            return "DateFromToRangeFilter"
-
-        if isinstance(field, models.BooleanField):
-            return "BooleanFilter"
-
-        if hasattr(field, "choices") and field.choices:
-            return "MultipleChoiceFilter"
-
-        if isinstance(field, models.ForeignKey):
-            return "ModelChoiceFilter"
-        if isinstance(field, models.ManyToManyField):
-            return "ModelMultipleChoiceFilter"
-
-        if isinstance(
-            field,
-            (
-                models.IntegerField,
-                models.BigIntegerField,
-                models.FloatField,
-                models.DecimalField,
-            ),
-        ):
-            return "RangeFilter"
-
-        if isinstance(field, (models.CharField, models.TextField)):
-            return "CharFilter"
-
-        return None
-
-    def get_default_list_fields(self) -> list[str]:
-        """Get default fields suitable for list and table display.
-
-        Includes the name field if present, plus a few other key fields, excluding long text fields
-        and relations.
-
-        Returns:
-            The field names suitable for tables.
-        """
-        candidates = self.get_safe_fields()
-        list_fields = []
-
-        priority_fields = ["name", "title", "status", "created", "modified"]
-
-        for field_name in priority_fields:
-            if field_name in candidates:
-                list_fields.append(field_name)
-
-        for field_name in candidates:
-            if field_name in list_fields:
-                continue
-
-            field = self.get_field(field_name)
-            if isinstance(field, models.TextField):
-                continue
-            if isinstance(field, models.ManyToManyField):
-                continue
-
-            list_fields.append(field_name)
-
-            if len(list_fields) >= 5:
-                break
-
-        return list_fields
-
-    def get_default_filter_fields(self) -> list[str]:
-        """Get default fields suitable for filtering.
-
-        Includes date fields, choice fields, boolean fields, and foreign keys.
-
-        Returns:
-            The field names suitable for filters.
-        """
-        filter_fields = []
-
-        filter_fields.extend(self.get_date_fields())
-
-        filter_fields.extend(self.get_choice_fields())
-
-        filter_fields.extend(self.get_boolean_fields())
-
-        for field in self._get_all_fields():
-            if isinstance(field, models.ForeignKey) and not self.should_exclude_field(
-                field.name
-            ):
-                filter_fields.append(field.name)
-
-        return list(set(filter_fields))
-
-    def group_fields_for_admin(self) -> dict[str, list[str]]:
-        """Group fields into logical sections for admin fieldsets.
-
-        Returns:
-            A dictionary mapping non-empty section names to field lists.
-        """
-        groups: dict[str, list[str]] = {
-            "Basic Information": [],
-            "Dates": [],
-            "Relations": [],
-            "Status & Settings": [],
-            "Advanced": [],
-        }
-
-        safe_fields = self.get_safe_fields()
-
-        for field_name in safe_fields:
-            field = self.get_field(field_name)
-            if field is None:
-                continue
-
-            if any(pattern in field_name for pattern in self.DATE_PATTERNS):
-                groups["Dates"].append(field_name)
-            elif any(pattern in field_name for pattern in self.STATUS_PATTERNS):
-                groups["Status & Settings"].append(field_name)
-            elif isinstance(field, tuple(self.RELATION_TYPES)):
-                groups["Relations"].append(field_name)
-            elif field_name in ["name", "title", "description"]:
-                groups["Basic Information"].append(field_name)
-            else:
-                groups["Advanced"].append(field_name)
-
-        return {k: v for k, v in groups.items() if v}
-
-    def get_field_info(self, field_name: str) -> dict[str, Any]:
-        """Get comprehensive information about a field.
-
-        Args:
-            field_name: Name of the field.
-
-        Returns:
-            A dictionary with field information, or ``{"exists": False}`` when there is no such field.
-        """
-        field = self.get_field(field_name)
-        if field is None:
-            return {"exists": False}
-
-        return {
-            "exists": True,
-            "name": field.name,
-            "type": field.__class__.__name__,
-            "verbose_name": str(field.verbose_name),
-            "help_text": field.help_text or "",
-            "required": not field.blank,
-            "editable": field.editable,
-            "has_choices": bool(hasattr(field, "choices") and field.choices),
-            "is_relation": isinstance(field, tuple(self.RELATION_TYPES)),
-            "suggested_widget": self.suggest_widget(field_name),
-            "suggested_filter": self.suggest_filter_type(field_name),
-        }
