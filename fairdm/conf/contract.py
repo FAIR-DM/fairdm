@@ -19,13 +19,13 @@ ADDON_CONTRACT: dict[str, tuple[str, ...]] = {
         "RecordReferenceField",
     ),
     "fairdm.api.viewsets": ("under_heading",),
-    "fairdm.contrib.autocomplete.fields": (
+    "fairdm.autocomplete.fields": (
         "DatasetChoiceField",
         "DatasetMultipleChoiceField",
         "SampleChoiceField",
         "SampleMultipleChoiceField",
     ),
-    "fairdm.contrib.autocomplete.filters": ("RecordMultipleFilter",),
+    "fairdm.autocomplete.filters": ("RecordMultipleFilter",),
     "fairdm.contrib.collections.tables": ("MeasurementTable",),
     "fairdm.contrib.contributors.choices": ("ContributionLevel",),
     "fairdm.contrib.contributors.forms.profile": ("PersonProfileForm",),

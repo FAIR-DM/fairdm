@@ -2,11 +2,11 @@
 
 A record field lets a person choose a record by searching, and offers only the records they may reach.
 
-The record fields are in {py:mod}`fairdm.contrib.autocomplete.fields`, with three more fields that choose a publication, tags or a ROR entry. Each sends its searches to an address FairDM provides, and the [record fields guide](../guides/record-fields.md) gives the reasons a field offers only what a person may reach.
+The record fields are in {py:mod}`fairdm.autocomplete.fields`, with three more fields that choose a publication, tags or a ROR entry. Each sends its searches to an address FairDM provides, and the [record fields guide](../guides/record-fields.md) gives the reasons a field offers only what a person may reach.
 
 ## The fields
 
-Each kind of record has a single field and a multiple field, both made by {py:func}`~fairdm.contrib.autocomplete.fields.record_fields`.
+Each kind of record has a single field and a multiple field, both made by {py:func}`~fairdm.autocomplete.fields.record_fields`.
 
 | Single field | Multiple field | Chooses | Scopes | Default scope |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Each kind of record has a single field and a multiple field, both made by {py:fu
 
 ## Arguments
 
-A record field takes the arguments of Django's `ModelChoiceField` or `ModelMultipleChoiceField`, except `queryset`, and the five below. They come from {py:class}`~fairdm.contrib.autocomplete.fields.RecordFieldMixin`.
+A record field takes the arguments of Django's `ModelChoiceField` or `ModelMultipleChoiceField`, except `queryset`, and the five below. They come from {py:class}`~fairdm.autocomplete.fields.RecordFieldMixin`.
 
 ### `scope`
 
@@ -222,7 +222,7 @@ A part of an identifier finds nothing. Superusers and the anonymous placeholder 
 
 Three fields choose something other than a record. They share the module of the record fields.
 
-### {py:class}`~fairdm.contrib.autocomplete.fields.PublicationChoiceField`
+### {py:class}`~fairdm.autocomplete.fields.PublicationChoiceField`
 
 - **Signature**: `PublicationChoiceField(**kwargs)`
 - **Default**: `label` is "Publication", and the address is `autocomplete:publication`.
@@ -236,11 +236,11 @@ Three fields choose something other than a record. They share the module of the 
 :end-before: def tags_form(
 ```
 
-### {py:class}`~fairdm.contrib.autocomplete.fields.TagsField`
+### {py:class}`~fairdm.autocomplete.fields.TagsField`
 
 - **Signature**: `TagsField(*, scope="view", allow_new=False, **kwargs)`
 - **Default**: `label` is "Tags".
-- **What it does**: Chooses tags, which are words and not records, drawn as chips with a button to remove each one by {py:class}`~fairdm.contrib.autocomplete.fields.TagsWidget`. A tag is offered when it is in use on a project, dataset, sample or measurement that the record fields of the same scope would offer.
+- **What it does**: Chooses tags, which are words and not records, drawn as chips with a button to remove each one by {py:class}`~fairdm.autocomplete.fields.TagsWidget`. A tag is offered when it is in use on a project, dataset, sample or measurement that the record fields of the same scope would offer.
 - **Accepts**: The two arguments below, and the arguments of Django's `Field`.
 - **Returns**: A list of strings with the spaces around each removed, empty entries dropped and repeats kept once, in the order given.
 
@@ -255,7 +255,7 @@ The `allow_new` argument lets the person type a tag nobody has used. With `True`
 :end-before: def lab_form(
 ```
 
-### {py:class}`~fairdm.contrib.autocomplete.fields.RorChoiceField`
+### {py:class}`~fairdm.autocomplete.fields.RorChoiceField`
 
 - **Signature**: `RorChoiceField(**kwargs)`
 - **Default**: `label` is "ROR ID".
@@ -272,22 +272,22 @@ The `allow_new` argument lets the person type a tag nobody has used. With `True`
 
 ## Filters
 
-Both filters are in {py:mod}`fairdm.contrib.autocomplete.filters`. Choosing several records or tags keeps the rows that point at any of them, and a filter set must be built with the request or the filter offers and accepts nothing.
+Both filters are in {py:mod}`fairdm.autocomplete.filters`. Choosing several records or tags keeps the rows that point at any of them, and a filter set must be built with the request or the filter offers and accepts nothing.
 
-### {py:class}`~fairdm.contrib.autocomplete.filters.RecordMultipleFilter`
+### {py:class}`~fairdm.autocomplete.filters.RecordMultipleFilter`
 
 - **Signature**: `RecordMultipleFilter(field_class, *, scope="public", **kwargs)`
 - **Default**: `scope` is `"public"`.
 - **What it does**: Draws the multiple field of one kind. Its control starts as soon as it is drawn, so a list that redraws its filters in place keeps the records chosen in them.
 - **Accepts**: The multiple field class, `scope`, and the arguments of django-filter's `ModelMultipleChoiceFilter` except `queryset`.
 
-### {py:meth}`~fairdm.contrib.autocomplete.filters.RecordMultipleFilter.for_api`
+### {py:meth}`~fairdm.autocomplete.filters.RecordMultipleFilter.for_api`
 
 - **Signature**: `for_api()`
 - **What it does**: Returns the plain `ModelMultipleChoiceFilter` the REST API uses in its place, over the records the filter offers at its scope.
 - **Returns**: A `ModelMultipleChoiceFilter`.
 
-### {py:class}`~fairdm.contrib.autocomplete.filters.TagFilter`
+### {py:class}`~fairdm.autocomplete.filters.TagFilter`
 
 - **Signature**: `TagFilter(*, scope="public", **kwargs)`
 - **Default**: `scope` is `"public"`.
@@ -390,7 +390,7 @@ The address of the samples a person may edit resolves to this path.
 
 ## Limits
 
-{py:class}`~fairdm.contrib.autocomplete.views.LimitedAutocompleteMixin` applies these to every view.
+{py:class}`~fairdm.autocomplete.views.LimitedAutocompleteMixin` applies these to every view.
 
 | Limit | Attribute | Value |
 |---|---|---|
@@ -404,7 +404,7 @@ The address of the samples a person may edit resolves to this path.
 
 ### Request rates
 
-Each address limits a caller with four throttles in {py:mod}`fairdm.contrib.autocomplete.throttling`, built on the classes in {py:mod}`fairdm.throttling`. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`, and a scope left out uses the class's `default_rate`.
+Each address limits a caller with four throttles in {py:mod}`fairdm.autocomplete.throttling`, built on the classes in {py:mod}`fairdm.throttling`. A signed-in caller is counted by account and anyone else by network address. The rate of each scope is read from `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`, and a scope left out uses the class's `default_rate`.
 
 | Throttle class | Scope | Default rate |
 |---|---|---|
@@ -415,7 +415,7 @@ Each address limits a caller with four throttles in {py:mod}`fairdm.contrib.auto
 
 ## Classes behind the fields
 
-A field needs none of these to work. They matter to a portal that builds a field of its own on the same address and limits. The views are in {py:mod}`fairdm.contrib.autocomplete.views`.
+A field needs none of these to work. They matter to a portal that builds a field of its own on the same address and limits. The views are in {py:mod}`fairdm.autocomplete.views`.
 
 | View | Serves |
 |---|---|
@@ -434,7 +434,7 @@ A field needs none of these to work. They matter to a portal that builds a field
 | `TagAutocompleteView` | Tags in use on records the requester may see. |
 | `RorAutocompleteView` | The ROR registry. |
 
-### {py:func}`~fairdm.contrib.autocomplete.views.scoped_view`
+### {py:func}`~fairdm.autocomplete.views.scoped_view`
 
 - **Signature**: `scoped_view(view_class, scope)`
 - **What it does**: Returns the subclass of a record view that serves one scope. `for_scope(scope)` on a view built on `ScopedAutocompleteMixin` does the same, and on every other view it returns the view itself, which serves every scope alike. Each scope is its own class because django-tomselect rebuilds a view without the arguments given to `as_view()` when it validates a value, as [ADR 0038](../../adr/0038-each-autocomplete-scope-is-its-own-view.md) records.
@@ -447,9 +447,9 @@ A field needs none of these to work. They matter to a portal that builds a field
 :start-at: def scoped_urlpatterns(
 ```
 
-These names in `fairdm.contrib.autocomplete.fields` stand behind the fields.
+These names in `fairdm.autocomplete.fields` stand behind the fields.
 
-| Name in `fairdm.contrib.autocomplete.fields` | Is |
+| Name in `fairdm.autocomplete.fields` | Is |
 |---|---|
 | `record_fields` | Makes the single and the multiple field for one record view. |
 | `RecordFieldMixin`, `RecordChoiceFieldMixin`, `RecordMultipleChoiceFieldMixin` | Carry the arguments, the validation through the view and the kept stored value. |

@@ -152,7 +152,7 @@ class RecordFieldMixin:
             raise ValueError(
                 f"scope must be one of {', '.join(self.scopes)}, not {scope!r}"
             )
-        allowed = self.view_class.allowed_filter_fields
+        allowed = self.view_class.allowed_filter_fields or []
         if depends_on and depends_on not in allowed:
             raise ValueError(
                 f"depends_on must be one of {', '.join(allowed) or 'none'}, not {depends_on!r}"

@@ -13,7 +13,7 @@ from django.test import RequestFactory
 from rest_framework.throttling import BaseThrottle
 
 from fairdm.conf import checks
-from fairdm.contrib.autocomplete import throttling as autocomplete
+from fairdm.autocomplete import throttling as autocomplete
 
 EXAMPLE = Path(__file__).resolve().parents[1]
 REPO = EXAMPLE.parents[2]

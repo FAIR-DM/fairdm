@@ -13,7 +13,7 @@ from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
 from import_export.admin import ImportExportModelAdmin
 
-from fairdm.contrib.autocomplete.fields import PersonChoiceField
+from fairdm.autocomplete.fields import PersonChoiceField
 from fairdm.core.vocabularies import ROR
 from fairdm.portal_roles import PortalRoles
 

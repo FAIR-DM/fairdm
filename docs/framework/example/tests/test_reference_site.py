@@ -619,7 +619,7 @@ def test_a_doi_prefix_alone_finds_no_literature():
 
 
 def test_the_field_table_matches_the_fields_the_module_defines():
-    from fairdm.contrib.autocomplete import fields
+    from fairdm.autocomplete import fields
 
     table = page("record-fields.md")
     expected = {
@@ -641,7 +641,7 @@ def test_the_field_table_matches_the_fields_the_module_defines():
 
 
 def test_the_class_attributes_have_the_defaults_the_page_gives():
-    from fairdm.contrib.autocomplete.fields import RecordFieldMixin
+    from fairdm.autocomplete.fields import RecordFieldMixin
 
     assert RecordFieldMixin.view_class is None
     assert RecordFieldMixin.kind == ""
@@ -656,7 +656,7 @@ def test_the_class_attributes_have_the_defaults_the_page_gives():
 
 
 def test_a_field_refuses_what_the_page_says_it_refuses():
-    from fairdm.contrib.autocomplete.fields import (
+    from fairdm.autocomplete.fields import (
         DatasetChoiceField,
         PersonChoiceField,
         SampleChoiceField,
@@ -714,7 +714,7 @@ def test_the_other_example_forms_on_the_page_build():
 
 
 def test_tags_clean_to_stripped_unique_words_and_refuse_a_bad_scope():
-    from fairdm.contrib.autocomplete.fields import TagsField
+    from fairdm.autocomplete.fields import TagsField
 
     field = TagsField(scope="public", allow_new=True)
     assert field.clean([" lake ", "lake", "", "core"]) == ["lake", "core"]
@@ -728,7 +728,7 @@ def test_tags_clean_to_stripped_unique_words_and_refuse_a_bad_scope():
 
 @pytest.mark.django_db
 def test_a_tag_nobody_has_used_is_refused_unless_new_ones_are_allowed():
-    from fairdm.contrib.autocomplete.fields import TagsField
+    from fairdm.autocomplete.fields import TagsField
 
     with pytest.raises(ValidationError) as error:
         TagsField(scope="public").clean(["nobody-uses-this"])
@@ -736,7 +736,7 @@ def test_a_tag_nobody_has_used_is_refused_unless_new_ones_are_allowed():
 
 
 def test_the_ror_field_accepts_an_id_or_its_address_and_nothing_else():
-    from fairdm.contrib.autocomplete.fields import RorChoiceField
+    from fairdm.autocomplete.fields import RorChoiceField
 
     field = RorChoiceField(required=False)
     assert field.label == "ROR ID"
@@ -777,7 +777,7 @@ def test_the_addresses_have_the_names_and_paths_the_page_gives():
 
 
 def test_the_views_carry_the_limits_the_page_lists():
-    from fairdm.contrib.autocomplete import views
+    from fairdm.autocomplete import views
 
     mixin = views.LimitedAutocompleteMixin
     assert (mixin.page_size, mixin.max_pages, mixin.max_query_length) == (20, 25, 100)
@@ -806,7 +806,7 @@ def test_the_views_carry_the_limits_the_page_lists():
 
 
 def test_the_autocomplete_throttles_have_the_scopes_and_default_rates_the_page_lists():
-    from fairdm.contrib.autocomplete import throttling
+    from fairdm.autocomplete import throttling
 
     expected = {
         "AutocompleteAnonBurstThrottle": ("autocomplete_anon_burst", "60/minute"),
@@ -822,8 +822,8 @@ def test_the_autocomplete_throttles_have_the_scopes_and_default_rates_the_page_l
 def test_the_filters_default_to_public_scope_and_the_api_gets_a_plain_filter():
     import django_filters
 
-    from fairdm.contrib.autocomplete.fields import DatasetMultipleChoiceField
-    from fairdm.contrib.autocomplete.filters import RecordMultipleFilter, TagFilter
+    from fairdm.autocomplete.fields import DatasetMultipleChoiceField
+    from fairdm.autocomplete.filters import RecordMultipleFilter, TagFilter
 
     record_filter = RecordMultipleFilter(
         DatasetMultipleChoiceField, field_name="dataset"

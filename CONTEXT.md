@@ -376,7 +376,7 @@ another** (a sample's dataset, a dataset's project) changes who holds rights ove
 offers only records the person may edit. A field that **links to** a record (a measurement's
 sample, a dataset's data publication) only names it, so it offers the records the person may view.
 A filter on a public list offers public records only, to everyone. Defined by
-`fairdm.contrib.autocomplete.fields`.
+`fairdm.autocomplete.fields`.
 
 ## Standing principles
 

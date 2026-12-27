@@ -1,8 +1,8 @@
 import django_filters
 from mvp.filters import SearchFilter
 
-from fairdm.contrib.autocomplete.fields import DatasetMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.fields import DatasetMultipleChoiceField
+from fairdm.autocomplete.filters import RecordMultipleFilter
 
 from .models import Loan
 

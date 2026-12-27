@@ -2,8 +2,8 @@
 
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import ProjectMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.fields import ProjectMultipleChoiceField
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.filters import BaseListFilter
 from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort

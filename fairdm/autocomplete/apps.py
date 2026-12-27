@@ -8,5 +8,5 @@ class AutocompleteConfig(AppConfig):
     """Configuration for the autocomplete app."""
 
     default_auto_field = "django.db.models.BigAutoField"
-    name = "fairdm.contrib.autocomplete"
+    name = "fairdm.autocomplete"
     verbose_name = _("Autocomplete")

@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from mvp_forms.widgets import TomSelectMultiple
 
-from fairdm.contrib.autocomplete.fields import OrganizationChoiceField
+from fairdm.autocomplete.fields import OrganizationChoiceField
 from fairdm.contrib.contributors.models import (
     Contribution,
     Organization,

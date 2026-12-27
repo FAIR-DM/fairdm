@@ -1,5 +1,5 @@
-from fairdm.contrib.autocomplete.fields import SampleMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.fields import SampleMultipleChoiceField
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.views import FairDMTableView
 
 from .filters import LoanFilter

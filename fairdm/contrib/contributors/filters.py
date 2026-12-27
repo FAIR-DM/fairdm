@@ -9,8 +9,8 @@ from django.utils.translation import gettext_lazy as _
 from django_countries import countries
 from mvp_forms.countries import CountrySelect
 
-from fairdm.contrib.autocomplete.fields import OrganizationMultipleChoiceField
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.fields import OrganizationMultipleChoiceField
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.searching import RankedSearchFilter, SearchFields
 from fairdm.core.sorting import record_sort
 

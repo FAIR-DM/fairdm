@@ -15,7 +15,7 @@ def borrow(request):
 
 def projects_of(person):
     """Offer the projects of one person, their private ones to them alone."""
-    from fairdm.contrib.autocomplete.fields import ProjectMultipleChoiceField
+    from fairdm.autocomplete.fields import ProjectMultipleChoiceField
 
     projects = ProjectMultipleChoiceField(owner=person)
     return projects

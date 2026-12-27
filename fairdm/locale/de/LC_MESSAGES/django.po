@@ -312,15 +312,15 @@ msgstr "Fixture erfolgreich geladen."
 msgid "Error loading fixture: %(error)s"
 msgstr "Fehler beim Laden der Fixture: %(error)s"
 
-#: contrib/autocomplete/apps.py
+#: autocomplete/apps.py
 msgid "Autocomplete"
 msgstr "Autovervollständigung"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Private record"
 msgstr "Privater Eintrag"
 
-#: contrib/autocomplete/fields.py core/dataset/forms.py core/dataset/plugins.py
+#: autocomplete/fields.py core/dataset/forms.py core/dataset/plugins.py
 #: core/dataset/templates/dataset/dataset_detail.html
 #: core/measurement/plugins.py core/project/apps.py
 #: core/project/templates/cotton/project/card.html
@@ -329,20 +329,20 @@ msgstr "Privater Eintrag"
 msgid "Project"
 msgstr "Projekt"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose a project"
 msgstr "Projekt auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any project"
 msgstr "Beliebiges Projekt"
 
-#: contrib/autocomplete/fields.py contrib/autocomplete/views.py
+#: autocomplete/fields.py autocomplete/views.py
 #: core/project/models.py
 msgid "projects"
 msgstr "Projekte"
 
-#: contrib/autocomplete/fields.py contrib/collections/plugins.py
+#: autocomplete/fields.py contrib/collections/plugins.py
 #: core/dataset/apps.py core/dataset/templates/cotton/dataset/card.html
 #: core/dataset/templates/dataset/dataset_detail.html
 #: core/measurement/plugins.py
@@ -352,173 +352,173 @@ msgstr "Projekte"
 msgid "Dataset"
 msgstr "Datensatz"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose a dataset"
 msgstr "Datensatz auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any dataset"
 msgstr "Beliebiger Datensatz"
 
-#: contrib/autocomplete/fields.py contrib/autocomplete/views.py
+#: autocomplete/fields.py autocomplete/views.py
 #: core/dataset/models.py
 msgid "datasets"
 msgstr "Datensätze"
 
-#: contrib/autocomplete/fields.py contrib/import_export/schema.py
+#: autocomplete/fields.py contrib/import_export/schema.py
 #: core/sample/apps.py
 msgid "Sample"
 msgstr "Probe"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose a sample"
 msgstr "Probe auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any sample"
 msgstr "Beliebige Probe"
 
-#: contrib/autocomplete/fields.py contrib/autocomplete/views.py
+#: autocomplete/fields.py autocomplete/views.py
 #: core/sample/models.py
 msgid "samples"
 msgstr "Proben"
 
-#: contrib/autocomplete/fields.py core/measurement/apps.py
+#: autocomplete/fields.py core/measurement/apps.py
 #: core/measurement/templates/measurement/measurement_overview.html
 msgid "Measurement"
 msgstr "Messung"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose a measurement"
 msgstr "Messung auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any measurement"
 msgstr "Beliebige Messung"
 
-#: contrib/autocomplete/fields.py contrib/autocomplete/views.py
+#: autocomplete/fields.py autocomplete/views.py
 #: core/measurement/models.py
 msgid "measurements"
 msgstr "Messungen"
 
-#: contrib/autocomplete/fields.py search.py
+#: autocomplete/fields.py search.py
 msgid "Person"
 msgstr "Person"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose a person"
 msgstr "Person auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any person"
 msgstr "Beliebige Person"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "people"
 msgstr "Personen"
 
-#: contrib/autocomplete/fields.py contrib/contributors/forms/forms.py
+#: autocomplete/fields.py contrib/contributors/forms/forms.py
 #: core/project/admin.py search.py
 msgid "Organization"
 msgstr "Organisation"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose an organization"
 msgstr "Organisation auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any organization"
 msgstr "Beliebige Organisation"
 
-#: contrib/autocomplete/fields.py contrib/contributors/models.py
+#: autocomplete/fields.py contrib/contributors/models.py
 msgid "organizations"
 msgstr "Organisationen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Publication"
 msgstr "Veröffentlichung"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Choose a publication"
 msgstr "Veröffentlichung auswählen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 #, python-format
 msgid "Select a valid choice. %(value)s is not one of the available choices."
 msgstr ""
 "Bitte eine gültige Auswahl treffen. %(value)s ist keine gültige Auswahl."
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Tags"
 msgstr "Tags"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Add a tag"
 msgstr "Schlagwort hinzufügen"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Any tag"
 msgstr "Beliebiges Schlagwort"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Enter a ROR ID, such as https://ror.org/04z8jg394."
 msgstr "Geben Sie eine ROR-ID ein, zum Beispiel https://ror.org/04z8jg394."
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "ROR ID"
 msgstr "ROR-ID"
 
-#: contrib/autocomplete/fields.py
+#: autocomplete/fields.py
 msgid "Search for an organization..."
 msgstr "Nach einer Organisation suchen..."
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 #, python-format
 msgid "Your %(things)s"
 msgstr "Ihre %(things)s"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 #, python-format
 msgid "Public %(things)s"
 msgstr "Öffentliche %(things)s"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 #, python-format
 msgid "Other %(things)s"
 msgstr "Andere %(things)s"
 
-#: contrib/autocomplete/views.py core/dataset/plugins.py
+#: autocomplete/views.py core/dataset/plugins.py
 #: core/project/templates/project/project_detail.html
 #: templates/cotton/dashboard/work.html utils/choices.py
 msgid "Private"
 msgstr "Privat"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 msgid "No project"
 msgstr "Kein Projekt"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 #, python-format
 msgid "%(things)s in this dataset"
 msgstr "%(things)s in diesem Datensatz"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 msgid "People you have worked with"
 msgstr "Personen, mit denen Sie zusammengearbeitet haben"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 msgid "Everyone else"
 msgstr "Alle anderen"
 
-#: contrib/autocomplete/views.py contrib/contributors/admin.py
+#: autocomplete/views.py contrib/contributors/admin.py
 msgid "Unclaimed"
 msgstr "Nicht beansprucht"
 
-#: contrib/autocomplete/views.py templates/cotton/dashboard/organizations.html
+#: autocomplete/views.py templates/cotton/dashboard/organizations.html
 msgid "Your organizations"
 msgstr "Ihre Organisationen"
 
-#: contrib/autocomplete/views.py
+#: autocomplete/views.py
 #: contrib/contributors/templates/cotton/contributor/tab/affiliation_results.html
 #: contrib/contributors/templates/cotton/contributor/tab/person_form.html
 msgid "Other organizations"

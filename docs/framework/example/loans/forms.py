@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.autocomplete.fields import DatasetChoiceField, SampleChoiceField
+from fairdm.autocomplete.fields import DatasetChoiceField, SampleChoiceField
 
 from .models import Loan
 

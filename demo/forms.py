@@ -27,7 +27,7 @@ class MyForm(ModelForm):
 
 **Autocomplete Field**:
 ```python
-from fairdm.contrib.autocomplete.fields import ProjectChoiceField
+from fairdm.autocomplete.fields import ProjectChoiceField
 
 project = ProjectChoiceField(scope="edit", label="Project")
 ```
@@ -91,7 +91,7 @@ See `docs/framework/reference/registry.md` for details.
 - Keep it concise but informative (1-2 sentences)
 
 ### 3. Autocomplete Widgets
-- Use the record fields from fairdm.contrib.autocomplete.fields for relations to
+- Use the record fields from fairdm.autocomplete.fields for relations to
   projects, datasets, samples and measurements
 - Pick the scope by what the field does: "edit" places a record inside another,
   "view" links to one
@@ -143,7 +143,7 @@ from licensing.models import License
 from mvp_forms.widgets import TomSelectMultiple
 
 from demo.models import RockSample, WaterSample
-from fairdm.contrib.autocomplete.fields import (
+from fairdm.autocomplete.fields import (
     DatasetChoiceField,
     ProjectChoiceField,
     SampleChoiceField,

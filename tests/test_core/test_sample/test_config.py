@@ -94,7 +94,7 @@ class TestRegistryUsesTheMixins:
 
     def test_generated_form_uses_the_sample_form_mixins_dataset_field(self):
         from demo.models import RockSample
-        from fairdm.contrib.autocomplete.fields import DatasetChoiceField
+        from fairdm.autocomplete.fields import DatasetChoiceField
 
         config = self._config_for(RockSample, ["name", "dataset"])
         form = config.get_form_class()()

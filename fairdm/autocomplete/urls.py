@@ -34,10 +34,10 @@ CONTRIBUTOR_VIEWS = {
     "organization": OrganizationAutocompleteView,
 }
 
-for _kind, _view in CONTRIBUTOR_VIEWS.items():
-    urlpatterns.append(
-        path(f"records/{_kind}/", _view.as_view(), name=f"{_kind}-public")
-    )
+urlpatterns += [
+    path(f"records/{kind}/", view.as_view(), name=f"{kind}-public")
+    for kind, view in CONTRIBUTOR_VIEWS.items()
+]
 
 urlpatterns.append(
     path("publication/", PublicationAutocompleteView.as_view(), name="publication")

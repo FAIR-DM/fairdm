@@ -992,7 +992,7 @@ class TestDictionaries:
         assert f"The {words[count]} scopes" in rows["DEFAULT_THROTTLE_RATES"]
 
     def test_throttle_rates(self):
-        from fairdm.contrib.autocomplete import throttling
+        from fairdm.autocomplete import throttling
 
         rates = dict(
             re.findall(

@@ -3,11 +3,11 @@
 import pytest
 from controlled_vocabularies.models import Record
 
-from fairdm.contrib.autocomplete.fields import (
+from fairdm.autocomplete.fields import (
     OrganizationMultipleChoiceField,
     PersonMultipleChoiceField,
 )
-from fairdm.contrib.autocomplete.filters import RecordMultipleFilter
+from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.core.project.filters import ProjectFilter
 from fairdm.core.project.models import Project
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
