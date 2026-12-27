@@ -20,7 +20,7 @@ from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.contrib.plugins import Plugin
+from fairdm.plugins import Plugin
 from fairdm.core.plugins import RecordOverviewPlugin
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES
 from fairdm.factories import (

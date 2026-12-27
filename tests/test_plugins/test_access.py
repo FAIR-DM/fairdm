@@ -8,8 +8,14 @@ from django.views.generic import TemplateView
 from demo.factories import RockSampleFactory
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins.access import (
+from fairdm.core.sample.models import Sample
+from fairdm.factories import (
+    ContributionFactory,
+    DatasetFactory,
+    UserFactory,
+)
+from fairdm.plugins import Plugin
+from fairdm.plugins.access import (
     can_open,
     check_is_valid,
     has_perm,
@@ -17,12 +23,6 @@ from fairdm.contrib.plugins.access import (
     is_instance_of,
     menu_check,
     resolve_check,
-)
-from fairdm.core.sample.models import Sample
-from fairdm.factories import (
-    ContributionFactory,
-    DatasetFactory,
-    UserFactory,
 )
 from fairdm.portal_roles import PortalRoles
 from fairdm.utils.choices import Visibility
@@ -394,8 +394,8 @@ class TestPredicateFailureDoesNotBreakThePage:
     def test_a_predicate_written_to_the_wrong_signature_hides_its_entry(
         self, client, monkeypatch, sample
     ):
-        from fairdm.contrib.plugins import registry
         from fairdm.core.sample.models import Sample
+        from fairdm.plugins import registry
 
         registered = registry.get_plugins_for_model(Sample)
         assert registered, "expected sample plugins to be registered"

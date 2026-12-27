@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from django.core.exceptions import ImproperlyConfigured
 from django.db.models import Model
+from django.http import HttpResponse
 from django.urls import path
 
 if TYPE_CHECKING:
@@ -93,7 +94,7 @@ def validate_segment(plugin_class: type[Plugin], model: Any, segment: str) -> No
     """
     # Built with `path()` so Django reports unknown converters and `<int:pk>/edit` stays valid.
     try:
-        path(f"{segment}/", lambda request: None)
+        path(f"{segment}/", HttpResponse)
     except Exception as exc:
         _fail(plugin_class, model, f"url_path {segment!r} is not a valid route ({exc})")
 

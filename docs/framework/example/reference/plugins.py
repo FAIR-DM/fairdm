@@ -54,7 +54,7 @@ def access_functions(request, sample, plugin):
 
 def notes_plugin():
     """Declare a dataset plugin that hides private datasets behind a 404."""
-    from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
+    from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
     from fairdm.plugins import Plugin
     from fairdm.views import FairDMTemplateView
 

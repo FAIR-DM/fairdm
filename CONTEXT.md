@@ -294,7 +294,7 @@ owns the model class, its fields and its validation.
 ### Plugin
 
 A unit of behaviour attached to a model's detail view, registered against one or more models. The
-public API is what `fairdm/contrib/plugins/__init__.py` exports: `Plugin`, `register`, `registry`,
+public API is what `fairdm/plugins/__init__.py` exports: `Plugin`, `register`, `registry`,
 `is_instance_of`, `reverse` and `slugify`.
 
 Plugin groups and tabs were removed from this system. Do not reintroduce either term.

@@ -274,10 +274,10 @@ Entries are in the order of {py:mod}`fairdm.templatetags.fairdm`.
 
 ## The `plugin_tags` library
 
-Entries are in the order of {py:mod}`fairdm.contrib.plugins.templatetags.plugin_tags`.
+Entries are in the order of {py:mod}`fairdm.plugins.templatetags.plugin_tags`.
 
 (plugin-tags-plugin-url)=
-### {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.plugin_url`
+### {py:func}`~fairdm.plugins.templatetags.plugin_tags.plugin_url`
 
 - **Signature**: `{% plugin_url view_name *args **kwargs %}`, a simple tag.
 - **Accepts**: `view_name`, the URL name of a [plugin](plugins.md) page, then any positional or keyword arguments the address takes. The record is `non_polymorphic_object` in the context when it holds one, and `object` otherwise.
@@ -292,7 +292,7 @@ Entries are in the order of {py:mod}`fairdm.contrib.plugins.templatetags.plugin_
 ```
 
 (holds-level-tag)=
-### {py:func}`~fairdm.contrib.plugins.templatetags.plugin_tags.holds_level`
+### {py:func}`~fairdm.plugins.templatetags.plugin_tags.holds_level`
 
 - **Signature**: `{% holds_level level record %}`, a simple tag.
 - **Accepts**: `level`, one of `"view"`, `"edit"` or `"manage"`, and `record`, a project, dataset, sample or measurement.

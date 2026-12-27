@@ -79,7 +79,7 @@ Set `name` to choose the name, and `url_path` to choose the segment. A `url_path
 
 ## Who may open it
 
-One function, {py:func}`~fairdm.contrib.plugins.access.can_open`, decides both whether the tab is drawn and whether the page opens. A tab is never shown for a page its reader would be refused, and a page that is not shown can't be reached by typing its address. `can_open` asks three things, in order:
+One function, {py:func}`~fairdm.plugins.access.can_open`, decides both whether the tab is drawn and whether the page opens. A tab is never shown for a page its reader would be refused, and a page that is not shown can't be reached by typing its address. `can_open` asks three things, in order:
 
 1. **Can they see the record?** Anyone who may not see a project, dataset, sample or measurement is answered 404, whatever the plugin says. A plugin's rule can only narrow who gets in. This is [ADR 0055](../../adr/0055-no-page-opens-a-record-its-reader-may-not-see.md), and it holds for a plugin that states no rule at all.
 2. **Does the plugin's `check` pass?** A function of the request and the record that returns a bool.
@@ -102,7 +102,7 @@ Someone the rule refuses gets no tab. If they type the address, a visitor is sen
 Write `check` as a function wrapped in `staticmethod`, as `Loans` does, or as a bool. A `classmethod` is truthy but can't be called, so it would let everyone in. Registration refuses one, and the portal doesn't start.
 :::
 
-A `permission` suits a rule that is already a Django permission. On a record it counts when the person holds it on that record, and a model-wide grant counts only when it comes from one of FairDM's portal roles. To narrow a plugin to one sample or measurement type, the check {py:func}`~fairdm.contrib.plugins.access.is_instance_of` passes only records of the types you give it.
+A `permission` suits a rule that is already a Django permission. On a record it counts when the person holds it on that record, and a model-wide grant counts only when it comes from one of FairDM's portal roles. To narrow a plugin to one sample or measurement type, the check {py:func}`~fairdm.plugins.access.is_instance_of` passes only records of the types you give it.
 
 ## Pages under one tab
 
@@ -138,7 +138,7 @@ The loans pages show what that makes possible. The request page checks `signed_i
 A registration that can't work is refused when its module is imported, with a `PluginRegistrationError` that names the plugin, the record type and the problem. FairDM imports every `plugins` module at start-up, so the portal doesn't start, in development and in production alike. A second plugin on samples whose name is already taken, for example, is refused like this:
 
 ```text
-fairdm.contrib.plugins.checks.PluginRegistrationError: Measurements registered against Sample: SampleMeasurements already uses the name 'measurements'
+fairdm.plugins.checks.PluginRegistrationError: Measurements registered against Sample: SampleMeasurements already uses the name 'measurements'
 ```
 
 [`PluginRegistrationError`](../reference/plugins.md#pluginregistrationerror) subclasses Django's `ImproperlyConfigured`. Two plugins on one record type may not share a name, a segment or a URL name. A page in `extra_views` must be a plugin, must have a segment of its own and can't list pages of its own.

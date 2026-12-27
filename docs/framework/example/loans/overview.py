@@ -1,4 +1,4 @@
-from fairdm.contrib.plugins.access import can_open
+from fairdm.plugins.access import can_open
 from fairdm.plugins import reverse
 
 from .pages import LoanRequest

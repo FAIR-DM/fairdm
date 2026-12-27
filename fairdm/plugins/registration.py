@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar, NamedTuple
+from typing import TYPE_CHECKING, Any, ClassVar, NamedTuple, cast
 
 from django.core.exceptions import FieldDoesNotExist
 from django.db.models import Model
-from django.urls import URLPattern, include, path
+from django.urls import URLPattern, URLResolver, include, path
 from django.utils.text import slugify as slugify_text
 from flex_menu import Menu, MenuItem, root
 
@@ -188,7 +188,7 @@ class PluginRegistry:
             return f"{model.__name__} is abstract, so it has no records"
         parents = list(model._meta.parents)
         if model._meta.proxy:
-            parents = [model._meta.concrete_model]
+            parents = [cast(type[Model], model._meta.concrete_model)]
         if parents:
             parent = parents[0].__name__
             return (
@@ -228,7 +228,7 @@ class PluginRegistry:
             )
         return sorted(entries, key=lambda entry: entry.model.__name__)
 
-    def mounted_urls(self) -> list[URLPattern]:
+    def mounted_urls(self) -> list[URLResolver]:
         """Build the address of every model a plugin is registered against.
 
         A model's records are served beneath its prefix and its route, in a namespace
@@ -244,7 +244,12 @@ class PluginRegistry:
             patterns.append(
                 path(
                     f"{self.prefix_for(model)}/{self.route_for(model)}/",
-                    include((self.get_urls_for_model(model), model._meta.model_name)),
+                    include(
+                        (
+                            self.get_urls_for_model(model),
+                            cast(str, model._meta.model_name),
+                        )
+                    ),
                 )
             )
         return patterns
@@ -314,7 +319,7 @@ class PluginRegistry:
         """
         label = kwargs.get("label") or plugin_class.get_name().replace("-", " ").title()
         name = plugin_class.get_name()
-        view_name = f"{model._meta.model_name.lower()}:{name}"
+        view_name = f"{cast(str, model._meta.model_name).lower()}:{name}"
         item = MenuItem(
             label,
             view_name=view_name,

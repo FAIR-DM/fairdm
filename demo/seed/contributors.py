@@ -8,11 +8,11 @@ from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Affiliation, Organization, Person
 from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.plugins import reverse
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES
+from fairdm.plugins import reverse
 from fairdm.utils.choices import Visibility
 
 from .common import data_curator, example_accounts, remove_own_projects

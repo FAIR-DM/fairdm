@@ -94,7 +94,7 @@ def ordering(sample):
 
 
 def tab_addresses(sample, contribution):
-    from fairdm.contrib.plugins import reverse
+    from fairdm.plugins import reverse
 
     return [
         reverse(sample, "contribution-list"),

@@ -3,8 +3,8 @@
 import pytest
 from django.http import Http404, HttpResponse
 
-from fairdm.contrib.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.factories import DatasetFactory
+from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.utils.choices import Visibility
 
 

@@ -37,7 +37,6 @@ ADDON_CONTRACT: dict[str, tuple[str, ...]] = {
     ),
     "fairdm.contrib.contributors.services.crediting": ("Crediting",),
     "fairdm.contrib.formats.registry": ("MetadataFormat", "formats"),
-    "fairdm.contrib.plugins.access": ("can_open",),
     "fairdm.core.dataset.models": ("Dataset",),
     "fairdm.core.measurement.admin": ("MeasurementChildAdmin",),
     "fairdm.core.measurement.config": ("BaseMeasurementConfiguration",),
@@ -65,6 +64,7 @@ ADDON_CONTRACT: dict[str, tuple[str, ...]] = {
         "reverse",
         "slugify",
     ),
+    "fairdm.plugins.access": ("can_open",),
     "fairdm.portal_roles": ("PortalRole", "PortalRoles"),
     "fairdm.registry": (
         "Authority",

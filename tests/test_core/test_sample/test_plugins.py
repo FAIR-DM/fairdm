@@ -32,7 +32,7 @@ from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats as format_list
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.contrib.plugins.access import can_open
+from fairdm.plugins.access import can_open
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import (
     Sample,

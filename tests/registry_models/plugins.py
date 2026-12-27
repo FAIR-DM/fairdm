@@ -3,7 +3,7 @@
 from django.views.generic import TemplateView
 
 from fairdm import plugins
-from fairdm.contrib.plugins import Plugin
+from fairdm.plugins import Plugin
 from tests.registry_models.models import ConcreteSample, Station
 
 

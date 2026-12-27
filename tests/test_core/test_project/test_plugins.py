@@ -26,7 +26,7 @@ from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.contrib.plugins.access import can_open
+from fairdm.plugins.access import can_open
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.core.project.plugins import Overview
@@ -55,7 +55,7 @@ def _request_for(user, path="/"):
 def _entry_view_names(model):
     """Return the view name of each entry in the model's plugin menu."""
     # Rebuild the menu rather than rely on the root urlconf having built it, as
-    # tests/test_contrib/test_plugins/test_menus.py does.
+    # tests/test_plugins/test_menus.py does.
     plugins.registry.get_urls_for_model(model)
     menu = plugins.registry.get_plugin_menu_for_model(model)
     return [item.view_name for item in menu.children]

@@ -854,7 +854,7 @@ class TestDictionaries:
             "renderers": {
                 "sidebar": "mvp.renderers.SidebarRenderer",
                 "plugin-menu-renderer": (
-                    "fairdm.contrib.plugins.menus.PluginMenuRenderer"
+                    "fairdm.plugins.menus.PluginMenuRenderer"
                 ),
             }
         }

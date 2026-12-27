@@ -9,7 +9,7 @@ from django.test import Client
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Contribution
 from fairdm.contrib.contributors.plugins.tab_base import MEMBER, role_by_slug
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from fairdm.factories import (
     ContributionFactory,
     OrganizationFactory,

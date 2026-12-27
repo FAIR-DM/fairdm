@@ -131,7 +131,7 @@ class FairDMListView(MetadataMixin, MVPListView):
             An empty list when django-mvp's trail is only the page's own step. Otherwise
             that trail, its first step carrying the listed type's icon.
         """
-        from fairdm.contrib.plugins.base import record_kind
+        from fairdm.plugins.base import record_kind
 
         trail = super().get_breadcrumbs()
         # A page at the top of the navigation has no trail: its one step would only

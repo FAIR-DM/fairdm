@@ -8,9 +8,9 @@ from django.views.generic import TemplateView
 from demo.factories import RockSampleFactory
 from demo.models import RockSample
 from fairdm import plugins
-from fairdm.contrib.plugins import Plugin
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory
+from fairdm.plugins import Plugin
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 
@@ -105,7 +105,7 @@ class TestVisibilityMatchesReachability:
     def test_a_refused_plugin_is_neither_listed_nor_reachable(
         self, client, as_user, plain_user
     ):
-        from fairdm.contrib.plugins.access import can_open
+        from fairdm.plugins.access import can_open
 
         @plugins.register(Sample, label="Curation")
         class Curation(Plugin, TemplateView):
@@ -123,7 +123,7 @@ class TestVisibilityMatchesReachability:
         assert can_open(Curation, request, None) is False
 
     def test_a_permitted_plugin_is_both(self, as_user, plain_user):
-        from fairdm.contrib.plugins.access import can_open
+        from fairdm.plugins.access import can_open
 
         @plugins.register(Sample, label="Open")
         class Open(Plugin, TemplateView):

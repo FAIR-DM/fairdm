@@ -15,7 +15,7 @@ from sediments.factories import SedimentSampleFactory
 from fairdm import plugins
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.services.crediting import Crediting
-from fairdm.contrib.plugins.checks import PluginRegistrationError
+from fairdm.plugins.checks import PluginRegistrationError
 from fairdm.core.plugins import RecordOverviewPlugin, TypedOverviewPlugin
 from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview

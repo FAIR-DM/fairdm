@@ -11,7 +11,7 @@ from demo.seed.contributors import PROJECT, STEP_IN
 from fairdm.contrib.contributors.access import RecordAccess
 from fairdm.contrib.contributors.choices import ContributionLevel
 from fairdm.contrib.contributors.models import Contribution, Person
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.project.models import Project
 from fairdm.management.commands.create_dev_accounts import (

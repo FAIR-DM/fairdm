@@ -13,7 +13,7 @@ from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
 
-from fairdm.contrib.plugins import reverse
+from fairdm.plugins import reverse
 
 from ..access import RecordAccess
 from ..models import Contribution, Organization, Person

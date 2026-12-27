@@ -10,11 +10,6 @@ from django.utils.translation import gettext_lazy as _
 from fairdm import plugins
 from fairdm.contrib.activity.lines import recent_activity
 from fairdm.contrib.formats.writers import jsonld
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins.access import has_perm
-from fairdm.contrib.plugins.mixins import (
-    PrivateRecordNotFoundMixin,
-)
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import (
@@ -34,6 +29,11 @@ from fairdm.core.vocabularies import (
     PROJECT_END,
     PROJECT_LEADER,
     PROJECT_START,
+)
+from fairdm.plugins import Plugin
+from fairdm.plugins.access import has_perm
+from fairdm.plugins.mixins import (
+    PrivateRecordNotFoundMixin,
 )
 from fairdm.utils.choices import Visibility
 from fairdm.views.permalink import get_permalink

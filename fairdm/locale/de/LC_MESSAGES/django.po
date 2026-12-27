@@ -2099,8 +2099,8 @@ msgstr ""
 "Zusätzlich die Beitragenden und deren Zugriff ändern, die Sichtbarkeit "
 "ändern und es löschen."
 
-#: contrib/contributors/plugins/shared.py contrib/plugins/base.py
-#: contrib/plugins/mixins.py core/editing.py
+#: contrib/contributors/plugins/shared.py plugins/base.py
+#: plugins/mixins.py core/editing.py
 #, python-format
 msgid "No %(kind)s matches the given query."
 msgstr "Kein Treffer für %(kind)s zur angegebenen Abfrage."
@@ -4075,7 +4075,7 @@ msgid "The portal ID of the record, empty for a row that adds nothing yet."
 msgstr ""
 "Die Portal-ID des Eintrags, leer bei einer Zeile, die noch nichts hinzufügt."
 
-#: contrib/import_export/models.py contrib/plugins/mixins.py core/editing.py
+#: contrib/import_export/models.py plugins/mixins.py core/editing.py
 msgid "record"
 msgstr "Eintrag"
 
@@ -7434,11 +7434,11 @@ msgstr ""
 "Ihr Profil wurde so gespeichert, wie es ist. Machen Sie auf Ihrer Startseite "
 "dort weiter, wo Sie aufgehört haben."
 
-#: contrib/plugins/apps.py
+#: plugins/apps.py
 msgid "Plugins"
 msgstr "Plugins"
 
-#: contrib/plugins/base.py
+#: plugins/base.py
 msgid "No record matches the given query."
 msgstr "Kein Eintrag entspricht der Abfrage."
 

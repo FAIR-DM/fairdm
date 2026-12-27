@@ -23,8 +23,6 @@ from fairdm.contrib.contributors.models import Contribution, Contributor
 from fairdm.contrib.formats.negotiation import FormatRedirectMixin
 from fairdm.contrib.formats.registry import formats
 from fairdm.contrib.formats.writers.citation import written
-from fairdm.contrib.plugins import Plugin
-from fairdm.contrib.plugins import reverse as plugin_reverse
 from fairdm.core.citation import Citation, CitedName
 from fairdm.core.identifiers import resolver_link
 from fairdm.core.overview import (
@@ -33,6 +31,8 @@ from fairdm.core.overview import (
     sentence_case,
 )
 from fairdm.core.vocabularies import DOI, IGSN
+from fairdm.plugins import Plugin
+from fairdm.plugins import reverse as plugin_reverse
 from fairdm.views import FairDMTemplateView
 
 
@@ -848,7 +848,7 @@ class TypedOverviewPlugin(RecordOverviewPlugin):
     def check(request, obj):
         # Fails closed: a subclass that names its ``base_model`` gets the real check from
         # ``__init_subclass__``. It is a staticmethod, not a classmethod, because registration
-        # refuses a classmethod `check` (fairdm.contrib.plugins.access.check_is_valid).
+        # refuses a classmethod `check` (fairdm.plugins.access.check_is_valid).
         return obj is None
 
     def __init_subclass__(cls, **kwargs):

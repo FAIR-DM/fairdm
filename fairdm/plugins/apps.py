@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 class PluginsConfig(AppConfig):
     """Configuration for the FairDM plugin system."""
 
-    name = "fairdm.contrib.plugins"
+    name = "fairdm.plugins"
     label = "plugins"
     verbose_name = _("Plugins")
     default_auto_field = "django.db.models.BigAutoField"
