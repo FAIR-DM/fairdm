@@ -1,7 +1,7 @@
 """Field inspection and smart defaults for FairDM models.
 
-Provides the FieldInspector class that introspects Django models to find their fields, resolve
-field paths and choose the default fields to show.
+Provides the FieldInspector class that introspects Django models to find their fields,
+resolve field paths and choose the default fields to show.
 """
 
 import difflib
@@ -15,8 +15,8 @@ from django.db.models.constants import LOOKUP_SEP
 class FieldInspector:
     """Introspects Django models to provide smart field detection and configuration.
 
-    The FieldInspector analyzes a model's fields and provides the defaults the registry builds
-    forms, tables and filters from.
+    The FieldInspector analyzes a model's fields and provides the defaults the registry
+    builds forms, tables and filters from.
 
     Args:
         model: The Django model class to inspect.

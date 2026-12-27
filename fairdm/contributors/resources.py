@@ -75,8 +75,8 @@ class PersonResource(resources.ModelResource):
             ValidationError: The row matches an already-claimed person, which an import must not overwrite.
         """
         if orcid := row.get("orcid"):
-            # The person is found by the iD alone, as ORCIDTransform.update_or_create finds
-            # them: a row's other columns never pick which person it overwrites.
+            # The person is found by the iD alone, as ORCIDTransform.update_or_create
+            # finds them: a row's other columns never pick which person it overwrites.
             if Person.objects.filter(
                 identifiers__value=orcid, is_claimed=True
             ).exists():

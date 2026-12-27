@@ -86,14 +86,14 @@ class FairDMConfig(AppConfig):
 
     def _install_quantity_formatter(self) -> None:
         """Install the framework's quantity formatter on the shared pint unit registry."""
-        # Done at start-up, not in the template tag module, which Django imports only once a
-        # template loads it, so values formatted elsewhere would miss it.
+        # Done at start-up, not in the template tag module, which Django imports only
+        # once a template loads it, so values formatted elsewhere would miss it.
         from quantityfield import settings as qsettings
 
-        from fairdm.utils.units import MyFormatter
+        from fairdm.utils.units import QuantityFormatter
 
         ureg = qsettings.DJANGO_PINT_UNIT_REGISTER
-        ureg.formatter = MyFormatter(registry=ureg)
+        ureg.formatter = QuantityFormatter(registry=ureg)
 
     def _connect_portal_roles_reconciliation(self) -> None:
         """Reconcile the four portal roles after every ``migrate`` run."""

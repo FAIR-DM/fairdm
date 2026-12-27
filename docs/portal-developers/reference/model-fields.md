@@ -119,6 +119,10 @@ A quantity you assign stays in the units you gave it until the record is saved a
 ```
 
 (model-fields-partial-date-field)=
+### How a quantity prints
+
+FairDM sets {py:class}`~fairdm.utils.units.QuantityFormatter` as the formatter of the shared pint unit registry when it starts, so a quantity prints the same in a template, an export or the shell: two decimals and unit symbols, `12.50 m`. A measurement with an uncertainty prints without parentheses and with spaces round the sign, `1.20 ± 0.10 m`.
+
 ## {py:class}`~fairdm.db.fields.PartialDateField`
 
 - **Signature**: `PartialDateField(*args, **kwargs)`

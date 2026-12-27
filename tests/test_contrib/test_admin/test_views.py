@@ -23,7 +23,7 @@ def post_fixture(client):
 
 
 @pytest.mark.django_db
-class TestFixtureUpload:
+class TestFixtureUploadView:
     def test_a_superuser_loads_a_fixture_in_development(self, client, admin_user):
         client.force_login(admin_user)
 

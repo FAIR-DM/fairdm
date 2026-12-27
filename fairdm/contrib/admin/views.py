@@ -49,9 +49,17 @@ class FixtureUploadView(View):
     def dispatch(self, request, *args, **kwargs):
         """Answer 403 in production and to anyone who is not an active superuser.
 
+        Args:
+            request: The incoming request.
+            *args: Positional URL arguments, passed on to the view.
+            **kwargs: Keyword URL arguments, passed on to the view.
+
+        Returns:
+            The response of the method that handles the request.
+
         Raises:
-            PermissionDenied: The portal runs in production, or the user is not an active
-                superuser.
+            PermissionDenied: The portal runs in production, or the user is not an
+                active superuser.
         """
         if (
             getattr(settings, "DJANGO_ENV", "production")

@@ -3,7 +3,7 @@
 from pint.delegates.formatter.plain import PrettyFormatter
 
 
-class MyFormatter(PrettyFormatter):
+class QuantityFormatter(PrettyFormatter):
     """A pint formatter that prints quantities with two decimals and unit symbols."""
 
     default_format = ".2f~P"

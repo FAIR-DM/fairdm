@@ -81,10 +81,10 @@ A release can remove or move a name that a portal imports. Search the portal's c
 2. Find the other removed names, which the release's changelog lists in full under **Removed**:
 
    ```bash
-   git grep --line-number --extended-regexp 'fairdm\.utils\.permissions|fairdm\.core\.utils import .*CORE_PERMISSIONS|contributors\.utils import|get_direct_contributors|get_all_contributors|PersonCreateView|ContributorFilter|has_perms|has_permission|edit_url'
+   git grep --line-number --extended-regexp 'fairdm\.utils\.permissions|fairdm\.utils import .*(OBJECT_PERMS|assign_all_model_perms|remove_all_model_perms)|fairdm\.core\.utils import .*(CORE_PERMISSIONS|UUID_RE_PATTERN|model_class_inheritance_to_fieldsets)|contributors\.utils import|get_direct_contributors|get_all_contributors|get_affiliated_organizations|PersonCreateView|PersonCreateForm|OrganizationProfileForm|OrganizationMember\b|ContributorFilter|has_perms|has_permission|edit_url|superuser_required|FixtureUploadForm|upload_fixture_view|DATE_PATTERNS|STATUS_PATTERNS|RELATION_TYPES|FieldInspector|MyFormatter|PolymorphicQuerySet|DatasetPublishConfirm|BaseSerializerMixin|LatitudeField|LongitudeField'
    ```
 
-   Import the contributor transforms from `fairdm.contrib.contributors.utils.transforms` and `plugin_url` from `{% load plugin_tags %}`. Where a template used `{% has_permission %}` or `|has_perms`, ask the question in the view instead, or use `holds_level` from `plugin_tags`.
+   Import the contributor transforms from `fairdm.contributors.utils.transforms` and `plugin_url` from `{% load plugin_tags %}`. Where a template used `{% has_permission %}` or `|has_perms`, ask the question in the view instead, or use `holds_level` from `plugin_tags`.
 
 3. If the portal's own models or code ask `has_perm()` for `add_contributor`, `modify_contributor`, `modify_metadata`, `can_publish`, `change_project_metadata`, `change_project_settings`, `change_dataset_metadata` or `change_dataset_settings`, ask for a level on the record instead. These permissions no longer exist, and a person's rights on a record come from their contribution level. `dataset.import_data` stays.
 
