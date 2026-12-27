@@ -933,7 +933,7 @@ def test_a_legacy_group_is_renamed_in_place_and_keeps_its_members():
 
 @pytest.mark.django_db
 def test_holding_a_role_is_read_from_the_group_and_the_backend_answers_objects_only():
-    from fairdm.permissions import PortalRolePermissionBackend
+    from fairdm.backends import PortalRolePermissionBackend
     from fairdm.portal_roles import PortalRoles
 
     PortalRoles.reconcile()
@@ -966,15 +966,14 @@ def test_holding_a_role_is_read_from_the_group_and_the_backend_answers_objects_o
     assert backend.has_perm(PersonFactory(), "sample.change_sample", sample) is False
     assert (
         settings.AUTHENTICATION_BACKENDS[-1]
-        == "fairdm.permissions.PortalRolePermissionBackend"
+        == "fairdm.backends.PortalRolePermissionBackend"
     )
     assert settings.AUTHENTICATION_BACKENDS == [
         "django.contrib.auth.backends.ModelBackend",
         "allauth.account.auth_backends.AuthenticationBackend",
-        "fairdm.core.permissions.PolymorphicObjectPermissionBackend",
-        "fairdm.contrib.contributors.permissions.OrganizationPermissionBackend",
-        "fairdm.contrib.contributors.permissions.RecordLevelBackend",
-        "fairdm.permissions.PortalRolePermissionBackend",
+        "fairdm.backends.PolymorphicObjectPermissionBackend",
+        "fairdm.backends.RecordLevelBackend",
+        "fairdm.backends.PortalRolePermissionBackend",
     ]
 
 

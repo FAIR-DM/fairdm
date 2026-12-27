@@ -118,9 +118,9 @@ The messages are `FairDM requires the "<name>" role and refuses to delete it.` a
 
 ## The permission backend
 
-{py:class}`~fairdm.permissions.PortalRolePermissionBackend` is last in `AUTHENTICATION_BACKENDS`. A role's permissions are declared at the model level and Django answers `False` to every object-level question about a model-level permission, so this backend derives the object-level answer from role membership.
+{py:class}`~fairdm.backends.PortalRolePermissionBackend` is last in `AUTHENTICATION_BACKENDS`. A role's permissions are declared at the model level and Django answers `False` to every object-level question about a model-level permission, so this backend derives the object-level answer from role membership.
 
-### {py:meth}`~fairdm.permissions.PortalRolePermissionBackend.has_perm`
+### {py:meth}`~fairdm.backends.PortalRolePermissionBackend.has_perm`
 
 - **Signature**: `has_perm(user_obj, perm, obj=None)`
 - **Default**: `obj` is `None`.

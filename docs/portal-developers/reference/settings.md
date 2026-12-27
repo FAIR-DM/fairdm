@@ -1139,7 +1139,7 @@ These settings configure sign-in, sign-up and the allauth adapters. A portal cha
 ### `AUTHENTICATION_BACKENDS`
 
 - **Type**: `list[str]`
-- **Default**: In this order, Django's `ModelBackend`, allauth's backend, `fairdm.core.permissions.PolymorphicObjectPermissionBackend`, `fairdm.contrib.contributors.permissions.OrganizationPermissionBackend`, `fairdm.contrib.contributors.permissions.RecordLevelBackend` and `fairdm.permissions.PortalRolePermissionBackend`.
+- **Default**: In this order, Django's `ModelBackend`, allauth's backend, `fairdm.backends.PolymorphicObjectPermissionBackend`, `fairdm.backends.RecordLevelBackend` and `fairdm.backends.PortalRolePermissionBackend`.
 - **What it does**: The classes that authenticate people and answer permission questions. The FairDM backends decide who may open and edit a record.
 - **Accepts**: A list of dotted paths. Keep the FairDM backends. Add a backend by appending to the list. Do not add django-guardian's own backend, because FairDM's polymorphic backend replaces it.
 

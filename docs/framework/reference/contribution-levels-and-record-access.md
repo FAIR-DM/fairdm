@@ -168,10 +168,9 @@ A registered type's own default permissions, such as `view_sedimentsample` of th
 |---|---|
 | `django.contrib.auth.backends.ModelBackend` | Model-level permissions granted to the user or their groups. |
 | `allauth.account.auth_backends.AuthenticationBackend` | Sign-in by email address. |
-| {py:class}`~fairdm.core.permissions.PolymorphicObjectPermissionBackend` | Stored django-guardian rows for models other than the four core ones. It normalises a polymorphic instance to its base before the check. For a core record it answers `False`, so a stored row grants nothing there. |
-| {py:class}`~fairdm.contrib.contributors.permissions.OrganizationPermissionBackend` | `manage_organization` on an organization, as [Organization](organization.md#management-of-an-organization) lists. |
-| {py:class}`~fairdm.contrib.contributors.permissions.RecordLevelBackend` | Every `has_perm(perm, record)` question about a core record of any registered type. |
-| {py:class}`~fairdm.permissions.PortalRolePermissionBackend` | Object-level questions for a permission held through a shipped portal role, as [Portal roles in code](portal-roles.md) lists. |
+| {py:class}`~fairdm.backends.PolymorphicObjectPermissionBackend` | Stored django-guardian rows for models other than the four core ones, and `manage_organization` on an organization, as [Organization](organization.md#management-of-an-organization) lists. It normalises a polymorphic instance to its base before the check. For a core record it answers `False`, so a stored row grants nothing there. |
+| {py:class}`~fairdm.backends.RecordLevelBackend` | Every `has_perm(perm, record)` question about a core record of any registered type. |
+| {py:class}`~fairdm.backends.PortalRolePermissionBackend` | Object-level questions for a permission held through a shipped portal role, as [Portal roles in code](portal-roles.md) lists. |
 
 `RecordLevelBackend` grants a permission when the user's level on the record, or on a record above it, is at least the level `REQUIRED_LEVEL` gives the permission. It refuses an inactive user and a visitor. For an object that is not a core record, or a question with no object, it returns `False` and the other backends answer. A permission stored with django-guardian for a project, dataset, sample or measurement grants nothing, and for other models stored rows work as usual.
 

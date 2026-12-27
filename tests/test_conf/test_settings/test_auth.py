@@ -16,7 +16,7 @@ class TestAuth:
         assert "allauth.account.auth_backends.AuthenticationBackend" in (
             module.AUTHENTICATION_BACKENDS
         )
-        assert "fairdm.core.permissions.PolymorphicObjectPermissionBackend" in (
+        assert "fairdm.backends.PolymorphicObjectPermissionBackend" in (
             module.AUTHENTICATION_BACKENDS
         )
         assert "guardian.backends.ObjectPermissionBackend" not in (
