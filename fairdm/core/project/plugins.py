@@ -8,7 +8,6 @@ from django.utils.translation import gettext, ngettext
 from django.utils.translation import gettext_lazy as _
 
 from fairdm import plugins
-from fairdm.contrib.activity.lines import recent_activity
 from fairdm.contrib.formats.writers import jsonld
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
@@ -162,8 +161,6 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         if can_manage:
             page["readiness"] = self.get_readiness(page)
         page.update(self.get_shared_context(page))
-
-        page["activity"] = recent_activity(project, self.request)
 
         context["project"] = project
         context.update(page)

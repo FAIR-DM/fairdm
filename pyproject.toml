@@ -171,9 +171,7 @@ source_modules = ["fairdm.core"]
 forbidden_modules = ["fairdm.contrib"]
 allow_indirect_imports = true
 ignored_imports = [
-    "fairdm.core.** -> fairdm.contrib.activity.**",
     "fairdm.core.** -> fairdm.contrib.formats.**",
-    "fairdm.core.** -> fairdm.contrib.import_export.**",
 ]
 
 [tool.ruff]
