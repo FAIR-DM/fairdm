@@ -10,7 +10,7 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('sample', '0015_trigram_search_indexes'),
+        ('sample', '0016_shared_record_bases'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

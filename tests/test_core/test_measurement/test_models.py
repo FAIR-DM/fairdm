@@ -27,7 +27,6 @@ from fairdm.factories import (
     MeasurementDescriptionFactory,
     PersonFactory,
 )
-from fairdm.utils.choices import Visibility
 
 
 @pytest.mark.django_db
@@ -281,14 +280,6 @@ class TestMoveKeepsManager:
 @pytest.mark.django_db
 class TestMeasurementEffectiveLocation:
     """FS-017 US-3 scenarios 1 to 3: own location first, the sample's only for a viewer who may open it."""
-
-    @pytest.fixture
-    def released(self):
-        return DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-
-    @pytest.fixture
-    def hidden(self):
-        return DatasetFactory(visibility=Visibility.PRIVATE, published=False)
 
     def test_the_own_location_wins_with_its_elevation_and_uncertainty(self, released):
         sample = RockSampleFactory(

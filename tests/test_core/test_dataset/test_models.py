@@ -608,6 +608,14 @@ class TestPublishedDatasetDeletion:
         assert Dataset.all_objects.filter(pk=published.pk).exists()
         assert not Dataset.all_objects.filter(pk=unpublished.pk).exists()
 
+    def test_a_caught_refusal_leaves_the_surrounding_transaction_usable(self):
+        published = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+
+        with transaction.atomic():
+            with pytest.raises(PublishedDatasetProtect):
+                published.delete()
+            assert Dataset.all_objects.filter(pk=published.pk).exists()
+
     def test_deleting_through_a_queryset_or_a_project_reaches_the_same_refusal(self):
         project = ProjectFactory()
         published = DatasetFactory(

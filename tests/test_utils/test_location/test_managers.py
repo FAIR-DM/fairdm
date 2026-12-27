@@ -16,25 +16,13 @@ from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,
-    DatasetFactory,
     OrganizationFactory,
     PersonFactory,
 )
-from fairdm.utils.choices import Visibility
 
 
 def at(longitude, latitude):
     return Point(longitude, latitude, srid=4326)
-
-
-@pytest.fixture
-def released(db):
-    return DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-
-
-@pytest.fixture
-def hidden(db):
-    return DatasetFactory(visibility=Visibility.PRIVATE, published=False)
 
 
 @pytest.mark.django_db

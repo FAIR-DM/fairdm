@@ -12,7 +12,6 @@ from auto_prefetch import Model as PrefetchModel
 from django.db import models
 from django.db.models import __all__ as django_models_all
 from django.utils.translation import gettext_lazy as _
-from django_lifecycle import LifecycleModelMixin
 from polymorphic import managers
 from polymorphic.base import PolymorphicModelBase
 from polymorphic.models import PolymorphicModel as BasePolymorphicModel
@@ -53,14 +52,12 @@ class PrefetchBase(models.base.ModelBase):
         return new_class
 
 
-class Model(LifecycleModelMixin, PrefetchModel, metaclass=PrefetchBase):  # type: ignore[no-redef]
+class Model(PrefetchModel, metaclass=PrefetchBase):  # type: ignore[no-redef]
     """An abstract base model that replaces ``django.db.models.Model`` across the application.
 
-    It inherits from:
-        - LifecycleModelMixin: Declarative hooks for model events such as pre_save and post_save
-          (https://rsinger86.github.io/django-lifecycle/).
-        - auto_prefetch.Model: Utilities for optimising queryset prefetching
-          (https://github.com/adamchainz/django-auto-prefetch).
+    It inherits from ``auto_prefetch.Model``, which optimises queryset prefetching
+    (https://github.com/adamchainz/django-auto-prefetch). A model that uses django-lifecycle's
+    ``@hook`` adds ``LifecycleModelMixin`` itself.
 
     Attributes:
         added: Set to the current date and time when the record is created.

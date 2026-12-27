@@ -1,48 +1,19 @@
 """Django admin configuration for measurements."""
 
 from django.contrib import admin
-from django.contrib.contenttypes.admin import GenericTabularInline
 from polymorphic.admin import (
     PolymorphicChildModelAdmin,
     PolymorphicChildModelFilter,
     PolymorphicParentModelAdmin,
 )
 
-from fairdm.contrib.contributors.models import Contribution
-
+from ..inlines import ContributionInline, DatasetListFilter, OneRowPerTypeInline
 from .models import (
     Measurement,
     MeasurementDate,
     MeasurementDescription,
     MeasurementIdentifier,
 )
-
-
-class MeasurementDatasetListFilter(admin.RelatedFieldListFilter):
-    """A ``dataset`` list filter offering every dataset, private ones included.
-
-    ``Dataset``'s default manager excludes private datasets and the built-in filter draws its
-    choices from it, so filtering by a private dataset would otherwise be unavailable. The admin
-    needs to see everything, as in ``DatasetAdmin.get_queryset``.
-    """
-
-    def field_choices(self, field, request, model_admin):
-        """List every dataset as a choice, using ``all_objects`` to include private ones."""
-        ordering = self.field_admin_ordering(field, request, model_admin)
-        return [
-            (obj.pk, str(obj))
-            for obj in field.remote_field.model.all_objects.order_by(*ordering)
-        ]
-
-
-class OneRowPerTypeInline(admin.StackedInline):
-    """Inline admin for typed records, capped at one row per vocabulary type."""
-
-    extra = 0
-
-    def get_max_num(self, request, obj=None, **kwargs):
-        """Allow one row for each type the collection offers."""
-        return len(self.model.get_type_concepts())
 
 
 class MeasurementDescriptionInline(OneRowPerTypeInline):
@@ -63,15 +34,6 @@ class MeasurementIdentifierInline(OneRowPerTypeInline):
     model = MeasurementIdentifier
 
 
-class MeasurementContributionInline(GenericTabularInline):
-    """Inline admin for measurement contributions, uncapped because each row credits a contributor."""
-
-    model = Contribution
-    extra = 0
-    ct_field = "content_type"
-    ct_fk_field = "object_id"
-
-
 class MeasurementChildAdmin(PolymorphicChildModelAdmin):
     """Base admin for measurement child models, with inlines for their related records.
 
@@ -88,7 +50,7 @@ class MeasurementChildAdmin(PolymorphicChildModelAdmin):
         "added",
         "modified",
     ]
-    list_filter = [("dataset", MeasurementDatasetListFilter), "sample", "added"]
+    list_filter = [("dataset", DatasetListFilter), "sample", "added"]
     search_fields = ["name", "uuid"]
     readonly_fields = ["uuid", "added", "modified"]
     autocomplete_fields = ["dataset", "sample"]
@@ -97,7 +59,7 @@ class MeasurementChildAdmin(PolymorphicChildModelAdmin):
         MeasurementDescriptionInline,
         MeasurementDateInline,
         MeasurementIdentifierInline,
-        MeasurementContributionInline,
+        ContributionInline,
     ]
 
     base_fieldsets = (
@@ -154,7 +116,7 @@ class MeasurementParentAdmin(PolymorphicParentModelAdmin):
     ]
     list_filter = [
         PolymorphicChildModelFilter,
-        ("dataset", MeasurementDatasetListFilter),
+        ("dataset", DatasetListFilter),
         "sample",
         "added",
     ]

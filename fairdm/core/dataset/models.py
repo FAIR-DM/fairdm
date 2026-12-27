@@ -2,7 +2,6 @@
 
 from controlled_vocabularies.fields import ConceptField
 from django.conf import settings
-from django.contrib.contenttypes.fields import GenericRelation
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.db.models.signals import pre_delete
@@ -15,12 +14,18 @@ from licensing.fields import LicenseField
 from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
+from fairdm.contrib import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
 from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
-from ..abstract import AbstractDate, AbstractDescription, AbstractIdentifier, BaseModel
+from ..abstract import (
+    AbstractDate,
+    AbstractDescription,
+    AbstractIdentifier,
+    VisibleModel,
+)
 from ..managers import RecordLevelMixin, no_private_project
 from ..utils import CORE_PERMISSIONS
 from ..vocabularies import (
@@ -252,7 +257,7 @@ class DatasetManager(models.Manager.from_queryset(DatasetQuerySet)):  # type: ig
         return queryset.exclude(visibility=Visibility.PRIVATE)
 
 
-class Dataset(BaseModel):
+class Dataset(VisibleModel):
     """The unit a portal cites and distributes, optionally within a project.
 
     Samples and measurements hang beneath a dataset, and ``has_data`` reports whether any do.
@@ -269,7 +274,6 @@ class Dataset(BaseModel):
     DATE_TYPES = f"{DATE_TYPES}/dataset"
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/dataset"
     IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/dataset"
-    VISIBILITY_CHOICES = Visibility
 
     # `objects` is declared first, so Django takes it as `_default_manager`.
     objects = DatasetManager()  # type: ignore[misc]
@@ -279,20 +283,12 @@ class Dataset(BaseModel):
     uuid = ShortUUIDField(
         editable=False,
         unique=True,
-        prefix="d",
+        prefix=portal_id_prefix("dataset.Dataset"),
         verbose_name=_("UUID"),
         help_text=_(
             "A short, unique identifier generated automatically when the "
             "dataset is created. Cannot be edited afterwards."
         ),
-    )
-
-    visibility = models.IntegerField(
-        _("visibility"),
-        choices=VISIBILITY_CHOICES,
-        default=VISIBILITY_CHOICES.PRIVATE,
-        db_index=True,
-        help_text=_("Visibility within the application."),
     )
 
     published = models.BooleanField(
@@ -306,25 +302,6 @@ class Dataset(BaseModel):
         ),
     )
 
-    contributors = GenericRelation(
-        "contributors.Contribution", related_query_name="dataset"
-    )
-
-    # Not editable: the creator is written server-side only, never through a form, the admin
-    # or a serializer field.
-    created_by = models.ForeignKey(
-        "contributors.Person",
-        on_delete=models.SET_NULL,
-        related_name="created_datasets",
-        verbose_name=_("created by"),
-        help_text=_(
-            "The user who created this dataset. Left unset if that user's "
-            "account has since been removed."
-        ),
-        null=True,
-        blank=True,
-        editable=False,
-    )
     project = models.ForeignKey(
         "project.Project",
         verbose_name=_("project"),
@@ -489,7 +466,8 @@ def prevent_published_dataset_deletion(sender, instance, **kwargs):
 class DatasetDescription(AbstractDescription):
     """Typed prose about a dataset, at most one description per type.
 
-    Enforced by ``clean()`` and by a database constraint.
+    A database constraint enforces it, and ``clean()`` names the type in the error a
+    form shows.
     """
 
     type = ConceptField(
@@ -505,11 +483,6 @@ class DatasetDescription(AbstractDescription):
         help_text=_("The dataset this description belongs to."),
         on_delete=models.CASCADE,
     )
-
-    class Meta(AbstractDescription.Meta):
-        indexes = [
-            models.Index(fields=["type"], name="dataset_desc_type_idx"),
-        ]
 
     def clean(self):
         """Refuse a second description of a type the dataset already carries."""
@@ -537,8 +510,9 @@ class DatasetDescription(AbstractDescription):
 class DatasetDate(AbstractDate):
     """Typed dates marking points in a dataset's life, at most one date per type.
 
-    Enforced by ``clean()`` and by a database constraint. The collection end cannot precede
-    the collection start.
+    A database constraint enforces it, and a form reports a second one as a
+    validation error.
+    The collection end cannot precede the collection start.
     """
 
     type = ConceptField(
@@ -561,11 +535,6 @@ class DatasetDate(AbstractDate):
         "The dataset's collection end date (%(end)s) cannot be before its collection "
         "start date (%(start)s)."
     )
-
-    class Meta(AbstractDate.Meta):
-        indexes = [
-            models.Index(fields=["type"], name="dataset_date_type_idx"),
-        ]
 
 
 class DatasetIdentifier(AbstractIdentifier):

@@ -54,6 +54,23 @@ class TestProjectPreDeleteSignal:
         with pytest.raises(PublicDatasetsProtect):
             project.delete()
 
+    def test_a_caught_refusal_leaves_the_surrounding_transaction_usable(self):
+        from django.db import transaction
+
+        from fairdm.core.dataset.models import Dataset
+        from fairdm.core.project.models import PublicDatasetsProtect
+        from fairdm.factories import ProjectFactory
+
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
+        Dataset.objects.create(
+            name="Public Dataset", project=project, visibility=Visibility.PUBLIC
+        )
+
+        with transaction.atomic():
+            with pytest.raises(PublicDatasetsProtect):
+                project.delete()
+            assert type(project).objects.filter(pk=project.pk).exists()
+
     def test_pre_delete_signal_allows_private_only(self):
         from fairdm.core.dataset.models import Dataset
         from fairdm.factories import ProjectFactory

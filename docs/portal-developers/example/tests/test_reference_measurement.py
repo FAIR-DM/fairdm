@@ -321,12 +321,14 @@ class TestClassAttributes:
         assert f"{CONTRIBUTOR_ROLES}/measurement" == Measurement.CONTRIBUTOR_ROLES
         assert f"{DATE_TYPES}/measurement" == Measurement.DATE_TYPES
         assert f"{DESCRIPTION_TYPES}/measurement" == Measurement.DESCRIPTION_TYPES
+        assert f"{IDENTIFIER_TYPES}/measurement" == Measurement.IDENTIFIER_TYPES
         assert GrainSizeMeasurement.type_of is Measurement
         names = [codes(row[0])[0] for row in table("## Class attributes")]
         assert names == [
             "CONTRIBUTOR_ROLES",
             "DATE_TYPES",
             "DESCRIPTION_TYPES",
+            "IDENTIFIER_TYPES",
             "type_of",
         ]
 

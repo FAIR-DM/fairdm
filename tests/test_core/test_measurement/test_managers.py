@@ -288,14 +288,6 @@ class TestVisibleTo:
 class TestWithEffectiveLocation:
     """FS-017 US-3 scenario 4, on a queryset: own location, else the sample's for a viewer who may open it."""
 
-    @pytest.fixture
-    def released(self):
-        return DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-
-    @pytest.fixture
-    def hidden(self):
-        return DatasetFactory(visibility=Visibility.PRIVATE, published=False)
-
     def located(self, queryset, user=None):
         found = queryset.with_effective_location(user)
         return {m.pk: m.effective_location for m in found}

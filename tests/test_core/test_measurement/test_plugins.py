@@ -91,12 +91,6 @@ def _team_member(dataset):
 
 
 @pytest.fixture
-def released():
-    """A public, published dataset."""
-    return _dataset()
-
-
-@pytest.fixture
 def xrf(released):
     sample = RockSampleFactory(dataset=released, name="Zq-4471 rift core")
     return XRFMeasurementFactory(dataset=released, sample=sample, name="Zq-9902 scan")
@@ -621,17 +615,6 @@ class TestOverviewLocation:
 
         assert shown.source == "sample"
         assert (shown.point.x, shown.point.y) == (12.5, 41.5)
-
-
-@pytest.fixture
-def portal_name(db):
-    """Name the site, which a citation gives as its publisher."""
-    Site.objects.filter(pk=Site.objects.get_current().pk).update(
-        name="Acme Data Portal"
-    )
-    Site.objects.clear_cache()
-    yield "Acme Data Portal"
-    Site.objects.clear_cache()
 
 
 @pytest.mark.django_db

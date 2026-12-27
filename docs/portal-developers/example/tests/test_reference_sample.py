@@ -362,12 +362,14 @@ class TestClassAttributes:
         assert f"{CONTRIBUTOR_ROLES}/sample" == Sample.CONTRIBUTOR_ROLES
         assert f"{DATE_TYPES}/sample" == Sample.DATE_TYPES
         assert f"{DESCRIPTION_TYPES}/sample" == Sample.DESCRIPTION_TYPES
+        assert f"{IDENTIFIER_TYPES}/sample" == Sample.IDENTIFIER_TYPES
         assert SedimentSample.type_of is Sample
         names = [codes(row[0])[0] for row in table("## Class attributes")]
         assert names == [
             "CONTRIBUTOR_ROLES",
             "DATE_TYPES",
             "DESCRIPTION_TYPES",
+            "IDENTIFIER_TYPES",
             "type_of",
         ]
 

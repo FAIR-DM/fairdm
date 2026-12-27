@@ -264,8 +264,8 @@ An administrator finds a measurement, corrects it and edits its descriptions, da
 
 ### Administration
 
-- `MeasurementParentAdmin` (`fairdm/core/measurement/admin.py`) is registered for `Measurement`: it lists name, sample, dataset, measurement type, added and modified, searches `name` and `uuid`, filters by type (`PolymorphicChildModelFilter`), dataset (`MeasurementDatasetListFilter`, which offers every dataset through `all_objects`), sample and added, and takes its child models from `registry.measurements`.
-- `MeasurementChildAdmin` is the base each type's administration class builds on (FS-015): the same list, search and filters less the type, `readonly_fields` `uuid`, `added` and `modified`, `autocomplete_fields` `dataset` and `sample`, `base_fieldsets` with name, sample, dataset, image and location, and four inlines: `MeasurementDescriptionInline`, `MeasurementDateInline` and `MeasurementIdentifierInline` (each `OneRowPerTypeInline`, capped at `len(get_type_concepts())`) and `MeasurementContributionInline`, uncapped.
+- `MeasurementParentAdmin` (`fairdm/core/measurement/admin.py`) is registered for `Measurement`: it lists name, sample, dataset, measurement type, added and modified, searches `name` and `uuid`, filters by type (`PolymorphicChildModelFilter`), dataset (`DatasetListFilter`, which offers every dataset through `all_objects`), sample and added, and takes its child models from `registry.measurements`.
+- `MeasurementChildAdmin` is the base each type's administration class builds on (FS-015): the same list, search and filters less the type, `readonly_fields` `uuid`, `added` and `modified`, `autocomplete_fields` `dataset` and `sample`, `base_fieldsets` with name, sample, dataset, image and location, and four inlines: `MeasurementDescriptionInline`, `MeasurementDateInline` and `MeasurementIdentifierInline` (each `OneRowPerTypeInline`, capped at `len(get_type_concepts())`) and `ContributionInline`, uncapped.
 
 ## Decisions
 
@@ -297,7 +297,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 - `fairdm/core/measurement/models.py` (`Measurement`, `get_value`, `print_value`, `effective_location_for`), `managers.py` (`MeasurementQuerySet`), `fairdm/core/managers.py` (`RecordVisibilityMixin`), `fairdm/apps.py` (the quantity formatter)
 - `fairdm/core/measurement/plugins.py` (`Overview`), `templates/measurement/measurement_overview.html`, `views.py` (`FormerAddressRedirect`), `urls.py`
-- `fairdm/core/measurement/forms.py`, `filters.py` (`MeasurementFilter`; the mixins are FS-015's, and `PartialDateFilter` is in `fairdm/core/filters.py`), `admin.py` (`MeasurementParentAdmin`, `MeasurementChildAdmin`, `MeasurementDatasetListFilter`, `OneRowPerTypeInline`)
+- `fairdm/core/measurement/forms.py`, `filters.py` (`MeasurementFilter`; the mixins are FS-015's, and `PartialDateFilter` is in `fairdm/core/filters.py`), `admin.py` (`MeasurementParentAdmin`, `MeasurementChildAdmin`); `DatasetListFilter`, `OneRowPerTypeInline` and `ContributionInline` are in `fairdm/core/inlines.py`
 - `fairdm/contrib/collections/views.py` (`DataTableView`), `tables.py` (`BaseTable`, `MeasurementTable`), `plugins.py` (`RecordsTab`, `Measurements`, `SampleMeasurements`, `DatasetColumn`, `type_rows`, `type_counts`), `fairdm/templates/record_lists/records.html`, `record_lists/sample_measurements.html`, `fairdm/contrib/collections/templates/collections/listing.html`, `fairdm/registry/factories.py` (`PublishedChoicesMixin`)
 - `fairdm/contrib/contributors/models.py` (`get_associated_records`), `fairdm/core/dataset/plugins.py` (`dataset_records_visible`)
 - `demo/models.py` (`ICP_MS_Measurement`)

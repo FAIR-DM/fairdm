@@ -74,6 +74,7 @@ Each measurement type inherits these from `Measurement`.
 | `CONTRIBUTOR_ROLES` | The address of the measurement collection of the contributor roles. |
 | `DATE_TYPES` | The address of the measurement collection of the date types. |
 | `DESCRIPTION_TYPES` | The address of the measurement collection of the description types. |
+| `IDENTIFIER_TYPES` | The address of the measurement collection of the identifier types. |
 | `type_of` | `Measurement`. A class property that polymorphic queries use. |
 
 ```{literalinclude} ../example/reference/measurement.py

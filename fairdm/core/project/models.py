@@ -1,7 +1,6 @@
 """Models for projects and their related descriptions, dates and identifiers."""
 
 from controlled_vocabularies.fields import ConceptField
-from django.contrib.contenttypes.fields import GenericRelation
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q
 from django.db.models.signals import pre_delete
@@ -12,12 +11,18 @@ from django.utils.translation import ngettext
 from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
+from fairdm.contrib import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
 from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
-from ..abstract import AbstractDate, AbstractDescription, AbstractIdentifier, BaseModel
+from ..abstract import (
+    AbstractDate,
+    AbstractDescription,
+    AbstractIdentifier,
+    VisibleModel,
+)
 from ..choices import ProjectStatus
 from ..managers import RecordLevelMixin
 from ..utils import CORE_PERMISSIONS
@@ -90,7 +95,7 @@ class ProjectQuerySet(RecordLevelMixin, QuerySet):
         )
 
 
-class Project(BaseModel):
+class Project(VisibleModel):
     """A collection of datasets and associated metadata.
 
     The top-level model in the FairDM schema hierarchy: datasets, samples and measurements
@@ -100,8 +105,8 @@ class Project(BaseModel):
     CONTRIBUTOR_ROLES = f"{CONTRIBUTOR_ROLES}/project"
     DATE_TYPES = f"{DATE_TYPES}/project"
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/project"
+    IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/project"
     STATUS_CHOICES = ProjectStatus
-    VISIBILITY = Visibility
 
     objects = ProjectQuerySet.as_manager()  # type: ignore[assignment,misc]
     tracker = FieldTracker()
@@ -109,7 +114,7 @@ class Project(BaseModel):
     uuid = ShortUUIDField(
         editable=False,
         unique=True,
-        prefix="p",
+        prefix=portal_id_prefix("project.Project"),
         verbose_name=_("UUID"),
         help_text=_(
             "A short, unique identifier generated automatically when the "
@@ -117,12 +122,6 @@ class Project(BaseModel):
         ),
     )
 
-    visibility = models.IntegerField(
-        _("visibility"),
-        choices=VISIBILITY,
-        default=VISIBILITY.PRIVATE,
-        help_text=_("Visibility within the application."),
-    )
     funding = models.JSONField(
         verbose_name=_("funding"),
         help_text=_(
@@ -138,23 +137,6 @@ class Project(BaseModel):
         choices=STATUS_CHOICES,
         default=STATUS_CHOICES.CONCEPT,
         help_text=_("The current lifecycle stage of the project."),
-    )
-    contributors = GenericRelation("contributors.Contribution")
-
-    # Not editable: the creator is written server-side only, never through a form, the admin
-    # or a serializer field.
-    created_by = models.ForeignKey(
-        "contributors.Person",
-        on_delete=models.SET_NULL,
-        related_name="created_projects",
-        verbose_name=_("created by"),
-        help_text=_(
-            "The user who created this project. Left unset if that user's "
-            "account has since been removed."
-        ),
-        null=True,
-        blank=True,
-        editable=False,
     )
     owner = models.ForeignKey(
         "contributors.Organization",
@@ -250,7 +232,6 @@ class Project(BaseModel):
         ordering = ["-modified"]
         indexes = [
             models.Index(fields=["modified"], name="project_modified_idx"),
-            models.Index(fields=["visibility"], name="project_visibility_idx"),
             models.Index(fields=["status"], name="project_status_idx"),
             trigram_index("name", "project_name_trgm_idx"),
             trigram_index("uuid", "project_uuid_trgm_idx"),
@@ -280,7 +261,6 @@ class ProjectDescription(AbstractDescription):
     )
 
     class Meta(AbstractDescription.Meta):
-        unique_together = [("related", "type")]
         verbose_name = _("project description")
         verbose_name_plural = _("project descriptions")
 

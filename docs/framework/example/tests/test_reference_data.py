@@ -115,7 +115,6 @@ def test_the_project_fields_are_the_ones_the_page_lists():
     assert Project._meta.ordering == ["-modified"]
     assert [index.name for index in Project._meta.indexes] == [
         "project_modified_idx",
-        "project_visibility_idx",
         "project_status_idx",
         "project_name_trgm_idx",
         "project_uuid_trgm_idx",
@@ -146,7 +145,7 @@ def test_the_status_choices_and_badge_colours():
     }
     assert Project(status=ProjectStatus.IN_PROGRESS).is_active
     assert Project.STATUS_CHOICES is ProjectStatus
-    assert Project.VISIBILITY is Visibility
+    assert Project.VISIBILITY_CHOICES is Visibility
 
 
 def test_the_funding_keys_and_error_codes():
