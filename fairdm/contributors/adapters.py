@@ -119,7 +119,7 @@ class AccountAdapter(DefaultAccountAdapter):
             "account_verified_email",
         ):
             return True
-        return not settings.FAIRDM_INVITATION_ONLY_SIGNUP
+        return not settings.FAIRDM_INVITATION_ONLY_SIGNUP  # type: ignore[misc]
 
     def new_user(self, request: HttpRequest):
         """Build the person a sign-up creates, or return the profile it takes over.

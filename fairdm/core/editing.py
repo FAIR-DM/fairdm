@@ -249,7 +249,7 @@ class EditDetails(RecordEditingPage, FairDMUpdateView):
     name = "edit"
     access = "change"
     part = "details"
-    page_title = _("Edit details")  # type: ignore[assignment]
+    page_title = _("Edit details")
 
     def get_form_class(self):
         """Choose the record's form by its kind, and by its registered type for a sample or measurement."""
@@ -288,7 +288,7 @@ class EditDescriptions(RecordEditingPage, MetadataMixin, MVPFormView):
     name = "descriptions"
     access = "change"
     part = "descriptions"
-    page_title = _("Descriptions")  # type: ignore[assignment]
+    page_title = _("Descriptions")
     form_class = VocabularyDescriptionsForm
     # A plain form view derives no template from a model, so Django raises if this is unset.
     template_name = "form_view.html"
@@ -326,7 +326,7 @@ class EditKeywords(RecordEditingPage, FairDMUpdateView):
     name = "keywords"
     access = "change"
     part = "keywords"
-    page_title = _("Keywords")  # type: ignore[assignment]
+    page_title = _("Keywords")
     form_class = KeywordForm
 
     def get_form(self, form_class=None):
@@ -344,7 +344,7 @@ class EditKeyDates(RecordEditingPage, FairDMUpdateView):
     name = "key-dates"
     access = "change"
     part = "dates"
-    page_title = _("Key dates")  # type: ignore[assignment]
+    page_title = _("Key dates")
     fields = ()
     template_name = "editing/rows.html"
 
@@ -370,7 +370,7 @@ class EditIdentifiers(RecordEditingPage, FairDMUpdateView):
     name = "identifiers"
     access = "change"
     part = "identifiers"
-    page_title = _("Identifiers")  # type: ignore[assignment]
+    page_title = _("Identifiers")
     fields = ()
     template_name = "editing/rows.html"
 
@@ -438,7 +438,7 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
     name = "delete"
     access = "delete"
     part = "delete"
-    page_title = _("Delete")  # type: ignore[assignment]
+    page_title = _("Delete")
     template_name = "editing/delete_record.html"
     require_confirmation = True
     show_related_objects = True

@@ -12,7 +12,7 @@ from ..views.person import PersonListView
 
 
 @plugins.register(Contributor, label=_("Members"), icon="member", order=50)
-class OrganizationMembers(Plugin, PersonListView):
+class OrganizationMembers(Plugin, PersonListView):  # type: ignore[misc]
     """List an organisation's current, verified members on the People page's cards.
 
     The members are those the overview's Members card counts: the owner first, then the

@@ -43,7 +43,7 @@ class Update(Plugin, FairDMUpdateView):
 
     url_path = "update"
     model = Contributor
-    check = staticmethod(contributor_is_editable)
+    check = staticmethod(contributor_is_editable)  # type: ignore[assignment]
     page_title = _("Edit profile")
     success_message = _("Your changes were saved.")
     template_name = "contributors/plugins/update.html"

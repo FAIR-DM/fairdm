@@ -12,7 +12,7 @@ from ..models import Contributor, Organization
 
 
 @plugins.register(Contributor, label=_("Projects"), icon="project", order=100)
-class ContributorProjects(Plugin, ProjectListView):
+class ContributorProjects(Plugin, ProjectListView):  # type: ignore[misc]
     """List the projects a contributor is credited on."""
 
     page_title = _("Projects")
@@ -46,7 +46,7 @@ class ContributorProjects(Plugin, ProjectListView):
 
 
 @plugins.register(Contributor, label=_("Datasets"), icon="dataset", order=200)
-class ContributorDatasets(Plugin, DatasetListView):
+class ContributorDatasets(Plugin, DatasetListView):  # type: ignore[misc]
     """List the datasets a contributor is credited on."""
 
     page_title = _("Datasets")

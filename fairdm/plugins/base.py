@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from django.http import HttpRequest
+    from django_stubs_ext import StrOrPromise
 
 
 class Plugin(PermissionRequiredMixin, View):
@@ -59,7 +60,7 @@ class Plugin(PermissionRequiredMixin, View):
     menu: ClassVar[dict[str, Any] | None] = None
     extra_views: ClassVar[list[type[Plugin]]] = []
 
-    page_title: ClassVar[str] = ""
+    page_title: StrOrPromise = ""
     slug_field = "uuid"
     slug_url_kwarg = "uuid"
 

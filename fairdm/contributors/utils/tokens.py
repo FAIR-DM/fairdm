@@ -48,7 +48,7 @@ def generate_claim_token(person: Person) -> str:
     return signer.sign(str(person.pk))
 
 
-def validate_claim_token(token_string: str) -> Person | None:
+def validate_claim_token(token_string: str) -> Person:
     """Validate a claim token and return the unclaimed person it names.
 
     Args:
