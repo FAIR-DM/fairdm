@@ -1,0 +1,17 @@
+# {py:mod}`fairdm.contrib.activity.templatetags`
+
+```{py:module} fairdm.contrib.activity.templatetags
+```
+
+```{autodoc2-docstring} fairdm.contrib.activity.templatetags
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contrib.activity.templatetags.recent_activity_tags
+```

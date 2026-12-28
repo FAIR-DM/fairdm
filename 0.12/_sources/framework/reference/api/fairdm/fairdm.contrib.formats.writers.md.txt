@@ -1,0 +1,42 @@
+# {py:mod}`fairdm.contrib.formats.writers`
+
+```{py:module} fairdm.contrib.formats.writers
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contrib.formats.writers.datacite
+fairdm.contrib.formats.writers.citation
+fairdm.contrib.formats.writers.jsonld
+```
+
+## Package Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`overview_of <fairdm.contrib.formats.writers.overview_of>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.writers.overview_of
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} overview_of(record, request)
+:canonical: fairdm.contrib.formats.writers.overview_of
+
+```{autodoc2-docstring} fairdm.contrib.formats.writers.overview_of
+```
+````

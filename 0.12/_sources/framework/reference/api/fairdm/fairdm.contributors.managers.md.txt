@@ -1,0 +1,350 @@
+# {py:mod}`fairdm.contributors.managers`
+
+```{py:module} fairdm.contributors.managers
+```
+
+```{autodoc2-docstring} fairdm.contributors.managers
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OrganizationQuerySet <fairdm.contributors.managers.OrganizationQuerySet>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.OrganizationQuerySet
+    :summary:
+    ```
+* - {py:obj}`PersonQuerySet <fairdm.contributors.managers.PersonQuerySet>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet
+    :summary:
+    ```
+* - {py:obj}`UserManager <fairdm.contributors.managers.UserManager>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.UserManager
+    :summary:
+    ```
+* - {py:obj}`AffiliationQuerySet <fairdm.contributors.managers.AffiliationQuerySet>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet
+    :summary:
+    ```
+* - {py:obj}`AffiliationManager <fairdm.contributors.managers.AffiliationManager>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.AffiliationManager
+    :summary:
+    ```
+* - {py:obj}`ContributionQuerySet <fairdm.contributors.managers.ContributionQuerySet>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet
+    :summary:
+    ```
+* - {py:obj}`ContributionManager <fairdm.contributors.managers.ContributionManager>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.ContributionManager
+    :summary:
+    ```
+* - {py:obj}`OrganizationRequestManager <fairdm.contributors.managers.OrganizationRequestManager>`
+  - ```{autodoc2-docstring} fairdm.contributors.managers.OrganizationRequestManager
+    :summary:
+    ```
+````
+
+### API
+
+````{py:class} OrganizationQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.contributors.managers.OrganizationQuerySet
+
+Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.db.models.PrefetchPolymorphicQuerySet`
+
+```{autodoc2-docstring} fairdm.contributors.managers.OrganizationQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.managers.OrganizationQuerySet.__init__
+```
+
+````
+
+`````{py:class} PersonQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.contributors.managers.PersonQuerySet
+
+Bases: {py:obj}`fairdm.db.models.PrefetchPolymorphicQuerySet`
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.__init__
+```
+
+````{py:method} real()
+:canonical: fairdm.contributors.managers.PersonQuerySet.real
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.real
+```
+
+````
+
+````{py:method} active()
+:canonical: fairdm.contributors.managers.PersonQuerySet.active
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.active
+```
+
+````
+
+````{py:method} inactive()
+:canonical: fairdm.contributors.managers.PersonQuerySet.inactive
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.inactive
+```
+
+````
+
+````{py:method} claimed()
+:canonical: fairdm.contributors.managers.PersonQuerySet.claimed
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.claimed
+```
+
+````
+
+````{py:method} unclaimed()
+:canonical: fairdm.contributors.managers.PersonQuerySet.unclaimed
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.unclaimed
+```
+
+````
+
+````{py:method} ghost()
+:canonical: fairdm.contributors.managers.PersonQuerySet.ghost
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.ghost
+```
+
+````
+
+````{py:method} invited()
+:canonical: fairdm.contributors.managers.PersonQuerySet.invited
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.invited
+```
+
+````
+
+````{py:method} for_cards()
+:canonical: fairdm.contributors.managers.PersonQuerySet.for_cards
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.for_cards
+```
+
+````
+
+`````
+
+`````{py:class} UserManager
+:canonical: fairdm.contributors.managers.UserManager
+
+Bases: {py:obj}`django.contrib.auth.models.BaseUserManager`, {py:obj}`PrefetchPolymorphicManager.from_queryset`\({py:obj}`PersonQuerySet`\)
+
+```{autodoc2-docstring} fairdm.contributors.managers.UserManager
+```
+
+````{py:attribute} use_in_migrations
+:canonical: fairdm.contributors.managers.UserManager.use_in_migrations
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contributors.managers.UserManager.use_in_migrations
+```
+
+````
+
+````{py:method} create_user(email, password=None, **extra_fields)
+:canonical: fairdm.contributors.managers.UserManager.create_user
+
+```{autodoc2-docstring} fairdm.contributors.managers.UserManager.create_user
+```
+
+````
+
+````{py:method} create_superuser(email, password=None, **extra_fields)
+:canonical: fairdm.contributors.managers.UserManager.create_superuser
+
+```{autodoc2-docstring} fairdm.contributors.managers.UserManager.create_superuser
+```
+
+````
+
+````{py:method} create_unclaimed(first_name: str, last_name: str, **extra_fields)
+:canonical: fairdm.contributors.managers.UserManager.create_unclaimed
+
+```{autodoc2-docstring} fairdm.contributors.managers.UserManager.create_unclaimed
+```
+
+````
+
+`````
+
+`````{py:class} AffiliationQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.contributors.managers.AffiliationQuerySet
+
+Bases: {py:obj}`django.db.models.QuerySet`
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet.__init__
+```
+
+````{py:method} primary()
+:canonical: fairdm.contributors.managers.AffiliationQuerySet.primary
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet.primary
+```
+
+````
+
+````{py:method} current()
+:canonical: fairdm.contributors.managers.AffiliationQuerySet.current
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet.current
+```
+
+````
+
+````{py:method} past()
+:canonical: fairdm.contributors.managers.AffiliationQuerySet.past
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet.past
+```
+
+````
+
+````{py:method} owners()
+:canonical: fairdm.contributors.managers.AffiliationQuerySet.owners
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet.owners
+```
+
+````
+
+````{py:method} managers()
+:canonical: fairdm.contributors.managers.AffiliationQuerySet.managers
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationQuerySet.managers
+```
+
+````
+
+`````
+
+````{py:class} AffiliationManager
+:canonical: fairdm.contributors.managers.AffiliationManager
+
+Bases: {py:obj}`models.Manager.from_queryset`\({py:obj}`AffiliationQuerySet`\)
+
+```{autodoc2-docstring} fairdm.contributors.managers.AffiliationManager
+```
+
+````
+
+`````{py:class} ContributionQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.contributors.managers.ContributionQuerySet
+
+Bases: {py:obj}`ordered_model.models.OrderedModelQuerySet`
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.__init__
+```
+
+````{py:method} cited()
+:canonical: fairdm.contributors.managers.ContributionQuerySet.cited
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.cited
+```
+
+````
+
+````{py:method} by_role(role: str)
+:canonical: fairdm.contributors.managers.ContributionQuerySet.by_role
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.by_role
+```
+
+````
+
+````{py:method} for_entity(obj)
+:canonical: fairdm.contributors.managers.ContributionQuerySet.for_entity
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.for_entity
+```
+
+````
+
+````{py:method} by_contributor(contributor)
+:canonical: fairdm.contributors.managers.ContributionQuerySet.by_contributor
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.by_contributor
+```
+
+````
+
+````{py:method} people()
+:canonical: fairdm.contributors.managers.ContributionQuerySet.people
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.people
+```
+
+````
+
+````{py:method} organizations()
+:canonical: fairdm.contributors.managers.ContributionQuerySet.organizations
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionQuerySet.organizations
+```
+
+````
+
+`````
+
+````{py:class} ContributionManager
+:canonical: fairdm.contributors.managers.ContributionManager
+
+Bases: {py:obj}`OrderedModelManager.from_queryset`\({py:obj}`ContributionQuerySet`\)
+
+```{autodoc2-docstring} fairdm.contributors.managers.ContributionManager
+```
+
+````
+
+`````{py:class} OrganizationRequestManager
+:canonical: fairdm.contributors.managers.OrganizationRequestManager
+
+Bases: {py:obj}`django.db.models.Manager`
+
+```{autodoc2-docstring} fairdm.contributors.managers.OrganizationRequestManager
+```
+
+````{py:method} waiting_for(decider)
+:canonical: fairdm.contributors.managers.OrganizationRequestManager.waiting_for
+
+```{autodoc2-docstring} fairdm.contributors.managers.OrganizationRequestManager.waiting_for
+```
+
+````
+
+`````

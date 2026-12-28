@@ -1,0 +1,20 @@
+# {py:mod}`fairdm.contributors.utils`
+
+```{py:module} fairdm.contributors.utils
+```
+
+```{autodoc2-docstring} fairdm.contributors.utils
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contributors.utils.audit
+fairdm.contributors.utils.helpers
+fairdm.contributors.utils.transforms
+fairdm.contributors.utils.tokens
+```

@@ -1,0 +1,143 @@
+# {py:mod}`fairdm.contrib.formats.negotiation`
+
+```{py:module} fairdm.contrib.formats.negotiation
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SeeOther <fairdm.contrib.formats.negotiation.SeeOther>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.negotiation.SeeOther
+    :summary:
+    ```
+* - {py:obj}`FormatRedirectMixin <fairdm.contrib.formats.negotiation.FormatRedirectMixin>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`link_header <fairdm.contrib.formats.negotiation.link_header>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.negotiation.link_header
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PAGE_TYPES <fairdm.contrib.formats.negotiation.PAGE_TYPES>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.negotiation.PAGE_TYPES
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} PAGE_TYPES
+:canonical: fairdm.contrib.formats.negotiation.PAGE_TYPES
+:value: >
+   ('text/html', 'application/xhtml+xml')
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.PAGE_TYPES
+```
+
+````
+
+`````{py:class} SeeOther(redirect_to, preserve_request=False, *args, **kwargs)
+:canonical: fairdm.contrib.formats.negotiation.SeeOther
+
+Bases: {py:obj}`django.http.HttpResponseRedirect`
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.SeeOther
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.SeeOther.__init__
+```
+
+````{py:attribute} status_code
+:canonical: fairdm.contrib.formats.negotiation.SeeOther.status_code
+:value: >
+   303
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.SeeOther.status_code
+```
+
+````
+
+`````
+
+````{py:function} link_header(entries, permalink) -> str
+:canonical: fairdm.contrib.formats.negotiation.link_header
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.link_header
+```
+````
+
+`````{py:class} FormatRedirectMixin
+:canonical: fairdm.contrib.formats.negotiation.FormatRedirectMixin
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin
+```
+
+````{py:method} get_requested_format()
+:canonical: fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_requested_format
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_requested_format
+```
+
+````
+
+````{py:method} get_format_accepted(available)
+:canonical: fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_format_accepted
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_format_accepted
+```
+
+````
+
+````{py:method} get_format_links()
+:canonical: fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_format_links
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_format_links
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_context_data
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin.get_context_data
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.contrib.formats.negotiation.FormatRedirectMixin.get
+
+```{autodoc2-docstring} fairdm.contrib.formats.negotiation.FormatRedirectMixin.get
+```
+
+````
+
+`````

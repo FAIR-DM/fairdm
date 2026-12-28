@@ -1,0 +1,48 @@
+# {py:mod}`fairdm.contrib.onboarding.urls`
+
+```{py:module} fairdm.contrib.onboarding.urls
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.urls
+:allowtitles:
+```
+
+## Module Contents
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`app_name <fairdm.contrib.onboarding.urls.app_name>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.urls.app_name
+    :summary:
+    ```
+* - {py:obj}`urlpatterns <fairdm.contrib.onboarding.urls.urlpatterns>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.urls.urlpatterns
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} app_name
+:canonical: fairdm.contrib.onboarding.urls.app_name
+:value: >
+   'onboarding'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.urls.app_name
+```
+
+````
+
+````{py:data} urlpatterns
+:canonical: fairdm.contrib.onboarding.urls.urlpatterns
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.urls.urlpatterns
+```
+
+````

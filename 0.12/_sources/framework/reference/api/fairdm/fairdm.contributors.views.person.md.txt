@@ -1,0 +1,138 @@
+# {py:mod}`fairdm.contributors.views.person`
+
+```{py:module} fairdm.contributors.views.person
+```
+
+```{autodoc2-docstring} fairdm.contributors.views.person
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PersonListView <fairdm.contributors.views.person.PersonListView>`
+  - ```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} PersonListView(**kwargs)
+:canonical: fairdm.contributors.views.person.PersonListView
+
+Bases: {py:obj}`fairdm.views.FairDMListView`
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.__init__
+```
+
+````{py:attribute} model
+:canonical: fairdm.contributors.views.person.PersonListView.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.model
+```
+
+````
+
+````{py:attribute} page_title
+:canonical: fairdm.contributors.views.person.PersonListView.page_title
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.page_title
+```
+
+````
+
+````{py:attribute} page_icon
+:canonical: fairdm.contributors.views.person.PersonListView.page_icon
+:value: >
+   'people'
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.page_icon
+```
+
+````
+
+````{py:attribute} filterset_class
+:canonical: fairdm.contributors.views.person.PersonListView.filterset_class
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.filterset_class
+```
+
+````
+
+````{py:attribute} queryset
+:canonical: fairdm.contributors.views.person.PersonListView.queryset
+:value: >
+   'real(...)'
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.queryset
+```
+
+````
+
+````{py:attribute} list_item_template
+:canonical: fairdm.contributors.views.person.PersonListView.list_item_template
+:value: >
+   'contributors/contributor_card.html'
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.list_item_template
+```
+
+````
+
+````{py:attribute} grid
+:canonical: fairdm.contributors.views.person.PersonListView.grid
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.grid
+```
+
+````
+
+````{py:attribute} show_create_action
+:canonical: fairdm.contributors.views.person.PersonListView.show_create_action
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.show_create_action
+```
+
+````
+
+````{py:attribute} filter_layout
+:canonical: fairdm.contributors.views.person.PersonListView.filter_layout
+:value: >
+   'Layout(...)'
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.filter_layout
+```
+
+````
+
+````{py:method} get_queryset()
+:canonical: fairdm.contributors.views.person.PersonListView.get_queryset
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.get_queryset
+```
+
+````
+
+`````

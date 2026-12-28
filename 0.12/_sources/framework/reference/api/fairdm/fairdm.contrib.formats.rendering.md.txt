@@ -1,0 +1,108 @@
+# {py:mod}`fairdm.contrib.formats.rendering`
+
+```{py:module} fairdm.contrib.formats.rendering
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`FormatRenderer <fairdm.contrib.formats.rendering.FormatRenderer>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatRenderer
+    :summary:
+    ```
+* - {py:obj}`FormatsViewSetMixin <fairdm.contrib.formats.rendering.FormatsViewSetMixin>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatsViewSetMixin
+    :summary:
+    ```
+````
+
+### API
+
+````{py:exception} FormatNotAvailable(metadata_format: fairdm.contrib.formats.registry.MetadataFormat, kind: str)
+:canonical: fairdm.contrib.formats.rendering.FormatNotAvailable
+
+Bases: {py:obj}`rest_framework.exceptions.NotAcceptable`
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatNotAvailable
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatNotAvailable.__init__
+```
+
+````
+
+`````{py:class} FormatRenderer(metadata_format: fairdm.contrib.formats.registry.MetadataFormat)
+:canonical: fairdm.contrib.formats.rendering.FormatRenderer
+
+Bases: {py:obj}`rest_framework.renderers.BaseRenderer`
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatRenderer
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatRenderer.__init__
+```
+
+````{py:method} render(data, accepted_media_type=None, renderer_context=None)
+:canonical: fairdm.contrib.formats.rendering.FormatRenderer.render
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatRenderer.render
+```
+
+````
+
+`````
+
+`````{py:class} FormatsViewSetMixin
+:canonical: fairdm.contrib.formats.rendering.FormatsViewSetMixin
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatsViewSetMixin
+```
+
+````{py:method} get_renderers()
+:canonical: fairdm.contrib.formats.rendering.FormatsViewSetMixin.get_renderers
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatsViewSetMixin.get_renderers
+```
+
+````
+
+````{py:method} get_object()
+:canonical: fairdm.contrib.formats.rendering.FormatsViewSetMixin.get_object
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatsViewSetMixin.get_object
+```
+
+````
+
+````{py:method} finalize_response(request, response, *args, **kwargs)
+:canonical: fairdm.contrib.formats.rendering.FormatsViewSetMixin.finalize_response
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatsViewSetMixin.finalize_response
+```
+
+````
+
+````{py:method} handle_exception(exc)
+:canonical: fairdm.contrib.formats.rendering.FormatsViewSetMixin.handle_exception
+
+```{autodoc2-docstring} fairdm.contrib.formats.rendering.FormatsViewSetMixin.handle_exception
+```
+
+````
+
+`````

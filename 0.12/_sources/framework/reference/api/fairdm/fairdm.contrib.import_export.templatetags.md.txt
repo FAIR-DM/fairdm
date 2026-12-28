@@ -1,0 +1,17 @@
+# {py:mod}`fairdm.contrib.import_export.templatetags`
+
+```{py:module} fairdm.contrib.import_export.templatetags
+```
+
+```{autodoc2-docstring} fairdm.contrib.import_export.templatetags
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contrib.import_export.templatetags.import_tags
+```

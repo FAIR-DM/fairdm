@@ -1,0 +1,19 @@
+# {py:mod}`fairdm.contributors.forms`
+
+```{py:module} fairdm.contributors.forms
+```
+
+```{autodoc2-docstring} fairdm.contributors.forms
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contributors.forms.person
+fairdm.contributors.forms.profile
+fairdm.contributors.forms.account
+```

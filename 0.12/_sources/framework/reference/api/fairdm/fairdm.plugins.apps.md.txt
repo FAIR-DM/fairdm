@@ -1,0 +1,88 @@
+# {py:mod}`fairdm.plugins.apps`
+
+```{py:module} fairdm.plugins.apps
+```
+
+```{autodoc2-docstring} fairdm.plugins.apps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PluginsConfig <fairdm.plugins.apps.PluginsConfig>`
+  - ```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} PluginsConfig(app_name, app_module)
+:canonical: fairdm.plugins.apps.PluginsConfig
+
+Bases: {py:obj}`django.apps.AppConfig`
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.plugins.apps.PluginsConfig.name
+:value: >
+   'fairdm.plugins'
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig.name
+```
+
+````
+
+````{py:attribute} label
+:canonical: fairdm.plugins.apps.PluginsConfig.label
+:value: >
+   'plugins'
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig.label
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.plugins.apps.PluginsConfig.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig.verbose_name
+```
+
+````
+
+````{py:attribute} default_auto_field
+:canonical: fairdm.plugins.apps.PluginsConfig.default_auto_field
+:value: >
+   'django.db.models.BigAutoField'
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig.default_auto_field
+```
+
+````
+
+````{py:method} ready() -> None
+:canonical: fairdm.plugins.apps.PluginsConfig.ready
+
+```{autodoc2-docstring} fairdm.plugins.apps.PluginsConfig.ready
+```
+
+````
+
+`````

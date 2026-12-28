@@ -1,0 +1,146 @@
+# {py:mod}`fairdm.contrib.formats.shipped`
+
+```{py:module} fairdm.contrib.formats.shipped
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped
+:allowtitles:
+```
+
+## Module Contents
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`WORKS <fairdm.contrib.formats.shipped.WORKS>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.WORKS
+    :summary:
+    ```
+* - {py:obj}`DATACITE <fairdm.contrib.formats.shipped.DATACITE>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.DATACITE
+    :summary:
+    ```
+* - {py:obj}`DATACITE_XML <fairdm.contrib.formats.shipped.DATACITE_XML>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.DATACITE_XML
+    :summary:
+    ```
+* - {py:obj}`JSON <fairdm.contrib.formats.shipped.JSON>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.JSON
+    :summary:
+    ```
+* - {py:obj}`JSONLD <fairdm.contrib.formats.shipped.JSONLD>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.JSONLD
+    :summary:
+    ```
+* - {py:obj}`TEXT <fairdm.contrib.formats.shipped.TEXT>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.TEXT
+    :summary:
+    ```
+* - {py:obj}`BIBTEX <fairdm.contrib.formats.shipped.BIBTEX>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.BIBTEX
+    :summary:
+    ```
+* - {py:obj}`RIS <fairdm.contrib.formats.shipped.RIS>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.RIS
+    :summary:
+    ```
+* - {py:obj}`SHIPPED <fairdm.contrib.formats.shipped.SHIPPED>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.shipped.SHIPPED
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} WORKS
+:canonical: fairdm.contrib.formats.shipped.WORKS
+:value: >
+   ('project', 'dataset', 'sample', 'measurement')
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.WORKS
+```
+
+````
+
+````{py:data} DATACITE
+:canonical: fairdm.contrib.formats.shipped.DATACITE
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.DATACITE
+```
+
+````
+
+````{py:data} DATACITE_XML
+:canonical: fairdm.contrib.formats.shipped.DATACITE_XML
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.DATACITE_XML
+```
+
+````
+
+````{py:data} JSON
+:canonical: fairdm.contrib.formats.shipped.JSON
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.JSON
+```
+
+````
+
+````{py:data} JSONLD
+:canonical: fairdm.contrib.formats.shipped.JSONLD
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.JSONLD
+```
+
+````
+
+````{py:data} TEXT
+:canonical: fairdm.contrib.formats.shipped.TEXT
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.TEXT
+```
+
+````
+
+````{py:data} BIBTEX
+:canonical: fairdm.contrib.formats.shipped.BIBTEX
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.BIBTEX
+```
+
+````
+
+````{py:data} RIS
+:canonical: fairdm.contrib.formats.shipped.RIS
+:value: >
+   'MetadataFormat(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.RIS
+```
+
+````
+
+````{py:data} SHIPPED
+:canonical: fairdm.contrib.formats.shipped.SHIPPED
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.contrib.formats.shipped.SHIPPED
+```
+
+````

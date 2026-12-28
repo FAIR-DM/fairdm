@@ -1,0 +1,23 @@
+# {py:mod}`fairdm.contrib`
+
+```{py:module} fairdm.contrib
+```
+
+```{autodoc2-docstring} fairdm.contrib
+:allowtitles:
+```
+
+## Subpackages
+
+```{toctree}
+:titlesonly:
+:maxdepth: 3
+
+fairdm.contrib.import_export
+fairdm.contrib.formats
+fairdm.contrib.identity
+fairdm.contrib.onboarding
+fairdm.contrib.activity
+fairdm.contrib.admin
+fairdm.contrib.collections
+```

@@ -1,0 +1,58 @@
+# {py:mod}`fairdm.management.commands.fairdm_start_checks`
+
+```{py:module} fairdm.management.commands.fairdm_start_checks
+```
+
+```{autodoc2-docstring} fairdm.management.commands.fairdm_start_checks
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Command <fairdm.management.commands.fairdm_start_checks.Command>`
+  - ```{autodoc2-docstring} fairdm.management.commands.fairdm_start_checks.Command
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Command(stdout=None, stderr=None, no_color=False, force_color=False)
+:canonical: fairdm.management.commands.fairdm_start_checks.Command
+
+Bases: {py:obj}`django.core.management.base.BaseCommand`
+
+```{autodoc2-docstring} fairdm.management.commands.fairdm_start_checks.Command
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.management.commands.fairdm_start_checks.Command.__init__
+```
+
+````{py:attribute} help
+:canonical: fairdm.management.commands.fairdm_start_checks.Command.help
+:value: >
+   'Run the checks that read the database or run gpg, which a portal in production must pass before its ...'
+
+```{autodoc2-docstring} fairdm.management.commands.fairdm_start_checks.Command.help
+```
+
+````
+
+````{py:method} handle(*args, **options) -> None
+:canonical: fairdm.management.commands.fairdm_start_checks.Command.handle
+
+```{autodoc2-docstring} fairdm.management.commands.fairdm_start_checks.Command.handle
+```
+
+````
+
+`````

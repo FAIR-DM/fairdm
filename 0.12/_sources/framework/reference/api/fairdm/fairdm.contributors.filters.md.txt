@@ -1,0 +1,263 @@
+# {py:mod}`fairdm.contributors.filters`
+
+```{py:module} fairdm.contributors.filters
+```
+
+```{autodoc2-docstring} fairdm.contributors.filters
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`OrganizationByUuidField <fairdm.contributors.filters.OrganizationByUuidField>`
+  - ```{autodoc2-docstring} fairdm.contributors.filters.OrganizationByUuidField
+    :summary:
+    ```
+* - {py:obj}`PersonFilter <fairdm.contributors.filters.PersonFilter>`
+  - ```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter
+    :summary:
+    ```
+* - {py:obj}`OrganizationFilter <fairdm.contributors.filters.OrganizationFilter>`
+  - ```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`country_filter <fairdm.contributors.filters.country_filter>`
+  - ```{autodoc2-docstring} fairdm.contributors.filters.country_filter
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} OrganizationByUuidField(*args, **kwargs)
+:canonical: fairdm.contributors.filters.OrganizationByUuidField
+
+Bases: {py:obj}`fairdm.autocomplete.fields.OrganizationMultipleChoiceField`
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationByUuidField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationByUuidField.__init__
+```
+
+````{py:attribute} search_in_list
+:canonical: fairdm.contributors.filters.OrganizationByUuidField.search_in_list
+:value: >
+   False
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationByUuidField.search_in_list
+```
+
+````
+
+````{py:method} build_config()
+:canonical: fairdm.contributors.filters.OrganizationByUuidField.build_config
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationByUuidField.build_config
+```
+
+````
+
+`````
+
+````{py:function} country_filter(**kwargs)
+:canonical: fairdm.contributors.filters.country_filter
+
+```{autodoc2-docstring} fairdm.contributors.filters.country_filter
+```
+````
+
+``````{py:class} PersonFilter(data=None, queryset=None, *, request=None, prefix=None)
+:canonical: fairdm.contributors.filters.PersonFilter
+
+Bases: {py:obj}`django_filters.FilterSet`
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.__init__
+```
+
+````{py:attribute} q
+:canonical: fairdm.contributors.filters.PersonFilter.q
+:value: >
+   'RankedSearchFilter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.q
+```
+
+````
+
+````{py:attribute} o
+:canonical: fairdm.contributors.filters.PersonFilter.o
+:value: >
+   'record_sort(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.o
+```
+
+````
+
+````{py:attribute} city
+:canonical: fairdm.contributors.filters.PersonFilter.city
+:value: >
+   'CharFilter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.city
+```
+
+````
+
+````{py:attribute} country
+:canonical: fairdm.contributors.filters.PersonFilter.country
+:value: >
+   'country_filter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.country
+```
+
+````
+
+````{py:attribute} affiliation
+:canonical: fairdm.contributors.filters.PersonFilter.affiliation
+:value: >
+   'RecordMultipleFilter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.affiliation
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contributors.filters.PersonFilter.Meta
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.contributors.filters.PersonFilter.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.Meta.model
+```
+
+````
+
+````{py:attribute} fields
+:canonical: fairdm.contributors.filters.PersonFilter.Meta.fields
+:value: >
+   ['city', 'country', 'affiliation']
+
+```{autodoc2-docstring} fairdm.contributors.filters.PersonFilter.Meta.fields
+```
+
+````
+
+`````
+
+``````
+
+``````{py:class} OrganizationFilter(*args, **kwargs)
+:canonical: fairdm.contributors.filters.OrganizationFilter
+
+Bases: {py:obj}`django_filters.FilterSet`
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.__init__
+```
+
+````{py:attribute} q
+:canonical: fairdm.contributors.filters.OrganizationFilter.q
+:value: >
+   'RankedSearchFilter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.q
+```
+
+````
+
+````{py:attribute} o
+:canonical: fairdm.contributors.filters.OrganizationFilter.o
+:value: >
+   'record_sort(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.o
+```
+
+````
+
+````{py:attribute} city
+:canonical: fairdm.contributors.filters.OrganizationFilter.city
+:value: >
+   'CharFilter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.city
+```
+
+````
+
+````{py:attribute} country
+:canonical: fairdm.contributors.filters.OrganizationFilter.country
+:value: >
+   'country_filter(...)'
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.country
+```
+
+````
+
+`````{py:class} Meta
+:canonical: fairdm.contributors.filters.OrganizationFilter.Meta
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.Meta
+```
+
+````{py:attribute} model
+:canonical: fairdm.contributors.filters.OrganizationFilter.Meta.model
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.Meta.model
+```
+
+````
+
+````{py:attribute} fields
+:canonical: fairdm.contributors.filters.OrganizationFilter.Meta.fields
+:value: >
+   ['city', 'country']
+
+```{autodoc2-docstring} fairdm.contributors.filters.OrganizationFilter.Meta.fields
+```
+
+````
+
+`````
+
+``````

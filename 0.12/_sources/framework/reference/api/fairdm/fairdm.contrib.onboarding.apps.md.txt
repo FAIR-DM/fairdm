@@ -1,0 +1,78 @@
+# {py:mod}`fairdm.contrib.onboarding.apps`
+
+```{py:module} fairdm.contrib.onboarding.apps
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`FairDMOnboardingConfig <fairdm.contrib.onboarding.apps.FairDMOnboardingConfig>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} FairDMOnboardingConfig(app_name, app_module)
+:canonical: fairdm.contrib.onboarding.apps.FairDMOnboardingConfig
+
+Bases: {py:obj}`django.apps.AppConfig`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.name
+:value: >
+   'fairdm.contrib.onboarding'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.name
+```
+
+````
+
+````{py:attribute} label
+:canonical: fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.label
+:value: >
+   'onboarding'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.label
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.verbose_name
+```
+
+````
+
+````{py:method} ready()
+:canonical: fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.ready
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.apps.FairDMOnboardingConfig.ready
+```
+
+````
+
+`````

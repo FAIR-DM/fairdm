@@ -1,0 +1,31 @@
+# {py:mod}`fairdm.contrib.formats.addresses`
+
+```{py:module} fairdm.contrib.formats.addresses
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.addresses
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`format_address <fairdm.contrib.formats.addresses.format_address>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.addresses.format_address
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} format_address(record, metadata_format: fairdm.contrib.formats.registry.MetadataFormat, download=False)
+:canonical: fairdm.contrib.formats.addresses.format_address
+
+```{autodoc2-docstring} fairdm.contrib.formats.addresses.format_address
+```
+````

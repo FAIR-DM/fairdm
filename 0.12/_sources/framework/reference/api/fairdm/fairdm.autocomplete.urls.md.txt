@@ -1,0 +1,62 @@
+# {py:mod}`fairdm.autocomplete.urls`
+
+```{py:module} fairdm.autocomplete.urls
+```
+
+```{autodoc2-docstring} fairdm.autocomplete.urls
+:allowtitles:
+```
+
+## Module Contents
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`app_name <fairdm.autocomplete.urls.app_name>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.urls.app_name
+    :summary:
+    ```
+* - {py:obj}`urlpatterns <fairdm.autocomplete.urls.urlpatterns>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.urls.urlpatterns
+    :summary:
+    ```
+* - {py:obj}`CONTRIBUTOR_VIEWS <fairdm.autocomplete.urls.CONTRIBUTOR_VIEWS>`
+  - ```{autodoc2-docstring} fairdm.autocomplete.urls.CONTRIBUTOR_VIEWS
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} app_name
+:canonical: fairdm.autocomplete.urls.app_name
+:value: >
+   'autocomplete'
+
+```{autodoc2-docstring} fairdm.autocomplete.urls.app_name
+```
+
+````
+
+````{py:data} urlpatterns
+:canonical: fairdm.autocomplete.urls.urlpatterns
+:value: >
+   []
+
+```{autodoc2-docstring} fairdm.autocomplete.urls.urlpatterns
+```
+
+````
+
+````{py:data} CONTRIBUTOR_VIEWS
+:canonical: fairdm.autocomplete.urls.CONTRIBUTOR_VIEWS
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.autocomplete.urls.CONTRIBUTOR_VIEWS
+```
+
+````

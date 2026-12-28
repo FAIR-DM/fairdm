@@ -1,0 +1,169 @@
+# {py:mod}`fairdm.conf.contract`
+
+```{py:module} fairdm.conf.contract
+```
+
+```{autodoc2-docstring} fairdm.conf.contract
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Breach <fairdm.conf.contract.Breach>`
+  - ```{autodoc2-docstring} fairdm.conf.contract.Breach
+    :summary:
+    ```
+* - {py:obj}`AddonContract <fairdm.conf.contract.AddonContract>`
+  - ```{autodoc2-docstring} fairdm.conf.contract.AddonContract
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`ADDON_CONTRACT <fairdm.conf.contract.ADDON_CONTRACT>`
+  - ```{autodoc2-docstring} fairdm.conf.contract.ADDON_CONTRACT
+    :summary:
+    ```
+* - {py:obj}`SKIPPED_DIRECTORIES <fairdm.conf.contract.SKIPPED_DIRECTORIES>`
+  - ```{autodoc2-docstring} fairdm.conf.contract.SKIPPED_DIRECTORIES
+    :summary:
+    ```
+* - {py:obj}`addon_contract <fairdm.conf.contract.addon_contract>`
+  - ```{autodoc2-docstring} fairdm.conf.contract.addon_contract
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} ADDON_CONTRACT
+:canonical: fairdm.conf.contract.ADDON_CONTRACT
+:type: dict[str, tuple[str, ...]]
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.contract.ADDON_CONTRACT
+```
+
+````
+
+````{py:data} SKIPPED_DIRECTORIES
+:canonical: fairdm.conf.contract.SKIPPED_DIRECTORIES
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.contract.SKIPPED_DIRECTORIES
+```
+
+````
+
+`````{py:class} Breach
+:canonical: fairdm.conf.contract.Breach
+
+```{autodoc2-docstring} fairdm.conf.contract.Breach
+```
+
+````{py:attribute} module
+:canonical: fairdm.conf.contract.Breach.module
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.contract.Breach.module
+```
+
+````
+
+````{py:attribute} name
+:canonical: fairdm.conf.contract.Breach.name
+:type: str
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.contract.Breach.name
+```
+
+````
+
+````{py:attribute} path
+:canonical: fairdm.conf.contract.Breach.path
+:type: pathlib.Path
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.contract.Breach.path
+```
+
+````
+
+````{py:attribute} line
+:canonical: fairdm.conf.contract.Breach.line
+:type: int
+:value: >
+   None
+
+```{autodoc2-docstring} fairdm.conf.contract.Breach.line
+```
+
+````
+
+`````
+
+`````{py:class} AddonContract(modules: dict[str, tuple[str, ...]])
+:canonical: fairdm.conf.contract.AddonContract
+
+```{autodoc2-docstring} fairdm.conf.contract.AddonContract
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.conf.contract.AddonContract.__init__
+```
+
+````{py:method} allows(module: str, name: str = '') -> bool
+:canonical: fairdm.conf.contract.AddonContract.allows
+
+```{autodoc2-docstring} fairdm.conf.contract.AddonContract.allows
+```
+
+````
+
+````{py:method} breaches_in_source(source: str | bytes, path: pathlib.Path) -> list[fairdm.conf.contract.Breach]
+:canonical: fairdm.conf.contract.AddonContract.breaches_in_source
+
+```{autodoc2-docstring} fairdm.conf.contract.AddonContract.breaches_in_source
+```
+
+````
+
+````{py:method} breaches_in_package(package: str) -> list[fairdm.conf.contract.Breach]
+:canonical: fairdm.conf.contract.AddonContract.breaches_in_package
+
+```{autodoc2-docstring} fairdm.conf.contract.AddonContract.breaches_in_package
+```
+
+````
+
+`````
+
+````{py:data} addon_contract
+:canonical: fairdm.conf.contract.addon_contract
+:value: >
+   'AddonContract(...)'
+
+```{autodoc2-docstring} fairdm.conf.contract.addon_contract
+```
+
+````

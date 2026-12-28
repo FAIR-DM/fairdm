@@ -1,0 +1,20 @@
+# {py:mod}`fairdm.contributors.views`
+
+```{py:module} fairdm.contributors.views
+```
+
+```{autodoc2-docstring} fairdm.contributors.views
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contributors.views.organization
+fairdm.contributors.views.person
+fairdm.contributors.views.team
+fairdm.contributors.views.orcid
+```

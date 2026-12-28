@@ -1,0 +1,17 @@
+# {py:mod}`fairdm.contributors.templatetags`
+
+```{py:module} fairdm.contributors.templatetags
+```
+
+```{autodoc2-docstring} fairdm.contributors.templatetags
+:allowtitles:
+```
+
+## Submodules
+
+```{toctree}
+:titlesonly:
+:maxdepth: 1
+
+fairdm.contributors.templatetags.contributor_tags
+```

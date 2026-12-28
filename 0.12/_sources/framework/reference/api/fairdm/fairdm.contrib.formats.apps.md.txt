@@ -1,0 +1,78 @@
+# {py:mod}`fairdm.contrib.formats.apps`
+
+```{py:module} fairdm.contrib.formats.apps
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`FormatsConfig <fairdm.contrib.formats.apps.FormatsConfig>`
+  - ```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} FormatsConfig(app_name, app_module)
+:canonical: fairdm.contrib.formats.apps.FormatsConfig
+
+Bases: {py:obj}`django.apps.AppConfig`
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.contrib.formats.apps.FormatsConfig.name
+:value: >
+   'fairdm.contrib.formats'
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig.name
+```
+
+````
+
+````{py:attribute} label
+:canonical: fairdm.contrib.formats.apps.FormatsConfig.label
+:value: >
+   'formats'
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig.label
+```
+
+````
+
+````{py:attribute} verbose_name
+:canonical: fairdm.contrib.formats.apps.FormatsConfig.verbose_name
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig.verbose_name
+```
+
+````
+
+````{py:method} ready()
+:canonical: fairdm.contrib.formats.apps.FormatsConfig.ready
+
+```{autodoc2-docstring} fairdm.contrib.formats.apps.FormatsConfig.ready
+```
+
+````
+
+`````

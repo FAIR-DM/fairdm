@@ -1,0 +1,103 @@
+# {py:mod}`fairdm.management.commands.migrate_locked`
+
+```{py:module} fairdm.management.commands.migrate_locked
+```
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Command <fairdm.management.commands.migrate_locked.Command>`
+  - ```{autodoc2-docstring} fairdm.management.commands.migrate_locked.Command
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`logger <fairdm.management.commands.migrate_locked.logger>`
+  - ```{autodoc2-docstring} fairdm.management.commands.migrate_locked.logger
+    :summary:
+    ```
+* - {py:obj}`MIGRATION_LOCK_ID <fairdm.management.commands.migrate_locked.MIGRATION_LOCK_ID>`
+  - ```{autodoc2-docstring} fairdm.management.commands.migrate_locked.MIGRATION_LOCK_ID
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} logger
+:canonical: fairdm.management.commands.migrate_locked.logger
+:value: >
+   'getLogger(...)'
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.logger
+```
+
+````
+
+````{py:data} MIGRATION_LOCK_ID
+:canonical: fairdm.management.commands.migrate_locked.MIGRATION_LOCK_ID
+:value: >
+   'from_bytes(...)'
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.MIGRATION_LOCK_ID
+```
+
+````
+
+`````{py:class} Command(stdout=None, stderr=None, no_color=False, force_color=False)
+:canonical: fairdm.management.commands.migrate_locked.Command
+
+Bases: {py:obj}`django.core.management.base.BaseCommand`
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.Command
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.Command.__init__
+```
+
+````{py:attribute} help
+:canonical: fairdm.management.commands.migrate_locked.Command.help
+:value: >
+   'Run migrate without prompting, holding a PostgreSQL advisory lock so that containers starting togeth...'
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.Command.help
+```
+
+````
+
+````{py:method} handle(*args, **options) -> None
+:canonical: fairdm.management.commands.migrate_locked.Command.handle
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.Command.handle
+```
+
+````
+
+````{py:method} unlock(cursor) -> None
+:canonical: fairdm.management.commands.migrate_locked.Command.unlock
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.management.commands.migrate_locked.Command.unlock
+```
+
+````
+
+`````

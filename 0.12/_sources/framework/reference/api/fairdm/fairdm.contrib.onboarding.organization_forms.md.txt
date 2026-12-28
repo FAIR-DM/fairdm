@@ -1,0 +1,180 @@
+# {py:mod}`fairdm.contrib.onboarding.organization_forms`
+
+```{py:module} fairdm.contrib.onboarding.organization_forms
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`TakeControlForm <fairdm.contrib.onboarding.organization_forms.TakeControlForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.TakeControlForm
+    :summary:
+    ```
+* - {py:obj}`NewOrganizationForm <fairdm.contrib.onboarding.organization_forms.NewOrganizationForm>`
+  - ```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} TakeControlForm(*args, route, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_forms.TakeControlForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.TakeControlForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.TakeControlForm.__init__
+```
+
+````{py:attribute} position
+:canonical: fairdm.contrib.onboarding.organization_forms.TakeControlForm.position
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.TakeControlForm.position
+```
+
+````
+
+````{py:attribute} note
+:canonical: fairdm.contrib.onboarding.organization_forms.TakeControlForm.note
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.TakeControlForm.note
+```
+
+````
+
+`````
+
+`````{py:class} NewOrganizationForm(*args, person, **kwargs)
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm
+
+Bases: {py:obj}`django.forms.Form`
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.name
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.name
+```
+
+````
+
+````{py:attribute} parent
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.parent
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.parent
+```
+
+````
+
+````{py:attribute} type
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.type
+:value: >
+   'ChoiceField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.type
+```
+
+````
+
+````{py:attribute} city
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.city
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.city
+```
+
+````
+
+````{py:attribute} website
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.website
+:value: >
+   'URLField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.website
+```
+
+````
+
+````{py:attribute} profile
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.profile
+:value: >
+   'CharField(...)'
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.profile
+```
+
+````
+
+````{py:method} clean_name()
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.clean_name
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.clean_name
+```
+
+````
+
+````{py:method} parent_of(value)
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.parent_of
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.parent_of
+```
+
+````
+
+````{py:method} clean_parent()
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.clean_parent
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.clean_parent
+```
+
+````
+
+````{py:method} chosen_parent(value=None)
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.chosen_parent
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.chosen_parent
+```
+
+````
+
+````{py:method} save()
+:canonical: fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.save
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.organization_forms.NewOrganizationForm.save
+```
+
+````
+
+`````

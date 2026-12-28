@@ -1,0 +1,128 @@
+# {py:mod}`fairdm.views.search`
+
+```{py:module} fairdm.views.search
+```
+
+```{autodoc2-docstring} fairdm.views.search
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SearchView <fairdm.views.search.SearchView>`
+  - ```{autodoc2-docstring} fairdm.views.search.SearchView
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`refusal <fairdm.views.search.refusal>`
+  - ```{autodoc2-docstring} fairdm.views.search.refusal
+    :summary:
+    ```
+* - {py:obj}`search_panel <fairdm.views.search.search_panel>`
+  - ```{autodoc2-docstring} fairdm.views.search.search_panel
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PAGE_THROTTLES <fairdm.views.search.PAGE_THROTTLES>`
+  - ```{autodoc2-docstring} fairdm.views.search.PAGE_THROTTLES
+    :summary:
+    ```
+* - {py:obj}`PANEL_THROTTLES <fairdm.views.search.PANEL_THROTTLES>`
+  - ```{autodoc2-docstring} fairdm.views.search.PANEL_THROTTLES
+    :summary:
+    ```
+* - {py:obj}`MESSAGE <fairdm.views.search.MESSAGE>`
+  - ```{autodoc2-docstring} fairdm.views.search.MESSAGE
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} PAGE_THROTTLES
+:canonical: fairdm.views.search.PAGE_THROTTLES
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.views.search.PAGE_THROTTLES
+```
+
+````
+
+````{py:data} PANEL_THROTTLES
+:canonical: fairdm.views.search.PANEL_THROTTLES
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.views.search.PANEL_THROTTLES
+```
+
+````
+
+````{py:data} MESSAGE
+:canonical: fairdm.views.search.MESSAGE
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.views.search.MESSAGE
+```
+
+````
+
+````{py:function} refusal(request, view, throttles, *, as_fragment=False)
+:canonical: fairdm.views.search.refusal
+
+```{autodoc2-docstring} fairdm.views.search.refusal
+```
+````
+
+`````{py:class} SearchView(**kwargs)
+:canonical: fairdm.views.search.SearchView
+
+Bases: {py:obj}`mvp.search.views.SearchView`
+
+```{autodoc2-docstring} fairdm.views.search.SearchView
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.views.search.SearchView.__init__
+```
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.views.search.SearchView.dispatch
+
+```{autodoc2-docstring} fairdm.views.search.SearchView.dispatch
+```
+
+````
+
+`````
+
+````{py:function} search_panel(request)
+:canonical: fairdm.views.search.search_panel
+
+```{autodoc2-docstring} fairdm.views.search.search_panel
+```
+````
