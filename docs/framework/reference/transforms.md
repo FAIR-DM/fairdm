@@ -15,6 +15,8 @@ FairDM ships five transforms, and a transform of your own subclasses `BaseTransf
 
 `BaseTransform` is the base class. A transform is an instance, so you call `DataCiteTransform().export(...)`.
 
+Its type parameter is the kind of contributor `import_data` takes and returns, for type checkers: `ORCIDTransform` subclasses `BaseTransform[Person]`, `RORTransform` subclasses `BaseTransform[Organization]`, and a transform that makes either subclasses `BaseTransform[Contributor]`.
+
 ### `BaseTransform.export`
 
 - **Signature**: `export(contributor)`
@@ -28,8 +30,8 @@ FairDM ships five transforms, and a transform of your own subclasses `BaseTransf
 - **Signature**: `import_data(data, instance=None, save=True)`
 - **Default**: `instance` is `None` and `save` is `True`.
 - **What it does**: Converts external data to a contributor, updating `instance` when given and saving when `save` is true. A subclass overrides it.
-- **Accepts**: The external data.
-- **Returns**: A `Contributor`.
+- **Accepts**: The external data, and an `instance` of the transform's kind of contributor.
+- **Returns**: A contributor of the transform's kind.
 - **Raises**: `NotImplementedError` unless overridden.
 
 ### `BaseTransform.validate`
