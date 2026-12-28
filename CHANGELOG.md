@@ -7,6 +7,259 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+<!-- scriv-insert-here -->
+
+## [v0.12.0] - 2026-12-28
+
+### Added
+
+- A portal template. `uvx copier copy --trust gh:FAIR-DM/fairdm my-portal` asks for the portal's name, its Python package, its domain and its GitHub owner, and generates a portal that pins FairDM at the release it came from, with an example sample type and measurement type, a development stack, a production stack, a Dockerfile, CI that publishes the image to `ghcr.io/<owner>/<package>`, and Dependabot for the FairDM pin. `copier update --vcs-ref v<version>` moves a portal to a later release with its base image and PostGIS tag.
+- The template's production stack, `compose.production.yaml`: Traefik with a Let's Encrypt certificate and HTTP sent to HTTPS, the portal, a worker, one beat, PostGIS, Valkey, and SeaweedFS as an optional bucket for groups with no S3 provider.
+- How-to guides for creating a portal from the template, deploying it with the production stack, reading its logs, and updating it to a newer FairDM. Both deployment guides name every step of a portal's setup and say which to repeat on each deployment.
+
+- The People and Organizations lists can be sorted by name and by date added, each way, with the same sort control the Projects and Datasets lists draw. Organizations also sort by country name.
+
+- A DOI on a project, dataset, sample or measurement is checked for its form, `10.<registrant>/<suffix>`, as a sample's IGSN already was, and a value in the wrong form is refused with a message that names the form expected. A DOI pasted with `https://doi.org/` or `doi:` in front is stored without it. `fairdm.core.identifiers.validate_identifier()` makes the same check for code that stores an identifier itself.
+- When a DOI, or an IGSN in its DOI form, is entered or changed on a record's identifiers page, the portal asks doi.org whether it knows it and shows a warning if it does not. The identifier is still saved, and nothing is said when doi.org cannot be reached.
+
+- A plugin registered against any model is served beneath that model's records, such as `/stations/<uuid>/`, with no URL configuration written. When the portal starts, `manage.py check` and `runserver` list where every plugin attached and name any registration that attached nowhere.
+
+- A portal finds an installed schema package when it starts, without naming it in `addons`. A package announces itself in the `fairdm.schemas` entry point group of its `pyproject.toml`, and `fairdm.setup()` loads it after the addons the portal names. Setting `FAIRDM_DISCOVER_SCHEMAS=false` switches this off.
+- `ADDON_CONTRACT` in `fairdm.conf.contract` lists the modules and names an addon may rely on, and the new `fairdm.W900` check warns, naming the module and the name, for each import an addon makes outside it.
+- `examples/fairdm-example-schema/` is a reference schema package with a snow sample type, a density measurement type and a page. FairDM's tests install it and keep it working. It is not published to PyPI.
+- A guide to schema packages covers writing, publishing and installing one.
+
+- Searching a list or the header finds a word typed in part or with a letter wrong, and puts the closest matches first. Project and dataset names, short identifiers and external identifiers carry trigram indexes, and the migration enables the `pg_trgm` extension.
+- Every API list takes `q`, the search the portal's own list runs, returning the records the caller may see, closest first. Each list's entry in the interactive documentation names the fields it matches.
+
+- A portal serves a sitemap at `/sitemap.xml` that lists the address of every public project, dataset, sample and measurement, so a search engine can find records no page links to. Records a visitor who has not signed in may not open are left out.
+- The administrator documentation has a page on what a portal tells search engines and other programs about its records, and how to check it with a browser and `curl`.
+
+- FairDM ships a German message catalogue, so a visitor who chooses German reads FairDM's own menus, buttons, headings and messages in German without the portal translating them. A portal's own `project/locale/` still overrides any string. The German text is machine-drafted and awaits a native speaker's review. A guide for portal developers and a contributor page explain how the catalogues work and how to add a language.
+
+- `fairdm.contrib.formats.publication.what_is_missing()` tells a publication addon which elements a publisher requires that a dataset lacks, read from the DataCite JSON the portal serves. It reports each missing element against the dataset and reports nothing when none is missing. The DataCite schema ships with FairDM, and an addon registers a `PublisherSchema` of its own for another publisher.
+- The portal developer documentation has a Publication addons guide. It says which formats an addon reads, what is reported missing and where a DOI the publisher returns is recorded.
+
+### Changed
+
+- Pull request checks skip draft pull requests, and skip the test suite when only documentation or a release changed. Changes are recorded as files in `changelog.d/` instead of lines in `CHANGELOG.md`; run `uvx scriv create` to add one.
+
+- The "What every portal comes with" cards on the documentation home page show at most two to a row, so each card is wide enough to read.
+
+- `DJANGO_SUPERUSER_EMAIL` has no default. Until it is set, `ADMINS` and `MANAGERS` are empty, so server-error email no longer goes to `super.user@example.com`.
+
+- `ALLOWED_HTML_ATTRIBUTES` is a dictionary from a tag to the attributes kept on it, rather than a list.
+- `SECURE_HSTS_PRELOAD` is off by default, because an entry on the browsers' preload list takes months to undo. Set `DJANGO_SECURE_HSTS_PRELOAD=True` to turn it on.
+- `base.html` loads django-tomselect's script with `defer`, so it no longer holds up every page while it downloads. An autocomplete control drawn with a list's filters waits for it.
+
+- The portal developer documentation is rebuilt around ten guides, one for each part of a portal a developer writes: sample types, measurement types, fields, registering a type, forms, tables, filters and the admin, the API, the home page and the portal's look, settings, deployment, and developing and testing. They replace the how-to guides for the data model, forms, filters, the API, the look of the portal, settings, deployment and development, and the explanations in the Framework section that covered the same ground.
+- Every guide builds one example portal for sediment cores, whose code lives in `docs/portal-developers/example/` and is tested, so the examples on the pages run against the current FairDM.
+- The reference pages a portal developer writes against move from the Framework section to the portal developer section, with an example for each entry: model fields, sample, measurement, model configuration, form and filter mixins, home page, entrance pages, `fairdm.setup()`, settings, management commands, container images, test factories and development accounts.
+- The deployment guide now runs the portal template's production stack, absorbing the page on deploying with it and the page on deploying a single container. The developing and testing guide runs the template's development stack.
+- The how-to guides are "Create a portal from the portal template" and "Update a portal to a newer FairDM", which move out of the settings and deployment folder, and six for specialised tasks: backing up and restoring a portal, moving its files and backups to S3, counting API callers behind a proxy, running a background worker and adding a start step to a container.
+
+- `docker/portal.Dockerfile` is replaced by the template's `Dockerfile`, whose `FAIRDM_IMAGE_VERSION` defaults to the image version FairDM declares.
+
+- The documentation standard and writing style describe the layout the portal developer documentation now uses: guides as the main body, a numbered tutorial, how-to guides for specialised tasks only, reference pages with an example for every entry, and one tested example project that every page builds.
+
+- `CONTRIBUTING.md` has a "What we accept" section. It says which changes are welcome straight away, which need an issue with the `ready` label before any code is written, what FairDM configures and what belongs in an addon or a portal, and when an issue or pull request is closed.
+
+- The fields each kind of record is searched by are defined once, in `fairdm.core.searching.SearchFields`. `SEARCH_FIELDS` in `fairdm.core.sample.filters` and `fairdm.core.measurement.filters` is gone: read `SearchFields.sample` and `SearchFields.measurement`.
+- `PartialDateFilter` and `PartialDateFilterField` are in `fairdm.core.filters`, not `fairdm.core.measurement.filters`. `SampleFilterMixin` and `MeasurementFilterMixin` share their `dataset`, `description`, `date_after` and `date_before` filters through `fairdm.core.filters.DatasetRecordFilterSet`.
+
+- Searching the names, local IDs and UUIDs of samples and measurements, the names and alternative names of people and organisations, and the identifier values of samples reads trigram indexes instead of every row, and projects have indexes on `visibility` and `status`. Project and dataset search still reads the rows, because it matches across the identifier table. The migrations install PostgreSQL's `pg_trgm` extension, so the database user that runs them must be able to create it (the database owner can, from PostgreSQL 13), or the extension must be created beforehand with `CREATE EXTENSION pg_trgm`. A registered type's own `search_fields` are not indexed. `fairdm.db.indexes.trigram_index` builds the index for a field of your own.
+
+- The writing style now asks that every code block declares its imports and that prose never names the module a block imports from, that a reference entry links to its generated API entry from its name or signature, and that a page's lead states its point while the opening paragraph says what the page builds, does or lists. The documentation standard recommends include ranges that begin at the imports instead of `:pyobject:`, and says which command form to use: `docker compose exec django python manage.py …` for a portal from the template and `uv run` only for a checkout of FairDM.
+- The portal developer and framework pages follow those rules: code blocks show their imports, links sit on the entries they describe, leads state the point of the page, every how-to guide ends with a result, and the framework reference is grouped by subject.
+
+- `generate_viewset` and `model_to_slug` moved from `fairdm.api.viewsets` to `fairdm.api.endpoints`. Import them from there.
+- The OpenAPI schema describes a person or organization reference as one `ContributorReference` component, in place of the identical `PersonReference` and `OrganizationReference`.
+- The import job page names rows the import leaves out "Left out", as each row does, rather than "Skipped".
+- The admin site offers the "Export as fixture" action however its URLs are included.
+
+- The identity context processor exposes the portal identity as `identity.portal` instead of `identity.dataset`. A portal template that reads `identity.dataset` should read `identity.portal`.
+- The dataset form labels its fields "Cover image", "Licence" and "Data publication", and the dataset list introduces itself as every dataset in the portal the visitor can see, rather than the published ones.
+- `Contribution` is named "contribution" in the administration interface rather than "contributor".
+- The project and dataset lists share their layout through `fairdm.views.mixins.RecordCardListMixin`.
+
+- The portal developer tutorial builds the sediment cores portal that every guide uses, in four parts. It generates the portal from the portal template, replaces the template's starter sample type with `SedimentSample`, adds `GrainSizeMeasurement`, and ends with a project, a dataset, a sample and a measurement shown in a listing, on the sample's page and in the API. Every block of code on the pages is included from the example, and tests check the values the pages quote.
+- The how-to guide "Create a portal from the portal template" is replaced by the first part of the tutorial. The steps for putting a portal on GitHub moved to the deployment guide, and the table of files the template writes moved to the developing and testing guide.
+
+- The portal developer tutorial is finished, in seven parts. Part 5 gives the sediment portal a sample form, a grain size table, a filter set, an administration page and an API serializer of its own. Part 6 gives its home page and sign-in page its own words, theme and a section of its own. Part 7 puts it on a server with the production stack the portal template writes, and ends with the portal answering over HTTPS and `manage.py check --deploy` reporting no errors. Every part now ends with screenshots of what you should see, and tests check the values the pages quote.
+- The deployment guide no longer lists the steps of a first deployment, which the last part of the tutorial teaches. It keeps what each part of the server setup is for.
+
+- The Projects and Datasets lists offer the same sorts in the same order: name, date added and recently updated. Records with the same name or date now always appear in the same order, so a page never repeats or skips one.
+
+- A DOI or an IGSN in its DOI form links to doi.org with the value encoded, so a value that holds a space, `?` or `#` opens the right page.
+
+- `manage.py` no longer sets `DJANGO_ENV=development` for you, so an unset `DJANGO_ENV` means production there as everywhere else. The development compose stack sets it, and outside Docker you run `export DJANGO_ENV=development` first.
+- The checks for missing portal roles (`fairdm.E500`), development accounts (`fairdm.E501`) and an unusable backup key (`fairdm.E701`) read the database or run `gpg`. They run once when the image's `web` service starts, after `migrate`, with the new `manage.py fairdm_start_checks`, and no longer in every process the portal starts. Like the start-up guard, it ignores `SILENCED_SYSTEM_CHECKS`, so these checks cannot be silenced. A portal that does not use FairDM's image, or a container started with another command, runs that command before it starts serving.
+- The container image's user owns only the static files, the uploaded media and the backups. The code, the Python environment and the start steps belong to root. The images run under `tini`, install `libgdal36` in place of `gdal-bin`, and carry a health check for the `web` command. A container that runs the worker or beat disables it.
+- `docker-compose.yml` publishes PostgreSQL and Redis on `127.0.0.1` only.
+- `FAIRDM_INVITATION_ONLY_SIGNUP` can be set as an environment variable.
+
+- A list's `q` filter is `fairdm.core.searching.RankedSearchFilter` in place of django-mvp's `SearchFilter`. A registered type's own `search_fields` are matched the same way.
+
+- A contributor card's counts of credits ("3 datasets") no longer mark their count and noun as one translatable string, which gettext could not extract.
+
+- The "Ready to publish?" checklist reads its creator, abstract, methods, contact, licence and collection period items from the same requirements an addon is told about. A dataset whose only creators are left out of its citation now shows as missing a creator.
+
+- The testing page explains how to run the browser tests: that they are skipped when Chromium is not installed (and fail in CI), and the commands that install it with its system libraries, in the development image or on your own machine.
+
+- The user documentation is rewritten for the researcher using a portal. It opens with three tutorials (setting up your profile, starting a project, sharing a dataset), followed by guides built around what you want to do, troubleshooting pages headed by what you see, and reference for the contributor roles, access levels, import file columns, metadata formats and API endpoints.
+
+- `fairdm.db.models.Model` no longer includes django-lifecycle's `LifecycleModelMixin`, which none of the core models used. Two things follow for portal models built on it:
+  - `@hook` methods stop running unless the model lists the mixin itself, as `class MyModel(LifecycleModelMixin, Model)`.
+  - `save()` and `delete()` are no longer wrapped in a savepoint. If your code catches an exception from a record's `save()` or `delete()` inside a transaction (every request is one, with `ATOMIC_REQUESTS`), wrap that call in `transaction.atomic()`, or the transaction cannot run further queries. Projects and datasets keep a savepoint around `delete()`, so catching `PublishedDatasetProtect` or `PublicDatasetsProtect` works as before.
+
+- Projects, datasets, samples and measurements now take their `contributors`, `dataset`, `local_id`, `visibility` and `created_by` fields from shared abstract models, and samples and measurements take their `location`, `location_elevation` and `location_uncertainty` fields from one. The columns do not change. Fields declared on the shared models come first, so the order of fields in forms, admin pages and exports generated from the model changes, with the location fields before `dataset` and `local_id`. What else changes is below.
+- A contribution can be filtered by its record on every kind, as `Contribution.objects.filter(sample=sample)`, with `project`, `dataset`, `sample` or `measurement`. Before, only `dataset` worked.
+- `local_id` is indexed on samples as it already was on measurements. Upgrading adds two indexes to the sample table (Postgres builds a second one for `LIKE` lookups), and writes to that table wait while they build. `visibility` is indexed on projects through the field, not a separate named index. Projects and datasets name the `created_by` reverse relation `created_projects` and `created_datasets` as before.
+- The `dataset` field of a sample or a measurement is described as the dataset the record belongs to, and the help text of `local_id` and `visibility` is the same on every kind that has them. Projects, samples and measurements carry an `IDENTIFIER_TYPES` address as datasets do.
+- `Project.VISIBILITY` is removed. Use `Project.VISIBILITY_CHOICES`, the name datasets already used. In Python the old name raises `AttributeError`, but in a template it fails silently: `{% if project.visibility == project.VISIBILITY.PUBLIC %}` is then never true, so search your templates for `VISIBILITY.` and change each one.
+
+- The admin inlines for the descriptions, dates and identifiers of projects, datasets, samples and measurements are all built on `OneRowPerTypeInline`, which you can import from `fairdm.core.inlines` together with `ContributionInline` and `DatasetListFilter`. Each allows one row per type its vocabulary offers. The project inlines for dates and identifiers are stacked like the others, not tabular.
+- The project and dataset description and date models no longer carry a second index on `type`, or on projects a second `unique_together` on the related record and type, which the unique constraint already provides.
+- `ProjectFactory`, `DatasetFactory`, and the sample and measurement factories create descriptions and dates from one shared implementation. `descriptions=2` and `dates__types=[...]` work as before.
+- `Sample.get_inheritance_chain()` and `Measurement.get_inheritance_chain()` come from `fairdm.utils.models.PolymorphicMixin` and work as before. Portal-ID letters are declared once in `fairdm.contrib.CORE_MAPPING`, which the model `uuid` prefixes and the permalink routes read.
+
+- The location code moved from `fairdm.utils.location` to the app `fairdm.location`, which keeps its label and its two migrations: `coverage`, `db`, `forms`, `managers` and `resources`. Nothing stays at the old path, so change `from fairdm.utils.location.forms import LocationField` to `from fairdm.location.forms import LocationField`, and the same for every other module.
+- The administration's fixture upload at `/admin/upload-fixture/` answers 403 on a portal that runs in production, and answers 403 to anyone who is not an active superuser instead of sending a role holder to the sign-in page. Its page text can be translated. A portal in development loads fixtures as before.
+- The four record models no longer declare `add_contributor`, `modify_contributor`, `modify_metadata`, `can_publish`, `change_project_metadata`, `change_project_settings`, `change_dataset_metadata`, `change_dataset_settings` and the sample `import_data`. A person's rights on a record come from their contribution level, and nothing checked these. `dataset.import_data` stays. A migration in each of `project`, `dataset`, `sample` and `measurement` changes the model options. The permission rows they leave behind do nothing, and `python manage.py cleanup_permissions` deletes them.
+- `FairDMTemplateView` no longer sets `template_name`, so a view that names none shows django-mvp's placeholder page instead of `page_view.html`.
+- `fairdm.templatetags.fairdm.MyFormatter`, the pint formatter, is now `fairdm.utils.units.QuantityFormatter`. FairDM installs its own formatter when it starts, so every quantity prints the same wherever it is formatted.
+- The API viewsets no longer check for a signed-in user a second time inside `perform_create`, `perform_update` and `perform_destroy`. The permission classes answer 401 before them, as the API reference documents.
+- `FieldInspector.get_safe_fields()` is gone. The registry's factories ask for `get_default_fields()`, which it only forwarded to.
+
+- The user and administrator documentation now speaks to the reader about their own work throughout, and every tutorial step, label and message in it matches what a running portal shows. The scripts in the API guide and the addresses, filters and status codes in the API endpoints reference have been run against a portal and corrected, and the role permissions and configuration checks the administrator pages state match the current code.
+
+- `portal_id_prefix()` and `CORE_MAPPING` moved from `fairdm.contrib` to `fairdm.core.portal_ids`. Change `from fairdm.contrib import portal_id_prefix` to `from fairdm.core.portal_ids import portal_id_prefix`, and the same for `CORE_MAPPING`.
+- The Code Quality check runs import-linter. Its contract stops `fairdm.core` from gaining an import of a `fairdm.contrib` app; the imports it already has are listed and are removed app by app.
+
+- The permission backends are in one module, `fairdm.backends`, and django-guardian is registered once. A portal that sets `AUTHENTICATION_BACKENDS` itself changes three entries:
+  - `fairdm.core.permissions.PolymorphicObjectPermissionBackend` becomes `fairdm.backends.PolymorphicObjectPermissionBackend`, which now also answers `manage_organization` on an organisation. Remove `fairdm.contrib.contributors.permissions.OrganizationPermissionBackend`.
+  - `fairdm.contrib.contributors.permissions.RecordLevelBackend` becomes `fairdm.backends.RecordLevelBackend`.
+  - `fairdm.permissions.PortalRolePermissionBackend` becomes `fairdm.backends.PortalRolePermissionBackend`.
+
+- The autocomplete app moved from `fairdm.contrib.autocomplete` to `fairdm.autocomplete`, because the core's forms and filters are built on it. Change imports such as `from fairdm.contrib.autocomplete.fields import DatasetChoiceField` to `from fairdm.autocomplete.fields import DatasetChoiceField`. A portal that lists the app in `INSTALLED_APPS` itself lists `fairdm.autocomplete`. Its app label, URL names and templates are unchanged.
+
+- The plugin app moved from `fairdm.contrib.plugins` to `fairdm.plugins`, because every record page is built on it. `fairdm.plugins` already re-exported its public names, so code importing from there is unaffected. Change imports from submodules, such as `fairdm.contrib.plugins.access`, to `fairdm.plugins.access`, and a portal that lists the app in `INSTALLED_APPS` itself lists `fairdm.plugins`. The app label, template tags and templates are unchanged.
+
+- The contributors app moved from `fairdm.contrib.contributors` to `fairdm.contributors`, because every record is credited through it and its levels decide who may change a record. Change imports such as `from fairdm.contrib.contributors.models import Person` to `from fairdm.contributors.models import Person`, and a portal that lists the app in `INSTALLED_APPS` itself lists `fairdm.contributors`. The app label `contributors`, its migrations, database tables, URL names and templates are unchanged.
+- A migration points stored schedules of the contributors app's tasks, such as the weekly refresh from ORCID and ROR, at the new module path. A running beat scheduler picks the change up without a restart. A task already queued under the old path when you upgrade is not run; the weekly refresh runs again at its next slot.
+
+- The project and dataset overview pages no longer put `activity` or `import_chooser` in their context. The templates get them from template tags that come with the activity and import apps, and the pages look the same. A portal template that overrides `project/project_detail.html` or `dataset/dataset_detail.html`, or their `overview.activity` or `overview.data` block, and reads either value now calls the tag first. For the Recent activity panel, add `{% load recent_activity_tags %}` and then `{% recent_activity project as activity %}`, or `{% recent_activity dataset as activity %}` on a dataset page. For the Import data button on an empty dataset, add `{% load import_tags %}` and then `{% import_chooser dataset as import_chooser %}`. The tag gives `None` to a viewer who may not import.
+
+- Tested with the latest releases of the packages FairDM is built from, including django-literature 0.6.1, django-mvp-accounts 0.6.5 and django-mvp-compliance 0.6.9.
+
+### Removed
+
+- `fairdm.core.forms.BaseForm`, a form base class nothing used. Forms build on `fairdm.forms.ModelForm`.
+- `SECURE_BROWSER_XSS_FILTER`, which Django no longer reads.
+
+- `update_or_create_contribution`, `Contribution.starting_level` and the `DEFAULT_ROLES` attribute of projects and datasets. Credit through `Crediting` or `add_to`, which start a person at the view level.
+
+- `fairdm.api.throttling` is now `fairdm.throttling`, with the same classes. A portal that lists them in `REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"]` changes `fairdm.api.throttling.AnonBurstThrottle` to `fairdm.throttling.AnonBurstThrottle`, and likewise for the other three. `DefaultRateMixin` moved there from `fairdm.contrib.autocomplete.throttling`.
+
+- `Contribution.get_update_url()`, which reversed a URL name nothing defines and raised `NoReverseMatch` whenever it was called. A record's credits are edited on its Contributors tab, at `fairdm.contrib.plugins.reverse(record, "contribution-list")`.
+
+- The environment variables `DJANGO_CACHE`, `DJANGO_READ_DOT_ENV_FILE`, `DJANGO_SECURE`, `FAIRDM_ALLOW_PUBLIC_REGISTRATION`, `USE_DOCKER` and `DJANGO_SUPERUSER_PASSWORD`, which FairDM did not read. Django's own `createsuperuser` still reads `DJANGO_SUPERUSER_PASSWORD`.
+
+- The project status **Searching for collaborators** is gone, together with the notice it put at the top of a project's page. Every project that had it is now **In progress**. A project's `status` in the REST API runs from `0` to `3`, and a request that sends `4` is refused with a validation error.
+
+- `fairdm.core.abstract.BaseModel.get_direct_contributors`, `get_affiliated_organizations`, `get_all_contributors` and `get_absolute_url`, and `GenericModel.get_update_url`, which always raised. `get_direct_contributors` matched credits by `object_id` alone and mixed records of different kinds that share a primary key. Project, dataset, sample and measurement still define their own `get_absolute_url`.
+- `fairdm.db.models.PolymorphicQuerySet` and `PolymorphicManager`, and the empty module `fairdm.db.managers`.
+- `fairdm.core.utils.UUID_RE_PATTERN`, `fairdm.core.utils.CORE_PERMISSIONS` and `fairdm.core.utils.model_class_inheritance_to_fieldsets`.
+- The `_metadata` dicts on `Project` and `Dataset`, and `verbose_name_plural` on the sample and dataset app configurations.
+- `fairdm.core.apps` (`FairDMCoreConfig`, with its placeholder DOI), `fairdm.core.admin` (`DescriptionInline`, `DateInline`), `fairdm.core.project.serializers` (`ProjectSerializer`) and `fairdm.core.project.receivers`.
+- `fairdm.utils.permissions` (`assign_all_model_perms`, `remove_all_model_perms` and `OBJECT_PERMS`), and the three names `fairdm.utils` loaded from it: `fairdm.utils.assign_all_model_perms`, `fairdm.utils.remove_all_model_perms` and `fairdm.utils.OBJECT_PERMS`.
+- `fairdm.contrib.import_export.views.DatasetPublishConfirm`, a publish confirmation page that no URL reached.
+- The `has_perms` filter and the `has_permission` tag of the `fairdm` template tag library.
+- The `edit_url` tag, which reversed a route no URL defines, and the second `plugin_url` tag of the `fairdm` library. Load `plugin_url` from `plugin_tags`.
+- `fairdm.contributors.forms.organization` (`OrganizationProfileForm`; the one in `forms.profile` stays), `forms.forms` (`UserIdentifierForm`, `UserIdentifierFormSet`, `AffiliationForm`), `forms.widgets` (`OrcidInputWidget`) with `widgets/orcid.html`, and `forms.contribution` (`PersonCreateForm`, `UpdateContributionForm`).
+- `fairdm.contributors.views.PersonCreateView`, `fairdm.contributors.filters.ContributorFilter`, which called a `persons()` that does not exist, and `fairdm.contributors.tasks.detect_duplicate_contributors`.
+- The names `fairdm.contributors.utils` re-exported: `CSLJSONTransform`, `DataCiteTransform`, `ORCIDTransform`, `RORTransform`, `SchemaOrgTransform`, `contributor_to_csljson`, `contributor_to_datacite`, `contributor_to_schema_org`, `csljson_to_contributor`, `current_user_has_role`, `fetch_orcid_data_from_api`, `fetch_ror_data_from_api`, `get_or_create_from_orcid`, `get_or_create_from_ror`, `update_or_create_from_orcid`, `update_or_create_from_ror`, `clean_ror`, `contributor_from_orcid_data` and `contributor_from_ror_data`. Import the transforms from `fairdm.contributors.utils.transforms`.
+- `fairdm.contributors.models.OrganizationMember` (an alias of `Affiliation`) and `forwards`, and `fairdm.contrib.identity.forms`.
+- `Contributor.get_identifier_icon`, `profile_image`, `get_credit_counts`, `get_recent_contributions` and `DEFAULT_IDENTIFIER_ICON`, and `Person.as_geojson` and `Organization.as_geojson`.
+- `fairdm.api.serializers.BaseSerializerMixin`, and `default_app_config` in `fairdm.autocomplete` and `fairdm.contrib.collections`, which Django finds without it.
+- `FieldInspector.get_all_field_names`, `get_date_fields`, `get_choice_fields`, `get_relation_fields`, `get_text_fields`, `get_boolean_fields`, `get_numeric_fields`, `get_file_fields`, `suggest_widget`, `suggest_filter_type`, `get_default_list_fields`, `get_default_filter_fields`, `group_fields_for_admin` and `get_field_info`, and the class constants `FieldInspector.DATE_PATTERNS`, `STATUS_PATTERNS` and `RELATION_TYPES`, in `fairdm.utils.inspection`.
+- `fairdm.contrib.admin.views.superuser_required`, `fairdm.contrib.admin.sites.FixtureUploadForm` (the form is now `fairdm.contrib.admin.views.FixtureUploadForm`) and `fairdm.contrib.admin.sites.CustomAdminSite.upload_fixture_view` (the route is served by `fairdm.contrib.admin.views.FixtureUploadView`).
+- `fairdm.plugins.utils.class_to_slug`, `check_has_edit_permission` and `sample_check_has_edit_permission`.
+- `fairdm.forms.fields.LatitudeField` and `LongitudeField`.
+- The `FAIRDM_CONFIG["home"]` entry, which named dashboard cards that do not exist.
+- Templates nothing renders: `layouts/base.html`, `pages/spectacular.html`, `fairdm/plugin.html`, `cards/compact.html`, `cards/large.html`, `forms/widgets/array_select2.html`, `icons/missing_image - Copy.svg`, `api/docs/api_description.md`, `api/docs/dataset_list.md`, `api/docs/project_list.md`, `api/docs/sample_list.md`, `sample/sample_type_detail.html` and `admin/base_site.html`, and the components `c-components.object-card`, `c-link` and `c-project.create-button`.
+
+### Fixed
+
+- Staff accounts that are not superusers are no longer offered the operations dashboard link in the administration index, which they could not open.
+- `createsuperuser` asks again when the email prompt is left blank, instead of ending with a traceback.
+- Registering the same plugin class twice against one record type stops the portal from starting with the name-clash error, instead of listing the plugin twice.
+
+- `DJANGO_SECURE_HSTS_SECONDS` sets `SECURE_HSTS_SECONDS`. It was declared and never read, so the HSTS lifetime stayed at 60 seconds.
+- An `ALLOWED_HOSTS` entry with a leading dot, such as `.example.org`, adds `https://*.example.org` to `CSRF_TRUSTED_ORIGINS` instead of the invalid `https://.example.org`.
+
+- The documentation site shows the current FairDM mark as its browser tab icon instead of an old one.
+
+- Crediting a contributor with `Contribution.add_to`, `Contributor.add_to` or `add_contributor` now applies the same rules as the Contributors tab. A superuser, the account that stands for visitors and a role the record's type does not offer are refused, and nothing is saved.
+- Saving a new credit for a superuser, or moving a credit to one, is refused outside debug mode. The check compared the wrong value and never ran. A person made a superuser after being credited keeps their credits, and they can still be edited.
+- A contributor who holds credits can no longer be deleted. Delete or move their credits first, or merge the profile into another. An organization people are credited from is deleted once they are credited from another organization or none and it is removed from the record. Before, deleting them left credits that named nobody. Upgrading deletes any credits that already name no contributor.
+- The help text of a contributor's configuration and of a person's claimed flag now describes what the field holds.
+
+- Undoing the removal of a credit puts back whether the person is in the citation, and is refused when it is sent to a different record from the one the credit was removed from.
+
+- The sample list's type filter offers the sample types the portal has registered, and nothing else. It listed every model of the `fairdm_core` and `demo` apps, measurement types included, and none from a portal's own apps.
+
+- A record is found by the same fields in its list, in the field that chooses it and in the header search. A measurement is found by its local ID in the list and the header search, a project by its identifiers in the field that chooses a project, and a person or an organisation by an alternative name in the people and organisations lists. A registered sample or measurement type's own `search_fields` are searched by the field that chooses its records, once narrowed to the type, as well as by its list.
+
+- Merging two people no longer reads every stored session to sign the discarded person out, and a failure to copy their object permissions rolls the merge back instead of being logged and passed over.
+
+- Claiming a deactivated profile says the profile is deactivated, not banned. Its audit log reason reads "Person is deactivated (is_active=False)."
+- The portal identity's logo fields no longer recommend SVG, which the image field refuses.
+- Strings in the registry, the measurement configuration, plugin pages, permission names, the home page, the fixture upload page, the claiming messages and the project deletion guard can be translated.
+- Superusers and the anonymous account are left out of contributor lists by django-guardian's `ANONYMOUS_USER_NAME`, rather than a fixed `"AnonymousUser"`.
+
+- A portal generated from the portal template shows its own name in development, the name Copier asked for, instead of "FairDM Demo". The local `.env` now sets `DJANGO_SITE_NAME`, as `.env.example` already did for production.
+
+- A plugin whose view names a model of its own now finds its object through that model instead of the record type it is mounted on.
+- Registering two plugins with the same name on one record type now names both plugins and the record type in the error.
+
+- A measurement type built on `BaseMeasurementConfiguration` can supply its own `table_class`, `form_class` or `filterset_class` without resetting the base's field list to `None`; the other components still carry the fields every measurement has.
+- A type's display name and description default to its model's verbose name. A measurement type is no longer named "Measurement", and the description no longer reads "Configuration for <Model>".
+- `fairdm.E501` also reports `regular.user2@example.com`, which the demo's seed data creates with the published password.
+
+- A published dataset can no longer be deleted, public or private. Its delete page says why and offers no way to confirm, the REST API answers `409` with the reason, and the administration interface offers no delete for it. A project that holds a published dataset cannot be deleted either, and its delete page names the published datasets. An unpublished dataset is deleted as before. The refusal is the `fairdm.core.dataset.models.PublishedDatasetProtect` exception, raised before any dataset is deleted, however the deletion is reached.
+
+- A production portal now stops with an error naming the addon when an addon cannot be imported, defines no `__fdm_setup_module__`, or has a setup module that cannot be found. Before, it logged a line and started without the addon. A portal run with `DJANGO_ENV=development` still logs a warning and skips it.
+- `manage.py show_config SETTING` names `portal settings module` for a setting your settings module assigned or changed after `fairdm.setup()`, instead of naming the layer before it.
+- `fairdm.setup()` no longer replaces the `__file__` of your settings module.
+- `manage.py cleanup_permissions` no longer deletes the permissions of proxy models or the ones django-adminactions creates. It takes a new `--dry-run` option that lists the stale permissions and deletes nothing. A dry run can still create a content type the database lacks.
+- Several web containers that start at once no longer run the same migrations at the same time. The image's web start runs the new `manage.py migrate_locked`, which takes a PostgreSQL advisory lock around `migrate`.
+- The wheel no longer contains the `demo` project.
+- Clearing the cache no longer empties the Celery task queue. The cache keeps the database in `REDIS_URL`, the broker uses database `1` and the results database `2`. Set `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` to use other addresses.
+
+- `generate_fake_data --clear` works in a database that holds a published dataset. It unpublishes every dataset in the same transaction before deleting, where it used to fail with `PublishedDatasetProtect` and roll back the whole clear.
+
+- A loop of three or more samples, such as A as a child of B, B of C and C of A, is refused when the last link is saved. Only a direct loop between two samples was refused before.
+
+- The `unit` filter returns a value that is neither a string nor a unit unchanged, instead of raising `UnboundLocalError`.
+
+### Security
+
+- Markdown rendering keeps only the tags, attributes and link schemes in `ALLOWED_HTML_TAGS`, `ALLOWED_HTML_ATTRIBUTES` and `ALLOWED_URL_SCHEMES`. By default images and plain `http:` links are removed, so a description can no longer load an image from another server or link off HTTPS. Add `img` to `ALLOWED_HTML_TAGS` and its attributes to `ALLOWED_HTML_ATTRIBUTES` to allow images again.
+- The `unit` filter returns plain text, and the quantity field widget no longer marks it safe, so a unit symbol is escaped in the unit list instead of inserted as HTML.
+- A form's `Meta.help_text` is escaped before it is shown above the fields. To keep markup in it, pass it through `mark_safe`.
+- The base images are rebuilt from the newest Python and operating-system packages and published as a patch release every Monday, and an image release is refused while the runtime image has a CRITICAL or HIGH vulnerability that has a fix.
+- Breaking for portal images: the base images no longer contain pip. It was never used, since uv installs every package, and it carried old copies of msgpack, urllib3 and setuptools with known vulnerabilities. A portal Dockerfile that runs `pip install` installs with `uv pip install` or `uv sync` instead.
+
+- **A plugin page refuses a record it cannot look up.** An error raised while a plugin page looks up its record now propagates, and a page mounted on a record type whose `get_base_object()` finds no record answers 404. Until now any such error was treated as "no record", the visibility check let a missing record through, and the page opened. Nothing FairDM ships raised one, but a portal's own plugin could. A page mounted on no model still opens without a record.
+
+- Upgrade sqlparse to 0.6.1, which fixes GHSA-xmww-55xg-h3vc in its output filters.
+
+- The site search refuses a visitor who is not signed in once they pass its limits, and runs no search. The results page at `search/` allows 30 searches a minute and answers `429 Too Many Requests` with a `Retry-After` header. The search dialog's results allow 120 requests a minute, as the dialog asks again while a person types, and say in the dialog when to try again. Both share a limit of 1000 a day. The rates are the `search_anon_burst`, `search_panel_anon_burst` and `search_anon_day` entries of `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`. A signed-in person is not limited.
+- An API caller who is not signed in may ask for at most 100 records a page. `FAIRDM_API_ANON_MAX_PAGE_SIZE` sets the cap, and `FAIRDM_API_MAX_PAGE_SIZE` still applies to everyone when it is lower.
+
+- A production portal stops with the new check `fairdm.E802` when a control-room settings dictionary it assigns leaves out `REQUIRE_SUPERUSER: True` and names no `ALLOWED_GROUPS`. The control-room package's own default lets every staff account in, and assigning a whole dictionary dropped FairDM's rule without any message.
+
 ## [v0.11.0] - 2026-12-21
 
 ### Fixed
