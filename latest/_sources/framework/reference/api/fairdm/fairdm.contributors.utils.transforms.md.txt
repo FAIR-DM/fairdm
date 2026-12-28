@@ -90,7 +90,7 @@
 
 ````
 
-````{py:method} import_data(data: dict, instance: fairdm.contributors.models.Contributor | None = None, save: bool = True) -> fairdm.contributors.models.Contributor
+````{py:method} import_data(data: dict, instance: ContributorT | None = None, save: bool = True) -> ContributorT
 :canonical: fairdm.contributors.utils.transforms.BaseTransform.import_data
 :abstractmethod:
 
@@ -112,7 +112,7 @@
 `````{py:class} DataCiteTransform
 :canonical: fairdm.contributors.utils.transforms.DataCiteTransform
 
-Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
+Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fairdm.contributors.models.Contributor`\]
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.DataCiteTransform
 ```
@@ -138,7 +138,7 @@ Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
 `````{py:class} SchemaOrgTransform
 :canonical: fairdm.contributors.utils.transforms.SchemaOrgTransform
 
-Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
+Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fairdm.contributors.models.Contributor`\]
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.SchemaOrgTransform
 ```
@@ -164,7 +164,7 @@ Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
 `````{py:class} CSLJSONTransform
 :canonical: fairdm.contributors.utils.transforms.CSLJSONTransform
 
-Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
+Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fairdm.contributors.models.Contributor`\]
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.CSLJSONTransform
 ```
@@ -190,7 +190,7 @@ Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
 `````{py:class} ORCIDTransform
 :canonical: fairdm.contributors.utils.transforms.ORCIDTransform
 
-Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
+Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fairdm.contributors.models.Person`\]
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.ORCIDTransform
 ```
@@ -243,7 +243,7 @@ Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
 `````{py:class} RORTransform
 :canonical: fairdm.contributors.utils.transforms.RORTransform
 
-Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`
+Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fairdm.contributors.models.Organization`\]
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.RORTransform
 ```

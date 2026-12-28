@@ -166,7 +166,7 @@ Bases: {py:obj}`requests.RequestException`
 ```
 ````
 
-````{py:function} fetch_record(address, headers=None)
+````{py:function} fetch_record(address: str, headers: dict[str, str] | None = None) -> dict[str, typing.Any] | None
 :canonical: fairdm.contributors.services.registries.fetch_record
 
 ```{autodoc2-docstring} fairdm.contributors.services.registries.fetch_record

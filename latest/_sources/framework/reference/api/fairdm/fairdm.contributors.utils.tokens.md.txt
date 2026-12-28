@@ -34,7 +34,7 @@
 ```
 ````
 
-````{py:function} validate_claim_token(token_string: str) -> fairdm.contributors.models.Person | None
+````{py:function} validate_claim_token(token_string: str) -> fairdm.contributors.models.Person
 :canonical: fairdm.contributors.utils.tokens.validate_claim_token
 
 ```{autodoc2-docstring} fairdm.contributors.utils.tokens.validate_claim_token

@@ -477,6 +477,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="basetransform">
 <h2><a class="reference internal" href="api/fairdm/fairdm.contributors.utils.transforms.html#fairdm.contributors.utils.transforms.BaseTransform" title="fairdm.contributors.utils.transforms.BaseTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseTransform</span></code></a><a class="headerlink" aria-label="Link to this heading: BaseTransform" href="#basetransform" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">BaseTransform</span></code> is the base class. A transform is an instance, so you call <code class="docutils literal notranslate"><span class="pre">DataCiteTransform().export(...)</span></code>.</p>
+<p>Its type parameter is the kind of contributor <code class="docutils literal notranslate"><span class="pre">import_data</span></code> takes and returns, for type checkers: <code class="docutils literal notranslate"><span class="pre">ORCIDTransform</span></code> subclasses <code class="docutils literal notranslate"><span class="pre">BaseTransform[Person]</span></code>, <code class="docutils literal notranslate"><span class="pre">RORTransform</span></code> subclasses <code class="docutils literal notranslate"><span class="pre">BaseTransform[Organization]</span></code>, and a transform that makes either subclasses <code class="docutils literal notranslate"><span class="pre">BaseTransform[Contributor]</span></code>.</p>
 <section id="basetransform-export">
 <span id="basetransformexport"></span><h3><code class="docutils literal notranslate"><span class="pre">BaseTransform.export</span></code><a class="headerlink" aria-label="Link to this heading: BaseTransform.export" href="#basetransform-export" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -493,8 +494,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">import_data(data,</span> <span class="pre">instance=None,</span> <span class="pre">save=True)</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">instance</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> and <code class="docutils literal notranslate"><span class="pre">save</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Converts external data to a contributor, updating <code class="docutils literal notranslate"><span class="pre">instance</span></code> when given and saving when <code class="docutils literal notranslate"><span class="pre">save</span></code> is true. A subclass overrides it.</p></li>
-<li><p><strong>Accepts</strong>: The external data.</p></li>
-<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">Contributor</span></code>.</p></li>
+<li><p><strong>Accepts</strong>: The external data, and an <code class="docutils literal notranslate"><span class="pre">instance</span></code> of the transform’s kind of contributor.</p></li>
+<li><p><strong>Returns</strong>: A contributor of the transform’s kind.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> unless overridden.</p></li>
 </ul>
 </section>

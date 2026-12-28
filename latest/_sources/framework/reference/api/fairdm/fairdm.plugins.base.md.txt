@@ -157,7 +157,7 @@ Bases: {py:obj}`django.contrib.auth.mixins.PermissionRequiredMixin`, {py:obj}`dj
 
 ````{py:attribute} page_title
 :canonical: fairdm.plugins.base.Plugin.page_title
-:type: typing.ClassVar[str]
+:type: django_stubs_ext.StrOrPromise
 :value: <Multiline-String>
 
 ```{autodoc2-docstring} fairdm.plugins.base.Plugin.page_title
