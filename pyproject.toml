@@ -276,8 +276,6 @@ exclude = [
     "tests/settings.py",
     "fairdm/conf/*",
     "^fairdm/contrib/",
-    # Excluded while it was in fairdm/contrib; it reports 72 errors when checked.
-    "^fairdm/contributors/",
     ".*/plugins\\.py$",
 ]
 plugins = ["mypy_django_plugin.main"]

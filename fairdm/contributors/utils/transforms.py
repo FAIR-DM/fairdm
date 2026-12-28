@@ -23,7 +23,7 @@ from fairdm.core.vocabularies import (
 )
 
 
-class BaseTransform:
+class BaseTransform[ContributorT: Contributor]:
     """Base class for bidirectional contributor data transformations.
 
     Provides utilities for converting between external data formats and
@@ -73,8 +73,8 @@ class BaseTransform:
         raise NotImplementedError(f"{self.__class__.__name__} must implement export()")
 
     def import_data(
-        self, data: dict, instance: Contributor | None = None, save: bool = True
-    ) -> Contributor:
+        self, data: dict, instance: ContributorT | None = None, save: bool = True
+    ) -> ContributorT:
         """Import external format data into a Contributor instance.
 
         Args:
@@ -104,7 +104,7 @@ class BaseTransform:
         return isinstance(data, dict)
 
 
-class DataCiteTransform(BaseTransform):
+class DataCiteTransform(BaseTransform[Contributor]):
     """Bidirectional transformation for DataCite Metadata Schema 4.4.
 
     Converts between Contributor objects and DataCite creator/contributor format.
@@ -120,7 +120,7 @@ class DataCiteTransform(BaseTransform):
         Returns:
             dict: DataCite-formatted contributor metadata
         """
-        data = {
+        data: dict[str, Any] = {
             "name": contributor.name,
             "nameType": (
                 "Organizational"
@@ -209,7 +209,7 @@ class DataCiteTransform(BaseTransform):
         return instance
 
 
-class SchemaOrgTransform(BaseTransform):
+class SchemaOrgTransform(BaseTransform[Contributor]):
     """Bidirectional transformation for Schema.org JSON-LD format.
 
     Converts between Contributor objects and Schema.org Person/Organization types.
@@ -226,7 +226,7 @@ class SchemaOrgTransform(BaseTransform):
             dict: Schema.org formatted data
         """
         if isinstance(contributor, Person):
-            data = {
+            data: dict[str, Any] = {
                 "@type": "Person",
                 "name": contributor.name,
             }
@@ -269,10 +269,10 @@ class SchemaOrgTransform(BaseTransform):
                 data["address"]["addressLocality"] = contributor.city  # type: ignore[attr-defined]
             if contributor.country:  # type: ignore[attr-defined]
                 data["address"]["addressCountry"] = str(contributor.country.code)  # type: ignore[attr-defined]
-        elif hasattr(contributor, "city") and contributor.city:  # type: ignore[attr-defined]
+        elif hasattr(contributor, "city") and contributor.city:
             data["address"] = {
                 "@type": "PostalAddress",
-                "addressLocality": contributor.city,  # type: ignore[attr-defined]
+                "addressLocality": contributor.city,
             }
             if contributor.country:  # type: ignore[attr-defined]
                 data["address"]["addressCountry"] = str(contributor.country.code)  # type: ignore[attr-defined]
@@ -345,7 +345,7 @@ class SchemaOrgTransform(BaseTransform):
         return instance
 
 
-class CSLJSONTransform(BaseTransform):
+class CSLJSONTransform(BaseTransform[Contributor]):
     """Bidirectional transformation for CSL-JSON (Citation Style Language) format.
 
     Converts between Contributor objects and CSL-JSON author/contributor format.
@@ -434,7 +434,7 @@ class CSLJSONTransform(BaseTransform):
         return instance
 
 
-class ORCIDTransform(BaseTransform):
+class ORCIDTransform(BaseTransform[Person]):
     """Bidirectional transformation for ORCID Public API v3.0 data.
 
     Converts between Person objects and ORCID API response format.
@@ -658,7 +658,7 @@ class ORCIDTransform(BaseTransform):
         return person, created
 
 
-class RORTransform(BaseTransform):
+class RORTransform(BaseTransform[Organization]):
     """Bidirectional transformation for ROR (Research Organization Registry) API data.
 
     Converts between Organization objects and ROR API response format. Records are read in
@@ -733,7 +733,7 @@ class RORTransform(BaseTransform):
             f"https://ror.org/{self.clean_ror_id(ror_value)}" if ror_value else None
         )
 
-        data = {
+        data: dict[str, Any] = {
             "id": ror_url,
             "name": contributor.name,
         }
@@ -747,21 +747,21 @@ class RORTransform(BaseTransform):
             ]
 
         addresses = []
-        if hasattr(contributor, "city") and contributor.city:  # type: ignore[attr-defined]
-            address = {"city": contributor.city}  # type: ignore[attr-defined]
+        if hasattr(contributor, "city") and contributor.city:
+            address: dict[str, Any] = {"city": contributor.city}
 
-            if getattr(contributor, "location", None) is not None:
-                address["lat"] = contributor.location.y  # type: ignore[attr-defined]
-                address["lng"] = contributor.location.x  # type: ignore[attr-defined]
+            if (location := getattr(contributor, "location", None)) is not None:
+                address["lat"] = location.y
+                address["lng"] = location.x
 
             addresses.append(address)
 
         if addresses:
             data["addresses"] = addresses
 
-        if hasattr(contributor, "country") and contributor.country:  # type: ignore[attr-defined]
+        if hasattr(contributor, "country") and contributor.country:
             data["country"] = {
-                "country_code": str(contributor.country.code),  # type: ignore[attr-defined]
+                "country_code": str(contributor.country.code),
             }
 
         links = list(contributor.links) if contributor.links else []

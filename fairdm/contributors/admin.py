@@ -880,7 +880,7 @@ class WithheldProfileAdmin(admin.ModelAdmin):
 
     list_display = ["person", "withheld_by", "added"]
     fields = ["person", "withheld_by", "added"]
-    readonly_fields = fields
+    readonly_fields = fields  # type: ignore[assignment]
     ordering = ["-added"]
 
     def has_add_permission(self, request):

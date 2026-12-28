@@ -98,7 +98,8 @@ class PersonQuerySet(PrefetchPolymorphicQuerySet):
 
 
 class UserManager(
-    BaseUserManager, PrefetchPolymorphicManager.from_queryset(PersonQuerySet)
+    BaseUserManager,
+    PrefetchPolymorphicManager.from_queryset(PersonQuerySet),  # type: ignore[misc]
 ):
     """Manager for the Person model, which has no username field.
 
@@ -187,7 +188,7 @@ class UserManager(
         extra_fields.setdefault("name", f"{first_name} {last_name}".strip())
 
         user = self.model(**extra_fields)
-        user.set_unusable_password()
+        user.set_unusable_password()  # type: ignore[attr-defined]
         user.save(using=self._db)
         return user
 
@@ -252,7 +253,9 @@ class AffiliationQuerySet(models.QuerySet):
         )
 
 
-class AffiliationManager(models.Manager.from_queryset(AffiliationQuerySet)):
+class AffiliationManager(
+    models.Manager.from_queryset(AffiliationQuerySet),  # type: ignore[misc]
+):
     """Manager for the Affiliation model, exposing the ``AffiliationQuerySet`` filters.
 
     ``primary()`` returns one affiliation or None, so it cannot be chained further.
@@ -341,7 +344,9 @@ class ContributionQuerySet(OrderedModelQuerySet):
         ).order_by("order", "pk")
 
 
-class ContributionManager(OrderedModelManager.from_queryset(ContributionQuerySet)):
+class ContributionManager(
+    OrderedModelManager.from_queryset(ContributionQuerySet),  # type: ignore[misc]
+):
     """Manager for the Contribution model, with the ordered-model methods and the ``ContributionQuerySet`` filters."""
 
 

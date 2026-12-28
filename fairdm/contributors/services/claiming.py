@@ -182,7 +182,7 @@ def join_profile(
             reason = "Person's name is withheld."
         else:
             reason = ""
-        if not reason:
+        if locked is not None and not reason:
             others = list(account.alternative_names or [])
             for name in (locked.name, *(locked.alternative_names or [])):
                 if name and name != account.name and name not in others:

@@ -5,6 +5,7 @@ found.
 import hashlib
 import re
 from email.utils import parsedate_to_datetime
+from typing import Any
 
 import requests
 from django.core.cache import cache
@@ -77,7 +78,9 @@ def seconds_to_wait(retry_after):
     return max(0, int((until - timezone.now()).total_seconds()))
 
 
-def fetch_record(address, headers=None):
+def fetch_record(
+    address: str, headers: dict[str, str] | None = None
+) -> dict[str, Any] | None:
     """Fetch one registry record for a profile, uncached, as the sync and the transforms
     do.
 
@@ -106,7 +109,8 @@ def fetch_record(address, headers=None):
             retry_after=seconds_to_wait(response.headers.get("Retry-After")),
         )
     response.raise_for_status()
-    return response.json()
+    record: dict[str, Any] = response.json()
+    return record
 
 
 class RegistryUnavailable(Exception):

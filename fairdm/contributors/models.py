@@ -69,7 +69,9 @@ def contributor_permissions_default() -> dict:
     return {}
 
 
-class Contributor(PolymorphicMixin, PolymorphicModel):
+class Contributor(  # type: ignore[django-manager-missing]
+    PolymorphicMixin, PolymorphicModel
+):
     """A person or organisation credited on projects, datasets, samples or measurements.
 
     Holds the public information needed for attribution and publication, aligned with the
@@ -223,7 +225,7 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
         help_text=_("The date and time this record was last modified."),
     )
 
-    class Meta:  # type: ignore[no-redef]
+    class Meta:
         ordering = ["name"]
         verbose_name = _("contributor")
         verbose_name_plural = _("contributors")
@@ -758,7 +760,9 @@ class Contributor(PolymorphicMixin, PolymorphicModel):
         return Contribution.add_to(self, obj, roles)
 
 
-class Person(PreferencesMixin, AbstractUser, Contributor):
+class Person(  # type: ignore[django-manager-missing]
+    PreferencesMixin, AbstractUser, Contributor
+):
     """An individual contributor who can also sign in as a user.
 
     A person may be a ghost (no email), invited (email, unclaimed), claimed, or inactive.
@@ -778,9 +782,9 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
 
     DEFAULT_IDENTIFIER = ORCID
 
-    objects = UserManager()  # type: ignore[var-annotated]
+    objects = UserManager()  # type: ignore[misc]
 
-    email = models.EmailField(
+    email = models.EmailField(  # type: ignore[assignment]
         _("email address"),
         help_text=_(
             "The person's email address. Null for an unclaimed profile created for "
@@ -806,7 +810,7 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-    username = None
+    username = None  # type: ignore[assignment]
 
     class Meta(AbstractUser.Meta):
         constraints = [
@@ -984,7 +988,7 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
         Returns:
             The social account, or None when there is none.
         """
-        qs = self.socialaccount_set.filter(provider=provider)  # type: ignore[attr-defined]
+        qs = self.socialaccount_set.filter(provider=provider)
         return qs.get() if qs else None
 
     def primary_affiliation(self):
@@ -1154,7 +1158,7 @@ class Person(PreferencesMixin, AbstractUser, Contributor):
         Reads ``socialaccount_set.all()``, so a listing that prefetches it costs no query per
         person.
         """
-        return any(a.provider == "orcid" for a in self.socialaccount_set.all())  # type: ignore[attr-defined]
+        return any(a.provider == "orcid" for a in self.socialaccount_set.all())
 
     def icon(self):
         """Return the icon name, showing whether the ORCID iD is authenticated.
@@ -1223,7 +1227,7 @@ class Affiliation(models.Model):
         department: The department or group within the organization, free text.
     """
 
-    objects = AffiliationManager()  # type: ignore[var-annotated]
+    objects = AffiliationManager()
     tracker = FieldTracker()
 
     class MembershipType(models.IntegerChoices):
@@ -1506,7 +1510,7 @@ class OrganizationRequest(models.Model):
         return f"{self.person} - {self.organization}"
 
 
-class Organization(Contributor):
+class Organization(Contributor):  # type: ignore[django-manager-missing]
     """A contributor that represents a group of people, such as a university, institute, company or agency.
 
     An organisation can have members and sub-organisations, such as departments or research groups.
@@ -1524,9 +1528,13 @@ class Organization(Contributor):
     DEFAULT_IDENTIFIER = ROR
     is_organization = True
 
-    objects = PrefetchPolymorphicManager.from_queryset(OrganizationQuerySet)()  # type: ignore[assignment,misc]
+    objects = (  # type: ignore[django-manager-missing,misc]
+        PrefetchPolymorphicManager.from_queryset(
+            OrganizationQuerySet,  # type: ignore[arg-type]
+        )()
+    )
 
-    type = models.CharField(
+    type = models.CharField(  # type: ignore[assignment]
         max_length=32,
         choices=OrganizationType.choices,
         null=True,
@@ -1568,7 +1576,7 @@ class Organization(Contributor):
         db_index=True,
     )
 
-    country = CountryField(
+    country = CountryField(  # type: ignore[call-overload]
         blank_label=_("(Select a country)"),
         verbose_name=_("country"),
         help_text=_("The country where the organization is based."),
@@ -1823,7 +1831,7 @@ class Organization(Contributor):
         """
         if not getattr(user, "is_authenticated", False):
             return False
-        return (
+        return (  # type: ignore[no-any-return]
             self.affiliations.current()
             .filter(person_id=user.pk, type__gte=Affiliation.MembershipType.MEMBER)
             .exists()
@@ -1840,7 +1848,7 @@ class Organization(Contributor):
         """
         if not getattr(user, "is_authenticated", False):
             return False
-        return (
+        return (  # type: ignore[no-any-return]
             self.affiliations.current()
             .filter(person_id=user.pk, type__gte=Affiliation.MembershipType.ADMIN)
             .exists()

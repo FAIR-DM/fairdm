@@ -283,7 +283,7 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
         UserObjectPermission.objects.assign_perm(
             perm.permission.codename,
             keep,
-            perm.content_object,
+            perm.content_object,  # type: ignore[arg-type]
         )
 
 
