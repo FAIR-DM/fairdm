@@ -468,19 +468,20 @@ class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
         assert received.profile == keep_person
         assert invitation.profile == keep_person
 
-    def test_a_claim_between_the_two_people_is_dropped(
+    def test_a_claim_the_survivor_made_on_the_discarded_person_is_left_without_a_profile(
         self, db, keep_person, discard_person
     ):
         from fairdm.contrib.onboarding.models import ProfileClaim
         from fairdm.contributors.services.merge import merge_persons
 
-        ProfileClaim.objects.create(
+        claim = ProfileClaim.objects.create(
             claimant=keep_person, profile=discard_person, profile_name="D", evidence="name"
         )
 
         merge_persons(keep_person, discard_person)
 
-        assert not ProfileClaim.objects.exists()
+        claim.refresh_from_db()
+        assert (claim.claimant, claim.profile) == (keep_person, None)
 
 
 class TestMergeLeavesTheAccountStateAlone:

@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from fairdm.contrib.activity.receivers import CLAIM_APPROVED, CLAIM_DECLINED, record
 from fairdm.contrib.identity.models import Identity
 from fairdm.contributors.exceptions import ClaimingError
 from fairdm.contributors.models import (
@@ -190,6 +191,12 @@ class Reviewing:
                     locked.decided_by = self.by
                     locked.decided = timezone.now()
                     locked.save(update_fields=["status", "decided", "decided_by"])
+                    record(
+                        self.by,
+                        CLAIM_APPROVED,
+                        target=locked.claimant,
+                        description=locked.profile_name,
+                    )
                     transaction.on_commit(lambda: self.notify(locked, ""), robust=True)
         if refusal:
             raise ReviewRefused(refusal)
@@ -222,6 +229,12 @@ class Reviewing:
                 locked.decision_note = reason
                 locked.save(
                     update_fields=["status", "decided", "decided_by", "decision_note"]
+                )
+                record(
+                    self.by,
+                    CLAIM_DECLINED,
+                    target=locked.claimant,
+                    description=locked.profile_name,
                 )
                 transaction.on_commit(lambda: self.notify(locked, reason), robust=True)
         if refusal:

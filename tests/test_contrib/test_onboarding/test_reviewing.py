@@ -323,6 +323,36 @@ class TestApproveClaim:
         assert len(mail.outbox) == 1
 
 
+class TestDecisionsAreRecorded:
+    def test_an_approval_is_recorded_with_who_decided_and_on_whose_claim(
+        self, reviewing, manager, claim, claimant
+    ):
+        from actstream.models import Action
+
+        from fairdm.contrib.activity.receivers import CLAIM_APPROVED
+
+        reviewing.approve_claim(claim)
+
+        recorded = Action.objects.get(verb=CLAIM_APPROVED)
+        assert (recorded.actor, recorded.target) == (manager, claimant)
+        assert "Lena Hoffmann" in recorded.description
+
+    def test_a_decline_is_recorded_and_a_refused_decision_is_not(
+        self, reviewing, manager, claim, claimant
+    ):
+        from actstream.models import Action
+
+        from fairdm.contrib.activity.receivers import CLAIM_APPROVED, CLAIM_DECLINED
+
+        reviewing.decline_claim(claim)
+        with pytest.raises(ReviewRefused):
+            reviewing.approve_claim(claim)
+
+        recorded = Action.objects.get(verb=CLAIM_DECLINED)
+        assert (recorded.actor, recorded.target) == (manager, claimant)
+        assert not Action.objects.filter(verb=CLAIM_APPROVED).exists()
+
+
 class TestDeclineClaim:
     def test_the_claim_is_declined_with_who_when_and_why_and_the_profile_stays(
         self, reviewing, manager, claim, profile

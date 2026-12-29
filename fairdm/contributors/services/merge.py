@@ -313,21 +313,22 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
 def _reassign_requests(keep: Person, discard: Person) -> None:
     """Move the claims and invitations that wait on the discarded person to the survivor.
 
-    A claim between the two people has nothing left to ask for and is deleted.
+    A claim between the two people has nothing left to ask for. One the survivor made on the
+    discarded person loses its profile, and one the discarded person made on the survivor
+    goes with them, as they would without this function.
 
     Args:
         keep: The person who remains.
         discard: The person merged into ``keep``.
     """
-    from django.db.models import Q
-
     from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
 
-    ProfileClaim.objects.filter(
-        Q(claimant=keep, profile=discard) | Q(claimant=discard, profile=keep)
-    ).delete()
-    ProfileClaim.objects.filter(claimant=discard).update(claimant=keep)
-    ProfileClaim.objects.filter(profile=discard).update(profile=keep)
+    ProfileClaim.objects.filter(claimant=discard).exclude(profile=keep).update(
+        claimant=keep
+    )
+    ProfileClaim.objects.filter(profile=discard).exclude(claimant=keep).update(
+        profile=keep
+    )
     Invitation.objects.filter(profile=discard).update(profile=keep)
 
 
