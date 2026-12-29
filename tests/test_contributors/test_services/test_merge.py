@@ -342,44 +342,145 @@ class TestMergeGuards:
         assert Person.objects.filter(pk=discard_person.pk).exists()
 
 
-class TestMergeRefusesToDiscardAnAccountForPeopleCare:
+class TestMergeByARoleHolder:
     @pytest.fixture
     def account(self, db):
         from fairdm.factories import PersonFactory
 
         return PersonFactory(email="claimed@example.org", is_claimed=True, password="x")
 
-    def test_a_community_manager_cannot_discard_an_account(
+    def test_a_community_manager_may_discard_an_account(
         self, db, keep_person, account, community_manager
+    ):
+        from fairdm.contributors.models import Person
+        from fairdm.contributors.services.merge import merge_persons
+
+        merge_persons(keep_person, account, initiated_by=community_manager)
+
+        assert not Person.objects.filter(pk=account.pk).exists()
+
+    @pytest.mark.parametrize("kind", ["superuser", "role holder"])
+    def test_a_community_manager_cannot_discard_a_superuser_or_a_role_holder(
+        self, db, keep_person, community_manager, kind
+    ):
+        from django.contrib.auth.models import Group
+
+        from fairdm.contributors.exceptions import ClaimingError
+        from fairdm.contributors.models import Person
+        from fairdm.contributors.services.merge import merge_persons
+        from fairdm.factories import PersonFactory
+
+        target = PersonFactory(
+            email="target@example.org",
+            is_claimed=True,
+            password="x",
+            is_superuser=kind == "superuser",
+        )
+        if kind == "role holder":
+            target.groups.add(Group.objects.get(name="Data Curator"))
+
+        with pytest.raises(ClaimingError):
+            merge_persons(keep_person, target, initiated_by=community_manager)
+
+        assert Person.objects.filter(pk=target.pk).exists()
+
+    def test_a_role_holder_cannot_merge_a_profile_into_their_own_account(
+        self, db, discard_person, community_manager
     ):
         from fairdm.contributors.exceptions import ClaimingError
         from fairdm.contributors.models import Person
         from fairdm.contributors.services.merge import merge_persons
 
         with pytest.raises(ClaimingError):
-            merge_persons(keep_person, account, initiated_by=community_manager)
+            merge_persons(
+                community_manager, discard_person, initiated_by=community_manager
+            )
 
-        assert Person.objects.filter(pk=account.pk).exists()
+        assert Person.objects.filter(pk=discard_person.pk).exists()
 
-    def test_a_superuser_may_discard_an_account(
-        self, db, keep_person, account, superuser
+    def test_a_person_may_still_join_a_profile_to_their_own_account_by_proof(
+        self, db, discard_person, community_manager
+    ):
+        from fairdm.contributors.models import ClaimMethod, Person
+        from fairdm.contributors.services.merge import merge_persons
+
+        merge_persons(
+            community_manager,
+            discard_person,
+            method=ClaimMethod.ORCID,
+            initiated_by=community_manager,
+        )
+
+        assert not Person.objects.filter(pk=discard_person.pk).exists()
+
+    def test_a_superuser_may_merge_a_profile_into_their_own_account(
+        self, db, discard_person, superuser
     ):
         from fairdm.contributors.models import Person
         from fairdm.contributors.services.merge import merge_persons
 
-        merge_persons(keep_person, account, initiated_by=superuser)
+        merge_persons(superuser, discard_person, initiated_by=superuser)
 
-        assert not Person.objects.filter(pk=account.pk).exists()
+        assert not Person.objects.filter(pk=discard_person.pk).exists()
 
-    def test_a_community_manager_may_discard_a_profile_nobody_can_sign_in_to(
+    def test_the_merge_is_recorded_naming_who_did_it_and_on_whom(
         self, db, keep_person, discard_person, community_manager
     ):
-        from fairdm.contributors.models import Person
+        from actstream.models import Action
+
+        from fairdm.contrib.activity.receivers import MERGED
         from fairdm.contributors.services.merge import merge_persons
 
         merge_persons(keep_person, discard_person, initiated_by=community_manager)
 
-        assert not Person.objects.filter(pk=discard_person.pk).exists()
+        recorded = Action.objects.get(verb=MERGED)
+        assert recorded.actor == community_manager
+        assert recorded.target == keep_person
+        assert recorded.public is False
+        assert "Discard Person" in recorded.description
+
+
+class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
+    def test_a_pending_claim_and_an_invitation_move_to_the_survivor(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+        from fairdm.contributors.services.merge import merge_persons
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory(is_claimed=True, password="x")
+        made = ProfileClaim.objects.create(
+            claimant=discard_person, profile=other, profile_name="Other", evidence="name"
+        )
+        received = ProfileClaim.objects.create(
+            claimant=other, profile=discard_person, profile_name="Discard", evidence="name"
+        )
+        invitation = Invitation.objects.create(
+            profile=discard_person, email="discard@example.org"
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        made.refresh_from_db()
+        received.refresh_from_db()
+        invitation.refresh_from_db()
+        assert made.claimant == keep_person
+        assert received.profile == keep_person
+        assert invitation.profile == keep_person
+
+    def test_a_claim_between_the_two_people_is_dropped(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.onboarding.models import ProfileClaim
+        from fairdm.contributors.services.merge import merge_persons
+
+        ProfileClaim.objects.create(
+            claimant=keep_person, profile=discard_person, profile_name="D", evidence="name"
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        assert not ProfileClaim.objects.exists()
 
 
 class TestMergeLeavesTheAccountStateAlone:

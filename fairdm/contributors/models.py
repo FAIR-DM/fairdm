@@ -856,6 +856,28 @@ class Person(  # type: ignore[django-manager-missing]
             return False
         return PortalRoles.cares_for_accounts(user)
 
+    def account_may_be_changed_by(self, user) -> bool:
+        """Say whether a user may change this person's email address or merge them away.
+
+        Anyone who may look after the account (:meth:`may_be_cared_for_by`) may. A profile nobody
+        holds as an account (:meth:`holds_an_account`) can also be changed by other staff with
+        the right to change people, so it can be given the address an invitation is sent to, but
+        not when it is a superuser's or another role holder's.
+
+        Args:
+            user: The user, or an anonymous user for a visitor.
+
+        Returns:
+            True when the user may change the address or merge the person away.
+        """
+        if self.may_be_cared_for_by(user):
+            return True
+        return (
+            not self.holds_an_account()
+            and not PortalRoles.holds_any(self)
+            and not PortalRoles.cares_for_accounts(user)
+        )
+
     def is_editable_by(self, user) -> bool:
         """Say whether a user may edit this profile: the person it describes, or a community manager.
 

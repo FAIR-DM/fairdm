@@ -30,6 +30,12 @@ logger = logging.getLogger(__name__)
 EDITED = "edited"
 PUBLISHED = "published"
 JOINED = "joined"
+EMAIL_CHANGED = "changed the email address of"
+DEACTIVATED = "deactivated"
+REACTIVATED = "reactivated"
+MERGED = "merged into"
+CLAIM_APPROVED = "approved the claim of"
+CLAIM_DECLINED = "declined the claim of"
 
 UNREPORTED_FIELDS = frozenset({"modified", "visibility", "published"})
 """Fields whose change is not an edit: a timestamp, and two with lines of their own."""
@@ -44,17 +50,20 @@ RELATED_MODELS = (
 )
 
 
-def record(actor, verb, target=None):
+def record(actor, verb, target=None, description=""):
     """Record one action, not public, and never raise.
 
     Args:
-        actor: The object the action is about.
-        verb: One of ``EDITED``, ``PUBLISHED`` or ``JOINED``.
+        actor: The object the action is about, or the person who did it.
+        verb: One of the verbs of this module, such as ``EDITED`` or ``MERGED``.
         target: The object the action was done to, if any.
+        description: What else the record says, such as the address or the name involved.
     """
     try:
         with transaction.atomic():
-            action.send(actor, verb=verb, target=target, public=False)
+            action.send(
+                actor, verb=verb, target=target, description=description, public=False
+            )
     except Exception:
         logger.exception("Could not record %r for %r", verb, actor)
 
