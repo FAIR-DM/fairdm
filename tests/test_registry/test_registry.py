@@ -81,6 +81,17 @@ class TestRegistration:
             clean_registry.register(NotSampleModel, config)
 
 
+    @pytest.mark.parametrize("name", ["project", "dataset", "organization"])
+    def test_a_type_named_like_a_core_listing_is_refused(
+        self, clean_registry, monkeypatch, name
+    ):
+        monkeypatch.setattr(RockSample._meta, "model_name", name)
+        config = ModelConfiguration(model=RockSample, fields=[])
+
+        with pytest.raises(ConfigurationError, match="listing"):
+            clean_registry.register(RockSample, config)
+
+
 class TestLookup:
     def test_get_for_model_distinguishes_models(self, clean_registry):
         sample_config = ModelConfiguration(model=TestSample, fields=["test_field"])

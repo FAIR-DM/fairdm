@@ -879,7 +879,7 @@ class JobDetail(JobPage):
         """
         written = job.status in (ImportJob.Status.IMPORTED, ImportJob.Status.UNDONE)
         labels = {
-            ImportRow.Outcome.PROBLEM: _("Need changes"),
+            ImportRow.Outcome.PROBLEM: _("Needs changes"),
             ImportRow.Outcome.NEW: _("Added") if written else _("New"),
             ImportRow.Outcome.UPDATE: _("Updated"),
             ImportRow.Outcome.UNCHANGED: _("Unchanged"),
