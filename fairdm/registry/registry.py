@@ -13,6 +13,9 @@ if TYPE_CHECKING:
 
 from fairdm.registry.config import ModelConfiguration
 
+#: Model names whose ``<name>-list`` address belongs to a page the portal ships.
+RESERVED_LISTING_SLUGS = ("project", "dataset", "organization", "people")
+
 
 def _caller_location() -> str:
     """Return the module and qualified name that called into the registry.
@@ -94,6 +97,14 @@ class FairDMRegistry:
                 f"{model_class.__name__} must be a concrete subclass of "
                 f"fairdm.core.sample.models.Sample or "
                 f"fairdm.core.measurement.models.Measurement",
+                model=model_class,
+            )
+
+        slug = model_class._meta.model_name
+        if slug in RESERVED_LISTING_SLUGS:
+            raise ConfigurationError(
+                f"{model_class.__name__} would take the address name '{slug}-list', "
+                f"which the portal's own listing uses. Rename the model.",
                 model=model_class,
             )
 

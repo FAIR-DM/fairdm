@@ -564,3 +564,20 @@ class TestRorChoiceField:
         form = RorForm(data={"ror": "https://ror.org/04z8jg394"})
 
         assert form.is_valid(), form.errors
+
+
+@pytest.mark.django_db
+class TestFieldGivenAQueryset:
+    def test_the_queryset_is_kept_and_the_library_is_not_handed_it(self, monkeypatch):
+        from unittest import mock
+
+        from fairdm.core.dataset.models import Dataset
+
+        logger = mock.Mock()
+        monkeypatch.setattr("django_tomselect.forms.logger", logger)
+
+        field = DatasetChoiceField(queryset=Dataset.all_objects.none())
+
+        logger.warning.assert_not_called()
+        assert field.queryset.model is Dataset
+        assert not field.queryset.exists()

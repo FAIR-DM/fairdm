@@ -177,7 +177,12 @@ class RecordFieldMixin:
         self.form = None
         self.field_name = ""
         kwargs.setdefault("label", self.label)
+        # A form built from a model hands every field its queryset, which the library
+        # warns about. The field keeps it for `allowed()` when there is no request.
+        queryset = kwargs.pop("queryset", None)
         super().__init__(*args, config=self.build_config(), **kwargs)
+        if queryset is not None:
+            self.queryset = queryset
 
     def build_config(self):
         """Return the look and the address shared by the fields of every kind.

@@ -1530,3 +1530,20 @@ class TestAddonContractCheck:
         assert [(w.id, w.obj) for w in found] == [("fairdm.W900", name)]
         assert "NON_PRODUCTION_ENVIRONMENTS" in found[0].msg
         assert "fairdm.conf.environment" in found[0].msg
+
+
+@pytest.mark.django_db
+class TestNewPortalCheckOutput:
+    """A new portal prints only warnings its developer can act on."""
+
+    def test_check_prints_no_warning_but_the_lookup_contact(self):
+        from django.conf import settings
+        from django.core.checks import WARNING, run_checks
+
+        loud = [
+            m.id
+            for m in run_checks()
+            if m.level >= WARNING and m.id not in settings.SILENCED_SYSTEM_CHECKS
+        ]
+
+        assert loud == ["literature_ui.W001"]

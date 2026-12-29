@@ -299,13 +299,10 @@ class Plugin(PermissionRequiredMixin, View):
         if self.registered_model:
             models.append(self.registered_model)
         for meta in (model._meta for model in models):
-            for candidate in (f"{meta.model_name}-list", f"{meta.model_name}s"):
-                with contextlib.suppress(NoReverseMatch):
-                    href = django_reverse(candidate)
-                    text = capfirst(meta.verbose_name_plural)
-                    breadcrumbs.append({"text": text, "href": href})
-                    break
-            if breadcrumbs:
+            with contextlib.suppress(NoReverseMatch):
+                href = django_reverse(f"{meta.model_name}-list")
+                text = capfirst(meta.verbose_name_plural)
+                breadcrumbs.append({"text": text, "href": href})
                 break
 
         if obj is not None:
