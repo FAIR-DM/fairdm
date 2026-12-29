@@ -299,6 +299,7 @@ The registry checks a configuration when it is built and when it is registered, 
 | A class that does not subclass the base its component requires. | `ConfigurationError` | Built |
 | An `admin_class` that is not `SampleChildAdmin` or `MeasurementChildAdmin` for the type's kind. | `ConfigurationError` | Built |
 | An abstract model, `Sample` or `Measurement` itself, or a model that extends neither. | `ConfigurationError` | Registered |
+| A model named `Project`, `Dataset`, `Organization` or `People`, whose `<name>-list` address belongs to a page FairDM ships. | `ConfigurationError` | Registered |
 | A model that is already registered. | `DuplicateRegistrationError` | Registered |
 | A class passed to `register` with no `model`. | `ValueError` | Registered |
 

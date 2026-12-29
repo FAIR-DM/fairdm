@@ -39,6 +39,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`RESERVED_LISTING_SLUGS <fairdm.registry.registry.RESERVED_LISTING_SLUGS>`
+  - ```{autodoc2-docstring} fairdm.registry.registry.RESERVED_LISTING_SLUGS
+    :summary:
+    ```
 * - {py:obj}`registry <fairdm.registry.registry.registry>`
   - ```{autodoc2-docstring} fairdm.registry.registry.registry
     :summary:
@@ -46,6 +50,16 @@
 ````
 
 ### API
+
+````{py:data} RESERVED_LISTING_SLUGS
+:canonical: fairdm.registry.registry.RESERVED_LISTING_SLUGS
+:value: >
+   ('project', 'dataset', 'organization', 'people')
+
+```{autodoc2-docstring} fairdm.registry.registry.RESERVED_LISTING_SLUGS
+```
+
+````
 
 `````{py:class} FairDMRegistry()
 :canonical: fairdm.registry.registry.FairDMRegistry
