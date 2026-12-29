@@ -1935,12 +1935,22 @@ class TestPersonIsEditableBy:
 
         assert person.is_editable_by(community_manager) is True
 
-    def test_a_community_manager_may_not_edit_a_person_with_an_active_account(
+    def test_a_community_manager_may_edit_a_person_with_an_active_account(
         self, community_manager
     ):
         person = PersonFactory(is_active=True, is_claimed=True, password="x")
 
-        assert person.is_editable_by(community_manager) is False
+        assert person.is_editable_by(community_manager) is True
+
+    def test_a_community_manager_may_not_edit_a_superuser_or_another_role_holder(
+        self, community_manager
+    ):
+        root = PersonFactory(is_superuser=True, is_staff=True, password="x")
+        curator = PersonFactory(is_active=True, is_claimed=True, password="x")
+        curator.groups.add(Group.objects.get(name=PortalRoles.DATA_CURATOR.name))
+
+        assert root.is_editable_by(community_manager) is False
+        assert curator.is_editable_by(community_manager) is False
 
     def test_a_person_removed_from_the_role_may_no_longer_edit_it(
         self, community_manager
@@ -1956,6 +1966,57 @@ class TestPersonIsEditableBy:
         person = PersonFactory(is_active=True, is_claimed=False)
 
         assert person.is_editable_by(curator) is False
+
+
+@pytest.mark.django_db
+class TestPersonMayBeCaredForBy:
+    @pytest.fixture
+    def portal_administrator(self):
+        holder = PersonFactory(is_active=True, is_claimed=True, password="x")
+        holder.groups.add(Group.objects.get(name=PortalRoles.PORTAL_ADMINISTRATOR.name))
+        return holder
+
+    def test_a_community_manager_may_care_for_an_ordinary_account(
+        self, community_manager
+    ):
+        account = PersonFactory(is_active=True, is_claimed=True, password="x")
+
+        assert account.may_be_cared_for_by(community_manager) is True
+
+    def test_a_portal_administrator_may_care_for_an_ordinary_account(
+        self, portal_administrator
+    ):
+        account = PersonFactory(is_active=True, is_claimed=True, password="x")
+
+        assert account.may_be_cared_for_by(portal_administrator) is True
+
+    def test_nobody_but_a_superuser_may_care_for_a_superuser_or_a_role_holder(
+        self, community_manager, portal_administrator
+    ):
+        root = PersonFactory(is_superuser=True, password="x")
+
+        assert root.may_be_cared_for_by(community_manager) is False
+        assert portal_administrator.may_be_cared_for_by(community_manager) is False
+        assert community_manager.may_be_cared_for_by(portal_administrator) is False
+        assert community_manager.may_be_cared_for_by(root) is True
+
+    def test_a_role_holder_may_not_care_for_themselves(self, community_manager):
+        assert community_manager.may_be_cared_for_by(community_manager) is False
+
+    def test_a_holder_of_another_role_or_none_may_not_care_for_anyone(self):
+        curator = PersonFactory(is_active=True, password="x")
+        curator.groups.add(Group.objects.get(name=PortalRoles.DATA_CURATOR.name))
+        account = PersonFactory(is_active=True, is_claimed=True, password="x")
+
+        assert account.may_be_cared_for_by(curator) is False
+        assert account.may_be_cared_for_by(AnonymousUser()) is False
+
+    def test_a_deactivated_role_holder_may_not_care_for_anyone(self, community_manager):
+        community_manager.is_active = False
+        community_manager.save()
+        account = PersonFactory(is_active=True, is_claimed=True, password="x")
+
+        assert account.may_be_cared_for_by(community_manager) is False
 
 
 @pytest.mark.django_db
