@@ -167,8 +167,14 @@ class PortalRolePermissionBackend(BaseBackend):
 
         Returns:
             Whether a shipped portal role reaches every record with this permission.
-            False for a model-level question and for ``manage_organization``.
+            False for a model-level question and for ``manage_organization``. On a person,
+            also False for a superuser, another role holder and the user themselves.
         """
         if obj is None or perm in MANAGE_ORGANIZATION:
+            return False
+
+        from fairdm.contributors.models import Person
+
+        if isinstance(obj, Person) and not obj.may_be_cared_for_by(user_obj):
             return False
         return PortalRoles.reaches_every_record(user_obj, perm)
