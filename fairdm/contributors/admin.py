@@ -8,6 +8,7 @@ from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
@@ -155,12 +156,12 @@ class ClaimedStatusFilter(admin.SimpleListFilter):
 def may_change_email_of(request, person) -> bool:
     """Say whether the user may change the email addresses of ``person``.
 
-    A password reset goes to a person's address, so only a superuser changes the
-    address of a person somebody holds as an account (``Person.holds_an_account``).
-    A profile nobody holds stays editable, so it can be given the address an
-    invitation is sent to.
+    A password reset goes to a person's address, so the address of a superuser or another
+    role holder is changed only by a superuser. A Community Manager or Portal Administrator
+    changes an ordinary member's, and never their own
+    (``Person.account_may_be_changed_by``).
     """
-    return person is None or request.user.is_superuser or not person.holds_an_account()
+    return person is None or person.account_may_be_changed_by(request.user)
 
 
 class AccountEmailInline(admin.TabularInline):
@@ -366,6 +367,61 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             if fields:
                 narrowed.append((name, {**options, "fields": fields}))
         return narrowed
+
+    def has_change_permission(self, request, obj=None):
+        """Refuse a Community Manager or Portal Administrator any change to a person they may not care for.
+
+        That is a superuser, another role holder or themselves, whatever the field.
+        """
+        allowed = super().has_change_permission(request, obj)
+        user = request.user
+        if not allowed or obj is None or user.is_superuser:
+            return allowed
+        if not PortalRoles.cares_for_accounts(user):
+            return allowed
+        return obj.may_be_cared_for_by(user)
+
+    def save_model(self, request, obj, form, change):
+        """Save the person, and record a changed address or a deactivation against who did it."""
+        super().save_model(request, obj, form, change)
+        if not change:
+            return
+        from fairdm.contrib.activity import receivers
+
+        if "email" in form.changed_data:
+            receivers.record(
+                request.user,
+                receivers.EMAIL_CHANGED,
+                target=obj,
+                description=obj.email or "",
+            )
+        if "is_active" in form.changed_data:
+            receivers.record(
+                request.user,
+                receivers.DEACTIVATED if not obj.is_active else receivers.REACTIVATED,
+                target=obj,
+            )
+
+    def save_formset(self, request, form, formset, change):
+        """Save an inline, and record a changed address against who did it."""
+        super().save_formset(request, form, formset, change)
+        if formset.model is EmailAddress and formset.has_changed():
+            from fairdm.contrib.activity import receivers
+
+            receivers.record(
+                request.user,
+                receivers.EMAIL_CHANGED,
+                target=form.instance,
+                description=", ".join(
+                    sorted(
+                        {
+                            f.instance.email
+                            for f in formset.forms
+                            if f.has_changed() and f.instance.pk
+                        }
+                    )
+                ),
+            )
 
     def get_readonly_fields(self, request, obj=None):
         """Show ``email`` read-only to a user who may not change the address."""
@@ -617,10 +673,19 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             form = MergePersonForm(exclude_pk=person.pk)
             form.choose(request.GET.get("merge_into"))
 
+        from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+
         context = {
             **self.admin_site.each_context(request),
             "person": person,
             "form": form,
+            "moving": {
+                "claims": ProfileClaim.objects.filter(
+                    Q(claimant=person) | Q(profile=person),
+                    status=ProfileClaim.Status.PENDING,
+                ).count(),
+                "invitations": Invitation.objects.filter(profile=person).count(),
+            },
             "opts": self.model._meta,
             "title": _("Merge Person"),
         }

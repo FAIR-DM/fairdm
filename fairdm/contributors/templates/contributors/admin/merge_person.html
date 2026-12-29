@@ -63,6 +63,14 @@
           <td>{% trans "Affiliations" %}</td>
           <td>{{ person.affiliations.count }}</td>
         </tr>
+        <tr>
+          <td>{% trans "Waiting claims" %}</td>
+          <td>{{ moving.claims }}</td>
+        </tr>
+        <tr>
+          <td>{% trans "Invitations" %}</td>
+          <td>{{ moving.invitations }}</td>
+        </tr>
       </tbody>
     </table>
   </div>
