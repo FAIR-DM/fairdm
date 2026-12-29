@@ -80,9 +80,9 @@ To reactivate the account, tick **Active** again and save. The person returns to
 
 ## Changing an email address
 
-A password reset goes to a person's email address, so whoever changes the address of an account in use could take it over. You can change the address of someone who can sign in, or once could, only as a superuser. That covers a claimed account, a person who has signed in, one with a password or a connected ORCID sign-in, a staff account and a superuser, and deactivating the account changes nothing.
+A password reset goes to a person's email address, so whoever changes the address of an account could take it over. As a Community Manager or Portal Administrator you change the address of an ordinary member, including one who signs in. You don't change the address of a superuser, of a person who holds a role, or of your own account. A superuser does those. Each change is written to the activity history with your name and the person's.
 
-As a Community Manager you can change the address of a profile nobody has ever held, so you can give it the address an invitation goes to. A password reset is never sent to such a profile, because it would hand it a password without anyone claiming it.
+You can give a profile nobody has ever held the address an invitation goes to. A password reset is never sent to such a profile, because it would hand it a password without anyone claiming it. A person who then signs up with an address you typed gets the profile's credits and no access on them, because you might have typed your own address. The managers of each record give them access again. An address the person confirmed themselves, or that the profile already held, keeps the levels.
 
 ## The record of claims
 

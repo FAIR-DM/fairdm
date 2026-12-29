@@ -52,7 +52,7 @@ Delivered before this spec was written; described from the code in https://githu
 2. **Given** the people list, **When** it is filtered by claim status, **Then** the result agrees with each person's account state, and each row shows that state.
 3. **Given** a person's screen, **When** it opens, **Then** the outcome of the last ORCID fetch is shown read-only.
 4. **Given** an administrator who is not a superuser, **When** they open a person, **Then** the password, staff and superuser fields are not offered, and the roles field only with the right to view roles.
-5. **Given** an administrator who is not a superuser and a person somebody can sign in to (a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in, active or not), **When** they open the person or post a change, **Then** the email address and the email address list are read-only and a posted address is ignored. A superuser may change them, and a profile nobody can sign in to keeps an editable address.
+5. **Given** a Community Manager or Portal Administrator and a superuser or another holder of a shipped role, **When** they open the person or post a change, **Then** the page is read-only and a post is refused. **Given** their own account, **Then** the same. **Given** an ordinary member, including one who signs in, **Then** they may change the email address and deactivate the account, and each is written to the activity history. **Given** other staff and a person somebody can sign in to (a superuser or staff member, a claimed account, a person who has signed in, has a password or has a connected sign-in, active or not), **Then** the email address and the email address list are read-only and a posted address is ignored. A superuser may change them, and a profile nobody can sign in to keeps an editable address.
 
 ### US-5 — A user reads a person's page — **delivered**
 
@@ -96,16 +96,16 @@ Delivered before this spec was written; described from the code in https://githu
 5. **Given** the editing page, **When** it opens, **Then** it offers no way to change the email address, password, connected sign-ins, ORCID iD, affiliations, roles or account status, and says where those are managed.
 6. **Given** a signed-in person with no portal role, **When** they open or post to someone else's editing page, **Then** no edit action was offered, they are refused and nothing changes. **Given** a visitor, **Then** they are sent to sign in first.
 
-### US-8 — A Community Manager keeps the profiles of people without an active account — **delivered**
+### US-8 — A Community Manager keeps the profiles of ordinary members — **delivered**
 
 Delivered before this spec was written; described from the code in https://github.com/FAIR-DM/fairdm/pull/877
 
 **Acceptance scenarios**
 
-1. **Given** a community manager on the page of a person nobody has claimed, who was invited and has not signed in, or whose account is inactive, **When** it opens, **Then** they are offered the same Edit profile action and page the person would get, and no checklist.
-2. **Given** a community manager's save, **When** the profile is read, **Then** it shows the new values, is still unclaimed or inactive, and nothing marks the edit as theirs.
-3. **Given** a person with an active account, **When** a community manager opens or posts to their editing page, **Then** no edit action was offered, they are refused and nothing changes.
-4. **Given** an editing page a community manager has open, **When** the person claims the profile or the account is made active again before the save, **Then** the save is refused, and from then on only the person edits it.
+1. **Given** a community manager on the page of an ordinary member, whether they sign in or not, **When** it opens, **Then** they are offered the same Edit profile action and page the person would get, and no checklist.
+2. **Given** a community manager's save, **When** the profile is read, **Then** it shows the new values, is no more claimed or active than it was, and nothing marks the edit as theirs.
+3. **Given** a superuser, another holder of a shipped role or the community manager's own profile, **When** a community manager opens or posts to its editing page, **Then** no edit action was offered, they are refused and nothing changes.
+4. **Given** an editing page a community manager has open, **When** the person becomes a superuser or takes a shipped role before the save, **Then** the save is refused.
 5. **Given** a Data Curator, a Developer, a superuser or a former community manager, **When** they ask for someone else's editing page, **Then** they are refused.
 
 ### US-9 — A user links their ORCID iD — **delivered**

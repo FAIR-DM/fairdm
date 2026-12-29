@@ -54,6 +54,26 @@ The members below answer questions about the account.
 - **What it does**: Answers whether the person has an account of any kind. Deactivating does not change the answer.
 - **Returns**: `True` for a superuser, a staff member, a claimed person, one who has signed in, one with a usable password and one with a connected sign-in such as ORCID.
 
+### {py:meth}`~fairdm.contributors.models.Person.may_be_cared_for_by`
+
+- **Signature**: `may_be_cared_for_by(user)`
+- **What it does**: Answers whether `user` may look after the person's account: change the email address, deactivate, merge, decide a claim, and edit the name, biography and picture. An active superuser may. An active Community Manager or Portal Administrator may for an ordinary member, and never for a superuser, another holder of a shipped role or themselves. The administration interface and `is_editable_by` both ask this method.
+- **Accepts**: A user or an `AnonymousUser`.
+- **Returns**: A `bool`.
+
+### {py:meth}`~fairdm.contributors.models.Person.account_may_be_changed_by`
+
+- **Signature**: `account_may_be_changed_by(user)`
+- **What it does**: Answers whether `user` may change the person's email address or merge the person away. It is true where `may_be_cared_for_by` is, and also for other staff when nobody holds the person as an account (`holds_an_account()`) and the person holds no shipped role, so a profile can be given the address an invitation goes to. A Community Manager or Portal Administrator is never let in by that second route.
+- **Accepts**: A user or an `AnonymousUser`.
+- **Returns**: A `bool`.
+
+### {py:meth}`~fairdm.contributors.models.Person.email_was_entered_by_the_community`
+
+- **Signature**: `email_was_entered_by_the_community()`
+- **What it does**: Answers whether somebody typed the person's current address onto the profile in the administration interface. That change is in the activity history, so it is found there. An address the person confirmed themselves, or that the profile already held, is not.
+- **Returns**: A `bool`. When it is true and the profile is claimed by confirming the address, the profile keeps its credits and loses the access levels on them.
+
 ### `can_reset_password()`
 
 - **Signature**: `can_reset_password()`
@@ -74,7 +94,7 @@ One method decides who may open and save the profile editing page.
 ### {py:meth}`~fairdm.contributors.models.Person.is_editable_by`
 
 - **Signature**: `is_editable_by(user)`
-- **What it does**: Answers whether `user` may open and save the profile editing page. The answer is true for the person's own active account. It is also true for an active community manager, but only while nobody can sign in to the profile, as `can_sign_in()` says. A superuser, an administrator or the holder of any other portal role gets no right from that alone.
+- **What it does**: Answers whether `user` may open and save the profile editing page. The answer is true for the person's own active account. It is also true for an active community manager, whether or not the person signs in, as long as `may_be_cared_for_by` allows it: never for a superuser, another holder of a shipped role or the manager themselves. A superuser, an administrator or the holder of any other portal role gets no right from that alone.
 - **Accepts**: A user or an `AnonymousUser`.
 - **Returns**: A `bool`.
 

@@ -67,6 +67,20 @@ The four portal roles are declared once in `fairdm.portal_roles`, installed into
 :end-before: def read_the_permissions(
 ```
 
+### {py:meth}`~fairdm.portal_roles.PortalRoles.holds_any`
+
+- **Signature**: `holds_any(user)`
+- **What it does**: Says whether the user is in the group of any shipped role. Membership alone decides. The permissions in the group are never read, so a portal cannot narrow a shipped role by removing permissions from its group, and `reconcile()` restores them.
+- **Accepts**: A user.
+- **Returns**: A boolean.
+
+### {py:meth}`~fairdm.portal_roles.PortalRoles.cares_for_accounts`
+
+- **Signature**: `cares_for_accounts(user)`
+- **What it does**: Says whether the user is an active Community Manager or Portal Administrator, the two roles that look after other people's accounts.
+- **Accepts**: A user, which may be anonymous.
+- **Returns**: A boolean.
+
 ### {py:meth}`~fairdm.portal_roles.PortalRoles.permissions_of`
 
 - **Signature**: `permissions_of(role)`

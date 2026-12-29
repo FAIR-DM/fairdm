@@ -39,7 +39,7 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 ### {py:func}`~fairdm.contributors.services.claiming.claim_via_email`
 
 - **Signature**: `claim_via_email(person)`
-- **What it does**: Marks an unclaimed person claimed and active after their address is confirmed. It does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking.
+- **What it does**: Marks an unclaimed person claimed and active after their address is confirmed. It does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking. When somebody typed the address onto the profile (`Person.email_was_entered_by_the_community`), the profile keeps its credits and loses the access level on each, and the records' managers grant access again.
 - **Returns**: The `Person`, or `None` when it did nothing.
 - **Raises**: The same two `ClaimingError` messages as `claim_via_orcid`.
 
@@ -152,6 +152,7 @@ The merge service lives in `fairdm.contributors.services.merge`.
 | Cannot merge a Person with itself. | Both are the same person |
 | A profile with its name withheld cannot be merged, so its details stay. | Either has its name withheld |
 | `ACCOUNT_MERGE_REFUSAL` | `may_merge_away(person_discard, initiated_by)` is false |
+| `OWN_MERGE_REFUSAL` | `initiated_by` is the kept person, is not a superuser, and the merge is an administrator's rather than one the person proved by ORCID, email or token |
 | `ROLE_MERGE_REFUSAL` | The discarded person is in any group |
 | `REQUEST_MERGE_REFUSAL` | The discarded person has an `OrganizationRequest` waiting |
 
@@ -166,11 +167,14 @@ What moves from the discarded person to the kept person:
 | allauth `SocialAccount` | All moved |
 | guardian `UserObjectPermission` | Copied for objects that are not projects, datasets, samples or measurements |
 | `profile`, `image` and other empty fields | Copied when the kept person's field is empty |
+| `ProfileClaim` and `Invitation` | The discarded person's waiting claims as claimant, the claims on them as the profile and their invitations move to the kept person. A claim between the two people is not moved |
+
+When `initiated_by` is not the kept person, the merge is written to the activity history, naming who merged and into whom.
 
 ### {py:func}`~fairdm.contributors.services.merge.may_merge_away`
 
 - **Signature**: `may_merge_away(person, by)`
-- **What it does**: Asks whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes.
+- **What it does**: Asks whether `by` may discard `person`, through `Person.account_may_be_changed_by`. A Community Manager may discard an ordinary member's account, and never a superuser's, another role holder's or their own. A superuser may discard anyone. Other staff may discard only a person nobody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes.
 - **Returns**: `True` or `False`.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
@@ -182,7 +186,7 @@ What moves from the discarded person to the kept person:
 
 ### Refusal messages
 
-- **What it does**: Names the three sentences a refusal carries. They live in `fairdm.contributors.services.merge`.
+- **What it does**: Names the four sentences a refusal carries. They live in `fairdm.contributors.services.merge`.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
 :language: python
@@ -193,7 +197,8 @@ What moves from the discarded person to the kept person:
 
 | Name | Message |
 |---|---|
-| `ACCOUNT_MERGE_REFUSAL` | Someone can sign in to %(person)s, so only a superuser may merge it into another person. |
+| `ACCOUNT_MERGE_REFUSAL` | You may not merge %(person)s into another person. A superuser's account, another role holder's and your own can be merged away only by a superuser. |
+| `OWN_MERGE_REFUSAL` | A profile cannot be merged into your own account by you. Another Community Manager decides that. |
 | `ROLE_MERGE_REFUSAL` | %(person)s holds a portal role. Take the role away before merging, so it is not lost or given to someone else by the merge. |
 | `REQUEST_MERGE_REFUSAL` | %(person)s has an organisation request waiting. Decide it before merging. |
 

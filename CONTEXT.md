@@ -201,11 +201,10 @@ Implemented by `Contributor.get_collaborators()` in `fairdm/contributors/models.
 
 ### Profile maintainer
 
-Whoever may edit a profile in the portal. For a person with an active account it is that person and
-nobody else. For a person nobody can sign in to (a profile nobody has claimed, whose owner has not
-yet signed in, or whose account has been deactivated) it is any person holding the Community Manager
-role. For an organization it is its owner and administrators with a current affiliation, and any
-Community Manager. A superuser and the other portal roles are not profile maintainers.
+Whoever may edit a profile in the portal. For a person it is that person, and any person holding the
+Community Manager role, except for a superuser, another holder of a shipped role or themselves. For
+an organization it is its owner and administrators with a current affiliation, and any Community
+Manager. A superuser and the other portal roles are not profile maintainers.
 
 Implemented by `Contributor.is_editable_by()` in `fairdm/contributors/models.py`.
 

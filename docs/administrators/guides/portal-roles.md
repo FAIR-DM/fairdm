@@ -55,11 +55,11 @@ You look after the people in your portal. You can view and change people, organi
 - You merge two people who are the same researcher, as [Duplicates and merging](duplicates-and-merging.md) describes.
 - You send invitations to people credited before they joined.
 - You decide the requests on **Requests to review**, as [Requests to review](requests-to-review.md) describes.
-- You edit the profile of a person nobody can sign in to, and of any organization.
+- You edit the profile of any ordinary member, whether or not they sign in, and of any organization.
 
 A superuser can merge and invite too, but not do the last two, because the review page and the profile editing page ask for the role itself. A superuser who does that work holds the role as well.
 
-Account care stays with Community Managers rather than drifting to whoever holds the superuser account, so give the role only to people you trust with it. Even so, you can't act on accounts in use. Changing the email address of someone who can sign in, and merging such a person away, are left to a superuser. You can't add or delete people either, and the role holds nothing over projects, datasets, samples or measurements.
+Account care stays with Community Managers rather than drifting to whoever holds the superuser account, so give the role only to people you trust with it. You change the email address, deactivate, merge and decide claims on ordinary members' accounts, including accounts people sign in to. Three safeguards go with that. You can't act on a superuser or on another person who holds a role. You can't act for your own benefit: you can't merge a profile into your own account, decide a claim you made, or change your own account or roles. And each of these actions is written to the activity history, naming you and the person it was done to. You can't add or delete people, and the role holds nothing over projects, datasets, samples or measurements.
 
 ## Developer
 

@@ -904,8 +904,8 @@ def test_merge_refusals_and_may_merge_away():
     assert str(role.value) == str(ROLE_MERGE_REFUSAL % {"person": manager})
     assert str(request.value) == str(REQUEST_MERGE_REFUSAL % {"person": waiting})
     assert str(ACCOUNT_MERGE_REFUSAL) == (
-        "Someone can sign in to %(person)s, so only a superuser may merge it into "
-        "another person."
+        "You may not merge %(person)s into another person. A superuser's account, "
+        "another role holder's and your own can be merged away only by a superuser."
     )
     assert may_merge_away(ghost, None)
     assert may_merge_away(ghost, keep)

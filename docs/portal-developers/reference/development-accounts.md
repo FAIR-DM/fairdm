@@ -71,7 +71,7 @@ The command adds five accounts, each with the password `password`, around the or
 | `admin.user@example.com` | A current administrator affiliation. May open and save the editing page |
 | `member.user@example.com` | A current ordinary member affiliation. Is refused the editing page |
 | `former-admin.user@example.com` | An administrator affiliation that has ended. Is refused the editing page |
-| `community-manager.user@example.com` | The Community Manager role. May open and save the editing page of any organization and of a person who has no active account |
+| `community-manager.user@example.com` | The Community Manager role. May open and save the editing page of any organization and of any person who is not a superuser or the holder of a shipped role |
 | `data-curator.user@example.com` | The Data Curator role. Is refused the editing page of every profile it does not own |
 
 The command runs `seed_overviews` first when the showcase project is missing. Running it again replaces what it created.

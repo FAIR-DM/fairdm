@@ -70,7 +70,7 @@ class TestPersonExamples:
         group, _ = Group.objects.get_or_create(name=PortalRoles.COMMUNITY_MANAGER.name)
         manager.groups.add(group)
 
-        assert person.who_may_edit(ghost, manager, ada) == (False, True, False)
+        assert person.who_may_edit(ghost, manager, ada) == (False, True, True)
 
     def test_clearing_the_email_of_a_claimed_person_is_refused(self, ada):
         ada.email = "ada@example.org"

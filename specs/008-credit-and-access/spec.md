@@ -318,6 +318,11 @@ A team works in a private project. One of its datasets is published and public, 
 - `Contributor.credited_object_ids`, `projects`, `datasets`, `samples` and `measurements` read a contributor's credits, registered types included; `get_collaborators` lists the others on the same records, most shared first; `ContributionQuerySet.by_role` narrows credits by role (`fairdm/contrib/contributors/models.py`, `managers.py`).
 - `get_public_projects` and `get_public_datasets` are the source of a contributor's page and its Projects and Datasets tabs: public, for every viewer, and today also in no private project (US-17); an organisation's include what it owns. `get_visible_contributions(user)` gives the credits a page may name, and the collaborators are drawn from them. `get_associated_records` gives a contributor's samples and measurements, unfiltered, for the tabs to narrow (FS-013, FS-014).
 
+### A person claims the credits
+
+- A profile claimed through an address that somebody on the community team typed onto it keeps its credits and loses the level on each (`Contribution.level` becomes empty), so the records' managers grant access again. An address the person confirmed themselves, or one the profile already held, carries its levels (FS-006).
+- The right to change a contribution that a portal role holds does not reach the role holder's own credit (`PortalRolePermissionBackend`), so a role holder cannot raise their own level. A superuser holds everything.
+
 ### Upgrading
 
 - `0033_delete_credits_with_no_contributor` deletes credits that name no contributor and `0034_protect_contributors_with_credits` makes the contributor required and protected. `0022_contribution_level` adds the level and makes a credit's organisation `SET_NULL`; `0023_levels_from_stored_permissions` (`convert_stored_permissions`) converts stored user and group rights on the four record types and their registered types into levels, lists the people they belonged to, gives existing credits with no rights the view level, and lists each organisation a person is credited from. `merge_persons` (`fairdm/contrib/contributors/services/merge.py`) keeps the higher of two levels when two people are merged (FS-006).
