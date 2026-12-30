@@ -21,6 +21,7 @@ class ContributorsConfig(AppConfig):
         )
         from django.contrib.auth.models import Group
         from django.db.models.signals import post_migrate, pre_delete, pre_save
+        from hijack.signals import hijack_ended, hijack_started
 
         from .receivers import (
             refuse_shipped_role_deletion,
@@ -31,12 +32,22 @@ class ContributorsConfig(AppConfig):
             claim_verified_sign_up,
             handle_email_confirmed,
             link_orcid_on_connect,
+            record_impersonation_ended,
+            record_impersonation_started,
             unlink_orcid_on_disconnect,
         )
 
         email_confirmed.connect(handle_email_confirmed)
         user_signed_up.connect(
             claim_verified_sign_up, dispatch_uid="contributors.claim_verified_sign_up"
+        )
+        hijack_started.connect(
+            record_impersonation_started,
+            dispatch_uid="contributors.record_impersonation_started",
+        )
+        hijack_ended.connect(
+            record_impersonation_ended,
+            dispatch_uid="contributors.record_impersonation_ended",
         )
         social_account_added.connect(
             link_orcid_on_connect, dispatch_uid="contributors.link_orcid_on_connect"

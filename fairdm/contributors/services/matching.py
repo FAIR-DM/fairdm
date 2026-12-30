@@ -11,7 +11,6 @@ from django.db.models import Count, F
 from django.db.models.functions import Lower
 from django.utils.translation import gettext as _
 from rapidfuzz.distance import Levenshtein
-from rapidfuzz.fuzz import token_sort_ratio
 
 if TYPE_CHECKING:
     from fairdm.contributors.models import Person
@@ -24,45 +23,48 @@ LOOSE = "loose"
 names share an initial, one side being only an initial."""
 
 
-def find_duplicate_candidates(person: Person, threshold: float = 0.85) -> list[dict]:
-    """Find people whose names closely match this person's name.
+def find_duplicate_candidates(person: Person) -> list[dict]:
+    """Find people whose names match this person's name by the one name rule.
 
-    Scores use rapidfuzz ``token_sort_ratio``, so reordered names such as
-    "Smith, John" and "John Smith" score alike.
+    Two names match as ``name_match`` says, over every name each person is written
+    under, so reordered names such as "Smith, John" and "John Smith" match.
 
     Args:
         person: The person to find duplicates for.
-        threshold: Minimum similarity score between 0 and 1.
 
     Returns:
-        ``{"person": Person, "score": float}`` dicts with a score from 0 to 1, highest
-        first. The person itself is excluded, and so is every profile with its name
-        withheld, since they all share one name.
+        ``{"person": Person, "match": EXACT or LOOSE}`` dicts, exact matches first and
+        then by name. The person itself is excluded, and so is every profile with its
+        name withheld, since they all share one name.
     """
     from fairdm.contributors.models import Person as PersonModel
 
-    query_name = (person.name or "").strip()
+    mine = names_of(person)
     if (
-        not query_name
+        not mine
         or PersonModel.objects.filter(pk=person.pk, withheld__isnull=False).exists()
     ):
         return []
 
     candidates: list[dict] = []
-    for candidate in (
-        PersonModel.objects.exclude(pk=person.pk)
-        .exclude(withheld__isnull=False)
-        .only("pk", "name")
+    for candidate in PersonModel.objects.exclude(pk=person.pk).exclude(
+        withheld__isnull=False
     ):
-        candidate_name = (candidate.name or "").strip()
-        if not candidate_name:
-            continue
-        raw_score = token_sort_ratio(query_name, candidate_name)
-        score = raw_score / 100.0
-        if score >= threshold:
-            candidates.append({"person": candidate, "score": score})
+        verdicts = {
+            how
+            for theirs in names_of(candidate)
+            for ours in mine
+            if (how := name_match(ours, theirs))
+        }
+        if verdicts:
+            candidates.append(
+                {
+                    "person": candidate,
+                    "match": EXACT if EXACT in verdicts else LOOSE,
+                }
+            )
 
-    candidates.sort(key=lambda c: c["score"], reverse=True)
+    candidates.sort(key=lambda c: (c["match"] != EXACT, c["person"].name or ""))
     return candidates
 
 
@@ -257,9 +259,7 @@ def candidates_for(person: Person, exclude=()) -> list[Candidate]:
     from fairdm.contributors.models import ContributorIdentifier, Person
     from fairdm.core.vocabularies import ORCID
 
-    pool = Person.objects.filter(
-        is_claimed=False, is_active=True, last_login__isnull=True, is_superuser=False
-    ).exclude(pk__in=[person.pk, *exclude])
+    pool = Person.objects.claimable().exclude(pk__in=[person.pk, *exclude])
     found: dict = {}
 
     orcid = (

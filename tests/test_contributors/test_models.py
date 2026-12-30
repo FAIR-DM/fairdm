@@ -2391,3 +2391,26 @@ class TestContributorGetApiUrl:
 
     def test_the_bare_base_class_gives_no_address(self):
         assert Contributor.objects.create(name="bare").get_api_url() is None
+
+
+@pytest.mark.django_db
+class TestRORIdentifierIsStoredBare:
+    @pytest.mark.parametrize("given", ["https://ror.org/02nr0ka47", "02nr0ka47"])
+    def test_an_address_and_a_bare_id_are_stored_alike(self, organization, given):
+        from fairdm.core.vocabularies import ROR
+
+        identifier = ContributorIdentifier.objects.create(
+            related=organization, type_id=ROR, value=given
+        )
+
+        identifier.refresh_from_db()
+        assert identifier.value == "02nr0ka47"
+
+    def test_another_type_is_left_as_given(self, person):
+        from fairdm.core.vocabularies import ORCID
+
+        identifier = ContributorIdentifier.objects.create(
+            related=person, type_id=ORCID, value="0000-0001-5109-3700"
+        )
+
+        assert identifier.value == "0000-0001-5109-3700"

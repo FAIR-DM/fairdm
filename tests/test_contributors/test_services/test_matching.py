@@ -41,79 +41,66 @@ def alice_brown(db):
 
 
 class TestFindDuplicateCandidates:
-    def test_similar_names_surface_above_threshold(self, db, john_smith, john_a_smith):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
+    def test_a_name_the_rule_matches_is_found(self, db, john_smith, john_a_smith):
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
         candidates = find_duplicate_candidates(john_a_smith)
 
-        assert [c["person"] for c in candidates] == [john_smith]
-        assert candidates[0]["score"] >= 0.85
+        assert [(c["person"], c["match"]) for c in candidates] == [
+            (john_smith, "exact")
+        ]
 
     def test_dissimilar_names_excluded(self, db, john_a_smith, alice_brown):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
         candidates = find_duplicate_candidates(john_a_smith)
-        result_persons = [c["person"] for c in candidates]
-        assert alice_brown not in result_persons
+        assert alice_brown not in [c["person"] for c in candidates]
 
     def test_self_excluded_from_results(self, db, john_a_smith):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
         candidates = find_duplicate_candidates(john_a_smith)
-        result_persons = [c["person"] for c in candidates]
-        assert john_a_smith not in result_persons
+        assert john_a_smith not in [c["person"] for c in candidates]
 
     def test_name_reordering_handled(self, db):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
-        from fairdm.factories import PersonFactory
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
         person_a = PersonFactory(name="John Smith")
         person_b = PersonFactory(name="Smith John")
         candidates = find_duplicate_candidates(person_a)
-        result_persons = [c["person"] for c in candidates]
-        assert person_b in result_persons
+        assert person_b in [c["person"] for c in candidates]
 
-    def test_results_sorted_by_score_descending(self, db, john_a_smith):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
-        from fairdm.factories import PersonFactory
+    def test_exact_matches_come_before_loose_ones(self, db, john_a_smith):
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
-        PersonFactory(name="John Smith")
         PersonFactory(name="J. Smith")
-        candidates = find_duplicate_candidates(john_a_smith, threshold=0.5)
-        scores = [c["score"] for c in candidates]
-        assert len(scores) == 2
-        assert scores == sorted(scores, reverse=True)
+        PersonFactory(name="John Smith")
+        candidates = find_duplicate_candidates(john_a_smith)
 
-    def test_custom_threshold_respected(self, db, john_smith, alice_brown):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
+        assert [c["match"] for c in candidates] == ["exact", "loose"]
 
-        assert find_duplicate_candidates(john_smith) == []
+    def test_the_verdict_agrees_with_the_claiming_rule(self, db, john_a_smith):
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
-        candidates = find_duplicate_candidates(john_smith, threshold=0.0)
+        other = PersonFactory(name="J. Smith")
 
-        assert [c["person"] for c in candidates] == [alice_brown]
+        [found] = find_duplicate_candidates(john_a_smith)
+
+        assert found["person"] == other
+        assert found["match"] == name_match(john_a_smith.name, other.name)
+
+    def test_a_different_written_out_given_name_is_no_match(self, db):
+        from fairdm.contributors.services.matching import find_duplicate_candidates
+
+        PersonFactory(name="James Smith")
+
+        assert find_duplicate_candidates(PersonFactory(name="John Smith")) == []
 
     def test_empty_results_when_no_matches(self, db):
-        from fairdm.contributors.services.matching import (
-            find_duplicate_candidates,
-        )
-        from fairdm.factories import PersonFactory
+        from fairdm.contributors.services.matching import find_duplicate_candidates
 
         unique_person = PersonFactory(name="Qxzrptlm Bvnwzxqk")
-        candidates = find_duplicate_candidates(unique_person)
-        assert candidates == []
+        assert find_duplicate_candidates(unique_person) == []
 
 
 ORCID_ID = "0000-0002-1825-0097"

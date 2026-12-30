@@ -601,7 +601,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         dismissed: set = set(request.session.get(self._DISMISSED_KEY, []))
         all_candidates = find_duplicate_candidates(person)
         candidates = [
-            {**candidate, "percent": candidate["score"] * 100}
+            candidate
             for candidate in all_candidates
             if candidate["person"].pk not in dismissed
         ]

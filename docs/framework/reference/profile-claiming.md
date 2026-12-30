@@ -334,10 +334,9 @@ The finders are built from these functions.
 
 ### {py:func}`~fairdm.contributors.services.matching.find_duplicate_candidates`
 
-- **Signature**: `find_duplicate_candidates(person, threshold=0.85)`
-- **Default**: `threshold` is `0.85`.
-- **What it does**: Scores every other profile by the `rapidfuzz` `token_sort_ratio` of the two names divided by 100, so reordered names such as "Smith, John" and "John Smith" still score high. The person and every profile with its name withheld are left out. Nothing is stored.
-- **Returns**: `{"person", "score"}` dictionaries, highest score first. An empty or withheld name gives `[]`.
+- **Signature**: `find_duplicate_candidates(person)`
+- **What it does**: Matches every other profile's names against the person's with `name_match`, the rule that offers profiles to claim, so reordered names such as "Smith, John" and "John Smith" still match. The person and every profile with its name withheld are left out. Nothing is stored.
+- **Returns**: `{"person", "match"}` dictionaries, `match` being `"exact"` or `"loose"`, exact matches first. An empty or withheld name gives `[]`.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
 :language: python
@@ -769,6 +768,12 @@ The receivers live in `fairdm.contributors.signals`.
 
 `link_orcid_on_connect` and `unlink_orcid_on_disconnect` are described under [Identifying](identifying.md#receivers).
 
+### {py:func}`~fairdm.contributors.signals.record_impersonation_started` and {py:func}`~fairdm.contributors.signals.record_impersonation_ended`
+
+- **Signature**: `record_impersonation_started(sender, hijacker=None, hijacked=None, **kwargs)`, and the same for `record_impersonation_ended`
+- **What they do**: Receive django-hijack's `hijack_started` and `hijack_ended` signals and write one audit row with `ClaimMethod.IMPERSONATION`. The person impersonated is the `source_person`, the person impersonating is `initiated_by`, `target_person` is empty and `details` is `{"event": "started"}` or `{"event": "ended"}`.
+- **Returns**: Nothing.
+
 ## ORCID sign-in addresses
 
 `fairdm.conf.urls` routes `account-center/orcid/login/` to `orcid_login` and `account-center/orcid/login/callback/` to `orcid_callback`, ahead of allauth's own routes.
@@ -837,6 +842,7 @@ The page that decides what waits is in [Review requests](review-requests.md).
 | `TOKEN` | `token` | Claim Token Link | `claim_via_token` |
 | `ADMIN_MERGE` | `admin_merge` | Admin-Initiated Merge | `merge_persons` |
 | `ADMIN_MANUAL` | `admin_manual` | Admin Manual Activation | Nothing in FairDM |
+| `IMPERSONATION` | `impersonation` | Impersonation | `record_impersonation_started` and `record_impersonation_ended` |
 
 ```{literalinclude} ../example/reference/profile_claiming.py
 :language: python
@@ -856,7 +862,6 @@ The page that decides what waits is in [Review requests](review-requests.md).
 | `source_person` | `ForeignKey` to `Person` | `None` | The unclaimed person. `claim_log_as_source` |
 | `target_person` | `ForeignKey` to `Person` | `None` | The resulting claimed person. `claim_log_as_target` |
 | `initiated_by` | `ForeignKey` to `Person` | `None` | Who started it. `claim_log_initiated` |
-| `ip_address` | `GenericIPAddressField` | `None` | The requester's address. The services do not record it |
 | `success` | `BooleanField` | Required | Whether it succeeded |
 | `failure_reason` | `CharField(max_length=255)` | `""` | Why it failed |
 | `details` | `JSONField` | `{}` | Further structured details |
@@ -914,7 +919,7 @@ The manager has four methods.
 
 ### {py:func}`~fairdm.contributors.utils.audit.log_claiming_event`
 
-- **Signature**: `log_claiming_event(method, source, target, initiated_by=None, ip_address=None, success=True, failure_reason="", details=None)`
+- **Signature**: `log_claiming_event(method, source, target, initiated_by=None, success=True, failure_reason="", details=None)`
 - **What it does**: Creates a `ClaimingAuditLog` row.
 - **Accepts**: `source` and `target` are people or `None`, and `details` is a JSON-serialisable `dict`.
 - **Returns**: The row.

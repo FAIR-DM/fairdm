@@ -93,9 +93,8 @@ def handle_email_confirmed(sender, request=None, email_address=None, **kwargs):
     if not email:
         return
 
-    try:
-        person = Person.objects.get(email=email, is_claimed=False)
-    except Person.DoesNotExist:
+    person = Person.objects.claimable_by(email).first()
+    if person is None:
         return
 
     from fairdm.contributors.adapters import apply_pending_password
@@ -173,3 +172,49 @@ def unlink_orcid_on_disconnect(sender, request=None, socialaccount=None, **kwarg
     if socialaccount.provider != "orcid":
         return
     Identifying(socialaccount.user).unlink_orcid(socialaccount)
+
+
+def record_impersonation_started(sender, hijacker=None, hijacked=None, **kwargs):
+    """Record in the audit log that a person began acting as another.
+
+    Connected to django-hijack's ``hijack_started`` signal.
+
+    Args:
+        sender: The signal sender.
+        hijacker: The person who began impersonating.
+        hijacked: The person being impersonated.
+        **kwargs: Other signal arguments.
+    """
+    from fairdm.contributors.models import ClaimMethod
+    from fairdm.contributors.utils.audit import log_claiming_event
+
+    log_claiming_event(
+        method=ClaimMethod.IMPERSONATION,
+        source=hijacked,
+        target=None,
+        initiated_by=hijacker,
+        details={"event": "started"},
+    )
+
+
+def record_impersonation_ended(sender, hijacker=None, hijacked=None, **kwargs):
+    """Record in the audit log that a person stopped acting as another.
+
+    Connected to django-hijack's ``hijack_ended`` signal.
+
+    Args:
+        sender: The signal sender.
+        hijacker: The person who was impersonating.
+        hijacked: The person who was being impersonated.
+        **kwargs: Other signal arguments.
+    """
+    from fairdm.contributors.models import ClaimMethod
+    from fairdm.contributors.utils.audit import log_claiming_event
+
+    log_claiming_event(
+        method=ClaimMethod.IMPERSONATION,
+        source=hijacked,
+        target=None,
+        initiated_by=hijacker,
+        details={"event": "ended"},
+    )

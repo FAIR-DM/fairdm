@@ -931,10 +931,9 @@ class TestPersonImportAndExportPermissions:
 
 @pytest.mark.django_db
 class TestPossibleDuplicatesPanel:
-    def test_the_similarity_is_shown_as_a_percentage_of_the_score(self, admin_client):
+    def test_the_match_is_shown_as_the_verdict_of_the_name_rule(self, admin_client):
         from fairdm.factories import PersonFactory
 
-        # Scores 94.1, so a fraction rounded to no places shows as 1%.
         person = PersonFactory(name="Margaret Hamilton")
         PersonFactory(name="Margaret Hamiltom")
 
@@ -942,7 +941,7 @@ class TestPossibleDuplicatesPanel:
             reverse("admin:contributors_person_change", args=[person.pk])
         )
 
-        assert "<td>94%</td>" in response.content.decode()
+        assert "<td>Exact match</td>" in response.content.decode()
 
 
 @pytest.mark.django_db

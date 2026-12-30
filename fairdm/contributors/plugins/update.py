@@ -58,6 +58,13 @@ class Update(Plugin, FairDMUpdateView):
         path = getattr(settings, "FAIRDM_PROFILE_FORMS", {}).get(kind)
         return import_string(path) if path else self.shipped_forms[kind]
 
+    def get_form_kwargs(self):
+        """Tell an organization's form who is editing, so it offers only their organizations."""
+        kwargs = super().get_form_kwargs()
+        if issubclass(self.get_form_class(), OrganizationProfileForm):
+            kwargs["user"] = self.request.user
+        return kwargs
+
     def get_page_title(self):
         """Title the page for a person or an organization, with no model name interpolated."""
         if self.base_object.is_organization:

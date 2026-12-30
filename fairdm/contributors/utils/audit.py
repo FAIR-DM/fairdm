@@ -13,7 +13,6 @@ def log_claiming_event(
     source: Person | None,
     target: Person | None,
     initiated_by: Person | None = None,
-    ip_address: str | None = None,
     success: bool = True,
     failure_reason: str = "",
     details: dict[str, Any] | None = None,
@@ -25,7 +24,6 @@ def log_claiming_event(
         source: The unclaimed person being claimed, if known.
         target: The resulting claimed person, or None when the claim failed before linking.
         initiated_by: The admin who initiated an admin-driven claim.
-        ip_address: The requester's IP address.
         success: Whether the claim succeeded.
         failure_reason: Why the claim failed.
         details: JSON-serialisable metadata about the event.
@@ -40,7 +38,6 @@ def log_claiming_event(
         source_person=source,
         target_person=target,
         initiated_by=initiated_by,
-        ip_address=ip_address,
         success=success,
         failure_reason=failure_reason,
         details=details or {},

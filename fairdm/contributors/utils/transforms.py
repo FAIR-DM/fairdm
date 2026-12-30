@@ -178,6 +178,33 @@ class DataCiteTransform(BaseTransform[Contributor]):
         """
         is_organization = data.get("nameType") == "Organizational"
 
+        identifiers = data.get("nameIdentifiers") or []
+        # DataCite names a scheme by its code, which is the identifier type's notation.
+        types = (
+            {
+                notation(concept): concept
+                for concept in collection_members(f"{IDENTIFIER_TYPES}/contributor")
+            }
+            if identifiers
+            else {}
+        )
+
+        if instance is None:
+            from fairdm.contributors.models import ContributorIdentifier
+
+            for id_data in identifiers:
+                concept = types.get(id_data.get("nameIdentifierScheme"))
+                held = (
+                    ContributorIdentifier.objects.filter(
+                        type=concept, value=id_data.get("nameIdentifier")
+                    ).first()
+                    if concept
+                    else None
+                )
+                if held is not None:
+                    instance = held.related.get_real_instance()
+                    break
+
         if instance is None:
             instance = Organization() if is_organization else Person()
 
@@ -190,21 +217,15 @@ class DataCiteTransform(BaseTransform[Contributor]):
         if save:
             instance.save()
 
-            if identifiers := data.get("nameIdentifiers"):
-                from fairdm.contributors.models import ContributorIdentifier
+            from fairdm.contributors.models import ContributorIdentifier
 
-                # DataCite names a scheme by its code, which is the identifier type's notation.
-                types = {
-                    notation(concept): concept
-                    for concept in collection_members(f"{IDENTIFIER_TYPES}/contributor")
-                }
-                for id_data in identifiers:
-                    if concept := types.get(id_data.get("nameIdentifierScheme")):
-                        ContributorIdentifier.objects.update_or_create(
-                            type=concept,
-                            value=id_data.get("nameIdentifier"),
-                            defaults={"related": instance},
-                        )
+            for id_data in identifiers:
+                if concept := types.get(id_data.get("nameIdentifierScheme")):
+                    ContributorIdentifier.objects.get_or_create(
+                        type=concept,
+                        value=id_data.get("nameIdentifier"),
+                        defaults={"related": instance},
+                    )
 
         return instance
 
@@ -304,6 +325,20 @@ class SchemaOrgTransform(BaseTransform[Contributor]):
         """
         is_organization = data.get("@type") == "Organization"
 
+        if instance is None and (id_url := data.get("@id")):
+            registry = (
+                (ORCID, "orcid.org/")
+                if "orcid.org/" in id_url
+                else (ROR, "ror.org/")
+                if "ror.org/" in id_url
+                else None
+            )
+            if registry:
+                instance = Contributor.objects.filter(
+                    identifiers__type_id=registry[0],
+                    identifiers__value=id_url.split(registry[1])[-1],
+                ).first()
+
         if instance is None:
             instance = Organization() if is_organization else Person()
 
@@ -329,14 +364,14 @@ class SchemaOrgTransform(BaseTransform[Contributor]):
 
                 if "orcid.org/" in id_url:
                     orcid = id_url.split("orcid.org/")[-1]
-                    ContributorIdentifier.objects.update_or_create(
+                    ContributorIdentifier.objects.get_or_create(
                         type_id=ORCID,
                         value=orcid,
                         defaults={"related": instance},
                     )
                 elif "ror.org/" in id_url:
                     ror = id_url.split("ror.org/")[-1]
-                    ContributorIdentifier.objects.update_or_create(
+                    ContributorIdentifier.objects.get_or_create(
                         type_id=ROR,
                         value=ror,
                         defaults={"related": instance},
@@ -425,7 +460,7 @@ class CSLJSONTransform(BaseTransform[Contributor]):
                 orcid_value = (
                     orcid.split("orcid.org/")[-1] if "orcid.org/" in orcid else orcid
                 )
-                ContributorIdentifier.objects.update_or_create(
+                ContributorIdentifier.objects.get_or_create(
                     type_id=ORCID,
                     value=orcid_value,
                     defaults={"related": instance},
@@ -580,7 +615,7 @@ class ORCIDTransform(BaseTransform[Person]):
             with transaction.atomic():
                 person.save()
                 if orcid:
-                    ContributorIdentifier.objects.update_or_create(
+                    ContributorIdentifier.objects.get_or_create(
                         type_id=ORCID,
                         value=orcid,
                         defaults={"related": person},
@@ -806,7 +841,7 @@ class RORTransform(BaseTransform[Organization]):
         if save:
             org.save()
             if ror_id:
-                ContributorIdentifier.objects.update_or_create(
+                ContributorIdentifier.objects.get_or_create(
                     type_id=ROR,
                     value=ror_id,
                     defaults={"related": org},

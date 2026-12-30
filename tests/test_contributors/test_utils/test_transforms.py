@@ -250,3 +250,89 @@ class TestTransformValidation:
 
         assert transform.validate({"name": "Doe, Jane", "nameType": "Personal"}) is True
         assert transform.validate(["Doe, Jane"]) is False
+
+
+@pytest.mark.django_db
+class TestAnIdentifierStaysWithItsHolder:
+    """Importing a record never takes an identifier from the contributor that holds it."""
+
+    def test_datacite_import_reuses_the_holder(self, person, orcid_identifier):
+        data = {
+            "name": "Someone Else",
+            "nameType": "Personal",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": orcid_identifier.value,
+                    "nameIdentifierScheme": "ORCID",
+                }
+            ],
+        }
+
+        imported = DataCiteTransform().import_data(data)
+
+        assert imported.pk == person.pk
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_datacite_import_into_another_contributor_leaves_the_identifier(
+        self, person, orcid_identifier
+    ):
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory()
+        data = {
+            "name": other.name,
+            "nameType": "Personal",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": orcid_identifier.value,
+                    "nameIdentifierScheme": "ORCID",
+                }
+            ],
+        }
+
+        DataCiteTransform().import_data(data, instance=other)
+
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_schema_org_import_reuses_the_holder(self, person, orcid_identifier):
+        data = {
+            "@type": "Person",
+            "name": "Someone Else",
+            "@id": f"https://orcid.org/{orcid_identifier.value}",
+        }
+
+        imported = SchemaOrgTransform().import_data(data)
+
+        assert imported.pk == person.pk
+
+    def test_schema_org_import_into_another_contributor_leaves_the_identifier(
+        self, person, orcid_identifier
+    ):
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory()
+        data = {
+            "@type": "Person",
+            "name": other.name,
+            "@id": f"https://orcid.org/{orcid_identifier.value}",
+        }
+
+        SchemaOrgTransform().import_data(data, instance=other)
+
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_csl_import_into_another_contributor_leaves_the_identifier(
+        self, person, orcid_identifier
+    ):
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory()
+        data = {"given": "A", "family": "B", "ORCID": orcid_identifier.value}
+
+        CSLJSONTransform().import_data(data, instance=other)
+
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk

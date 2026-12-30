@@ -18,7 +18,7 @@ from django.utils.encoding import force_str
 from django.utils.functional import classproperty
 from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
-from django_lifecycle import AFTER_CREATE, AFTER_UPDATE, hook
+from django_lifecycle import AFTER_CREATE, AFTER_UPDATE, BEFORE_SAVE, hook
 from django_lifecycle.mixins import LifecycleModelMixin
 from easy_thumbnails.fields import ThumbnailerImageField
 from model_utils import FieldTracker
@@ -1683,7 +1683,7 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
             )
         return [domain.lower() for domain in self.synced_data.get("domains") or []]
 
-    def has_email_at(self, address, domains=None):
+    def has_email_at(self, address, domains=None, exact=False):
         """Say whether an email address is at the organization.
 
         The address is at the organization when its whole host, in lower case, is
@@ -1696,6 +1696,8 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
             domains: The organization's domains when the caller has read them
                 already, so that a loop over addresses reads them once. Read from
                 ``domains()`` when None.
+            exact: Count only an address whose whole host is one of the domains, never
+                a host beneath one.
 
         Returns:
             True when the address is at one of the organization's domains.
@@ -1704,7 +1706,8 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
             domains = self.domains()
         host = address.rpartition("@")[2].lower()
         return any(
-            host == domain.lower() or host.endswith("." + domain.lower())
+            host == domain.lower()
+            or (not exact and host.endswith("." + domain.lower()))
             for domain in domains
         )
 
@@ -1777,14 +1780,6 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
                         % {"value": ror.value}
                     }
                 ) from None
-
-    @hook(AFTER_CREATE)
-    def update_identifier(self):
-        """Create the ROR identifier from ``synced_data`` after the organisation is created."""
-        if self.synced_data:
-            ror = self.synced_data.get("id")
-            if ror:
-                self.identifiers.get_or_create(type_id=ROR, defaults={"value": ror})
 
     @classmethod
     def from_ror(cls, ror):
@@ -2347,6 +2342,12 @@ class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
                     }
                 )
 
+    @hook(BEFORE_SAVE)
+    def store_ror_without_its_address(self):
+        """Keep a ROR ID as the bare identifier, whether it was given as one or as an address."""
+        if self.type_id == ROR:
+            self.value = self.value.strip().removeprefix("https://ror.org/")
+
     @hook(AFTER_CREATE)
     @hook(AFTER_UPDATE, when_any=["value", "type"], has_changed=True)
     def dispatch_sync_task(self):
@@ -2422,6 +2423,7 @@ class ClaimMethod(models.TextChoices):
     TOKEN = "token", _("Claim Token Link")
     ADMIN_MERGE = "admin_merge", _("Admin-Initiated Merge")
     ADMIN_MANUAL = "admin_manual", _("Admin Manual Activation")
+    IMPERSONATION = "impersonation", _("Impersonation")
 
 
 class ClaimingAuditLogManager(models.Manager):
@@ -2486,7 +2488,6 @@ class ClaimingAuditLog(models.Model):
         source_person: The unclaimed person being claimed.
         target_person: The resulting claimed person.
         initiated_by: The admin who started the claim, when admin-driven.
-        ip_address: The requester's IP address.
         success: Whether the claim succeeded.
         failure_reason: Why the claim failed.
         details: Extra structured details.
@@ -2533,13 +2534,6 @@ class ClaimingAuditLog(models.Model):
         related_name="claim_log_initiated",
         verbose_name=_("initiated by"),
         help_text=_("Admin who initiated the claim, if admin-driven."),
-    )
-
-    ip_address = models.GenericIPAddressField(
-        null=True,
-        blank=True,
-        verbose_name=_("IP address"),
-        help_text=_("The address the claim request came from."),
     )
 
     success = models.BooleanField(
