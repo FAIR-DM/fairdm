@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -469,8 +471,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.search_lookups"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.search_lookups</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.exact_lookups"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.exact_lookups</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.value_fields"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.value_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.base_queryset()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.public_q"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.public_q()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.get_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.get_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.get_value_fields"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.get_value_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.describe"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.describe()</span></code></a></li>
 </ul>
 </li>
@@ -490,6 +492,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.public_q"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.public_q()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.requested_type"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.requested_type()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.matching"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.matching()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.get_queryset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.get_value_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.describe"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.describe()</span></code></a></li>
 </ul>
@@ -890,7 +893,7 @@ keyword arguments, and other things.</p>
 <span class="sig-name descname"><span class="pre">base_queryset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: base_queryset" href="#fairdm.autocomplete.views.RecordAutocompleteView.base_queryset" title="Link to this definition">¶</a></dt>
 <dd><p>Return every record of the kind, before any visibility rule.</p>
 <p>Returns:
-A queryset over the kind’s records.</p>
+A queryset over the kind’s records, private ones included.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1044,25 +1047,25 @@ keyword arguments, and other things.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetAutocompleteView.value_fields">
 <span class="sig-name descname"><span class="pre">value_fields</span></span><a class="headerlink" aria-label="Link to this definition: value_fields" href="#fairdm.autocomplete.views.DatasetAutocompleteView.value_fields" title="Link to this definition">¶</a></dt>
-<dd><p>[‘visibility’, ‘project__name’, ‘project__visibility’]</p>
+<dd><p>[‘visibility’, ‘project__name’]</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset">
-<span class="sig-name descname"><span class="pre">base_queryset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: base_queryset" href="#fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset" title="Link to this definition">¶</a></dt>
-<dd><p>Return every dataset, private ones included.</p>
+<dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetAutocompleteView.get_queryset">
+<span class="sig-name descname"><span class="pre">get_queryset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_queryset" href="#fairdm.autocomplete.views.DatasetAutocompleteView.get_queryset" title="Link to this definition">¶</a></dt>
+<dd><p>Mark each dataset with whether the person searching may see its project.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetAutocompleteView.public_q">
-<span class="sig-name descname"><span class="pre">public_q</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: public_q" href="#fairdm.autocomplete.views.DatasetAutocompleteView.public_q" title="Link to this definition">¶</a></dt>
-<dd><p>Return the condition for a dataset that is public along with its project.</p>
+<dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetAutocompleteView.get_value_fields">
+<span class="sig-name descname"><span class="pre">get_value_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_value_fields" href="#fairdm.autocomplete.views.DatasetAutocompleteView.get_value_fields" title="Link to this definition">¶</a></dt>
+<dd><p>Add whether the person may see the dataset’s project, and so its name.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetAutocompleteView.describe">
 <span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: describe" href="#fairdm.autocomplete.views.DatasetAutocompleteView.describe" title="Link to this definition">¶</a></dt>
-<dd><p>Show the dataset’s project, and mark it private when it or its project is.</p>
+<dd><p>Show the dataset’s project to someone who may see it; mark a private one.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1124,8 +1127,7 @@ keyword arguments, and other things.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetRecordsAutocompleteView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetRecordsAutocompleteView" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#fairdm.autocomplete.views.RecordAutocompleteView" title="fairdm.autocomplete.views.RecordAutocompleteView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.autocomplete.views.RecordAutocompleteView</span></code></a></p>
 <p>Offer samples or measurements, the records that sit inside a dataset.</p>
-<p>A record of these kinds is public when its dataset is public and published and no private
-project hides it.</p>
+<p>A record of these kinds is public when its own dataset is public and published.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
@@ -1169,15 +1171,22 @@ A <code class="docutils literal notranslate"><span class="pre">Q</span></code> o
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_queryset">
+<span class="sig-name descname"><span class="pre">get_queryset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_queryset" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_queryset" title="Link to this definition">¶</a></dt>
+<dd><p>Mark each record released or not, and whether its dataset may be seen.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields">
 <span class="sig-name descname"><span class="pre">get_value_fields</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_value_fields" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields" title="Link to this definition">¶</a></dt>
-<dd><p>Add the visibility of the record’s dataset and project, which decide its badge.</p>
+<dd><p>Add whether the record is released and whether its dataset may be seen.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.autocomplete.views.DatasetRecordsAutocompleteView.describe">
 <span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: describe" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.describe" title="Link to this definition">¶</a></dt>
-<dd><p>Show the record’s type, local ID and dataset, and mark it private unless released.</p>
+<dd><p>Show the record’s type, local ID and its dataset when the person may see it.</p>
+<p>A record is marked private unless its own dataset is public and published.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1751,8 +1760,8 @@ RegistryUnavailable: ROR could not be asked or answered badly.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.search_lookups"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.search_lookups</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.exact_lookups"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.exact_lookups</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.value_fields"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.value_fields</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.base_queryset()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.public_q"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.public_q()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.get_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.get_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.get_value_fields"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.get_value_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetAutocompleteView.describe"><code class="docutils literal notranslate"><span class="pre">DatasetAutocompleteView.describe()</span></code></a></li>
 </ul>
 </li>
@@ -1772,6 +1781,7 @@ RegistryUnavailable: ROR could not be asked or answered badly.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.public_q"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.public_q()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.requested_type"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.requested_type()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.matching"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.matching()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.get_queryset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_value_fields"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.get_value_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.autocomplete.views.DatasetRecordsAutocompleteView.describe"><code class="docutils literal notranslate"><span class="pre">DatasetRecordsAutocompleteView.describe()</span></code></a></li>
 </ul>

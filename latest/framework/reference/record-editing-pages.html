@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -904,7 +906,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
-<p>A record that cannot be deleted names what stands in the way and offers no way to confirm. A project with a public dataset lists those datasets. A sample with measurements made on it, and a dataset whose samples another dataset measures, list the measurements, and a measurement the viewer may not see is counted in <code class="docutils literal notranslate"><span class="pre">protected_unlisted</span></code> and never named. The protection is checked again when the deletion is confirmed. If the record became protected after the page opened, nothing is deleted and the page is drawn again in its protected state.</p>
+<p>A record that cannot be deleted names what stands in the way and offers no way to confirm. A project with a published dataset lists those datasets, and a sample or measurement of a published dataset names the dataset that protects it. A sample with measurements made on it, and a dataset whose samples another dataset measures, list the measurements, and a measurement the viewer may not see is counted in <code class="docutils literal notranslate"><span class="pre">protected_unlisted</span></code> and never named. The protection is checked again when the deletion is confirmed. If the record became protected after the page opened, nothing is deleted and the page is drawn again in its protected state.</p>
 <p>After a deletion a sample or a measurement leads to its dataset, or to the dataset list when the person may not open that dataset. A dataset leads to the dataset list and a project to the project list.</p>
 </section>
 </section>

@@ -21,7 +21,29 @@
     ```
 ````
 
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PUBLISHED_REFUSAL <fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} PUBLISHED_REFUSAL
+:canonical: fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL
+:value: >
+   'gettext_lazy(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL
+```
+
+````
 
 ````{py:exception} DatasetChanged(rows)
 :canonical: fairdm.contrib.import_export.runner.DatasetChanged

@@ -39,6 +39,10 @@
   - ```{autodoc2-docstring} fairdm.plugins.base.record_crumb_class
     :summary:
     ```
+* - {py:obj}`every_row <fairdm.plugins.base.every_row>`
+  - ```{autodoc2-docstring} fairdm.plugins.base.every_row
+    :summary:
+    ```
 ````
 
 ### API
@@ -313,5 +317,12 @@ Bases: {py:obj}`django.contrib.auth.mixins.PermissionRequiredMixin`, {py:obj}`dj
 :canonical: fairdm.plugins.base.record_crumb_class
 
 ```{autodoc2-docstring} fairdm.plugins.base.record_crumb_class
+```
+````
+
+````{py:function} every_row(model)
+:canonical: fairdm.plugins.base.every_row
+
+```{autodoc2-docstring} fairdm.plugins.base.every_row
 ```
 ````

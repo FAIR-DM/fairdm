@@ -557,25 +557,25 @@ Bases: {py:obj}`fairdm.autocomplete.views.RecordAutocompleteView`
 ````{py:attribute} value_fields
 :canonical: fairdm.autocomplete.views.DatasetAutocompleteView.value_fields
 :value: >
-   ['visibility', 'project__name', 'project__visibility']
+   ['visibility', 'project__name']
 
 ```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.value_fields
 ```
 
 ````
 
-````{py:method} base_queryset()
-:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset
+````{py:method} get_queryset()
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.get_queryset
 
-```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.base_queryset
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.get_queryset
 ```
 
 ````
 
-````{py:method} public_q()
-:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.public_q
+````{py:method} get_value_fields()
+:canonical: fairdm.autocomplete.views.DatasetAutocompleteView.get_value_fields
 
-```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.public_q
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetAutocompleteView.get_value_fields
 ```
 
 ````
@@ -728,6 +728,14 @@ Bases: {py:obj}`fairdm.autocomplete.views.RecordAutocompleteView`
 :canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.matching
 
 ```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.matching
+```
+
+````
+
+````{py:method} get_queryset()
+:canonical: fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_queryset
+
+```{autodoc2-docstring} fairdm.autocomplete.views.DatasetRecordsAutocompleteView.get_queryset
 ```
 
 ````

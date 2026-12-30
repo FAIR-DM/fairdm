@@ -62,12 +62,12 @@ The dataset answers who may see it and what it holds with these.
 
 - **Signature**: Property.
 - **What it does**: Tells whether the metadata is open to everyone.
-- **Returns**: `True` when the visibility is public and the dataset has no project or a public one.
+- **Returns**: `True` when the visibility is public. The dataset's project has no bearing.
 
 ### `data_is_public`
 
 - **Signature**: Property.
-- **What it does**: Tells whether the data beneath the dataset is open to everyone. A private project above still hides the records from anyone without a level.
+- **What it does**: Tells whether the data beneath the dataset is open to everyone, whatever the project's visibility.
 - **Returns**: `True` when the visibility is public and `published` is set.
 
 ```{literalinclude} ../example/reference/dataset.py
@@ -117,11 +117,12 @@ The dataset answers who may see it and what it holds with these.
 
 ## Managers
 
-Two managers decide which datasets a query sees. `objects` is declared first, so it is the default manager. Following a relation to a private dataset and cascading a deletion use the unfiltered base manager, and `objects` does not narrow them. The reason publication is its own flag is [ADR 0014](../../adr/0014-publication-is-a-separate-flag-from-visibility.md), and why it is a queryset method is [ADR 0018](../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.md).
+Two managers decide which datasets a query sees. A dataset's own visibility decides, and its project's visibility has no bearing. `objects` is declared first, so it is the default manager. Following a relation to a private dataset and cascading a deletion use the unfiltered base manager, and `objects` does not narrow them. The reason publication is its own flag is [ADR 0014](../../adr/0014-publication-is-a-separate-flag-from-visibility.md), and why it is a queryset method is [ADR 0018](../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.md).
 
 ### {py:class}`Dataset.objects <fairdm.core.dataset.models.DatasetManager>`
 
-- **Returns**: Every dataset that is not private.
+- **What it does**: Is the default manager. It is built on {py:class}`~fairdm.core.managers.ReleasedRecordsManager`, which leaves out what `released()` leaves out.
+- **Returns**: Every public dataset, whatever its project.
 
 ### {py:class}`Dataset.all_objects <fairdm.core.dataset.models.DatasetQuerySet>`
 
@@ -138,21 +139,16 @@ Two managers decide which datasets a query sees. `objects` is declared first, so
 
 None of the methods widens a queryset that is already narrowed, so call the ones that need private datasets on `all_objects`.
 
-### `get_visible()`
+### {py:meth}`~fairdm.core.dataset.models.DatasetQuerySet.released`
 
-- **Signature**: `get_visible()`
-- **Returns**: The public datasets that no private project hides.
-
-### `outside_private_projects()`
-
-- **Signature**: `outside_private_projects()`
-- **Returns**: The datasets with no project or a public one.
+- **Signature**: `released()`
+- **Returns**: The public datasets, which anyone may open.
 
 ### `visible_to()`
 
 - **Signature**: `visible_to(user=None)`
 - **Default**: `user` is `None`, a visitor.
-- **Returns**: The datasets `get_visible()` returns and those the user holds `VIEW` on, on the dataset or its project. Every dataset for a user `view_dataset` reaches portal-wide.
+- **Returns**: The datasets `released()` returns and those the user holds `VIEW` on, on the dataset or its project. Every dataset for a user `view_dataset` reaches portal-wide, as `every_record_permissions` names it.
 
 ### `published()`
 
@@ -237,15 +233,44 @@ The contributor roles of the collection, in the order it lists them, are `creato
 :end-before: def delete
 ```
 
+## Publishing a dataset
+
+Setting `published` makes the dataset public when it is saved. A published dataset stays public: a change that makes it private is refused. A dataset published before this rule may still be private, and it stays as it is until its visibility changes.
+
+### `makes_published_private()`
+
+- **Signature**: `makes_published_private()`
+- **What it does**: Tells whether the unsaved change in hand makes a published dataset private. {py:meth}`~fairdm.core.dataset.models.Dataset.clean` uses it for the details page and the administration interface. The API refuses the same change in `DatasetSerializer.validate_visibility`.
+- **Returns**: `True` when the dataset is published and its visibility has just been set to anything but public.
+
+### `published_stays_public_message()`
+
+- **Signature**: `published_stays_public_message()`, a static method.
+- **Returns**: The reason given for the refusal: "A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it."
+- **Raises**: Nothing. `clean()` raises a `ValidationError` on `visibility` with this message, and the API answers `400` on `visibility`.
+
+```{literalinclude} ../example/reference/dataset.py
+:language: python
+:caption: reference/dataset.py
+:start-at: def publish
+:end-before: def delete
+```
+
 ## Deleting a dataset
 
-A published dataset cannot be deleted. An unpublished dataset is deleted, public or private.
+A published dataset cannot be deleted. An unpublished dataset is deleted, public or private. The samples and measurements of a published dataset cannot be deleted either.
 
 ### {py:func}`~fairdm.core.dataset.models.prevent_published_dataset_deletion`
 
 - **Signature**: A `pre_delete` receiver.
 - **What it does**: Stops the deletion of a published dataset. It fires for `dataset.delete()`, for a queryset's `delete()` and for the deletion of the project that holds the dataset, so the delete page, the REST API and the administration interface refuse it alike.
-- **Raises**: {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset.
+- **Raises**: {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset and whose `record` is `None`.
+
+### `prevent_published_record_deletion`
+
+- **Signature**: A `pre_delete` receiver, connected for `Sample` and `Measurement`.
+- **What it does**: Stops the deletion of a sample or measurement whose dataset is published, however the deletion is reached.
+- **Raises**: {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset and whose `record` is the sample or measurement.
 
 ```{literalinclude} ../example/reference/dataset.py
 :language: python

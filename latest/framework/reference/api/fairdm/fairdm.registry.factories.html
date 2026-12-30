@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -613,20 +615,16 @@ The sample or measurement table for those hierarchies, otherwise
 <dt class="sig sig-object py" id="fairdm.registry.factories.published_related_queryset">
 <span class="sig-name descname"><span class="pre">published_related_queryset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">related_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">django.db.models.Model</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" aria-label="Link to this definition: published_related_queryset" href="#fairdm.registry.factories.published_related_queryset" title="Link to this definition">¶</a></dt>
 <dd><p>Return the published records of a model, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when publication is moot.</p>
-<p>The dataset branch goes through <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code>, never
-<code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code>: the default manager excludes PRIVATE datasets, and a
-published-but-private dataset is the ordinary state, so
-<code class="docutils literal notranslate"><span class="pre">Dataset.objects.published()</span></code> would leave a filter offering nothing while
-the table shows that dataset’s rows. A listing applies publication and leaves
-out what a private project hides.</p>
+<p>A listing offers the records it lists: the public, published datasets, and
+the samples and measurements whose own dataset is public and published.</p>
 <p><code class="docutils literal notranslate"><span class="pre">None</span></code> rather than an unscoped queryset, so a caller can tell “every
 published one” from “not this model’s question” - a content-type filter
 already scoped to the registered types must not be widened back out.</p>
 <p>Args:
 related_model: The model whose records a filter offers.</p>
 <p>Returns:
-A queryset of the published records outside private projects for a
-Dataset, Sample or Measurement model, otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+A queryset of those records for a Dataset, Sample or Measurement model,
+otherwise <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -638,7 +636,7 @@ both leaked.</p>
 <p>A generated filter set inherits <code class="docutils literal notranslate"><span class="pre">SampleFilterMixin</span></code> or
 <code class="docutils literal notranslate"><span class="pre">MeasurementFilterMixin</span></code>, and both assign their own hand-declared <code class="docutils literal notranslate"><span class="pre">dataset</span></code>
 (and, for measurements, <code class="docutils literal notranslate"><span class="pre">sample</span></code>) choice lists in <code class="docutils literal notranslate"><span class="pre">__init__</span></code> - from
-<code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> and <code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> respectively, neither of which
+<code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> and <code class="docutils literal notranslate"><span class="pre">Sample.all_objects</span></code> respectively, neither of which
 applies publication. Those assignments happen at instantiation, after any
 class-level override, so a class-level fix does not survive them.</p>
 <p>And a registration may supply its own <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code>, or override

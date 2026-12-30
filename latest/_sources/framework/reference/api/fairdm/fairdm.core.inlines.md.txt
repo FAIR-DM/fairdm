@@ -23,8 +23,36 @@
   - ```{autodoc2-docstring} fairdm.core.inlines.ContributionInline
     :summary:
     ```
+* - {py:obj}`RecordListFilter <fairdm.core.inlines.RecordListFilter>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.RecordListFilter
+    :summary:
+    ```
 * - {py:obj}`DatasetListFilter <fairdm.core.inlines.DatasetListFilter>`
   - ```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter
+    :summary:
+    ```
+* - {py:obj}`RecordChoicesMixin <fairdm.core.inlines.RecordChoicesMixin>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.RecordChoicesMixin
+    :summary:
+    ```
+* - {py:obj}`RecordAdminMixin <fairdm.core.inlines.RecordAdminMixin>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.RecordAdminMixin
+    :summary:
+    ```
+* - {py:obj}`RecordParentAdminMixin <fairdm.core.inlines.RecordParentAdminMixin>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.RecordParentAdminMixin
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`is_protected_by_publication <fairdm.core.inlines.is_protected_by_publication>`
+  - ```{autodoc2-docstring} fairdm.core.inlines.is_protected_by_publication
     :summary:
     ```
 ````
@@ -121,10 +149,34 @@ Bases: {py:obj}`django.contrib.contenttypes.admin.GenericTabularInline`
 
 `````
 
-`````{py:class} DatasetListFilter(field, request, params, model, model_admin, field_path)
-:canonical: fairdm.core.inlines.DatasetListFilter
+`````{py:class} RecordListFilter(field, request, params, model, model_admin, field_path)
+:canonical: fairdm.core.inlines.RecordListFilter
 
 Bases: {py:obj}`django.contrib.admin.RelatedFieldListFilter`
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordListFilter
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordListFilter.__init__
+```
+
+````{py:method} field_choices(field, request, model_admin)
+:canonical: fairdm.core.inlines.RecordListFilter.field_choices
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordListFilter.field_choices
+```
+
+````
+
+`````
+
+````{py:class} DatasetListFilter(field, request, params, model, model_admin, field_path)
+:canonical: fairdm.core.inlines.DatasetListFilter
+
+Bases: {py:obj}`fairdm.core.inlines.RecordListFilter`
 
 ```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter
 ```
@@ -135,12 +187,95 @@ Bases: {py:obj}`django.contrib.admin.RelatedFieldListFilter`
 ```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter.__init__
 ```
 
-````{py:method} field_choices(field, request, model_admin)
-:canonical: fairdm.core.inlines.DatasetListFilter.field_choices
+````
 
-```{autodoc2-docstring} fairdm.core.inlines.DatasetListFilter.field_choices
+`````{py:class} RecordChoicesMixin
+:canonical: fairdm.core.inlines.RecordChoicesMixin
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordChoicesMixin
+```
+
+````{py:method} formfield_for_foreignkey(db_field, request, **kwargs)
+:canonical: fairdm.core.inlines.RecordChoicesMixin.formfield_for_foreignkey
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordChoicesMixin.formfield_for_foreignkey
 ```
 
 ````
 
 `````
+
+`````{py:class} RecordAdminMixin
+:canonical: fairdm.core.inlines.RecordAdminMixin
+
+Bases: {py:obj}`fairdm.core.inlines.RecordChoicesMixin`
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordAdminMixin
+```
+
+````{py:method} get_queryset(request)
+:canonical: fairdm.core.inlines.RecordAdminMixin.get_queryset
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordAdminMixin.get_queryset
+```
+
+````
+
+````{py:method} has_delete_permission(request, obj=None)
+:canonical: fairdm.core.inlines.RecordAdminMixin.has_delete_permission
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordAdminMixin.has_delete_permission
+```
+
+````
+
+`````
+
+`````{py:class} RecordParentAdminMixin
+:canonical: fairdm.core.inlines.RecordParentAdminMixin
+
+Bases: {py:obj}`fairdm.core.inlines.RecordAdminMixin`
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordParentAdminMixin
+```
+
+````{py:method} real_admin_for(object_id)
+:canonical: fairdm.core.inlines.RecordParentAdminMixin.real_admin_for
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordParentAdminMixin.real_admin_for
+```
+
+````
+
+````{py:method} change_view(request, object_id, *args, **kwargs)
+:canonical: fairdm.core.inlines.RecordParentAdminMixin.change_view
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordParentAdminMixin.change_view
+```
+
+````
+
+````{py:method} history_view(request, object_id, extra_context=None)
+:canonical: fairdm.core.inlines.RecordParentAdminMixin.history_view
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordParentAdminMixin.history_view
+```
+
+````
+
+````{py:method} delete_view(request, object_id, extra_context=None)
+:canonical: fairdm.core.inlines.RecordParentAdminMixin.delete_view
+
+```{autodoc2-docstring} fairdm.core.inlines.RecordParentAdminMixin.delete_view
+```
+
+````
+
+`````
+
+````{py:function} is_protected_by_publication(record) -> bool
+:canonical: fairdm.core.inlines.is_protected_by_publication
+
+```{autodoc2-docstring} fairdm.core.inlines.is_protected_by_publication
+```
+````

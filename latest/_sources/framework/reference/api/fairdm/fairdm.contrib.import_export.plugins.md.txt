@@ -63,6 +63,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`can_see_imports <fairdm.contrib.import_export.plugins.can_see_imports>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.can_see_imports
+    :summary:
+    ```
 * - {py:obj}`can_import <fairdm.contrib.import_export.plugins.can_import>`
   - ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.can_import
     :summary:
@@ -99,6 +103,13 @@
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.STEPS
 ```
 
+````
+
+````{py:function} can_see_imports(request, dataset)
+:canonical: fairdm.contrib.import_export.plugins.can_see_imports
+
+```{autodoc2-docstring} fairdm.contrib.import_export.plugins.can_see_imports
+```
 ````
 
 ````{py:function} can_import(request, dataset)
@@ -332,6 +343,16 @@ Bases: {py:obj}`fairdm.contrib.import_export.plugins.DefinitionMixin`, {py:obj}`
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.ImportTemplate.__init__
 ```
 
+````{py:attribute} check
+:canonical: fairdm.contrib.import_export.plugins.ImportTemplate.check
+:value: >
+   'staticmethod(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.plugins.ImportTemplate.check
+```
+
+````
+
 ````{py:attribute} url_path
 :canonical: fairdm.contrib.import_export.plugins.ImportTemplate.url_path
 :value: >
@@ -375,6 +396,16 @@ Bases: {py:obj}`fairdm.contrib.import_export.plugins.ImportPage`
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.DatasetImports.__init__
 ```
+
+````{py:attribute} check
+:canonical: fairdm.contrib.import_export.plugins.DatasetImports.check
+:value: >
+   'staticmethod(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.plugins.DatasetImports.check
+```
+
+````
 
 ````{py:attribute} url_path
 :canonical: fairdm.contrib.import_export.plugins.DatasetImports.url_path
@@ -600,6 +631,16 @@ Bases: {py:obj}`fairdm.contrib.import_export.plugins.JobPage`
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.JobDetail.__init__
 ```
 
+````{py:attribute} check
+:canonical: fairdm.contrib.import_export.plugins.JobDetail.check
+:value: >
+   'staticmethod(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.plugins.JobDetail.check
+```
+
+````
+
 ````{py:attribute} url_path
 :canonical: fairdm.contrib.import_export.plugins.JobDetail.url_path
 :value: >
@@ -786,6 +827,16 @@ Bases: {py:obj}`fairdm.contrib.import_export.plugins.JobPage`
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.JobStatus.__init__
 ```
 
+````{py:attribute} check
+:canonical: fairdm.contrib.import_export.plugins.JobStatus.check
+:value: >
+   'staticmethod(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.plugins.JobStatus.check
+```
+
+````
+
 ````{py:attribute} url_path
 :canonical: fairdm.contrib.import_export.plugins.JobStatus.url_path
 :value: >
@@ -829,6 +880,16 @@ Bases: {py:obj}`fairdm.contrib.import_export.plugins.JobPage`
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.plugins.JobProblems.__init__
 ```
+
+````{py:attribute} check
+:canonical: fairdm.contrib.import_export.plugins.JobProblems.check
+:value: >
+   'staticmethod(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.plugins.JobProblems.check
+```
+
+````
 
 ````{py:attribute} url_path
 :canonical: fairdm.contrib.import_export.plugins.JobProblems.url_path

@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.core.measurement.managers.MeasurementQuerySet
     :summary:
     ```
+* - {py:obj}`MeasurementManager <fairdm.core.measurement.managers.MeasurementManager>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.managers.MeasurementManager
+    :summary:
+    ```
 ````
 
 ### API
@@ -86,3 +90,13 @@ Bases: {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`polymorphi
 ````
 
 `````
+
+````{py:class} MeasurementManager
+:canonical: fairdm.core.measurement.managers.MeasurementManager
+
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`PolymorphicManager.from_queryset`\({py:obj}`MeasurementQuerySet`\)
+
+```{autodoc2-docstring} fairdm.core.measurement.managers.MeasurementManager
+```
+
+````

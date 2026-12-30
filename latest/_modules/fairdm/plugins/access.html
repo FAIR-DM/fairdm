@@ -564,12 +564,11 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">record_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">Model</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Say whether the request's user may see a project, dataset, sample or measurement.</span>
 
-<span class="sd">    The rule the record's own page applies. Every plugin page of such a record</span>
-<span class="sd">    applies it before its own ``check`` and ``permission``, so a page that states</span>
-<span class="sd">    no rule, or ``check = True``, never opens a private record for someone who</span>
-<span class="sd">    cannot see it. Any other record, such as a person, and no record at all,</span>
-<span class="sd">    pass. The answer is memoised on the request, so a page with many tabs asks</span>
-<span class="sd">    once.</span>
+<span class="sd">    The record's own ``is_visible_to(user)``, the rule every surface applies. Every</span>
+<span class="sd">    plugin page of such a record applies it before its own ``check`` and ``permission``,</span>
+<span class="sd">    so a page that states no rule, or ``check = True``, never opens a private record for</span>
+<span class="sd">    someone who cannot see it. Any other record, such as a person, and no record at all,</span>
+<span class="sd">    pass. The answer is memoised on the request, so a page with many tabs asks once.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        request: The current request.</span>
@@ -578,14 +577,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Returns:</span>
 <span class="sd">        True when the user may see the record.</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataset_is_visible</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.measurement.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">project_is_visible</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordAccess</span>
 
-    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="p">(</span><span class="n">Project</span><span class="p">,</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">Sample</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">RecordAccess</span><span class="o">.</span><span class="n">is_core_record</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">VISIBLE_MEMO_ATTR</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">memo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -593,14 +587,8 @@ window.runMermaid = runMermaid;</script>
         <span class="nb">setattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">VISIBLE_MEMO_ATTR</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
     <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">concrete_model</span><span class="o">.</span><span class="n">_meta</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
     <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">memo</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Project</span><span class="p">):</span>
-            <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">project_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Dataset</span><span class="p">):</span>
-            <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">dataset_is_visible</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">obj</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">base</span> <span class="o">=</span> <span class="n">Sample</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">Sample</span><span class="p">)</span> <span class="k">else</span> <span class="n">Measurement</span>
-            <span class="n">visible</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
-            <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">visible</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">obj</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+        <span class="n">record</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">obj</span>
+        <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">is_visible_to</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">memo</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></div>
 
 

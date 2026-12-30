@@ -285,7 +285,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">HOME_PAGE_CONFIG</span></code> sets the hero. <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">lead</span></code> and <code class="docutils literal notranslate"><span class="pre">eyebrow</span></code>, the small line above the title, are text, and <code class="docutils literal notranslate"><span class="pre">{site_name}</span></code> in any of them becomes the portal’s name. Set one to <code class="docutils literal notranslate"><span class="pre">False</span></code> to hide it, and <code class="docutils literal notranslate"><span class="pre">logo</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code> to hide the logo. <code class="docutils literal notranslate"><span class="pre">image</span></code> takes a static file’s path or an address for a picture beside the words. <code class="docutils literal notranslate"><span class="pre">PORTAL_DESCRIPTION</span></code> is what the about section says. A description saved for the portal in the administration pages takes its place.</p>
-<p>Every section shows only what a visitor who has not signed in may open. A private dataset, a public dataset in a private project and the records of an unpublished dataset are never counted or named. A section with nothing to show, such as the latest datasets on a new portal, is left out.</p>
+<p>Every section shows only what a visitor who has not signed in may open. A private dataset and the records of an unpublished dataset are never counted or named. A section with nothing to show, such as the latest datasets on a new portal, is left out.</p>
 </section>
 <section id="a-section-of-your-own">
 <h2>A section of your own<a class="headerlink" aria-label="Link to this heading: A section of your own" href="#a-section-of-your-own" title="Link to this heading">¶</a></h2>
@@ -323,7 +323,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_latest_datasets</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="n">Dataset</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_visible</span><span class="p">()</span>
+            <span class="n">Dataset</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">released</span><span class="p">()</span>
             <span class="o">.</span><span class="n">with_list_data</span><span class="p">()</span>
             <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"-modified"</span><span class="p">)[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">latest_limit</span><span class="p">]</span>
@@ -347,7 +347,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>FairDM routes from <code class="docutils literal notranslate"><span class="pre">config.urls</span></code> unless <code class="docutils literal notranslate"><span class="pre">DJANGO_ROOT_URLCONF</span></code> names another module. The section draws a card for each dataset, so load the datasets with <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code>, as <code class="docutils literal notranslate"><span class="pre">get_latest_datasets()</span></code> does, or each card costs further queries. Projects need <code class="docutils literal notranslate"><span class="pre">with_list_data().with_contributors()</span></code>.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A section may show only public records</p>
-<p>The landing page is open to everyone. A method you override must return only records a visitor who has not signed in may open, which is what <code class="docutils literal notranslate"><span class="pre">get_visible()</span></code> gives. Starting from <code class="docutils literal notranslate"><span class="pre">Dataset.objects.all()</span></code> would put private datasets on the front page.</p>
+<p>The landing page is open to everyone. A method you override must return only records a visitor who has not signed in may open, which is what <code class="docutils literal notranslate"><span class="pre">released()</span></code> gives. Starting from <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects.all()</span></code> would put private datasets on the front page.</p>
 </div>
 </section>
 <section id="the-theme">

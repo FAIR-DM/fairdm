@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -430,7 +432,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#queryset-methods">Queryset methods</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#get-visible"><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#project-objects"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#project-all-objects"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.all_objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-contributors"><code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-metadata"><code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-list-data"><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></a></li>
@@ -445,7 +450,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#deleting-a-project">Deleting a project</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#prevent-project-deletion-with-datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#publisheddatasetprotect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a></li>
@@ -761,12 +766,32 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="queryset-methods">
 <h2>Queryset methods<a class="headerlink" aria-label="Link to this heading: Queryset methods" href="#queryset-methods" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Project.objects</span></code> is a <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectQuerySet</span></code></a> manager and hides nothing, so it returns private projects too.</p>
-<section id="get-visible">
-<span id="get_visible"></span><h3><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code><a class="headerlink" aria-label="Link to this heading: get_visible()" href="#get-visible" title="Link to this heading">¶</a></h3>
+<section id="project-objects">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectManager" title="fairdm.core.project.models.ProjectManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Project.objects" href="#project-objects" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></p></li>
-<li><p><strong>Returns</strong>: The public projects.</p></li>
+<li><p><strong>What it does</strong>: Is the default manager, built on <a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a>, which leaves out what <code class="docutils literal notranslate"><span class="pre">released()</span></code> leaves out.</p></li>
+<li><p><strong>Returns</strong>: Every public project.</p></li>
+</ul>
+</section>
+<section id="project-all-objects">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.all_objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Project.all_objects" href="#project-all-objects" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Returns</strong>: Every project. Call <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> and the other methods below on it, because no method widens a queryset the default manager has narrowed.</p></li>
+</ul>
+</section>
+<section id="released">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectQuerySet.released" title="fairdm.core.project.models.ProjectQuerySet.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">released()</span></code></p></li>
+<li><p><strong>Returns</strong>: The public projects, which anyone may open.</p></li>
+</ul>
+</section>
+<section id="visible-to">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordLevelMixin.visible_to" title="fairdm.core.managers.RecordLevelMixin.visible_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a><a class="headerlink" aria-label="Link to this heading: visible_to()" href="#visible-to" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">visible_to(user=None)</span></code></p></li>
+<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">user</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, a visitor.</p></li>
+<li><p><strong>Returns</strong>: The projects <code class="docutils literal notranslate"><span class="pre">released()</span></code> returns and those the user holds a level on. Every project for a user whom one of <code class="docutils literal notranslate"><span class="pre">every_record_permissions</span></code>, here <code class="docutils literal notranslate"><span class="pre">(&quot;project.view_project&quot;,)</span></code>, reaches portal-wide.</p></li>
 </ul>
 </section>
 <section id="with-contributors">
@@ -787,7 +812,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="with_list_data"></span><h3><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code><a class="headerlink" aria-label="Link to this heading: with_list_data()" href="#with-list-data" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></p></li>
-<li><p><strong>Returns</strong>: The projects with what a card draws loaded, and <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code> annotated, which counts datasets that are not private.</p></li>
+<li><p><strong>Returns</strong>: The projects with what a card draws loaded, and <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code> annotated, which counts the datasets that are not private.</p></li>
 </ul>
 </section>
 <section id="with-level">
@@ -862,24 +887,23 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="deleting-a-project">
 <h2>Deleting a project<a class="headerlink" aria-label="Link to this heading: Deleting a project" href="#deleting-a-project" title="Link to this heading">¶</a></h2>
-<p>A project that still has a public dataset cannot be deleted. A project with only private datasets is deleted, and its datasets go with it.</p>
-<section id="prevent-project-deletion-with-datasets">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.prevent_project_deletion_with_datasets" title="fairdm.core.project.models.prevent_project_deletion_with_datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a><a class="headerlink" aria-label="Link to this heading: prevent_project_deletion_with_datasets()" href="#prevent-project-deletion-with-datasets" title="Link to this heading">¶</a></h3>
+<p>A project that holds a published dataset cannot be deleted, because the dataset cannot be. A project whose datasets are all unpublished, public or private, is deleted, and its datasets go with it.</p>
+<section id="publisheddatasetprotect">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.PublishedDatasetProtect" title="fairdm.core.dataset.models.PublishedDatasetProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a><a class="headerlink" aria-label="Link to this heading: PublishedDatasetProtect" href="#publisheddatasetprotect" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Signature</strong>: A <code class="docutils literal notranslate"><span class="pre">pre_delete</span></code> receiver.</p></li>
-<li><p><strong>What it does</strong>: Stops the deletion of a project that has a public dataset.</p></li>
-<li><p><strong>Raises</strong>: <a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.PublicDatasetsProtect" title="fairdm.core.project.models.PublicDatasetsProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicDatasetsProtect</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">datasets</span></code> holds the blocking queryset.</p></li>
+<li><p><strong>What it does</strong>: Is raised through the deletion of the project by the dataset’s own rule, <a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.prevent_published_dataset_deletion" title="fairdm.core.dataset.models.prevent_published_dataset_deletion"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a>, as <a class="reference internal" href="dataset.html#deleting-a-dataset"><span class="std std-ref">Dataset</span></a> describes.</p></li>
+<li><p><strong>Raises</strong>: <a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.PublishedDatasetProtect" title="fairdm.core.dataset.models.PublishedDatasetProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">dataset</span></code> is the published dataset.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id7">
 <div class="code-block-caption"><span class="caption-text">reference/project.py</span><a class="headerlink" aria-label="Link to this code: reference/project.py" href="#id7" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.project.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublicDatasetsProtect</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.dataset.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PublishedDatasetProtect</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="n">project</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
-    <span class="k">except</span> <span class="n">PublicDatasetsProtect</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="k">except</span> <span class="n">PublishedDatasetProtect</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-    <span class="c1"># "Cannot delete project: 1 public dataset must be made private or deleted first."</span>
+    <span class="c1"># "A published dataset cannot be deleted: other people may cite it."</span>
 </pre></div>
 </div>
 </div>
@@ -934,7 +958,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#queryset-methods">Queryset methods</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#get-visible"><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#project-objects"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#project-all-objects"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.all_objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-contributors"><code class="docutils literal notranslate"><span class="pre">with_contributors()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-metadata"><code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-list-data"><code class="docutils literal notranslate"><span class="pre">with_list_data()</span></code></a></li>
@@ -949,7 +976,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#deleting-a-project">Deleting a project</a><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#prevent-project-deletion-with-datasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_project_deletion_with_datasets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#publisheddatasetprotect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a></li>

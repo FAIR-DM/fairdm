@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -425,6 +427,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.Meta.abstract"><code class="docutils literal notranslate"><span class="pre">BaseModel.Meta.abstract</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.is_visible_to"><code class="docutils literal notranslate"><span class="pre">BaseModel.is_visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.icon"><code class="docutils literal notranslate"><span class="pre">BaseModel.icon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.title"><code class="docutils literal notranslate"><span class="pre">BaseModel.title</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_non_polymorphic_instance"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_non_polymorphic_instance()</span></code></a></li>
@@ -464,6 +467,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.dataset"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.local_id"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.local_id</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.open_to_everyone"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.open_to_everyone</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.get_api_route_name"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.get_api_route_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.get_absolute_url"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.get_absolute_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.Meta"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -652,6 +656,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dd><p>True</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.is_visible_to">
+<span class="sig-name descname"><span class="pre">is_visible_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: is_visible_to" href="#fairdm.core.abstract.BaseModel.is_visible_to" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a user may see this record, on its page and wherever listed.</p>
+<p>The one answer every surface gives: the record is released to everyone
+(<code class="docutils literal notranslate"><span class="pre">open_to_everyone</span></code>), or the record’s kind’s <code class="docutils literal notranslate"><span class="pre">all_objects.visible_to(user)</span></code>
+holds it.</p>
+<p>Args:
+user: The user, or <code class="docutils literal notranslate"><span class="pre">None</span></code> or an anonymous user for a visitor.</p>
+<p>Returns:
+True when the user may see the record.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -893,6 +910,12 @@ local_id: The creators’ own identifier for the record within its dataset.</p>
 <dt class="sig sig-object py" id="fairdm.core.abstract.BasePolymorphicModel.local_id">
 <span class="sig-name descname"><span class="pre">local_id</span></span><a class="headerlink" aria-label="Link to this definition: local_id" href="#fairdm.core.abstract.BasePolymorphicModel.local_id" title="Link to this definition">¶</a></dt>
 <dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.core.abstract.BasePolymorphicModel.open_to_everyone">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">open_to_everyone</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" aria-label="Link to this definition: open_to_everyone" href="#fairdm.core.abstract.BasePolymorphicModel.open_to_everyone" title="Link to this definition">¶</a></dt>
+<dd><p>Whether anyone may see this record: its dataset is public and published.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1271,6 +1294,7 @@ The address the identifier resolves to, or None for a type with no resolver.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.Meta.abstract"><code class="docutils literal notranslate"><span class="pre">BaseModel.Meta.abstract</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.is_visible_to"><code class="docutils literal notranslate"><span class="pre">BaseModel.is_visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.icon"><code class="docutils literal notranslate"><span class="pre">BaseModel.icon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.title"><code class="docutils literal notranslate"><span class="pre">BaseModel.title</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.get_non_polymorphic_instance"><code class="docutils literal notranslate"><span class="pre">BaseModel.get_non_polymorphic_instance()</span></code></a></li>
@@ -1310,6 +1334,7 @@ The address the identifier resolves to, or None for a type with no resolver.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.dataset"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.local_id"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.local_id</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.open_to_everyone"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.open_to_everyone</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.get_api_route_name"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.get_api_route_name()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.get_absolute_url"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.get_absolute_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.Meta"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -426,6 +428,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.status"><code class="docutils literal notranslate"><span class="pre">Sample.status</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.related"><code class="docutils literal notranslate"><span class="pre">Sample.related</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.objects"><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.all_objects"><code class="docutils literal notranslate"><span class="pre">Sample.all_objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta"><code class="docutils literal notranslate"><span class="pre">Sample.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">Sample.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">Sample.Meta.verbose_name_plural</span></code></a></li>
@@ -569,7 +572,8 @@ location_elevation: Metres above mean sea level.
 location_uncertainty: Metres within which the true place lies.
 contributors: Generic relation to contributor records.
 related: Samples related through <code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code>.
-objects: The manager, with the <code class="docutils literal notranslate"><span class="pre">SampleQuerySet</span></code> helpers.</p>
+objects: The default manager: samples whose dataset is public and published.
+all_objects: Every sample, with the same <code class="docutils literal notranslate"><span class="pre">SampleQuerySet</span></code> helpers.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.CONTRIBUTOR_ROLES">
@@ -616,6 +620,12 @@ objects: The manager, with the <code class="docutils literal notranslate"><span 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.objects">
 <span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" aria-label="Link to this definition: objects" href="#fairdm.core.sample.models.Sample.objects" title="Link to this definition">¶</a></dt>
+<dd><p>‘SampleManager(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.sample.models.Sample.all_objects">
+<span class="sig-name descname"><span class="pre">all_objects</span></span><a class="headerlink" aria-label="Link to this definition: all_objects" href="#fairdm.core.sample.models.Sample.all_objects" title="Link to this definition">¶</a></dt>
 <dd><p>‘(…)’</p>
 </dd></dl>
 
@@ -687,7 +697,9 @@ A queryset of <code class="docutils literal notranslate"><span class="pre">Sampl
 <p>Args:
 relationship_type: Only follow relations of this type, such as <code class="docutils literal notranslate"><span class="pre">&quot;child_of&quot;</span></code>.</p>
 <p>Returns:
-A queryset of the related samples, excluding this one.</p>
+A queryset of the related samples, excluding this one.
+Private samples are included: call <code class="docutils literal notranslate"><span class="pre">.visible_to(user)</span></code> on the result
+before showing it to anyone.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -695,7 +707,9 @@ A queryset of the related samples, excluding this one.</p>
 <span class="sig-name descname"><span class="pre">get_children</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_children" href="#fairdm.core.sample.models.Sample.get_children" title="Link to this definition">¶</a></dt>
 <dd><p>Return the samples that are children of this one.</p>
 <p>Returns:
-A queryset of samples with a <code class="docutils literal notranslate"><span class="pre">child_of</span></code> relation whose target is this sample.</p>
+A queryset of samples with a <code class="docutils literal notranslate"><span class="pre">child_of</span></code> relation whose target is this sample.
+Private samples are included: call <code class="docutils literal notranslate"><span class="pre">.visible_to(user)</span></code> on the result
+before showing it to anyone.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -704,7 +718,9 @@ A queryset of samples with a <code class="docutils literal notranslate"><span cl
 <dd><p>Return the samples that are parents of this one.</p>
 <p>Returns:
 A queryset of samples that are the target of a <code class="docutils literal notranslate"><span class="pre">child_of</span></code> relation whose source is
-this sample.</p>
+this sample.
+Private samples are included: call <code class="docutils literal notranslate"><span class="pre">.visible_to(user)</span></code> on the result
+before showing it to anyone.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -716,7 +732,9 @@ this sample.</p>
 depth: The maximum depth to traverse. <code class="docutils literal notranslate"><span class="pre">None</span></code> is unlimited, 1 is direct children only,
 2 includes grandchildren, and so on.</p>
 <p>Returns:
-A queryset of the descendant samples within the depth limit.</p>
+A queryset of the descendant samples within the depth limit.
+Private samples are included: call <code class="docutils literal notranslate"><span class="pre">.visible_to(user)</span></code> on the result
+before showing it to anyone.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -728,7 +746,9 @@ A queryset of the descendant samples within the depth limit.</p>
 depth: The maximum depth to traverse. <code class="docutils literal notranslate"><span class="pre">None</span></code> is unlimited, 1 is direct parents only,
 2 includes grandparents, and so on.</p>
 <p>Returns:
-A queryset of the ancestor samples within the depth limit.</p>
+A queryset of the ancestor samples within the depth limit.
+Private samples are included: call <code class="docutils literal notranslate"><span class="pre">.visible_to(user)</span></code> on the result
+before showing it to anyone.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -954,6 +974,7 @@ modified: Unused, as the model records no modification time.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.status"><code class="docutils literal notranslate"><span class="pre">Sample.status</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.related"><code class="docutils literal notranslate"><span class="pre">Sample.related</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.objects"><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.all_objects"><code class="docutils literal notranslate"><span class="pre">Sample.all_objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta"><code class="docutils literal notranslate"><span class="pre">Sample.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta.verbose_name"><code class="docutils literal notranslate"><span class="pre">Sample.Meta.verbose_name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.models.Sample.Meta.verbose_name_plural"><code class="docutils literal notranslate"><span class="pre">Sample.Meta.verbose_name_plural</span></code></a></li>

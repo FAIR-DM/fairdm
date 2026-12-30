@@ -1,6 +1,6 @@
 # ADR 0014 — Publication is a separate flag from visibility
 
-**Status:** accepted
+**Status:** accepted. Superseded in part by [ADR 0061](0061-publishing-a-dataset-makes-it-public.md): publishing a dataset makes it public, and a published dataset can't be made private.
 
 ## Decision
 

@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -470,6 +472,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#has-perm"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_perm()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holds-level"><code class="xref py py-func docutils literal notranslate"><span class="pre">holds_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#record-is-visible"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_is_visible()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#every-row"><code class="xref py py-func docutils literal notranslate"><span class="pre">every_row()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-open"><code class="xref py py-func docutils literal notranslate"><span class="pre">can_open()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reverse"><code class="xref py py-func docutils literal notranslate"><span class="pre">reverse()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#slugify"><code class="xref py py-func docutils literal notranslate"><span class="pre">slugify()</span></code></a></li>
@@ -484,6 +487,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#paginate-by"><code class="docutils literal notranslate"><span class="pre">paginate_by</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#record-state"><code class="docutils literal notranslate"><span class="pre">record_state</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#dataset-is-open"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset_is_open()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holder"><code class="docutils literal notranslate"><span class="pre">holder</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#scope"><code class="docutils literal notranslate"><span class="pre">scope</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#viewer"><code class="docutils literal notranslate"><span class="pre">viewer</span></code></a></li>
@@ -1060,7 +1064,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3><a class="reference internal" href="api/fairdm/fairdm.plugins.access.html#fairdm.plugins.access.record_is_visible" title="fairdm.plugins.access.record_is_visible"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_is_visible()</span></code></a><a class="headerlink" aria-label="Link to this heading: record_is_visible()" href="#record-is-visible" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">record_is_visible(request,</span> <span class="pre">obj)</span></code></p></li>
-<li><p><strong>Returns</strong>: Whether the user may see the record by its own page’s rule. Every other record, and <code class="docutils literal notranslate"><span class="pre">None</span></code>, passes. Kept on the request</p></li>
+<li><p><strong>Returns</strong>: Whether the user may see the record, answered by <code class="docutils literal notranslate"><span class="pre">obj.is_visible_to(request.user)</span></code>. Every other record, and <code class="docutils literal notranslate"><span class="pre">None</span></code>, pass. Kept on the request</p></li>
+</ul>
+</section>
+<section id="every-row">
+<h3><a class="reference internal" href="api/fairdm/fairdm.plugins.base.html#fairdm.plugins.base.every_row" title="fairdm.plugins.base.every_row"><code class="xref py py-func docutils literal notranslate"><span class="pre">every_row()</span></code></a><a class="headerlink" aria-label="Link to this heading: every_row()" href="#every-row" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">every_row(model)</span></code></p></li>
+<li><p><strong>Returns</strong>: The manager a plugin page reads its record through: <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> for a project, dataset, sample or measurement, so a reader with a level on a private record reaches it once <code class="docutils literal notranslate"><span class="pre">can_open</span></code> has applied visibility, and the default manager for any other model</p></li>
 </ul>
 </section>
 <section id="can-open">
@@ -1257,7 +1268,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h4><code class="docutils literal notranslate"><span class="pre">check</span></code><a class="headerlink" aria-label="Link to this heading: check" href="#id2" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">records_are_offered</span></code></p></li>
-<li><p><strong>What it does</strong>: Whether the tab opens. For a dataset or project it applies the record’s own visibility. A contributor’s tabs are offered to everyone</p></li>
+<li><p><strong>What it does</strong>: Whether the tab opens. For a dataset or project it applies the record’s own visibility, and for a dataset it also asks <code class="docutils literal notranslate"><span class="pre">dataset_records_visible(request,</span> <span class="pre">obj)</span></code>: the dataset is visible and its data is public, or the viewer holds <code class="docutils literal notranslate"><span class="pre">dataset.view_dataset</span></code>. The dataset’s project has no bearing. A contributor’s tabs are offered to everyone</p></li>
 </ul>
 </section>
 <section id="record-state">
@@ -1276,6 +1287,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
+</section>
+<section id="dataset-is-open">
+<h4><a class="reference internal" href="api/fairdm/fairdm.contrib.collections.tables.html#fairdm.contrib.collections.tables.dataset_is_open" title="fairdm.contrib.collections.tables.dataset_is_open"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset_is_open()</span></code></a><a class="headerlink" aria-label="Link to this heading: dataset_is_open()" href="#dataset-is-open" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">dataset_is_open(record,</span> <span class="pre">dataset)</span></code></p></li>
+<li><p><strong>Returns</strong>: Whether the viewer may open the row’s dataset: the <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> mark that <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code> put on the row, or <code class="docutils literal notranslate"><span class="pre">dataset.open_to_everyone</span></code> when the row has none. The dataset icon, the dataset column and a measurement table’s sample column read these marks, and a dataset or sample the viewer may not open reads “Not shown”</p></li>
+</ul>
 </section>
 <section id="holder">
 <h4><code class="docutils literal notranslate"><span class="pre">holder</span></code><a class="headerlink" aria-label="Link to this heading: holder" href="#holder" title="Link to this heading">¶</a></h4>
@@ -1405,6 +1423,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#has-perm"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_perm()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holds-level"><code class="xref py py-func docutils literal notranslate"><span class="pre">holds_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#record-is-visible"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_is_visible()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#every-row"><code class="xref py py-func docutils literal notranslate"><span class="pre">every_row()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-open"><code class="xref py py-func docutils literal notranslate"><span class="pre">can_open()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reverse"><code class="xref py py-func docutils literal notranslate"><span class="pre">reverse()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#slugify"><code class="xref py py-func docutils literal notranslate"><span class="pre">slugify()</span></code></a></li>
@@ -1419,6 +1438,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#paginate-by"><code class="docutils literal notranslate"><span class="pre">paginate_by</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#record-state"><code class="docutils literal notranslate"><span class="pre">record_state</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#dataset-is-open"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset_is_open()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holder"><code class="docutils literal notranslate"><span class="pre">holder</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#scope"><code class="docutils literal notranslate"><span class="pre">scope</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#viewer"><code class="docutils literal notranslate"><span class="pre">viewer</span></code></a></li>

@@ -59,6 +59,10 @@
   - ```{autodoc2-docstring} fairdm.core.dataset.models.prevent_published_dataset_deletion
     :summary:
     ```
+* - {py:obj}`prevent_published_record_deletion <fairdm.core.dataset.models.prevent_published_record_deletion>`
+  - ```{autodoc2-docstring} fairdm.core.dataset.models.prevent_published_record_deletion
+    :summary:
+    ```
 ````
 
 ### Data
@@ -200,26 +204,20 @@ Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.model
 ```{autodoc2-docstring} fairdm.core.dataset.models.DatasetQuerySet.__init__
 ```
 
-````{py:method} get_visible() -> fairdm.core.dataset.models.DatasetQuerySet
-:canonical: fairdm.core.dataset.models.DatasetQuerySet.get_visible
+````{py:attribute} every_record_permissions
+:canonical: fairdm.core.dataset.models.DatasetQuerySet.every_record_permissions
+:value: >
+   ('dataset.view_dataset',)
 
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetQuerySet.get_visible
+```{autodoc2-docstring} fairdm.core.dataset.models.DatasetQuerySet.every_record_permissions
 ```
 
 ````
 
-````{py:method} outside_private_projects() -> fairdm.core.dataset.models.DatasetQuerySet
-:canonical: fairdm.core.dataset.models.DatasetQuerySet.outside_private_projects
+````{py:method} released() -> fairdm.core.dataset.models.DatasetQuerySet
+:canonical: fairdm.core.dataset.models.DatasetQuerySet.released
 
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetQuerySet.outside_private_projects
-```
-
-````
-
-````{py:method} visible_to(user=None) -> fairdm.core.dataset.models.DatasetQuerySet
-:canonical: fairdm.core.dataset.models.DatasetQuerySet.visible_to
-
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetQuerySet.visible_to
+```{autodoc2-docstring} fairdm.core.dataset.models.DatasetQuerySet.released
 ```
 
 ````
@@ -266,23 +264,15 @@ Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.model
 
 `````
 
-`````{py:class} DatasetManager
+````{py:class} DatasetManager
 :canonical: fairdm.core.dataset.models.DatasetManager
 
-Bases: {py:obj}`models.Manager.from_queryset`\({py:obj}`DatasetQuerySet`\)
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`models.Manager.from_queryset`\({py:obj}`DatasetQuerySet`\)
 
 ```{autodoc2-docstring} fairdm.core.dataset.models.DatasetManager
 ```
 
-````{py:method} get_queryset() -> fairdm.core.dataset.models.DatasetQuerySet
-:canonical: fairdm.core.dataset.models.DatasetManager.get_queryset
-
-```{autodoc2-docstring} fairdm.core.dataset.models.DatasetManager.get_queryset
-```
-
 ````
-
-`````
 
 ``````{py:class} Dataset(*args, **kwargs)
 :canonical: fairdm.core.dataset.models.Dataset
@@ -523,6 +513,31 @@ Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 
 ````
 
+````{py:method} makes_published_private() -> bool
+:canonical: fairdm.core.dataset.models.Dataset.makes_published_private
+
+```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.makes_published_private
+```
+
+````
+
+````{py:method} published_stays_public_message() -> str
+:canonical: fairdm.core.dataset.models.Dataset.published_stays_public_message
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.published_stays_public_message
+```
+
+````
+
+````{py:method} save(*args, **kwargs)
+:canonical: fairdm.core.dataset.models.Dataset.save
+
+```{autodoc2-docstring} fairdm.core.dataset.models.Dataset.save
+```
+
+````
+
 ````{py:method} get_absolute_url()
 :canonical: fairdm.core.dataset.models.Dataset.get_absolute_url
 
@@ -549,7 +564,7 @@ Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 
 ``````
 
-````{py:exception} PublishedDatasetProtect(dataset)
+````{py:exception} PublishedDatasetProtect(dataset, record=None)
 :canonical: fairdm.core.dataset.models.PublishedDatasetProtect
 
 Bases: {py:obj}`Exception`
@@ -569,6 +584,13 @@ Bases: {py:obj}`Exception`
 :canonical: fairdm.core.dataset.models.prevent_published_dataset_deletion
 
 ```{autodoc2-docstring} fairdm.core.dataset.models.prevent_published_dataset_deletion
+```
+````
+
+````{py:function} prevent_published_record_deletion(sender, instance, **kwargs)
+:canonical: fairdm.core.dataset.models.prevent_published_record_deletion
+
+```{autodoc2-docstring} fairdm.core.dataset.models.prevent_published_record_deletion
 ```
 ````
 

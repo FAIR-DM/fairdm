@@ -588,7 +588,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">filtered_samples</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">SampleFilter</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="n">qs</span>
+    <span class="k">return</span> <span class="n">SampleFilter</span><span class="p">(</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">qs</span>
 
 
 </pre></div>
@@ -639,7 +641,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">grain_sizes_from_2025</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
-    <span class="n">queryset</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="s2">"Run"</span><span class="p">,</span> <span class="s2">"date_after"</span><span class="p">:</span> <span class="s2">"2025"</span><span class="p">}</span>
     <span class="k">return</span> <span class="n">GrainSizeMeasurementFilter</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="n">queryset</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="n">qs</span>
 
@@ -658,7 +660,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">filtered_measurements</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
-    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">MeasurementFilter</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="n">queryset</span><span class="p">,</span> <span class="n">request</span><span class="o">=</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="n">qs</span>
 
 

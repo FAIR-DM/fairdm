@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -445,6 +447,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.finish_trail"><code class="docutils literal notranslate"><span class="pre">finish_trail()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.record_kind"><code class="docutils literal notranslate"><span class="pre">record_kind()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.record_crumb_class"><code class="docutils literal notranslate"><span class="pre">record_crumb_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.every_row"><code class="docutils literal notranslate"><span class="pre">every_row()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -481,6 +484,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.plugins.base.record_crumb_class" title="fairdm.plugins.base.record_crumb_class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_crumb_class</span></code></a></p></td>
 <td><p>Return the classes that mark a core record’s breadcrumb with its record type’s colour.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.plugins.base.every_row" title="fairdm.plugins.base.every_row"><code class="xref py py-obj docutils literal notranslate"><span class="pre">every_row</span></code></a></p></td>
+<td><p>Return the manager that reaches every row of a model a plugin page serves.</p></td>
 </tr>
 </tbody>
 </table>
@@ -651,7 +657,7 @@ ValueError: The mount has no model, or none of the model’s lookup kwargs are i
 <dd><p>Resolve the view’s own object as the view says, else through the served type.</p>
 <p>A view that sets <code class="docutils literal notranslate"><span class="pre">queryset</span></code>, or names a <code class="docutils literal notranslate"><span class="pre">model</span></code> other than the one it is
 mounted on, finds its object through that. Otherwise the object is read through
-the served model’s <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> manager, as <code class="docutils literal notranslate"><span class="pre">get_base_object</span></code> does.</p>
+every row of the served model (:func:<code class="docutils literal notranslate"><span class="pre">every_row</span></code>), as <code class="docutils literal notranslate"><span class="pre">get_base_object</span></code> does.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -736,6 +742,20 @@ model: The model a plugin serves.</p>
 registered type, and an empty string for anything else.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.plugins.base.every_row">
+<span class="sig-name descname"><span class="pre">every_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: every_row" href="#fairdm.plugins.base.every_row" title="Link to this definition">¶</a></dt>
+<dd><p>Return the manager that reaches every row of a model a plugin page serves.</p>
+<p>A project, dataset, sample or measurement is read through <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>, past the
+default manager that leaves out what is not released, so a reader with a level on a
+private record reaches it: <code class="docutils literal notranslate"><span class="pre">can_open</span></code> applies visibility first. Any other model,
+such as a person, is read through its default manager.</p>
+<p>Args:
+model: The served model, or a registered subtype.</p>
+<p>Returns:
+The manager.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -795,6 +815,7 @@ registered type, and an empty string for anything else.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.finish_trail"><code class="docutils literal notranslate"><span class="pre">finish_trail()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.record_kind"><code class="docutils literal notranslate"><span class="pre">record_kind()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.record_crumb_class"><code class="docutils literal notranslate"><span class="pre">record_crumb_class()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.plugins.base.every_row"><code class="docutils literal notranslate"><span class="pre">every_row()</span></code></a></li>
 </ul>
 </li>
 </ul>

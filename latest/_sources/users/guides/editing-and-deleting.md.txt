@@ -138,7 +138,7 @@ When something stops a deletion, you see **This record cannot be deleted.**, wit
 
 - **A published dataset can't be deleted at all.** Other people may already cite it and reuse its data, and a citation that leads nowhere breaks their work. You see **A published dataset cannot be deleted, because other people may cite it and reuse its data.** If the data is wrong, record a withdrawal date instead.
 - A project holding a published dataset can't be deleted, for the same reason. You see them under **It holds the following published datasets, which cannot be deleted:**
-- A project holding a public dataset can't be deleted until you make those datasets private or delete them. People can already see them, and deleting the project would remove them without warning. You see them under **It holds the following public datasets, which must be removed or made private first:**
+- The samples and measurements of a published dataset can't be deleted. You see **The samples and measurements of a published dataset cannot be deleted, because other people may cite them and reuse their data.**
 - A sample with measurements on it can't be deleted, because those results would be left describing nothing. Delete the measurements first.
 - A dataset or project can't be deleted while measurements in another dataset sit on its samples, for the same reason. Those measurements belong to someone else's work.
 

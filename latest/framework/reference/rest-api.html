@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -433,7 +435,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#authentication">Authentication</a></li>
-<li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdmvisibilityfilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMVisibilityFilter</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_public_filter()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#can-see"><code class="xref py py-meth docutils literal notranslate"><span class="pre">can_see()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetserializer-validate-visibility"><code class="docutils literal notranslate"><span class="pre">DatasetSerializer.validate_visibility</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#writing-records">Writing records</a></li>
 <li><a class="daisy-toc-link reference internal" href="#status-codes">Status codes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#limits-and-origins">Limits and origins</a></li>
@@ -548,6 +556,33 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="s2">"api:samples-sediment-samples-detail"</span><span class="p">,</span>
         <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"uuid"</span><span class="p">:</span> <span class="s2">"smgvQVKcvohr7ManTzLJL8J"</span><span class="p">},</span>
     <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">who_may_see</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ask whether the caller may read a sample; count the samples anyone may read."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_public_filter</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.permissions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMObjectPermissions</span>
+
+    <span class="n">allowed</span> <span class="o">=</span> <span class="n">FairDMObjectPermissions</span><span class="p">()</span><span class="o">.</span><span class="n">can_see</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">sample</span><span class="p">)</span>
+    <span class="n">anyone</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">get_public_filter</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">allowed</span><span class="p">,</span> <span class="n">anyone</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+    <span class="c1"># (True, 1) for a sample in a public, published dataset</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refuse_private</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check a request that makes a published dataset private."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetSerializer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visibility</span>
+
+    <span class="n">serializer</span> <span class="o">=</span> <span class="n">DatasetSerializer</span><span class="p">(</span>
+        <span class="n">dataset</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"visibility"</span><span class="p">:</span> <span class="n">Visibility</span><span class="o">.</span><span class="n">PRIVATE</span><span class="p">},</span> <span class="n">partial</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="n">serializer</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">serializer</span><span class="o">.</span><span class="n">errors</span><span class="p">[</span><span class="s2">"visibility"</span><span class="p">]</span>
+    <span class="c1"># ["A published dataset stays public: other people may cite it. Only a granted</span>
+    <span class="c1"># takedown request can withdraw it."]</span>
 </pre></div>
 </div>
 </div>
@@ -707,9 +742,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>A reference is <code class="docutils literal notranslate"><span class="pre">null</span></code> when the caller may not see the record it would name. That covers a dataset read inside a private project and a measurement’s sample in another, private dataset, and both are named for a caller with at least the view level on the record.</p></li>
+<li><p>A reference is <code class="docutils literal notranslate"><span class="pre">null</span></code> when the caller may not see the record it would name. That covers a dataset’s project when the project is private, and a measurement’s sample in another, private dataset, and both are named for a caller with at least the view level on the record.</p></li>
 <li><p>A contributor the people list leaves out, such as a superuser, reads <code class="docutils literal notranslate"><span class="pre">null</span></code> in a reference to them.</p></li>
 <li><p>A parent is sent as a bare string or as the <code class="docutils literal notranslate"><span class="pre">{&quot;uuid&quot;,</span> <span class="pre">&quot;url&quot;}</span></code> object a response carries.</p></li>
+<li><p>A list of references, such as a sample’s related samples, holds every related record, private ones included, and reads <code class="docutils literal notranslate"><span class="pre">null</span></code> in place of each the caller may not see. <code class="docutils literal notranslate"><span class="pre">RecordReferenceField</span></code> with <code class="docutils literal notranslate"><span class="pre">many=True</span></code> builds it as a <code class="docutils literal notranslate"><span class="pre">RecordReferenceListField</span></code>, which reads the relation through <code class="docutils literal notranslate"><span class="pre">every_related(record,</span> <span class="pre">name)</span></code> (<code class="docutils literal notranslate"><span class="pre">fairdm.api.serializers</span></code>) rather than through the related model’s default manager, which leaves out what is not released.</p></li>
 </ul>
 </section>
 <section id="credits">
@@ -1182,7 +1218,7 @@ GET /api/v1/measurements/grain-size-measurements/?sample=s8RsFS5V7YrS8cwYMY8Yn5m
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The answer holds public records only, whoever asks. A private project, a private dataset and a public dataset inside a private project are never returned or counted.</p></li>
+<li><p>The answer holds public records only, whoever asks. A private project and a private dataset are never returned or counted, and a public dataset is returned whatever its project’s visibility.</p></li>
 <li><p>A project an organization owns but is not credited on is not in its list.</p></li>
 <li><p>An identifier that names nobody, the identifier of a superuser or of the anonymous account, and a database number all give an empty list with status <code class="docutils literal notranslate"><span class="pre">200</span></code>.</p></li>
 </ul>
@@ -1297,14 +1333,76 @@ GET /api/v1/organizations/?type=education&amp;country=DE&amp;top_level=true
 </tbody>
 </table>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">404</span></code> for a private record is deliberate, so a caller cannot tell a private record from one that does not exist. A sample or measurement is public when its dataset is public and published and not in a private project, and <a class="reference internal" href="api/fairdm/fairdm.api.filters.html#fairdm.api.filters.get_public_filter" title="fairdm.api.filters.get_public_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_public_filter()</span></code></a> returns these conditions for a model as a <code class="docutils literal notranslate"><span class="pre">Q</span></code>, an empty one for a model with no visibility rule. A public dataset that is not yet published answers to everyone for its own record, while its samples and measurements are listed, counted and returned only to a person with a level on them.</p>
-<p>Three rules about what a request may change apply to projects, datasets, samples and measurements, as they do to the portal’s update forms.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">404</span></code> for a private record is deliberate, so a caller cannot tell a private record from one that does not exist. A project or dataset is public when its own visibility is public, and a sample or measurement when its own dataset is public and published. The project above a dataset has no bearing. A public dataset that is not yet published answers to everyone for its own record, while its samples and measurements are listed, counted and returned only to a person with a level on them.</p>
+<p>Four rules about what a request may change apply to projects, datasets, samples and measurements, as they do to the portal’s update forms.</p>
 <ul class="simple">
 <li><p><strong>Visibility and a record’s parent need the manage level.</strong> A <code class="docutils literal notranslate"><span class="pre">PUT</span></code> or <code class="docutils literal notranslate"><span class="pre">PATCH</span></code> that sets <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, <code class="docutils literal notranslate"><span class="pre">owner</span></code>, or a <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code> or <code class="docutils literal notranslate"><span class="pre">sample</span></code> field to a value different from the stored one answers <code class="docutils literal notranslate"><span class="pre">403</span></code> and stores nothing, unless the caller can manage the record. Sending the stored value is not a change. The serializers carry the fields in <code class="docutils literal notranslate"><span class="pre">manager_only_fields</span></code>.</p></li>
+<li><p><strong>A published dataset cannot be made private.</strong> A <code class="docutils literal notranslate"><span class="pre">PUT</span></code> or <code class="docutils literal notranslate"><span class="pre">PATCH</span></code> that sets a published dataset’s <code class="docutils literal notranslate"><span class="pre">visibility</span></code> to private answers <code class="docutils literal notranslate"><span class="pre">400</span></code> on <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, with <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">published</span> <span class="pre">dataset</span> <span class="pre">stays</span> <span class="pre">public:</span> <span class="pre">other</span> <span class="pre">people</span> <span class="pre">may</span> <span class="pre">cite</span> <span class="pre">it.</span> <span class="pre">Only</span> <span class="pre">a</span> <span class="pre">granted</span> <span class="pre">takedown</span> <span class="pre">request</span> <span class="pre">can</span> <span class="pre">withdraw</span> <span class="pre">it.</span></code></p></li>
 <li><p><strong>A move that would leave the record with nobody to manage it answers <code class="docutils literal notranslate"><span class="pre">400</span></code>.</strong> The error is on the parent field and reads <code class="docutils literal notranslate"><span class="pre">Nobody</span> <span class="pre">who</span> <span class="pre">can</span> <span class="pre">sign</span> <span class="pre">in</span> <span class="pre">would</span> <span class="pre">be</span> <span class="pre">able</span> <span class="pre">to</span> <span class="pre">manage</span> <span class="pre">this</span> <span class="pre">sample</span> <span class="pre">there.</span> <span class="pre">Choose</span> <span class="pre">another,</span> <span class="pre">or</span> <span class="pre">give</span> <span class="pre">someone</span> <span class="pre">the</span> <span class="pre">“Can</span> <span class="pre">manage”</span> <span class="pre">level</span> <span class="pre">on</span> <span class="pre">it</span> <span class="pre">first.</span></code></p></li>
 <li><p><strong>A record is created only inside a parent the caller holds the edit level on.</strong> The <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code> and <code class="docutils literal notranslate"><span class="pre">sample</span></code> fields accept only records the caller can edit, so a <code class="docutils literal notranslate"><span class="pre">POST</span></code> naming any other answers <code class="docutils literal notranslate"><span class="pre">400</span></code>.</p></li>
 </ul>
 <p>The person who creates a record is listed on it at the manage level, which makes them its creator. A superuser who creates one is not listed, because a superuser cannot be a contributor. No django-guardian permission is stored.</p>
+<section id="fairdmvisibilityfilter">
+<h3><a class="reference internal" href="api/fairdm/fairdm.api.filters.html#fairdm.api.filters.FairDMVisibilityFilter" title="fairdm.api.filters.FairDMVisibilityFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMVisibilityFilter</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMVisibilityFilter" href="#fairdmvisibilityfilter" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: A filter backend, first in <code class="docutils literal notranslate"><span class="pre">DEFAULT_FILTER_BACKENDS</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Narrows a project, dataset, sample or measurement list to <code class="docutils literal notranslate"><span class="pre">all_objects.visible_to(user)</span></code>. People, organizations and affiliations are listed to everyone. Any other model raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>, so a portal’s own viewset, such as the loans example, names its own <code class="docutils literal notranslate"><span class="pre">filter_backends</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-public-filter">
+<h3><a class="reference internal" href="api/fairdm/fairdm.api.filters.html#fairdm.api.filters.get_public_filter" title="fairdm.api.filters.get_public_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_public_filter()</span></code></a><a class="headerlink" aria-label="Link to this heading: get_public_filter()" href="#get-public-filter" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_public_filter(model)</span></code></p></li>
+<li><p><strong>Returns</strong>: The condition for the rows of <code class="docutils literal notranslate"><span class="pre">model</span></code> that anyone may see, as a <code class="docutils literal notranslate"><span class="pre">Q</span></code>: the released condition for a project, dataset, sample or measurement, and an empty <code class="docutils literal notranslate"><span class="pre">Q</span></code> for people, organizations and affiliations.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code> for any other model.</p></li>
+</ul>
+</section>
+<section id="can-see">
+<h3><a class="reference internal" href="api/fairdm/fairdm.api.permissions.html#fairdm.api.permissions.FairDMObjectPermissions.can_see" title="fairdm.api.permissions.FairDMObjectPermissions.can_see"><code class="xref py py-meth docutils literal notranslate"><span class="pre">can_see()</span></code></a><a class="headerlink" aria-label="Link to this heading: can_see()" href="#can-see" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">can_see(request,</span> <span class="pre">view,</span> <span class="pre">obj)</span></code></p></li>
+<li><p><strong>What it does</strong>: Decides a read of one object. For a project, dataset, sample or measurement it asks <code class="docutils literal notranslate"><span class="pre">obj.is_visible_to(request.user)</span></code>, and for any other model it asks for the stored guardian <code class="docutils literal notranslate"><span class="pre">view</span></code> permission.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the caller may see the object.</p></li>
+</ul>
+</section>
+<section id="datasetserializer-validate-visibility">
+<span id="datasetserializervalidate_visibility"></span><h3><code class="docutils literal notranslate"><span class="pre">DatasetSerializer.validate_visibility</span></code><a class="headerlink" aria-label="Link to this heading: DatasetSerializer.validate_visibility" href="#datasetserializer-validate-visibility" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">validate_visibility(value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses a <code class="docutils literal notranslate"><span class="pre">visibility</span></code> other than public on a published dataset, with <code class="docutils literal notranslate"><span class="pre">Dataset.published_stays_public_message()</span></code>.</p></li>
+<li><p><strong>Raises</strong>: A <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> on <code class="docutils literal notranslate"><span class="pre">visibility</span></code>, which the API answers as <code class="docutils literal notranslate"><span class="pre">400</span></code>.</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/rest_api.py</span><a class="headerlink" aria-label="Link to this code: reference/rest_api.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">who_may_see</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">sample</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ask whether the caller may read a sample; count the samples anyone may read."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_public_filter</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.permissions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FairDMObjectPermissions</span>
+
+    <span class="n">allowed</span> <span class="o">=</span> <span class="n">FairDMObjectPermissions</span><span class="p">()</span><span class="o">.</span><span class="n">can_see</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">sample</span><span class="p">)</span>
+    <span class="n">anyone</span> <span class="o">=</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">get_public_filter</span><span class="p">(</span><span class="n">SedimentSample</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">allowed</span><span class="p">,</span> <span class="n">anyone</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+    <span class="c1"># (True, 1) for a sample in a public, published dataset</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refuse_private</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check a request that makes a published dataset private."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.api.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">DatasetSerializer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visibility</span>
+
+    <span class="n">serializer</span> <span class="o">=</span> <span class="n">DatasetSerializer</span><span class="p">(</span>
+        <span class="n">dataset</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"visibility"</span><span class="p">:</span> <span class="n">Visibility</span><span class="o">.</span><span class="n">PRIVATE</span><span class="p">},</span> <span class="n">partial</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="n">serializer</span><span class="o">.</span><span class="n">is_valid</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">serializer</span><span class="o">.</span><span class="n">errors</span><span class="p">[</span><span class="s2">"visibility"</span><span class="p">]</span>
+    <span class="c1"># ["A published dataset stays public: other people may cite it. Only a granted</span>
+    <span class="c1"># takedown request can withdraw it."]</span>
+</pre></div>
+</div>
+</div>
+</section>
 </section>
 <section id="writing-records">
 <h2>Writing records<a class="headerlink" aria-label="Link to this heading: Writing records" href="#writing-records" title="Link to this heading">¶</a></h2>
@@ -1370,7 +1468,7 @@ Content-Type: application/json
 {"core_number": "C-15"}
 </pre></div>
 </div>
-<p>Two writes that reach the same record at once are applied in turn and the later one wins. <a class="reference internal" href="api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DeleteRefused" title="fairdm.api.viewsets.DeleteRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeleteRefused</span></code></a> answers <code class="docutils literal notranslate"><span class="pre">409</span></code> with a <code class="docutils literal notranslate"><span class="pre">detail</span></code> that gives the reason, and nothing is deleted, in two states the portal also refuses. A project with a public dataset is answered <code class="docutils literal notranslate"><span class="pre">This</span> <span class="pre">project</span> <span class="pre">has</span> <span class="pre">public</span> <span class="pre">datasets.</span> <span class="pre">Make</span> <span class="pre">them</span> <span class="pre">private</span> <span class="pre">or</span> <span class="pre">delete</span> <span class="pre">them</span> <span class="pre">first.</span></code> and a record other records depend on, such as a sample with measurements made on it, <code class="docutils literal notranslate"><span class="pre">Other</span> <span class="pre">records</span> <span class="pre">depend</span> <span class="pre">on</span> <span class="pre">this</span> <span class="pre">one.</span> <span class="pre">Delete</span> <span class="pre">or</span> <span class="pre">move</span> <span class="pre">them</span> <span class="pre">first.</span></code> The reason names no other record, because the caller may not be allowed to see them.</p>
+<p>Two writes that reach the same record at once are applied in turn and the later one wins. <a class="reference internal" href="api/fairdm/fairdm.api.viewsets.html#fairdm.api.viewsets.DeleteRefused" title="fairdm.api.viewsets.DeleteRefused"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeleteRefused</span></code></a> answers <code class="docutils literal notranslate"><span class="pre">409</span></code> with a <code class="docutils literal notranslate"><span class="pre">detail</span></code> that gives the reason, and nothing is deleted, in two states the portal also refuses. A published dataset is answered <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">published</span> <span class="pre">dataset</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">deleted.</span></code>, a sample or measurement in one <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">samples</span> <span class="pre">and</span> <span class="pre">measurements</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">published</span> <span class="pre">dataset</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">deleted.</span></code>, a project that holds one <code class="docutils literal notranslate"><span class="pre">This</span> <span class="pre">project</span> <span class="pre">holds</span> <span class="pre">a</span> <span class="pre">published</span> <span class="pre">dataset,</span> <span class="pre">which</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">deleted.</span></code> and a record other records depend on, such as a sample with measurements made on it, <code class="docutils literal notranslate"><span class="pre">Other</span> <span class="pre">records</span> <span class="pre">depend</span> <span class="pre">on</span> <span class="pre">this</span> <span class="pre">one.</span> <span class="pre">Delete</span> <span class="pre">or</span> <span class="pre">move</span> <span class="pre">them</span> <span class="pre">first.</span></code> The reason names no other record, because the caller may not be allowed to see them.</p>
 </section>
 <section id="status-codes">
 <h2>Status codes<a class="headerlink" aria-label="Link to this heading: Status codes" href="#status-codes" title="Link to this heading">¶</a></h2>
@@ -1533,7 +1631,13 @@ Content-Type: application/json
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#authentication">Authentication</a></li>
-<li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#permissions">Permissions</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#fairdmvisibilityfilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMVisibilityFilter</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#get-public-filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_public_filter()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#can-see"><code class="xref py py-meth docutils literal notranslate"><span class="pre">can_see()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetserializer-validate-visibility"><code class="docutils literal notranslate"><span class="pre">DatasetSerializer.validate_visibility</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#writing-records">Writing records</a></li>
 <li><a class="daisy-toc-link reference internal" href="#status-codes">Status codes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#limits-and-origins">Limits and origins</a></li>

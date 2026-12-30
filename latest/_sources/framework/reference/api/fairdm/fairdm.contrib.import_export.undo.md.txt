@@ -21,7 +21,29 @@
     ```
 ````
 
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PUBLISHED_UNDO_REFUSAL <fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} PUBLISHED_UNDO_REFUSAL
+:canonical: fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL
+:value: >
+   '_l(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL
+```
+
+````
 
 `````{py:class} ImportUndo(job)
 :canonical: fairdm.contrib.import_export.undo.ImportUndo

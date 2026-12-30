@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -423,6 +425,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.with_metadata()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementManager"><code class="docutils literal notranslate"><span class="pre">MeasurementManager</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -442,6 +445,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet" title="fairdm.core.measurement.managers.MeasurementQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code></a></p></td>
 <td><p>QuerySet for measurements, whose methods chain with the standard queryset operations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.measurement.managers.MeasurementManager" title="fairdm.core.measurement.managers.MeasurementManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementManager</span></code></a></p></td>
+<td><p>The default manager for <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>: those released to everyone.</p></td>
 </tr>
 </tbody>
 </table>
@@ -535,6 +541,13 @@ The queryset with the prefetches applied.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.measurement.managers.MeasurementManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementManager</span></span><a class="headerlink" aria-label="Link to this definition: MeasurementManager" href="#fairdm.core.measurement.managers.MeasurementManager" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicManager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet" title="fairdm.core.measurement.managers.MeasurementQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code></a>)</p>
+<p>The default manager for <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>: those released to everyone.</p>
+</dd></dl>
+
 </section>
 </section>
 </section>
@@ -571,6 +584,7 @@ The queryset with the prefetches applied.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.with_metadata()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementManager"><code class="docutils literal notranslate"><span class="pre">MeasurementManager</span></code></a></li>
 </ul>
 </li>
 </ul>

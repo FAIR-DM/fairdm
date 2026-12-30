@@ -188,7 +188,7 @@ Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 `````{py:class} DatasetAdmin(model, admin_site)
 :canonical: fairdm.core.dataset.admin.DatasetAdmin
 
-Bases: {py:obj}`django.contrib.admin.ModelAdmin`
+Bases: {py:obj}`fairdm.core.inlines.RecordAdminMixin`, {py:obj}`django.contrib.admin.ModelAdmin`
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.DatasetAdmin
 ```
@@ -232,7 +232,7 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 ````{py:attribute} list_filter
 :canonical: fairdm.core.dataset.admin.DatasetAdmin.list_filter
 :value: >
-   ('project', 'license', 'visibility', 'published')
+   (('project',), 'license', 'visibility', 'published')
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.DatasetAdmin.list_filter
 ```
@@ -273,14 +273,6 @@ Bases: {py:obj}`django.contrib.admin.ModelAdmin`
 :canonical: fairdm.core.dataset.admin.DatasetAdmin.get_queryset
 
 ```{autodoc2-docstring} fairdm.core.dataset.admin.DatasetAdmin.get_queryset
-```
-
-````
-
-````{py:method} has_delete_permission(request, obj=None)
-:canonical: fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission
-
-```{autodoc2-docstring} fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission
 ```
 
 ````

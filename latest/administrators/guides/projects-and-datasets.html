@@ -261,21 +261,26 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Making a record public<a class="headerlink" aria-label="Link to this heading: Making a record public" href="#making-a-record-public" title="Link to this heading">¶</a></h2>
 <p>Every project and dataset is private or public. A private record opens only for people who hold a level on it, and a public one opens for everyone. A new record starts private, and its managers usually make it public from its own page.</p>
 <p>When they can’t, you do it in the administration interface. On a project the field is <strong>Visibility</strong> in the <strong>Access &amp; Visibility</strong> section, which is folded until you choose its heading. On a dataset it is in <strong>Basic Information</strong>. Choose <strong>Public</strong> and save.</p>
-<p>Visibility works downwards. A private project hides every dataset in it, whatever their own visibility says, and the datasets of a public project keep their own. No list action changes visibility, so you make records public one at a time and never expose a private dataset by a slip of the mouse.</p>
+<p>A project’s visibility has no bearing on who may see its datasets. A dataset’s own visibility decides, so a public dataset in a private project is open to everyone and a private dataset in a public project stays hidden. Only the project’s own page follows the project’s visibility. No list action changes visibility, so you make records public one at a time and never expose a private dataset by a slip of the mouse.</p>
 </section>
 <section id="releasing-a-datasets-data">
 <h2>Releasing a dataset’s data<a class="headerlink" aria-label="Link to this heading: Releasing a dataset’s data" href="#releasing-a-datasets-data" title="Link to this heading">¶</a></h2>
 <p>A public dataset’s page opens for everyone, but its samples and measurements stay hidden until you also tick <strong>Published</strong>. You set the flag only in the administration interface, so releasing data is never one click on the dataset’s own page. People who hold a level on the dataset see its data either way.</p>
 <ol class="arabic simple">
 <li><p>Open the dataset.</p></li>
-<li><p>Under <strong>Basic Information</strong>, check that <strong>Visibility</strong> is <strong>Public</strong>. A private dataset’s data stays hidden whatever the flag says.</p></li>
-<li><p>Tick <strong>Published</strong> and choose <strong>Save</strong>.</p></li>
+<li><p>Under <strong>Basic Information</strong>, tick <strong>Published</strong>. A published dataset is public, so saving it makes it public when it was private.</p></li>
+<li><p>Choose <strong>Save</strong>.</p></li>
 </ol>
-<p>Everyone now sees the samples and measurements, provided the dataset’s project is public too. The flag is not a formal publication: your portal registers no DOI, and the user guide’s <a class="reference internal" href="../../users/guides/publication.html"><span class="std std-doc">Publication</span></a> guide explains the difference.</p>
+<p>Everyone now sees the samples and measurements, whatever the dataset’s project says. The flag is not a formal publication: your portal registers no DOI, and the user guide’s <a class="reference internal" href="../../users/guides/publication.html"><span class="std std-doc">Publication</span></a> guide explains the difference.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A published dataset can’t be deleted</p>
 <p>Once you tick <strong>Published</strong>, nobody can delete the dataset, in the administration interface, on the portal’s pages or through the API. Its data may already have been cited, so untick <strong>Published</strong> only if the release was a mistake.</p>
 </div>
+<div class="warning admonition">
+<p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>A published dataset stays public and closed to change</p>
+<p>The administration interface refuses to make a published dataset private: <strong>Visibility</strong> fails validation with “A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it.” The dataset’s samples and measurements can’t be deleted either, and the interface offers no delete for them. No file can be imported into it. A dataset published before these rules may still be private, and it stays private until someone changes its visibility.</p>
+</div>
+<p>A project is protected from deletion only by the published datasets in it, not by public ones.</p>
 </section>
 <section id="changing-a-licence">
 <h2>Changing a licence<a class="headerlink" aria-label="Link to this heading: Changing a licence" href="#changing-a-licence" title="Link to this heading">¶</a></h2>
@@ -320,7 +325,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>You delete projects and datasets with the list’s <strong>Delete selected</strong> action or the <strong>Delete</strong> link on a form. You first see everything the deletion takes with it, and it waits for you to confirm. A dataset takes its samples and measurements with it, and a project takes its datasets. Three things stop a deletion:</p>
 <ul class="simple">
 <li><p>A published dataset can’t be deleted, as above.</p></li>
-<li><p>A project with a public dataset can’t be deleted until that dataset is private or gone.</p></li>
+<li><p>A project holding a published dataset can’t be deleted, because the dataset can’t be.</p></li>
+<li><p>The samples and measurements of a published dataset can’t be deleted.</p></li>
 <li><p>A dataset can’t be deleted while a measurement in another dataset was made on one of its samples.</p></li>
 </ul>
 <p>You also can’t delete an organization while it owns a project.</p>

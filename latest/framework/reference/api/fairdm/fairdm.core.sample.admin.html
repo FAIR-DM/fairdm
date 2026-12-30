@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -440,7 +442,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.readonly_fields"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.readonly_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.autocomplete_fields"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.autocomplete_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.inlines"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.inlines</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.formfield_for_foreignkey"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.formfield_for_foreignkey()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.base_fieldsets"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.base_fieldsets</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.sample_type"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.sample_type()</span></code></a></li>
 </ul>
@@ -540,7 +541,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleRelationInline">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleRelationInline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleRelationInline" href="#fairdm.core.sample.admin.SampleRelationInline" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.TabularInline</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.RecordChoicesMixin" title="fairdm.core.inlines.RecordChoicesMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordChoicesMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.TabularInline</span></code></p>
 <p>Inline admin for sample-to-sample relationships.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -572,7 +573,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleChildAdmin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleChildAdmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">polymorphic.admin.childadmin._ModelT</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleChildAdmin" href="#fairdm.core.sample.admin.SampleChildAdmin" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.admin.PolymorphicChildModelAdmin</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.RecordAdminMixin" title="fairdm.core.inlines.RecordAdminMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordAdminMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.admin.PolymorphicChildModelAdmin</span></code></p>
 <p>Base admin for sample child models, with inlines for their related records.</p>
 <p>Subclass it for each sample type and set <code class="docutils literal notranslate"><span class="pre">base_model</span></code>. Declare <code class="docutils literal notranslate"><span class="pre">base_fieldsets</span></code> rather
 than <code class="docutils literal notranslate"><span class="pre">fieldsets</span></code> so the polymorphic admin can add the subclass’s own fields.</p>
@@ -613,12 +614,6 @@ than <code class="docutils literal notranslate"><span class="pre">fieldsets</spa
 <dd><p>None</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleChildAdmin.formfield_for_foreignkey">
-<span class="sig-name descname"><span class="pre">formfield_for_foreignkey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db_field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: formfield_for_foreignkey" href="#fairdm.core.sample.admin.SampleChildAdmin.formfield_for_foreignkey" title="Link to this definition">¶</a></dt>
-<dd><p>Offer every dataset, not only the public ones.</p>
-</dd></dl>
-
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleChildAdmin.base_fieldsets">
 <span class="sig-name descname"><span class="pre">base_fieldsets</span></span><a class="headerlink" aria-label="Link to this definition: base_fieldsets" href="#fairdm.core.sample.admin.SampleChildAdmin.base_fieldsets" title="Link to this definition">¶</a></dt>
@@ -636,7 +631,7 @@ than <code class="docutils literal notranslate"><span class="pre">fieldsets</spa
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.admin.SampleParentAdmin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleParentAdmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">polymorphic.admin.parentadmin._ModelT</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleParentAdmin" href="#fairdm.core.sample.admin.SampleParentAdmin" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.admin.PolymorphicParentModelAdmin</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.RecordParentAdminMixin" title="fairdm.core.inlines.RecordParentAdminMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordParentAdminMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.admin.PolymorphicParentModelAdmin</span></code></p>
 <p>Polymorphic parent admin registered for <code class="docutils literal notranslate"><span class="pre">Sample</span></code>.</p>
 <p>It offers the type selection when adding a sample and routes to the child admin of each
 registered subclass for editing.</p>
@@ -732,7 +727,6 @@ registered subclass for editing.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.readonly_fields"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.readonly_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.autocomplete_fields"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.autocomplete_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.inlines"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.inlines</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.formfield_for_foreignkey"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.formfield_for_foreignkey()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.base_fieldsets"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.base_fieldsets</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.admin.SampleChildAdmin.sample_type"><code class="docutils literal notranslate"><span class="pre">SampleChildAdmin.sample_type()</span></code></a></li>
 </ul>

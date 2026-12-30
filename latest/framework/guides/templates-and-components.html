@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -487,7 +489,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="sd">    A person decides on the loans of the samples they may edit, so the samples come from the</span>
 <span class="sd">    same rule the decision page applies. A visitor, and a person who may edit no sample, get none.</span>
 <span class="sd">    """</span>
-    <span class="n">samples</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">accessible_to</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+    <span class="n">samples</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">accessible_to</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">Loan</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
             <span class="n">status</span><span class="o">=</span><span class="n">Loan</span><span class="o">.</span><span class="n">Status</span><span class="o">.</span><span class="n">REQUESTED</span><span class="p">,</span> <span class="n">sample__in</span><span class="o">=</span><span class="n">samples</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">)</span>

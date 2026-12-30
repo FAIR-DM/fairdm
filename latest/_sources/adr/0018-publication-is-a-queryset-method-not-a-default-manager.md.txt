@@ -1,6 +1,6 @@
 # ADR 0018 — Publication is a queryset method, not a default manager
 
-**Status:** accepted
+**Status:** superseded by [ADR 0060](0060-every-record-kinds-default-manager-holds-what-everyone-may-see.md)
 
 ## Decision
 

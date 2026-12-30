@@ -9,7 +9,7 @@ Start by asking the person whether they were signed in, which address they used 
 The person sees "Oops! Page not found." when the dataset is private and they hold no level on it. That is the page a dataset that does not exist gives, so a private dataset's existence is not given away.
 
 1. Open **Dataset**, then **Datasets**, and open the dataset. Check the address the person used: the portal ID in it is the dataset's **UUID**, and a wrong or old address leads to a page that really does not exist.
-2. Read **Visibility**. When the dataset is public, check its project, because a private project hides every dataset in it from anyone without a level on the project.
+2. Read **Visibility**. A dataset's own visibility decides who may open it, whatever its project's visibility is. A public dataset opens for everyone.
 3. When the dataset is private, open it in the portal and choose **Contributors**. Look for the person under **People**, and under **Access from other records**, which lists people whose level comes from the project.
 4. When you find the person in neither place, they hold no level. Ask the dataset's managers to add them, add them yourself as a Data Curator, or make the dataset public.
 5. When they are listed under **People**, choose **Edit** beside them and read the level selected under **Select their access**. Choose the level they should hold and save.
@@ -19,13 +19,13 @@ The person sees "Oops! Page not found." when the dataset is private and they hol
 
 The dataset's page opens but its samples and measurements do not show, because two separate flags release the page and the data, and **Published** is not ticked.
 
-Open the dataset in the administration interface, check its project is public, and tick **Published** under **Basic Information** when the data is ready to be seen. People who hold a level see the data either way, so a member of the team can't see this problem from their own account. The steps are in [Releasing a dataset's data](../guides/projects-and-datasets.md#releasing-a-datasets-data).
+Open the dataset in the administration interface and tick **Published** under **Basic Information** when the data is ready to be seen. People who hold a level see the data either way, so a member of the team can't see this problem from their own account. The steps are in [Releasing a dataset's data](../guides/projects-and-datasets.md#releasing-a-datasets-data).
 
 ## Dataset missing from lists
 
-The dataset opens from its address but is missing from the portal's list of datasets, because a list shows only public datasets outside private projects, and shows the same ones to everyone.
+The dataset opens from its address but is missing from the portal's list of datasets, because a list shows only public datasets, and shows the same ones to everyone.
 
-Make the dataset public, and its project too when it is in a private one. A person who holds a level on a private dataset still reaches it from its address and from their own pages.
+Make the dataset public. A person who holds a level on a private dataset still reaches it from its address and from their own pages.
 
 ## Their project is "not found"
 

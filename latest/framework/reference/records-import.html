@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -491,6 +493,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#jobstatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#jobproblems"><code class="docutils literal notranslate"><span class="pre">JobProblems</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-import"><code class="docutils literal notranslate"><span class="pre">can_import</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#can-see-imports"><code class="docutils literal notranslate"><span class="pre">can_see_imports</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-url"><code class="docutils literal notranslate"><span class="pre">records_url</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#import-chooser"><code class="docutils literal notranslate"><span class="pre">import_chooser</span></code></a></li>
 </ul>
@@ -1412,7 +1415,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="can_import"></span><h3><code class="docutils literal notranslate"><span class="pre">can_import</span></code><a class="headerlink" aria-label="Link to this heading: can_import" href="#can-import" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">can_import(request,</span> <span class="pre">dataset)</span></code></p></li>
-<li><p><strong>Returns</strong>: Whether the person holds <code class="docutils literal notranslate"><span class="pre">import_data</span></code> on the dataset, the check every page uses</p></li>
+<li><p><strong>Returns</strong>: Whether the person holds <code class="docutils literal notranslate"><span class="pre">import_data</span></code> on the dataset and the dataset is not published, the check the start page and the column-matching page use. A published dataset offers no <strong>Import</strong> button or dialog, and a file checked or imported after publication is refused: the job ends as failed with “The dataset has been published, so no file can be imported into it.”, and an undo asked for is refused with “The dataset has been published, so this import can no longer be undone.”</p></li>
+</ul>
+</section>
+<section id="can-see-imports">
+<span id="can_see_imports"></span><h3><code class="docutils literal notranslate"><span class="pre">can_see_imports</span></code><a class="headerlink" aria-label="Link to this heading: can_see_imports" href="#can-see-imports" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">can_see_imports(request,</span> <span class="pre">dataset)</span></code></p></li>
+<li><p><strong>Returns</strong>: Whether the person holds <code class="docutils literal notranslate"><span class="pre">import_data</span></code> on the dataset, the check for past imports, job pages and the template download. A published dataset keeps these readable, and the type templates and Table Schema can still be downloaded</p></li>
 </ul>
 </section>
 <section id="records-url">
@@ -1552,6 +1562,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#jobstatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#jobproblems"><code class="docutils literal notranslate"><span class="pre">JobProblems</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-import"><code class="docutils literal notranslate"><span class="pre">can_import</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#can-see-imports"><code class="docutils literal notranslate"><span class="pre">can_see_imports</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#records-url"><code class="docutils literal notranslate"><span class="pre">records_url</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#import-chooser"><code class="docutils literal notranslate"><span class="pre">import_chooser</span></code></a></li>
 </ul>

@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -680,7 +682,7 @@ The result, its line from :meth:<code class="docutils literal notranslate"><span
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.search.ProjectKind.records">
 <span class="sig-name descname"><span class="pre">records</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: records" href="#fairdm.search.ProjectKind.records" title="Link to this definition">¶</a></dt>
-<dd><p>Return the public projects and those the person holds a level on.</p>
+<dd><p>Return the projects the person may see.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -797,13 +799,21 @@ The datasets, each carrying <code class="docutils literal notranslate"><span cla
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.search.SampleKind.records">
 <span class="sig-name descname"><span class="pre">records</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: records" href="#fairdm.search.SampleKind.records" title="Link to this definition">¶</a></dt>
-<dd><p>Return the samples the person may open, with their dataset.</p>
+<dd><p>Return the samples the person may open.</p>
+<p>Each sample is marked with whether the person may open its dataset: someone
+listed on one sample alone may open it inside a private dataset, whose name is
+not theirs to read.</p>
+<p>Args:
+user: The signed-in user, or an anonymous one.</p>
+<p>Returns:
+The samples, each carrying <code class="docutils literal notranslate"><span class="pre">dataset_is_open</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.search.SampleKind.describe">
 <span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: describe" href="#fairdm.search.SampleKind.describe" title="Link to this definition">¶</a></dt>
-<dd><p>Name the sample’s type, then its local ID and dataset.</p>
+<dd><p>Name the sample’s type, its local ID and, where the viewer may open it, its
+dataset.</p>
 </dd></dl>
 
 </dd></dl>

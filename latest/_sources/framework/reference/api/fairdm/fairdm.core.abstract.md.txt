@@ -163,6 +163,14 @@ Bases: {py:obj}`fairdm.db.models.Model`
 
 `````
 
+````{py:method} is_visible_to(user) -> bool
+:canonical: fairdm.core.abstract.BaseModel.is_visible_to
+
+```{autodoc2-docstring} fairdm.core.abstract.BaseModel.is_visible_to
+```
+
+````
+
 ````{py:property} icon
 :canonical: fairdm.core.abstract.BaseModel.icon
 
@@ -435,6 +443,15 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
    'CharField(...)'
 
 ```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.local_id
+```
+
+````
+
+````{py:property} open_to_everyone
+:canonical: fairdm.core.abstract.BasePolymorphicModel.open_to_everyone
+:type: bool
+
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.open_to_everyone
 ```
 
 ````

@@ -14,23 +14,31 @@ Every project and dataset is private or public. A private record opens only for 
 
 When they can't, you do it in the administration interface. On a project the field is **Visibility** in the **Access & Visibility** section, which is folded until you choose its heading. On a dataset it is in **Basic Information**. Choose **Public** and save.
 
-Visibility works downwards. A private project hides every dataset in it, whatever their own visibility says, and the datasets of a public project keep their own. No list action changes visibility, so you make records public one at a time and never expose a private dataset by a slip of the mouse.
+A project's visibility has no bearing on who may see its datasets. A dataset's own visibility decides, so a public dataset in a private project is open to everyone and a private dataset in a public project stays hidden. Only the project's own page follows the project's visibility. No list action changes visibility, so you make records public one at a time and never expose a private dataset by a slip of the mouse.
 
 ## Releasing a dataset's data
 
 A public dataset's page opens for everyone, but its samples and measurements stay hidden until you also tick **Published**. You set the flag only in the administration interface, so releasing data is never one click on the dataset's own page. People who hold a level on the dataset see its data either way.
 
 1. Open the dataset.
-2. Under **Basic Information**, check that **Visibility** is **Public**. A private dataset's data stays hidden whatever the flag says.
-3. Tick **Published** and choose **Save**.
+2. Under **Basic Information**, tick **Published**. A published dataset is public, so saving it makes it public when it was private.
+3. Choose **Save**.
 
-Everyone now sees the samples and measurements, provided the dataset's project is public too. The flag is not a formal publication: your portal registers no DOI, and the user guide's [Publication](../../users/guides/publication.md) guide explains the difference.
+Everyone now sees the samples and measurements, whatever the dataset's project says. The flag is not a formal publication: your portal registers no DOI, and the user guide's [Publication](../../users/guides/publication.md) guide explains the difference.
 
 :::{admonition} A published dataset can't be deleted
 :class: warning
 
 Once you tick **Published**, nobody can delete the dataset, in the administration interface, on the portal's pages or through the API. Its data may already have been cited, so untick **Published** only if the release was a mistake.
 :::
+
+:::{admonition} A published dataset stays public and closed to change
+:class: warning
+
+The administration interface refuses to make a published dataset private: **Visibility** fails validation with "A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it." The dataset's samples and measurements can't be deleted either, and the interface offers no delete for them. No file can be imported into it. A dataset published before these rules may still be private, and it stays private until someone changes its visibility.
+:::
+
+A project is protected from deletion only by the published datasets in it, not by public ones.
 
 ## Changing a licence
 
@@ -77,7 +85,8 @@ The DataCite entries carry no publisher and no publication year, so add those be
 You delete projects and datasets with the list's **Delete selected** action or the **Delete** link on a form. You first see everything the deletion takes with it, and it waits for you to confirm. A dataset takes its samples and measurements with it, and a project takes its datasets. Three things stop a deletion:
 
 - A published dataset can't be deleted, as above.
-- A project with a public dataset can't be deleted until that dataset is private or gone.
+- A project holding a published dataset can't be deleted, because the dataset can't be.
+- The samples and measurements of a published dataset can't be deleted.
 - A dataset can't be deleted while a measurement in another dataset was made on one of its samples.
 
 You also can't delete an organization while it owns a project.

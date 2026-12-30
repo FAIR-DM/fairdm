@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contrib.import_export.undo.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="What an import keeps to tell it from later edits, and its undoing. Module Contents: Classes:,, ImportUndo, The undoing of one import.,,,, API:" />
-<meta name="description" content="What an import keeps to tell it from later edits, and its undoing. Module Contents: Classes:,, ImportUndo, The undoing of one import.,,,, API:" />
+<meta property="og:description" content="What an import keeps to tell it from later edits, and its undoing. Module Contents: Classes:,, ImportUndo, The undoing of one import.,,,, Data:,, PUBLISHED_UNDO_REFUSAL,,,,, API:" />
+<meta name="description" content="What an import keeps to tell it from later edits, and its undoing. Module Contents: Classes:,, ImportUndo, The undoing of one import.,,,, Data:,, PUBLISHED_UNDO_REFUSAL,,,,, API:" />
 
     <title>fairdm.contrib.import_export.undo &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -413,7 +415,9 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL"><code class="docutils literal notranslate"><span class="pre">PUBLISHED_UNDO_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.ImportUndo"><code class="docutils literal notranslate"><span class="pre">ImportUndo</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.ImportUndo.CHUNK"><code class="docutils literal notranslate"><span class="pre">ImportUndo.CHUNK</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.ImportUndo.LIMIT"><code class="docutils literal notranslate"><span class="pre">ImportUndo.LIMIT</span></code></a></li>
@@ -456,8 +460,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL" title="fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PUBLISHED_UNDO_REFUSAL</span></code></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL">
+<span class="sig-name descname"><span class="pre">PUBLISHED_UNDO_REFUSAL</span></span><a class="headerlink" aria-label="Link to this definition: PUBLISHED_UNDO_REFUSAL" href="#fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL" title="Link to this definition">¶</a></dt>
+<dd><p>‘_l(…)’</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.undo.ImportUndo">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ImportUndo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ImportUndo" href="#fairdm.contrib.import_export.undo.ImportUndo" title="Link to this definition">¶</a></dt>
@@ -580,8 +601,8 @@ a record, which undo keeps.</p>
 <dd><p>Delete what the import added and restore what it changed.</p>
 <p>Everything happens in one transaction after the dataset is locked, so imports
 and undos of one dataset run one at a time and the second reads what the first
-wrote. Nothing is changed when any record is in the way: the job returns to
-imported with the records named in its <code class="docutils literal notranslate"><span class="pre">error</span></code>.</p>
+wrote. Nothing is changed when any record is in the way, or when the dataset has
+been published: the job returns to imported with the reason in its <code class="docutils literal notranslate"><span class="pre">error</span></code>.</p>
 <p>Args:
 user: The person undoing the import.</p>
 <p>Returns:
@@ -659,7 +680,9 @@ polymorphic record are handled as they are for a deletion by hand.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.PUBLISHED_UNDO_REFUSAL"><code class="docutils literal notranslate"><span class="pre">PUBLISHED_UNDO_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.ImportUndo"><code class="docutils literal notranslate"><span class="pre">ImportUndo</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.ImportUndo.CHUNK"><code class="docutils literal notranslate"><span class="pre">ImportUndo.CHUNK</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.undo.ImportUndo.LIMIT"><code class="docutils literal notranslate"><span class="pre">ImportUndo.LIMIT</span></code></a></li>

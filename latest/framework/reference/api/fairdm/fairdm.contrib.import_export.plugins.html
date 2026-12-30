@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -417,6 +419,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.STEPS"><code class="docutils literal notranslate"><span class="pre">STEPS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.can_see_imports"><code class="docutils literal notranslate"><span class="pre">can_see_imports()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.can_import"><code class="docutils literal notranslate"><span class="pre">can_import()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.import_chooser"><code class="docutils literal notranslate"><span class="pre">import_chooser()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.records_url"><code class="docutils literal notranslate"><span class="pre">records_url()</span></code></a></li>
@@ -448,12 +451,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate"><code class="docutils literal notranslate"><span class="pre">ImportTemplate</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.check"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.url_path"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.name"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.get"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.get()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports"><code class="docutils literal notranslate"><span class="pre">DatasetImports</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.check"><code class="docutils literal notranslate"><span class="pre">DatasetImports.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.url_path"><code class="docutils literal notranslate"><span class="pre">DatasetImports.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.name"><code class="docutils literal notranslate"><span class="pre">DatasetImports.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.template_name"><code class="docutils literal notranslate"><span class="pre">DatasetImports.template_name</span></code></a></li>
@@ -483,6 +488,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail"><code class="docutils literal notranslate"><span class="pre">JobDetail</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.check"><code class="docutils literal notranslate"><span class="pre">JobDetail.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.url_path"><code class="docutils literal notranslate"><span class="pre">JobDetail.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.name"><code class="docutils literal notranslate"><span class="pre">JobDetail.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.template_name"><code class="docutils literal notranslate"><span class="pre">JobDetail.template_name</span></code></a></li>
@@ -505,12 +511,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.check"><code class="docutils literal notranslate"><span class="pre">JobStatus.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.url_path"><code class="docutils literal notranslate"><span class="pre">JobStatus.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.name"><code class="docutils literal notranslate"><span class="pre">JobStatus.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.get"><code class="docutils literal notranslate"><span class="pre">JobStatus.get()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems"><code class="docutils literal notranslate"><span class="pre">JobProblems</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.check"><code class="docutils literal notranslate"><span class="pre">JobProblems.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.url_path"><code class="docutils literal notranslate"><span class="pre">JobProblems.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.name"><code class="docutils literal notranslate"><span class="pre">JobProblems.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.CONTENT_TYPE"><code class="docutils literal notranslate"><span class="pre">JobProblems.CONTENT_TYPE</span></code></a></li>
@@ -548,10 +556,10 @@ dataset. Every page answers a person who may not import into the dataset with a 
 <td><p>Take a file for one type: what it needs, the templates and the upload.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate" title="fairdm.contrib.import_export.plugins.ImportTemplate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImportTemplate</span></code></a></p></td>
-<td><p>Download a file with a type’s headings and nothing else.</p></td>
+<td><p>Download a file with a type’s headings and nothing else, published or not.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports" title="fairdm.contrib.import_export.plugins.DatasetImports"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetImports</span></code></a></p></td>
-<td><p>Every import into the dataset, newest first.</p></td>
+<td><p>Every import into the dataset, newest first, a published dataset’s too.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.JobPage" title="fairdm.contrib.import_export.plugins.JobPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JobPage</span></code></a></p></td>
 <td><p>Shared by the pages of one job, which is read through its dataset only.</p></td>
@@ -576,13 +584,16 @@ dataset. Every page answers a person who may not import into the dataset with a 
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.can_import" title="fairdm.contrib.import_export.plugins.can_import"><code class="xref py py-obj docutils literal notranslate"><span class="pre">can_import</span></code></a></p></td>
-<td><p>Say whether the request’s user may import into a dataset.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.can_see_imports" title="fairdm.contrib.import_export.plugins.can_see_imports"><code class="xref py py-obj docutils literal notranslate"><span class="pre">can_see_imports</span></code></a></p></td>
+<td><p>Say whether the user may read a dataset’s imports and download its templates.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.import_chooser" title="fairdm.contrib.import_export.plugins.import_chooser"><code class="xref py py-obj docutils literal notranslate"><span class="pre">import_chooser</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.can_import" title="fairdm.contrib.import_export.plugins.can_import"><code class="xref py py-obj docutils literal notranslate"><span class="pre">can_import</span></code></a></p></td>
+<td><p>Say whether the user may import a file into a dataset, or undo an import.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.import_chooser" title="fairdm.contrib.import_export.plugins.import_chooser"><code class="xref py py-obj docutils literal notranslate"><span class="pre">import_chooser</span></code></a></p></td>
 <td><p>Build the data of the dialog that lists the types a file can be imported as.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.records_url" title="fairdm.contrib.import_export.plugins.records_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">records_url</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.plugins.records_url" title="fairdm.contrib.import_export.plugins.records_url"><code class="xref py py-obj docutils literal notranslate"><span class="pre">records_url</span></code></a></p></td>
 <td><p>Give the address of a dataset’s records tab for a type.</p></td>
 </tr>
 </tbody>
@@ -609,14 +620,28 @@ dataset. Every page answers a person who may not import into the dataset with a 
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.can_import">
-<span class="sig-name descname"><span class="pre">can_import</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: can_import" href="#fairdm.contrib.import_export.plugins.can_import" title="Link to this definition">¶</a></dt>
-<dd><p>Say whether the request’s user may import into a dataset.</p>
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.can_see_imports">
+<span class="sig-name descname"><span class="pre">can_see_imports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: can_see_imports" href="#fairdm.contrib.import_export.plugins.can_see_imports" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the user may read a dataset’s imports and download its templates.</p>
 <p>Args:
 request: The current request.
 dataset: The dataset, or None when no record has been resolved.</p>
 <p>Returns:
 True when the user holds the dataset’s <code class="docutils literal notranslate"><span class="pre">import_data</span></code> permission.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.can_import">
+<span class="sig-name descname"><span class="pre">can_import</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: can_import" href="#fairdm.contrib.import_export.plugins.can_import" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the user may import a file into a dataset, or undo an import.</p>
+<p>A published dataset takes no file and undoes no import, whoever asks: its records
+stay as they were when it was published.</p>
+<p>Args:
+request: The current request.
+dataset: The dataset, or None when no record has been resolved.</p>
+<p>Returns:
+True when the dataset is not published and the user may see its imports
+(:func:<code class="docutils literal notranslate"><span class="pre">can_see_imports</span></code>).</p>
 </dd></dl>
 
 <dl class="py function">
@@ -817,10 +842,16 @@ The values by heading, each cut to 40 characters.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.ImportTemplate">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ImportTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ImportTemplate" href="#fairdm.contrib.import_export.plugins.ImportTemplate" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.import_export.plugins.DefinitionMixin" title="fairdm.contrib.import_export.plugins.DefinitionMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.plugins.DefinitionMixin</span></code></a>, <a class="reference internal" href="#fairdm.contrib.import_export.plugins.ImportPage" title="fairdm.contrib.import_export.plugins.ImportPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.plugins.ImportPage</span></code></a></p>
-<p>Download a file with a type’s headings and nothing else.</p>
+<p>Download a file with a type’s headings and nothing else, published or not.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.ImportTemplate.check">
+<span class="sig-name descname"><span class="pre">check</span></span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.plugins.ImportTemplate.check" title="Link to this definition">¶</a></dt>
+<dd><p>‘staticmethod(…)’</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.ImportTemplate.url_path">
 <span class="sig-name descname"><span class="pre">url_path</span></span><a class="headerlink" aria-label="Link to this definition: url_path" href="#fairdm.contrib.import_export.plugins.ImportTemplate.url_path" title="Link to this definition">¶</a></dt>
@@ -853,10 +884,16 @@ Http404: The format is not one the portal reads or has no template.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.DatasetImports">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetImports</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetImports" href="#fairdm.contrib.import_export.plugins.DatasetImports" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#fairdm.contrib.import_export.plugins.ImportPage" title="fairdm.contrib.import_export.plugins.ImportPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.plugins.ImportPage</span></code></a></p>
-<p>Every import into the dataset, newest first.</p>
+<p>Every import into the dataset, newest first, a published dataset’s too.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.DatasetImports.check">
+<span class="sig-name descname"><span class="pre">check</span></span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.plugins.DatasetImports.check" title="Link to this definition">¶</a></dt>
+<dd><p>‘staticmethod(…)’</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.DatasetImports.url_path">
 <span class="sig-name descname"><span class="pre">url_path</span></span><a class="headerlink" aria-label="Link to this definition: url_path" href="#fairdm.contrib.import_export.plugins.DatasetImports.url_path" title="Link to this definition">¶</a></dt>
@@ -1032,6 +1069,12 @@ shown.</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
 <dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.JobDetail.check">
+<span class="sig-name descname"><span class="pre">check</span></span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.plugins.JobDetail.check" title="Link to this definition">¶</a></dt>
+<dd><p>‘staticmethod(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.JobDetail.url_path">
 <span class="sig-name descname"><span class="pre">url_path</span></span><a class="headerlink" aria-label="Link to this definition: url_path" href="#fairdm.contrib.import_export.plugins.JobDetail.url_path" title="Link to this definition">¶</a></dt>
 <dd><p>‘<a class="reference external" href="int:job">int:job</a>’</p>
@@ -1159,10 +1202,11 @@ its name cell when the file has one.</p>
 <p>The same rule the undo applies, read without locking. The undo request checks
 again, because a record can change between this page and the request.</p>
 <p>Returns:
-None when the job is not imported or nothing stands in the way. Otherwise
-a dict of <code class="docutils literal notranslate"><span class="pre">entries</span></code>, up to <code class="docutils literal notranslate"><span class="pre">blocked_shown</span></code> dicts of the record’s
-<code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> (empty for a deleted record), and
-<code class="docutils literal notranslate"><span class="pre">more</span></code>, how many further records are in the way.</p>
+None when the job is not imported, its dataset is published (no undo is
+offered at all) or nothing stands in the way. Otherwise a dict of
+<code class="docutils literal notranslate"><span class="pre">entries</span></code>, up to <code class="docutils literal notranslate"><span class="pre">blocked_shown</span></code> dicts of the record’s <code class="docutils literal notranslate"><span class="pre">label</span></code>,
+<code class="docutils literal notranslate"><span class="pre">reason</span></code> and <code class="docutils literal notranslate"><span class="pre">url</span></code> (empty for a deleted record), and <code class="docutils literal notranslate"><span class="pre">more</span></code>, how many
+further records are in the way.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1186,6 +1230,12 @@ rows are left out, except new and changed rows.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.JobStatus.check">
+<span class="sig-name descname"><span class="pre">check</span></span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.plugins.JobStatus.check" title="Link to this definition">¶</a></dt>
+<dd><p>‘staticmethod(…)’</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.JobStatus.url_path">
 <span class="sig-name descname"><span class="pre">url_path</span></span><a class="headerlink" aria-label="Link to this definition: url_path" href="#fairdm.contrib.import_export.plugins.JobStatus.url_path" title="Link to this definition">¶</a></dt>
@@ -1220,6 +1270,12 @@ The progress component, or an empty response with <code class="docutils literal 
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.JobProblems.check">
+<span class="sig-name descname"><span class="pre">check</span></span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.plugins.JobProblems.check" title="Link to this definition">¶</a></dt>
+<dd><p>‘staticmethod(…)’</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.plugins.JobProblems.url_path">
 <span class="sig-name descname"><span class="pre">url_path</span></span><a class="headerlink" aria-label="Link to this definition: url_path" href="#fairdm.contrib.import_export.plugins.JobProblems.url_path" title="Link to this definition">¶</a></dt>
@@ -1298,6 +1354,7 @@ The line.</p>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.STEPS"><code class="docutils literal notranslate"><span class="pre">STEPS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.can_see_imports"><code class="docutils literal notranslate"><span class="pre">can_see_imports()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.can_import"><code class="docutils literal notranslate"><span class="pre">can_import()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.import_chooser"><code class="docutils literal notranslate"><span class="pre">import_chooser()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.records_url"><code class="docutils literal notranslate"><span class="pre">records_url()</span></code></a></li>
@@ -1329,12 +1386,14 @@ The line.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate"><code class="docutils literal notranslate"><span class="pre">ImportTemplate</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.check"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.url_path"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.name"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.ImportTemplate.get"><code class="docutils literal notranslate"><span class="pre">ImportTemplate.get()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports"><code class="docutils literal notranslate"><span class="pre">DatasetImports</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.check"><code class="docutils literal notranslate"><span class="pre">DatasetImports.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.url_path"><code class="docutils literal notranslate"><span class="pre">DatasetImports.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.name"><code class="docutils literal notranslate"><span class="pre">DatasetImports.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.DatasetImports.template_name"><code class="docutils literal notranslate"><span class="pre">DatasetImports.template_name</span></code></a></li>
@@ -1364,6 +1423,7 @@ The line.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail"><code class="docutils literal notranslate"><span class="pre">JobDetail</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.check"><code class="docutils literal notranslate"><span class="pre">JobDetail.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.url_path"><code class="docutils literal notranslate"><span class="pre">JobDetail.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.name"><code class="docutils literal notranslate"><span class="pre">JobDetail.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobDetail.template_name"><code class="docutils literal notranslate"><span class="pre">JobDetail.template_name</span></code></a></li>
@@ -1386,12 +1446,14 @@ The line.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.check"><code class="docutils literal notranslate"><span class="pre">JobStatus.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.url_path"><code class="docutils literal notranslate"><span class="pre">JobStatus.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.name"><code class="docutils literal notranslate"><span class="pre">JobStatus.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobStatus.get"><code class="docutils literal notranslate"><span class="pre">JobStatus.get()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems"><code class="docutils literal notranslate"><span class="pre">JobProblems</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.check"><code class="docutils literal notranslate"><span class="pre">JobProblems.check</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.url_path"><code class="docutils literal notranslate"><span class="pre">JobProblems.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.name"><code class="docutils literal notranslate"><span class="pre">JobProblems.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.plugins.JobProblems.CONTENT_TYPE"><code class="docutils literal notranslate"><span class="pre">JobProblems.CONTENT_TYPE</span></code></a></li>

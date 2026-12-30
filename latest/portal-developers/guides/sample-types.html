@@ -775,15 +775,15 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 
 <span class="k">def</span><span class="w"> </span><span class="nf">every_sample</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Every sample in the portal, each one as its own type."""</span>
-    <span class="k">return</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">sediment_samples</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Only the sediment samples."""</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>A list from <code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> costs one query, and one more for each type it holds. A list of one type, read through its own model, joins its table in the same query.</p>
+<p>A list from <code class="docutils literal notranslate"><span class="pre">Sample.all_objects</span></code> costs one query, and one more for each type it holds. A list of one type, read through its own model, joins its table in the same query.</p>
 <p>This layout is what lets a portal describe its own science without changing anything shared:</p>
 <ul class="simple">
 <li><p><strong>Each type is a real schema.</strong> Its fields are columns with the types, constraints and validators you declare, so the database enforces them.</p></li>

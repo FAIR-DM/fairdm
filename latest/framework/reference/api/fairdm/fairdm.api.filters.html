@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -547,7 +549,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.api.filters.get_public_filter" title="fairdm.api.filters.get_public_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_public_filter</span></code></a></p></td>
-<td><p>Return a queryset condition that selects publicly-visible records.</p></td>
+<td><p>Return the condition for the rows of a model that anyone may see.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.api.filters.search_filter" title="fairdm.api.filters.search_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">search_filter</span></code></a></p></td>
 <td><p>Return the list’s <code class="docutils literal notranslate"><span class="pre">q</span></code> parameter: the search the portal’s own list runs.</p></td>
@@ -561,15 +563,20 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.api.filters.get_public_filter">
 <span class="sig-name descname"><span class="pre">get_public_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">django.db.models.Q</span></span></span><a class="headerlink" aria-label="Link to this definition: get_public_filter" href="#fairdm.api.filters.get_public_filter" title="Link to this definition">¶</a></dt>
-<dd><p>Return a queryset condition that selects publicly-visible records.</p>
-<p>Project and Dataset carry an integer <code class="docutils literal notranslate"><span class="pre">visibility</span></code> field, and a private project also hides
-the datasets in it. Sample and Measurement have none: they are public when their dataset is
-public and published and no private project hides it, as the portal has it.</p>
+<dd><p>Return the condition for the rows of a model that anyone may see.</p>
+<p>A project or dataset is public when its own visibility is public; a project’s
+visibility has no bearing on its datasets. A sample or measurement is public when
+its own dataset is public and published. People, organisations and affiliations are
+listed to everyone, and the people list leaves accounts out in its own queryset.</p>
 <p>Args:
-model: The model class to build the filter for.</p>
+model: The model class, or a registered sample or measurement type.</p>
 <p>Returns:
-A <code class="docutils literal notranslate"><span class="pre">Q</span></code> to pass to <code class="docutils literal notranslate"><span class="pre">queryset.filter()</span></code>, or an empty <code class="docutils literal notranslate"><span class="pre">Q</span></code> when the model has no
-known visibility field and filtering should be skipped.</p>
+A <code class="docutils literal notranslate"><span class="pre">Q</span></code> to pass to <code class="docutils literal notranslate"><span class="pre">queryset.filter()</span></code>. An empty <code class="docutils literal notranslate"><span class="pre">Q</span></code> for people,
+organisations and affiliations.</p>
+<p>Raises:
+ImproperlyConfigured: The model is none of these, so no rule says who may see
+its rows. A viewset serving it narrows its own queryset and names its own
+<code class="docutils literal notranslate"><span class="pre">filter_backends</span></code>.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -577,23 +584,14 @@ known visibility field and filtering should be skipped.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMVisibilityFilter</span></span><a class="headerlink" aria-label="Link to this definition: FairDMVisibilityFilter" href="#fairdm.api.filters.FairDMVisibilityFilter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">rest_framework.filters.BaseFilterBackend</span></code></p>
 <p>Queryset-level visibility filter for FairDM API list endpoints.</p>
-<p>Restricts list querysets to objects the requesting user can see:</p>
-<ul class="simple">
-<li><p>Projects with <code class="docutils literal notranslate"><span class="pre">visibility=PUBLIC</span></code> are always included, and so are datasets unless a
-private project hides them. Samples and
-measurements are included when their dataset is public and published and no private
-project hides it: a public dataset that is not published shows its own record and keeps
-its data back.</p></li>
-<li><p>Records the user holds at least the view level on, directly or from the dataset or
-project above, are also included. Rows that django-guardian stores for a project, dataset,
-sample or measurement grant nothing.</p></li>
-<li><p>For any other model, records where the user holds a stored guardian ‘view’ permission.</p></li>
-</ul>
-<p>Both sets are combined in one query to avoid N+1 queries.</p>
-<p>For models with no known visibility mechanism (such as Organization), the
-filter returns the full queryset, making all records publicly accessible. The people
-list leaves accounts out in its own queryset.
-Override <code class="docutils literal notranslate"><span class="pre">filter_queryset()</span></code> in a viewset subclass for stricter filtering.</p>
+<p>A project, dataset, sample or measurement list holds the records
+<code class="docutils literal notranslate"><span class="pre">all_objects.visible_to(user)</span></code> returns for the caller: those released to everyone
+(:func:<code class="docutils literal notranslate"><span class="pre">get_public_filter</span></code>) and those the caller holds at least the view level on,
+on the record or a record above it. Rows that django-guardian stores for these
+records grant nothing. People, organisations and affiliations are listed to
+everyone; the people list leaves accounts out in its own queryset. Any other model
+raises <code class="docutils literal notranslate"><span class="pre">ImproperlyConfigured</span></code>, so a portal’s own viewset names its own
+<code class="docutils literal notranslate"><span class="pre">filter_backends</span></code>.</p>
 <p>This replaces <code class="docutils literal notranslate"><span class="pre">ObjectPermissionsFilter</span></code> from <code class="docutils literal notranslate"><span class="pre">djangorestframework-guardian</span></code>,
 which requires explicit guardian entries for <em>all</em> objects and so hides
 publicly-visible records that have no guardian permission rows.</p>
@@ -609,7 +607,7 @@ The primary keys of superusers and of the anonymous account, as
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.api.filters.FairDMVisibilityFilter.filter_queryset">
 <span class="sig-name descname"><span class="pre">filter_queryset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.request.Request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queryset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.views.APIView</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: filter_queryset" href="#fairdm.api.filters.FairDMVisibilityFilter.filter_queryset" title="Link to this definition">¶</a></dt>
-<dd><p>Limit the queryset to public records plus those the user may view.</p>
+<dd><p>Limit the queryset to the records the user may see (<code class="docutils literal notranslate"><span class="pre">visible_to</span></code>).</p>
 </dd></dl>
 
 </dd></dl>

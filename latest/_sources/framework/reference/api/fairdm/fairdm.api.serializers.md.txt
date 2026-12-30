@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.api.serializers.CreatorCreditMixin
     :summary:
     ```
+* - {py:obj}`RecordReferenceListField <fairdm.api.serializers.RecordReferenceListField>`
+  - ```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceListField
+    :summary:
+    ```
 * - {py:obj}`RecordReferenceField <fairdm.api.serializers.RecordReferenceField>`
   - ```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceField
     :summary:
@@ -149,6 +153,18 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`every_related <fairdm.api.serializers.every_related>`
+  - ```{autodoc2-docstring} fairdm.api.serializers.every_related
+    :summary:
+    ```
+````
+
 ### Data
 
 ````{list-table}
@@ -218,6 +234,37 @@
 
 `````
 
+````{py:function} every_related(record, name)
+:canonical: fairdm.api.serializers.every_related
+
+```{autodoc2-docstring} fairdm.api.serializers.every_related
+```
+````
+
+`````{py:class} RecordReferenceListField(child_relation=None, *args, **kwargs)
+:canonical: fairdm.api.serializers.RecordReferenceListField
+
+Bases: {py:obj}`rest_framework.serializers.ManyRelatedField`
+
+```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceListField
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceListField.__init__
+```
+
+````{py:method} get_attribute(instance)
+:canonical: fairdm.api.serializers.RecordReferenceListField.get_attribute
+
+```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceListField.get_attribute
+```
+
+````
+
+`````
+
 `````{py:class} RecordReferenceField(**kwargs)
 :canonical: fairdm.api.serializers.RecordReferenceField
 
@@ -231,6 +278,15 @@ Bases: {py:obj}`rest_framework.serializers.SlugRelatedField`
 
 ```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceField.__init__
 ```
+
+````{py:method} many_init(*args, **kwargs)
+:canonical: fairdm.api.serializers.RecordReferenceField.many_init
+:classmethod:
+
+```{autodoc2-docstring} fairdm.api.serializers.RecordReferenceField.many_init
+```
+
+````
 
 ````{py:method} route_name(record) -> str
 :canonical: fairdm.api.serializers.RecordReferenceField.route_name
@@ -1405,6 +1461,14 @@ Bases: {py:obj}`fairdm.api.serializers.RecordSerializer`
 ````
 
 `````
+
+````{py:method} validate_visibility(value)
+:canonical: fairdm.api.serializers.DatasetSerializer.validate_visibility
+
+```{autodoc2-docstring} fairdm.api.serializers.DatasetSerializer.validate_visibility
+```
+
+````
 
 ``````
 

@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -427,6 +429,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.objects"><code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.all_objects"><code class="docutils literal notranslate"><span class="pre">Measurement.all_objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.uuid"><code class="docutils literal notranslate"><span class="pre">Measurement.uuid</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.sample"><code class="docutils literal notranslate"><span class="pre">Measurement.sample</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
@@ -558,7 +561,9 @@ should define <code class="docutils literal notranslate"><span class="pre">value
 CONTRIBUTOR_ROLES: The roles a contributor can hold on a measurement.
 DESCRIPTION_TYPES: The description types a measurement can carry.
 DATE_TYPES: The date types a measurement can carry.
-objects: The manager, with the <code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code> helpers.
+objects: The default manager: measurements whose dataset is public and
+published.
+all_objects: Every measurement, with the same <code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code> helpers.
 dataset: The dataset this measurement belongs to.
 uuid: Unique short identifier with an <code class="docutils literal notranslate"><span class="pre">m</span></code> prefix.
 contributors: Generic relation to contributor records.
@@ -595,6 +600,12 @@ location_uncertainty: Metres within which the true place lies.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.objects">
 <span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" aria-label="Link to this definition: objects" href="#fairdm.core.measurement.models.Measurement.objects" title="Link to this definition">¶</a></dt>
+<dd><p>‘MeasurementManager(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.measurement.models.Measurement.all_objects">
+<span class="sig-name descname"><span class="pre">all_objects</span></span><a class="headerlink" aria-label="Link to this definition: all_objects" href="#fairdm.core.measurement.models.Measurement.all_objects" title="Link to this definition">¶</a></dt>
 <dd><p>‘(…)’</p>
 </dd></dl>
 
@@ -848,6 +859,7 @@ member added for another record type (such as IGSN for samples) cannot leak in h
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Measurement.IDENTIFIER_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.objects"><code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.all_objects"><code class="docutils literal notranslate"><span class="pre">Measurement.all_objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.uuid"><code class="docutils literal notranslate"><span class="pre">Measurement.uuid</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.sample"><code class="docutils literal notranslate"><span class="pre">Measurement.sample</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.models.Measurement.Meta"><code class="docutils literal notranslate"><span class="pre">Measurement.Meta</span></code></a><ul class="daisy-toc-list daisy-toc-deep">

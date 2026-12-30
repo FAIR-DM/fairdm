@@ -494,7 +494,7 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="p">(</span><span class="n">year_only</span><span class="p">,</span> <span class="n">month_known</span><span class="p">,</span> <span class="n">full_date</span><span class="p">):</span>
         <span class="n">sample</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
     <span class="c1"># The two samples whose recorded date reaches June 1987 or later</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__gte</span><span class="o">=</span><span class="s2">"1987-06"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__gte</span><span class="o">=</span><span class="s2">"1987-06"</span><span class="p">)</span>
 
 
 </pre></div>

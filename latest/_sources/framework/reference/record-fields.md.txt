@@ -197,7 +197,7 @@ A subclass of a field, or a field made by `record_fields`, sets these.
 | `edit` | Only the records the person may edit. A person who is not signed in is offered nothing. |
 | `profile` | The records one person, named by `owner`, is credited on. Set by giving `owner`, never by `scope`. |
 
-A record is public when a project's visibility is public, a dataset's visibility is public and so is its project's, or it has no project, or a sample's or measurement's dataset is public and published and not in a private project. A person may view or edit a record when they hold that level on it, on the project above a dataset, or on the dataset or project above a sample or measurement, and a right the portal gives on every record, as the superuser and Data Curator roles have, offers all of them. The levels are defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
+A record is public when a project's or dataset's own visibility is public, or a sample's or measurement's own dataset is public and published. A dataset's project has no bearing. A person may view or edit a record when they hold that level on it, on the project above a dataset, or on the dataset or project above a sample or measurement, and a right the portal gives on every record, as the superuser and Data Curator roles have, offers all of them. The levels are defined in [Contribution levels and record access](contribution-levels-and-record-access.md).
 
 ## Validation
 

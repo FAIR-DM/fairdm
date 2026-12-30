@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -413,9 +415,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.project_is_visible"><code class="docutils literal notranslate"><span class="pre">project_is_visible()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.Overview"><code class="docutils literal notranslate"><span class="pre">Overview</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.Overview.url_path"><code class="docutils literal notranslate"><span class="pre">Overview.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.Overview.model"><code class="docutils literal notranslate"><span class="pre">Overview.model</span></code></a></li>
@@ -474,34 +474,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
-<section id="functions">
-<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
-<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.project.plugins.project_is_visible" title="fairdm.core.project.plugins.project_is_visible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_is_visible</span></code></a></p></td>
-<td><p>Return whether the request’s user may view a project.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.core.project.plugins.project_is_visible">
-<span class="sig-name descname"><span class="pre">project_is_visible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: project_is_visible" href="#fairdm.core.project.plugins.project_is_visible" title="Link to this definition">¶</a></dt>
-<dd><p>Return whether the request’s user may view a project.</p>
-<p>A public project is always visible, a private one only with <code class="docutils literal notranslate"><span class="pre">project.view_project</span></code>.
-A registered page resolves its record past filtered managers and relies on the page to gate
-itself, so without this check a private project would be readable by anyone holding its
-address. It is set as <code class="docutils literal notranslate"><span class="pre">Overview.check</span></code>.</p>
-<p>Args:
-request: The current request.
-obj: The project, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when no record has been resolved.</p>
-<p>Returns:
-True when the page may be shown.</p>
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.plugins.Overview">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Overview</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Overview" href="#fairdm.core.project.plugins.Overview" title="Link to this definition">¶</a></dt>
@@ -759,9 +733,7 @@ keyword arguments, and other things.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
-<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.project_is_visible"><code class="docutils literal notranslate"><span class="pre">project_is_visible()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.Overview"><code class="docutils literal notranslate"><span class="pre">Overview</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.Overview.url_path"><code class="docutils literal notranslate"><span class="pre">Overview.url_path</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.plugins.Overview.model"><code class="docutils literal notranslate"><span class="pre">Overview.model</span></code></a></li>

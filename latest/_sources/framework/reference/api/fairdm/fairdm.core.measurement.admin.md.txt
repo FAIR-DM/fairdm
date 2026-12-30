@@ -120,7 +120,7 @@ Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 `````{py:class} MeasurementChildAdmin(model: type[polymorphic.admin.childadmin._ModelT], admin_site: typing.Any, *args: typing.Any, **kwargs: typing.Any)
 :canonical: fairdm.core.measurement.admin.MeasurementChildAdmin
 
-Bases: {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
+Bases: {py:obj}`fairdm.core.inlines.RecordAdminMixin`, {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementChildAdmin
 ```
@@ -144,7 +144,7 @@ Bases: {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
 ````{py:attribute} list_filter
 :canonical: fairdm.core.measurement.admin.MeasurementChildAdmin.list_filter
 :value: >
-   [('dataset',), 'sample', 'added']
+   [('dataset',), ('sample',), 'added']
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementChildAdmin.list_filter
 ```
@@ -214,7 +214,7 @@ Bases: {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
 `````{py:class} MeasurementParentAdmin(model: type[polymorphic.admin.parentadmin._ModelT], admin_site: typing.Any, *args: typing.Any, **kwargs: typing.Any)
 :canonical: fairdm.core.measurement.admin.MeasurementParentAdmin
 
-Bases: {py:obj}`polymorphic.admin.PolymorphicParentModelAdmin`
+Bases: {py:obj}`fairdm.core.inlines.RecordParentAdminMixin`, {py:obj}`polymorphic.admin.PolymorphicParentModelAdmin`
 
 ```{autodoc2-docstring} fairdm.core.measurement.admin.MeasurementParentAdmin
 ```

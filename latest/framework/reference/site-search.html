@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -523,7 +525,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="n">ordering</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"pk"</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">records</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
             <span class="k">return</span> <span class="s2">"Sediment core"</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">local_id</span>
@@ -552,7 +554,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">DatasetKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;datasets&quot;</span></code>.</p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">DatasetFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, identifier values, description values, keywords<code class="docutils literal notranslate"><span class="pre">.</span> <span class="pre">Datasets</span> </code>Dataset.all_objects.visible_to(user)` returns.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, identifier values, description values, keywords<code class="docutils literal notranslate"><span class="pre">.</span> <span class="pre">Datasets</span> </code>Dataset.all_objects.visible_to(user)` returns. A dataset’s project name is shown only to someone who may see the project.</p></li>
 </ul>
 </section>
 <section id="samplekind">
@@ -560,7 +562,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">SampleKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;samples&quot;</span></code>.</p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">SampleFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. Samples of every registered type that <code class="docutils literal notranslate"><span class="pre">Sample.objects.visible_to(user)</span></code> returns.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. Samples of every registered type that <code class="docutils literal notranslate"><span class="pre">Sample.all_objects.visible_to(user)</span></code> returns.</p></li>
 </ul>
 </section>
 <section id="measurementkind">
@@ -568,7 +570,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">MeasurementKind</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">=</span> <span class="pre">&quot;measurements&quot;</span></code>.</p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> is <code class="docutils literal notranslate"><span class="pre">MeasurementFilter</span></code> and <code class="docutils literal notranslate"><span class="pre">ordering</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;name&quot;,</span> <span class="pre">&quot;pk&quot;)</span></code>.</p></li>
-<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. Measurements of every registered type that <code class="docutils literal notranslate"><span class="pre">Measurement.objects.visible_to(user)</span></code> returns.</p></li>
+<li><p><strong>What it does</strong>: Matches <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">local_id</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>. Measurements of every registered type that <code class="docutils literal notranslate"><span class="pre">Measurement.all_objects.visible_to(user)</span></code> returns.</p></li>
 </ul>
 </section>
 <section id="peoplekind">

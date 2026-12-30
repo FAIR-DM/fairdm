@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -414,21 +416,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.no_private_project"><code class="docutils literal notranslate"><span class="pre">no_private_project()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.released_to_everyone"><code class="docutils literal notranslate"><span class="pre">released_to_everyone()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager.get_type_counts()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.every_record_permissions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.visible_to"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.with_level"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.with_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.accessible_to"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.accessible_to()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.every_record_permissions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.published"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.outside_private_projects"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.outside_private_projects()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.visible_to"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.visible_to()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.with_open_parents"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.with_open_parents()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.released()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager.get_queryset()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -452,10 +461,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Polymorphic manager that can count records per child type.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordLevelMixin" title="fairdm.core.managers.RecordLevelMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">with_level</span></code> queryset method, shared by projects, datasets, samples and measurements.</p></td>
+<td><p>The level and visibility queryset methods every record kind shares.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a></p></td>
 <td><p>QuerySet methods for records that follow their own dataset: samples and measurements.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a></p></td>
+<td><p>The default manager of every record kind: what everyone may see.</p></td>
 </tr>
 </tbody>
 </table>
@@ -465,11 +477,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.no_private_project" title="fairdm.core.managers.no_private_project"><code class="xref py py-obj docutils literal notranslate"><span class="pre">no_private_project</span></code></a></p></td>
-<td><p>Return the condition for a dataset that no private project hides.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.released_to_everyone" title="fairdm.core.managers.released_to_everyone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">released_to_everyone</span></code></a></p></td>
-<td><p>Return the condition for a record anyone may see.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.released_to_everyone" title="fairdm.core.managers.released_to_everyone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">released_to_everyone</span></code></a></p></td>
+<td><p>Return the condition for a sample or measurement anyone may see.</p></td>
 </tr>
 </tbody>
 </table>
@@ -478,21 +487,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py function">
-<dt class="sig sig-object py" id="fairdm.core.managers.no_private_project">
-<span class="sig-name descname"><span class="pre">no_private_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">django.db.models.Q</span></span></span><a class="headerlink" aria-label="Link to this definition: no_private_project" href="#fairdm.core.managers.no_private_project" title="Link to this definition">¶</a></dt>
-<dd><p>Return the condition for a dataset that no private project hides.</p>
-<p>Args:
-prefix: The path from the queried model to the dataset, such as <code class="docutils literal notranslate"><span class="pre">&quot;dataset__&quot;</span></code>.</p>
-<p>Returns:
-A <code class="docutils literal notranslate"><span class="pre">Q</span></code> object: the dataset has no project or a public one.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="fairdm.core.managers.released_to_everyone">
-<span class="sig-name descname"><span class="pre">released_to_everyone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">django.db.models.Q</span></span></span><a class="headerlink" aria-label="Link to this definition: released_to_everyone" href="#fairdm.core.managers.released_to_everyone" title="Link to this definition">¶</a></dt>
-<dd><p>Return the condition for a record anyone may see.</p>
-<p>Its own dataset is public and published, and no private project hides that dataset. A dataset
-with no project counts on its own.</p>
+<span class="sig-name descname"><span class="pre">released_to_everyone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">django.db.models.Q</span></span></span><a class="headerlink" aria-label="Link to this definition: released_to_everyone" href="#fairdm.core.managers.released_to_everyone" title="Link to this definition">¶</a></dt>
+<dd><p>Return the condition for a sample or measurement anyone may see.</p>
+<p>Its own dataset is public and published. The project above that dataset has no
+bearing.</p>
+<p>Args:
+prefix: The path from the queried model to the record that holds the <code class="docutils literal notranslate"><span class="pre">dataset</span></code>
+foreign key, such as <code class="docutils literal notranslate"><span class="pre">&quot;sample__&quot;</span></code>. Empty for a sample or measurement
+itself.</p>
 <p>Returns:
 A <code class="docutils literal notranslate"><span class="pre">Q</span></code> object over a model with a <code class="docutils literal notranslate"><span class="pre">dataset</span></code> foreign key.</p>
 </dd></dl>
@@ -516,10 +519,45 @@ records of that type.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.managers.RecordLevelMixin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordLevelMixin</span></span><a class="headerlink" aria-label="Link to this definition: RecordLevelMixin" href="#fairdm.core.managers.RecordLevelMixin" title="Link to this definition">¶</a></dt>
-<dd><p>The <code class="docutils literal notranslate"><span class="pre">with_level</span></code> queryset method, shared by projects, datasets, samples and measurements.</p>
+<dd><p>The level and visibility queryset methods every record kind shares.</p>
 <p>A record is held on its own contributions and on those of the records above it: a dataset on
 its project, a sample or measurement on its dataset and that dataset’s project. A measurement
 follows its own dataset, not its sample’s.</p>
+<p>Attributes:
+every_record_permissions: The permissions any one of which, when it reaches
+every record (<code class="docutils literal notranslate"><span class="pre">PortalRoles.reaches_every_record</span></code>), shows a user every
+record of the kind.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordLevelMixin.every_record_permissions">
+<span class="sig-name descname"><span class="pre">every_record_permissions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: every_record_permissions" href="#fairdm.core.managers.RecordLevelMixin.every_record_permissions" title="Link to this definition">¶</a></dt>
+<dd><p>()</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordLevelMixin.released">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">released</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: released" href="#fairdm.core.managers.RecordLevelMixin.released" title="Link to this definition">¶</a></dt>
+<dd><p>Return the records anyone may see, signed in or not.</p>
+<p>Returns:
+The records released to everyone.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordLevelMixin.visible_to">
+<span class="sig-name descname"><span class="pre">visible_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: visible_to" href="#fairdm.core.managers.RecordLevelMixin.visible_to" title="Link to this definition">¶</a></dt>
+<dd><p>Return the records the user may see.</p>
+<p>Those released to everyone (<code class="docutils literal notranslate"><span class="pre">released()</span></code>), and those the user holds a level
+on, on the record itself or on a record above it. Someone listed only on one
+record sees that record and not its siblings. A user one of
+<code class="docutils literal notranslate"><span class="pre">every_record_permissions</span></code> reaches on every record, as it does a superuser or
+a Data Curator, sees every record.</p>
+<p>Call it on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>: the default manager has already left out what is not
+released, and no method widens a narrowed query.</p>
+<p>Args:
+user: The user, or <code class="docutils literal notranslate"><span class="pre">None</span></code> or an anonymous user for a visitor.</p>
+<p>Returns:
+The records the user may see.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.managers.RecordLevelMixin.with_level">
 <span class="sig-name descname"><span class="pre">with_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: with_level" href="#fairdm.core.managers.RecordLevelMixin.with_level" title="Link to this definition">¶</a></dt>
@@ -557,6 +595,12 @@ The records the user may act on at that level.</p>
 <p>Both rules are applied per record, against the record’s own dataset. Being on one dataset’s
 team never opens another dataset’s records. The queryset it is mixed into must have a
 <code class="docutils literal notranslate"><span class="pre">dataset</span></code> foreign key.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordVisibilityMixin.every_record_permissions">
+<span class="sig-name descname"><span class="pre">every_record_permissions</span></span><a class="headerlink" aria-label="Link to this definition: every_record_permissions" href="#fairdm.core.managers.RecordVisibilityMixin.every_record_permissions" title="Link to this definition">¶</a></dt>
+<dd><p>(‘dataset.view_dataset’, ‘dataset.change_dataset’)</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.managers.RecordVisibilityMixin.published">
 <span class="sig-name descname"><span class="pre">published</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: published" href="#fairdm.core.managers.RecordVisibilityMixin.published" title="Link to this definition">¶</a></dt>
@@ -569,26 +613,43 @@ The records in published datasets.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.managers.RecordVisibilityMixin.outside_private_projects">
-<span class="sig-name descname"><span class="pre">outside_private_projects</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: outside_private_projects" href="#fairdm.core.managers.RecordVisibilityMixin.outside_private_projects" title="Link to this definition">¶</a></dt>
-<dd><p>Return the records no private project hides, for a listing that does not ask who looks.</p>
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordVisibilityMixin.with_open_parents">
+<span class="sig-name descname"><span class="pre">with_open_parents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: with_open_parents" href="#fairdm.core.managers.RecordVisibilityMixin.with_open_parents" title="Link to this definition">¶</a></dt>
+<dd><p>Mark each record with whether the user may open its dataset and its sample.</p>
+<p>Every listing that names a record’s dataset or sample reads these marks, so a
+parent is linked and named exactly when the viewer may see it, by
+<code class="docutils literal notranslate"><span class="pre">visible_to</span></code>.</p>
+<p>Args:
+user: The user, or <code class="docutils literal notranslate"><span class="pre">None</span></code> or an anonymous user for a visitor.</p>
 <p>Returns:
-The records whose own dataset has no project or a public one.</p>
+The records, each carrying <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> and, where the model has a
+<code class="docutils literal notranslate"><span class="pre">sample</span></code> foreign key, <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.managers.RecordVisibilityMixin.visible_to">
-<span class="sig-name descname"><span class="pre">visible_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: visible_to" href="#fairdm.core.managers.RecordVisibilityMixin.visible_to" title="Link to this definition">¶</a></dt>
-<dd><p>Return the records the user may see.</p>
-<p>Those whose own dataset is public and published, unless a private project hides that
-dataset, and those the user holds a level on, on the record itself or from its dataset or
-that dataset’s project. Someone listed only on one record sees that record and not its
-siblings. A user whom <code class="docutils literal notranslate"><span class="pre">view_dataset</span></code> or <code class="docutils literal notranslate"><span class="pre">change_dataset</span></code> reaches on every record, as
-it does a superuser or a Data Curator, sees every record.</p>
-<p>Args:
-user: The user, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a visitor.</p>
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordVisibilityMixin.released">
+<span class="sig-name descname"><span class="pre">released</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: released" href="#fairdm.core.managers.RecordVisibilityMixin.released" title="Link to this definition">¶</a></dt>
+<dd><p>Return the records whose own dataset is public and published.</p>
 <p>Returns:
-The records the user may see.</p>
+The records anyone may see.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.managers.ReleasedRecordsManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReleasedRecordsManager</span></span><a class="headerlink" aria-label="Link to this definition: ReleasedRecordsManager" href="#fairdm.core.managers.ReleasedRecordsManager" title="Link to this definition">¶</a></dt>
+<dd><p>The default manager of every record kind: what everyone may see.</p>
+<p>A private project or dataset, and a sample or measurement whose dataset is not
+public and published, is not in <code class="docutils literal notranslate"><span class="pre">objects</span></code>. <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> returns every row, and
+<code class="docutils literal notranslate"><span class="pre">all_objects.visible_to(user)</span></code> the rows a given user may see. Forward relations
+and the deletion collector use the unfiltered base manager, so following a relation
+to a private record, or cascading a deletion to one, is unaffected.</p>
+<p>Mix it in before a manager built from a queryset that has <code class="docutils literal notranslate"><span class="pre">released()</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.ReleasedRecordsManager.get_queryset">
+<span class="sig-name descname"><span class="pre">get_queryset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_queryset" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset" title="Link to this definition">¶</a></dt>
+<dd><p>Leave out the records not released to everyone.</p>
 </dd></dl>
 
 </dd></dl>
@@ -621,21 +682,28 @@ The records the user may see.</p>
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.no_private_project"><code class="docutils literal notranslate"><span class="pre">no_private_project()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.released_to_everyone"><code class="docutils literal notranslate"><span class="pre">released_to_everyone()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager.get_type_counts()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.every_record_permissions</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.visible_to"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.with_level"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.with_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.accessible_to"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.accessible_to()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.every_record_permissions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.published"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.outside_private_projects"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.outside_private_projects()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.visible_to"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.visible_to()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.with_open_parents"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.with_open_parents()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.released()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager.get_queryset()</span></code></a></li>
 </ul>
 </li>
 </ul>

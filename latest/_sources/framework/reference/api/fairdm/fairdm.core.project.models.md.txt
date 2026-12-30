@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet
     :summary:
     ```
+* - {py:obj}`ProjectManager <fairdm.core.project.models.ProjectManager>`
+  - ```{autodoc2-docstring} fairdm.core.project.models.ProjectManager
+    :summary:
+    ```
 * - {py:obj}`Project <fairdm.core.project.models.Project>`
   - ```{autodoc2-docstring} fairdm.core.project.models.Project
     :summary:
@@ -33,18 +37,6 @@
     ```
 * - {py:obj}`ProjectIdentifier <fairdm.core.project.models.ProjectIdentifier>`
   - ```{autodoc2-docstring} fairdm.core.project.models.ProjectIdentifier
-    :summary:
-    ```
-````
-
-### Functions
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`prevent_project_deletion_with_datasets <fairdm.core.project.models.prevent_project_deletion_with_datasets>`
-  - ```{autodoc2-docstring} fairdm.core.project.models.prevent_project_deletion_with_datasets
     :summary:
     ```
 ````
@@ -65,10 +57,20 @@ Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.model
 ```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.__init__
 ```
 
-````{py:method} get_visible() -> fairdm.core.project.models.ProjectQuerySet
-:canonical: fairdm.core.project.models.ProjectQuerySet.get_visible
+````{py:attribute} every_record_permissions
+:canonical: fairdm.core.project.models.ProjectQuerySet.every_record_permissions
+:value: >
+   ('project.view_project',)
 
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.get_visible
+```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.every_record_permissions
+```
+
+````
+
+````{py:method} released() -> fairdm.core.project.models.ProjectQuerySet
+:canonical: fairdm.core.project.models.ProjectQuerySet.released
+
+```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.released
 ```
 
 ````
@@ -98,6 +100,16 @@ Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.model
 ````
 
 `````
+
+````{py:class} ProjectManager
+:canonical: fairdm.core.project.models.ProjectManager
+
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`models.Manager.from_queryset`\({py:obj}`ProjectQuerySet`\)
+
+```{autodoc2-docstring} fairdm.core.project.models.ProjectManager
+```
+
+````
 
 ``````{py:class} Project(*args, **kwargs)
 :canonical: fairdm.core.project.models.Project
@@ -166,9 +178,19 @@ Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 ````{py:attribute} objects
 :canonical: fairdm.core.project.models.Project.objects
 :value: >
-   'as_manager(...)'
+   'ProjectManager(...)'
 
 ```{autodoc2-docstring} fairdm.core.project.models.Project.objects
+```
+
+````
+
+````{py:attribute} all_objects
+:canonical: fairdm.core.project.models.Project.all_objects
+:value: >
+   'as_manager(...)'
+
+```{autodoc2-docstring} fairdm.core.project.models.Project.all_objects
 ```
 
 ````
@@ -578,26 +600,3 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier.Meta`
 `````
 
 ``````
-
-````{py:exception} PublicDatasetsProtect(datasets)
-:canonical: fairdm.core.project.models.PublicDatasetsProtect
-
-Bases: {py:obj}`Exception`
-
-```{autodoc2-docstring} fairdm.core.project.models.PublicDatasetsProtect
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.core.project.models.PublicDatasetsProtect.__init__
-```
-
-````
-
-````{py:function} prevent_project_deletion_with_datasets(sender, instance, **kwargs)
-:canonical: fairdm.core.project.models.prevent_project_deletion_with_datasets
-
-```{autodoc2-docstring} fairdm.core.project.models.prevent_project_deletion_with_datasets
-```
-````

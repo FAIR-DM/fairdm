@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -458,6 +460,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.tables.MeasurementTable.render_sample"><code class="docutils literal notranslate"><span class="pre">MeasurementTable.render_sample()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.tables.dataset_is_open"><code class="docutils literal notranslate"><span class="pre">dataset_is_open()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -494,6 +497,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.collections.tables.render_concept_many_to_many" title="fairdm.contrib.collections.tables.render_concept_many_to_many"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_concept_many_to_many</span></code></a></p></td>
 <td><p>Render a concept many-to-many value as comma-separated links.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.collections.tables.dataset_is_open" title="fairdm.contrib.collections.tables.dataset_is_open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset_is_open</span></code></a></p></td>
+<td><p>Say whether a row’s dataset may be opened by the viewer.</p></td>
 </tr>
 </tbody>
 </table>
@@ -554,10 +560,10 @@ dataset: The dataset icon column.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.collections.tables.BaseTable.render_dataset">
-<span class="sig-name descname"><span class="pre">render_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/collections/tables.html#BaseTable.render_dataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: render_dataset" href="#fairdm.contrib.collections.tables.BaseTable.render_dataset" title="Link to this definition">¶</a></dt>
-<dd><p>Link the dataset icon unless the dataset is private.</p>
-<p>A published dataset can still be private, and its records stay in the listing
-without a link to a page the visitor cannot read.</p>
+<span class="sig-name descname"><span class="pre">render_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/collections/tables.html#BaseTable.render_dataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: render_dataset" href="#fairdm.contrib.collections.tables.BaseTable.render_dataset" title="Link to this definition">¶</a></dt>
+<dd><p>Link the dataset icon where the viewer may open the dataset.</p>
+<p>A listing marks its rows with <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code>, and the mark decides.
+A row without it is linked when the dataset is public.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -724,17 +730,30 @@ The ordered rows, and <code class="docutils literal notranslate"><span class="pr
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.collections.tables.MeasurementTable.render_sample">
 <span class="sig-name descname"><span class="pre">render_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contrib/collections/tables.html#MeasurementTable.render_sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: render_sample" href="#fairdm.contrib.collections.tables.MeasurementTable.render_sample" title="Link to this definition">¶</a></dt>
-<dd><p>Link the sample only when its dataset is published and no private project hides it.</p>
-<p>A listing that marks its rows with <code class="docutils literal notranslate"><span class="pre">sample_open</span></code> (the tabs of a dataset, project or
-contributor) decides by that alone: the sample is named and linked exactly when the
-viewer may open it, which includes a viewer credited on it.</p>
+<dd><p>Link the sample where the viewer may open it, else say that it is not shown.</p>
+<p>A listing marks its rows with <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code>, and <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>
+decides: the sample is named and linked exactly when the viewer may see it,
+which includes a viewer credited on it. A row without the mark links a sample
+anyone may see.</p>
 <p>Args:
 value: The measurement’s sample.
 record: The measurement’s row.</p>
 <p>Returns:
-The sample’s name as a link, or a word saying it is not open to the viewer.</p>
+The sample’s name as a link, or a word saying it is not shown to the viewer.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.collections.tables.dataset_is_open">
+<span class="sig-name descname"><span class="pre">dataset_is_open</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contrib/collections/tables.html#dataset_is_open"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: dataset_is_open" href="#fairdm.contrib.collections.tables.dataset_is_open" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a row’s dataset may be opened by the viewer.</p>
+<p>Args:
+record: The row, marked with <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> by <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code> or
+not.
+dataset: The row’s dataset.</p>
+<p>Returns:
+The mark when the row carries it, else whether the dataset is public.</p>
 </dd></dl>
 
 </section>
@@ -808,6 +827,7 @@ The sample’s name as a link, or a word saying it is not open to the viewer.</p
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.tables.MeasurementTable.render_sample"><code class="docutils literal notranslate"><span class="pre">MeasurementTable.render_sample()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.tables.dataset_is_open"><code class="docutils literal notranslate"><span class="pre">dataset_is_open()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -269,8 +269,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Open the dataset’s link in a private browser window to see it as a stranger does.</p></li>
 </ol>
 <p>Anyone can now open your dataset’s page and find it in the datasets list. Its badge reads <strong>Unpublished</strong>, and visitors are told that the records open to everyone once the dataset is published.</p>
-<p>If the dataset sits in a private project, nobody outside your team can open it yet. Make the project public first, on its own edit page.</p>
-<p>To take it out of public view again, <a class="reference internal" href="access.html#keep-work-private"><span class="std std-ref">make it private</span></a> in the same place.</p>
+<p>A dataset’s visibility decides who can open it, whatever its project’s visibility is. A public dataset in a private project is open to everyone, though the project’s own page stays private.</p>
+<p>To take it out of public view again, <a class="reference internal" href="access.html#keep-work-private"><span class="std std-ref">make it private</span></a> in the same place. You can do that only while the dataset is unpublished.</p>
 </section>
 <section id="publish-it">
 <h2>Publish it<a class="headerlink" aria-label="Link to this heading: Publish it" href="#publish-it" title="Link to this heading">¶</a></h2>
@@ -290,8 +290,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>Its badge reads <strong>Published</strong>, and its card in the datasets list says how many samples and measurements it holds.</p></li>
 <li><p>The <strong>Ready to publish?</strong> list leaves the page.</p></li>
 </ul>
-<p>You can no longer delete it, because other people may already cite it and rely on its data. A project that holds a published dataset can’t be deleted either. If the data turns out to be wrong, record a <a class="reference internal" href="editing-and-deleting.html#record-key-dates"><span class="std std-ref">withdrawal date</span></a> among the dataset’s dates instead. The page then tells visitors the dataset was withdrawn on that date, and that it’s kept so existing citations still work.</p>
-<p>If the dataset’s project is private, its records stay hidden from strangers even after publishing.</p>
+<p>You can no longer delete it, because other people may already cite it and rely on its data. A project that holds a published dataset can’t be deleted either, though a project with only public, unpublished datasets can. If the data turns out to be wrong, record a <a class="reference internal" href="editing-and-deleting.html#record-key-dates"><span class="std std-ref">withdrawal date</span></a> among the dataset’s dates instead. The page then tells visitors the dataset was withdrawn on that date, and that it’s kept so existing citations still work.</p>
+<p>Publishing also locks the dataset against three changes, because other people may cite it and reuse its data:</p>
+<ul class="simple">
+<li><p><strong>It stays public.</strong> A published dataset can’t be made private. The page refuses the change with <strong>A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it.</strong></p></li>
+<li><p><strong>Its records can’t be deleted.</strong> The samples and measurements of a published dataset have no delete option, and their delete page says they can’t be deleted.</p></li>
+<li><p><strong>Nothing more can be imported into it.</strong> A published dataset has no <strong>Import</strong> button, and <strong>Undo this import</strong> is no longer offered on its past imports. You can still read its past imports and download the type templates.</p></li>
+</ul>
+<p>A dataset’s project plays no part in this. A published dataset’s records are open to everyone whether its project is public or private.</p>
 </section>
 <section id="dois">
 <h2>DOIs<a class="headerlink" aria-label="Link to this heading: DOIs" href="#dois" title="Link to this heading">¶</a></h2>

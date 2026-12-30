@@ -27,10 +27,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`dataset_is_visible <fairdm.core.dataset.plugins.dataset_is_visible>`
-  - ```{autodoc2-docstring} fairdm.core.dataset.plugins.dataset_is_visible
-    :summary:
-    ```
 * - {py:obj}`dataset_records_visible <fairdm.core.dataset.plugins.dataset_records_visible>`
   - ```{autodoc2-docstring} fairdm.core.dataset.plugins.dataset_records_visible
     :summary:
@@ -59,13 +55,6 @@
 ```{autodoc2-docstring} fairdm.core.dataset.plugins.DATASET_SETTINGS
 ```
 
-````
-
-````{py:function} dataset_is_visible(request, obj)
-:canonical: fairdm.core.dataset.plugins.dataset_is_visible
-
-```{autodoc2-docstring} fairdm.core.dataset.plugins.dataset_is_visible
-```
 ````
 
 ````{py:function} dataset_records_visible(request, obj)

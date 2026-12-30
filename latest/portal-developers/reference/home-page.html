@@ -405,7 +405,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="what-a-section-may-show">
 <h2>What a section may show<a class="headerlink" aria-label="Link to this heading: What a section may show" href="#what-a-section-may-show" title="Link to this heading">¶</a></h2>
-<p>Every method that feeds a section returns only what a visitor who has not signed in may open. A private dataset, a public dataset inside a private project, and the samples and measurements of a dataset that is not published are never counted or named.</p>
+<p>Every method that feeds a section returns only what a visitor who has not signed in may open. A private dataset and the samples and measurements of a dataset that is not published are never counted or named.</p>
 </section>
 <section id="fairdmhomeview">
 <h2><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.views.generic.html#fairdm.views.generic.FairDMHomeView" title="fairdm.views.generic.FairDMHomeView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMHomeView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMHomeView" href="#fairdmhomeview" title="Link to this heading">¶</a></h2>
@@ -476,7 +476,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_latest_datasets</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="n">Dataset</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_visible</span><span class="p">()</span>
+            <span class="n">Dataset</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">released</span><span class="p">()</span>
             <span class="o">.</span><span class="n">with_list_data</span><span class="p">()</span>
             <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">published</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"-modified"</span><span class="p">)[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">latest_limit</span><span class="p">]</span>

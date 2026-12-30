@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -413,7 +415,9 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL"><code class="docutils literal notranslate"><span class="pre">PUBLISHED_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.DatasetChanged"><code class="docutils literal notranslate"><span class="pre">DatasetChanged</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun"><code class="docutils literal notranslate"><span class="pre">ImportRun</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.CHUNK"><code class="docutils literal notranslate"><span class="pre">ImportRun.CHUNK</span></code></a></li>
@@ -471,8 +475,25 @@ the check showed.</p>
 </table>
 </div>
 </section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL" title="fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PUBLISHED_REFUSAL</span></code></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL">
+<span class="sig-name descname"><span class="pre">PUBLISHED_REFUSAL</span></span><a class="headerlink" aria-label="Link to this definition: PUBLISHED_REFUSAL" href="#fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL" title="Link to this definition">¶</a></dt>
+<dd><p>‘gettext_lazy(…)’</p>
+</dd></dl>
+
 <dl class="py exception">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.runner.DatasetChanged">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetChanged" href="#fairdm.contrib.import_export.runner.DatasetChanged" title="Link to this definition">¶</a></dt>
@@ -650,8 +671,8 @@ error: The sentence to keep on the job, or empty.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.runner.ImportRun.check">
 <span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: check" href="#fairdm.contrib.import_export.runner.ImportRun.check" title="Link to this definition">¶</a></dt>
 <dd><p>Check the file against the dataset and keep every row’s outcome.</p>
-<p>Nothing is written to the dataset. A file that cannot be read ends the job as
-failed.</p>
+<p>Nothing is written to the dataset. A file that cannot be read, or a dataset
+published since the file was taken, ends the job as failed.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -660,9 +681,9 @@ failed.</p>
 <dd><p>Write the rows the check showed, in one transaction.</p>
 <p>The dataset is locked first, so imports of one dataset write one at a time and
 the second reads what the first wrote. Nothing happens unless the job is
-importing once the lock is held. When the import finds anything other than
-what the check showed, nothing is saved and the job returns to the check with
-the new outcomes.</p>
+importing once the lock is held, and a dataset published since the check ends
+the job as failed. When the import finds anything other than what the check
+showed, nothing is saved and the job returns to the check with the new outcomes.</p>
 <p>Args:
 user: The person who started the import.</p>
 </dd></dl>
@@ -758,7 +779,9 @@ message: What to tell the person, which says nothing was written.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.PUBLISHED_REFUSAL"><code class="docutils literal notranslate"><span class="pre">PUBLISHED_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.DatasetChanged"><code class="docutils literal notranslate"><span class="pre">DatasetChanged</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun"><code class="docutils literal notranslate"><span class="pre">ImportRun</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.CHUNK"><code class="docutils literal notranslate"><span class="pre">ImportRun.CHUNK</span></code></a></li>

@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -542,7 +544,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#visibility-methods">Visibility methods</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="docutils literal notranslate"><span class="pre">published</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#outside-private-projects"><code class="docutils literal notranslate"><span class="pre">outside_private_projects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="docutils literal notranslate"><span class="pre">released</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="docutils literal notranslate"><span class="pre">visible_to</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-level"><code class="docutils literal notranslate"><span class="pre">with_level</span></code></a></li>
 </ul>
@@ -1096,7 +1098,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>Context: <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">can_manage</span></code>, <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>, <code class="docutils literal notranslate"><span class="pre">timeline</span></code>, <code class="docutils literal notranslate"><span class="pre">team</span></code>, <code class="docutils literal notranslate"><span class="pre">funding</span></code>, <code class="docutils literal notranslate"><span class="pre">counts</span></code>, <code class="docutils literal notranslate"><span class="pre">datasets_preview</span></code>, <code class="docutils literal notranslate"><span class="pre">licenses</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">growth_chart</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_map</span></code>, <code class="docutils literal notranslate"><span class="pre">has_map</span></code> when samples are located, <code class="docutils literal notranslate"><span class="pre">citation</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld</span></code>, <code class="docutils literal notranslate"><span class="pre">api_url</span></code>, <code class="docutils literal notranslate"><span class="pre">urls</span></code>, <code class="docutils literal notranslate"><span class="pre">readiness</span></code> for the team and the shared entries, among them <code class="docutils literal notranslate"><span class="pre">primary_identifier</span></code>. The plugin’s <code class="docutils literal notranslate"><span class="pre">check</span></code> is <code class="docutils literal notranslate"><span class="pre">project_is_visible(request,</span> <span class="pre">obj)</span></code>, in the same module: a public project is visible to all and a private one to holders of <code class="docutils literal notranslate"><span class="pre">project.view_project</span></code>.</p>
+<p>Context: <code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">can_manage</span></code>, <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>, <code class="docutils literal notranslate"><span class="pre">timeline</span></code>, <code class="docutils literal notranslate"><span class="pre">team</span></code>, <code class="docutils literal notranslate"><span class="pre">funding</span></code>, <code class="docutils literal notranslate"><span class="pre">counts</span></code>, <code class="docutils literal notranslate"><span class="pre">datasets_preview</span></code>, <code class="docutils literal notranslate"><span class="pre">licenses</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">growth_chart</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_map</span></code>, <code class="docutils literal notranslate"><span class="pre">has_map</span></code> when samples are located, <code class="docutils literal notranslate"><span class="pre">citation</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld</span></code>, <code class="docutils literal notranslate"><span class="pre">api_url</span></code>, <code class="docutils literal notranslate"><span class="pre">urls</span></code>, <code class="docutils literal notranslate"><span class="pre">readiness</span></code> for the team and the shared entries, among them <code class="docutils literal notranslate"><span class="pre">primary_identifier</span></code>. The plugin’s <code class="docutils literal notranslate"><span class="pre">check</span></code> is <code class="docutils literal notranslate"><span class="pre">record_is_visible(request,</span> <span class="pre">obj)</span></code> from <code class="docutils literal notranslate"><span class="pre">fairdm.plugins.access</span></code>, which asks <code class="docutils literal notranslate"><span class="pre">obj.is_visible_to(request.user)</span></code>: a public project is visible to all and a private one to people who hold a level on it or a portal-wide right to view projects.</p>
 </section>
 </section>
 <section id="dataset-overview">
@@ -1222,7 +1224,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p>Context: <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">can_manage</span></code>, <code class="docutils literal notranslate"><span class="pre">access</span></code>, <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>, <code class="docutils literal notranslate"><span class="pre">dates</span></code>, <code class="docutils literal notranslate"><span class="pre">team</span></code>, <code class="docutils literal notranslate"><span class="pre">literature</span></code>, <code class="docutils literal notranslate"><span class="pre">data_types</span></code>, <code class="docutils literal notranslate"><span class="pre">counts</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">growth_chart</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_map</span></code>, <code class="docutils literal notranslate"><span class="pre">has_map</span></code>, <code class="docutils literal notranslate"><span class="pre">project_info</span></code>, <code class="docutils literal notranslate"><span class="pre">api_url</span></code>, <code class="docutils literal notranslate"><span class="pre">urls</span></code>, <code class="docutils literal notranslate"><span class="pre">citation</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld</span></code>, <code class="docutils literal notranslate"><span class="pre">lifecycle</span></code>, <code class="docutils literal notranslate"><span class="pre">readiness</span></code> for the team while the data is not public, and the shared entries. The plugin’s <code class="docutils literal notranslate"><span class="pre">check</span></code> is <code class="docutils literal notranslate"><span class="pre">dataset_is_visible(request,</span> <span class="pre">obj)</span></code>: a dataset no private project hides and that is open to everyone is visible to all, and any other to holders of <code class="docutils literal notranslate"><span class="pre">dataset.view_dataset</span></code>.</p>
+<p>Context: <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">can_manage</span></code>, <code class="docutils literal notranslate"><span class="pre">access</span></code>, <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>, <code class="docutils literal notranslate"><span class="pre">dates</span></code>, <code class="docutils literal notranslate"><span class="pre">team</span></code>, <code class="docutils literal notranslate"><span class="pre">literature</span></code>, <code class="docutils literal notranslate"><span class="pre">data_types</span></code>, <code class="docutils literal notranslate"><span class="pre">counts</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">growth_chart</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_map</span></code>, <code class="docutils literal notranslate"><span class="pre">has_map</span></code>, <code class="docutils literal notranslate"><span class="pre">project_info</span></code>, <code class="docutils literal notranslate"><span class="pre">api_url</span></code>, <code class="docutils literal notranslate"><span class="pre">urls</span></code>, <code class="docutils literal notranslate"><span class="pre">citation</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld</span></code>, <code class="docutils literal notranslate"><span class="pre">lifecycle</span></code>, <code class="docutils literal notranslate"><span class="pre">readiness</span></code> for the team while the data is not public, and the shared entries. The plugin’s <code class="docutils literal notranslate"><span class="pre">check</span></code> is <code class="docutils literal notranslate"><span class="pre">record_is_visible(request,</span> <span class="pre">obj)</span></code>, which asks <code class="docutils literal notranslate"><span class="pre">obj.is_visible_to(request.user)</span></code>: a public dataset is visible to all, whatever its project’s visibility, and a private one to people who hold a level on it or its project, or a portal-wide right to view datasets.</p>
 </section>
 </section>
 <section id="sample-overview">
@@ -1271,7 +1273,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="get_visible_measurements"></span><h3><code class="docutils literal notranslate"><span class="pre">get_visible_measurements</span></code><a class="headerlink" aria-label="Link to this heading: get_visible_measurements" href="#get-visible-measurements" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_visible_measurements()</span></code></p></li>
-<li><p><strong>Returns</strong>: The measurements made on the sample that the viewer may see, each checked against its own dataset</p></li>
+<li><p><strong>Returns</strong>: The measurements made on the sample that the viewer may see, each checked against its own dataset by <code class="docutils literal notranslate"><span class="pre">Measurement.all_objects.visible_to(user)</span></code></p></li>
 </ul>
 </section>
 <section id="get-measurements">
@@ -1693,7 +1695,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="visibility-methods">
 <h2>Visibility methods<a class="headerlink" aria-label="Link to this heading: Visibility methods" href="#visibility-methods" title="Link to this heading">¶</a></h2>
-<p>A sample or measurement overview decides who may open a record through the base model’s manager, never the type’s own. <a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a> gives a queryset these methods, and <code class="docutils literal notranslate"><span class="pre">SampleQuerySet</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code> have all three:</p>
+<p>A sample or measurement overview decides who may open a record through the base model’s <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>, never the type’s own. <a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a> gives a queryset these methods, and <code class="docutils literal notranslate"><span class="pre">SampleQuerySet</span></code> and <code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code> have all of them:</p>
 <section id="published">
 <h3><code class="docutils literal notranslate"><span class="pre">published</span></code><a class="headerlink" aria-label="Link to this heading: published" href="#published" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -1701,18 +1703,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: The records whose own dataset is published</p></li>
 </ul>
 </section>
-<section id="outside-private-projects">
-<span id="outside_private_projects"></span><h3><code class="docutils literal notranslate"><span class="pre">outside_private_projects</span></code><a class="headerlink" aria-label="Link to this heading: outside_private_projects" href="#outside-private-projects" title="Link to this heading">¶</a></h3>
+<section id="released">
+<h3><code class="docutils literal notranslate"><span class="pre">released</span></code><a class="headerlink" aria-label="Link to this heading: released" href="#released" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></p></li>
-<li><p><strong>Returns</strong>: The records no private project hides</p></li>
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">released()</span></code></p></li>
+<li><p><strong>Returns</strong>: The records whose own dataset is public and published</p></li>
 </ul>
 </section>
 <section id="visible-to">
 <span id="visible_to"></span><h3><code class="docutils literal notranslate"><span class="pre">visible_to</span></code><a class="headerlink" aria-label="Link to this heading: visible_to" href="#visible-to" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code></p></li>
-<li><p><strong>Returns</strong>: The records in a public, published dataset outside a private project, and those the user holds at least the view level on</p></li>
+<li><p><strong>Returns</strong>: The records in a public, published dataset, and those the user holds at least the view level on. Call it on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code></p></li>
 </ul>
 </section>
 <section id="with-level">
@@ -1727,7 +1729,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="w">    </span><span class="sd">"""Narrow the sediment samples to those the viewer may open."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1891,7 +1893,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#visibility-methods">Visibility methods</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="docutils literal notranslate"><span class="pre">published</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#outside-private-projects"><code class="docutils literal notranslate"><span class="pre">outside_private_projects</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="docutils literal notranslate"><span class="pre">released</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="docutils literal notranslate"><span class="pre">visible_to</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-level"><code class="docutils literal notranslate"><span class="pre">with_level</span></code></a></li>
 </ul>

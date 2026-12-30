@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -1117,7 +1119,7 @@ The projects, as a queryset.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contributors.models.Contributor.get_public_datasets">
 <span class="sig-name descname"><span class="pre">get_public_datasets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_public_datasets" href="#fairdm.contributors.models.Contributor.get_public_datasets" title="Link to this definition">¶</a></dt>
-<dd><p>List the public datasets this contributor is credited on, outside private projects.</p>
+<dd><p>List the public datasets this contributor is credited on.</p>
 <p>The one source behind a contributor’s page: its figure, its card and its Datasets tab.
 A subclass that has more datasets to show overrides it.</p>
 <p>Returns:
@@ -1210,12 +1212,13 @@ One name per recorded language code.</p>
 <dt class="sig sig-object py" id="fairdm.contributors.models.Contributor.get_visible_contributions">
 <span class="sig-name descname"><span class="pre">get_visible_contributions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_visible_contributions" href="#fairdm.contributors.models.Contributor.get_visible_contributions" title="Link to this definition">¶</a></dt>
 <dd><p>List the contributor’s credits on records a profile may name, newest first.</p>
-<p>A project or dataset counts only when it is one of :meth:<code class="docutils literal notranslate"><span class="pre">get_public_projects</span></code> or
-:meth:<code class="docutils literal notranslate"><span class="pre">get_public_datasets</span></code>, whoever is asking. A sample or measurement counts when its
-own dataset lets the user see it and that dataset’s project, where it has one, is
-public. Each contribution returned carries <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>,
-<code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>). Projects and datasets also carry <code class="docutils literal notranslate"><span class="pre">record</span></code>; samples and
-measurements are resolved to ids and not loaded, as no card lists them.</p>
+<p>A project or dataset counts only when it is one of :meth:<code class="docutils literal notranslate"><span class="pre">get_public_projects</span></code>
+or :meth:<code class="docutils literal notranslate"><span class="pre">get_public_datasets</span></code>, whoever is asking. A sample or measurement
+counts when its own dataset lets the user see it, whatever that dataset’s
+project. Each contribution returned carries <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sample</span></code> or <code class="docutils literal notranslate"><span class="pre">measurement</span></code>). Projects and datasets also carry <code class="docutils literal notranslate"><span class="pre">record</span></code>;
+samples and measurements are resolved to ids and not loaded, as no card lists
+them.</p>
 <p>Args:
 user: The user, or an anonymous user for a visitor.</p>
 <p>Returns:
@@ -2182,8 +2185,8 @@ The projects, as a queryset.</p>
 <dt class="sig sig-object py" id="fairdm.contributors.models.Organization.get_public_datasets">
 <span class="sig-name descname"><span class="pre">get_public_datasets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_public_datasets" href="#fairdm.contributors.models.Organization.get_public_datasets" title="Link to this definition">¶</a></dt>
 <dd><p>List the public datasets the organisation is credited on or that sit in its projects.</p>
-<p>A dataset in a private project is left out, whoever owns the project, and none is
-listed twice.</p>
+<p>A public dataset is listed whatever its project’s visibility, and none is listed
+twice.</p>
 <p>Returns:
 The datasets, as a queryset.</p>
 </dd></dl>

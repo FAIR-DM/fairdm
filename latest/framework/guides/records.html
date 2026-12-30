@@ -735,6 +735,8 @@ window.runMermaid = runMermaid;</script>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -792,7 +794,7 @@ window.runMermaid = runMermaid;</script>
     Dataset ||--o{ Measurement : holds
     Sample ||--o{ Measurement : &quot;is measured by&quot;
     Sample }o--o{ Sample : &quot;SampleRelation&quot;
-    </pre><p>A project is optional for a dataset, and a dataset is not optional for a sample or a measurement. Each reaches its children through a related name, whatever the child’s type:</p>
+    </pre><p>A project is optional for a dataset, and a dataset is not optional for a sample or a measurement. Each reaches its released children through a related name, whatever the child’s type. The related names leave out unreleased records, as described under <a class="reference internal" href="#managers-and-visibility">Managers and visibility</a>:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dataset</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="go">&lt;QuerySet [&lt;Dataset: Lake Constance cores&gt;]&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dataset</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
@@ -842,7 +844,7 @@ window.runMermaid = runMermaid;</script>
 <h2>Samples and measurements<a class="headerlink" aria-label="Link to this heading: Samples and measurements" href="#samples-and-measurements" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> are polymorphic bases. A portal’s own type extends one, and a query on the base returns each row as its own type. In the sediment cores portal a sample comes back as a <code class="docutils literal notranslate"><span class="pre">SedimentSample</span></code> with its <code class="docutils literal notranslate"><span class="pre">core_number</span></code> and <code class="docutils literal notranslate"><span class="pre">depth</span></code>:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">sample</span><span class="o">.</span><span class="n">pk</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">sample</span><span class="o">.</span><span class="n">pk</span><span class="p">))</span>
 <span class="go">&lt;class 'sediments.models.SedimentSample'&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">get_non_polymorphic_instance</span><span class="p">())</span>
 <span class="go">&lt;class 'fairdm.core.sample.models.Sample'&gt;</span>
@@ -857,7 +859,7 @@ window.runMermaid = runMermaid;</script>
 </section>
 <section id="managers-and-visibility">
 <h2>Managers and visibility<a class="headerlink" aria-label="Link to this heading: Managers and visibility" href="#managers-and-visibility" title="Link to this heading">¶</a></h2>
-<p>A record’s manager decides which rows a bare query reaches. <code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code> return every row. <code class="docutils literal notranslate"><span class="pre">Project.objects</span></code> does too. <code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code> is different. It leaves out private datasets, and <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> is the manager that reaches all of them:</p>
+<p>A record’s manager decides which rows a bare query reaches, and the default manager of all four kinds leaves out what anyone could not see. <code class="docutils literal notranslate"><span class="pre">Project.objects</span></code> holds the public projects and <code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code> the public datasets, whatever their project. <code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code>, and the <code class="docutils literal notranslate"><span class="pre">objects</span></code> of every registered type, hold the records whose own dataset is public and published. Each kind has an <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> that reaches every row:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <div class="code-block-caption"><span class="caption-text">guide_examples/records.py</span><a class="headerlink" aria-label="Link to this code: guide_examples/records.py" href="#id1" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">public_and_every_dataset</span><span class="p">():</span>
@@ -869,10 +871,19 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">public</span><span class="p">,</span> <span class="n">every</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">released_and_every_sample</span><span class="p">(</span><span class="n">dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reach a dataset's released samples, then every row it holds."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+
+    <span class="n">released</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># released samples only</span>
+    <span class="n">every</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">)</span>  <span class="c1"># every row</span>
+    <span class="k">return</span> <span class="n">released</span><span class="p">,</span> <span class="n">every</span>
+
+
 </pre></div>
 </div>
 </div>
-<p>The narrowing is on the default manager because most reads of a dataset are public ones. Code that has to reach a private dataset, to check what a person holds on it, names <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>. Following a foreign key to a private dataset and cascading a deletion to one both use Django’s base manager, so neither is affected.</p>
+<p>The narrowing is on the default manager because most reads of a record are public ones. Code that has to reach a private record, to check what a person holds on it, names <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>. Following a foreign key to a private record and cascading a deletion to one both use Django’s base manager, so neither is affected. A reverse relation follows the default manager: <code class="docutils literal notranslate"><span class="pre">dataset.samples</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset.measurements</span></code> and <code class="docutils literal notranslate"><span class="pre">sample.measurements</span></code> hold released records only, and <code class="docutils literal notranslate"><span class="pre">Sample.all_objects.filter(dataset=dataset)</span></code> reaches every row.</p>
 <p>The rest of what a queryset does for visibility is <a class="reference internal" href="../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.html"><span class="std std-doc">a method you choose, not a default</span></a>, because narrowing a default would have silently changed every place that already reads the manager.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -882,34 +893,30 @@ window.runMermaid = runMermaid;</script>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">published()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">released()</span></code></p></td>
+<td><p>all four</p></td>
+<td><p>The records anyone may see: public projects, public datasets, and samples and measurements of public, published datasets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">published()</span></code></p></td>
 <td><p>datasets, samples, measurements</p></td>
 <td><p>Records whose own dataset is published</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></p></td>
-<td><p>datasets, samples, measurements</p></td>
-<td><p>Records with no project, or a public one</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code></p></td>
+<td><p>all four</p></td>
+<td><p>Released records, and those the user holds a level on. Call it on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_visible()</span></code></p></td>
-<td><p>projects, datasets</p></td>
-<td><p>Public records, and for datasets those outside a private project</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code></p></td>
-<td><p>samples, measurements, datasets</p></td>
-<td><p>Records the user may see</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_level(user,</span> <span class="pre">level)</span></code>, <code class="docutils literal notranslate"><span class="pre">accessible_to(user,</span> <span class="pre">level)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">with_level(user,</span> <span class="pre">level)</span></code>, <code class="docutils literal notranslate"><span class="pre">accessible_to(user,</span> <span class="pre">level)</span></code></p></td>
 <td><p>all four</p></td>
 <td><p>Records on which the user holds a level</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">with_related()</span></code>, <code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">with_related()</span></code>, <code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code></p></td>
 <td><p>samples, measurements, datasets</p></td>
 <td><p>The same rows with related rows loaded</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">published()</span></code> and <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> answer different questions. Publication is a flag on the dataset and is independent of its visibility, so a dataset can be published and private (<a class="reference internal" href="../../adr/0014-publication-is-a-separate-flag-from-visibility.html"><span class="std std-doc">ADR 0014</span></a>). A sample is listed when its own dataset is published, and never because of a record it points at (<a class="reference internal" href="../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.html"><span class="std std-doc">ADR 0015</span></a>). <code class="docutils literal notranslate"><span class="pre">visible_to</span></code> is about a person, and <a class="reference internal" href="permissions.html#records-people-may-see"><span class="std std-ref">Permissions</span></a> gives its rules.</p>
+<p><code class="docutils literal notranslate"><span class="pre">published()</span></code> and <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> answer different questions. Publication is a flag on the dataset, separate from its visibility. Saving a dataset as published makes it public, and a published dataset can’t be made private (<a class="reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html"><span class="std std-doc">ADR 0061</span></a>). A queryset <code class="docutils literal notranslate"><span class="pre">update()</span></code> skips <code class="docutils literal notranslate"><span class="pre">save()</span></code> and leaves the visibility as it was, so publish a dataset through <code class="docutils literal notranslate"><span class="pre">save()</span></code>. A dataset published before this rule may still be private. A sample is listed when its own dataset is published, and never because of a record it points at (<a class="reference internal" href="../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.html"><span class="std std-doc">ADR 0015</span></a>). <code class="docutils literal notranslate"><span class="pre">visible_to</span></code> is about a person, and <a class="reference internal" href="permissions.html#records-people-may-see"><span class="std std-ref">Permissions</span></a> gives its rules.</p>
 <p>Every method returns a queryset, so they chain with each other and with your own. The addon uses <code class="docutils literal notranslate"><span class="pre">visible_to</span></code> to list a borrower’s requests for the samples a viewer may see, so a request never names a sample the viewer couldn’t open:</p>
 <div class="literal-block-wrapper docutils container" id="id2">
 <div class="code-block-caption"><span class="caption-text">loans/queries.py</span><a class="headerlink" aria-label="Link to this code: loans/queries.py" href="#id2" title="Link to this code">¶</a></div>
@@ -920,12 +927,12 @@ window.runMermaid = runMermaid;</script>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">requests_a_viewer_may_see</span><span class="p">(</span><span class="n">borrower</span><span class="p">,</span> <span class="n">viewer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The borrower's requests, for the samples the viewer may see."""</span>
-    <span class="n">samples</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">viewer</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">)</span>
+    <span class="n">samples</span> <span class="o">=</span> <span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">viewer</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Loan</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">borrower</span><span class="o">=</span><span class="n">borrower</span><span class="p">,</span> <span class="n">sample__in</span><span class="o">=</span><span class="n">samples</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<p>A private project hides what is public beneath it. A public, published dataset inside a private project is left out of <code class="docutils literal notranslate"><span class="pre">get_visible()</span></code>, <code class="docutils literal notranslate"><span class="pre">outside_private_projects()</span></code> and every sample’s <code class="docutils literal notranslate"><span class="pre">visible_to(None)</span></code>.</p>
+<p>A project’s visibility has no bearing on its datasets. A public, published dataset inside a private project is in <code class="docutils literal notranslate"><span class="pre">released()</span></code>, and every one of its samples is in <code class="docutils literal notranslate"><span class="pre">visible_to(None)</span></code>.</p>
 </section>
 <section id="sample-relationships">
 <h2>Sample relationships<a class="headerlink" aria-label="Link to this heading: Sample relationships" href="#sample-relationships" title="Link to this heading">¶</a></h2>
@@ -945,7 +952,7 @@ window.runMermaid = runMermaid;</script>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">core</span><span class="o">.</span><span class="n">get_descendants</span><span class="p">(</span><span class="n">depth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># direct children only</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">piece</span><span class="o">.</span><span class="n">get_ancestors</span><span class="p">(</span><span class="n">depth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># parents and grandparents</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.sample.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Sample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">by_relationship</span><span class="p">(</span><span class="n">related_to</span><span class="o">=</span><span class="n">core</span><span class="p">)</span>  <span class="c1"># the children of core</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Sample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">by_relationship</span><span class="p">(</span><span class="n">related_to</span><span class="o">=</span><span class="n">core</span><span class="p">)</span>  <span class="c1"># the children of core</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">get_descendants()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_ancestors()</span></code> walk the whole chain unless <code class="docutils literal notranslate"><span class="pre">depth</span></code> stops them. <code class="docutils literal notranslate"><span class="pre">by_relationship()</span></code> looks across the table, and with no <code class="docutils literal notranslate"><span class="pre">related_to</span></code> it returns every sample in a matching relation.</p>

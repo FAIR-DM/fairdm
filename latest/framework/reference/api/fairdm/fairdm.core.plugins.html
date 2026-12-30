@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -541,7 +543,9 @@ class SampleOverview(OverviewPlugin):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["measurements"] = self.base_object.measurements.all()
+        context["measurements"] = Measurement.all_objects.visible_to(
+            self.request.user
+        ).filter(sample=self.base_object)
         return context
 ```
 </pre></div>
@@ -1003,9 +1007,8 @@ its record’s template and filling the <code class="docutils literal notranslat
 parent type’s page until it provides its own.</p>
 <p><strong>The record follows its dataset.</strong> It opens for everyone once its own dataset is public and
 published, and otherwise only for people who hold a level on the record, or on its dataset or that dataset’s
-project (<code class="docutils literal notranslate"><span class="pre">visible_to</span></code>). Anyone else gets a
-404, so the address never confirms the record exists. <code class="docutils literal notranslate"><span class="pre">PrivateRecordNotFoundMixin</span></code> can’t be
-reused here: it reads <code class="docutils literal notranslate"><span class="pre">obj.open_to_everyone</span></code>, which samples and measurements don’t have.</p>
+project (<code class="docutils literal notranslate"><span class="pre">is_visible_to</span></code>). Anyone else gets a
+404, so the address never confirms the record exists.</p>
 <p class="rubric">Initialization</p>
 <p>Constructor. Called in the URLconf; can contain helpful extra
 keyword arguments, and other things.</p>

@@ -160,9 +160,19 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`, {py:obj}`fairdm.core
 ````{py:attribute} objects
 :canonical: fairdm.core.sample.models.Sample.objects
 :value: >
-   '(...)'
+   'SampleManager(...)'
 
 ```{autodoc2-docstring} fairdm.core.sample.models.Sample.objects
+```
+
+````
+
+````{py:attribute} all_objects
+:canonical: fairdm.core.sample.models.Sample.all_objects
+:value: >
+   '(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.models.Sample.all_objects
 ```
 
 ````

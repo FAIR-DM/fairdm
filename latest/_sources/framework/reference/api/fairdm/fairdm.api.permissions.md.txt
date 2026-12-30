@@ -75,4 +75,12 @@ Bases: {py:obj}`rest_framework.permissions.DjangoObjectPermissions`
 
 ````
 
+````{py:method} can_see(request: rest_framework.request.Request, view: rest_framework.views.APIView, obj) -> bool
+:canonical: fairdm.api.permissions.FairDMObjectPermissions.can_see
+
+```{autodoc2-docstring} fairdm.api.permissions.FairDMObjectPermissions.can_see
+```
+
+````
+
 `````

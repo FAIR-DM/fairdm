@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -443,7 +445,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.autocomplete_fields"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.autocomplete_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.fieldsets"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.fieldsets</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.get_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.get_queryset()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.has_delete_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.has_abstract"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.has_abstract()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.has_doi"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.has_doi()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.save_model"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.save_model()</span></code></a></li>
@@ -579,7 +580,7 @@ bulk action of its own, so visibility can only be changed one dataset at a time.
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DatasetAdmin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetAdmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetAdmin" href="#fairdm.core.dataset.admin.DatasetAdmin" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.ModelAdmin</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.inlines.html#fairdm.core.inlines.RecordAdminMixin" title="fairdm.core.inlines.RecordAdminMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordAdminMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.ModelAdmin</span></code></p>
 <p>Admin for datasets.</p>
 <p>Bulk visibility changes are deliberately absent, so a private dataset cannot be exposed by
 accident. Changing the licence of a dataset that has a DOI shows a warning, because the
@@ -606,7 +607,7 @@ published DOI metadata may still name the original licence.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DatasetAdmin.list_filter">
 <span class="sig-name descname"><span class="pre">list_filter</span></span><a class="headerlink" aria-label="Link to this definition: list_filter" href="#fairdm.core.dataset.admin.DatasetAdmin.list_filter" title="Link to this definition">¶</a></dt>
-<dd><p>(‘project’, ‘license’, ‘visibility’, ‘published’)</p>
+<dd><p>((‘project’,), ‘license’, ‘visibility’, ‘published’)</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -631,17 +632,6 @@ published DOI metadata may still name the original licence.</p>
 <dt class="sig sig-object py" id="fairdm.core.dataset.admin.DatasetAdmin.get_queryset">
 <span class="sig-name descname"><span class="pre">get_queryset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_queryset" href="#fairdm.core.dataset.admin.DatasetAdmin.get_queryset" title="Link to this definition">¶</a></dt>
 <dd><p>Include private datasets and annotate the abstract and DOI flags.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission">
-<span class="sig-name descname"><span class="pre">has_delete_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_delete_permission" href="#fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission" title="Link to this definition">¶</a></dt>
-<dd><p>Refuse deleting a published dataset, so the admin answers as the portal does.</p>
-<p>Args:
-request: The request.
-obj: The dataset, or <code class="docutils literal notranslate"><span class="pre">None</span></code> on a page about datasets in general.</p>
-<p>Returns:
-Whether the user may delete.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -720,7 +710,6 @@ Whether the user may delete.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.autocomplete_fields"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.autocomplete_fields</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.fieldsets"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.fieldsets</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.get_queryset"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.get_queryset()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.has_delete_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.has_abstract"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.has_abstract()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.has_doi"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.has_doi()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.admin.DatasetAdmin.save_model"><code class="docutils literal notranslate"><span class="pre">DatasetAdmin.save_model()</span></code></a></li>

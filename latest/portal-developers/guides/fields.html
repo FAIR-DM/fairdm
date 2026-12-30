@@ -320,7 +320,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 <span class="k">def</span><span class="w"> </span><span class="nf">samples_collected_since_1990</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""The sediment samples collected in 1990 or later."""</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__gte</span><span class="o">=</span><span class="s2">"1990"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__gte</span><span class="o">=</span><span class="s2">"1990"</span><span class="p">)</span>
 
 
 </pre></div>
@@ -402,7 +402,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 
 <span class="k">def</span><span class="w"> </span><span class="nf">clay_samples</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""The sediment samples whose texture is clay."""</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">texture</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">texture</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SEDIMENT_TEXTURE</span><span class="si">}</span><span class="s2">/clay"</span><span class="p">)</span>
 
 
 </pre></div>
@@ -464,17 +464,17 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 
 <span class="k">def</span><span class="w"> </span><span class="nf">samples_within_5_km</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""The sediment samples taken within 5 km of the site."""</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">SITE</span><span class="p">,</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">within_distance</span><span class="p">(</span><span class="n">SITE</span><span class="p">,</span> <span class="n">D</span><span class="p">(</span><span class="n">km</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">samples_in_the_box</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""The sediment samples inside a box given as west, south, east, north."""</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">47.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">inside</span><span class="p">((</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">47.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">48.0</span><span class="p">))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">grain_sizes_nearest_the_site</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The grain size measurements the viewer may see, nearest the site first."""</span>
-    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">SITE</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="n">SITE</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>A measurement lookup takes the viewer, because which measurements have a location depends on who is asking. To search a box that <a class="reference internal" href="../../framework/guides/locations.html#finding-records-by-place"><span class="std std-ref">crosses the 180th meridian</span></a>, give <code class="docutils literal notranslate"><span class="pre">inside</span></code> a <code class="docutils literal notranslate"><span class="pre">west</span></code> greater than its <code class="docutils literal notranslate"><span class="pre">east</span></code>.</p>

@@ -33,7 +33,7 @@ In the contributors table you credit a person or organization, with their roles,
 
 A laboratory often measures samples that another team collected, and keeps its results in a dataset of its own. You record such a measurement against the collectors' sample, with the laboratory's dataset as its **Dataset**. The **Sample** search offers you every sample on your portal, whatever dataset it is in. Neither record moves.
 
-Each dataset then decides for its own records. The measurement's dataset alone decides who may open the measurement, and a level on the sample's dataset gives no access to it. In a list of measurements, a visitor who may open the measurement but not its sample reads "Unpublished" in place of the sample's name. A measurement with no location of its own shows its sample's location, but only to a visitor who may open the sample.
+Each dataset then decides for its own records. The measurement's dataset alone decides who may open the measurement, and a level on the sample's dataset gives no access to it. In a list of measurements, a visitor who may open the measurement but not its sample reads "Not shown" in place of the sample's name. A measurement with no location of its own shows its sample's location, but only to a visitor who may open the sample.
 
 You move a measurement or sample to another dataset by changing its **Dataset**. You are refused when nobody who can sign in would be able to manage the record there, with "Nobody who can sign in would be able to manage this measurement there. Choose another, or give someone the “Can manage” level on it first."
 
@@ -50,4 +50,4 @@ The child's page in the portal then names its parent, and the parent's page list
 
 ## Deleting
 
-You delete samples and measurements with the list's **Delete selected** action. You can't delete a sample while a measurement was made on it, so delete or move its measurements first. When you delete a dataset, its samples and measurements go with it, as [Projects and datasets](projects-and-datasets.md#deleting) describes.
+You delete samples and measurements with the list's **Delete selected** action. You can't delete a sample while a measurement was made on it, so delete or move its measurements first. The samples and measurements of a published dataset can't be deleted by any route, and the list offers no delete for them. When you delete a dataset, its samples and measurements go with it, as [Projects and datasets](projects-and-datasets.md#deleting) describes.

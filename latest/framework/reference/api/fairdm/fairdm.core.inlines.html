@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.inlines.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Admin inlines and list filters the record admins share. Module Contents: Classes:,, OneRowPerTypeInline, Inline admin for typed rows such as descriptions and dates, one row per type.,, Contribution..." />
-<meta name="description" content="Admin inlines and list filters the record admins share. Module Contents: Classes:,, OneRowPerTypeInline, Inline admin for typed rows such as descriptions and dates, one row per type.,, Contribution..." />
+<meta property="og:description" content="Admin inlines, list filters and the mixin the record admins share. Module Contents: Classes:,, OneRowPerTypeInline, Inline admin for typed rows such as descriptions and dates, one row per type.,, C..." />
+<meta name="description" content="Admin inlines, list filters and the mixin the record admins share. Module Contents: Classes:,, OneRowPerTypeInline, Inline admin for typed rows such as descriptions and dates, one row per type.,, C..." />
 
     <title>fairdm.core.inlines &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -412,6 +414,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.OneRowPerTypeInline"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.OneRowPerTypeInline.extra"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline.extra</span></code></a></li>
@@ -425,10 +428,28 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.ContributionInline.ct_fk_field"><code class="docutils literal notranslate"><span class="pre">ContributionInline.ct_fk_field</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.DatasetListFilter"><code class="docutils literal notranslate"><span class="pre">DatasetListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.DatasetListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">DatasetListFilter.field_choices()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordListFilter"><code class="docutils literal notranslate"><span class="pre">RecordListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">RecordListFilter.field_choices()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.DatasetListFilter"><code class="docutils literal notranslate"><span class="pre">DatasetListFilter</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordChoicesMixin"><code class="docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordChoicesMixin.formfield_for_foreignkey"><code class="docutils literal notranslate"><span class="pre">RecordChoicesMixin.formfield_for_foreignkey()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordAdminMixin"><code class="docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordAdminMixin.get_queryset"><code class="docutils literal notranslate"><span class="pre">RecordAdminMixin.get_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordAdminMixin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">RecordAdminMixin.has_delete_permission()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.real_admin_for"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.real_admin_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.change_view"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.change_view()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.history_view"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.history_view()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.delete_view"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.delete_view()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.is_protected_by_publication"><code class="docutils literal notranslate"><span class="pre">is_protected_by_publication()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -439,7 +460,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.core.inlines">
 <span id="fairdm-core-inlines"></span><h1><a class="reference internal" href="#module-fairdm.core.inlines" title="fairdm.core.inlines"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.inlines</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.core.inlines" href="#module-fairdm.core.inlines" title="Link to this heading">¶</a></h1>
-<p>Admin inlines and list filters the record admins share.</p>
+<p>Admin inlines, list filters and the mixin the record admins share.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
@@ -452,8 +473,31 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.inlines.ContributionInline" title="fairdm.core.inlines.ContributionInline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContributionInline</span></code></a></p></td>
 <td><p>Inline admin for a record’s contributions, one row for each contributor.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.inlines.DatasetListFilter" title="fairdm.core.inlines.DatasetListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetListFilter</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.inlines.RecordListFilter" title="fairdm.core.inlines.RecordListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordListFilter</span></code></a></p></td>
+<td><p>A list filter on a project, dataset or sample offering every one, private too.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.inlines.DatasetListFilter" title="fairdm.core.inlines.DatasetListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetListFilter</span></code></a></p></td>
 <td><p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.inlines.RecordChoicesMixin" title="fairdm.core.inlines.RecordChoicesMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code></a></p></td>
+<td><p>For an admin or inline: offer every project, dataset or sample as a choice.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.inlines.RecordAdminMixin" title="fairdm.core.inlines.RecordAdminMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code></a></p></td>
+<td><p>For the admin of projects, datasets, samples and measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin" title="fairdm.core.inlines.RecordParentAdminMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code></a></p></td>
+<td><p>For the polymorphic parent admin of samples or measurements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.inlines.is_protected_by_publication" title="fairdm.core.inlines.is_protected_by_publication"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_protected_by_publication</span></code></a></p></td>
+<td><p>Say whether a published dataset stops a record being deleted.</p></td>
 </tr>
 </tbody>
 </table>
@@ -516,20 +560,115 @@ foreign key.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.inlines.DatasetListFilter">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetListFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetListFilter" href="#fairdm.core.inlines.DatasetListFilter" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordListFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordListFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: RecordListFilter" href="#fairdm.core.inlines.RecordListFilter" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django.contrib.admin.RelatedFieldListFilter</span></code></p>
-<p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Dataset</span></code>’s default manager excludes private datasets and the built-in filter
-draws its choices from it, so filtering by a private dataset would otherwise be
-unavailable.</p>
+<p>A list filter on a project, dataset or sample offering every one, private too.</p>
+<p>The default managers leave out what is not released to everyone, and the built-in
+filter draws its choices from them, so filtering by a private record would otherwise
+be unavailable.</p>
 <p class="rubric">Initialization</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.inlines.DatasetListFilter.field_choices">
-<span class="sig-name descname"><span class="pre">field_choices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: field_choices" href="#fairdm.core.inlines.DatasetListFilter.field_choices" title="Link to this definition">¶</a></dt>
-<dd><p>List every dataset as a choice, private ones included.</p>
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordListFilter.field_choices">
+<span class="sig-name descname"><span class="pre">field_choices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: field_choices" href="#fairdm.core.inlines.RecordListFilter.field_choices" title="Link to this definition">¶</a></dt>
+<dd><p>List every record of the related kind as a choice, private ones included.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.inlines.DatasetListFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetListFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_admin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetListFilter" href="#fairdm.core.inlines.DatasetListFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.core.inlines.RecordListFilter" title="fairdm.core.inlines.RecordListFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordListFilter</span></code></a></p>
+<p>A <code class="docutils literal notranslate"><span class="pre">dataset</span></code> list filter offering every dataset, private ones included.</p>
+<p class="rubric">Initialization</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordChoicesMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordChoicesMixin</span></span><a class="headerlink" aria-label="Link to this definition: RecordChoicesMixin" href="#fairdm.core.inlines.RecordChoicesMixin" title="Link to this definition">¶</a></dt>
+<dd><p>For an admin or inline: offer every project, dataset or sample as a choice.</p>
+<p>The default managers leave out what is not released, so a record could be opened but
+not saved while a private record it points at was missing from the choices.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordChoicesMixin.formfield_for_foreignkey">
+<span class="sig-name descname"><span class="pre">formfield_for_foreignkey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db_field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: formfield_for_foreignkey" href="#fairdm.core.inlines.RecordChoicesMixin.formfield_for_foreignkey" title="Link to this definition">¶</a></dt>
+<dd><p>Offer every project, dataset or sample, not only the public ones.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordAdminMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordAdminMixin</span></span><a class="headerlink" aria-label="Link to this definition: RecordAdminMixin" href="#fairdm.core.inlines.RecordAdminMixin" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.core.inlines.RecordChoicesMixin" title="fairdm.core.inlines.RecordChoicesMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordChoicesMixin</span></code></a></p>
+<p>For the admin of projects, datasets, samples and measurements.</p>
+<p>Lists and opens every record, private ones included, offers every project, dataset
+and sample as a choice, and refuses to delete what a published dataset protects: the
+dataset, its samples and measurements, and a project holding one.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordAdminMixin.get_queryset">
+<span class="sig-name descname"><span class="pre">get_queryset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_queryset" href="#fairdm.core.inlines.RecordAdminMixin.get_queryset" title="Link to this definition">¶</a></dt>
+<dd><p>Return every record, private ones included.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordAdminMixin.has_delete_permission">
+<span class="sig-name descname"><span class="pre">has_delete_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_delete_permission" href="#fairdm.core.inlines.RecordAdminMixin.has_delete_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse deleting what a published dataset protects, as the portal does.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordParentAdminMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordParentAdminMixin</span></span><a class="headerlink" aria-label="Link to this definition: RecordParentAdminMixin" href="#fairdm.core.inlines.RecordParentAdminMixin" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.core.inlines.RecordAdminMixin" title="fairdm.core.inlines.RecordAdminMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.inlines.RecordAdminMixin</span></code></a></p>
+<p>For the polymorphic parent admin of samples or measurements.</p>
+<p>The parent admin finds a record’s own type through its model’s <code class="docutils literal notranslate"><span class="pre">objects</span></code>, which
+leaves out what is not released, so a private record’s page would not be found. This
+one finds it through <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> and hands the page to the type’s own admin.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordParentAdminMixin.real_admin_for">
+<span class="sig-name descname"><span class="pre">real_admin_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">object_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: real_admin_for" href="#fairdm.core.inlines.RecordParentAdminMixin.real_admin_for" title="Link to this definition">¶</a></dt>
+<dd><p>Return the admin of the record’s own type.</p>
+<p>Args:
+object_id: The record’s primary key, from the address.</p>
+<p>Returns:
+The registered type’s admin.</p>
+<p>Raises:
+Http404: No record has that key.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordParentAdminMixin.change_view">
+<span class="sig-name descname"><span class="pre">change_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_id</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: change_view" href="#fairdm.core.inlines.RecordParentAdminMixin.change_view" title="Link to this definition">¶</a></dt>
+<dd><p>Hand the change page to the record’s own type’s admin.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordParentAdminMixin.history_view">
+<span class="sig-name descname"><span class="pre">history_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: history_view" href="#fairdm.core.inlines.RecordParentAdminMixin.history_view" title="Link to this definition">¶</a></dt>
+<dd><p>Hand the history page to the record’s own type’s admin.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.inlines.RecordParentAdminMixin.delete_view">
+<span class="sig-name descname"><span class="pre">delete_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: delete_view" href="#fairdm.core.inlines.RecordParentAdminMixin.delete_view" title="Link to this definition">¶</a></dt>
+<dd><p>Hand the delete page to the record’s own type’s admin.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.core.inlines.is_protected_by_publication">
+<span class="sig-name descname"><span class="pre">is_protected_by_publication</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: is_protected_by_publication" href="#fairdm.core.inlines.is_protected_by_publication" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a published dataset stops a record being deleted.</p>
+<p>Args:
+record: A project, dataset, sample or measurement.</p>
+<p>Returns:
+True for a published dataset, a sample or measurement in one, and a project
+holding one.</p>
 </dd></dl>
 
 </section>
@@ -558,6 +697,7 @@ unavailable.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.OneRowPerTypeInline"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.OneRowPerTypeInline.extra"><code class="docutils literal notranslate"><span class="pre">OneRowPerTypeInline.extra</span></code></a></li>
@@ -571,10 +711,28 @@ unavailable.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.ContributionInline.ct_fk_field"><code class="docutils literal notranslate"><span class="pre">ContributionInline.ct_fk_field</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.DatasetListFilter"><code class="docutils literal notranslate"><span class="pre">DatasetListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.DatasetListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">DatasetListFilter.field_choices()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordListFilter"><code class="docutils literal notranslate"><span class="pre">RecordListFilter</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordListFilter.field_choices"><code class="docutils literal notranslate"><span class="pre">RecordListFilter.field_choices()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.DatasetListFilter"><code class="docutils literal notranslate"><span class="pre">DatasetListFilter</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordChoicesMixin"><code class="docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordChoicesMixin.formfield_for_foreignkey"><code class="docutils literal notranslate"><span class="pre">RecordChoicesMixin.formfield_for_foreignkey()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordAdminMixin"><code class="docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordAdminMixin.get_queryset"><code class="docutils literal notranslate"><span class="pre">RecordAdminMixin.get_queryset()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordAdminMixin.has_delete_permission"><code class="docutils literal notranslate"><span class="pre">RecordAdminMixin.has_delete_permission()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.real_admin_for"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.real_admin_for()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.change_view"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.change_view()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.history_view"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.history_view()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.RecordParentAdminMixin.delete_view"><code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin.delete_view()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.inlines.is_protected_by_publication"><code class="docutils literal notranslate"><span class="pre">is_protected_by_publication()</span></code></a></li>
 </ul>
 </li>
 </ul>

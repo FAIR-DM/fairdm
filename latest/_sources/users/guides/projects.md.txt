@@ -57,7 +57,7 @@ You're back on your project's page, with the message **Saved** followed by the p
 
 ## Public or private
 
-A private project hides everything inside it. Strangers can't open the project or any of its datasets, even a dataset you've set to **Public**. Everyone credited on the project can still open it and every dataset in it. Someone credited only on one dataset can open that dataset, but not the project. Keep a project private while the research is under wraps, and make it public when you're ready for people to know about it. Either way, you decide [who else can open it](access.md) by giving them a level.
+A private project's own page is open only to the people credited on it. Its datasets are not hidden with it: each dataset has its own **Visibility**, which decides who can open it. A public dataset in a private project is open to everyone, and a private dataset stays closed to strangers whatever its project's visibility. Everyone credited on the project can open every dataset in it. Someone credited only on one dataset can open that dataset, but not the project. Keep a project private while the research is under wraps, and make it public when you're ready for people to know about it. Either way, you decide [who else can open it](access.md) by giving them a level.
 
 The projects list shows you public projects only, as it does everyone. You find your private projects on **Home** once you've signed in, or with the search in the header.
 

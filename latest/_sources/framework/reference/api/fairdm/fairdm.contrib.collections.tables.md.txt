@@ -39,6 +39,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.collections.tables.render_concept_many_to_many
     :summary:
     ```
+* - {py:obj}`dataset_is_open <fairdm.contrib.collections.tables.dataset_is_open>`
+  - ```{autodoc2-docstring} fairdm.contrib.collections.tables.dataset_is_open
+    :summary:
+    ```
 ````
 
 ### Data
@@ -106,7 +110,7 @@ Bases: {py:obj}`django_tables2.Table`
 
 ````
 
-````{py:method} render_dataset(value)
+````{py:method} render_dataset(value, record)
 :canonical: fairdm.contrib.collections.tables.BaseTable.render_dataset
 
 ```{autodoc2-docstring} fairdm.contrib.collections.tables.BaseTable.render_dataset
@@ -369,3 +373,10 @@ Bases: {py:obj}`fairdm.contrib.collections.tables.BaseTable`
 ````
 
 ``````
+
+````{py:function} dataset_is_open(record, dataset) -> bool
+:canonical: fairdm.contrib.collections.tables.dataset_is_open
+
+```{autodoc2-docstring} fairdm.contrib.collections.tables.dataset_is_open
+```
+````

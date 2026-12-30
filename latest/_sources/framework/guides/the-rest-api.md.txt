@@ -66,7 +66,7 @@ A viewset joins the router from an app's `ready()`, which runs before the URL co
 
 ## Who sees what
 
-Two classes keep the API to the portal's rules. {py:class}`~fairdm.api.filters.FairDMVisibilityFilter` narrows every list to the public records and those the caller holds a level on. {py:class}`~fairdm.api.permissions.FairDMObjectPermissions` decides one record and a write:
+Two classes keep the API to the portal's rules. {py:class}`~fairdm.api.filters.FairDMVisibilityFilter` narrows a project, dataset, sample or measurement list to the records the caller may see, through `all_objects.visible_to(user)`. {py:class}`~fairdm.api.permissions.FairDMObjectPermissions` decides one record and a write:
 
 | Request | Answer |
 |---|---|
@@ -77,12 +77,12 @@ Two classes keep the API to the portal's rules. {py:class}`~fairdm.api.filters.F
 | A signed-in person without the level changes a public record | `403` |
 | Someone at the edit level changes a record | `200` |
 
-A private record answers `404` rather than `403`, so a caller can't tell it from a record that doesn't exist. For a project, dataset, sample or measurement, the level is the person's [contribution level](permissions.md), asked through `user.has_perm`, which is the same answer the pages get. A sample or measurement is public when its dataset is public and published and no private project hides it.
+A private record answers `404` rather than `403`, so a caller can't tell it from a record that doesn't exist. For a project, dataset, sample or measurement, the level is the person's [contribution level](permissions.md), asked through `user.has_perm`, which is the same answer the pages get. A project or dataset is public when its own visibility is public, and a sample or measurement when its own dataset is public and published. The project above a dataset has no bearing.
 
-:::{admonition} Another model is listed to everyone
+:::{admonition} Another model needs its own filter
 :class: warning
 
-The visibility filter knows only models that have an integer `visibility` field or a `dataset` relation. For any other model, such as `Loan`, `get_public_filter` returns an empty condition and the filter lists every row to every caller. The default permission class decides a single object by asking for `loans.view_loan` on it, which nobody on a sample's team holds, so it answers `404` to the team. A viewset of your own narrows its own queryset and names its own permission class.
+The visibility filter knows the four kinds of record, and lists people, organizations and affiliations to everyone. For any other model, such as `Loan`, `get_public_filter` raises `ImproperlyConfigured`, so a viewset of your own names its own `filter_backends` and narrows its own queryset. The default permission class decides a single object of another model by asking for a stored `view` permission such as `loans.view_loan`, which nobody on a sample's team holds, so it answers `404` to the team. Name your own permission class as well.
 :::
 
 ## A viewset of your own
@@ -94,7 +94,7 @@ The loans endpoint lists a sample's loans to the sample's team, the rule the **L
 :caption: loans/serializers.py
 ```
 
-The viewset is read-only and narrows the queryset to the samples the caller holds the view level on. `accessible_to` answers for the levels on the sample, the dataset above it and the project above that, and for a portal role that reaches every record, so it agrees with `on_the_team` on the tab. `under_heading` puts the operations under **Loans** in the documentation:
+The viewset is read-only and narrows the queryset to the samples the caller holds the view level on. `accessible_to` answers for the levels on the sample, the dataset above it and the project above that, and for a portal role that reaches every record, so it agrees with `on_the_team` on the tab. `filter_backends` names FairDM's own filter and the ordering filter and leaves `FairDMVisibilityFilter` out, because that filter knows only the four kinds of record. `under_heading` puts the operations under **Loans** in the documentation:
 
 ```{literalinclude} ../example/loans/api.py
 :language: python

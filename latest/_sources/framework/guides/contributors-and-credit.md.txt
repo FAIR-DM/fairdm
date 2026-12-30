@@ -32,7 +32,7 @@ A ghost is a person with a name and no email address, made so that someone can b
 
 ## Crediting a contributor
 
-`Crediting(record)` takes a project, dataset, sample or measurement of any type. A sample held as its base class is credited as its real type, so `Crediting(Sample.objects.get(pk=...))` and `Crediting(sedimentsample)` change the same rows. The two methods you reach for are `add` and `credit`:
+`Crediting(record)` takes a project, dataset, sample or measurement of any type. A sample held as its base class is credited as its real type, so `Crediting(Sample.all_objects.get(pk=...))` and `Crediting(sedimentsample)` change the same rows. The two methods you reach for are `add` and `credit`:
 
 - **`add(contributor, organization=None)`** lists a contributor last among their kind. A person starts at the view level and an organization at no level.
 - **`credit(contributor, roles=(), organization=None)`** adds roles to a credit already there, or lists the contributor with `add` first. A person already listed keeps their level, organization and place.

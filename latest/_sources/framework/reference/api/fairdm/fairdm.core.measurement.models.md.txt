@@ -154,9 +154,19 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`, {py:obj}`fairdm.core
 ````{py:attribute} objects
 :canonical: fairdm.core.measurement.models.Measurement.objects
 :value: >
-   '(...)'
+   'MeasurementManager(...)'
 
 ```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.objects
+```
+
+````
+
+````{py:attribute} all_objects
+:canonical: fairdm.core.measurement.models.Measurement.all_objects
+:value: >
+   '(...)'
+
+```{autodoc2-docstring} fairdm.core.measurement.models.Measurement.all_objects
 ```
 
 ````

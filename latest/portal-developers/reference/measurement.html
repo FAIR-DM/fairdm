@@ -274,7 +274,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#within-distance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within_distance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#nearest"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nearest()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="xref py py-meth docutils literal notranslate"><span class="pre">published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#outside-private-projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-open-parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#accessible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a></li>
@@ -284,7 +285,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#meta">Meta</a></li>
 <li><a class="daisy-toc-link reference internal" href="#base-configuration">Base configuration</a></li>
-<li><a class="daisy-toc-link reference internal" href="#admin-form-and-filter-bases">Admin, form and filter bases</a></li>
+<li><a class="daisy-toc-link reference internal" href="#admin-form-and-filter-bases">Admin, form and filter bases</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#recordadminmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordchoicesmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordparentadminmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordlistfilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordListFilter</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-protected-by-publication"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_protected_by_publication()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </nav>
           </details>
@@ -630,7 +638,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="queryset">
 <h2>Queryset<a class="headerlink" aria-label="Link to this heading: Queryset" href="#queryset" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code> serves <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.measurement.managers.html#fairdm.core.measurement.managers.MeasurementQuerySet" title="fairdm.core.measurement.managers.MeasurementQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code></a>, which is polymorphic. Every method returns a queryset and chains with the others. A type’s own queryset should extend it, as <a class="reference internal" href="../../framework/guides/the-registry.html#queries-on-a-type"><span class="std std-ref">the registry guide shows</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Measurement.objects</span></code> is a <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.measurement.managers.html#fairdm.core.measurement.managers.MeasurementManager" title="fairdm.core.measurement.managers.MeasurementManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementManager</span></code></a> built on <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a>. It serves <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.measurement.managers.html#fairdm.core.measurement.managers.MeasurementQuerySet" title="fairdm.core.measurement.managers.MeasurementQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code></a>, which is polymorphic, and holds only the measurements whose own dataset is public and published. <code class="docutils literal notranslate"><span class="pre">Measurement.all_objects</span></code> holds every measurement, and so does every registered type’s own <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>. Reverse relations such as <code class="docutils literal notranslate"><span class="pre">dataset.measurements</span></code> and <code class="docutils literal notranslate"><span class="pre">sample.measurements</span></code> follow the default manager, so they hold released measurements only. Every method returns a queryset and chains with the others. A type’s own queryset should extend it, as <a class="reference internal" href="../../framework/guides/the-registry.html#queries-on-a-type"><span class="std std-ref">the registry guide shows</span></a>.</p>
 <section id="with-related">
 <h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.measurement.managers.html#fairdm.core.measurement.managers.MeasurementQuerySet.with_related" title="fairdm.core.measurement.managers.MeasurementQuerySet.with_related"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_related()</span></code></a><a class="headerlink" aria-label="Link to this heading: with_related()" href="#with-related" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -761,35 +769,56 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </section>
-<section id="outside-private-projects">
-<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.outside_private_projects" title="fairdm.core.managers.RecordVisibilityMixin.outside_private_projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></a><a class="headerlink" aria-label="Link to this heading: outside_private_projects()" href="#outside-private-projects" title="Link to this heading">¶</a></h3>
+<section id="released">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.released" title="fairdm.core.managers.RecordVisibilityMixin.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></p></li>
-<li><p><strong>Returns</strong>: The measurements whose own dataset has no project or a public one.</p></li>
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">released()</span></code></p></li>
+<li><p><strong>Returns</strong>: The measurements anyone may see: those whose own dataset is public and published. The dataset’s project has no bearing.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">listed_measurements</span><span class="p">():</span>
-    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">published</span><span class="p">()</span><span class="o">.</span><span class="n">outside_private_projects</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">released</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</section>
+<section id="with-open-parents">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.with_open_parents" title="fairdm.core.managers.RecordVisibilityMixin.with_open_parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a><a class="headerlink" aria-label="Link to this heading: with_open_parents()" href="#with-open-parents" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code></p></li>
+<li><p><strong>Accepts</strong>: A user, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a visitor.</p></li>
+<li><p><strong>Returns</strong>: The measurements, each carrying <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> and <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>: whether the user may open the measurement’s dataset and its sample. A listing that names or links a parent reads these marks, so a parent is named only to someone who may see it.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">measurements_with_open_parents</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">with_open_parents</span><span class="p">(</span>
+        <span class="n">user</span>
+    <span class="p">)</span>  <span class="c1"># each carries .dataset_open and .sample_open</span>
 
 
 </pre></div>
 </div>
 </section>
 <section id="visible-to">
-<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.visible_to" title="fairdm.core.managers.RecordVisibilityMixin.visible_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a><a class="headerlink" aria-label="Link to this heading: visible_to()" href="#visible-to" title="Link to this heading">¶</a></h3>
+<h3><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code><a class="headerlink" aria-label="Link to this heading: visible_to()" href="#visible-to" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code></p></li>
-<li><p><strong>Returns</strong>: The measurements the user may see.</p></li>
+<li><p><strong>What it does</strong>: Is called on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>, because the default manager has already left out what is not released and no method widens a narrowed query.</p></li>
+<li><p><strong>Returns</strong>: The measurements the user may see: the released ones, and those the user holds a level on.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrainSizeMeasurement</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">measurements_for</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
 
 
 </pre></div>
@@ -809,7 +838,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">measurements_user_edits</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
 
 
 </pre></div>
@@ -829,7 +858,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">measurements_user_may_edit</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">accessible_to</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">GrainSizeMeasurement</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">accessible_to</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
 
 
 </pre></div>
@@ -871,6 +900,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 <span class="k">def</span><span class="w"> </span><span class="nf">other_measurements_among_all</span><span class="p">():</span>
     <span class="k">return</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">not_instance_of</span><span class="p">(</span><span class="n">GrainSizeMeasurement</span><span class="p">)</span>
+
+
+<span class="c1"># is_protected_by_publication()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.inlines</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_protected_by_publication</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">protected</span><span class="p">(</span><span class="n">measurement</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">is_protected_by_publication</span><span class="p">(</span><span class="n">measurement</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -1012,6 +1050,49 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tbody>
 </table>
 </div>
+<section id="recordadminmixin">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.RecordAdminMixin" title="fairdm.core.inlines.RecordAdminMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordAdminMixin" href="#recordadminmixin" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code>, a mixin class in <code class="docutils literal notranslate"><span class="pre">fairdm.core.inlines</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Is for the admin of projects, datasets, samples and measurements. It lists and opens every record, private ones included, through <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>, offers every project, dataset and sample as a foreign-key choice, and refuses delete for what a published dataset protects.</p></li>
+</ul>
+</section>
+<section id="recordchoicesmixin">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.RecordChoicesMixin" title="fairdm.core.inlines.RecordChoicesMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordChoicesMixin" href="#recordchoicesmixin" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code>, a mixin class in <code class="docutils literal notranslate"><span class="pre">fairdm.core.inlines</span></code>, for an admin or an inline.</p></li>
+<li><p><strong>What it does</strong>: Offers every project, dataset or sample in a foreign-key field’s choices, private ones included, so a record pointing at a private one can be saved. <code class="docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code> includes it, and the sample relations inline uses it on its own.</p></li>
+</ul>
+</section>
+<section id="recordparentadminmixin">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.RecordParentAdminMixin" title="fairdm.core.inlines.RecordParentAdminMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordParentAdminMixin" href="#recordparentadminmixin" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code>, a mixin class in <code class="docutils literal notranslate"><span class="pre">fairdm.core.inlines</span></code>, for the polymorphic parent admin of samples or measurements.</p></li>
+<li><p><strong>What it does</strong>: Adds to <code class="docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code> the change, history and delete pages of a private record: <code class="docutils literal notranslate"><span class="pre">real_admin_for(object_id)</span></code> finds the record’s own type through <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> and returns that type’s admin, which <code class="docutils literal notranslate"><span class="pre">change_view</span></code>, <code class="docutils literal notranslate"><span class="pre">history_view</span></code> and <code class="docutils literal notranslate"><span class="pre">delete_view</span></code> hand the page to. It raises <code class="docutils literal notranslate"><span class="pre">Http404</span></code> when no record has the key.</p></li>
+</ul>
+</section>
+<section id="recordlistfilter">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.RecordListFilter" title="fairdm.core.inlines.RecordListFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordListFilter</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordListFilter" href="#recordlistfilter" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">RecordListFilter</span></code>, a class in <code class="docutils literal notranslate"><span class="pre">fairdm.core.inlines</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Is a list filter that offers every related project, dataset or sample, private ones included. <code class="docutils literal notranslate"><span class="pre">DatasetListFilter</span></code> is its subclass for a <code class="docutils literal notranslate"><span class="pre">dataset</span></code> filter.</p></li>
+</ul>
+</section>
+<section id="is-protected-by-publication">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.inlines.html#fairdm.core.inlines.is_protected_by_publication" title="fairdm.core.inlines.is_protected_by_publication"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_protected_by_publication()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_protected_by_publication()" href="#is-protected-by-publication" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_protected_by_publication(record)</span></code></p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> for a published dataset, a sample or measurement in one, and a project that holds one</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.inlines</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_protected_by_publication</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">protected</span><span class="p">(</span><span class="n">measurement</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">is_protected_by_publication</span><span class="p">(</span><span class="n">measurement</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 </section>
 </section>
 
@@ -1060,7 +1141,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#within-distance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within_distance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#nearest"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nearest()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="xref py py-meth docutils literal notranslate"><span class="pre">published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#outside-private-projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-open-parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#accessible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a></li>
@@ -1070,7 +1152,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#meta">Meta</a></li>
 <li><a class="daisy-toc-link reference internal" href="#base-configuration">Base configuration</a></li>
-<li><a class="daisy-toc-link reference internal" href="#admin-form-and-filter-bases">Admin, form and filter bases</a></li>
+<li><a class="daisy-toc-link reference internal" href="#admin-form-and-filter-bases">Admin, form and filter bases</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#recordadminmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordAdminMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordchoicesmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordChoicesMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordparentadminmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordParentAdminMixin</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#recordlistfilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordListFilter</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#is-protected-by-publication"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_protected_by_publication()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
 </nav></div>

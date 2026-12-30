@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -463,7 +465,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The methods below make, change and remove <a class="reference internal" href="../guides/contributors-and-credit.html#crediting-a-contributor"><span class="std std-ref">a credit</span></a>.</p>
 <section id="the-crediting-class">
 <h2>The Crediting class<a class="headerlink" aria-label="Link to this heading: The Crediting class" href="#the-crediting-class" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Crediting(record)</span></code> takes a record of any registered type. A sample or measurement held as its base class is credited as its real type, so <code class="docutils literal notranslate"><span class="pre">Crediting(Sample.objects.get(pk=pk))</span></code> and <code class="docutils literal notranslate"><span class="pre">Crediting(sedimentsample)</span></code> change the same rows. Every method that changes a credit runs inside <a class="reference internal" href="api/fairdm/fairdm.contributors.services.crediting.html#fairdm.contributors.services.crediting.Crediting.locked" title="fairdm.contributors.services.crediting.Crediting.locked"><code class="xref py py-meth docutils literal notranslate"><span class="pre">locked()</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Crediting(record)</span></code> takes a record of any registered type. A sample or measurement held as its base class is credited as its real type, so <code class="docutils literal notranslate"><span class="pre">Crediting(Sample.all_objects.get(pk=pk))</span></code> and <code class="docutils literal notranslate"><span class="pre">Crediting(sedimentsample)</span></code> change the same rows. Every method that changes a credit runs inside <a class="reference internal" href="api/fairdm/fairdm.contributors.services.crediting.html#fairdm.contributors.services.crediting.Crediting.locked" title="fairdm.contributors.services.crediting.Crediting.locked"><code class="xref py py-meth docutils literal notranslate"><span class="pre">locked()</span></code></a>.</p>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Attribute</p></th>

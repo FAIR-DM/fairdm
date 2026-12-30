@@ -57,7 +57,7 @@ Each kind of sample and each kind of measurement has a table of its own. Open **
 
 Search, filter and sort work as in any list, with two differences. You sort by selecting a column heading, and select it again to reverse the order. Some tables also offer **Status**, **Dataset** or **Sample** filters in the toolbar. To take the rows away in a file, use **Export** in the toolbar.
 
-A measurement's **Sample** column reads **Unpublished** when the sample belongs to a dataset you can't open yet.
+A measurement's **Sample** column reads **Not shown** when the sample belongs to a dataset you can't open yet.
 
 ## Search from anywhere
 

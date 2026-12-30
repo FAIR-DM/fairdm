@@ -62,19 +62,19 @@ The page and the dialog list the kinds in this order. A record the person may no
 
 - **Signature**: `DatasetKind` with `name = "datasets"`.
 - **Default**: `filterset_class` is `DatasetFilter` and `ordering` is `("name", "pk")`.
-- **What it does**: Matches `name`, `uuid`, identifier values, description values, keywords`. Datasets `Dataset.all_objects.visible_to(user)` returns.
+- **What it does**: Matches `name`, `uuid`, identifier values, description values, keywords`. Datasets `Dataset.all_objects.visible_to(user)` returns. A dataset's project name is shown only to someone who may see the project.
 
 ### {py:class}`~fairdm.search.SampleKind`
 
 - **Signature**: `SampleKind` with `name = "samples"`.
 - **Default**: `filterset_class` is `SampleFilter` and `ordering` is `("name", "pk")`.
-- **What it does**: Matches `name`, `local_id`, `uuid`. Samples of every registered type that `Sample.objects.visible_to(user)` returns.
+- **What it does**: Matches `name`, `local_id`, `uuid`. Samples of every registered type that `Sample.all_objects.visible_to(user)` returns.
 
 ### {py:class}`~fairdm.search.MeasurementKind`
 
 - **Signature**: `MeasurementKind` with `name = "measurements"`.
 - **Default**: `filterset_class` is `MeasurementFilter` and `ordering` is `("name", "pk")`.
-- **What it does**: Matches `name`, `local_id`, `uuid`. Measurements of every registered type that `Measurement.objects.visible_to(user)` returns.
+- **What it does**: Matches `name`, `local_id`, `uuid`. Measurements of every registered type that `Measurement.all_objects.visible_to(user)` returns.
 
 ### {py:class}`~fairdm.search.PeopleKind`
 

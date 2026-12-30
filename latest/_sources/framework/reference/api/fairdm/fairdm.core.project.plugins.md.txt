@@ -25,26 +25,7 @@
     ```
 ````
 
-### Functions
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`project_is_visible <fairdm.core.project.plugins.project_is_visible>`
-  - ```{autodoc2-docstring} fairdm.core.project.plugins.project_is_visible
-    :summary:
-    ```
-````
-
 ### API
-
-````{py:function} project_is_visible(request, obj)
-:canonical: fairdm.core.project.plugins.project_is_visible
-
-```{autodoc2-docstring} fairdm.core.project.plugins.project_is_visible
-```
-````
 
 `````{py:class} Overview(**kwargs)
 :canonical: fairdm.core.project.plugins.Overview

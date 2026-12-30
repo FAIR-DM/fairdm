@@ -273,7 +273,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="nd">@shared_task</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">count_undated_samples</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Count the sediment samples with no collection date."""</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">collected_on__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>

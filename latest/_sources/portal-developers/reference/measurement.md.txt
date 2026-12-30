@@ -176,7 +176,7 @@ Every measurement type inherits these methods. The examples call them on a grain
 
 ## Queryset
 
-`Measurement.objects` serves {py:class}`~fairdm.core.measurement.managers.MeasurementQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as [the registry guide shows](../../framework/guides/the-registry.md#queries-on-a-type).
+`Measurement.objects` is a {py:class}`~fairdm.core.measurement.managers.MeasurementManager` built on {py:class}`~fairdm.core.managers.ReleasedRecordsManager`. It serves {py:class}`~fairdm.core.measurement.managers.MeasurementQuerySet`, which is polymorphic, and holds only the measurements whose own dataset is public and published. `Measurement.all_objects` holds every measurement, and so does every registered type's own `all_objects`. Reverse relations such as `dataset.measurements` and `sample.measurements` follow the default manager, so they hold released measurements only. Every method returns a queryset and chains with the others. A type's own queryset should extend it, as [the registry guide shows](../../framework/guides/the-registry.md#queries-on-a-type).
 
 ### {py:meth}`~fairdm.core.measurement.managers.MeasurementQuerySet.with_related`
 
@@ -257,24 +257,37 @@ Every measurement type inherits these methods. The examples call them on a grain
 ```{literalinclude} ../example/reference/measurement.py
 :language: python
 :start-after: "# MeasurementQuerySet.published()"
-:end-before: "# MeasurementQuerySet.outside_private_projects()"
+:end-before: "# MeasurementQuerySet.released()"
 ```
 
-### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.outside_private_projects`
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.released`
 
-- **Signature**: `outside_private_projects()`
-- **Returns**: The measurements whose own dataset has no project or a public one.
+- **Signature**: `released()`
+- **Returns**: The measurements anyone may see: those whose own dataset is public and published. The dataset's project has no bearing.
 
 ```{literalinclude} ../example/reference/measurement.py
 :language: python
-:start-after: "# MeasurementQuerySet.outside_private_projects()"
+:start-after: "# MeasurementQuerySet.released()"
+:end-before: "# MeasurementQuerySet.with_open_parents()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.with_open_parents`
+
+- **Signature**: `with_open_parents(user)`
+- **Accepts**: A user, or `None` for a visitor.
+- **Returns**: The measurements, each carrying `dataset_open` and `sample_open`: whether the user may open the measurement's dataset and its sample. A listing that names or links a parent reads these marks, so a parent is named only to someone who may see it.
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# MeasurementQuerySet.with_open_parents()"
 :end-before: "# MeasurementQuerySet.visible_to()"
 ```
 
 ### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.visible_to`
 
 - **Signature**: `visible_to(user)`
-- **Returns**: The measurements the user may see.
+- **What it does**: Is called on `all_objects`, because the default manager has already left out what is not released and no method widens a narrowed query.
+- **Returns**: The measurements the user may see: the released ones, and those the user holds a level on.
 
 ```{literalinclude} ../example/reference/measurement.py
 :language: python
@@ -368,3 +381,33 @@ A type that declares `form_fields`, `table_fields` or `filterset_fields` replace
 | `MeasurementChildAdmin` | `fairdm.core.measurement.admin` | [Forms, tables, filters and the admin](../guides/forms-tables-filters-and-the-admin.md#the-admin-page) |
 | `MeasurementFormMixin` | `fairdm.core.measurement.forms` | [Form and filter mixins](form-and-filter-mixins.md) |
 | `MeasurementFilterMixin` | `fairdm.core.measurement.filters` | [Form and filter mixins](form-and-filter-mixins.md). Its dataset, description and date filters come from `DatasetRecordFilterSet` in `fairdm.core.filters`. |
+
+### {py:class}`~fairdm.core.inlines.RecordAdminMixin`
+
+- **Signature**: `RecordAdminMixin`, a mixin class in `fairdm.core.inlines`.
+- **What it does**: Is for the admin of projects, datasets, samples and measurements. It lists and opens every record, private ones included, through `all_objects`, offers every project, dataset and sample as a foreign-key choice, and refuses delete for what a published dataset protects.
+
+### {py:class}`~fairdm.core.inlines.RecordChoicesMixin`
+
+- **Signature**: `RecordChoicesMixin`, a mixin class in `fairdm.core.inlines`, for an admin or an inline.
+- **What it does**: Offers every project, dataset or sample in a foreign-key field's choices, private ones included, so a record pointing at a private one can be saved. `RecordAdminMixin` includes it, and the sample relations inline uses it on its own.
+
+### {py:class}`~fairdm.core.inlines.RecordParentAdminMixin`
+
+- **Signature**: `RecordParentAdminMixin`, a mixin class in `fairdm.core.inlines`, for the polymorphic parent admin of samples or measurements.
+- **What it does**: Adds to `RecordAdminMixin` the change, history and delete pages of a private record: `real_admin_for(object_id)` finds the record's own type through `all_objects` and returns that type's admin, which `change_view`, `history_view` and `delete_view` hand the page to. It raises `Http404` when no record has the key.
+
+### {py:class}`~fairdm.core.inlines.RecordListFilter`
+
+- **Signature**: `RecordListFilter`, a class in `fairdm.core.inlines`.
+- **What it does**: Is a list filter that offers every related project, dataset or sample, private ones included. `DatasetListFilter` is its subclass for a `dataset` filter.
+
+### {py:func}`~fairdm.core.inlines.is_protected_by_publication`
+
+- **Signature**: `is_protected_by_publication(record)`
+- **Returns**: `True` for a published dataset, a sample or measurement in one, and a project that holds one
+
+```{literalinclude} ../example/reference/measurement.py
+:language: python
+:start-after: "# is_protected_by_publication()"
+```

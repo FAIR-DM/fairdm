@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.dataset.plugins.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Registered page for a dataset: its overview. Module Contents: Classes:,, Overview, The dataset’s own page and the root of its collection.,,,, Functions:,, dataset_is_visible, Return whether the req..." />
-<meta name="description" content="Registered page for a dataset: its overview. Module Contents: Classes:,, Overview, The dataset’s own page and the root of its collection.,,,, Functions:,, dataset_is_visible, Return whether the req..." />
+<meta property="og:description" content="Registered page for a dataset: its overview. Module Contents: Classes:,, Overview, The dataset’s own page and the root of its collection.,,,, Functions:,, dataset_records_visible, Return whether th..." />
+<meta name="description" content="Registered page for a dataset: its overview. Module Contents: Classes:,, Overview, The dataset’s own page and the root of its collection.,,,, Functions:,, dataset_records_visible, Return whether th..." />
 
     <title>fairdm.core.dataset.plugins &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -417,7 +419,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.DATASET_SETTINGS"><code class="docutils literal notranslate"><span class="pre">DATASET_SETTINGS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.dataset_is_visible"><code class="docutils literal notranslate"><span class="pre">dataset_is_visible()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.dataset_records_visible"><code class="docutils literal notranslate"><span class="pre">dataset_records_visible()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.Overview"><code class="docutils literal notranslate"><span class="pre">Overview</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.Overview.url_path"><code class="docutils literal notranslate"><span class="pre">Overview.url_path</span></code></a></li>
@@ -471,10 +472,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.dataset.plugins.dataset_is_visible" title="fairdm.core.dataset.plugins.dataset_is_visible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset_is_visible</span></code></a></p></td>
-<td><p>Return whether the request’s user may view a dataset.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.dataset.plugins.dataset_records_visible" title="fairdm.core.dataset.plugins.dataset_records_visible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset_records_visible</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.dataset.plugins.dataset_records_visible" title="fairdm.core.dataset.plugins.dataset_records_visible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset_records_visible</span></code></a></p></td>
 <td><p>Return whether the request’s user is offered a dataset’s Samples and Measurements tabs.</p></td>
 </tr>
 </tbody>
@@ -501,28 +499,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="fairdm.core.dataset.plugins.dataset_is_visible">
-<span class="sig-name descname"><span class="pre">dataset_is_visible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: dataset_is_visible" href="#fairdm.core.dataset.plugins.dataset_is_visible" title="Link to this definition">¶</a></dt>
-<dd><p>Return whether the request’s user may view a dataset.</p>
-<p>A public dataset no private project hides is visible to anyone. Otherwise the viewer needs
-<code class="docutils literal notranslate"><span class="pre">dataset.view_dataset</span></code>, which a level on the dataset or its project gives.
-The plugin lookup reads through <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> so a private dataset’s owner can
-still open it, which is why this check is needed. It is set as <code class="docutils literal notranslate"><span class="pre">Overview.check</span></code>.</p>
-<p>Args:
-request: The current request.
-obj: The dataset, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when no record has been resolved.</p>
-<p>Returns:
-True when the page may be shown.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="fairdm.core.dataset.plugins.dataset_records_visible">
 <span class="sig-name descname"><span class="pre">dataset_records_visible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: dataset_records_visible" href="#fairdm.core.dataset.plugins.dataset_records_visible" title="Link to this definition">¶</a></dt>
 <dd><p>Return whether the request’s user is offered a dataset’s Samples and Measurements tabs.</p>
-<p>The dataset’s overview opens for the viewer and so do its records: the dataset is published
-and no private project hides it, or the viewer holds a level on the dataset or its project,
-or a portal-wide right to view datasets. Anyone else is not offered the tabs, and their
-addresses answer 404.</p>
+<p>The dataset’s overview opens for the viewer and so do its records: the dataset is
+public and published, or the viewer holds a level on the dataset or its project, or
+a portal-wide right to view datasets. Its project’s visibility has no bearing.
+Anyone else is not offered the tabs, and their addresses answer 404.</p>
 <p>Args:
 request: The current request.
 obj: The dataset, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when no record has been resolved.</p>
@@ -780,7 +763,6 @@ many required ones are missing.</p>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.DATASET_SETTINGS"><code class="docutils literal notranslate"><span class="pre">DATASET_SETTINGS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.dataset_is_visible"><code class="docutils literal notranslate"><span class="pre">dataset_is_visible()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.dataset_records_visible"><code class="docutils literal notranslate"><span class="pre">dataset_records_visible()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.Overview"><code class="docutils literal notranslate"><span class="pre">Overview</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.plugins.Overview.url_path"><code class="docutils literal notranslate"><span class="pre">Overview.url_path</span></code></a></li>

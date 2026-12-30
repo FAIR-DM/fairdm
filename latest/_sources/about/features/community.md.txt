@@ -8,7 +8,7 @@ files from anyone but gives no group a space of its own. Researchers attach cond
 decide when it becomes public {cite:p}`tenopir2011sharing,wallis2013share`. A community portal
 is built around both. Projects and datasets are private while their teams work on them and
 become public when the team chooses, so unfinished work and published work sit side by side in
-the same portal. A private project keeps everything in it private. A dataset's description can be
+the same portal. A project's visibility says nothing about its datasets: each dataset's own visibility decides who sees it. A dataset's description can be
 made public while the samples and measurements in it are still held back, so others can find
 that the data exists, and whom to ask about it, before the data itself is released. Releasing
 the data is a separate, deliberate step, taken in the portal's administration interface and never

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="adr/0018-publication-is-a-queryset-method-not-a-default-manager.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Status: accepted Decision: Filtering by publication is a queryset method: Sample.objects.published(), Measurement.objects.published(), Dataset.all_objects.published(). It is not applied by a defaul..." />
-<meta name="description" content="Status: accepted Decision: Filtering by publication is a queryset method: Sample.objects.published(), Measurement.objects.published(), Dataset.all_objects.published(). It is not applied by a defaul..." />
+<meta property="og:description" content="Status: superseded by ADR 0060 Decision: Filtering by publication is a queryset method: Sample.objects.published(), Measurement.objects.published(), Dataset.all_objects.published(). It is not appli..." />
+<meta name="description" content="Status: superseded by ADR 0060 Decision: Filtering by publication is a queryset method: Sample.objects.published(), Measurement.objects.published(), Dataset.all_objects.published(). It is not appli..." />
 
     <title>ADR 0018 — Publication is a queryset method, not a default manager &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -418,7 +420,7 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="adr-0018-publication-is-a-queryset-method-not-a-default-manager">
 <span id="adr-0018--publication-is-a-queryset-method-not-a-default-manager"></span><h1>ADR 0018 — Publication is a queryset method, not a default manager<a class="headerlink" aria-label="Link to this heading: ADR 0018 — Publication is a queryset method, not a default manager" href="#adr-0018-publication-is-a-queryset-method-not-a-default-manager" title="Link to this heading">¶</a></h1>
-<p><strong>Status:</strong> accepted</p>
+<p><strong>Status:</strong> superseded by <a class="reference internal" href="0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html"><span class="std std-doc">ADR 0060</span></a></p>
 <section id="decision">
 <h2>Decision<a class="headerlink" aria-label="Link to this heading: Decision" href="#decision" title="Link to this heading">¶</a></h2>
 <p>Filtering by publication is a queryset method: <code class="docutils literal notranslate"><span class="pre">Sample.objects.published()</span></code>,

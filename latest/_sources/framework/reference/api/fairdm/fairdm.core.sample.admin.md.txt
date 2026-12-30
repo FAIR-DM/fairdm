@@ -124,7 +124,7 @@ Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 `````{py:class} SampleRelationInline(parent_model, admin_site)
 :canonical: fairdm.core.sample.admin.SampleRelationInline
 
-Bases: {py:obj}`django.contrib.admin.TabularInline`
+Bases: {py:obj}`fairdm.core.inlines.RecordChoicesMixin`, {py:obj}`django.contrib.admin.TabularInline`
 
 ```{autodoc2-docstring} fairdm.core.sample.admin.SampleRelationInline
 ```
@@ -180,7 +180,7 @@ Bases: {py:obj}`django.contrib.admin.TabularInline`
 `````{py:class} SampleChildAdmin(model: type[polymorphic.admin.childadmin._ModelT], admin_site: typing.Any, *args: typing.Any, **kwargs: typing.Any)
 :canonical: fairdm.core.sample.admin.SampleChildAdmin
 
-Bases: {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
+Bases: {py:obj}`fairdm.core.inlines.RecordAdminMixin`, {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
 
 ```{autodoc2-docstring} fairdm.core.sample.admin.SampleChildAdmin
 ```
@@ -251,14 +251,6 @@ Bases: {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
 
 ````
 
-````{py:method} formfield_for_foreignkey(db_field, request, **kwargs)
-:canonical: fairdm.core.sample.admin.SampleChildAdmin.formfield_for_foreignkey
-
-```{autodoc2-docstring} fairdm.core.sample.admin.SampleChildAdmin.formfield_for_foreignkey
-```
-
-````
-
 ````{py:attribute} base_fieldsets
 :canonical: fairdm.core.sample.admin.SampleChildAdmin.base_fieldsets
 :value: >
@@ -282,7 +274,7 @@ Bases: {py:obj}`polymorphic.admin.PolymorphicChildModelAdmin`
 `````{py:class} SampleParentAdmin(model: type[polymorphic.admin.parentadmin._ModelT], admin_site: typing.Any, *args: typing.Any, **kwargs: typing.Any)
 :canonical: fairdm.core.sample.admin.SampleParentAdmin
 
-Bases: {py:obj}`polymorphic.admin.PolymorphicParentModelAdmin`
+Bases: {py:obj}`fairdm.core.inlines.RecordParentAdminMixin`, {py:obj}`polymorphic.admin.PolymorphicParentModelAdmin`
 
 ```{autodoc2-docstring} fairdm.core.sample.admin.SampleParentAdmin
 ```

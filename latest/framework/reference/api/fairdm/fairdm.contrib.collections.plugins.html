@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -548,7 +550,7 @@ sample’s tab lists every type of measurement made on it at once, one after ano
 <td><p>Table rows whose order always ends in the primary key, so paging never repeats a row.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.collections.plugins.DatasetColumn" title="fairdm.contrib.collections.plugins.DatasetColumn"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetColumn</span></code></a></p></td>
-<td><p>A record’s dataset, linked only where the viewer may open it, otherwise only named.</p></td>
+<td><p>A record’s dataset, named and linked only where the viewer may open it.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab" title="fairdm.contrib.collections.plugins.RecordsTab"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordsTab</span></code></a></p></td>
 <td><p>The samples or the measurements of a dataset, project or contributor, one type at a time.</p></td>
@@ -777,13 +779,14 @@ The queryset, ordered.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.collections.plugins.DatasetColumn">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetColumn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetColumn" href="#fairdm.contrib.collections.plugins.DatasetColumn" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">django_tables2.Column</span></code></p>
-<p>A record’s dataset, linked only where the viewer may open it, otherwise only named.</p>
-<p>It reads the <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> annotation the tab puts on every row, never the database.</p>
+<p>A record’s dataset, named and linked only where the viewer may open it.</p>
+<p>It reads the <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> mark <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code> puts on every row,
+never the database.</p>
 <p class="rubric">Initialization</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.collections.plugins.DatasetColumn.render">
 <span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">django.db.models.Model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset" title="fairdm.core.dataset.models.Dataset"><span class="pre">fairdm.core.dataset.models.Dataset</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" aria-label="Link to this definition: render" href="#fairdm.contrib.collections.plugins.DatasetColumn.render" title="Link to this definition">¶</a></dt>
-<dd><p>Link the dataset where the viewer may open it, else give its name.</p>
+<dd><p>Link the dataset where the viewer may open it, else say it is not shown.</p>
 </dd></dl>
 
 </dd></dl>
@@ -807,8 +810,8 @@ True when the tabs may be shown.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.collections.plugins.type_rows">
 <span class="sig-name descname"><span class="pre">type_rows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#fairdm.contrib.collections.plugins.RecordType" title="fairdm.contrib.collections.plugins.RecordType"><span class="pre">fairdm.contrib.collections.plugins.RecordType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">records</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">django.db.models.QuerySet</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">django.db.models.QuerySet</span></span></span><a class="headerlink" aria-label="Link to this definition: type_rows" href="#fairdm.contrib.collections.plugins.type_rows" title="Link to this definition">¶</a></dt>
 <dd><p>Return one type’s records among <code class="docutils literal notranslate"><span class="pre">records</span></code>, loaded for that type’s table.</p>
-<p>Every row carries <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> and, on measurements, <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>: whether
-the user may open the row’s dataset and sample.</p>
+<p>Every row carries <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code> and, on measurements, <code class="docutils literal notranslate"><span class="pre">sample_open</span></code>
+(<code class="docutils literal notranslate"><span class="pre">with_open_parents</span></code>): whether the user may open the row’s dataset and sample.</p>
 <p>Args:
 entry: The type, from :func:<code class="docutils literal notranslate"><span class="pre">type_counts</span></code>.
 records: The records the viewer may see, of every type.

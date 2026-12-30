@@ -55,7 +55,7 @@ To find a record in your dataset, open its **Samples** or **Measurements** tab a
 
 You can't add samples or measurements one at a time through a form. You [import them from a spreadsheet](importing-records.md) with **Import** on either tab, or **Import data** on the page of an empty dataset. You need the **Can edit** level to see those buttons.
 
-Until your dataset is published, its records open only to people credited on it or on its project. A visitor to a public dataset that isn't published sees no **Samples** or **Measurements** tab, and the counts and charts on its page leave the records out.
+Until your dataset is published, its records open only to people credited on it or on its project. Its own visibility decides who can open the dataset, whatever its project's visibility is. A visitor to a public dataset that isn't published sees no **Samples** or **Measurements** tab, and the counts and charts on its page leave the records out.
 
 ## Write reusable metadata
 

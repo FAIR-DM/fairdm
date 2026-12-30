@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -476,7 +478,9 @@ base_object_url_kwarg: Name of the URL keyword holding the object’s uuid.</p>
 <p>Example:
 class SampleListView(RelatedObjectMixin, ListView):
 def get_queryset(self):
-return self.base_object.samples.all()</p>
+return Sample.all_objects.visible_to(self.request.user).filter(
+dataset=self.base_object
+)</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.views.mixins.RelatedObjectMixin.base_model">
 <span class="sig-name descname"><span class="pre">base_model</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">django.db.models.Model</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" aria-label="Link to this definition: base_model" href="#fairdm.views.mixins.RelatedObjectMixin.base_model" title="Link to this definition">¶</a></dt>
@@ -501,7 +505,10 @@ The model class the uuid belongs to.</p>
 <dt class="sig sig-object py" id="fairdm.views.mixins.RelatedObjectMixin.base_object">
 <span class="sig-name descname"><span class="pre">base_object</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: base_object" href="#fairdm.views.mixins.RelatedObjectMixin.base_object" title="Link to this definition">¶</a></dt>
 <dd><p>Fetch the related object named by the uuid in the URL.</p>
-<p>Responds with a 404 when no such object exists.</p>
+<p>Responds with a 404 when no such object exists or the user may not see it. A
+record kind with <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> is read through
+<code class="docutils literal notranslate"><span class="pre">all_objects.visible_to(user)</span></code>, so a team member reaches a private record of
+their own; any other model is read through its default manager.</p>
 <p>Returns:
 The instance of <code class="docutils literal notranslate"><span class="pre">base_model</span></code> with that uuid.</p>
 </dd></dl>

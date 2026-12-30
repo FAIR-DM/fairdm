@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -419,6 +421,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.get_required_object_permissions"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.get_required_object_permissions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.has_permission"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.has_object_permission"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.has_object_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.can_see"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.can_see()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -449,7 +452,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.api.permissions.FairDMObjectPermissions">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMObjectPermissions</span></span><a class="reference internal" href="../../../../_modules/fairdm/api/permissions.html#FairDMObjectPermissions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: FairDMObjectPermissions" href="#fairdm.api.permissions.FairDMObjectPermissions" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMObjectPermissions</span></span><a class="headerlink" aria-label="Link to this definition: FairDMObjectPermissions" href="#fairdm.api.permissions.FairDMObjectPermissions" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">rest_framework.permissions.DjangoObjectPermissions</span></code></p>
 <p>Object-level permission class for FairDM API endpoints.</p>
 <p>Extends <code class="docutils literal notranslate"><span class="pre">DjangoObjectPermissions</span></code> to:</p>
@@ -484,7 +487,7 @@ sample or measurement the answer is the user’s contribution level
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.api.permissions.FairDMObjectPermissions.get_required_object_permissions">
-<span class="sig-name descname"><span class="pre">get_required_object_permissions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/fairdm/api/permissions.html#FairDMObjectPermissions.get_required_object_permissions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: get_required_object_permissions" href="#fairdm.api.permissions.FairDMObjectPermissions.get_required_object_permissions" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_required_object_permissions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: get_required_object_permissions" href="#fairdm.api.permissions.FairDMObjectPermissions.get_required_object_permissions" title="Link to this definition">¶</a></dt>
 <dd><p>Ask for the concrete model’s permissions when the model is a proxy.</p>
 <p><code class="docutils literal notranslate"><span class="pre">RecordLevelBackend</span></code> knows no level for a proxy’s own codename.</p>
 <p>Args:
@@ -496,14 +499,31 @@ The permissions a user needs on the object.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.api.permissions.FairDMObjectPermissions.has_permission">
-<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.request.Request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.views.APIView</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/api/permissions.html#FairDMObjectPermissions.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: has_permission" href="#fairdm.api.permissions.FairDMObjectPermissions.has_permission" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.request.Request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.views.APIView</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: has_permission" href="#fairdm.api.permissions.FairDMObjectPermissions.has_permission" title="Link to this definition">¶</a></dt>
 <dd><p>Allow reads to anyone and writes to any signed-in user.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fairdm.api.permissions.FairDMObjectPermissions.has_object_permission">
-<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.request.Request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.views.APIView</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/api/permissions.html#FairDMObjectPermissions.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: has_object_permission" href="#fairdm.api.permissions.FairDMObjectPermissions.has_object_permission" title="Link to this definition">¶</a></dt>
-<dd><p>Return 404 (not 403) when user lacks permission on an existing object.</p>
+<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.request.Request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.views.APIView</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: has_object_permission" href="#fairdm.api.permissions.FairDMObjectPermissions.has_object_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Return 404 (not 403) when the user may not see an existing object.</p>
+<p>A project, dataset, sample or measurement is seen by its own
+<code class="docutils literal notranslate"><span class="pre">is_visible_to(user)</span></code>, the answer its page gives. Any other model is seen by a
+stored guardian <code class="docutils literal notranslate"><span class="pre">view</span></code> permission.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.api.permissions.FairDMObjectPermissions.can_see">
+<span class="sig-name descname"><span class="pre">can_see</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.request.Request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">rest_framework.views.APIView</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: can_see" href="#fairdm.api.permissions.FairDMObjectPermissions.can_see" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the user may see an object.</p>
+<p>Args:
+request: The request.
+view: The view answering it.
+obj: The object.</p>
+<p>Returns:
+True when a project, dataset, sample or measurement is visible to the user
+(<code class="docutils literal notranslate"><span class="pre">is_visible_to</span></code>), or the user holds the stored <code class="docutils literal notranslate"><span class="pre">view</span></code> permission on any
+other object.</p>
 </dd></dl>
 
 </dd></dl>
@@ -541,6 +561,7 @@ The permissions a user needs on the object.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.get_required_object_permissions"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.get_required_object_permissions()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.has_permission"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.has_permission()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.has_object_permission"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.has_object_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.api.permissions.FairDMObjectPermissions.can_see"><code class="docutils literal notranslate"><span class="pre">FairDMObjectPermissions.can_see()</span></code></a></li>
 </ul>
 </li>
 </ul>

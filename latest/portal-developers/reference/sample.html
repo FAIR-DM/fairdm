@@ -279,7 +279,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#within-distance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within_distance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#nearest"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nearest()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="xref py py-meth docutils literal notranslate"><span class="pre">published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#outside-private-projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-open-parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#accessible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a></li>
@@ -381,7 +382,8 @@ commentsRunWhenDOMLoaded(addUtterances);
         <span class="n">location</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mf">8.4115</span><span class="p">,</span> <span class="mf">49.0094</span><span class="p">,</span> <span class="n">srid</span><span class="o">=</span><span class="mi">4326</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="c1"># sample.uuid is a short identifier beginning with "s".</span>
-    <span class="c1"># dataset.samples.all() holds every sample of the dataset, each as its own type.</span>
+    <span class="c1"># Sample.all_objects.filter(dataset=dataset) holds every sample of the dataset,</span>
+    <span class="c1"># each as its own type. dataset.samples.all() holds the released ones only.</span>
     <span class="k">return</span> <span class="n">sample</span>
 
 
@@ -696,7 +698,7 @@ of the same name from base class 'Sample'.
 </section>
 <section id="queryset">
 <h2>Queryset<a class="headerlink" aria-label="Link to this heading: Queryset" href="#queryset" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> serves <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.sample.managers.html#fairdm.core.sample.managers.SampleQuerySet" title="fairdm.core.sample.managers.SampleQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleQuerySet</span></code></a>, which is polymorphic. Every method returns a queryset and chains with the others.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Sample.objects</span></code> is a <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.sample.managers.html#fairdm.core.sample.managers.SampleManager" title="fairdm.core.sample.managers.SampleManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleManager</span></code></a> built on <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a>. It serves <a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.sample.managers.html#fairdm.core.sample.managers.SampleQuerySet" title="fairdm.core.sample.managers.SampleQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">SampleQuerySet</span></code></a>, which is polymorphic, and holds only the samples whose own dataset is public and published. <code class="docutils literal notranslate"><span class="pre">Sample.all_objects</span></code> holds every sample, and so does every registered type’s own <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>. Reverse relations such as <code class="docutils literal notranslate"><span class="pre">dataset.samples</span></code> follow the default manager, so they hold released samples only. Use <code class="docutils literal notranslate"><span class="pre">SedimentSample.all_objects.filter(dataset=dataset)</span></code> for every row. Every method returns a queryset and chains with the others.</p>
 <section id="with-related">
 <h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.sample.managers.html#fairdm.core.sample.managers.SampleQuerySet.with_related" title="fairdm.core.sample.managers.SampleQuerySet.with_related"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_related()</span></code></a><a class="headerlink" aria-label="Link to this heading: with_related()" href="#with-related" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -878,35 +880,56 @@ of the same name from base class 'Sample'.
 </pre></div>
 </div>
 </section>
-<section id="outside-private-projects">
-<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.outside_private_projects" title="fairdm.core.managers.RecordVisibilityMixin.outside_private_projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></a><a class="headerlink" aria-label="Link to this heading: outside_private_projects()" href="#outside-private-projects" title="Link to this heading">¶</a></h3>
+<section id="released">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.released" title="fairdm.core.managers.RecordVisibilityMixin.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></p></li>
-<li><p><strong>Returns</strong>: The samples whose own dataset has no project or a public one.</p></li>
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">released()</span></code></p></li>
+<li><p><strong>Returns</strong>: The samples anyone may see: those whose own dataset is public and published. The dataset’s project has no bearing.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">listed_samples</span><span class="p">():</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">published</span><span class="p">()</span><span class="o">.</span><span class="n">outside_private_projects</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">released</span><span class="p">()</span>
+
+
+</pre></div>
+</div>
+</section>
+<section id="with-open-parents">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.with_open_parents" title="fairdm.core.managers.RecordVisibilityMixin.with_open_parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a><a class="headerlink" aria-label="Link to this heading: with_open_parents()" href="#with-open-parents" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">with_open_parents(user)</span></code></p></li>
+<li><p><strong>Accepts</strong>: A user, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a visitor.</p></li>
+<li><p><strong>Returns</strong>: The samples, each carrying <code class="docutils literal notranslate"><span class="pre">dataset_open</span></code>: whether the user may open the sample’s dataset. A listing that names or links a parent reads these marks, so a parent is named only to someone who may see it.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">samples_with_open_parents</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">with_open_parents</span><span class="p">(</span>
+        <span class="n">user</span>
+    <span class="p">)</span>  <span class="c1"># each carries .dataset_open</span>
 
 
 </pre></div>
 </div>
 </section>
 <section id="visible-to">
-<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin.visible_to" title="fairdm.core.managers.RecordVisibilityMixin.visible_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a><a class="headerlink" aria-label="Link to this heading: visible_to()" href="#visible-to" title="Link to this heading">¶</a></h3>
+<h3><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code><a class="headerlink" aria-label="Link to this heading: visible_to()" href="#visible-to" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">visible_to(user)</span></code></p></li>
-<li><p><strong>Returns</strong>: The samples the user may see.</p></li>
+<li><p><strong>What it does</strong>: Is called on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>, because the default manager has already left out what is not released and no method widens a narrowed query.</p></li>
+<li><p><strong>Returns</strong>: The samples the user may see: the released ones, and those the user holds a level on.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sediments.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">SedimentSample</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">samples_for</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">with_related</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">visible_to</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">with_related</span><span class="p">()</span>
 
 
 </pre></div>
@@ -926,7 +949,7 @@ of the same name from base class 'Sample'.
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">samples_user_edits</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
 
 
 </pre></div>
@@ -946,7 +969,7 @@ of the same name from base class 'Sample'.
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">samples_user_may_edit</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">accessible_to</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SedimentSample</span><span class="o">.</span><span class="n">all_objects</span><span class="o">.</span><span class="n">accessible_to</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">ContributionLevel</span><span class="o">.</span><span class="n">EDIT</span><span class="p">)</span>
 
 
 </pre></div>
@@ -1136,7 +1159,8 @@ of the same name from base class 'Sample'.
 <li><a class="daisy-toc-link reference internal" href="#within-distance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">within_distance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#nearest"><code class="xref py py-meth docutils literal notranslate"><span class="pre">nearest()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="xref py py-meth docutils literal notranslate"><span class="pre">published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#outside-private-projects"><code class="xref py py-meth docutils literal notranslate"><span class="pre">outside_private_projects()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#with-open-parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#visible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">visible_to()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_level()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#accessible-to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accessible_to()</span></code></a></li>

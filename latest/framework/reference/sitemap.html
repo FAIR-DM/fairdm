@@ -376,6 +376,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0057-the-setting-up-panel-has-a-place-in-each-column.html">ADR 0057: The setting-up panel has a place in each column</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0058-the-database-and-gpg-checks-run-once-at-web-start.html">ADR 0058 — The database and gpg checks run once, at web start</a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0059-the-core-never-imports-a-contrib-app.html">ADR 0059 — The core never imports a contrib app</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0060-every-record-kinds-default-manager-holds-what-everyone-may-see.html">ADR 0060 — Every record kind’s default manager holds what everyone may see</a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../adr/0061-publishing-a-dataset-makes-it-public.html">ADR 0061 — Publishing a dataset makes it public</a></li>
 </ul>
 </li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../ROADMAP.html">Roadmap — FairDM</a></li>
@@ -504,7 +506,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">projects</span></code></p></td>
 <td><p><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.PublicProjects" title="fairdm.sitemaps.PublicProjects"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicProjects</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Project.objects.get_visible()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Project.objects.released()</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datasets</span></code></p></td>
 <td><p><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.PublicDatasets" title="fairdm.sitemaps.PublicDatasets"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicDatasets</span></code></a></p></td>
@@ -512,16 +514,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">samples</span></code></p></td>
 <td><p><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.PublicSamples" title="fairdm.sitemaps.PublicSamples"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicSamples</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Sample.objects.visible_to(None)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Sample.all_objects.visible_to(None)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measurements</span></code></p></td>
 <td><p><a class="reference internal" href="api/fairdm/fairdm.sitemaps.html#fairdm.sitemaps.PublicMeasurements" title="fairdm.sitemaps.PublicMeasurements"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicMeasurements</span></code></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Measurement.objects.visible_to(None)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Measurement.all_objects.visible_to(None)</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Each queryset is what a visitor who is not signed in may open, so a private record, and a record a private project or an unpublished dataset hides, is not listed. People and organizations are not listed.</p>
+<p>Each queryset is what a visitor who is not signed in may open, so a private record, and a sample or measurement of an unpublished dataset, is not listed. People and organizations are not listed.</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">reference/sitemap.py</span><a class="headerlink" aria-label="Link to this code: reference/sitemap.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sections</span><span class="p">():</span>

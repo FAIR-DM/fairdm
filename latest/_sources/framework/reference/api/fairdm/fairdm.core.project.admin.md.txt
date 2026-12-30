@@ -167,7 +167,7 @@ Bases: {py:obj}`fairdm.core.inlines.OneRowPerTypeInline`
 `````{py:class} ProjectAdmin(model, admin_site)
 :canonical: fairdm.core.project.admin.ProjectAdmin
 
-Bases: {py:obj}`django.contrib.admin.ModelAdmin`
+Bases: {py:obj}`fairdm.core.inlines.RecordAdminMixin`, {py:obj}`django.contrib.admin.ModelAdmin`
 
 ```{autodoc2-docstring} fairdm.core.project.admin.ProjectAdmin
 ```

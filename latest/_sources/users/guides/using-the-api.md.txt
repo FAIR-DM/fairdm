@@ -256,7 +256,7 @@ response.raise_for_status()
 print("Deleted")
 ```
 
-You get `204` back, and the record is gone from every list. You get `409` for the deletions the pages refuse too, and `detail` says why: a published dataset, a project holding a published or public dataset, or a sample that measurements are made on. The [rules are the same](editing-and-deleting.md#why-its-refused) wherever you delete from.
+You get `204` back, and the record is gone from every list. You get `409` for the deletions the pages refuse too, and `detail` says why: a published dataset, a project holding a published dataset, the samples and measurements of a published dataset, or a sample that measurements are made on. The [rules are the same](editing-and-deleting.md#why-its-refused) wherever you delete from.
 
 ## Explore in the browser
 

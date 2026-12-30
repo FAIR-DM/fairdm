@@ -59,7 +59,7 @@ A measurement type is registered in the app's `config.py`, beside the app's samp
 
 Starting from the `fields` of `BaseMeasurementConfiguration` keeps the name, sample and dataset that every measurement form, table and API response needs, and a configuration takes [other options](registering-a-type.md) to shape each part. The portal checks the registration when it starts, and `registry.is_registered('sediments.grainsizemeasurement')` returns `True` once it is read.
 
-Measurements are stored [as samples are](sample-types.md#how-types-are-stored), in a table for each type joined to one base table. `Measurement.objects.all()` returns every measurement, each as its own type, and `GrainSizeMeasurement.objects.all()` only grain size measurements.
+Measurements are stored [as samples are](sample-types.md#how-types-are-stored), in a table for each type joined to one base table. `Measurement.all_objects.all()` returns every measurement, each as its own type, and `GrainSizeMeasurement.all_objects.all()` only grain size measurements.
 
 ## A page of its own
 
