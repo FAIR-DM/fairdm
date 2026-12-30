@@ -28,7 +28,9 @@ class TestAvatarUrl:
         person = PersonFactory()
         person.image.name = "missing/nowhere.png"
 
-        with caplog.at_level("WARNING", logger="fairdm.contributors.utils.helpers"):
+        with caplog.at_level(
+            "WARNING", logger="fairdm.contributors.utils.helpers"
+        ):
             assert avatar_url(person, "md") is None
 
         assert "missing/nowhere.png" in caplog.text
