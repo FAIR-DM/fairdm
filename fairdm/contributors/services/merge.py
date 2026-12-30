@@ -122,7 +122,7 @@ def merge_persons(
         _reassign_allauth_records(person_keep, person_discard)
         _transfer_permissions(person_keep, person_discard)
         _merge_profile_fields(person_keep, person_discard)
-        _reassign_requests(person_keep, person_discard)
+        reassign_requests(person_keep, person_discard)
         _invalidate_sessions(person_discard)
 
         from fairdm.contributors.utils.audit import log_claiming_event
@@ -337,7 +337,7 @@ def requests_moving(discard: Person, keep: Person | None = None):
     return claims, Invitation.objects.filter(profile=discard)
 
 
-def _reassign_requests(keep: Person, discard: Person) -> None:
+def reassign_requests(keep: Person, discard: Person) -> None:
     """Move the claims and invitations of the discarded person to the survivor.
 
     Args:

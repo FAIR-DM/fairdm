@@ -376,7 +376,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
 
         A Community Manager or Portal Administrator may not act on a superuser or on
         themselves, whatever the field. A Portal Administrator still opens another role
-        holder's page to give or take a portal role (``_may_change_roles_only``).
+        holder's page to give or take a portal role (``may_change_roles_only``).
         """
         allowed = super().has_change_permission(request, obj)
         user = request.user
@@ -384,10 +384,10 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             return allowed
         if not PortalRoles.cares_for_accounts(user):
             return allowed
-        return obj.may_be_cared_for_by(user) or self._may_change_roles_only(user, obj)
+        return obj.may_be_cared_for_by(user) or self.may_change_roles_only(user, obj)
 
     @staticmethod
-    def _may_change_roles_only(user, obj) -> bool:
+    def may_change_roles_only(user, obj) -> bool:
         """Say whether the user may only give or take portal roles on a role holder.
 
         Args:

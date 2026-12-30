@@ -488,13 +488,13 @@ class TestCommunityManagerPortalRights:
 
 @pytest.mark.django_db
 class TestPortalRoleRightsOnAPerson:
-    def _manager(self):
+    def manager_person(self):
         return _holder_of(
             PortalRoles.COMMUNITY_MANAGER.name, email="manager-obj@example.com"
         )
 
     def test_no_right_on_a_superuser_another_role_holder_or_oneself(self):
-        manager = self._manager()
+        manager = self.manager_person()
         root = PersonFactory(email="root-obj@example.com", is_superuser=True)
         curator = _holder_of(PortalRoles.DATA_CURATOR.name, email="cur-obj@example.com")
 
@@ -503,10 +503,10 @@ class TestPortalRoleRightsOnAPerson:
         assert not manager.has_perm("contributors.change_person", manager)
 
     def test_a_superuser_still_holds_every_right_on_a_role_holder(self, superuser):
-        assert superuser.has_perm("contributors.change_person", self._manager())
+        assert superuser.has_perm("contributors.change_person", self.manager_person())
 
     def test_the_right_on_an_organisation_is_not_narrowed(self, organization):
-        assert self._manager().has_perm(
+        assert self.manager_person().has_perm(
             "contributors.change_organization", organization
         )
 
