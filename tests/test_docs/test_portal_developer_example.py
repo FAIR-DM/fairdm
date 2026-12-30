@@ -226,7 +226,8 @@ def test_the_example_portals_own_tests_pass():
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
-        timeout=600,
+        # About six minutes alone, and well over ten in a whole-suite run under load.
+        timeout=1800,
     )
 
     assert result.returncode == 0, result.stdout[-3000:]
