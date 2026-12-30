@@ -81,10 +81,7 @@ def claim_via_email(person: Person) -> Person | None:
     """Activate an unclaimed person after email verification.
 
     Does nothing unless ``ACCOUNT_EMAIL_VERIFICATION`` is ``mandatory``, so a signal handler
-    can call it without checking. The outcome is written to the claiming audit log. When
-    somebody on the community team typed the address onto the profile
-    (:meth:`~fairdm.contributors.models.Person.email_was_entered_by_the_community`), the
-    profile keeps its credits and loses the access levels on them.
+    can call it without checking. The outcome is written to the claiming audit log.
 
     Args:
         person: The unclaimed person to activate.
@@ -126,10 +123,6 @@ def claim_via_email(person: Person) -> Person | None:
 
     person.is_claimed = True
     person.save(update_fields=["is_claimed"])
-    if person.email_was_entered_by_the_community():
-        # Whoever typed the address may be the one who signed up with it, so the credits
-        # come across and the access does not. The records' managers grant it again.
-        person.contributions.update(level=None)
 
     log_claiming_event(
         method=ClaimMethod.EMAIL,

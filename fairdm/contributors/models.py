@@ -900,30 +900,6 @@ class Person(  # type: ignore[django-manager-missing]
             user, PortalRoles.COMMUNITY_MANAGER
         ) and self.may_be_cared_for_by(user)
 
-    def email_was_entered_by_the_community(self) -> bool:
-        """Say whether somebody typed this person's current address onto the profile.
-
-        The address was changed in the administration interface and the change was recorded in
-        the activity history. An address the person confirmed themselves, or that the profile
-        already held, is not recorded there.
-
-        Returns:
-            True when a recorded change of address names the current one.
-        """
-        from actstream.models import Action
-        from django.contrib.contenttypes.models import ContentType
-
-        from fairdm.contrib.activity.receivers import EMAIL_CHANGED
-
-        if not self.email:
-            return False
-        return Action.objects.filter(
-            verb=EMAIL_CHANGED,
-            target_content_type=ContentType.objects.get_for_model(Person),
-            target_object_id=str(self.pk),
-            description__icontains=self.email,
-        ).exists()
-
     def can_sign_in(self) -> bool:
         """Say whether this person's account is in use or can be: active, and claimed or signed in.
 
