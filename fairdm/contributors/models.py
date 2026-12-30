@@ -917,14 +917,12 @@ class Person(  # type: ignore[django-manager-missing]
 
         if not self.email:
             return False
-        return bool(
-            Action.objects.filter(
-                verb=EMAIL_CHANGED,
-                target_content_type=ContentType.objects.get_for_model(Person),
-                target_object_id=str(self.pk),
-                description__icontains=self.email,
-            ).exists()
-        )
+        return Action.objects.filter(
+            verb=EMAIL_CHANGED,
+            target_content_type=ContentType.objects.get_for_model(Person),
+            target_object_id=str(self.pk),
+            description__icontains=self.email,
+        ).exists()
 
     def can_sign_in(self) -> bool:
         """Say whether this person's account is in use or can be: active, and claimed or signed in.
