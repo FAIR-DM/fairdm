@@ -190,6 +190,12 @@ When `initiated_by` is not the kept person, the merge is announced with `Account
 - **What it does**: Returns the claims and the invitations that move when `discard` is merged away. The merge uses it to move them and the merge page uses it to count them. Claims of every status move. With `keep`, a claim between the two people is left out.
 - **Returns**: A tuple of two querysets, the `ProfileClaim` rows and the `Invitation` rows.
 
+### {py:func}`~fairdm.contributors.services.merge.reassign_requests`
+
+- **Signature**: `reassign_requests(keep, discard)`
+- **What it does**: Moves the claims and invitations that `requests_moving(discard, keep)` returns from `discard` to `keep`: a claim `discard` made is made by `keep`, a claim on `discard` as the profile is on `keep`, and each invitation is for `keep`. `merge_persons` calls it inside its transaction, before `discard` is deleted.
+- **Returns**: `None`.
+
 ### Refusal messages
 
 - **What it does**: Names the four sentences a refusal carries. They live in `fairdm.contributors.services.merge`.
