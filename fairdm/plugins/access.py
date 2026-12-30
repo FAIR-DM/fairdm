@@ -20,12 +20,11 @@ VISIBLE_MEMO_ATTR = "_fairdm_plugin_visible_cache"
 def record_is_visible(request: HttpRequest, obj: Model | None) -> bool:
     """Say whether the request's user may see a project, dataset, sample or measurement.
 
-    The rule the record's own page applies. Every plugin page of such a record
-    applies it before its own ``check`` and ``permission``, so a page that states
-    no rule, or ``check = True``, never opens a private record for someone who
-    cannot see it. Any other record, such as a person, and no record at all,
-    pass. The answer is memoised on the request, so a page with many tabs asks
-    once.
+    The record's own ``is_visible_to(user)``, the rule every surface applies. Every
+    plugin page of such a record applies it before its own ``check`` and ``permission``,
+    so a page that states no rule, or ``check = True``, never opens a private record for
+    someone who cannot see it. Any other record, such as a person, and no record at all,
+    pass. The answer is memoised on the request, so a page with many tabs asks once.
 
     Args:
         request: The current request.
@@ -34,14 +33,9 @@ def record_is_visible(request: HttpRequest, obj: Model | None) -> bool:
     Returns:
         True when the user may see the record.
     """
-    from fairdm.core.dataset.models import Dataset
-    from fairdm.core.dataset.plugins import dataset_is_visible
-    from fairdm.core.measurement.models import Measurement
-    from fairdm.core.project.models import Project
-    from fairdm.core.project.plugins import project_is_visible
-    from fairdm.core.sample.models import Sample
+    from fairdm.contributors.access import RecordAccess
 
-    if obj is None or not isinstance(obj, (Project, Dataset, Sample, Measurement)):
+    if obj is None or not RecordAccess.is_core_record(obj):
         return True
     memo: dict[tuple[str, Any], bool] | None = getattr(request, VISIBLE_MEMO_ATTR, None)
     if memo is None:
@@ -49,14 +43,8 @@ def record_is_visible(request: HttpRequest, obj: Model | None) -> bool:
         setattr(request, VISIBLE_MEMO_ATTR, memo)
     key = (obj._meta.concrete_model._meta.label, obj.pk)  # type: ignore[union-attr]
     if key not in memo:
-        if isinstance(obj, Project):
-            memo[key] = project_is_visible(request, obj)
-        elif isinstance(obj, Dataset):
-            memo[key] = dataset_is_visible(request, obj)
-        else:
-            base = Sample if isinstance(obj, Sample) else Measurement
-            visible = base.objects.visible_to(request.user)
-            memo[key] = visible.filter(pk=obj.pk).exists()
+        record: Any = obj
+        memo[key] = record.is_visible_to(request.user)
     return memo[key]
 
 

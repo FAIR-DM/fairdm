@@ -102,7 +102,7 @@ class TestRecordLookup:
         )
 
         assert outcomes(result) == [NEW]
-        assert RockSample.objects.filter(local_id="R-1").count() == 2
+        assert RockSample.all_objects.filter(local_id="R-1").count() == 2
 
     def test_a_name_never_finds_a_record(self, run_import, open_dataset):
         RockSampleFactory(dataset=open_dataset, name="Granite")
@@ -124,7 +124,7 @@ class TestRecordLookup:
         _, result = run_import(RockSample, [rock_row(portal_id=soil.uuid)])
 
         assert (outcomes(result), problem_of(result).column) == ([ERROR], "portal_id")
-        assert not RockSample.objects.filter(name="Granite").exists()
+        assert not RockSample.all_objects.filter(name="Granite").exists()
 
     def test_a_local_id_held_by_two_records_is_a_row_problem(
         self, run_import, open_dataset, rock
@@ -224,7 +224,7 @@ class TestModes:
 
         assert outcomes(result) == [UPDATE, SKIP]
         assert resource.notes[2]
-        assert not RockSample.objects.filter(local_id="R-9").exists()
+        assert not RockSample.all_objects.filter(local_id="R-9").exists()
 
     def test_a_row_that_changes_nothing_is_left_out_without_a_note(
         self, run_import, rock
@@ -277,7 +277,7 @@ class TestEmptyCells:
             RockSample, [rock_row(mineral_content="", weight_grams="")]
         )
 
-        record = RockSample.objects.get(name="Granite")
+        record = RockSample.all_objects.get(name="Granite")
         assert (outcomes(result), record.weight_grams) == ([NEW], None)
 
 
@@ -298,7 +298,7 @@ class TestFieldProblems:
 
         fields = set(result.rows[0].validation_error.error_dict)
         assert (outcomes(result), fields) == ([INVALID], {"rock_type"})
-        assert not RockSample.objects.filter(name="Granite").exists()
+        assert not RockSample.all_objects.filter(name="Granite").exists()
 
     def test_an_empty_required_cell_is_reported_with_the_rows_other_problems(
         self, run_import
@@ -365,7 +365,7 @@ class TestFieldProblems:
 
         fields = set(result.rows[0].validation_error.error_dict)
         assert (outcomes(result), fields) == ([INVALID], {"weight_grams", "location"})
-        assert not RockSample.objects.filter(name="Granite").exists()
+        assert not RockSample.all_objects.filter(name="Granite").exists()
 
     def test_a_row_with_a_problem_does_not_stop_the_rows_after_it(self, run_import):
         _, result = run_import(
@@ -384,14 +384,16 @@ class TestDecimalComma:
 
         assert outcomes(result) == [INVALID]
         assert set(result.rows[0].validation_error.error_dict) == {"weight_grams"}
-        assert not RockSample.objects.filter(name="Granite").exists()
+        assert not RockSample.all_objects.filter(name="Granite").exists()
 
 
 class TestSampleNameIgnored:
     """The sample name of a measurement file is written for readers and never read."""
 
-    def test_a_sample_name_column_changes_nothing(self, run_import, open_dataset):
-        sample = RockSampleFactory(dataset=open_dataset, local_id="S-1", name="Real")
+    def test_a_sample_name_column_changes_nothing(self, run_import, released_dataset):
+        sample = RockSampleFactory(
+            dataset=released_dataset, local_id="S-1", name="Real"
+        )
         row = {"sample": sample.uuid, "element": "Fe", "concentration_ppm": "1.5"}
 
         _, plain = run_import(XRFMeasurement, [row], dry_run=True)
@@ -442,10 +444,11 @@ class TestSampleCache:
     """A file asks the database once for each sample its cells name."""
 
     @pytest.fixture
-    def samples(self, open_dataset):
-        """Three samples of the dataset."""
+    def samples(self, released_dataset):
+        """Three samples anyone may see."""
         return [
-            RockSampleFactory(dataset=open_dataset, local_id=f"S-{n}") for n in range(3)
+            RockSampleFactory(dataset=released_dataset, local_id=f"S-{n}")
+            for n in range(3)
         ]
 
     def cost_of(self, schema, dataset, cells):
@@ -457,43 +460,43 @@ class TestSampleCache:
         return len(queries)
 
     def test_more_rows_over_the_same_samples_cost_no_more_lookups(
-        self, open_dataset, samples
+        self, released_dataset, samples
     ):
         schema = registry.get_for_model(XRFMeasurement).get_table_schema()
         distinct = [sample.uuid for sample in samples]
 
-        self.cost_of(schema, open_dataset, distinct)  # warms process-wide caches
-        once = self.cost_of(schema, open_dataset, distinct)
-        many = self.cost_of(schema, open_dataset, distinct * 3)
+        self.cost_of(schema, released_dataset, distinct)  # warms process-wide caches
+        once = self.cost_of(schema, released_dataset, distinct)
+        many = self.cost_of(schema, released_dataset, distinct * 3)
 
         assert many == once
 
     def test_a_cell_read_twice_asks_nothing_the_second_time(
-        self, open_dataset, samples, django_assert_num_queries
+        self, released_dataset, samples, django_assert_num_queries
     ):
         schema = registry.get_for_model(XRFMeasurement).get_table_schema()
-        widget = schema.get("sample").widget(dataset=open_dataset)
+        widget = schema.get("sample").widget(dataset=released_dataset)
         widget.clean("S-1")
 
         with django_assert_num_queries(0):
             assert widget.clean("S-1") == samples[1]
 
     def test_a_refused_cell_is_refused_again_without_asking(
-        self, open_dataset, django_assert_num_queries
+        self, released_dataset, django_assert_num_queries
     ):
         schema = registry.get_for_model(XRFMeasurement).get_table_schema()
-        widget = schema.get("sample").widget(dataset=open_dataset)
+        widget = schema.get("sample").widget(dataset=released_dataset)
         with pytest.raises(ValueError):
             widget.clean("nobody")
 
         with django_assert_num_queries(0), pytest.raises(ValueError):
             widget.clean("nobody")
 
-    def test_a_new_widget_starts_with_an_empty_cache(self, open_dataset, samples):
+    def test_a_new_widget_starts_with_an_empty_cache(self, released_dataset, samples):
         schema = registry.get_for_model(XRFMeasurement).get_table_schema()
-        schema.get("sample").widget(dataset=open_dataset).clean("S-1")
+        schema.get("sample").widget(dataset=released_dataset).clean("S-1")
 
-        fresh = schema.get("sample").widget(dataset=open_dataset)
+        fresh = schema.get("sample").widget(dataset=released_dataset)
 
         assert fresh.clean("S-1") == samples[1]
         assert len(fresh.found) == 1
@@ -539,7 +542,7 @@ class TestChangedCells:
 
     def test_changed_cells_compares_the_columns_the_row_has(self, rock):
         schema = registry.get_for_model(RockSample).get_table_schema()
-        after = RockSample.objects.get(pk=rock.pk)
+        after = RockSample.all_objects.get(pk=rock.pk)
         after.rock_type = "basalt"
         after.weight_grams = 99
 
@@ -600,9 +603,9 @@ class TestEveryRegisteredType:
     """Every registered sample and measurement type imports a file (FS-018 US-1 scenario 8)."""
 
     @pytest.fixture
-    def anchor(self, open_dataset):
-        """A sample of the dataset, for the measurements to be made on."""
-        return RockSampleFactory(dataset=open_dataset, local_id="ANCHOR")
+    def anchor(self, released_dataset):
+        """A sample anyone may see, for the measurements to be made on."""
+        return RockSampleFactory(dataset=released_dataset, local_id="ANCHOR")
 
     def row_for(self, schema, anchor):
         """Fill every required column of a type from the schema's examples."""
@@ -632,7 +635,7 @@ class TestEveryRegisteredType:
                         or [error.error for error in result.rows[0].errors],
                     )
                 )
-            elif model.objects.filter(local_id=row["local_id"]).count() != 1:
+            elif model.all_objects.filter(local_id=row["local_id"]).count() != 1:
                 problems.append((model.__name__, "not stored once"))
 
         assert problems == []

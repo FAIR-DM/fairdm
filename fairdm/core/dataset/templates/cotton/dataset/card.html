@@ -90,8 +90,8 @@
             {% endfor %}
           </span>
         {% endif %}
-        {% if object.project_id %}
-          {# The project sits in the slot the project card gives its owner. It is a span, not a nested `<a>`, because the whole card is already a link. #}
+        {% if object.project_id and object.project.open_to_everyone %}
+          {# The project sits in the slot the project card gives its owner. It is a span, not a nested `<a>`, because the whole card is already a link. A public dataset can sit in a private project, which is never named on a card. #}
           <span class="record-card__parent">
             <c-icon name="project" />
             <span>{{ object.project.name }}</span>

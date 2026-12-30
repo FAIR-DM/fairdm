@@ -215,8 +215,8 @@ class JsonLd:
         dataset = self.overview.base_object
         user = self.overview.request.user
         types = self.overview.get_record_types(
-            Sample.objects.filter(dataset=dataset).visible_to(user),
-            Measurement.objects.filter(dataset=dataset).visible_to(user),
+            Sample.all_objects.filter(dataset=dataset).visible_to(user),
+            Measurement.all_objects.filter(dataset=dataset).visible_to(user),
         )
         return [label for record_type in types for label in record_type["fields"]]
 

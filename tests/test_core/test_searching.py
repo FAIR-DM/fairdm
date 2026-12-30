@@ -65,15 +65,15 @@ class TestMatchingWordsMistypedOrCutShort:
     def test_a_project_is_found_by_the_start_of_a_word_or_a_word_with_a_letter_wrong(
         self, projects, term
     ):
-        found = listed(ProjectFilter, Project.objects.all(), term)
+        found = listed(ProjectFilter, Project.all_objects.all(), term)
 
         assert names(found) == ["Sediment cores of the northern lakes"]
 
     def test_a_term_that_resembles_no_word_finds_nothing(self, projects):
-        assert listed(ProjectFilter, Project.objects.all(), "quartzite") == []
+        assert listed(ProjectFilter, Project.all_objects.all(), "quartzite") == []
 
     def test_a_short_term_still_matches_inside_a_word(self, projects):
-        found = listed(ProjectFilter, Project.objects.all(), "lt")
+        found = listed(ProjectFilter, Project.all_objects.all(), "lt")
 
         assert names(found) == ["Basalt flows"]
 
@@ -82,13 +82,13 @@ class TestMatchingWordsMistypedOrCutShort:
             name="Unrelated", local_id="CORE-0042", dataset=DatasetFactory()
         )
 
-        assert sample in listed(SampleFilter, type(sample).objects.all(), "core-00")
+        assert sample in listed(SampleFilter, type(sample).all_objects.all(), "core-00")
 
     def test_an_identifier_one_letter_off_finds_no_other_record(self):
         dataset = DatasetFactory()
         ConcreteSampleFactory(name="One", local_id="ROCK-001", dataset=dataset)
 
-        found = listed(SampleFilter, ConcreteSample.objects.all(), "ROCK-002")
+        found = listed(SampleFilter, ConcreteSample.all_objects.all(), "ROCK-002")
 
         assert found == []
 
@@ -114,7 +114,7 @@ class TestClosestMatchesFirst:
         public_project("Aa granitic gneiss")
         public_project("Granite")
 
-        found = listed(ProjectFilter, Project.objects.all(), "granite")
+        found = listed(ProjectFilter, Project.all_objects.all(), "granite")
 
         assert names(found) == ["Granite", "Aa granitic gneiss"]
 
@@ -122,7 +122,7 @@ class TestClosestMatchesFirst:
         for name in ("c granite", "a granite", "b granite"):
             public_project(name)
 
-        found = listed(ProjectFilter, Project.objects.all(), "granite")
+        found = listed(ProjectFilter, Project.all_objects.all(), "granite")
 
         assert names(found) == ["a granite", "b granite", "c granite"]
 
@@ -130,7 +130,7 @@ class TestClosestMatchesFirst:
         public_project("Aa granitic gneiss")
         public_project("Granite")
 
-        found = listed(ProjectFilter, Project.objects.all(), "granite", o="-name")
+        found = listed(ProjectFilter, Project.all_objects.all(), "granite", o="-name")
 
         assert names(found) == ["Granite", "Aa granitic gneiss"]
 
@@ -138,7 +138,7 @@ class TestClosestMatchesFirst:
         public_project("Aa granitic gneiss")
         public_project("Granite")
 
-        found = listed(ProjectFilter, Project.objects.all(), "granite", o="name")
+        found = listed(ProjectFilter, Project.all_objects.all(), "granite", o="name")
 
         assert names(found) == ["Aa granitic gneiss", "Granite"]
 
@@ -148,7 +148,7 @@ class TestTheHeaderAndTheListAgree:
         for name in ("Aa granitic gneiss", "Granite", "Basalt", "Granit quarry"):
             ProjectFactory(name=name, visibility=Visibility.PUBLIC)
 
-        from_list = listed(ProjectFilter, Project.objects.get_visible(), "granite")
+        from_list = listed(ProjectFilter, Project.all_objects.released(), "granite")
 
         assert kind_results("projects", "granite") == from_list
 
@@ -185,7 +185,7 @@ class TestTheApiSearch:
         from_api = self.search(client, "api:project-list", "granite")
 
         assert from_api == ["Granite", "Aa granitic gneiss"]
-        portal = listed(ProjectFilter, Project.objects.get_visible(), "granite")
+        portal = listed(ProjectFilter, Project.all_objects.released(), "granite")
         assert from_api == names(portal)
 
     def test_the_answer_holds_only_what_the_caller_may_see(self, client):

@@ -26,7 +26,7 @@ from ..abstract import (
     AbstractIdentifier,
     VisibleModel,
 )
-from ..managers import RecordLevelMixin, no_private_project
+from ..managers import RecordLevelMixin, ReleasedRecordsManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -137,50 +137,24 @@ class DatasetQuerySet(RecordLevelMixin, QuerySet):
     dataset.
     """
 
-    def get_visible(self) -> "DatasetQuerySet":
-        """Return the public datasets that are not inside a private project.
+    every_record_permissions = ("dataset.view_dataset",)
 
-        A private project hides everything beneath it, so a public dataset in one is left out.
-        A dataset with no project counts on its own visibility.
+    def released(self) -> "DatasetQuerySet":
+        """Return the public datasets, which anyone may open.
 
-        Returns:
-            The datasets a profile or a public listing may name.
-        """
-        return self.filter(visibility=Visibility.PUBLIC).outside_private_projects()
-
-    def outside_private_projects(self) -> "DatasetQuerySet":
-        """Return the datasets no private project hides.
+        A dataset's own visibility decides; its project's has no bearing.
 
         Returns:
-            The datasets with no project or a public one.
+            The public datasets.
         """
-        return self.filter(no_private_project())
-
-    def visible_to(self, user=None) -> "DatasetQuerySet":
-        """Return the datasets the user may see.
-
-        Those ``get_visible()`` returns, and those the user holds a level on, on the
-        dataset or on its project. A user whom ``view_dataset`` reaches on every record,
-        as it does a superuser or a Data Curator, sees every dataset. Call it on
-        ``all_objects``: the default manager excludes private datasets.
-
-        Args:
-            user: The user, or ``None``, the default, for a visitor.
-
-        Returns:
-            The datasets the user may see.
-        """
-        from fairdm.contributors.choices import ContributionLevel
-
-        held: DatasetQuerySet = self.accessible_to(user, ContributionLevel.VIEW)
-        return self.get_visible() | held
+        return self.filter(visibility=Visibility.PUBLIC)
 
     def published(self) -> "DatasetQuerySet":
         """Return the datasets whose ``published`` flag is set.
 
-        Call it on ``all_objects``, not ``objects``: the default manager excludes private
-        datasets, and a published private dataset is an ordinary state a related-record
-        filter must still offer.
+        Call it on ``all_objects``, not ``objects``: the default manager excludes
+        private datasets, and a dataset published before publishing made it public may
+        still be private.
 
         Returns:
             The published datasets.
@@ -242,18 +216,11 @@ class DatasetQuerySet(RecordLevelMixin, QuerySet):
         )
 
 
-class DatasetManager(models.Manager.from_queryset(DatasetQuerySet)):  # type: ignore[misc]
-    """The default manager for ``Dataset``, which excludes private datasets.
-
-    Built from ``DatasetQuerySet`` so the queryset helpers work on the default manager too.
-    Forward relations and the deletion collector use the unfiltered base manager, so following a
-    relation to a private dataset, or cascading a deletion to one, is unaffected.
-    """
-
-    def get_queryset(self) -> DatasetQuerySet:
-        """Exclude private datasets."""
-        queryset: DatasetQuerySet = super().get_queryset()
-        return queryset.exclude(visibility=Visibility.PRIVATE)
+class DatasetManager(
+    ReleasedRecordsManager,
+    models.Manager.from_queryset(DatasetQuerySet),  # type: ignore[misc]
+):
+    """The default manager for ``Dataset``, which excludes private datasets."""
 
 
 class Dataset(VisibleModel):
@@ -295,9 +262,9 @@ class Dataset(VisibleModel):
         default=False,
         db_index=True,
         help_text=_(
-            "Whether the data beneath this dataset may be shown publicly. "
-            "Independent of visibility, which governs metadata only. Set in "
-            "the Django admin."
+            "Whether the dataset is published: its samples and measurements are shown "
+            "to everyone. Publishing makes the dataset public, and a published dataset "
+            "cannot be made private. Set in the Django admin."
         ),
     )
 
@@ -354,27 +321,68 @@ class Dataset(VisibleModel):
 
     @property
     def open_to_everyone(self) -> bool:
-        """Whether anyone may open this dataset: it is public and no private project hides it."""
-        return self.visibility == Visibility.PUBLIC and (
-            self.project is None or self.project.visibility == Visibility.PUBLIC
-        )
+        """Whether anyone may open this dataset: it is public, whatever its project."""
+        return self.visibility == Visibility.PUBLIC
 
     @property
     def data_is_public(self) -> bool:
-        """Whether this dataset's own flags release its samples and measurements.
+        """Whether this dataset releases its records to everyone: public and published.
 
-        Publishing is meant to make a dataset public, so a published dataset should never be
-        private. The two fields are still set separately, so both are checked. A private project
-        above still hides the records from anyone without a level, which ``visible_to`` applies.
+        Publishing makes a dataset public, and a published dataset cannot be made
+        private. A dataset published before that rule may still be private, so both are
+        checked.
         """
         return self.visibility == Visibility.PUBLIC and self.published
 
     def clean(self):
-        """Refuse a change of project that would leave the dataset with nobody to manage it."""
+        """Refuse a published dataset made private, or a move leaving no manager."""
         super().clean()
         from fairdm.contributors.access import RecordAccess
 
+        if self.makes_published_private():
+            raise ValidationError({"visibility": self.published_stays_public_message()})
         RecordAccess(self).refuse_move_without_manager("project")
+
+    def makes_published_private(self) -> bool:
+        """Say whether this unsaved change makes a published dataset private.
+
+        Returns:
+            True when the dataset is published and its visibility has just been set to
+            something other than public.
+        """
+        return (
+            self.pk is not None
+            and bool(self.tracker.previous("published"))
+            and self.tracker.has_changed("visibility")
+            and self.visibility != Visibility.PUBLIC
+        )
+
+    @staticmethod
+    def published_stays_public_message() -> str:
+        """The reason given when a published dataset is made private.
+
+        Returns:
+            The message, translated.
+        """
+        return gettext(
+            "A published dataset stays public: other people may cite it. "
+            "Only a granted "
+            "takedown request can withdraw it."
+        )
+
+    def save(self, *args, **kwargs):
+        """Save the dataset, making it public when it is marked published.
+
+        Args:
+            *args: Positional arguments for ``Model.save``.
+            **kwargs: Keyword arguments for ``Model.save``.
+        """
+        if self.published and self.tracker.has_changed("published"):
+            self.visibility = Visibility.PUBLIC
+            update_fields = kwargs.get("update_fields")
+            if update_fields is not None and "visibility" not in update_fields:
+                kwargs["update_fields"] = [*update_fields, "visibility"]
+        super().save(*args, **kwargs)
 
     def get_absolute_url(self):
         """Return the URL of the dataset's registered overview page."""
@@ -387,8 +395,11 @@ class Dataset(VisibleModel):
         Returns:
             True when at least one sample or measurement hangs beneath the dataset.
         """
-        sample_pks = self.samples.values("pk")
-        measurement_pks = self.measurements.values("pk")
+        from fairdm.core.measurement.models import Measurement
+        from fairdm.core.sample.models import Sample
+
+        sample_pks = Sample.all_objects.filter(dataset=self).values("pk")
+        measurement_pks = Measurement.all_objects.filter(dataset=self).values("pk")
         return sample_pks.union(measurement_pks).exists()
 
     def spatial_coverage(self, user=None):
@@ -408,9 +419,9 @@ class Dataset(VisibleModel):
         from fairdm.core.sample.models import Sample
         from fairdm.location.coverage import spatial_coverage
 
-        samples = Sample.objects.filter(dataset=self).visible_to(user)
+        samples = Sample.all_objects.filter(dataset=self).visible_to(user)
         measurements = (
-            Measurement.objects.filter(dataset=self)
+            Measurement.all_objects.filter(dataset=self)
             .visible_to(user)
             .with_effective_location(user)
         )
@@ -420,17 +431,28 @@ class Dataset(VisibleModel):
 
 
 class PublishedDatasetProtect(Exception):
-    """Raised before a dataset is deleted while its ``published`` flag is set.
+    """Raised before a published dataset, or a sample or measurement in one, is deleted.
 
     Args:
         dataset: The published dataset that blocks the deletion.
+        record: The sample or measurement being deleted, or ``None`` when it is the
+            dataset.
     """
 
-    def __init__(self, dataset):
+    def __init__(self, dataset, record=None):
         self.dataset = dataset
-        super().__init__(
-            gettext("A published dataset cannot be deleted: other people may cite it.")
-        )
+        self.record = record
+        if record is None:
+            message = gettext(
+                "A published dataset cannot be deleted: other people may cite it."
+            )
+        else:
+            message = gettext(
+                "The samples and measurements of a published dataset cannot be "
+                "deleted: "
+                "other people may cite them."
+            )
+        super().__init__(message)
 
 
 @receiver(pre_delete, sender=Dataset)
@@ -450,6 +472,25 @@ def prevent_published_dataset_deletion(sender, instance, **kwargs):
     """
     if instance.published:
         raise PublishedDatasetProtect(instance)
+
+
+def prevent_published_record_deletion(sender, instance, **kwargs):
+    """Block deleting a sample or measurement of a published dataset, by any route.
+
+    Connected to ``pre_delete`` for ``Sample`` and ``Measurement``. Every type a portal
+    registers deletes its base row too, so the one connection covers them all.
+
+    Args:
+        sender: The Sample or Measurement model class.
+        instance: The record being deleted.
+        **kwargs: Additional signal arguments.
+
+    Raises:
+        PublishedDatasetProtect: The record's dataset is published.
+    """
+    dataset = Dataset.all_objects.filter(pk=instance.dataset_id, published=True).first()
+    if dataset is not None:
+        raise PublishedDatasetProtect(dataset, record=instance)
 
 
 class DatasetDescription(AbstractDescription):

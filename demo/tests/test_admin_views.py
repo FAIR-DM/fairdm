@@ -35,7 +35,7 @@ def sample(db):
 @pytest.fixture
 def rock_sample(db):
     dataset = DatasetFactory()
-    return RockSample.objects.create(
+    return RockSample.all_objects.create(
         name="Test Rock Sample",
         dataset=dataset,
         rock_type="Igneous",
@@ -49,7 +49,7 @@ def rock_sample(db):
 @pytest.fixture
 def water_sample(db):
     dataset = DatasetFactory()
-    return WaterSample.objects.create(
+    return WaterSample.all_objects.create(
         name="Test Water Sample",
         dataset=dataset,
         water_source="River",
@@ -63,7 +63,7 @@ def water_sample(db):
 
 @pytest.fixture
 def example_measurement(db, sample):
-    return ExampleMeasurement.objects.create(
+    return ExampleMeasurement.all_objects.create(
         name="Test Example Measurement",
         sample=sample,
         dataset=sample.dataset,
@@ -76,7 +76,7 @@ def example_measurement(db, sample):
 
 @pytest.fixture
 def xrf_measurement(db, sample):
-    return XRFMeasurement.objects.create(
+    return XRFMeasurement.all_objects.create(
         name="Test XRF Measurement",
         sample=sample,
         dataset=sample.dataset,

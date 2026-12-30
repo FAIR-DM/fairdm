@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import contextlib
 import copy
 from typing import TYPE_CHECKING, Any, cast
 
 import django_filters
-from django.core.exceptions import FieldDoesNotExist
+from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
 from django.db.models import Model, Q
 from django.db.models.constants import LOOKUP_SEP
 from django.utils.text import format_lazy
@@ -23,15 +22,14 @@ from rest_framework.filters import BaseFilterBackend
 from fairdm.autocomplete.filters import RecordMultipleFilter
 from fairdm.contributors.access import RecordAccess
 from fairdm.contributors.choices import (
-    ContributionLevel,
     IdentifierLookup,
     OrganizationType,
 )
-from fairdm.contributors.models import Affiliation, Organization, Person
-from fairdm.core.managers import no_private_project, released_to_everyone
+from fairdm.contributors.models import Affiliation, Contributor, Organization, Person
+from fairdm.core.managers import released_to_everyone
 from fairdm.core.models import Dataset, Project, Sample
 from fairdm.core.searching import RankedSearchFilter, SearchFields
-from fairdm.core.utils import get_objects_for_user
+from fairdm.utils.choices import Visibility
 
 if TYPE_CHECKING:
     from rest_framework.request import Request
@@ -39,59 +37,53 @@ if TYPE_CHECKING:
 
 
 def get_public_filter(model) -> Q:
-    """Return a queryset condition that selects publicly-visible records.
+    """Return the condition for the rows of a model that anyone may see.
 
-    Project and Dataset carry an integer ``visibility`` field, and a private project also hides
-    the datasets in it. Sample and Measurement have none: they are public when their dataset is
-    public and published and no private project hides it, as the portal has it.
+    A project or dataset is public when its own visibility is public; a project's
+    visibility has no bearing on its datasets. A sample or measurement is public when
+    its own dataset is public and published. People, organisations and affiliations are
+    listed to everyone, and the people list leaves accounts out in its own queryset.
 
     Args:
-        model: The model class to build the filter for.
+        model: The model class, or a registered sample or measurement type.
 
     Returns:
-        A ``Q`` to pass to ``queryset.filter()``, or an empty ``Q`` when the model has no
-        known visibility field and filtering should be skipped.
+        A ``Q`` to pass to ``queryset.filter()``. An empty ``Q`` for people,
+        organisations and affiliations.
+
+    Raises:
+        ImproperlyConfigured: The model is none of these, so no rule says who may see
+            its rows. A viewset serving it narrows its own queryset and names its own
+            ``filter_backends``.
     """
-    from django.db.models import IntegerField
+    from fairdm.core.measurement.models import Measurement
 
-    with contextlib.suppress(Exception):
-        field = model._meta.get_field("visibility")
-        if isinstance(field, IntegerField):
-            from fairdm.utils.choices import Visibility
-
-            public = Q(visibility=Visibility.PUBLIC)
-            if issubclass(model, Dataset):
-                return public & no_private_project()
-            return public
-
-    with contextlib.suppress(Exception):
-        model._meta.get_field("dataset")
+    core = getattr(model, "type_of", None) or model
+    if issubclass(core, (Project, Dataset)):
+        return Q(visibility=Visibility.PUBLIC)
+    if issubclass(core, (Sample, Measurement)):
         return released_to_everyone()
-
-    return Q()
+    if issubclass(core, (Contributor, Affiliation)):
+        return Q()
+    msg = (
+        f"FairDMVisibilityFilter cannot decide who may see {model._meta.label} rows. "
+        "Give the viewset that serves it its own filter_backends, and narrow its "
+        "queryset."
+    )
+    raise ImproperlyConfigured(msg)
 
 
 class FairDMVisibilityFilter(BaseFilterBackend):
     """Queryset-level visibility filter for FairDM API list endpoints.
 
-    Restricts list querysets to objects the requesting user can see:
-
-    - Projects with ``visibility=PUBLIC`` are always included, and so are datasets unless a
-      private project hides them. Samples and
-      measurements are included when their dataset is public and published and no private
-      project hides it: a public dataset that is not published shows its own record and keeps
-      its data back.
-    - Records the user holds at least the view level on, directly or from the dataset or
-      project above, are also included. Rows that django-guardian stores for a project, dataset,
-      sample or measurement grant nothing.
-    - For any other model, records where the user holds a stored guardian 'view' permission.
-
-    Both sets are combined in one query to avoid N+1 queries.
-
-    For models with no known visibility mechanism (such as Organization), the
-    filter returns the full queryset, making all records publicly accessible. The people
-    list leaves accounts out in its own queryset.
-    Override ``filter_queryset()`` in a viewset subclass for stricter filtering.
+    A project, dataset, sample or measurement list holds the records
+    ``all_objects.visible_to(user)`` returns for the caller: those released to everyone
+    (:func:`get_public_filter`) and those the caller holds at least the view level on,
+    on the record or a record above it. Rows that django-guardian stores for these
+    records grant nothing. People, organisations and affiliations are listed to
+    everyone; the people list leaves accounts out in its own queryset. Any other model
+    raises ``ImproperlyConfigured``, so a portal's own viewset names its own
+    ``filter_backends``.
 
     This replaces ``ObjectPermissionsFilter`` from ``djangorestframework-guardian``,
     which requires explicit guardian entries for *all* objects and so hides
@@ -111,26 +103,16 @@ class FairDMVisibilityFilter(BaseFilterBackend):
         ).values("pk")
 
     def filter_queryset(self, request: Request, queryset, view: APIView):
-        """Limit the queryset to public records plus those the user may view."""
-        public_filter = get_public_filter(queryset.model)
-
-        if not public_filter:
-            return queryset
-
-        if request.user and request.user.is_authenticated:
-            public_qs = queryset.filter(public_filter)
-            model = queryset.model
-            core = getattr(model, "type_of", None) or model
-            if RecordAccess.is_core_model(core):
-                manager = getattr(core, "all_objects", core.objects)
-                held = manager.accessible_to(request.user, ContributionLevel.VIEW)
-                permitted_qs = queryset.filter(pk__in=held.values("pk"))
-            else:
-                view_perm = f"{model._meta.app_label}.view_{model._meta.model_name}"
-                permitted_qs = get_objects_for_user(request.user, view_perm, queryset)
-            return (public_qs | permitted_qs).distinct()
-
-        return queryset.filter(public_filter)
+        """Limit the queryset to the records the user may see (``visible_to``)."""
+        model = queryset.model
+        core = getattr(model, "type_of", None) or model
+        if not RecordAccess.is_core_model(core):
+            return queryset.filter(get_public_filter(model))
+        user = getattr(request, "user", None)
+        if user is None or not user.is_authenticated:
+            return queryset.filter(get_public_filter(core))
+        visible = core.all_objects.visible_to(user)
+        return queryset.filter(pk__in=visible.values("pk"))
 
 
 def search_filter(fields, searched):
@@ -263,13 +245,13 @@ class SampleFilterSet(DatasetFilterSet):
     sample = django_filters.ModelChoiceFilter(
         field_name="sample",
         to_field_name="uuid",
-        queryset=Sample.objects.none(),
+        queryset=Sample.all_objects.none(),
     )
 
     def __init__(self, *args, **kwargs):
         """Offer only the samples the requesting user may see."""
         super().__init__(*args, **kwargs)
-        self.filters["sample"].queryset = self.visible(Sample.objects.all())
+        self.filters["sample"].queryset = self.visible(Sample.all_objects.all())
 
 
 class ChangedSinceFilterSet(django_filters.FilterSet):
@@ -495,7 +477,7 @@ class ContributorRecordsFilterSet(django_filters.FilterSet):
             if issubclass(queryset.model, Project)
             else contributor.datasets
         )
-        return queryset.filter(pk__in=credited.get_visible().values("pk"))
+        return queryset.filter(pk__in=credited.released().values("pk"))
 
 
 class ProjectRecordsFilterSet(ContributorRecordsFilterSet):

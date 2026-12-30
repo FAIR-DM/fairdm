@@ -78,7 +78,7 @@ def _context(measurement, user=None):
     request.site = Site.objects.get_current()
     plugin = Overview(registered_model=Measurement)
     plugin.setup(request, uuid=str(measurement.uuid))
-    plugin.base_object = Measurement.objects.get(pk=measurement.pk)
+    plugin.base_object = Measurement.all_objects.get(pk=measurement.pk)
     return plugin.get_context_data()
 
 
@@ -415,7 +415,7 @@ class TestOverviewSiblings:
             3, dataset=xrf.dataset, sample=xrf.sample
         )
         for day, measurement in enumerate(others, start=1):
-            Measurement.objects.filter(pk=measurement.pk).update(
+            Measurement.all_objects.filter(pk=measurement.pk).update(
                 added=datetime(2026, 1, day, tzinfo=UTC)
             )
 

@@ -79,7 +79,7 @@ class ContributorSeed(BaseCommand):
         institute = self.organization("Karlsruhe Institute of Technology")
         survey = self.organization("Landesamt für Geologie, Rohstoffe und Bergbau")
 
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name=PROJECT,
             status=ProjectStatus.IN_PROGRESS,
             visibility=Visibility.PUBLIC,

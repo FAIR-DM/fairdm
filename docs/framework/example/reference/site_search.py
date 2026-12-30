@@ -17,7 +17,7 @@ def a_kind_of_sediment_cores():
         ordering = ("name", "pk")
 
         def records(self, user):
-            return Sample.objects.visible_to(user)
+            return Sample.all_objects.visible_to(user)
 
         def describe(self, item):
             return "Sediment core", item.local_id

@@ -31,7 +31,7 @@ def seed(*options):
 def addresses():
     """The address of every record seeded before the curator's, to compare before and after."""
     records = [
-        *Project.objects.filter(name=PROJECT),
+        *Project.all_objects.filter(name=PROJECT),
         *Dataset.all_objects.filter(project__name=PROJECT),
         *Dataset.all_objects.filter(project=None).exclude(name=STEP_IN),
     ]

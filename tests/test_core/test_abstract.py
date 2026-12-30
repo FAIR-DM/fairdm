@@ -394,7 +394,7 @@ class TestGetApiUrl:
 
         sample = RockSampleFactory.create()
 
-        bare = Sample.objects.non_polymorphic().get(pk=sample.pk)
+        bare = Sample.all_objects.non_polymorphic().get(pk=sample.pk)
 
         assert type(bare) is Sample
         assert bare.get_api_url() == sample.get_api_url()

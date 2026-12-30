@@ -194,7 +194,9 @@ A person opens an import that went wrong and undoes it: what it added is deleted
 4. **Given** an undo asked for, **When** a record changes between the page and the undo, **Then** the undo is refused, nothing is changed, and the import's page names the records in the way.
 5. **Given** an undone import, **When** the dataset's samples and measurements are read, **Then** they hold the same values as before the import.
 
-### US-13 — A user on a published dataset's team finds no import offered
+### US-13 — A user on a published dataset's team finds no import offered — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1067
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/913
 

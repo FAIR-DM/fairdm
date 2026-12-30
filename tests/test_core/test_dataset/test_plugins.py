@@ -370,34 +370,34 @@ def in_private_project():
 
 
 @pytest.mark.django_db
-class TestAPrivateProjectHidesThePublicDatasetsInIt:
-    ADDRESSES = (
-        "dataset:overview",
-        "dataset:edit",
-        "dataset:descriptions",
-        "dataset:delete",
-    )
-
+class TestAPrivateProjectDoesNotHideThePublicDatasetsInIt:
     def addresses_of(self, dataset):
         overview = reverse("dataset:overview", kwargs={"uuid": dataset.uuid})
-        return [
-            *(reverse(name, kwargs={"uuid": dataset.uuid}) for name in self.ADDRESSES),
-            f"{overview}contributors/",
-        ]
+        return [overview, f"{overview}contributors/"]
 
-    def test_an_anonymous_visitor_gets_not_found_at_every_address(
+    def test_an_anonymous_visitor_opens_every_page_and_is_not_shown_the_project(
         self, client, in_private_project
     ):
         for address in self.addresses_of(in_private_project):
-            assert client.get(address).status_code == 404, address
+            response = client.get(address)
+            assert response.status_code == 200, address
+            assert (
+                in_private_project.project.get_absolute_url()
+                not in response.content.decode()
+            ), address
 
-    def test_a_signed_in_stranger_gets_not_found_at_every_address(
+    def test_a_signed_in_stranger_opens_every_page_and_is_not_shown_the_project(
         self, client, in_private_project
     ):
         client.force_login(UserFactory())
 
         for address in self.addresses_of(in_private_project):
-            assert client.get(address).status_code == 404, address
+            response = client.get(address)
+            assert response.status_code == 200, address
+            assert (
+                in_private_project.project.get_absolute_url()
+                not in response.content.decode()
+            ), address
 
     @pytest.mark.parametrize("held_on", ["dataset", "project"])
     def test_a_level_on_the_dataset_or_its_project_opens_the_dataset(
@@ -418,12 +418,10 @@ class TestAPrivateProjectHidesThePublicDatasetsInIt:
 
         assert response.status_code == 200
 
-    def test_a_sample_inside_is_not_found_for_a_visitor(
-        self, client, in_private_project
-    ):
+    def test_a_sample_inside_is_found_for_a_visitor(self, client, in_private_project):
         sample = RockSampleFactory(dataset=in_private_project)
 
-        assert client.get(sample.get_absolute_url()).status_code == 404
+        assert client.get(sample.get_absolute_url()).status_code == 200
 
 
 def _page(client, dataset):
@@ -511,10 +509,10 @@ def holding(django_db_setup, django_db_blocker):
                 for n in (1, 2)
             ]
             XRFMeasurementFactory.create_batch(2, dataset=dataset, sample=rocks[0])
-            Sample.objects.filter(dataset=dataset).update(
+            Sample.all_objects.filter(dataset=dataset).update(
                 added=datetime(2026, 1, 15, tzinfo=UTC)
             )
-            Measurement.objects.filter(dataset=dataset).update(
+            Measurement.all_objects.filter(dataset=dataset).update(
                 added=datetime(2026, 3, 15, tzinfo=UTC)
             )
             yield dataset
@@ -819,8 +817,8 @@ class TestOverviewCharts:
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample
 
-        Sample.objects.update(added=datetime(2026, 1, 15, tzinfo=UTC))
-        Measurement.objects.update(added=datetime(2026, 1, 20, tzinfo=UTC))
+        Sample.all_objects.update(added=datetime(2026, 1, 15, tzinfo=UTC))
+        Measurement.all_objects.update(added=datetime(2026, 1, 20, tzinfo=UTC))
         context = _context(holding, _team_member(holding))
 
         assert context["mix"] is not None
@@ -1250,9 +1248,9 @@ class TestOverviewSchemaOrgDescription:
         assert data["@type"] == "Dataset"
         assert data["variableMeasured"]
         serialised = json.dumps(data)
-        for sample in Sample.objects.filter(dataset=holding):
+        for sample in Sample.all_objects.filter(dataset=holding):
             assert sample.name not in serialised
-        for measurement in XRFMeasurement.objects.filter(dataset=holding):
+        for measurement in XRFMeasurement.all_objects.filter(dataset=holding):
             assert str(measurement.concentration_ppm) not in serialised
 
     def test_a_dataset_holding_nothing_names_no_variables(self, client):

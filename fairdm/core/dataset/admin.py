@@ -13,7 +13,7 @@ from literature.models import Item
 from fairdm.core.vocabularies import ABSTRACT, DOI
 
 from ..formsets import date_ordering_formset
-from ..inlines import OneRowPerTypeInline
+from ..inlines import OneRowPerTypeInline, RecordAdminMixin, RecordListFilter
 from .models import Dataset, DatasetDate, DatasetDescription, DatasetIdentifier
 
 
@@ -55,7 +55,7 @@ class IdentifierInline(OneRowPerTypeInline):
 
 
 @admin.register(Dataset)
-class DatasetAdmin(admin.ModelAdmin):
+class DatasetAdmin(RecordAdminMixin, admin.ModelAdmin):
     """Admin for datasets.
 
     Bulk visibility changes are deliberately absent, so a private dataset cannot be exposed by
@@ -74,7 +74,7 @@ class DatasetAdmin(admin.ModelAdmin):
         "has_doi",
         "published",
     )
-    list_filter = ("project", "license", "visibility", "published")
+    list_filter = (("project", RecordListFilter), "license", "visibility", "published")
     readonly_fields = ("uuid", "added", "modified")
     autocomplete_fields = ("project", "reference")
 
@@ -122,32 +122,23 @@ class DatasetAdmin(admin.ModelAdmin):
 
     def get_queryset(self, request):
         """Include private datasets and annotate the abstract and DOI flags."""
-        # The default manager hides private datasets, and the admin must see them all.
         # The annotations avoid one `.exists()` query per row for `has_abstract` and `has_doi`.
-        return Dataset.all_objects.all().annotate(
-            _has_abstract=Exists(
-                DatasetDescription.objects.filter(related=OuterRef("pk"), type=ABSTRACT)
-            ),
-            _has_doi=Exists(
-                DatasetIdentifier.objects.filter(related=OuterRef("pk"), type=DOI)
-            ),
+        return (
+            super()
+            .get_queryset(request)
+            .annotate(
+                _has_abstract=Exists(
+                    DatasetDescription.objects.filter(
+                        related=OuterRef("pk"), type=ABSTRACT
+                    )
+                ),
+                _has_doi=Exists(
+                    DatasetIdentifier.objects.filter(related=OuterRef("pk"), type=DOI)
+                ),
+            )
         )
 
     @admin.display(boolean=True, description=_("Abstract"))
-    def has_delete_permission(self, request, obj=None):
-        """Refuse deleting a published dataset, so the admin answers as the portal does.
-
-        Args:
-            request: The request.
-            obj: The dataset, or ``None`` on a page about datasets in general.
-
-        Returns:
-            Whether the user may delete.
-        """
-        if obj is not None and obj.published:
-            return False
-        return super().has_delete_permission(request, obj)
-
     def has_abstract(self, obj):
         """Return whether the dataset carries an abstract description."""
         return obj._has_abstract

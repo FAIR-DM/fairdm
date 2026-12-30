@@ -39,7 +39,7 @@ class PublicProjects(PublicRecords):
 
     def items(self):
         """Return the projects anyone may open."""
-        return Project.objects.get_visible().order_by("pk")
+        return Project.objects.released().order_by("pk")
 
 
 class PublicDatasets(PublicRecords):
@@ -55,7 +55,7 @@ class PublicSamples(PublicRecords):
 
     def items(self):
         """Return the samples a visitor may see."""
-        return Sample.objects.visible_to(None).non_polymorphic().order_by("pk")
+        return Sample.all_objects.visible_to(None).non_polymorphic().order_by("pk")
 
 
 class PublicMeasurements(PublicRecords):
@@ -63,7 +63,7 @@ class PublicMeasurements(PublicRecords):
 
     def items(self):
         """Return the measurements a visitor may see."""
-        return Measurement.objects.visible_to(None).non_polymorphic().order_by("pk")
+        return Measurement.all_objects.visible_to(None).non_polymorphic().order_by("pk")
 
 
 SITEMAPS = {

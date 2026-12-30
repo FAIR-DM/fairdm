@@ -40,7 +40,7 @@ def spatial_coverage(*querysets_and_fields):
     Example:
         ```python
         spatial_coverage(
-            (dataset.samples.all(), "location"),
+            (Sample.all_objects.filter(dataset=dataset), "location"),
             (dataset.measurements.with_effective_location(None), "effective_location"),
         )
         ```

@@ -22,9 +22,6 @@ from fairdm.contrib.activity.plugins import ActivityList
 from fairdm.contrib.collections.plugins import Measurements, SampleMeasurements, Samples
 from fairdm.contributors.models import Contributor
 from fairdm.contributors.plugins.organisation import OrganizationMembers
-from fairdm.plugins.base import Plugin, finish_trail, record_kind
-from fairdm.plugins.checks import PluginRegistrationError
-from fairdm.plugins.registration import PluginRegistry
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.editing import EDITING_PAGES, DeleteRecord, RecordEditingPage
 from fairdm.core.measurement.models import Measurement
@@ -40,6 +37,9 @@ from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, ProjectFactory
 from fairdm.plugins import holds_level, is_instance_of, reverse, slugify
 from fairdm.plugins import registry as plugin_registry
+from fairdm.plugins.base import Plugin, finish_trail, record_kind
+from fairdm.plugins.checks import PluginRegistrationError
+from fairdm.plugins.registration import PluginRegistry
 from fairdm.registry import FairDMRegistry, registry
 from fairdm.registry.exceptions import (
     ConfigurationError,
@@ -484,7 +484,7 @@ def test_the_visibility_methods_are_on_both_record_querysets():
     for queryset in (SampleQuerySet, MeasurementQuerySet):
         for method in (
             "published",
-            "outside_private_projects",
+            "released",
             "visible_to",
             "with_level",
         ):

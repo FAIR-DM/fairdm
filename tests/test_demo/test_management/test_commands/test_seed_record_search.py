@@ -33,7 +33,7 @@ class TestSeedRecordSearchRefusesOutsideDevelopment:
         with pytest.raises(CommandError):
             seed()
 
-        assert not Project.objects.filter(name=PRIVATE_PROJECT).exists()
+        assert not Project.all_objects.filter(name=PRIVATE_PROJECT).exists()
 
 
 @pytest.mark.slow
@@ -43,7 +43,7 @@ class TestSeedRecordSearch:
         seed()
 
         regular = Person.objects.get(email="regular.user@example.com")
-        project = Project.objects.get(name=PRIVATE_PROJECT)
+        project = Project.all_objects.get(name=PRIVATE_PROJECT)
         datasets = Dataset.all_objects.filter(name__in=PRIVATE_DATASETS)
         assert project.visibility == Visibility.PRIVATE
         assert datasets.count() == 2
@@ -53,9 +53,9 @@ class TestSeedRecordSearch:
     def test_a_second_run_adds_nothing(self):
         seed()
         counts = (
-            Project.objects.count(),
+            Project.all_objects.count(),
             Dataset.all_objects.count(),
-            Sample.objects.count(),
+            Sample.all_objects.count(),
             Item.objects.count(),
             Person.objects.count(),
         )
@@ -63,9 +63,9 @@ class TestSeedRecordSearch:
         seed()
 
         assert counts == (
-            Project.objects.count(),
+            Project.all_objects.count(),
             Dataset.all_objects.count(),
-            Sample.objects.count(),
+            Sample.all_objects.count(),
             Item.objects.count(),
             Person.objects.count(),
         )
@@ -86,7 +86,7 @@ class TestLargeDataset:
         seed_.large_dataset(count=150)
 
         assert dataset.name == LARGE_DATASET
-        samples = RockSample.objects.filter(dataset=dataset)
+        samples = RockSample.all_objects.filter(dataset=dataset)
         assert samples.count() == 150
-        assert Sample.objects.filter(dataset=dataset).count() == 150
+        assert Sample.all_objects.filter(dataset=dataset).count() == 150
         assert samples.filter(local_id="LC-000150").exists()

@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING, cast
 from rest_framework.exceptions import NotAuthenticated, NotFound
 from rest_framework.permissions import DjangoObjectPermissions
 
+from fairdm.contributors.access import RecordAccess
+
 if TYPE_CHECKING:
     from rest_framework.request import Request
     from rest_framework.views import APIView
@@ -74,47 +76,48 @@ class FairDMObjectPermissions(DjangoObjectPermissions):
         return True
 
     def has_object_permission(self, request: Request, view: APIView, obj) -> bool:
-        """Return 404 (not 403) when user lacks permission on an existing object."""
-        if request.method in ("GET", "HEAD", "OPTIONS"):
-            from fairdm.utils.choices import Visibility
+        """Return 404 (not 403) when the user may not see an existing object.
 
-            visibility = getattr(obj, "visibility", None)
-            if visibility is not None and visibility == Visibility.PUBLIC:
-                return True
-            # FairDMVisibilityFilter has already removed a sample or measurement a private
-            # project hides, so here its dataset's own flags decide.
-            if getattr(getattr(obj, "dataset", None), "data_is_public", False):
-                return True
-            if not request.user or not request.user.is_authenticated:
-                raise NotFound()
-            if not super().has_object_permission(request, view, obj):
+        A project, dataset, sample or measurement is seen by its own
+        ``is_visible_to(user)``, the answer its page gives. Any other model is seen by a
+        stored guardian ``view`` permission.
+        """
+        if request.method in ("GET", "HEAD", "OPTIONS"):
+            if not self.can_see(request, view, obj):
                 raise NotFound()
             return True
 
         if not request.user or not request.user.is_authenticated:
             return False
 
-        from fairdm.utils.choices import Visibility
-
-        # Visibility decides between "public + no write perm" (403) and "private +
-        # no perm at all" (404).
-        visibility = getattr(obj, "visibility", None)
-        is_publicly_visible = (
-            visibility is not None and visibility == Visibility.PUBLIC
-        ) or getattr(getattr(obj, "dataset", None), "data_is_public", False)
-
         # super().has_object_permission() raises Http404 when the user lacks both
-        # write and read permission, which would hide the 403 a public object needs.
+        # write and read permission, which would hide the 403 a visible object needs.
         # `method` is only None before the handler runs, so the cast is safe.
         write_perms = self.get_required_object_permissions(
             cast(str, request.method), obj.__class__
         )
         has_perm = all(request.user.has_perm(perm, obj) for perm in write_perms)
-
-        if not has_perm and not is_publicly_visible:
-            # A private object the user cannot even view must not be disclosed.
-            view_perms = self.get_required_object_permissions("GET", obj.__class__)
-            can_view = all(request.user.has_perm(perm, obj) for perm in view_perms)
-            if not can_view:
-                raise NotFound()
+        if not has_perm and not self.can_see(request, view, obj):
+            # An object the user may not see must not be disclosed.
+            raise NotFound()
         return has_perm
+
+    def can_see(self, request: Request, view: APIView, obj) -> bool:
+        """Say whether the user may see an object.
+
+        Args:
+            request: The request.
+            view: The view answering it.
+            obj: The object.
+
+        Returns:
+            True when a project, dataset, sample or measurement is visible to the user
+            (``is_visible_to``), or the user holds the stored ``view`` permission on any
+            other object.
+        """
+        if RecordAccess.is_core_record(obj):
+            return bool(obj.is_visible_to(request.user))
+        if not request.user or not request.user.is_authenticated:
+            return False
+        view_perms = self.get_required_object_permissions("GET", obj.__class__)
+        return all(request.user.has_perm(perm, obj) for perm in view_perms)

@@ -15,7 +15,7 @@ class TestRecordReferenceField:
 
         class DatasetReference(serializers.Serializer):
             project = RecordReferenceField(
-                queryset=Project.objects.all(), allow_null=True
+                queryset=Project.all_objects.all(), allow_null=True
             )
 
         return DatasetReference
@@ -163,7 +163,7 @@ class TestQuantityValueField:
             dataset=dataset, sample=ConcreteSampleFactory(dataset=dataset), **values
         )
         # Read back, so each field holds what the model field gives from the database.
-        return type(record).objects.get(pk=record.pk)
+        return type(record).all_objects.get(pk=record.pk)
 
     @pytest.fixture
     def depth_serializer(self):

@@ -56,7 +56,7 @@ class ProjectFilter(BaseListFilter):
         super().__init__(*args, **kwargs)
 
         if self.queryset is not None:
-            self.queryset = self.queryset.get_visible()
+            self.queryset = self.queryset.released()
 
         vocabularies = self.keyword_vocabularies()
         if vocabularies:

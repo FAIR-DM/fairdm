@@ -25,7 +25,7 @@ The developer writes a view class that summarises a sample's analysis history, c
 
 ### US-2 — A developer's view reaches its record and keeps its own behaviour — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1013
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1013 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/885
 
@@ -59,7 +59,7 @@ The developer restricts a curation plugin to people who may curate. They state t
 
 ### US-4 — A developer's registration that cannot work stops the portal from starting — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1013
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1013 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/886
 
@@ -181,7 +181,7 @@ The developer writes an About page, a form for a model of their own and a confir
 
 ### US-12 — A developer's plugin attaches to any model registered with the portal — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1013
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1013 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/887
 
@@ -195,7 +195,7 @@ A portal or an addon defines its own record type, such as a station, and registe
 
 ### US-13 — A developer installs a schema package and the portal picks it up — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1031
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1031 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/888
 

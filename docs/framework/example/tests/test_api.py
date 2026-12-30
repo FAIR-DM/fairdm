@@ -13,11 +13,12 @@ from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
 from fairdm.api.endpoints import generate_viewset, model_to_slug
-from fairdm.api.filters import get_public_filter
+from fairdm.api.filters import FairDMVisibilityFilter, get_public_filter
 from fairdm.api.permissions import FairDMObjectPermissions
 from fairdm.api.router import fairdm_api_router
 from fairdm.api.serializers import BaseSampleSerializer
 from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.models import Person
 from fairdm.contributors.services.crediting import Crediting
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.registry import registry
@@ -188,9 +189,17 @@ def test_the_loans_endpoint_reads_only(loan):
 
 
 @pytest.mark.django_db
-def test_the_visibility_filter_would_list_every_loan_to_everyone(loan):
-    assert get_public_filter(Loan) == Q()
+def test_the_visibility_filter_names_no_rule_for_a_loan(loan):
+    with pytest.raises(ImproperlyConfigured):
+        get_public_filter(Loan)
     assert get_public_filter(SedimentSample) != Q()
+    assert get_public_filter(Person) == Q()
+
+
+def test_the_loans_viewset_names_its_own_filter_backends():
+    from loans.api import LoanViewSet
+
+    assert FairDMVisibilityFilter not in LoanViewSet.filter_backends
 
 
 @pytest.mark.django_db
@@ -244,6 +253,24 @@ def test_a_public_sample_is_readable_by_a_visitor_and_a_private_project_is_not(s
     assert public.status_code == 200
     assert private.status_code == 404
     assert created.status_code == 401
+
+
+@pytest.mark.django_db
+def test_a_published_dataset_cannot_be_made_private_through_the_api():
+    dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+    client = signed_in(on_team(dataset, ContributionLevel.MANAGE))
+
+    refused = client.patch(
+        f"/api/v1/datasets/{dataset.uuid}/",
+        {"visibility": Visibility.PRIVATE},
+        format="json",
+    )
+
+    assert refused.status_code == 400
+    assert refused.data["visibility"][0] == (
+        "A published dataset stays public: other people may cite it. "
+        "Only a granted takedown request can withdraw it."
+    )
 
 
 def test_the_throttles_and_their_rates_are_the_ones_the_guide_lists():

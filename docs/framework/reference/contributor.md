@@ -259,13 +259,13 @@ The credit itself is made and changed by the [Crediting service](crediting.md). 
 ### `get_public_projects()`
 
 - **Signature**: `get_public_projects()`
-- **What it does**: Lists the public projects the contributor is credited on. A project a private rule hides is left out.
+- **What it does**: Lists the public projects the contributor is credited on. A private project is left out.
 - **Returns**: A queryset.
 
 ### `get_public_datasets()`
 
 - **Signature**: `get_public_datasets()`
-- **What it does**: Lists the public datasets the contributor is credited on, outside private projects.
+- **What it does**: Lists the public datasets the contributor is credited on, whatever their project's visibility.
 - **Returns**: A queryset.
 
 ### `get_associated_records()`

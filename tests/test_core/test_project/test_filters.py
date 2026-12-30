@@ -65,7 +65,7 @@ class TestKeywordFilter:
     def test_two_keywords_keep_only_projects_carrying_both(self, keywords, projects):
         filterset = ProjectFilter(
             data={"keywords_contributor-roles": [keyword.pk for keyword in keywords]},
-            queryset=Project.objects.all(),
+            queryset=Project.all_objects.all(),
         )
 
         assert filterset.is_valid()
@@ -74,7 +74,7 @@ class TestKeywordFilter:
     def test_one_keyword_keeps_every_project_carrying_it(self, keywords, projects):
         filterset = ProjectFilter(
             data={"keywords_contributor-roles": [keywords[0].pk]},
-            queryset=Project.objects.all(),
+            queryset=Project.all_objects.all(),
         )
 
         assert filterset.is_valid()
@@ -87,7 +87,7 @@ class TestKeywordFilter:
 
         filterset = ProjectFilter(
             data={"keywords": [keyword.pk for keyword in keywords]},
-            queryset=Project.objects.all(),
+            queryset=Project.all_objects.all(),
         )
 
         assert filterset.is_valid()
@@ -121,7 +121,7 @@ class TestOwnerAndContributorFilters:
 
         filterset = ProjectFilter(
             data={"owner": [first.pk, second.pk]},
-            queryset=Project.objects.all(),
+            queryset=Project.all_objects.all(),
             request=request,
         )
 
@@ -140,7 +140,7 @@ class TestOwnerAndContributorFilters:
 
         filterset = ProjectFilter(
             data={"contributor": [first.pk, second.pk]},
-            queryset=Project.objects.all(),
+            queryset=Project.all_objects.all(),
             request=request,
         )
 

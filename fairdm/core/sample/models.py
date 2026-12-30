@@ -3,11 +3,10 @@
 from controlled_vocabularies.fields import ConceptField
 from django.core.exceptions import ValidationError
 from django.db import models as django_models
-from django.db.models.signals import pre_save
+from django.db.models.signals import pre_delete, pre_save
 from django.dispatch import receiver
 from django.utils.functional import classproperty
 from django.utils.translation import gettext_lazy as _
-from polymorphic.managers import PolymorphicManager
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.core.portal_ids import portal_id_prefix
@@ -22,6 +21,8 @@ from ..abstract import (
     BasePolymorphicModel,
     LocatedModel,
 )
+from ..dataset.models import prevent_published_record_deletion
+from ..managers import PolymorphicManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -30,7 +31,7 @@ from ..vocabularies import (
     SAMPLE_STATUS,
     SAMPLE_STATUS_UNKNOWN,
 )
-from .managers import SampleQuerySet
+from .managers import SampleManager, SampleQuerySet
 
 BASE_SAMPLE_ERROR = _(
     "Cannot create base Sample instances directly. Please use a specific sample type subclass."
@@ -60,7 +61,8 @@ class Sample(  # type: ignore[misc]
         location_uncertainty: Metres within which the true place lies.
         contributors: Generic relation to contributor records.
         related: Samples related through ``SampleRelation``.
-        objects: The manager, with the ``SampleQuerySet`` helpers.
+        objects: The default manager: samples whose dataset is public and published.
+        all_objects: Every sample, with the same ``SampleQuerySet`` helpers.
     """
 
     CONTRIBUTOR_ROLES = f"{CONTRIBUTOR_ROLES}/sample"
@@ -96,7 +98,9 @@ class Sample(  # type: ignore[misc]
         blank=True,
     )
 
-    objects = PolymorphicManager.from_queryset(SampleQuerySet)()  # type: ignore[assignment,misc]
+    # `objects` is declared first, so Django takes it as `_default_manager`.
+    objects = SampleManager()  # type: ignore[misc]
+    all_objects = PolymorphicManager.from_queryset(SampleQuerySet)()
 
     class Meta:
         verbose_name = _("sample")
@@ -152,6 +156,8 @@ class Sample(  # type: ignore[misc]
 
         Returns:
             A queryset of the related samples, excluding this one.
+            Private samples are included: call ``.visible_to(user)`` on the result
+            before showing it to anyone.
         """
         relationships = self.get_all_relationships()
 
@@ -165,18 +171,20 @@ class Sample(  # type: ignore[misc]
             if rel.target_id != self.id:
                 related_ids.add(rel.target_id)
 
-        return Sample.objects.filter(id__in=related_ids)
+        return Sample.all_objects.filter(id__in=related_ids)
 
     def get_children(self):
         """Return the samples that are children of this one.
 
         Returns:
             A queryset of samples with a ``child_of`` relation whose target is this sample.
+            Private samples are included: call ``.visible_to(user)`` on the result
+            before showing it to anyone.
         """
         child_ids = SampleRelation.objects.filter(
             target=self, type="child_of"
         ).values_list("source_id", flat=True)
-        return Sample.objects.filter(id__in=child_ids)
+        return Sample.all_objects.filter(id__in=child_ids)
 
     def get_parents(self):
         """Return the samples that are parents of this one.
@@ -184,11 +192,13 @@ class Sample(  # type: ignore[misc]
         Returns:
             A queryset of samples that are the target of a ``child_of`` relation whose source is
             this sample.
+            Private samples are included: call ``.visible_to(user)`` on the result
+            before showing it to anyone.
         """
         parent_ids = SampleRelation.objects.filter(
             source=self, type="child_of"
         ).values_list("target_id", flat=True)
-        return Sample.objects.filter(id__in=parent_ids)
+        return Sample.all_objects.filter(id__in=parent_ids)
 
     def get_descendants(self, depth=None):
         """Return the descendants of this sample, optionally to a depth limit.
@@ -201,8 +211,10 @@ class Sample(  # type: ignore[misc]
 
         Returns:
             A queryset of the descendant samples within the depth limit.
+            Private samples are included: call ``.visible_to(user)`` on the result
+            before showing it to anyone.
         """
-        return Sample.objects.get_descendants(self, max_depth=depth)
+        return Sample.all_objects.get_descendants(self, max_depth=depth)
 
     def get_ancestors(self, depth=None):
         """Return the ancestors of this sample, optionally to a depth limit.
@@ -215,8 +227,10 @@ class Sample(  # type: ignore[misc]
 
         Returns:
             A queryset of the ancestor samples within the depth limit.
+            Private samples are included: call ``.visible_to(user)`` on the result
+            before showing it to anyone.
         """
-        return Sample.objects.get_ancestors(self, max_depth=depth)
+        return Sample.all_objects.get_ancestors(self, max_depth=depth)
 
     @classproperty
     def type_of(self):
@@ -380,7 +394,7 @@ class SampleRelation(models.Model):
                 )
             if (
                 self.type == "child_of"
-                and Sample.objects.get_ancestors(self.target)
+                and Sample.all_objects.get_ancestors(self.target)
                 .filter(pk=self.source_id)
                 .exists()
             ):
@@ -401,3 +415,10 @@ class SampleRelation(models.Model):
         # `unique_together` constraint.
         self._refuse_self_reference_and_loop()
         super().save(*args, **kwargs)
+
+
+pre_delete.connect(
+    prevent_published_record_deletion,
+    sender=Sample,
+    dispatch_uid="fairdm.prevent_published_sample_deletion",
+)

@@ -187,10 +187,7 @@ class Plugin(PermissionRequiredMixin, View):
                 )
                 raise ValueError(msg)
 
-        # `all_objects` skips the privacy-first default manager, so a reader with a
-        # level on a private record reaches it. `can_open` applies visibility first.
-        manager = getattr(self.registered_model, "all_objects", self.registered_model)
-        record: Model = get_object_or_404(manager, **filters)
+        record: Model = get_object_or_404(every_row(self.registered_model), **filters)
         return record
 
     def get_queryset(self):
@@ -198,17 +195,16 @@ class Plugin(PermissionRequiredMixin, View):
 
         A view that sets ``queryset``, or names a ``model`` other than the one it is
         mounted on, finds its object through that. Otherwise the object is read through
-        the served model's ``all_objects`` manager, as ``get_base_object`` does.
+        every row of the served model (:func:`every_row`), as ``get_base_object`` does.
         """
         if getattr(self, "queryset", None) is not None:
             return super().get_queryset()
         if self.model is not None and self.model is not self.registered_model:
             return super().get_queryset()
         model = self.registered_model or self.model
-        manager = getattr(model, "all_objects", None) if model is not None else None
-        if manager is not None:
-            return manager.all()
-        return super().get_queryset()
+        if model is None:
+            return super().get_queryset()
+        return every_row(model).all()
 
     def handle_no_permission(self):
         """Answer 404 to a reader who may not see the record.
@@ -383,3 +379,25 @@ def record_crumb_class(model: type[Model] | None) -> str:
     """
     kind = record_kind(model)
     return f"record-crumb record-{kind}" if kind else ""
+
+
+def every_row(model):
+    """Return the manager that reaches every row of a model a plugin page serves.
+
+    A project, dataset, sample or measurement is read through ``all_objects``, past the
+    default manager that leaves out what is not released, so a reader with a level on a
+    private record reaches it: ``can_open`` applies visibility first. Any other model,
+    such as a person, is read through its default manager.
+
+    Args:
+        model: The served model, or a registered subtype.
+
+    Returns:
+        The manager.
+    """
+    from fairdm.contributors.access import RecordAccess
+
+    core = getattr(model, "type_of", None) or model
+    if RecordAccess.is_core_model(core):
+        return model.all_objects
+    return model._default_manager

@@ -64,7 +64,7 @@ class TestPublished:
             sample=sample, dataset=DatasetFactory(published=False)
         )
 
-        assert measurement not in Measurement.objects.published()
+        assert measurement not in Measurement.all_objects.published()
 
     def test_published_includes_a_measurement_whose_own_dataset_is_published_even_though_its_sample_is_unpublished(
         self, sample
@@ -74,14 +74,16 @@ class TestPublished:
             sample=sample, dataset=DatasetFactory(published=True)
         )
 
-        assert measurement in Measurement.objects.published()
+        assert measurement in Measurement.all_objects.published()
 
 
 @pytest.mark.django_db
 class TestManagerRefusesABareMeasurement:
     def test_manager_create_refuses_a_bare_measurement(self, dataset, sample):
         with pytest.raises(ValidationError):
-            Measurement.objects.create(name="Direct", dataset=dataset, sample=sample)
+            Measurement.all_objects.create(
+                name="Direct", dataset=dataset, sample=sample
+            )
 
     def test_direct_save_refuses_a_bare_measurement(self, dataset, sample):
         measurement = Measurement(name="Direct", dataset=dataset, sample=sample)
@@ -111,11 +113,12 @@ class TestWithRelatedQueryCountDoesNotGrow:
         build_measurements_with_related(second_dataset, count=3)
 
         queries_at_1 = count_queries(
-            touch_related, Measurement.objects.with_related().filter(dataset=dataset)
+            touch_related,
+            Measurement.all_objects.with_related().filter(dataset=dataset),
         )
         queries_at_3 = count_queries(
             touch_related,
-            Measurement.objects.with_related().filter(dataset=second_dataset),
+            Measurement.all_objects.with_related().filter(dataset=second_dataset),
         )
 
         assert queries_at_1 == queries_at_3
@@ -130,11 +133,12 @@ class TestWithMetadataQueryCountDoesNotGrow:
         build_measurements_with_metadata(second_dataset, count=3)
 
         queries_at_1 = count_queries(
-            touch_metadata, Measurement.objects.with_metadata().filter(dataset=dataset)
+            touch_metadata,
+            Measurement.all_objects.with_metadata().filter(dataset=dataset),
         )
         queries_at_3 = count_queries(
             touch_metadata,
-            Measurement.objects.with_metadata().filter(dataset=second_dataset),
+            Measurement.all_objects.with_metadata().filter(dataset=second_dataset),
         )
 
         assert queries_at_1 == queries_at_3
@@ -160,7 +164,9 @@ class TestWithMetadataPrefetchesRecords:
             value="10.1234/meas.1",
         )
 
-        (loaded,) = list(Measurement.objects.with_metadata().filter(pk=measurement.pk))
+        (loaded,) = list(
+            Measurement.all_objects.with_metadata().filter(pk=measurement.pk)
+        )
 
         with CaptureQueriesContext(connection) as context:
             assert list(loaded.descriptions.all())
@@ -200,7 +206,7 @@ class TestBothLoadingsComposeWithFilteringAndOrdering:
         )
 
         composed = (
-            Measurement.objects.with_related()
+            Measurement.all_objects.with_related()
             .with_metadata()
             .filter(dataset=dataset)
             .order_by("name")
@@ -248,21 +254,21 @@ class TestVisibleTo:
     def test_a_visitor_sees_only_measurements_in_public_published_datasets(
         self, measurements
     ):
-        visible = Measurement.objects.visible_to(AnonymousUser())
+        visible = Measurement.all_objects.visible_to(AnonymousUser())
 
         assert set(visible) == {measurements["released"]}
 
     def test_a_published_sample_does_not_release_a_measurement_in_an_unpublished_dataset(
         self, measurements
     ):
-        assert measurements["unpublished"] not in Measurement.objects.visible_to(
+        assert measurements["unpublished"] not in Measurement.all_objects.visible_to(
             AnonymousUser()
         )
 
     def test_a_signed_in_user_with_no_rights_sees_the_same_as_a_visitor(
         self, measurements
     ):
-        visible = Measurement.objects.visible_to(PersonFactory(is_active=True))
+        visible = Measurement.all_objects.visible_to(PersonFactory(is_active=True))
 
         assert set(visible) == {measurements["released"]}
 
@@ -276,12 +282,14 @@ class TestVisibleTo:
             level=ContributionLevel.VIEW,
         )
 
-        visible = Measurement.objects.visible_to(user)
+        visible = Measurement.all_objects.visible_to(user)
 
         assert set(visible) == {measurements["released"], measurements["private"]}
 
     def test_no_user_at_all_is_treated_as_a_visitor(self, measurements):
-        assert set(Measurement.objects.visible_to(None)) == {measurements["released"]}
+        assert set(Measurement.all_objects.visible_to(None)) == {
+            measurements["released"]
+        }
 
 
 @pytest.mark.django_db
@@ -301,7 +309,7 @@ class TestWithEffectiveLocation:
         )
         inherited = ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        found = self.located(Measurement.objects.all())
+        found = self.located(Measurement.all_objects.all())
 
         assert (found[own.pk].x, found[own.pk].y) == (1.0, 2.0)
         assert (found[inherited.pk].x, found[inherited.pk].y) == (12.5, 41.5)
@@ -310,7 +318,7 @@ class TestWithEffectiveLocation:
         sample = RockSampleFactory(dataset=released)
         measurement = ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        assert self.located(Measurement.objects.all())[measurement.pk] is None
+        assert self.located(Measurement.all_objects.all())[measurement.pk] is None
 
     def test_the_samples_location_is_withheld_from_a_viewer_who_may_not_open_it(
         self, released, hidden
@@ -323,7 +331,8 @@ class TestWithEffectiveLocation:
 
         for viewer in (None, AnonymousUser(), stranger):
             assert (
-                self.located(Measurement.objects.all(), viewer)[measurement.pk] is None
+                self.located(Measurement.all_objects.all(), viewer)[measurement.pk]
+                is None
             )
 
     def test_the_samples_location_is_given_to_a_viewer_who_may_open_it(
@@ -338,7 +347,7 @@ class TestWithEffectiveLocation:
             content_object=hidden, contributor=member, level=ContributionLevel.VIEW
         )
 
-        found = self.located(Measurement.objects.all(), member)
+        found = self.located(Measurement.all_objects.all(), member)
 
         assert (found[measurement.pk].x, found[measurement.pk].y) == (12.5, 41.5)
 
@@ -348,12 +357,12 @@ class TestWithEffectiveLocation:
         )
         ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        list(Measurement.objects.with_effective_location(None))  # warm caches
+        list(Measurement.all_objects.with_effective_location(None))  # warm caches
         with CaptureQueriesContext(connection) as one:
-            list(Measurement.objects.with_effective_location(None))
+            list(Measurement.all_objects.with_effective_location(None))
         for _ in range(2):
             ExampleMeasurementFactory(sample=sample, dataset=released)
         with CaptureQueriesContext(connection) as several:
-            list(Measurement.objects.with_effective_location(None))
+            list(Measurement.all_objects.with_effective_location(None))
 
         assert len(several.captured_queries) == len(one.captured_queries)

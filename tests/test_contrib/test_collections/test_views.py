@@ -32,6 +32,7 @@ from demo.models import (
 from fairdm.contrib.collections.views import DataTableView
 from fairdm.contrib.import_export.mixins import RecordExportMixin
 from fairdm.contributors.choices import ContributionLevel
+from fairdm.core.dataset.models import Dataset
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     ContributionFactory,
@@ -61,15 +62,15 @@ class TestPublicationFiltering:
         assert self.published_sample in entries
         assert self.unpublished_sample not in entries
 
-    def test_a_published_record_in_a_private_project_is_left_out(self, client):
+    def test_a_published_record_in_a_private_project_is_listed(self, client):
         project = ProjectFactory(visibility=Visibility.PRIVATE)
-        hidden = RockSampleFactory(
+        shown = RockSampleFactory(
             dataset=DatasetFactory(
                 project=project, visibility=Visibility.PUBLIC, published=True
             )
         )
 
-        assert hidden not in list(self._get(client).context["object_list"])
+        assert shown in list(self._get(client).context["object_list"])
 
     def test_the_records_owner_sees_only_the_published_record(
         self, client, dataset_owner
@@ -131,7 +132,7 @@ class TestPaging:
         # out so paging is deterministic.
         base = timezone.now()
         for offset, sample in enumerate(samples):
-            Sample.objects.filter(pk=sample.pk).update(
+            Sample.all_objects.filter(pk=sample.pk).update(
                 added=base + datetime.timedelta(seconds=offset)
             )
         slug = registry.get_for_model(RockSample).get_slug()
@@ -392,22 +393,20 @@ class TestFilterChoicesOnTheRenderedPage:
         assert offered in choices
         assert withheld not in choices
 
-    def test_a_filter_offers_nothing_a_private_project_hides(
+    def test_a_filter_offers_the_released_records_of_a_private_project(
         self, client, public_dataset
     ):
-        hidden_dataset = DatasetFactory(
+        walled_dataset = DatasetFactory(
             project=ProjectFactory(visibility=Visibility.PRIVATE),
             visibility=Visibility.PUBLIC,
             published=True,
         )
-        hidden_sample = RockSampleFactory(dataset=hidden_dataset)
+        walled_sample = RockSampleFactory(dataset=walled_dataset)
         sample = RockSampleFactory(dataset=public_dataset)
         ExampleMeasurementFactory(sample=sample, dataset=public_dataset)
 
-        assert hidden_dataset not in self._offered(
-            client, ExampleMeasurement, "dataset"
-        )
-        assert hidden_sample not in self._offered(client, ExampleMeasurement, "sample")
+        assert walled_dataset in self._offered(client, ExampleMeasurement, "dataset")
+        assert walled_sample in self._offered(client, ExampleMeasurement, "sample")
 
     def test_a_measurement_listings_dataset_filter_offers_no_unpublished_dataset(
         self, client, public_dataset, unpublished_dataset
@@ -421,17 +420,21 @@ class TestFilterChoicesOnTheRenderedPage:
         assert unpublished_dataset not in choices
 
     def test_a_sample_listings_dataset_filter_offers_public_datasets_only(
-        self, client, public_dataset, published_dataset
+        self, client, public_dataset
     ):
         assert registry.get_for_model(CustomSample).filterset_class is not None
         public = public_dataset
+        published_private = DatasetFactory(visibility=Visibility.PRIVATE)
+        Dataset.all_objects.filter(pk=published_private.pk).update(
+            visibility=Visibility.PRIVATE, published=True
+        )
         CustomSampleFactory(dataset=public)
-        CustomSampleFactory(dataset=published_dataset)
+        CustomSampleFactory(dataset=published_private)
 
         choices = self._offered(client, CustomSample, "dataset")
 
         assert public in choices
-        assert published_dataset not in choices
+        assert published_private not in choices
 
     def test_the_record_type_filter_is_left_alone(self, client, published_dataset):
         sample = RockSampleFactory(dataset=published_dataset)
@@ -716,8 +719,8 @@ class TestImportOnPages:
 
     @pytest.fixture
     def dataset(self):
-        """A public dataset listing one rock and one XRF measurement."""
-        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        """A public dataset open to imports, with one rock and one XRF measurement."""
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
         rock = RockSampleFactory(dataset=dataset)
         XRFMeasurementFactory(sample=rock, dataset=dataset)
         return dataset
@@ -788,7 +791,7 @@ class TestImportOnPages:
     def test_an_empty_type_still_links_to_its_own_import_page(
         self, client, tab, type_tabs
     ):
-        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
         self.sign_in(client, empty, ContributionLevel.EDIT)
 
         response = client.get(records_tab(empty, tab))
@@ -807,7 +810,7 @@ class TestImportOnPages:
     def test_the_dialog_of_the_kind_is_offered_only_where_no_type_is_registered(
         self, client, monkeypatch
     ):
-        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
         self.sign_in(client, empty, ContributionLevel.EDIT)
         monkeypatch.setattr(type(registry), "samples", property(lambda self: []))
 
@@ -819,7 +822,7 @@ class TestImportOnPages:
         assert not page.select_one("a.btn-primary[href*='/import/']")
 
     def test_an_empty_tab_has_no_button_for_a_person_who_may_only_view(self, client):
-        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        empty = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
         self.sign_in(client, empty, ContributionLevel.VIEW)
 
         page = self.page(client, records_tab(empty, "samples"))

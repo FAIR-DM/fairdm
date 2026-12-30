@@ -5,7 +5,11 @@ from django.contrib.gis.db.models.functions import Distance
 from django.db.models import Case, F, When
 from polymorphic.managers import PolymorphicQuerySet
 
-from fairdm.core.managers import RecordVisibilityMixin
+from fairdm.core.managers import (
+    PolymorphicManager,
+    RecordVisibilityMixin,
+    ReleasedRecordsManager,
+)
 from fairdm.location.managers import Spatial
 
 
@@ -64,7 +68,7 @@ class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):
         """
         from fairdm.core.sample.models import Sample
 
-        visible_samples = Sample.objects.visible_to(user).values("pk")
+        visible_samples = Sample.all_objects.visible_to(user).values("pk")
         return self.annotate(
             effective_location=Case(
                 When(location__isnull=False, then=F("location")),
@@ -93,9 +97,9 @@ class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):
         from fairdm.core.sample.models import Sample
 
         area = Spatial.polygon(area)
-        own = Measurement.objects.filter(location__coveredby=area)
-        samples = Sample.objects.visible_to(user).inside(area)
-        inherited = Measurement.objects.filter(
+        own = Measurement.all_objects.filter(location__coveredby=area)
+        samples = Sample.all_objects.visible_to(user).inside(area)
+        inherited = Measurement.all_objects.filter(
             location__isnull=True, sample__in=samples.values("pk")
         )
         return self.filter(pk__in=own.values("pk").union(inherited.values("pk")))
@@ -117,11 +121,11 @@ class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):
         from fairdm.core.sample.models import Sample
 
         near = (Spatial.point(point), Spatial.distance(distance))
-        own = Measurement.objects.alias(geography=Spatial.geography()).filter(
+        own = Measurement.all_objects.alias(geography=Spatial.geography()).filter(
             geography__dwithin=near
         )
-        samples = Sample.objects.visible_to(user).within_distance(*near)
-        inherited = Measurement.objects.filter(
+        samples = Sample.all_objects.visible_to(user).within_distance(*near)
+        inherited = Measurement.all_objects.filter(
             location__isnull=True, sample__in=samples.values("pk")
         )
         return self.filter(pk__in=own.values("pk").union(inherited.values("pk")))
@@ -158,3 +162,10 @@ class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):
             "dates",
             "identifiers",
         )
+
+
+class MeasurementManager(
+    ReleasedRecordsManager,
+    PolymorphicManager.from_queryset(MeasurementQuerySet),  # type: ignore[misc]
+):
+    """The default manager for ``Measurement``: those released to everyone."""

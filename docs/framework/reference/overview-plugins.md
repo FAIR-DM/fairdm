@@ -320,7 +320,7 @@ The project overview adds these entries to the shared ones.
 :caption: reference/overview_plugins.py
 ```
 
-Context: `project`, `can_manage`, `descriptions`, `timeline`, `team`, `funding`, `counts`, `datasets_preview`, `licenses`, `mix`, `growth_chart`, `sample_map`, `has_map` when samples are located, `citation`, `json_ld`, `api_url`, `urls`, `readiness` for the team and the shared entries, among them `primary_identifier`. The plugin's `check` is `project_is_visible(request, obj)`, in the same module: a public project is visible to all and a private one to holders of `project.view_project`.
+Context: `project`, `can_manage`, `descriptions`, `timeline`, `team`, `funding`, `counts`, `datasets_preview`, `licenses`, `mix`, `growth_chart`, `sample_map`, `has_map` when samples are located, `citation`, `json_ld`, `api_url`, `urls`, `readiness` for the team and the shared entries, among them `primary_identifier`. The plugin's `check` is `record_is_visible(request, obj)` from `fairdm.plugins.access`, which asks `obj.is_visible_to(request.user)`: a public project is visible to all and a private one to people who hold a level on it or a portal-wide right to view projects.
 
 ## Dataset `Overview`
 
@@ -409,7 +409,7 @@ The dataset overview adds these entries to the shared ones.
 :caption: reference/overview_plugins.py
 ```
 
-Context: `dataset`, `can_manage`, `access`, `descriptions`, `dates`, `team`, `literature`, `data_types`, `counts`, `mix`, `growth_chart`, `sample_map`, `has_map`, `project_info`, `api_url`, `urls`, `citation`, `json_ld`, `lifecycle`, `readiness` for the team while the data is not public, and the shared entries. The plugin's `check` is `dataset_is_visible(request, obj)`: a dataset no private project hides and that is open to everyone is visible to all, and any other to holders of `dataset.view_dataset`.
+Context: `dataset`, `can_manage`, `access`, `descriptions`, `dates`, `team`, `literature`, `data_types`, `counts`, `mix`, `growth_chart`, `sample_map`, `has_map`, `project_info`, `api_url`, `urls`, `citation`, `json_ld`, `lifecycle`, `readiness` for the team while the data is not public, and the shared entries. The plugin's `check` is `record_is_visible(request, obj)`, which asks `obj.is_visible_to(request.user)`: a public dataset is visible to all, whatever its project's visibility, and a private one to people who hold a level on it or its project, or a portal-wide right to view datasets.
 
 ## Sample `Overview`
 
@@ -447,7 +447,7 @@ The sample overview adds these entries to the shared ones.
 ### `get_visible_measurements`
 
 - **Signature**: `get_visible_measurements()`
-- **Returns**: The measurements made on the sample that the viewer may see, each checked against its own dataset
+- **Returns**: The measurements made on the sample that the viewer may see, each checked against its own dataset by `Measurement.all_objects.visible_to(user)`
 
 ### `get_measurements`
 
@@ -736,22 +736,22 @@ Person context: `person`, `is_self`, `can_edit`, `update_url`, `is_unclaimed`, `
 
 ## Visibility methods
 
-A sample or measurement overview decides who may open a record through the base model's manager, never the type's own. {py:class}`~fairdm.core.managers.RecordVisibilityMixin` gives a queryset these methods, and `SampleQuerySet` and `MeasurementQuerySet` have all three:
+A sample or measurement overview decides who may open a record through the base model's `all_objects`, never the type's own. {py:class}`~fairdm.core.managers.RecordVisibilityMixin` gives a queryset these methods, and `SampleQuerySet` and `MeasurementQuerySet` have all of them:
 
 ### `published`
 
 - **Signature**: `published()`
 - **Returns**: The records whose own dataset is published
 
-### `outside_private_projects`
+### `released`
 
-- **Signature**: `outside_private_projects()`
-- **Returns**: The records no private project hides
+- **Signature**: `released()`
+- **Returns**: The records whose own dataset is public and published
 
 ### `visible_to`
 
 - **Signature**: `visible_to(user)`
-- **Returns**: The records in a public, published dataset outside a private project, and those the user holds at least the view level on
+- **Returns**: The records in a public, published dataset, and those the user holds at least the view level on. Call it on `all_objects`
 
 ### `with_level`
 

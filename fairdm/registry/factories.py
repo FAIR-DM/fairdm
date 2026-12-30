@@ -387,12 +387,8 @@ class TableFactory(ComponentFactory):
 def published_related_queryset(related_model: type[models.Model]) -> Any:
     """Return the published records of a model, or ``None`` when publication is moot.
 
-    The dataset branch goes through `Dataset.all_objects`, never
-    `Dataset.objects`: the default manager excludes PRIVATE datasets, and a
-    published-but-private dataset is the ordinary state, so
-    `Dataset.objects.published()` would leave a filter offering nothing while
-    the table shows that dataset's rows. A listing applies publication and leaves
-    out what a private project hides.
+    A listing offers the records it lists: the public, published datasets, and
+    the samples and measurements whose own dataset is public and published.
 
     `None` rather than an unscoped queryset, so a caller can tell "every
     published one" from "not this model's question" - a content-type filter
@@ -402,17 +398,17 @@ def published_related_queryset(related_model: type[models.Model]) -> Any:
         related_model: The model whose records a filter offers.
 
     Returns:
-        A queryset of the published records outside private projects for a
-        Dataset, Sample or Measurement model, otherwise ``None``.
+        A queryset of those records for a Dataset, Sample or Measurement model,
+        otherwise ``None``.
     """
     from fairdm.core.dataset.models import Dataset
     from fairdm.core.measurement.models import Measurement
     from fairdm.core.sample.models import Sample
 
     if issubclass(related_model, Dataset):
-        return Dataset.all_objects.published().outside_private_projects()
+        return Dataset.objects.published()
     if issubclass(related_model, (Sample, Measurement)):
-        return related_model._default_manager.published().outside_private_projects()
+        return related_model._default_manager.released()
     return None
 
 
@@ -425,7 +421,7 @@ class PublishedChoicesMixin:
     A generated filter set inherits `SampleFilterMixin` or
     `MeasurementFilterMixin`, and both assign their own hand-declared `dataset`
     (and, for measurements, `sample`) choice lists in `__init__` - from
-    `Dataset.all_objects` and `Sample.objects` respectively, neither of which
+    `Dataset.all_objects` and `Sample.all_objects` respectively, neither of which
     applies publication. Those assignments happen at instantiation, after any
     class-level override, so a class-level fix does not survive them.
 

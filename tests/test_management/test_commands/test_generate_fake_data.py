@@ -48,8 +48,8 @@ class TestEnvironmentGate:
             call_command("generate_fake_data", "--clear", "--projects", "0")
 
         assert Person.objects.filter(pk=person.pk).exists()
-        assert Project.objects.filter(pk=project.pk).exists()
-        assert Project.objects.count() == 1
+        assert Project.all_objects.filter(pk=project.pk).exists()
+        assert Project.all_objects.count() == 1
 
     def test_clear_in_development_replaces_existing_people(self):
         existing = PersonFactory()

@@ -167,7 +167,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### US-19 — A user reads FairDM's own interface in their language — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1029
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1029 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/876
 

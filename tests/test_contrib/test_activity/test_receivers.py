@@ -222,5 +222,5 @@ class TestRecordingNeverFails:
             record.name = "Saved all the same"
             record.save()
 
-        assert Project.objects.get(pk=record.pk).name == "Saved all the same"
+        assert Project.all_objects.get(pk=record.pk).name == "Saved all the same"
         assert any(r.exc_info and "down" in str(r.exc_info[1]) for r in caplog.records)

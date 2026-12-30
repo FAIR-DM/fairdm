@@ -32,7 +32,7 @@ def date_the_sample(sample, collected_on):
 
 def samples_collected_since_1990():
     """The sediment samples collected in 1990 or later."""
-    return SedimentSample.objects.filter(collected_on__gte="1990")
+    return SedimentSample.all_objects.filter(collected_on__gte="1990")
 
 
 from sediments.models import SEDIMENT_TEXTURE, SedimentSample
@@ -48,7 +48,7 @@ def describe_as_clay(sample):
 
 def clay_samples():
     """The sediment samples whose texture is clay."""
-    return SedimentSample.objects.filter(texture=f"{SEDIMENT_TEXTURE}/clay")
+    return SedimentSample.all_objects.filter(texture=f"{SEDIMENT_TEXTURE}/clay")
 
 
 from django.contrib.gis.geos import Point
@@ -83,14 +83,14 @@ SITE = Point(8.4037, 49.0069, srid=4326)
 
 def samples_within_5_km():
     """The sediment samples taken within 5 km of the site."""
-    return SedimentSample.objects.within_distance(SITE, D(km=5))
+    return SedimentSample.all_objects.within_distance(SITE, D(km=5))
 
 
 def samples_in_the_box():
     """The sediment samples inside a box given as west, south, east, north."""
-    return SedimentSample.objects.inside((8.0, 47.0, 9.0, 48.0))
+    return SedimentSample.all_objects.inside((8.0, 47.0, 9.0, 48.0))
 
 
 def grain_sizes_nearest_the_site(request):
     """The grain size measurements the viewer may see, nearest the site first."""
-    return GrainSizeMeasurement.objects.nearest(SITE, user=request.user)
+    return GrainSizeMeasurement.all_objects.nearest(SITE, user=request.user)

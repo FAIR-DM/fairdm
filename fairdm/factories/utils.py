@@ -104,7 +104,7 @@ class FairDMProvider(BaseProvider):
         if not model and not queryset:
             raise ValueError("Must provide either a model or a queryset")
         qs = (
-            (queryset if queryset is not None else model.objects.all())
+            (queryset if queryset is not None else model._base_manager.all())
             if model is not None
             else queryset
         )

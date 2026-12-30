@@ -19,7 +19,7 @@ def get_non_polymorphic_instance(obj):
     if base_class is None:
         return obj
 
-    return base_class.objects.non_polymorphic().get(pk=obj.pk)
+    return base_class._base_manager.non_polymorphic().get(pk=obj.pk)
 
 
 def get_permission_target(obj, perm):
@@ -152,7 +152,7 @@ def get_objects_for_user(user, perm, klass, **kwargs):
     """
     from guardian.shortcuts import get_objects_for_user as guardian_get_objects_for_user
 
-    queryset = klass if hasattr(klass, "model") else klass._default_manager.all()
+    queryset = klass if hasattr(klass, "model") else klass._base_manager.all()
     model = queryset.model
     base_class = getattr(model, "type_of", None)
 
@@ -164,6 +164,6 @@ def get_objects_for_user(user, perm, klass, **kwargs):
     base_perm = f"{base_class._meta.app_label}.{action}_{base_class._meta.model_name}"
 
     allowed_pks = guardian_get_objects_for_user(
-        user, base_perm, base_class._default_manager.all(), **kwargs
+        user, base_perm, base_class._base_manager.all(), **kwargs
     ).values_list("pk", flat=True)
     return queryset.filter(pk__in=allowed_pks)

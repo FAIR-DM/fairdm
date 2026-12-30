@@ -22,9 +22,9 @@ from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFacto
 from sediments.forms import SedimentSampleForm
 from sediments.models import SedimentSample
 
+from fairdm.contrib.onboarding.models import ProfileClaim
 from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.contributors.services.crediting import Crediting
-from fairdm.contrib.onboarding.models import ProfileClaim
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.sample.models import SampleRelation
 from fairdm.core.vocabularies import DESCRIPTION_TYPES
@@ -198,7 +198,7 @@ class TestPlaceExamples:
     def test_a_core_keeps_its_place_elevation_and_uncertainty(self, dataset):
         core = places.place_a_core(dataset)
 
-        core = SedimentSample.objects.get(pk=core.pk)
+        core = SedimentSample.all_objects.get(pk=core.pk)
         assert (core.location.x, core.location.y) == (8.4115, 49.0094)
         assert (core.location_elevation, core.location_uncertainty) == (112.5, 25)
 
@@ -240,6 +240,15 @@ class TestRecordExamples:
         assert set(public) == {dataset}
         assert set(every) == {dataset, private}
         assert Dataset.all_objects.count() == 2
+
+    def test_the_default_manager_of_a_sample_follows_its_own_dataset(self):
+        private = DatasetFactory(visibility=Visibility.PRIVATE)
+        sample = SedimentSampleFactory(dataset=private)
+
+        released, every = records.released_and_every_sample(private)
+
+        assert list(released) == []
+        assert [row.pk for row in every] == [sample.pk]
 
     def test_a_section_is_related_to_its_core(self, dataset):
         core = SedimentSampleFactory(dataset=dataset)

@@ -92,7 +92,7 @@ class RecordExportMixin:
             if "sample_open" not in queryset.query.annotations:
                 queryset = queryset.annotate(
                     sample_open=Exists(
-                        Sample.objects.visible_to(self.request.user).filter(
+                        Sample.all_objects.visible_to(self.request.user).filter(
                             pk=OuterRef("sample_id")
                         )
                     )

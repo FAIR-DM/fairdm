@@ -289,7 +289,7 @@ class TestReadingAProxyOfARecordType:
 
         assert self.status_of(record, user=UserFactory()) == 404
 
-    def test_a_private_project_hides_a_record_in_its_released_dataset(self):
+    def test_a_private_project_does_not_hide_a_record_in_its_released_dataset(self):
         dataset = DatasetFactory(
             project=ProjectFactory(visibility=Visibility.PRIVATE),
             visibility=Visibility.PUBLIC,
@@ -297,7 +297,7 @@ class TestReadingAProxyOfARecordType:
         )
         record = self.measurement_in(dataset)
 
-        assert self.status_of(record) == 404
+        assert self.status_of(record) == 200
 
 
 @pytest.mark.django_db
@@ -313,7 +313,9 @@ class TestWhoMayWriteSamplesAndMeasurements:
         from demo.models import ExampleMeasurement, RockSample
 
         def a_record_in(visibility):
-            dataset = DatasetFactory(visibility=visibility, published=True)
+            dataset = DatasetFactory(
+                visibility=visibility, published=visibility == Visibility.PUBLIC
+            )
             model = RockSample if kind == "sample" else ExampleMeasurement
             return dataset, make_record(model, dataset)
 
@@ -376,7 +378,7 @@ class TestWhoMayWriteSamplesAndMeasurements:
         signed_in(viewer).patch(url_of(record), {"name": "Hijack"}, format="json")
         signed_in(viewer).delete(url_of(record))
 
-        stored = type(record).objects.get(pk=record.pk)
+        stored = type(record).all_objects.get(pk=record.pk)
         assert stored.name == name
 
     @pytest.mark.parametrize("kind", ["sample", "measurement"])

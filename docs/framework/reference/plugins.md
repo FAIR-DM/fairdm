@@ -355,7 +355,12 @@ A plugin's access checks and addresses are built from these functions.
 ### {py:func}`~fairdm.plugins.access.record_is_visible`
 
 - **Signature**: `record_is_visible(request, obj)`
-- **Returns**: Whether the user may see the record by its own page's rule. Every other record, and `None`, passes. Kept on the request
+- **Returns**: Whether the user may see the record, answered by `obj.is_visible_to(request.user)`. Every other record, and `None`, pass. Kept on the request
+
+### {py:func}`~fairdm.plugins.base.every_row`
+
+- **Signature**: `every_row(model)`
+- **Returns**: The manager a plugin page reads its record through: `all_objects` for a project, dataset, sample or measurement, so a reader with a level on a private record reaches it once `can_open` has applied visibility, and the default manager for any other model
 
 ### {py:func}`~fairdm.plugins.access.can_open`
 
@@ -449,7 +454,7 @@ Each tab is a plugin, so these are the `order` values to choose a place among. `
 #### `check`
 
 - **Default**: `records_are_offered`
-- **What it does**: Whether the tab opens. For a dataset or project it applies the record's own visibility. A contributor's tabs are offered to everyone
+- **What it does**: Whether the tab opens. For a dataset or project it applies the record's own visibility, and for a dataset it also asks `dataset_records_visible(request, obj)`: the dataset is visible and its data is public, or the viewer holds `dataset.view_dataset`. The dataset's project has no bearing. A contributor's tabs are offered to everyone
 
 #### `record_state`
 
@@ -461,6 +466,11 @@ Each tab is a plugin, so these are the `order` values to choose a place among. `
 :start-at: def records_tab
 :caption: reference/plugins.py
 ```
+
+#### {py:func}`~fairdm.contrib.collections.tables.dataset_is_open`
+
+- **Signature**: `dataset_is_open(record, dataset)`
+- **Returns**: Whether the viewer may open the row's dataset: the `dataset_open` mark that `with_open_parents(user)` put on the row, or `dataset.open_to_everyone` when the row has none. The dataset icon, the dataset column and a measurement table's sample column read these marks, and a dataset or sample the viewer may not open reads "Not shown"
 
 #### `holder`
 

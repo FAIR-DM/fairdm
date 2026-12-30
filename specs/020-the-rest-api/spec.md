@@ -137,7 +137,7 @@ A laboratory's instrument software holds a token belonging to a researcher on a 
 
 ### US-9 — A member of a dataset's team cannot delete a published dataset through the API — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/904
 
@@ -224,7 +224,7 @@ A research group runs its portal on one modest server. Out of the box a crawler 
 
 ### US-15 — A developer's script searches a list through the API — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1014
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1014 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/905
 
@@ -259,7 +259,7 @@ A script looks for the datasets about one subject with the same search a visitor
 - `PersonViewSet` and `OrganizationViewSet` are read only and need no authentication. A list serves `PersonListSerializer` or `OrganizationListSerializer` and a single record `PersonSerializer` or `OrganizationSerializer`, each a superset of its list entry. Both are ordered by name and then by primary key. People are read from `Person.objects.real()`, which leaves out superusers and the anonymous account.
 - A person's affiliations are the verified ones from `get_affiliation_history()`, each with `organization`, `type` (`AffiliationTypeField`), `start`, `end` and `is_primary`; `primary_affiliation` names the organization of a current primary one. An organization's `members` are its current affiliations of at least the member level whose people are not hidden accounts; `sub_organizations` follow the model's order. `type` and `country` are the stored codes, and neither list returns `added` or `modified`.
 - `PersonFilterSet` offers `organization` (a portal ID) and `identifier`; `OrganizationFilterSet` offers `type`, `country` (the two-letter code), `parent_organization`, `top_level` and `identifier`. `IdentifierFilter` takes an identifier or the address it resolves to, and matches it with its spaces removed as well.
-- `ContributorRecordsFilterSet` gives the project and dataset lists a `contributor` filter: the public records the person or organization is credited on, read through `get_visible()` and never through an organization's owned projects, for every caller. `ContributorRecordsMixin` gives a single person or organization the addresses of those two lists (`projects`, `datasets`). Samples and measurements are not listed by contributor.
+- `ContributorRecordsFilterSet` gives the project and dataset lists a `contributor` filter: the public records the person or organization is credited on, read through `released()` and never through an organization's owned projects, for every caller. `ContributorRecordsMixin` gives a single person or organization the addresses of those two lists (`projects`, `datasets`). Samples and measurements are not listed by contributor.
 
 ### Who may read
 
@@ -272,7 +272,7 @@ A script looks for the datasets about one subject with the same search a visitor
 - `CreatorCreditMixin` offers as a parent (`project`, `dataset`, `sample`) only the records the caller holds the edit level on, plus a record's current parent, so an unknown parent and a forbidden one are refused alike (`400`). Its `manager_only_fields` (`visibility`, `owner`, `project`, `dataset`, `sample`) need the manage level to change; a value equal to the stored one is not a change (`differs` compares a parent by primary key). A move that would leave nobody able to manage the record is refused with the code `no_manager`. `create` lists the caller at the manage level through `Crediting.make_creator`, which lists no superuser (FS-008). `ProjectViewSet` and `DatasetViewSet` also record `created_by`.
 - A quantity is sent as `{"value", "unit"}` in any unit of the field's `unit_choices`, and converted to the base units before the field's limits and validators apply; anything else is a `400`.
 - Writable: a record's own fields, its visibility and its parent. Read only and ignored when sent: `image`, `url`, `html_url`, `uuid`, `added`, `modified`, the metadata, a dataset's `published` and `license`, and a sample's or measurement's location fields. A project or dataset created with no visibility sent is private.
-- `BaseViewSet.perform_destroy` turns `PublicDatasetsProtect` and `ProtectedError` or `RestrictedError` into `DeleteRefused` (`409`), with a sentence that names no other record. On `main` the API refuses a project with a public dataset; once FS-011 US-11 is built a project deleted through the API keeps its datasets, detached from it. It does not read a dataset's `published` flag, so a published dataset is deleted like any other (https://github.com/FAIR-DM/fairdm/issues/884, FS-012 US-13).
+- `BaseViewSet.perform_destroy` turns `PublishedDatasetProtect` and `ProtectedError` or `RestrictedError` into `DeleteRefused` (`409`), with a sentence that names no other record. It refuses a published dataset, a project holding one and a published dataset's samples and measurements (FS-016); once FS-011 US-11 is built a project deleted through the API keeps its datasets, detached from it.
 - No request is answered with a server error because of what it contains; a body the parser cannot read is a `400`. Two writes to the same record are applied in turn and the later one wins; detecting the conflict is not offered.
 
 ### Lists

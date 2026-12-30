@@ -256,7 +256,7 @@ class TestSampleAdminTypeColumn:
         sample_admin = admin.site._registry[Sample]
 
         for row, model in ((rock, RockSample), (water, WaterSample)):
-            base_row = Sample.objects.get(pk=row.pk)
+            base_row = Sample.all_objects.get(pk=row.pk)
             assert sample_admin.sample_type(base_row) == model._meta.verbose_name
 
 

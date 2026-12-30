@@ -18,7 +18,7 @@ erDiagram
     Sample }o--o{ Sample : "SampleRelation"
 ```
 
-A project is optional for a dataset, and a dataset is not optional for a sample or a measurement. Each reaches its children through a related name, whatever the child's type:
+A project is optional for a dataset, and a dataset is not optional for a sample or a measurement. Each reaches its released children through a related name, whatever the child's type. The related names leave out unreleased records, as described under [Managers and visibility](#managers-and-visibility):
 
 ```pycon
 >>> dataset.project.datasets.all()
@@ -52,7 +52,7 @@ A record also answers `get_absolute_url()`, `get_api_url()` (`None` when its cla
 
 ```pycon
 >>> from fairdm.core.sample.models import Sample
->>> type(Sample.objects.get(pk=sample.pk))
+>>> type(Sample.all_objects.get(pk=sample.pk))
 <class 'sediments.models.SedimentSample'>
 >>> type(sample.get_non_polymorphic_instance())
 <class 'fairdm.core.sample.models.Sample'>
@@ -70,7 +70,7 @@ A measurement's `value` and `uncertainty`, and how `get_value()` presents them, 
 
 ## Managers and visibility
 
-A record's manager decides which rows a bare query reaches. `Sample.objects` and `Measurement.objects` return every row. `Project.objects` does too. `Dataset.objects` is different. It leaves out private datasets, and `Dataset.all_objects` is the manager that reaches all of them:
+A record's manager decides which rows a bare query reaches, and the default manager of all four kinds leaves out what anyone could not see. `Project.objects` holds the public projects and `Dataset.objects` the public datasets, whatever their project. `Sample.objects` and `Measurement.objects`, and the `objects` of every registered type, hold the records whose own dataset is public and published. Each kind has an `all_objects` that reaches every row:
 
 ```{literalinclude} ../example/guide_examples/records.py
 :language: python
@@ -79,20 +79,19 @@ A record's manager decides which rows a bare query reaches. `Sample.objects` and
 :end-before: def relate
 ```
 
-The narrowing is on the default manager because most reads of a dataset are public ones. Code that has to reach a private dataset, to check what a person holds on it, names `all_objects`. Following a foreign key to a private dataset and cascading a deletion to one both use Django's base manager, so neither is affected.
+The narrowing is on the default manager because most reads of a record are public ones. Code that has to reach a private record, to check what a person holds on it, names `all_objects`. Following a foreign key to a private record and cascading a deletion to one both use Django's base manager, so neither is affected. A reverse relation follows the default manager: `dataset.samples`, `dataset.measurements` and `sample.measurements` hold released records only, and `Sample.all_objects.filter(dataset=dataset)` reaches every row.
 
 The rest of what a queryset does for visibility is [a method you choose, not a default](../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.md), because narrowing a default would have silently changed every place that already reads the manager.
 
 | Method | On | Returns |
 |---|---|---|
+| `released()` | all four | The records anyone may see: public projects, public datasets, and samples and measurements of public, published datasets |
 | `published()` | datasets, samples, measurements | Records whose own dataset is published |
-| `outside_private_projects()` | datasets, samples, measurements | Records with no project, or a public one |
-| `get_visible()` | projects, datasets | Public records, and for datasets those outside a private project |
-| `visible_to(user)` | samples, measurements, datasets | Records the user may see |
+| `visible_to(user)` | all four | Released records, and those the user holds a level on. Call it on `all_objects` |
 | `with_level(user, level)`, `accessible_to(user, level)` | all four | Records on which the user holds a level |
 | `with_related()`, `with_metadata()` | samples, measurements, datasets | The same rows with related rows loaded |
 
-`published()` and `visible_to()` answer different questions. Publication is a flag on the dataset and is independent of its visibility, so a dataset can be published and private ([ADR 0014](../../adr/0014-publication-is-a-separate-flag-from-visibility.md)). A sample is listed when its own dataset is published, and never because of a record it points at ([ADR 0015](../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.md)). `visible_to` is about a person, and [Permissions](permissions.md#records-people-may-see) gives its rules.
+`published()` and `visible_to()` answer different questions. Publication is a flag on the dataset, separate from its visibility. Saving a dataset as published makes it public, and a published dataset can't be made private ([ADR 0061](../../adr/0061-publishing-a-dataset-makes-it-public.md)). A queryset `update()` skips `save()` and leaves the visibility as it was, so publish a dataset through `save()`. A dataset published before this rule may still be private. A sample is listed when its own dataset is published, and never because of a record it points at ([ADR 0015](../../adr/0015-a-records-own-dataset-decides-and-a-row-never-links-past-it.md)). `visible_to` is about a person, and [Permissions](permissions.md#records-people-may-see) gives its rules.
 
 Every method returns a queryset, so they chain with each other and with your own. The addon uses `visible_to` to list a borrower's requests for the samples a viewer may see, so a request never names a sample the viewer couldn't open:
 
@@ -101,7 +100,7 @@ Every method returns a queryset, so they chain with each other and with your own
 :caption: loans/queries.py
 ```
 
-A private project hides what is public beneath it. A public, published dataset inside a private project is left out of `get_visible()`, `outside_private_projects()` and every sample's `visible_to(None)`.
+A project's visibility has no bearing on its datasets. A public, published dataset inside a private project is in `released()`, and every one of its samples is in `visible_to(None)`.
 
 ## Sample relationships
 
@@ -120,7 +119,7 @@ Both samples have to be saved first, and each can be of any registered type. Eit
 >>> core.get_descendants(depth=1)  # direct children only
 >>> piece.get_ancestors(depth=2)  # parents and grandparents
 >>> from fairdm.core.sample.models import Sample
->>> Sample.objects.by_relationship(related_to=core)  # the children of core
+>>> Sample.all_objects.by_relationship(related_to=core)  # the children of core
 ```
 
 `get_descendants()` and `get_ancestors()` walk the whole chain unless `depth` stops them. `by_relationship()` looks across the table, and with no `related_to` it returns every sample in a matching relation.

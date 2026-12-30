@@ -7,9 +7,9 @@ from fairdm.core.sample.models import Sample
 
 def every_sample():
     """Every sample in the portal, each one as its own type."""
-    return Sample.objects.all()
+    return Sample.all_objects.all()
 
 
 def sediment_samples():
     """Only the sediment samples."""
-    return SedimentSample.objects.all()
+    return SedimentSample.all_objects.all()

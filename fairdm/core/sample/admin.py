@@ -7,7 +7,14 @@ from polymorphic.admin import (
     PolymorphicParentModelAdmin,
 )
 
-from ..inlines import ContributionInline, DatasetListFilter, OneRowPerTypeInline
+from ..inlines import (
+    ContributionInline,
+    DatasetListFilter,
+    OneRowPerTypeInline,
+    RecordAdminMixin,
+    RecordChoicesMixin,
+    RecordParentAdminMixin,
+)
 from .models import (
     Sample,
     SampleDate,
@@ -35,7 +42,7 @@ class SampleIdentifierInline(OneRowPerTypeInline):
     model = SampleIdentifier
 
 
-class SampleRelationInline(admin.TabularInline):
+class SampleRelationInline(RecordChoicesMixin, admin.TabularInline):
     """Inline admin for sample-to-sample relationships."""
 
     model = SampleRelation
@@ -44,7 +51,7 @@ class SampleRelationInline(admin.TabularInline):
     fields = ["type", "target"]
 
 
-class SampleChildAdmin(PolymorphicChildModelAdmin):
+class SampleChildAdmin(RecordAdminMixin, PolymorphicChildModelAdmin):
     """Base admin for sample child models, with inlines for their related records.
 
     Subclass it for each sample type and set ``base_model``. Declare ``base_fieldsets`` rather
@@ -72,16 +79,6 @@ class SampleChildAdmin(PolymorphicChildModelAdmin):
         ContributionInline,
         SampleRelationInline,
     ]
-
-    def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        """Offer every dataset, not only the public ones."""
-        # The default choices are privacy-first, so a sample in a private dataset could be opened
-        # but not saved: its own dataset was not among the choices.
-        if db_field.name == "dataset":
-            from fairdm.core.dataset.models import Dataset
-
-            kwargs["queryset"] = Dataset.all_objects.all()
-        return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
     base_fieldsets = (
         (
@@ -119,7 +116,7 @@ class SampleChildAdmin(PolymorphicChildModelAdmin):
 
 
 @admin.register(Sample)
-class SampleParentAdmin(PolymorphicParentModelAdmin):
+class SampleParentAdmin(RecordParentAdminMixin, PolymorphicParentModelAdmin):
     """Polymorphic parent admin registered for ``Sample``.
 
     It offers the type selection when adding a sample and routes to the child admin of each

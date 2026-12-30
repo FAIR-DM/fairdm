@@ -117,7 +117,7 @@ class TestImportJob:
         assert job.error
         assert "boom" not in job.error
         assert job.file
-        assert not RockSample.objects.filter(name="A").exists()
+        assert not RockSample.all_objects.filter(name="A").exists()
 
     def test_the_person_is_looked_up(self, make_job):
         from fairdm.factories import UserFactory
@@ -153,15 +153,17 @@ class TestUndoJob:
         undoing.refresh_from_db()
         assert undoing.status == Status.UNDONE
         assert undoing.undone_by == user
-        assert not RockSample.objects.filter(dataset=undoing.dataset).exists()
+        assert not RockSample.all_objects.filter(dataset=undoing.dataset).exists()
 
     def test_a_refusal_returns_the_job_to_imported_naming_the_records(self, undoing):
-        RockSample.objects.filter(dataset=undoing.dataset).update(rock_type="gabbro")
+        RockSample.all_objects.filter(dataset=undoing.dataset).update(
+            rock_type="gabbro"
+        )
         tasks.undo_job(undoing.pk, None)
         undoing.refresh_from_db()
         assert undoing.status == Status.IMPORTED
         assert undoing.error
-        assert RockSample.objects.filter(dataset=undoing.dataset).count() == 2
+        assert RockSample.all_objects.filter(dataset=undoing.dataset).count() == 2
 
     def test_an_unexpected_error_returns_the_job_to_imported(self, undoing):
         with mock.patch.object(ImportUndo, "delete_created", side_effect=ValueError):
@@ -169,7 +171,7 @@ class TestUndoJob:
         undoing.refresh_from_db()
         assert undoing.status == Status.IMPORTED
         assert undoing.error
-        assert RockSample.objects.filter(dataset=undoing.dataset).count() == 2
+        assert RockSample.all_objects.filter(dataset=undoing.dataset).count() == 2
 
     def test_a_time_limit_returns_the_job_to_imported_with_nothing_changed(
         self, undoing
@@ -183,7 +185,7 @@ class TestUndoJob:
         undoing.refresh_from_db()
         assert undoing.status == Status.IMPORTED
         assert undoing.error
-        assert RockSample.objects.filter(dataset=undoing.dataset).count() == 2
+        assert RockSample.all_objects.filter(dataset=undoing.dataset).count() == 2
 
     def test_a_job_that_is_gone_is_ignored(self):
         assert tasks.undo_job(0, None) is None

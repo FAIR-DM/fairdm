@@ -10,6 +10,15 @@ def public_and_every_dataset():
     return public, every
 
 
+def released_and_every_sample(dataset):
+    """Reach a dataset's released samples, then every row it holds."""
+    from fairdm.core.sample.models import Sample
+
+    released = dataset.samples.all()  # released samples only
+    every = Sample.all_objects.filter(dataset=dataset)  # every row
+    return released, every
+
+
 def relate(section, core):
     """Record that a section was cut from a core."""
     from fairdm.core.sample.models import SampleRelation

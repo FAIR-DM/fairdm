@@ -11,7 +11,7 @@ from typing import Any
 
 import django_tables2 as tables
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, Exists, Model, OuterRef, QuerySet
+from django.db.models import Count, Model, QuerySet
 from django.http import Http404, HttpRequest
 from django.urls import path
 from django.utils.html import format_html
@@ -23,7 +23,11 @@ from django_tables2.views import MultiTableMixin
 
 from fairdm import plugins
 from fairdm.autocomplete.filters import RecordMultipleFilter
-from fairdm.contrib.collections.tables import MeasurementTable, SampleTable
+from fairdm.contrib.collections.tables import (
+    MeasurementTable,
+    SampleTable,
+    dataset_is_open,
+)
 from fairdm.contrib.collections.views import (
     BOOKKEEPING_COLUMNS,
     DataTableView,
@@ -37,11 +41,11 @@ from fairdm.core.dataset.plugins import dataset_records_visible
 from fairdm.core.measurement.filters import MeasurementFilter
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
-from fairdm.core.project.plugins import project_is_visible
 from fairdm.core.sample.filters import SampleFilter
 from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview as SampleOverview
 from fairdm.plugins import Plugin, reverse
+from fairdm.plugins.access import record_is_visible
 from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.registry import registry
 from fairdm.registry.config import ModelConfiguration
@@ -223,9 +227,10 @@ class StableOrderData(TableQuerysetData):
 
 
 class DatasetColumn(tables.Column):
-    """A record's dataset, linked only where the viewer may open it, otherwise only named.
+    """A record's dataset, named and linked only where the viewer may open it.
 
-    It reads the ``dataset_open`` annotation the tab puts on every row, never the database.
+    It reads the ``dataset_open`` mark ``with_open_parents(user)`` puts on every row,
+    never the database.
     """
 
     def __init__(self, **kwargs: Any) -> None:
@@ -234,10 +239,10 @@ class DatasetColumn(tables.Column):
         super().__init__(accessor="dataset", **kwargs)
 
     def render(self, record: Model, value: Dataset) -> str:
-        """Link the dataset where the viewer may open it, else give its name."""
-        if record.dataset_open:  # type: ignore[attr-defined]
+        """Link the dataset where the viewer may open it, else say it is not shown."""
+        if dataset_is_open(record, value):
             return format_html('<a href="{}">{}</a>', value.get_absolute_url(), value)
-        return str(value)
+        return str(_("Not shown"))
 
 
 def records_are_offered(request: HttpRequest, obj: Model | None) -> bool:
@@ -258,15 +263,15 @@ def records_are_offered(request: HttpRequest, obj: Model | None) -> bool:
     if isinstance(obj, Contributor):
         return True
     if isinstance(obj, Project):
-        return project_is_visible(request, obj)
+        return record_is_visible(request, obj)
     return dataset_records_visible(request, obj)
 
 
 def type_rows(entry: RecordType, records: QuerySet, user) -> QuerySet:
     """Return one type's records among ``records``, loaded for that type's table.
 
-    Every row carries ``dataset_open`` and, on measurements, ``sample_open``: whether
-    the user may open the row's dataset and sample.
+    Every row carries ``dataset_open`` and, on measurements, ``sample_open``
+    (``with_open_parents``): whether the user may open the row's dataset and sample.
 
     Args:
         entry: The type, from :func:`type_counts`.
@@ -277,26 +282,14 @@ def type_rows(entry: RecordType, records: QuerySet, user) -> QuerySet:
         The type's rows.
     """
     model: Any = entry.model
-    queryset = model.objects.filter(pk__in=records.values("pk"))
+    queryset = model.all_objects.filter(pk__in=records.values("pk"))
     if entry.unregistered:
         queryset = queryset.filter(polymorphic_ctype__in=entry.unregistered)
     if hasattr(queryset, "with_related"):
         queryset = queryset.with_related()
-    queryset = queryset.select_related("dataset__project").annotate(
-        dataset_open=Exists(
-            Dataset.all_objects.visible_to(user).filter(pk=OuterRef("dataset_id"))
-        )
-    )
+    queryset = queryset.with_open_parents(user)
     if records.model is Measurement:
-        queryset = (
-            queryset.select_related("sample__dataset__project")
-            .annotate(
-                sample_open=Exists(
-                    Sample.objects.visible_to(user).filter(pk=OuterRef("sample_id"))
-                )
-            )
-            .with_effective_location(user)
-        )
+        queryset = queryset.select_related("sample").with_effective_location(user)
     return queryset
 
 
@@ -364,7 +357,8 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         if self.holder == "contributor":
             return self.base_object.get_associated_records(self.base_model)  # type: ignore[union-attr]
         lookup = "dataset__project" if self.holder == "project" else "dataset"
-        return self.base_model.objects.filter(**{lookup: self.base_object})  # type: ignore[attr-defined]
+        model: Any = self.base_model
+        return model.all_objects.filter(**{lookup: self.base_object})
 
     def is_own_page(self) -> bool:
         """Return whether the page is a person's own and that person is the one looking."""
@@ -638,7 +632,9 @@ class SampleMeasurements(Plugin, MultiTableMixin, FairDMTemplateView):
             The tables, most numerous type first, each with its own query-string prefix.
         """
         user = self.request.user
-        records = Measurement.objects.filter(sample=self.base_object).visible_to(user)
+        records = Measurement.all_objects.filter(sample=self.base_object).visible_to(
+            user
+        )
         self.sections = []
         for entry in type_counts(records):
             table_class = entry.config.get_table_class()

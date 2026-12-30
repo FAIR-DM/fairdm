@@ -61,7 +61,7 @@ class DatasetForm(ManagerOnlyFieldsMixin, ModelForm):
     )
 
     project = forms.ModelChoiceField(
-        queryset=Project.objects.all(),
+        queryset=Project.all_objects.all(),
         label=_("Project"),
         help_text=_(
             "Select the research project this dataset belongs to. Datasets can be "
@@ -135,14 +135,14 @@ class DatasetForm(ManagerOnlyFieldsMixin, ModelForm):
             )
             # A form built with no request at all is not a person using the portal, and keeps
             # offering every project.
-            project_field.queryset = Project.objects.all()
+            project_field.queryset = Project.all_objects.all()
         if project_field and self.request:
             if (
                 hasattr(self.request, "user")
                 and self.request.user is not None
                 and self.request.user.is_authenticated
             ):
-                project_field.queryset = Project.objects.accessible_to(
+                project_field.queryset = Project.all_objects.accessible_to(
                     self.request.user, ContributionLevel.EDIT
                 )
             else:

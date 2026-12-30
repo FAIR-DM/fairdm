@@ -10,7 +10,7 @@ def waiting_for(user):
     A person decides on the loans of the samples they may edit, so the samples come from the
     same rule the decision page applies. A visitor, and a person who may edit no sample, get none.
     """
-    samples = Sample.objects.accessible_to(user, ContributionLevel.EDIT)
+    samples = Sample.all_objects.accessible_to(user, ContributionLevel.EDIT)
     return (
         Loan.objects.filter(
             status=Loan.Status.REQUESTED, sample__in=samples.values("pk")

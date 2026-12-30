@@ -3,11 +3,8 @@
 from controlled_vocabularies.fields import ConceptField
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q
-from django.db.models.signals import pre_delete
-from django.dispatch import receiver
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.utils.translation import ngettext
 from model_utils import FieldTracker
 from shortuuid.django_fields import ShortUUIDField
 
@@ -24,7 +21,7 @@ from ..abstract import (
     VisibleModel,
 )
 from ..choices import ProjectStatus
-from ..managers import RecordLevelMixin
+from ..managers import RecordLevelMixin, ReleasedRecordsManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -39,8 +36,10 @@ from .validators import validate_funding
 class ProjectQuerySet(RecordLevelMixin, QuerySet):
     """QuerySet for projects, with helpers that load related records in a bounded number of queries."""
 
-    def get_visible(self) -> "ProjectQuerySet":
-        """Return only the projects with public visibility.
+    every_record_permissions = ("project.view_project",)
+
+    def released(self) -> "ProjectQuerySet":
+        """Return the public projects, which anyone may open.
 
         Returns:
             The public projects.
@@ -94,6 +93,13 @@ class ProjectQuerySet(RecordLevelMixin, QuerySet):
         )
 
 
+class ProjectManager(
+    ReleasedRecordsManager,
+    models.Manager.from_queryset(ProjectQuerySet),  # type: ignore[misc]
+):
+    """The default manager for ``Project``, which excludes private projects."""
+
+
 class Project(VisibleModel):
     """A collection of datasets and associated metadata.
 
@@ -107,7 +113,9 @@ class Project(VisibleModel):
     IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/project"
     STATUS_CHOICES = ProjectStatus
 
-    objects = ProjectQuerySet.as_manager()  # type: ignore[assignment,misc]
+    # `objects` is declared first, so Django takes it as `_default_manager`.
+    objects = ProjectManager()  # type: ignore[misc]
+    all_objects = ProjectQuerySet.as_manager()
     tracker = FieldTracker()
 
     uuid = ShortUUIDField(
@@ -187,23 +195,18 @@ class Project(VisibleModel):
             A ``Coverage`` in WGS 84 degrees, with ``west`` greater than ``east`` when it crosses
             the 180th meridian, or ``None`` when nothing the viewer may see is located.
         """
-        from fairdm.contributors.choices import ContributionLevel
         from fairdm.core.dataset.models import Dataset
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample
         from fairdm.location.coverage import spatial_coverage
 
-        openable = Q(visibility=Visibility.PUBLIC)
-        if user is not None and user.is_authenticated:
-            held = Dataset.all_objects.accessible_to(user, ContributionLevel.VIEW)
-            openable |= Q(pk__in=held.values("pk"))
-        datasets = Dataset.all_objects.filter(project=self).filter(openable)
+        datasets = Dataset.all_objects.filter(project=self).visible_to(user)
 
-        samples = Sample.objects.filter(dataset__in=datasets.values("pk")).visible_to(
-            user
-        )
+        samples = Sample.all_objects.filter(
+            dataset__in=datasets.values("pk")
+        ).visible_to(user)
         measurements = (
-            Measurement.objects.filter(dataset__in=datasets.values("pk"))
+            Measurement.all_objects.filter(dataset__in=datasets.values("pk"))
             .visible_to(user)
             .with_effective_location(user)
         )
@@ -321,44 +324,3 @@ class ProjectIdentifier(AbstractIdentifier):
         verbose_name = _("project identifier")
         verbose_name_plural = _("project identifiers")
         indexes = [trigram_index("value", "project_ident_trgm_idx")]
-
-
-class PublicDatasetsProtect(Exception):
-    """Raised before a project is deleted while it still has public datasets.
-
-    Args:
-        datasets: The queryset of public datasets blocking deletion.
-    """
-
-    def __init__(self, datasets):
-        self.datasets = datasets
-        count = datasets.count()
-        super().__init__(
-            ngettext(
-                "Cannot delete project: %(count)d public dataset must be made private "
-                "or deleted first.",
-                "Cannot delete project: %(count)d public datasets must be made private "
-                "or deleted first.",
-                count,
-            )
-            % {"count": count}
-        )
-
-
-@receiver(pre_delete, sender=Project)
-def prevent_project_deletion_with_datasets(sender, instance, **kwargs):
-    """Block deleting a project that has public datasets.
-
-    A project with only private datasets can be deleted, and they go with it by cascade.
-
-    Args:
-        sender: The Project model class.
-        instance: The project being deleted.
-        **kwargs: Additional signal arguments.
-
-    Raises:
-        PublicDatasetsProtect: The project has public datasets.
-    """
-    public_datasets = instance.datasets.filter(visibility=Visibility.PUBLIC)
-    if public_datasets.exists():
-        raise PublicDatasetsProtect(public_datasets)

@@ -170,7 +170,7 @@ A researcher removes a dataset they set up by mistake. Before confirming, they a
 
 ### US-13 — A user cannot delete a published dataset — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/884
 
@@ -225,7 +225,7 @@ A reader deciding whether to reuse a dataset wants to see, field by field, what 
 ### Reading datasets
 
 - `objects = DatasetManager()` is declared first, so it is the default manager, and excludes private datasets. `all_objects = DatasetQuerySet.as_manager()` returns every dataset. No queryset method widens a narrowed query. Following a relation to a dataset, or a deletion that reaches one, uses the base manager, `prefetch_manager`, which sees every dataset (FS-007). A project's `datasets` is built on the default manager's class, so it leaves private datasets out; code that needs every dataset of a project reads `Dataset.all_objects.filter(project=…)`.
-- `DatasetQuerySet` offers `get_visible()` (public datasets; today also outside private projects, which FS-008 US-17 removes), `outside_private_projects()`, `visible_to(user)` (FS-008), `published()` (FS-016), `with_related()`, `with_contributors()`, `with_list_data()` (the list's card data and `sample_count` and `measurement_count` annotations) and `with_metadata()` (descriptions, dates, identifiers, contributors and keywords).
+- `DatasetQuerySet` offers `released()` (public datasets, whatever their project), `visible_to(user)` (FS-008), `published()` (FS-016), `with_related()`, `with_contributors()`, `with_list_data()` (the list's card data and `sample_count` and `measurement_count` annotations) and `with_metadata()` (descriptions, dates, identifiers, contributors and keywords).
 
 ### Licences
 
@@ -243,13 +243,13 @@ A reader deciding whether to reuse a dataset wants to see, field by field, what 
 
 ### The dataset's page
 
-- The dataset's `Overview` plugin (`fairdm/core/dataset/plugins.py`) draws `dataset/dataset_detail.html`, which extends the shared page (FS-009). Its check, `dataset_is_visible`, opens a dataset that is `open_to_everyone` to anyone and otherwise needs `dataset.view_dataset`; anyone else gets "not found". `dataset_records_visible` decides whether the viewer is offered the dataset's records: its counts, charts, map and Samples and Measurements tabs (FS-013, FS-014).
+- The dataset's `Overview` plugin (`fairdm/core/dataset/plugins.py`) draws `dataset/dataset_detail.html`, which extends the shared page (FS-009). Its check, `record_is_visible`, asks the dataset's `is_visible_to(user)`: a public dataset opens to anyone whatever its project, any other to someone who holds a level on it or its project; anyone else gets "not found". `dataset_records_visible` decides whether the viewer is offered the dataset's records: its counts, charts, map and Samples and Measurements tabs (FS-013, FS-014).
 - The dataset's own blocks: `overview.about` (descriptions), `overview.lifecycle` (the timeline from `get_lifecycle`), `overview.data` (the empty-dataset panel), `overview.charts` (records by type and the growth chart), `overview.map` (FS-017), `overview.activity` (FS-009) and, in the side column, `overview.publications` (from `get_literature`). It also fills `overview.badges`, `overview.facts`, `overview.readiness`, `overview.notices` and `overview.figures`.
 - Samples and measurements are counted through `visible_to`, so the figures equal the tabs. `get_record_types` lists the registered types the dataset holds, largest first, with each type's kind, label and field labels; a type the registry no longer holds is left out. It feeds the figures, the checklist and the schema.org `variableMeasured`.
 - `get_access` names the state Private, Unpublished (public, data not public) or Published (`data_is_public`). Notices: Private for someone who may change it, with Change visibility; Unpublished, worded for the team or for a visitor; Withdrawn when a Withdrawn date is recorded.
 - `get_citation_details` cites the data publication when `reference` is set, else builds the citation from the creators whose credit is `in_citation`, the Published, Available or added year, and the DOI or the permalink. The Metadata viewer and the formats are FS-019's.
 - `get_readiness` builds the checklist for someone who holds `dataset.change_dataset` while `data_is_public` is false. The Publish control beneath it is `<c-actions.pending>` (FS-016).
-- `get_project_info` names the project only where `project_is_visible` (a private project is to be named and linked, FS-011 US-12), and counts the project's other datasets the viewer may open (all of them for someone who may change the project).
+- `get_project_info` names the project only to someone who may see it (what a visitor is shown of a private project is FS-011 US-12), and counts the project's other datasets the viewer may open (`visible_to`).
 - A dataset has no Statistics tab (US-15, https://github.com/FAIR-DM/fairdm/issues/406).
 
 ### Editing and deleting a dataset
@@ -294,6 +294,6 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/core/dataset/models.py` (`Dataset`, `DatasetManager`, `DatasetQuerySet`, `DatasetLiteratureRelation`, `DATACITE_RELATIONSHIP_TYPES`, `get_default_license_pk`), `fairdm/utils/choices.py` (`Visibility`)
 - `fairdm/management/commands/seed_licenses.py`; `FAIRDM_DEFAULT_LICENSE` in `fairdm/conf/settings/addons.py`
 - `fairdm/core/dataset/views.py` (`DatasetCreateView`, `DatasetListView`), `fairdm/core/dataset/forms.py` (`DatasetForm`, `DatasetCreateForm`), `fairdm/core/dataset/filters.py` (`DatasetFilter`), `fairdm/core/dataset/urls.py`, `fairdm/core/forms.py` (`ManagerOnlyFieldsMixin`)
-- `fairdm/core/dataset/plugins.py` (`Overview`, `dataset_is_visible`, `dataset_records_visible`), `fairdm/core/dataset/templates/dataset/dataset_detail.html`, `fairdm/core/dataset/templates/cotton/dataset/card.html`
+- `fairdm/core/dataset/plugins.py` (`Overview`, `dataset_records_visible`), `fairdm/core/dataset/templates/dataset/dataset_detail.html`, `fairdm/core/dataset/templates/cotton/dataset/card.html`
 - `fairdm/core/editing.py` (`EditDetails`, `DeleteRecord`), `fairdm/core/dataset/admin.py` (`DatasetAdmin`, `ItemAdmin`)
 - Docs: `docs/framework/reference/dataset.md`, `docs/portal-developers/reference/management-commands.md`, `docs/users/datasets/`, and `docs/adr/0009-a-form-default-and-a-model-default-may-differ.md`, `0014-publication-is-a-separate-flag-from-visibility.md`, `0018-publication-is-a-queryset-method-not-a-default-manager.md`

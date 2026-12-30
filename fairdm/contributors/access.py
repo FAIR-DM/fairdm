@@ -287,9 +287,7 @@ class RecordAccess:
         """
         if self.record.pk is None:
             return
-        model = type(self.record)
-        manager = getattr(model, "all_objects", model._default_manager)
-        stored = manager.filter(pk=self.record.pk).first()
+        stored = self.model.all_objects.filter(pk=self.record.pk).first()
         field = f"{parent_field}_id"
         if stored is None or getattr(stored, field) == getattr(self.record, field):
             return

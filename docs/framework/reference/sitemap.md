@@ -48,12 +48,12 @@ The entries below give the routes, the class that lists one kind of record and t
 
 | Key | Class | Lists |
 |---|---|---|
-| `projects` | {py:class}`~fairdm.sitemaps.PublicProjects` | `Project.objects.get_visible()` |
+| `projects` | {py:class}`~fairdm.sitemaps.PublicProjects` | `Project.objects.released()` |
 | `datasets` | {py:class}`~fairdm.sitemaps.PublicDatasets` | `Dataset.all_objects.visible_to(None)` |
-| `samples` | {py:class}`~fairdm.sitemaps.PublicSamples` | `Sample.objects.visible_to(None)` |
-| `measurements` | {py:class}`~fairdm.sitemaps.PublicMeasurements` | `Measurement.objects.visible_to(None)` |
+| `samples` | {py:class}`~fairdm.sitemaps.PublicSamples` | `Sample.all_objects.visible_to(None)` |
+| `measurements` | {py:class}`~fairdm.sitemaps.PublicMeasurements` | `Measurement.all_objects.visible_to(None)` |
 
-Each queryset is what a visitor who is not signed in may open, so a private record, and a record a private project or an unpublished dataset hides, is not listed. People and organizations are not listed.
+Each queryset is what a visitor who is not signed in may open, so a private record, and a sample or measurement of an unpublished dataset, is not listed. People and organizations are not listed.
 
 ```{literalinclude} ../example/reference/sitemap.py
 :language: python

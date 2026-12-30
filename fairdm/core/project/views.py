@@ -32,7 +32,7 @@ class ProjectListView(RecordCardListMixin, FairDMListView):
     def get_queryset(self) -> QuerySet[Project]:
         """Limit to public projects and load everything a card draws, in a constant number of queries."""
         qs: ProjectQuerySet = super().get_queryset()
-        return qs.get_visible().with_list_data().with_contributors()
+        return qs.released().with_list_data().with_contributors()
 
 
 class ProjectCreateView(LoginRequiredMixin, CreatedByUserMixin, FairDMCreateView):

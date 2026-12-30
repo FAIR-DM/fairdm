@@ -57,7 +57,7 @@ The developer starts a Celery worker and Celery beat from the portal's own image
 
 ### US-4 — A developer sets up a new portal and keeps it set up on every deployment — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/973
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/889
 
@@ -213,7 +213,7 @@ A superuser exports chosen rows from a list in the administration interface as a
 
 ### US-13 — A developer upgrades a portal and reads its logs as routine operations — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/973
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/890
 
@@ -229,7 +229,7 @@ A developer moves a running portal to a newer FairDM, and finds out why a portal
 
 ### US-14 — A developer deploys a portal with its production stack — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/973
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/840
 

@@ -340,7 +340,7 @@ def test_two_keywords_keep_only_the_projects_that_carry_both():
     with override_settings(FAIRDM_PROJECT={"keywords": [SEDIMENT_TEXTURE]}):
         filterset = ProjectFilter(
             data={"keywords_sediment-texture": [clay.pk, silt.pk]},
-            queryset=Project.objects.all(),
+            queryset=Project.all_objects.all(),
         )
         offered = [
             record.pk

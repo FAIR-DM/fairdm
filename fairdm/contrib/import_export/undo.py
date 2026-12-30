@@ -19,6 +19,12 @@ from fairdm.core.sample.models import Sample
 
 from .models import ImportJob, ImportRow
 
+#: Why a published dataset's past import is not undone: its records stay as they were
+#: cited.
+PUBLISHED_UNDO_REFUSAL = _l(
+    "The dataset has been published, so this import can no longer be undone."
+)
+
 
 class ImportUndo:
     """The undoing of one import.
@@ -112,7 +118,7 @@ class ImportUndo:
         found = []
         for outcome in (ImportRow.Outcome.NEW, ImportRow.Outcome.UPDATE):
             for rows in self.chunks(outcome):
-                records = model.objects.all()
+                records = model.all_objects.all()
                 if lock:
                     records = records.select_for_update(of=("self",))
                 present = {
@@ -156,7 +162,7 @@ class ImportUndo:
         if outcome != ImportRow.Outcome.NEW or not issubclass(self.job.model, Sample):
             return set()
         return set(
-            Measurement.objects.filter(sample_id__in=list(present)).values_list(
+            Measurement.all_objects.filter(sample_id__in=list(present)).values_list(
                 "sample_id", flat=True
             )
         )
@@ -216,8 +222,8 @@ class ImportUndo:
 
         Everything happens in one transaction after the dataset is locked, so imports
         and undos of one dataset run one at a time and the second reads what the first
-        wrote. Nothing is changed when any record is in the way: the job returns to
-        imported with the records named in its ``error``.
+        wrote. Nothing is changed when any record is in the way, or when the dataset has
+        been published: the job returns to imported with the reason in its ``error``.
 
         Args:
             user: The person undoing the import.
@@ -233,9 +239,12 @@ class ImportUndo:
         run = ImportRun(job)
         try:
             with transaction.atomic():
-                Dataset.all_objects.select_for_update().get(pk=job.dataset_id)
+                dataset = Dataset.all_objects.select_for_update().get(pk=job.dataset_id)
                 job.refresh_from_db()
                 if job.status != ImportJob.Status.UNDOING:
+                    return None
+                if dataset.published:
+                    self.release(str(PUBLISHED_UNDO_REFUSAL))
                     return None
                 found = self.conflicts()
                 if found["entries"]:
@@ -307,7 +316,7 @@ class ImportUndo:
         polymorphic record are handled as they are for a deletion by hand.
         """
         for rows in self.chunks(ImportRow.Outcome.NEW):
-            self.job.model.objects.filter(
+            self.job.model.all_objects.filter(
                 pk__in=[row.record_pk for row in rows]
             ).delete()
             self.advance(rows)
@@ -317,7 +326,7 @@ class ImportUndo:
         model = self.job.model
         fields = {field.attname: field for field in model._meta.concrete_fields}
         for rows in self.chunks(ImportRow.Outcome.UPDATE):
-            records = model.objects.in_bulk([row.record_pk for row in rows])
+            records = model.all_objects.in_bulk([row.record_pk for row in rows])
             for row in rows:
                 record = records[row.record_pk]
                 for attname, value in row.before.items():

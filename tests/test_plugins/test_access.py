@@ -144,7 +144,7 @@ class TestPermissionResolution:
     ):
         request = as_user(plain_user)
         has_perm(request, "sample.change_sample", sample)
-        reloaded = Sample.objects.get(pk=sample.pk)
+        reloaded = Sample.all_objects.get(pk=sample.pk)
         assert reloaded is not sample
         assert len(request._fairdm_plugin_perm_cache) == 1
         has_perm(request, "sample.change_sample", reloaded)

@@ -626,7 +626,7 @@ class TestCreditsReadAsTheBaseClass:
         person = PersonFactory()
         ContributorIdentifierFactory(related=person)
         project.add_contributor(person, with_roles=[role])
-        record = Project.objects.prefetch_related(
+        record = Project.all_objects.prefetch_related(
             Prefetch("contributors", Contribution.objects.select_related("contributor"))
         ).get(pk=project.pk)
         assert type(record.contributors.all()[0].contributor) is Contributor

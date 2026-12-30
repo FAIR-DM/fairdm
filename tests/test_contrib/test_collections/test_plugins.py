@@ -194,7 +194,7 @@ class TestDatasetRecords:
     def test_a_private_dataset_is_not_found_to_a_visitor_and_open_to_its_team(
         self, client
     ):
-        dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
         rock = RockSampleFactory(dataset=dataset)
         XRFMeasurementFactory(dataset=dataset, sample=rock)
 
@@ -387,7 +387,7 @@ class TestRecordTable:
 
     def test_a_sample_in_a_private_dataset_is_never_named_to_a_visitor(self, client):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
-        private = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
         hidden = RockSampleFactory(dataset=private, name="Zq-private-name")
         run = XRFMeasurementFactory(dataset=dataset, sample=hidden)
 
@@ -400,7 +400,7 @@ class TestRecordTable:
         self, client, sample_dataset
     ):
         url = address(sample_dataset, "measurements")
-        own = {r.pk for r in XRFMeasurement.objects.filter(dataset=sample_dataset)}
+        own = {r.pk for r in XRFMeasurement.all_objects.filter(dataset=sample_dataset)}
 
         searched = listed(client.get(url, {"q": "needle"}))
         sorted_up = listed(client.get(url, {"sort": "name"}))
@@ -416,8 +416,8 @@ class TestRecordTable:
         sample_dataset.records["foreign"].__class__.objects.filter(
             pk=sample_dataset.records["foreign"].pk
         ).update(element="Fe")
-        XRFMeasurement.objects.filter(dataset=sample_dataset).update(element="Si")
-        XRFMeasurement.objects.filter(pk=sample_dataset.records["own"].pk).update(
+        XRFMeasurement.all_objects.filter(dataset=sample_dataset).update(element="Si")
+        XRFMeasurement.all_objects.filter(pk=sample_dataset.records["own"].pk).update(
             element="Fe"
         )
 
@@ -499,7 +499,7 @@ class TestRecordTable:
         assert f'href="{hidden.get_absolute_url()}"' in opened
         assert (
             cell(response, sample_dataset.records["behind_too"], "sample")
-            == "Unpublished"
+            == "Not shown"
         )
 
     def test_the_team_of_the_samples_dataset_may_open_the_sample(
@@ -540,7 +540,7 @@ class TestRecordTable:
 
 
 class TestRecordColumns:
-    def test_a_dataset_the_viewer_may_open_is_linked_and_otherwise_only_named(
+    def test_a_dataset_the_viewer_may_open_is_linked_and_otherwise_not_named(
         self, dataset
     ):
         from types import SimpleNamespace
@@ -554,7 +554,7 @@ class TestRecordColumns:
 
         assert f'href="{dataset.get_absolute_url()}"' in opened
         assert "href" not in closed
-        assert dataset.name in closed
+        assert dataset.name not in closed
 
     def test_the_tab_marks_each_row_with_whether_its_dataset_and_sample_open(
         self, client, sample_dataset
@@ -841,9 +841,7 @@ class TestProjectRecords:
         assert {type(r) for r in listed(samples)} == {SoilSample}
         assert project.unpublished.name not in samples.content.decode()
 
-    def test_each_row_pins_its_dataset_and_links_it_unless_the_dataset_is_private(
-        self, client, project
-    ):
+    def test_each_row_pins_its_dataset_and_links_it_for_its_team(self, client, project):
         client.force_login(team_member(project.private))
 
         samples = client.get(project_address(project, "samples", SoilSample))
@@ -852,7 +850,9 @@ class TestProjectRecords:
         names = [column.name for column in table_of(samples).columns]
         assert names[:2] == ["dataset", "name"]
         soil = listed(samples)[0]
-        assert "href" not in cell(samples, soil, "dataset")
+        assert f'href="{project.private.get_absolute_url()}"' in cell(
+            samples, soil, "dataset"
+        )
         rock = listed(rocks)[0]
         assert f'href="{project.published.get_absolute_url()}"' in cell(
             rocks, rock, "dataset"
@@ -892,7 +892,7 @@ class TestProjectRecords:
         )
         hidden = ProjectFactory(visibility=Visibility.PUBLIC)
         hidden_dataset = DatasetFactory(
-            project=hidden, visibility=Visibility.PRIVATE, published=True
+            project=hidden, visibility=Visibility.PRIVATE, published=False
         )
         for dataset in (waiting_dataset, hidden_dataset):
             sample = RockSampleFactory(dataset=dataset)
@@ -987,7 +987,7 @@ class TestProjectRecordChoices:
         view = field.view_class.for_scope(field.scope)()
         offered = set(view.offered(response.wsgi_request.user))
         assert set(project.rocks) <= offered
-        assert not offered & set(Sample.objects.filter(dataset=project.private))
+        assert not offered & set(Sample.all_objects.filter(dataset=project.private))
 
 
 def project_figures(page, project):
@@ -1121,7 +1121,7 @@ def credited():
     own_rocks = RockSampleFactory.create_batch(3, dataset=own)
     sibling_rocks = RockSampleFactory.create_batch(2, dataset=sibling)
     credit(person, own)
-    private = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+    private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
     behind = RockSampleFactory(dataset=private)
     behind_run = XRFMeasurementFactory(dataset=own, sample=behind)
 
@@ -1200,20 +1200,14 @@ class TestContributorRecords:
 class TestContributorViewer:
     @pytest.fixture
     def hidden(self):
-        """A person credited on a private, an unpublished public and a private-project dataset."""
+        """A person credited on a private and an unpublished public dataset."""
         person = PersonFactory()
-        private = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
         unpublished = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
-        walled = DatasetFactory(
-            project=ProjectFactory(visibility=Visibility.PRIVATE),
-            visibility=Visibility.PUBLIC,
-            published=True,
-        )
         person.hidden = {}
         for name, dataset in (
             ("private", private),
             ("unpublished", unpublished),
-            ("walled", walled),
         ):
             credit(person, dataset)
             sample = RockSampleFactory(dataset=dataset)
@@ -1241,6 +1235,25 @@ class TestContributorViewer:
             page = response.content.decode()
             assert not any(d.name in page for d in hidden.hidden.values()), kind
 
+    def test_a_released_dataset_in_a_private_project_is_listed_to_anyone_else(
+        self, client
+    ):
+        person = PersonFactory()
+        project = ProjectFactory(visibility=Visibility.PRIVATE)
+        walled = DatasetFactory(
+            project=project, visibility=Visibility.PUBLIC, published=True
+        )
+        credit(person, walled)
+        sample = RockSampleFactory(dataset=walled)
+        run = XRFMeasurementFactory(dataset=walled, sample=sample)
+
+        for kind, record in (("samples", sample), ("measurements", run)):
+            response = client.get(contributor_address(person, kind))
+
+            assert [r.pk for r in listed(response)] == [record.pk], kind
+            page = response.content.decode()
+            assert project.get_absolute_url() not in page, kind
+
     def test_the_filter_choices_of_someone_elses_page_hold_none_of_them(
         self, client, hidden
     ):
@@ -1258,11 +1271,11 @@ class TestContributorViewer:
         user = response.wsgi_request.user
         datasets = self.offered_datasets(response, user)
         assert released in datasets
-        assert not datasets & {hidden.hidden["private"], hidden.hidden["walled"]}
+        assert hidden.hidden["private"] not in datasets
         field = filters["sample"].field
         samples = set(field.view_class.for_scope(field.scope)().offered(user))
         assert not samples & set(
-            Sample.objects.filter(dataset__in=hidden.hidden.values())
+            Sample.all_objects.filter(dataset__in=hidden.hidden.values())
         )
 
     def test_the_person_sees_them_and_their_choices_include_them(self, client, hidden):
@@ -1275,7 +1288,7 @@ class TestContributorViewer:
             assert {r.dataset_id for r in listed(response)} == {
                 d.pk for d in hidden.hidden.values()
             }, kind
-            assert sum(e["count"] for e in response.context["type_entries"]) == 3, kind
+            assert sum(e["count"] for e in response.context["type_entries"]) == 2, kind
 
     def test_the_persons_own_filters_offer_their_records(self, client, hidden):
         client.force_login(hidden)
@@ -1290,7 +1303,7 @@ class TestContributorViewer:
         self, client
     ):
         organization = OrganizationFactory()
-        private = DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
         RockSampleFactory(dataset=private)
         credit(organization, private)
         client.force_login(team_member(private, ContributionLevel.MANAGE))

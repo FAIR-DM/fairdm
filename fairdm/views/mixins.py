@@ -27,7 +27,9 @@ class RelatedObjectMixin:
     Example:
         class SampleListView(RelatedObjectMixin, ListView):
             def get_queryset(self):
-                return self.base_object.samples.all()
+                return Sample.all_objects.visible_to(self.request.user).filter(
+                    dataset=self.base_object
+                )
     """
 
     base_model: Model | None = None
@@ -45,13 +47,21 @@ class RelatedObjectMixin:
     def base_object(self):
         """Fetch the related object named by the uuid in the URL.
 
-        Responds with a 404 when no such object exists.
+        Responds with a 404 when no such object exists or the user may not see it. A
+        record kind with ``all_objects`` is read through
+        ``all_objects.visible_to(user)``, so a team member reaches a private record of
+        their own; any other model is read through its default manager.
 
         Returns:
             The instance of ``base_model`` with that uuid.
         """
         uuid = self.kwargs.get(self.base_object_url_kwarg)
-        obj = get_object_or_404(self.base_model, uuid=uuid)
+        every = getattr(self.base_model, "all_objects", None)
+        if every is not None:
+            source = every.visible_to(self.request.user)
+        else:
+            source = self.base_model
+        obj = get_object_or_404(source, uuid=uuid)
         if hasattr(obj, "polymorphic_model_marker"):
             self.non_polymorphic = get_non_polymorphic_instance(obj)
         return obj

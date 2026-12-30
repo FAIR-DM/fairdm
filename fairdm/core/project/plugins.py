@@ -30,7 +30,7 @@ from fairdm.core.vocabularies import (
     PROJECT_START,
 )
 from fairdm.plugins import Plugin
-from fairdm.plugins.access import has_perm
+from fairdm.plugins.access import has_perm, record_is_visible
 from fairdm.plugins.mixins import (
     PrivateRecordNotFoundMixin,
 )
@@ -39,28 +39,6 @@ from fairdm.views.permalink import get_permalink
 
 from ..dataset.views import DatasetListView
 from .models import Project, ProjectDescription
-
-
-def project_is_visible(request, obj):
-    """Return whether the request's user may view a project.
-
-    A public project is always visible, a private one only with ``project.view_project``.
-    A registered page resolves its record past filtered managers and relies on the page to gate
-    itself, so without this check a private project would be readable by anyone holding its
-    address. It is set as ``Overview.check``.
-
-    Args:
-        request: The current request.
-        obj: The project, or ``None`` when no record has been resolved.
-
-    Returns:
-        True when the page may be shown.
-    """
-    if obj is None:
-        return True
-    if obj.visibility == Visibility.PUBLIC:
-        return True
-    return has_perm(request, "project.view_project", obj)
 
 
 @plugins.register(Project, label=_("Overview"), icon="view", order=0)
@@ -92,7 +70,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
     url_path = None
     model = Project
     map_counts_datasets = True
-    check = staticmethod(project_is_visible)
+    check = staticmethod(record_is_visible)
     template_name = "project/project_detail.html"
     dataset_preview = 5
     lead_roles = [PROJECT_LEADER, f"{CONTRIBUTOR_ROLES}/project-manager"]
@@ -108,7 +86,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         Returns:
             The project's samples the viewer may see.
         """
-        return Sample.objects.filter(dataset__project=self.base_object).visible_to(
+        return Sample.all_objects.filter(dataset__project=self.base_object).visible_to(
             self.request.user
         )
 
@@ -124,9 +102,9 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         user = self.request.user
         datasets = Dataset.all_objects.filter(project=project).visible_to(user)
         samples = self.get_map_samples()
-        measurements = Measurement.objects.filter(dataset__project=project).visible_to(
-            user
-        )
+        measurements = Measurement.all_objects.filter(
+            dataset__project=project
+        ).visible_to(user)
 
         page = {
             "can_manage": can_manage,
@@ -556,7 +534,7 @@ class DatasetList(PrivateRecordNotFoundMixin, Plugin, DatasetListView):
     """List the datasets that belong to the project."""
 
     page_title = _("Datasets")
-    check = staticmethod(project_is_visible)
+    check = staticmethod(record_is_visible)
 
     def get_page_lead(self):
         """Say whose datasets these are. The project's name is in the header above."""

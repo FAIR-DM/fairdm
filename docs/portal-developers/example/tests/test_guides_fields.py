@@ -242,7 +242,7 @@ class TestFindingRecordsByPlace:
         across = SedimentSampleFactory(location=Point(179.5, 0, srid=4326))
         SedimentSampleFactory(location=Point(0, 0, srid=4326))
 
-        assert list(SedimentSample.objects.inside((170, -10, -170, 10))) == [across]
+        assert list(SedimentSample.all_objects.inside((170, -10, -170, 10))) == [across]
         assert "give `inside` a `west` greater than its `east`" in PAGE
 
     @pytest.mark.django_db

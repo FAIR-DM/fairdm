@@ -18,7 +18,7 @@ from fairdm.core.vocabularies import (
     DESCRIPTION_TYPES,
     DOI,
 )
-from fairdm.plugins.access import has_perm
+from fairdm.plugins.access import has_perm, record_is_visible
 from fairdm.views.permalink import get_permalink
 
 from .models import Measurement
@@ -92,7 +92,6 @@ class Overview(TypedOverviewPlugin):
 
     def get_context_data(self, **kwargs):
         """Add the measurement and everything the overview page draws."""
-        from fairdm.core.project.plugins import project_is_visible
         from fairdm.core.sample.models import Sample
 
         context = super().get_context_data(**kwargs)
@@ -102,17 +101,25 @@ class Overview(TypedOverviewPlugin):
         dates = {d.type_id: d.value for d in measurement.dates.all()}
         sample = measurement.sample
         sample_visible = (
-            Sample.objects.filter(pk=sample.pk).visible_to(self.request.user).exists()
+            Sample.all_objects.filter(pk=sample.pk)
+            .visible_to(self.request.user)
+            .exists()
         )
         project = measurement.dataset.project
-        if project is not None and not project_is_visible(self.request, project):
+        if project is not None and not record_is_visible(self.request, project):
             project = None
+        dataset_visible = record_is_visible(self.request, measurement.dataset)
+        sample_dataset_visible = sample_visible and record_is_visible(
+            self.request, sample.dataset
+        )
         identifiers = self.get_identifiers()
         effective_location = measurement.effective_location_for(self.request.user)
 
         context["measurement"] = measurement
         context.update(
             {
+                "dataset_visible": dataset_visible,
+                "sample_dataset_visible": sample_dataset_visible,
                 "record": measurement,
                 "record_title": self.get_page_title(),
                 "overview_icon": "measurement",
@@ -195,10 +202,11 @@ class Overview(TypedOverviewPlugin):
         """
         measurement = self.base_object
         queryset = (
-            Measurement.objects.filter(sample_id=measurement.sample_id)
+            Measurement.all_objects.filter(sample_id=measurement.sample_id)
             .exclude(pk=measurement.pk)
             .visible_to(self.request.user)
             .select_related("dataset")
+            .with_open_parents(self.request.user)
             .order_by("-added")
         )
         total = queryset.count()

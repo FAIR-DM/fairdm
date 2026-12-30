@@ -11,6 +11,8 @@ from import_export.formats.base_formats import DEFAULT_FORMATS
 from fairdm.contrib.formats.registry import formats as metadata_formats
 from fairdm.contrib.import_export.exports import TableExport
 from fairdm.core.dataset.models import DatasetDate
+from fairdm.core.measurement.models import Measurement
+from fairdm.core.sample.models import Sample
 from fairdm.core.vocabularies import DATE_TYPES, DOI
 
 DATACITE_DATE_TYPES = {
@@ -203,13 +205,15 @@ class DataPackage:
         Args:
             zip_file: The open ZIP file.
         """
-        sample_types = self.dataset.samples.values_list("polymorphic_ctype", flat=True)
+        sample_types = Sample.all_objects.filter(dataset=self.dataset).values_list(
+            "polymorphic_ctype", flat=True
+        )
 
         ctypes = ContentType.objects.filter(id__in=sample_types)
 
         for model_ctype in ctypes:
             model = model_ctype.model_class()
-            qs = model.objects.filter(dataset=self.dataset)
+            qs = model.all_objects.filter(dataset=self.dataset)
             export = build_export_for_datatype(self.dataset, qs)
             zip_file.writestr(f"samples/{model._meta.verbose_name_plural}.csv", export)
 
@@ -219,7 +223,7 @@ class DataPackage:
         Args:
             zip_file: The open ZIP file.
         """
-        measurements = self.dataset.measurements.values_list(
+        measurements = Measurement.all_objects.filter(dataset=self.dataset).values_list(
             "polymorphic_ctype", flat=True
         )
 
@@ -227,7 +231,7 @@ class DataPackage:
 
         for model_ctype in ctypes:
             model = model_ctype.model_class()
-            qs = model.objects.filter(dataset=self.dataset)
+            qs = model.all_objects.filter(dataset=self.dataset)
             export = build_export_for_datatype(self.dataset, qs)
             zip_file.writestr(
                 f"measurements/{model._meta.verbose_name_plural}.csv", export

@@ -345,7 +345,7 @@ class TestBuildExportForDatatype:
         schema = registry.get_for_model(RockSample).get_table_schema()
 
         written = build_export_for_datatype(
-            dataset, RockSample.objects.filter(dataset=dataset), "csv"
+            dataset, RockSample.all_objects.filter(dataset=dataset), "csv"
         )
 
         table = list(csv.reader(io.StringIO(written)))

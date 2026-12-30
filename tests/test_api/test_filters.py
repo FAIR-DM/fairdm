@@ -158,22 +158,22 @@ class TestVisibilityOfSamplesAndMeasurements:
         )
         return make_record(RockSample, dataset), url_of(RockSample, "list")
 
-    def test_a_visitor_receives_nothing_from_a_private_project(
+    def test_a_visitor_receives_the_released_records_of_a_private_project(
         self, in_private_project
     ):
         record, address = in_private_project
 
         listed, count = self.listed_by(APIClient(), address)
 
-        assert record.uuid not in listed
-        assert count == 0
+        assert listed == {record.uuid}
+        assert count == 1
 
-    def test_a_visitor_cannot_open_a_record_in_a_private_project(
+    def test_a_visitor_opens_a_released_record_in_a_private_project(
         self, in_private_project
     ):
         record, address = in_private_project
 
-        assert APIClient().get(f"{address}{record.uuid}/").status_code == 404
+        assert APIClient().get(f"{address}{record.uuid}/").status_code == 200
 
     def test_a_person_with_a_level_on_the_project_receives_its_records(
         self, in_private_project
@@ -658,9 +658,12 @@ class TestContributorRecords:
         public_dataset = self.public_dataset()
         private = {
             "projects": [private_project],
-            "datasets": [private_dataset, inside_private_project],
+            "datasets": [private_dataset],
         }[route]
-        kept = {"projects": public_project, "datasets": public_dataset}[route]
+        kept = {
+            "projects": [public_project],
+            "datasets": [public_dataset, inside_private_project],
+        }[route]
         for record in [
             private_project,
             private_dataset,
@@ -678,8 +681,8 @@ class TestContributorRecords:
 
         if sees_private:
             assert {record.uuid for record in private} <= {row["uuid"] for row in plain}
-        assert found == {kept.uuid}
-        assert count == 1
+        assert found == {record.uuid for record in kept}
+        assert count == len(kept)
 
     def test_the_plain_list_shows_a_team_member_the_private_records_the_filter_leaves_out(
         self, member_at, signed_in
@@ -811,7 +814,7 @@ class TestRecordFiltersInTheApi:
 
         filterset = probe(
             data={"chosen": [str(public.uuid)]},
-            queryset=Sample.objects.all(),
+            queryset=Sample.all_objects.all(),
             request=request,
         )
 

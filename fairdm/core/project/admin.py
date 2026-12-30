@@ -13,7 +13,7 @@ from fairdm.core.vocabularies import ABSTRACT
 
 from ..choices import ProjectStatus
 from ..formsets import date_ordering_formset
-from ..inlines import OneRowPerTypeInline
+from ..inlines import OneRowPerTypeInline, RecordAdminMixin
 from .models import Project, ProjectDate, ProjectDescription, ProjectIdentifier
 from .transforms import to_datacite
 
@@ -57,7 +57,7 @@ class IdentifierInline(OneRowPerTypeInline):
 
 
 @admin.register(Project)
-class ProjectAdmin(admin.ModelAdmin):
+class ProjectAdmin(RecordAdminMixin, admin.ModelAdmin):
     """Admin for projects, with bulk status changes and JSON and DataCite export."""
 
     search_fields = ("uuid", "name", "owner__name", "identifiers__value")

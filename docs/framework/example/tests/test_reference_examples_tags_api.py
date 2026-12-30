@@ -26,12 +26,12 @@ from sediments.factories import (
 )
 from sediments.models import SedimentSample
 
-from fairdm.contributors.services.crediting import Crediting
 from fairdm.contrib.import_export.definitions import import_definitions
 from fairdm.contrib.import_export.matching import HeadingMatcher
 from fairdm.contrib.import_export.models import ImportJob
 from fairdm.contrib.import_export.reader import FileReader
 from fairdm.contrib.import_export.runner import ImportRun
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.sample.models import Sample
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.plugins import registry as registry_of_plugins
@@ -167,6 +167,25 @@ class TestRestApiExamples:
 
         assert address == ("/api/v1/samples/sediment-samples/smgvQVKcvohr7ManTzLJL8J/")
 
+    @pytest.mark.django_db
+    def test_who_may_see_counts_what_anyone_may_read(self):
+        sample = SedimentSampleFactory(
+            dataset=DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        )
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+
+        assert rest_api.who_may_see(request, None, sample) == (True, 1)
+
+    @pytest.mark.django_db
+    def test_a_published_dataset_refuses_to_become_private(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+
+        assert rest_api.refuse_private(dataset) == [
+            "A published dataset stays public: other people may cite it. "
+            "Only a granted takedown request can withdraw it."
+        ]
+
 
 @pytest.fixture
 def config():
@@ -248,7 +267,7 @@ FILE = (
 @pytest.fixture
 def dataset():
     project = ProjectFactory(visibility=Visibility.PUBLIC)
-    return DatasetFactory(project=project, visibility=Visibility.PUBLIC, published=True)
+    return DatasetFactory(project=project, visibility=Visibility.PUBLIC)
 
 
 @pytest.fixture
@@ -321,7 +340,7 @@ class TestRecordsImportExamples:
 
         assert status == "checked"
         assert summary == {"new": 2}
-        assert SedimentSample.objects.count() == 0
+        assert SedimentSample.all_objects.count() == 0
 
     def test_an_undo_is_described_before_it_runs(self, upload):
         run = ImportRun(upload)
@@ -329,7 +348,7 @@ class TestRecordsImportExamples:
         upload.status = ImportJob.Status.IMPORTING
         upload.save()
         run.perform(PersonFactory())
-        record = SedimentSample.objects.get(core_number="C-1")
+        record = SedimentSample.all_objects.get(core_number="C-1")
 
         length, conflicts = records_import.undo_methods(upload, record)
 

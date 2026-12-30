@@ -101,25 +101,25 @@ class TestDatasetDetailEndpoint:
         response = api_client.get(url)
         assert response.status_code == 404
 
-    def test_a_public_dataset_in_a_private_project_returns_404_to_anonymous(
+    def test_a_public_dataset_in_a_private_project_is_returned_to_anonymous(
         self, api_client, hidden_dataset
     ):
         url = reverse("api:dataset-detail", kwargs={"uuid": hidden_dataset.uuid})
-        assert api_client.get(url).status_code == 404
+        assert api_client.get(url).status_code == 200
 
-    def test_a_public_dataset_in_a_private_project_returns_404_to_a_stranger(
+    def test_a_public_dataset_in_a_private_project_is_returned_to_a_stranger(
         self, authenticated_client, hidden_dataset
     ):
         url = reverse("api:dataset-detail", kwargs={"uuid": hidden_dataset.uuid})
-        assert authenticated_client.get(url).status_code == 404
+        assert authenticated_client.get(url).status_code == 200
 
-    def test_a_public_dataset_in_a_private_project_is_not_listed(
+    def test_a_public_dataset_in_a_private_project_is_listed(
         self, api_client, authenticated_client, hidden_dataset
     ):
         for client in (api_client, authenticated_client):
             response = client.get(reverse("api:dataset-list"))
             uuids = [d["uuid"] for d in response.json()["results"]]
-            assert str(hidden_dataset.uuid) not in uuids
+            assert str(hidden_dataset.uuid) in uuids
 
     def test_a_level_on_the_private_project_opens_the_dataset(
         self, api_client, hidden_dataset
@@ -207,7 +207,7 @@ class TestProjectCRUD:
         assert response.status_code == 201
         assert "created_by" not in response.json()
 
-        project = Project.objects.get(uuid=response.json()["uuid"])
+        project = Project.all_objects.get(uuid=response.json()["uuid"])
         assert project.created_by == user
         assert project.created_by != other_user
 
@@ -2667,7 +2667,7 @@ class TestCreating:
         )
 
         assert response.status_code == 201, response.content
-        sample = model.objects.get(uuid=response.json()["uuid"])
+        sample = model.all_objects.get(uuid=response.json()["uuid"])
         assert sample.dataset == dataset
         assert saved(sample, stored) == stored
         assert response.json() == client.get(url_of(sample)).json()
@@ -2690,7 +2690,7 @@ class TestCreating:
         )
 
         assert response.status_code == 201, response.content
-        measurement = model.objects.get(uuid=response.json()["uuid"])
+        measurement = model.all_objects.get(uuid=response.json()["uuid"])
         assert measurement.dataset == dataset
         assert measurement.sample_id == sample.pk
         assert saved(measurement, stored) == stored
@@ -2725,7 +2725,7 @@ class TestCreating:
         )
 
         assert response.status_code == 201, response.content
-        project = Project.objects.get(uuid=response.json()["uuid"])
+        project = Project.all_objects.get(uuid=response.json()["uuid"])
         assert project.name == "Sent by a script"
         detail = reverse("api:project-detail", kwargs={"uuid": project.uuid})
         assert response.json() == client.get(detail).json()
@@ -2852,7 +2852,7 @@ class TestCreatorIsCredited:
         )
 
         assert response.status_code == 201
-        project = Project.objects.get(uuid=response.json()["uuid"])
+        project = Project.all_objects.get(uuid=response.json()["uuid"])
         assert project.contributors.count() == 0
 
 
@@ -3024,7 +3024,7 @@ class TestDeleting:
         assert response.status_code == 409
         assert response.json()["detail"]
         assert dataset.uuid not in response.content.decode()
-        assert Project.objects.filter(pk=project.pk).exists()
+        assert Project.all_objects.filter(pk=project.pk).exists()
         assert Dataset.all_objects.filter(pk=dataset.pk).exists()
 
     def test_a_published_dataset_is_refused_with_a_reason(
@@ -3064,7 +3064,7 @@ class TestDeleting:
 
         assert response.status_code == 409
         assert response.json()["detail"]
-        assert Project.objects.filter(pk=project.pk).exists()
+        assert Project.all_objects.filter(pk=project.pk).exists()
         assert Dataset.all_objects.filter(pk=dataset.pk).exists()
 
     def test_a_sample_with_measurements_is_refused_with_a_reason(
@@ -3083,8 +3083,8 @@ class TestDeleting:
         assert response.status_code == 409
         assert response.json()["detail"]
         assert measurement.uuid not in response.content.decode()
-        assert RockSample.objects.filter(pk=sample.pk).exists()
-        assert XRFMeasurement.objects.filter(pk=measurement.pk).exists()
+        assert RockSample.all_objects.filter(pk=sample.pk).exists()
+        assert XRFMeasurement.all_objects.filter(pk=measurement.pk).exists()
 
 
 @pytest.mark.django_db
@@ -3112,7 +3112,7 @@ class TestValidation:
 
         assert response.status_code == 400
         assert {"name", "rock_type", "collection_date"} <= set(response.json())
-        assert not RockSample.objects.exists()
+        assert not RockSample.all_objects.exists()
 
     def test_missing_required_fields_of_a_measurement_are_named(
         self, url_of, signed_in, person, dataset
@@ -3127,7 +3127,7 @@ class TestValidation:
         assert {"name", "sample", "element", "concentration_ppm"} <= set(
             response.json()
         )
-        assert not XRFMeasurement.objects.exists()
+        assert not XRFMeasurement.all_objects.exists()
 
     def test_missing_required_fields_of_a_project_and_a_dataset_are_named(
         self, signed_in, person
@@ -3140,7 +3140,7 @@ class TestValidation:
         assert project.status_code == dataset.status_code == 400
         assert "name" in project.json()
         assert "name" in dataset.json()
-        assert not Project.objects.exists()
+        assert not Project.all_objects.exists()
         assert not Dataset.all_objects.exists()
 
     def test_an_unacceptable_value_is_named_with_every_other_one_at_fault(
@@ -3160,7 +3160,7 @@ class TestValidation:
 
         assert response.status_code == 400
         assert set(response.json()) == {"weight_grams", "collection_date", "name"}
-        assert not RockSample.objects.filter(dataset=dataset).exists()
+        assert not RockSample.all_objects.filter(dataset=dataset).exists()
 
     def test_an_unacceptable_value_in_a_change_is_named_and_the_record_is_kept(
         self, url_of, signed_in, person, dataset, make_record
@@ -3245,7 +3245,7 @@ class TestValidation:
         )
 
         assert response.status_code == 400
-        assert not Project.objects.exists()
+        assert not Project.all_objects.exists()
         assert not Dataset.all_objects.exists()
 
 
@@ -3480,10 +3480,10 @@ class TestRelationFiltersUseIdentifiers:
 
         class RockFilters(django_filters.FilterSet):
             project = django_filters.ModelChoiceFilter(
-                field_name="dataset__project", queryset=Project.objects.all()
+                field_name="dataset__project", queryset=Project.all_objects.all()
             )
             projects = django_filters.ModelMultipleChoiceFilter(
-                field_name="dataset__project", queryset=Project.objects.all()
+                field_name="dataset__project", queryset=Project.all_objects.all()
             )
             kind = django_filters.ModelChoiceFilter(
                 field_name="polymorphic_ctype", queryset=ContentType.objects.all()
@@ -4243,7 +4243,7 @@ class TestLocation:
         )
 
         assert response.status_code == 201, response.content
-        sample = RockSample.objects.get(uuid=response.json()["uuid"])
+        sample = RockSample.all_objects.get(uuid=response.json()["uuid"])
         assert sample.location is None
         assert sample.location_elevation is None
         assert sample.location_uncertainty is None

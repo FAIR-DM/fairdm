@@ -41,13 +41,10 @@ def credits_of(profile):
         if queryset is None:
             hidden += 1
             continue
-        if hasattr(queryset, "visible_to"):
-            queryset = queryset.visible_to(None)
-        elif hasattr(queryset, "get_visible"):
-            queryset = queryset.get_visible()
-        else:
+        if not hasattr(queryset, "released"):
             hidden += 1
             continue
+        queryset = queryset.released()
         record = queryset.filter(pk=contribution.object_id).first()
         if record is None:
             hidden += 1

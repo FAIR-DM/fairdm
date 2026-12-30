@@ -50,7 +50,7 @@ The hero's words come from `HOME_PAGE_CONFIG`, and the about section's from `POR
 
 ## What a section may show
 
-Every method that feeds a section returns only what a visitor who has not signed in may open. A private dataset, a public dataset inside a private project, and the samples and measurements of a dataset that is not published are never counted or named.
+Every method that feeds a section returns only what a visitor who has not signed in may open. A private dataset and the samples and measurements of a dataset that is not published are never counted or named.
 
 ## {py:class}`~fairdm.views.generic.FairDMHomeView`
 

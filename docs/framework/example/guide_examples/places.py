@@ -45,7 +45,7 @@ def where_a_measurement_is(user, measurement):
     """Find the measurements inside a box and read where one of them is."""
     from fairdm.core.measurement.models import Measurement
 
-    inside = Measurement.objects.visible_to(user).inside(
+    inside = Measurement.all_objects.visible_to(user).inside(
         (8.0, 48.0, 9.0, 50.0), user=user
     )
     found = measurement.effective_location_for(user)

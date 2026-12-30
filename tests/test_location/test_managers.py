@@ -40,7 +40,7 @@ class TestSampleInside:
         }
 
     def test_a_box_returns_the_samples_inside_it_and_those_on_its_edge(self, samples):
-        found = Sample.objects.inside((10, 40, 15, 45))
+        found = Sample.all_objects.inside((10, 40, 15, 45))
 
         assert set(found) == {samples["rome"], samples["edge"]}
 
@@ -51,7 +51,7 @@ class TestSampleInside:
         east = RockSampleFactory(dataset=released, location=at(-178, -15))
         RockSampleFactory(dataset=released, location=at(0, -15))
 
-        found = Sample.objects.inside((175, -20, -175, -10))
+        found = Sample.all_objects.inside((175, -20, -175, -10))
 
         assert set(found) == {west, east}
 
@@ -60,17 +60,19 @@ class TestSampleInside:
     ):
         triangle = Polygon(((0, 40), (20, 40), (10, 60), (0, 40)), srid=4326)
 
-        found = Sample.objects.inside(triangle)
+        found = Sample.all_objects.inside(triangle)
 
         assert set(found) == {samples["rome"], samples["berlin"], samples["edge"]}
 
     def test_a_sample_with_no_location_is_never_inside(self, samples):
-        found = Sample.objects.inside((-180, -90, 180, 90))
+        found = Sample.all_objects.inside((-180, -90, 180, 90))
 
         assert samples["nowhere"] not in found
 
     def test_the_lookup_combines_with_other_filters(self, samples):
-        found = Sample.objects.inside((10, 40, 15, 45)).filter(pk=samples["rome"].pk)
+        found = Sample.all_objects.inside((10, 40, 15, 45)).filter(
+            pk=samples["rome"].pk
+        )
 
         assert list(found) == [samples["rome"]]
 
@@ -83,7 +85,7 @@ class TestSampleWithinDistance:
         near = RockSampleFactory(dataset=released, location=at(0.08, 0.0))
         far = RockSampleFactory(dataset=released, location=at(0.09, 0.0))
 
-        found = Sample.objects.within_distance(at(0.0, 0.0), 10_000)
+        found = Sample.all_objects.within_distance(at(0.0, 0.0), 10_000)
 
         assert near in found
         assert far not in found
@@ -92,7 +94,7 @@ class TestSampleWithinDistance:
         near = RockSampleFactory(dataset=released, location=at(0.0, 0.08))
         far = RockSampleFactory(dataset=released, location=at(0.0, 0.1))
 
-        found = Sample.objects.within_distance(at(0.0, 0.0), D(km=10))
+        found = Sample.all_objects.within_distance(at(0.0, 0.0), D(km=10))
 
         assert near in found
         assert far not in found
@@ -101,7 +103,7 @@ class TestSampleWithinDistance:
         near = RockSampleFactory(dataset=released, location=at(0.2, 70.0))
         far = RockSampleFactory(dataset=released, location=at(0.3, 70.0))
 
-        found = Sample.objects.within_distance(at(0.0, 70.0), D(km=10))
+        found = Sample.all_objects.within_distance(at(0.0, 70.0), D(km=10))
 
         assert near in found
         assert far not in found
@@ -109,7 +111,9 @@ class TestSampleWithinDistance:
     def test_a_sample_with_no_location_is_never_within(self, released):
         nowhere = RockSampleFactory(dataset=released)
 
-        assert nowhere not in Sample.objects.within_distance(at(0.0, 0.0), 1_000_000)
+        assert nowhere not in Sample.all_objects.within_distance(
+            at(0.0, 0.0), 1_000_000
+        )
 
 
 @pytest.mark.django_db
@@ -121,7 +125,7 @@ class TestSampleNearest:
         far = RockSampleFactory(dataset=released, location=at(0.0, 1.0))
         close = RockSampleFactory(dataset=released, location=at(0.0, 0.1))
 
-        found = list(Sample.objects.nearest(at(0.0, 0.0)))
+        found = list(Sample.all_objects.nearest(at(0.0, 0.0)))
 
         assert found == [close, middle, far]
         assert [round(s.distance.km) for s in found] == [11, 55, 111]
@@ -130,7 +134,7 @@ class TestSampleNearest:
         nowhere = RockSampleFactory(dataset=released)
         placed = RockSampleFactory(dataset=released, location=at(5.0, 5.0))
 
-        found = list(Sample.objects.nearest(at(0.0, 0.0)))
+        found = list(Sample.all_objects.nearest(at(0.0, 0.0)))
 
         assert found == [placed, nowhere]
         assert found[1].distance is None
@@ -150,22 +154,22 @@ class TestSampleLookupsWithVisibility:
     def test_inside_then_visible_to_leaves_out_what_the_viewer_may_not_open(
         self, samples
     ):
-        found = Sample.objects.inside((10, 40, 15, 45)).visible_to(None)
+        found = Sample.all_objects.inside((10, 40, 15, 45)).visible_to(None)
 
         assert set(found) == {samples["released"]}
 
     def test_visible_to_then_inside_leaves_out_what_the_viewer_may_not_open(
         self, samples
     ):
-        found = Sample.objects.visible_to(None).inside((10, 40, 15, 45))
+        found = Sample.all_objects.visible_to(None).inside((10, 40, 15, 45))
 
         assert set(found) == {samples["released"]}
 
     def test_within_distance_and_nearest_follow_visible_to(self, samples):
         point = at(12.5, 41.9)
 
-        within = Sample.objects.visible_to(None).within_distance(point, D(km=50))
-        nearest = Sample.objects.visible_to(None).nearest(point)
+        within = Sample.all_objects.visible_to(None).within_distance(point, D(km=50))
+        nearest = Sample.all_objects.visible_to(None).nearest(point)
 
         assert set(within) == {samples["released"]}
         assert list(nearest) == [samples["released"]]
@@ -219,23 +223,23 @@ class TestMeasurementLookups:
             sample=sample, dataset=released, location=at(*self.BERLIN)
         )
 
-        assert own in Measurement.objects.inside(self.AROUND_BERLIN)
-        assert own not in Measurement.objects.inside(self.AROUND_ROME)
+        assert own in Measurement.all_objects.inside(self.AROUND_BERLIN)
+        assert own not in Measurement.all_objects.inside(self.AROUND_ROME)
 
     def test_a_measurement_with_no_location_is_found_by_its_samples(
         self, released, sample
     ):
         inherited = ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        assert inherited in Measurement.objects.inside(self.AROUND_ROME)
-        assert inherited not in Measurement.objects.inside(self.AROUND_BERLIN)
+        assert inherited in Measurement.all_objects.inside(self.AROUND_ROME)
+        assert inherited not in Measurement.all_objects.inside(self.AROUND_BERLIN)
 
     def test_a_measurement_with_nothing_located_is_never_inside(self, released):
         bare = ExampleMeasurementFactory(
             sample=RockSampleFactory(dataset=released), dataset=released
         )
 
-        assert bare not in Measurement.objects.inside((-180, -90, 180, 90))
+        assert bare not in Measurement.all_objects.inside((-180, -90, 180, 90))
 
     def test_an_area_returns_each_measurement_once(self, released, sample):
         ExampleMeasurementFactory(sample=sample, dataset=released)
@@ -243,7 +247,7 @@ class TestMeasurementLookups:
             sample=sample, dataset=released, location=at(*self.ROME)
         )
 
-        found = Measurement.objects.inside(self.AROUND_ROME)
+        found = Measurement.all_objects.inside(self.AROUND_ROME)
 
         assert found.count() == 2
 
@@ -255,7 +259,7 @@ class TestMeasurementLookups:
         stranger = PersonFactory(is_active=True)
 
         for viewer in (None, AnonymousUser(), stranger):
-            assert measurement not in Measurement.objects.inside(
+            assert measurement not in Measurement.all_objects.inside(
                 self.AROUND_ROME, user=viewer
             )
 
@@ -269,7 +273,7 @@ class TestMeasurementLookups:
             content_object=hidden, contributor=member, level=ContributionLevel.VIEW
         )
 
-        found = Measurement.objects.inside(self.AROUND_ROME, user=member)
+        found = Measurement.all_objects.inside(self.AROUND_ROME, user=member)
 
         assert measurement in found
 
@@ -281,7 +285,7 @@ class TestMeasurementLookups:
             sample=sample, dataset=released, location=at(*self.BERLIN)
         )
 
-        assert measurement in Measurement.objects.inside(self.AROUND_BERLIN)
+        assert measurement in Measurement.all_objects.inside(self.AROUND_BERLIN)
 
     def test_within_distance_reads_the_effective_location(self, released, sample):
         own = ExampleMeasurementFactory(
@@ -289,7 +293,7 @@ class TestMeasurementLookups:
         )
         inherited = ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        found = Measurement.objects.within_distance(at(*self.ROME), D(km=10))
+        found = Measurement.all_objects.within_distance(at(*self.ROME), D(km=10))
 
         assert set(found) == {inherited}
         assert own not in found
@@ -300,7 +304,9 @@ class TestMeasurementLookups:
         sample = RockSampleFactory(dataset=hidden, location=at(*self.ROME))
         measurement = ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        found = Measurement.objects.within_distance(at(*self.ROME), 1_000, user=None)
+        found = Measurement.all_objects.within_distance(
+            at(*self.ROME), 1_000, user=None
+        )
 
         assert measurement not in found
 
@@ -315,7 +321,7 @@ class TestMeasurementLookups:
             sample=RockSampleFactory(dataset=released), dataset=released
         )
 
-        found = list(Measurement.objects.nearest(at(*self.ROME)))
+        found = list(Measurement.all_objects.nearest(at(*self.ROME)))
 
         assert found == [inherited, own, bare]
         assert round(found[1].distance.km) == 111
@@ -325,7 +331,7 @@ class TestMeasurementLookups:
         sample = RockSampleFactory(dataset=hidden, location=at(*self.ROME))
         measurement = ExampleMeasurementFactory(sample=sample, dataset=released)
 
-        found = list(Measurement.objects.nearest(at(*self.ROME), user=None))
+        found = list(Measurement.all_objects.nearest(at(*self.ROME), user=None))
 
         assert found == [measurement]
         assert found[0].distance is None
@@ -342,7 +348,7 @@ class TestMeasurementLookups:
             location=at(*self.ROME),
         )
 
-        found = Measurement.objects.visible_to(None).inside(self.AROUND_ROME)
+        found = Measurement.all_objects.visible_to(None).inside(self.AROUND_ROME)
 
         assert set(found) == {visible}
 
@@ -365,13 +371,13 @@ class TestQueryPlan:
 
     @pytest.fixture
     def portal(self, released):
-        samples = Sample.objects.bulk_create(
+        samples = Sample.all_objects.bulk_create(
             [
                 Sample(dataset=released, name=f"s{i}", location=self.place(i))
                 for i in range(self.COUNT)
             ]
         )
-        Measurement.objects.bulk_create(
+        Measurement.all_objects.bulk_create(
             [
                 Measurement(
                     dataset=released,
@@ -422,9 +428,13 @@ class TestQueryPlan:
 
     def test_the_area_and_distance_lookups_read_a_spatial_index(self, portal):
         lookups = {
-            "samples inside an area": (Sample.objects.inside(self.AREA), Sample, False),
+            "samples inside an area": (
+                Sample.all_objects.inside(self.AREA),
+                Sample,
+                False,
+            ),
             "samples within a distance": (
-                Sample.objects.within_distance(self.CENTRE, D(km=500)),
+                Sample.all_objects.within_distance(self.CENTRE, D(km=500)),
                 Sample,
                 False,
             ),
@@ -442,12 +452,12 @@ class TestQueryPlan:
             # planner may read the measurement table whole for that branch. The
             # samples are never read whole.
             "measurements inside an area": (
-                Measurement.objects.inside(self.AREA),
+                Measurement.all_objects.inside(self.AREA),
                 Measurement,
                 True,
             ),
             "measurements within a distance": (
-                Measurement.objects.within_distance(self.CENTRE, D(km=500)),
+                Measurement.all_objects.within_distance(self.CENTRE, D(km=500)),
                 Measurement,
                 True,
             ),

@@ -37,7 +37,7 @@ class TestSampleRegistryGeneration:
         from demo.models import RockSample
 
         config = registry.get_for_model(RockSample)
-        table = config.get_table_class()(RockSample.objects.none())
+        table = config.get_table_class()(RockSample.all_objects.none())
 
         column_names = set(table.columns.names())
         assert "name" in column_names

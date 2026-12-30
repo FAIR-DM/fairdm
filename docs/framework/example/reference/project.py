@@ -53,10 +53,10 @@ def date_types():
 
 
 def delete(project):
-    from fairdm.core.project.models import PublicDatasetsProtect
+    from fairdm.core.dataset.models import PublishedDatasetProtect
 
     try:
         project.delete()
-    except PublicDatasetsProtect as error:
+    except PublishedDatasetProtect as error:
         return str(error)
-    # "Cannot delete project: 1 public dataset must be made private or deleted first."
+    # "A published dataset cannot be deleted: other people may cite it."

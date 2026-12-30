@@ -21,7 +21,7 @@ The database holds the rules, so no code path can break them. An elevation or an
 
 ## Finding records by place
 
-`Sample.objects` and `Organization.objects` carry three lookups from `LocatedQuerySet`. Each returns a queryset, so it combines with other filters in either order. The examples use a core at Karlsruhe, one at Zurich and one with no place:
+`Sample.all_objects` and `Organization.objects` carry three lookups from `LocatedQuerySet`. Each returns a queryset, so it combines with other filters in either order. The examples use a core at Karlsruhe, one at Zurich and one with no place:
 
 ```{literalinclude} ../example/guide_examples/places.py
 :language: python
@@ -46,7 +46,7 @@ The first line prints `C-14` and a distance of about 635 m, the second `C-15` an
 :::{admonition} A lookup does not hide private records
 :class: warning
 
-`inside`, `within_distance` and `nearest` search every record. Add `visible_to(user)` before you show a result, or a visitor learns where an unpublished sample was taken: `Sample.objects.visible_to(request.user).inside(box)`. A lookup can also join another model through a queryset. The loans of the samples within 5 km of a site are `Loan.objects.filter(sample__in=nearby.values("pk"))`, where `nearby` is the lookup above after `visible_to(None)`.
+`inside`, `within_distance` and `nearest` search every record. Add `visible_to(user)` before you show a result, or a visitor learns where an unpublished sample was taken: `Sample.all_objects.visible_to(request.user).inside(box)`. A lookup can also join another model through a queryset. The loans of the samples within 5 km of a site are `Loan.objects.filter(sample__in=nearby.values("pk"))`, where `nearby` is the lookup above after `visible_to(None)`.
 :::
 
 ## Where a measurement is

@@ -246,7 +246,7 @@ class TestMeasurementEditPageLocation:
         response = client.post(url, payload)
 
         assert response.status_code == 302
-        stored = XRFMeasurement.objects.get(pk=measurement.pk)
+        stored = XRFMeasurement.all_objects.get(pk=measurement.pk)
         assert stored.location.srid == 4326
         assert stored.location.x == pytest.approx(8.4115, abs=1e-5)
         assert stored.location.y == pytest.approx(49.0094, abs=1e-5)
@@ -265,7 +265,7 @@ class TestMeasurementEditPageLocation:
 
         assert response.status_code == 200
         assert "location" in response.context["form"].errors
-        stored = XRFMeasurement.objects.get(pk=measurement.pk)
+        stored = XRFMeasurement.all_objects.get(pk=measurement.pk)
         assert stored.location is None
         assert stored.location_elevation is None
 
@@ -287,7 +287,7 @@ class TestMeasurementEditPageLocation:
 
         client.post(url, payload)
 
-        stored = XRFMeasurement.objects.get(pk=measurement.pk)
+        stored = XRFMeasurement.all_objects.get(pk=measurement.pk)
         assert stored.location is None
         assert stored.location_elevation is None
         assert stored.location_uncertainty is None
@@ -301,7 +301,7 @@ class TestMeasurementEditPageLocation:
 
         client.post(url, payload)
 
-        own = XRFMeasurement.objects.get(pk=measurement.pk).location
+        own = XRFMeasurement.all_objects.get(pk=measurement.pk).location
         sample = measurement.sample
         sample.refresh_from_db()
         assert (own.x, own.y) == (8.4115, 49.0094)

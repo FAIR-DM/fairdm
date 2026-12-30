@@ -49,7 +49,7 @@ def _public_dataset():
 
 
 def _measurement(dataset, sample=None, **kwargs):
-    return XRFMeasurement.objects.create(
+    return XRFMeasurement.all_objects.create(
         name=kwargs.pop("name", "XRF"),
         dataset=dataset,
         sample=sample or RockSampleFactory(dataset=dataset),
@@ -92,7 +92,7 @@ class TestMeasurementFilterDatasetFiltering:
 
         filterset = MeasurementFilter(
             data={"dataset": [dataset1.id]},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
             request=_request_for(AnonymousUser()),
         )
         assert filterset.is_valid(), filterset.errors
@@ -106,7 +106,7 @@ class TestMeasurementFilterDatasetFiltering:
 
         filterset = MeasurementFilter(
             data={"dataset": [dataset1.id, dataset2.id]},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
             request=_request_for(AnonymousUser()),
         )
 
@@ -116,12 +116,12 @@ class TestMeasurementFilterDatasetFiltering:
 
 class TestMeasurementFilterSampleFiltering:
     def test_a_sample_of_a_private_dataset_is_refused(self):
-        private = DatasetFactory(published=True)
+        private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
         sample = RockSampleFactory(dataset=private)
 
         filterset = MeasurementFilter(
             data={"sample": [sample.id]},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
             request=_request_for(AnonymousUser()),
         )
 
@@ -133,7 +133,7 @@ class TestMeasurementFilterPolymorphicTypeFiltering:
     def test_filter_by_polymorphic_type(self, dataset):
         sample = RockSampleFactory(dataset=dataset)
 
-        xrf_measurement = XRFMeasurement.objects.create(
+        xrf_measurement = XRFMeasurement.all_objects.create(
             name="XRF Measurement",
             dataset=dataset,
             sample=sample,
@@ -152,14 +152,16 @@ class TestMeasurementFilterPolymorphicTypeFiltering:
         icpms_ct = ContentType.objects.get_for_model(ICP_MS_Measurement)
 
         filterset = MeasurementFilter(
-            data={"polymorphic_ctype": xrf_ct.id}, queryset=Measurement.objects.all()
+            data={"polymorphic_ctype": xrf_ct.id},
+            queryset=Measurement.all_objects.all(),
         )
         assert filterset.is_valid()
         assert xrf_measurement in filterset.qs
         assert icpms_measurement not in filterset.qs
 
         filterset = MeasurementFilter(
-            data={"polymorphic_ctype": icpms_ct.id}, queryset=Measurement.objects.all()
+            data={"polymorphic_ctype": icpms_ct.id},
+            queryset=Measurement.all_objects.all(),
         )
         assert filterset.is_valid()
         assert icpms_measurement in filterset.qs
@@ -197,13 +199,13 @@ class TestMeasurementFilterPolymorphicTypeChoices:
         registry.register(ConcreteMeasurement)
         sample = RockSampleFactory(dataset=dataset)
 
-        concrete_measurement = ConcreteMeasurement.objects.create(
+        concrete_measurement = ConcreteMeasurement.all_objects.create(
             name="Concrete Measurement",
             dataset=dataset,
             sample=sample,
             reading=1.0,
         )
-        xrf_measurement = XRFMeasurement.objects.create(
+        xrf_measurement = XRFMeasurement.all_objects.create(
             name="XRF Measurement",
             dataset=dataset,
             sample=sample,
@@ -214,7 +216,7 @@ class TestMeasurementFilterPolymorphicTypeChoices:
         concrete_ct = ContentType.objects.get_for_model(ConcreteMeasurement)
         filterset = MeasurementFilter(
             data={"polymorphic_ctype": concrete_ct.id},
-            queryset=Measurement.objects.all(),
+            queryset=Measurement.all_objects.all(),
         )
         assert filterset.is_valid()
         assert concrete_measurement in filterset.qs
@@ -225,21 +227,21 @@ class TestMeasurementFilterSearchFunctionality:
     def test_search_by_name_and_uuid(self, dataset):
         sample = RockSampleFactory(dataset=dataset)
 
-        measurement1 = XRFMeasurement.objects.create(
+        measurement1 = XRFMeasurement.all_objects.create(
             name="Iron Analysis XRF-001",
             dataset=dataset,
             sample=sample,
             element="Fe",
             concentration_ppm=25.5,
         )
-        measurement2 = XRFMeasurement.objects.create(
+        measurement2 = XRFMeasurement.all_objects.create(
             name="Copper Sample Test",
             dataset=dataset,
             sample=sample,
             element="Cu",
             concentration_ppm=15.3,
         )
-        measurement3 = XRFMeasurement.objects.create(
+        measurement3 = XRFMeasurement.all_objects.create(
             name="Zinc Composition",
             dataset=dataset,
             sample=sample,
@@ -248,7 +250,7 @@ class TestMeasurementFilterSearchFunctionality:
         )
 
         filterset = MeasurementFilter(
-            data={"q": "Iron"}, queryset=XRFMeasurement.objects.all()
+            data={"q": "Iron"}, queryset=XRFMeasurement.all_objects.all()
         )
         assert filterset.is_valid()
         assert measurement1 in filterset.qs
@@ -257,7 +259,7 @@ class TestMeasurementFilterSearchFunctionality:
 
         uuid_str = str(measurement2.uuid)[:8]
         filterset = MeasurementFilter(
-            data={"q": uuid_str}, queryset=XRFMeasurement.objects.all()
+            data={"q": uuid_str}, queryset=XRFMeasurement.all_objects.all()
         )
         assert filterset.is_valid()
         assert measurement2 in filterset.qs
@@ -268,14 +270,14 @@ class TestMeasurementFilterCrossRelationshipFiltering:
         dataset = _public_dataset()
         sample = RockSampleFactory(dataset=dataset)
 
-        measurement1 = XRFMeasurement.objects.create(
+        measurement1 = XRFMeasurement.all_objects.create(
             name="XRF-001",
             dataset=dataset,
             sample=sample,
             element="Fe",
             concentration_ppm=25.5,
         )
-        measurement2 = XRFMeasurement.objects.create(
+        measurement2 = XRFMeasurement.all_objects.create(
             name="XRF-002",
             dataset=dataset,
             sample=sample,
@@ -296,7 +298,7 @@ class TestMeasurementFilterCrossRelationshipFiltering:
 
         filterset = MeasurementFilter(
             data={"description": "precision"},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
         )
         assert filterset.is_valid()
         assert measurement1 in filterset.qs
@@ -306,21 +308,21 @@ class TestMeasurementFilterCrossRelationshipFiltering:
         dataset = _public_dataset()
         sample = RockSampleFactory(dataset=dataset)
 
-        measurement1 = XRFMeasurement.objects.create(
+        measurement1 = XRFMeasurement.all_objects.create(
             name="XRF-001",
             dataset=dataset,
             sample=sample,
             element="Fe",
             concentration_ppm=25.5,
         )
-        measurement2 = XRFMeasurement.objects.create(
+        measurement2 = XRFMeasurement.all_objects.create(
             name="XRF-002",
             dataset=dataset,
             sample=sample,
             element="Cu",
             concentration_ppm=15.3,
         )
-        measurement3 = XRFMeasurement.objects.create(
+        measurement3 = XRFMeasurement.all_objects.create(
             name="XRF-003",
             dataset=dataset,
             sample=sample,
@@ -329,7 +331,7 @@ class TestMeasurementFilterCrossRelationshipFiltering:
         )
         # A year-and-month-only date, well clear of the range boundaries used
         # below so its comparison is unambiguous at month precision.
-        measurement_year_month = XRFMeasurement.objects.create(
+        measurement_year_month = XRFMeasurement.all_objects.create(
             name="XRF-004",
             dataset=dataset,
             sample=sample,
@@ -338,7 +340,7 @@ class TestMeasurementFilterCrossRelationshipFiltering:
         )
         # A year-only date, well clear of the range boundaries used below so
         # its comparison is unambiguous at year precision.
-        measurement_year_only = XRFMeasurement.objects.create(
+        measurement_year_only = XRFMeasurement.all_objects.create(
             name="XRF-005",
             dataset=dataset,
             sample=sample,
@@ -368,7 +370,7 @@ class TestMeasurementFilterCrossRelationshipFiltering:
 
         filterset = MeasurementFilter(
             data={"date_after": "2024-02-01"},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
         )
         assert filterset.is_valid()
         assert measurement1 not in filterset.qs
@@ -381,7 +383,7 @@ class TestMeasurementFilterCrossRelationshipFiltering:
 
         filterset = MeasurementFilter(
             data={"date_before": "2024-02-28"},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
         )
         assert filterset.is_valid()
         assert measurement1 in filterset.qs
@@ -400,7 +402,7 @@ class TestMeasurementFilterDateRangeValidation:
         self, value
     ):
         filterset = MeasurementFilter(
-            data={"date_after": value}, queryset=Measurement.objects.all()
+            data={"date_after": value}, queryset=Measurement.all_objects.all()
         )
 
         assert filterset.is_valid() is False
@@ -410,7 +412,7 @@ class TestMeasurementFilterDateRangeValidation:
 
     def test_empty_date_string_is_valid(self):
         filterset = MeasurementFilter(
-            data={"date_after": ""}, queryset=Measurement.objects.all()
+            data={"date_after": ""}, queryset=Measurement.all_objects.all()
         )
 
         assert filterset.is_valid()
@@ -432,7 +434,7 @@ class TestMeasurementFilterMixinUsage:
         dataset = _public_dataset()
         sample = RockSampleFactory(dataset=dataset)
 
-        measurement1 = XRFMeasurement.objects.create(
+        measurement1 = XRFMeasurement.all_objects.create(
             name="XRF-001",
             dataset=dataset,
             sample=sample,
@@ -440,7 +442,7 @@ class TestMeasurementFilterMixinUsage:
             concentration_ppm=25.5,
         )
         other_dataset = _public_dataset()
-        measurement2 = XRFMeasurement.objects.create(
+        measurement2 = XRFMeasurement.all_objects.create(
             name="XRF-002",
             dataset=other_dataset,
             sample=RockSampleFactory(dataset=other_dataset),
@@ -450,7 +452,7 @@ class TestMeasurementFilterMixinUsage:
 
         filterset = CustomXRFFilter(
             data={"dataset": [dataset.id]},
-            queryset=XRFMeasurement.objects.all(),
+            queryset=XRFMeasurement.all_objects.all(),
             request=_request_for(AnonymousUser()),
         )
         assert filterset.is_valid()

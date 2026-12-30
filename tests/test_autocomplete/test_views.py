@@ -5,6 +5,7 @@ from django.urls import reverse
 
 from fairdm.contributors.choices import ContributionLevel
 from fairdm.contributors.models import Affiliation
+from fairdm.core.dataset.models import Dataset
 from fairdm.factories import (
     AffiliationFactory,
     ContributionFactory,
@@ -83,7 +84,7 @@ class TestDatasetAutocompleteView:
         assert results["Public one"]["project"] == public.project.name
         assert results["Public one"]["private"] is False
 
-    def test_a_dataset_in_a_private_project_is_flagged_private(
+    def test_a_public_dataset_in_a_private_project_is_not_flagged_private(
         self, researcher_client, researcher, make_dataset
     ):
         make_dataset(
@@ -95,7 +96,7 @@ class TestDatasetAutocompleteView:
 
         results = search(researcher_client, "dataset", "edit")["results"]
 
-        assert results[0]["private"] is True
+        assert results[0]["private"] is False
 
     def test_the_search_text_narrows_the_results_by_name(
         self, researcher_client, researcher, make_dataset
@@ -199,9 +200,7 @@ class TestRecordRows:
 
 @pytest.mark.django_db
 class TestProjectAutocompleteView:
-    def test_a_project_is_found_by_an_external_identifier(
-        self, client, make_project
-    ):
+    def test_a_project_is_found_by_an_external_identifier(self, client, make_project):
         from fairdm.factories import ProjectIdentifierFactory
 
         project = make_project("Cores", visibility=Visibility.PUBLIC)
@@ -406,7 +405,8 @@ class TestSampleAutocompleteView:
             "Released", visibility=Visibility.PUBLIC, published=True
         )
         unpublished = make_dataset("Unpublished", visibility=Visibility.PUBLIC)
-        private = make_dataset("Private", published=True)
+        private = make_dataset("Private")
+        Dataset.all_objects.filter(pk=private.pk).update(published=True)
         shown = make_sample("Shown", dataset=released)
         make_sample("Not published", dataset=unpublished)
         make_sample("Private dataset", dataset=private)
@@ -416,11 +416,11 @@ class TestSampleAutocompleteView:
         assert [r["id"] for r in answer["results"]] == [shown.pk]
         assert answer["results"][0]["private"] is False
 
-    def test_public_does_not_offer_a_sample_in_a_private_project(
+    def test_public_offers_a_released_sample_in_a_private_project(
         self, client, make_sample
     ):
-        make_sample(
-            "Hidden",
+        shown = make_sample(
+            "Released",
             dataset=DatasetFactory(
                 project=ProjectFactory(visibility=Visibility.PRIVATE),
                 visibility=Visibility.PUBLIC,
@@ -428,9 +428,11 @@ class TestSampleAutocompleteView:
             ),
         )
 
-        assert search(client, "sample", "public")["results"] == []
+        answer = search(client, "sample", "public")
 
-    def test_a_sample_in_a_private_project_the_researcher_holds_is_flagged_private(
+        assert [r["id"] for r in answer["results"]] == [shown.pk]
+
+    def test_a_released_sample_the_researcher_holds_is_not_flagged_private(
         self, researcher_client, researcher, make_sample
     ):
         project = ProjectFactory(visibility=Visibility.PRIVATE)
@@ -446,7 +448,7 @@ class TestSampleAutocompleteView:
 
         row = search(researcher_client, "sample", "view")["results"][0]
 
-        assert row["private"] is True
+        assert row["private"] is False
 
     def test_a_sample_of_a_dataset_the_researcher_holds_is_flagged_private(
         self, researcher_client, researcher, make_dataset, make_sample

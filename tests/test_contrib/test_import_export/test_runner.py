@@ -60,9 +60,9 @@ class TestCheck:
 
     def test_writes_nothing_to_the_dataset(self, make_job, open_dataset):
         job = make_job([rock("A"), rock("B")])
-        before = RockSample.objects.count()
+        before = RockSample.all_objects.count()
         checked(job)
-        assert RockSample.objects.count() == before
+        assert RockSample.all_objects.count() == before
         assert job.status == Status.CHECKED
         assert job.row_count == 2
         assert job.summary == {"new": 2}
@@ -231,7 +231,7 @@ class TestPerform:
         assert job.status == Status.IMPORTED
         assert job.imported_by == user
         assert job.imported_at is not None
-        fresh = RockSample.objects.get(local_id="FRESH")
+        fresh = RockSample.all_objects.get(local_id="FRESH")
         old.refresh_from_db()
         assert old.rock_type == "x"
         rows = {row.number: row for row in job.rows.all()}
@@ -267,7 +267,7 @@ class TestPerform:
             pytest.raises(RuntimeError),
         ):
             ImportRun(job).perform(None)
-        assert RockSample.objects.count() == 0
+        assert RockSample.all_objects.count() == 0
 
     def test_the_second_of_two_imports_is_checked_again(self, make_job):
         first = make_job([rock("A", local_id="TWICE")])
@@ -281,7 +281,7 @@ class TestPerform:
         first.refresh_from_db()
         second.refresh_from_db()
         assert first.status == Status.IMPORTED
-        assert RockSample.objects.filter(local_id="TWICE").count() == 1
+        assert RockSample.all_objects.filter(local_id="TWICE").count() == 1
         assert second.status == Status.NOTHING
         assert second.error
         assert outcomes(second) == [Outcome.UNCHANGED]
@@ -299,7 +299,7 @@ class TestPerform:
         )
         job = make_job([rock("Was", local_id="CH", rock_type="basalt")])
         checked(job)
-        RockSample.objects.filter(pk=record.pk).update(rock_type="basalt")
+        RockSample.all_objects.filter(pk=record.pk).update(rock_type="basalt")
         ImportJob.objects.filter(pk=job.pk).update(status=Status.IMPORTING)
         ImportRun(job).perform(None)
         job.refresh_from_db()
@@ -323,14 +323,14 @@ class TestPerform:
         assert job.status == Status.CHECKED
         assert job.error
         assert outcomes(job) == [Outcome.NEW]
-        assert RockSample.objects.count() == 0
+        assert RockSample.all_objects.count() == 0
 
     def test_a_file_that_gains_a_problem_returns_to_the_check(self, make_job):
         record = RockSampleFactory(local_id="P")
         job = make_job([rock("A", local_id="P")], dataset=record.dataset)
         checked(job)
         other = RockSampleFactory(dataset=record.dataset, local_id="P2")
-        RockSample.objects.filter(pk=other.pk).update(local_id="P")
+        RockSample.all_objects.filter(pk=other.pk).update(local_id="P")
         ImportJob.objects.filter(pk=job.pk).update(status=Status.IMPORTING)
         ImportRun(job).perform(None)
         job.refresh_from_db()
@@ -347,7 +347,7 @@ class TestPerform:
         assert job.status == Status.PROBLEMS
         assert job.error
         assert job.imported_at is None
-        assert RockSample.objects.count() == 0
+        assert RockSample.all_objects.count() == 0
 
     def test_a_private_dataset_imports(self, make_job):
         private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
@@ -355,7 +355,7 @@ class TestPerform:
         job = make_job([rock("Secret")], dataset=private)
         importing(job)
         assert job.status == Status.IMPORTED
-        assert RockSample.objects.filter(dataset=private).count() == 1
+        assert RockSample.all_objects.filter(dataset=private).count() == 1
 
     def test_the_dataset_is_locked_before_anything_is_written(self, make_job):
         job = make_job([rock("A")])
@@ -385,7 +385,7 @@ class TestPerform:
         ImportRun(job).perform(None)
         job.refresh_from_db()
         assert job.status == Status.CHECKED
-        assert RockSample.objects.count() == 0
+        assert RockSample.all_objects.count() == 0
         assert job.rows.get().record_pk is None
         assert job.file
 
@@ -396,7 +396,7 @@ class TestPerform:
         stale = ImportJob.objects.get(pk=job.pk)
         ImportJob.objects.filter(pk=job.pk).update(status=Status.DISCARDED)
         ImportRun(stale).perform(None)
-        assert RockSample.objects.count() == 0
+        assert RockSample.all_objects.count() == 0
 
 
 class TestFileDeleted:
@@ -471,7 +471,7 @@ class TestRoundTrip:
         records = [make_record(model) for _ in range(2)]
         schema = registry.get_for_model(model).get_table_schema()
         response = TableExport(schema).response(
-            model.objects.filter(pk__in=[r.pk for r in records]), "csv", "records"
+            model.all_objects.filter(pk__in=[r.pk for r in records]), "csv", "records"
         )
         job = ImportJob.objects.create(
             dataset=open_dataset,

@@ -21,7 +21,7 @@ def user(db):
 
 @pytest.fixture
 def project(db):
-    return Project.objects.create(
+    return Project.all_objects.create(
         name="Test Project",
         visibility=Project.VISIBILITY_CHOICES.PUBLIC,
         status=Project.STATUS_CHOICES.IN_PROGRESS,

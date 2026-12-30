@@ -6,7 +6,7 @@ When you keep a record private, someone without access is told the page doesn't 
 
 ## They get "not found"
 
-The dataset is private, or sits in a private project, and your colleague isn't credited on it or on its project.
+The dataset is private, and your colleague isn't credited on it or on its project.
 
 1. Open the dataset and choose its **Contributors** tab.
 2. [Add your colleague](../guides/access.md#let-a-colleague-in). They join at **Can view**.

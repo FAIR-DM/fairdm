@@ -100,9 +100,84 @@ class TestDatasetDataIsPublic:
     def test_data_is_public_only_when_the_dataset_is_public_and_published(
         self, visibility, published, expected
     ):
-        dataset = DatasetFactory(visibility=visibility, published=published)
+        # Written past ``save()``, which makes a published dataset public: a dataset
+        # published before that rule may still be private.
+        dataset = DatasetFactory()
+        Dataset.all_objects.filter(pk=dataset.pk).update(
+            visibility=visibility, published=published
+        )
+        dataset = Dataset.all_objects.get(pk=dataset.pk)
 
         assert dataset.data_is_public is expected
+
+
+@pytest.mark.django_db
+class TestPublishing:
+    def test_marking_a_dataset_published_makes_it_public(self):
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
+
+        dataset.published = True
+        dataset.save()
+
+        assert Dataset.all_objects.get(pk=dataset.pk).visibility == Visibility.PUBLIC
+
+    def test_marking_it_published_with_named_fields_saves_its_visibility_too(self):
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
+
+        dataset.published = True
+        dataset.save(update_fields=["published"])
+
+        assert Dataset.all_objects.get(pk=dataset.pk).visibility == Visibility.PUBLIC
+
+    def test_making_a_published_dataset_private_is_refused(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        dataset = Dataset.all_objects.get(pk=dataset.pk)
+
+        dataset.visibility = Visibility.PRIVATE
+        with pytest.raises(ValidationError) as refused:
+            dataset.full_clean()
+
+        assert "visibility" in refused.value.message_dict
+
+    def test_an_unpublished_dataset_may_be_made_private(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
+        dataset = Dataset.all_objects.get(pk=dataset.pk)
+
+        dataset.visibility = Visibility.PRIVATE
+        dataset.full_clean()
+
+
+@pytest.mark.django_db
+class TestPublishedRecordDeletion:
+    @pytest.mark.parametrize(
+        "make",
+        [
+            lambda dataset: RockSampleFactory(dataset=dataset),
+            lambda dataset: ExampleMeasurementFactory(
+                dataset=dataset, sample=RockSampleFactory(dataset=dataset)
+            ),
+        ],
+    )
+    def test_a_published_datasets_records_are_not_deleted_by_any_route(self, make):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        record = make(dataset)
+        base = record.type_of
+
+        with pytest.raises(PublishedDatasetProtect), transaction.atomic():
+            record.delete()
+        with pytest.raises(PublishedDatasetProtect), transaction.atomic():
+            base.all_objects.filter(pk=record.pk).delete()
+
+        assert base.all_objects.filter(pk=record.pk).exists()
+
+    def test_an_unpublished_datasets_records_are_deleted(self):
+        sample = RockSampleFactory(dataset=DatasetFactory(published=False))
+
+        sample.delete()
+
+        assert not RockSampleFactory._meta.model.all_objects.filter(
+            pk=sample.pk
+        ).exists()
 
 
 @pytest.mark.django_db
@@ -418,14 +493,14 @@ class TestPerformanceOptimization:
 
 
 @pytest.mark.django_db
-class TestDatasetQuerySetGetVisible:
+class TestDatasetQuerySetReleased:
     def test_a_public_dataset_in_a_public_project_is_visible(self):
         dataset = DatasetFactory(
             visibility=Visibility.PUBLIC,
             project=ProjectFactory(visibility=Visibility.PUBLIC),
         )
 
-        assert dataset in Dataset.objects.get_visible()
+        assert dataset in Dataset.objects.released()
 
     def test_a_private_dataset_is_left_out(self):
         dataset = DatasetFactory(
@@ -433,20 +508,20 @@ class TestDatasetQuerySetGetVisible:
             project=ProjectFactory(visibility=Visibility.PUBLIC),
         )
 
-        assert dataset not in Dataset.all_objects.get_visible()
+        assert dataset not in Dataset.all_objects.released()
 
-    def test_a_public_dataset_in_a_private_project_is_left_out(self):
+    def test_a_public_dataset_in_a_private_project_is_released(self):
         dataset = DatasetFactory(
             visibility=Visibility.PUBLIC,
             project=ProjectFactory(visibility=Visibility.PRIVATE),
         )
 
-        assert dataset not in Dataset.objects.get_visible()
+        assert dataset in Dataset.objects.released()
 
     def test_a_public_dataset_with_no_project_is_visible(self):
         dataset = DatasetFactory(visibility=Visibility.PUBLIC, project=None)
 
-        assert dataset in Dataset.objects.get_visible()
+        assert dataset in Dataset.objects.released()
 
 
 @pytest.mark.django_db
@@ -628,4 +703,4 @@ class TestPublishedDatasetDeletion:
             project.delete()
 
         assert Dataset.all_objects.filter(pk=published.pk).exists()
-        assert type(project).objects.filter(pk=project.pk).exists()
+        assert type(project).all_objects.filter(pk=project.pk).exists()

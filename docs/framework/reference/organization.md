@@ -228,7 +228,7 @@ Two members tell which email addresses belong to an organisation.
 ### `get_public_datasets()`
 
 - **Signature**: `get_public_datasets()`
-- **What it does**: Lists the public datasets the organization is credited on, and those in projects it owns, outside private projects, none twice.
+- **What it does**: Lists the public datasets the organization is credited on, and those in projects it owns, whatever the project's visibility, none twice.
 - **Returns**: A queryset.
 
 ### `get_associated_records()`

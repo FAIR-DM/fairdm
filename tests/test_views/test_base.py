@@ -6,6 +6,7 @@ from django.contrib.auth.models import AnonymousUser
 
 from fairdm.core.models import Project
 from fairdm.factories import ProjectFactory
+from fairdm.utils.choices import Visibility
 from fairdm.views.base import (
     FairDMCreateView,
     FairDMDeleteView,
@@ -81,7 +82,7 @@ class ConcreteTableView(FairDMTableView):
 @pytest.mark.django_db
 class TestFairDMBaseViews:
     def test_every_base_view_renders_and_carries_the_page_meta(self, rf, user):
-        project = ProjectFactory()
+        project = ProjectFactory(visibility=Visibility.PUBLIC)
         views = {
             "template": (ConcreteTemplateView, {}, None),
             "list": (ConcreteListView, {}, None),

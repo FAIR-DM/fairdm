@@ -40,11 +40,11 @@ Every citation and description names a publisher, which is the display name of y
 
 A program sees what a visitor who is not signed in may open, and nothing more. You see the same sitemap as everyone else, even as an administrator, and it leaves out:
 
-- a private project and everything in it, even a dataset that is itself public,
+- a private project,
 - a private dataset,
 - the samples and measurements of a dataset that is not published.
 
-A dataset is listed once it is public and no private project holds it, and its samples and measurements once it is published too. A record missing from the sitemap is one a stranger can't open either. The formats and the description in the head follow the same rules, because they are part of the page, and none of them carries an email address.
+A dataset is listed once it is public, whatever its project's visibility, and its samples and measurements once it is published too. A record missing from the sitemap is one a stranger can't open either. The formats and the description in the head follow the same rules, because they are part of the page, and none of them carries an email address.
 
 ## Check it yourself
 

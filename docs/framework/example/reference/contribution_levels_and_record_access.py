@@ -45,7 +45,7 @@ def filter_by_level(user):
 
     held = Dataset.all_objects.with_level(user, ContributionLevel.EDIT)
     offered = Dataset.all_objects.accessible_to(user, ContributionLevel.EDIT)
-    visible = SedimentSample.objects.visible_to(user)
+    visible = SedimentSample.all_objects.visible_to(user)
     return held, offered, visible
 
 
@@ -68,3 +68,9 @@ def core_form():
             self.withhold_manager_only_fields(request)
 
     return CoreForm
+
+
+def ask_who_may_see(user, sample):
+    """Ask a sample whether a user may see it, and whether anyone may."""
+    return sample.is_visible_to(user), sample.open_to_everyone
+    # (True, False) for a team member on a sample in a dataset that is not published

@@ -1,10 +1,7 @@
 """Tabular listing view for the registered sample and measurement types."""
 
-from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ImproperlyConfigured
-from django.db.models import Count
 from django.urls import NoReverseMatch, path, reverse
-from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 from django_filters.filterset import FilterSet
 
@@ -77,18 +74,17 @@ class DataTableView(RecordExportMixin, FairDMTableView):
         )
 
     def get_queryset(self):
-        """Limit to published records outside private projects, with related objects loaded.
+        """Limit to the records released to everyone, with related objects loaded.
 
         Measurements carry ``effective_location`` for the viewer, which the table's latitude and
         longitude read.
         """
+        user = self.request.user
         queryset = (
-            super().get_queryset().published().outside_private_projects().with_related()
+            super().get_queryset().released().with_related().with_open_parents(user)
         )
         if self.model in registry.measurements:
-            queryset = queryset.select_related(
-                "sample__dataset__project"
-            ).with_effective_location(self.request.user)
+            queryset = queryset.with_effective_location(user)
         return queryset
 
     def get_context_data(self, **kwargs):
@@ -115,34 +111,23 @@ class DataTableView(RecordExportMixin, FairDMTableView):
             One ``{name, url, count, is_current}`` dict per sample type, or per measurement
             type, with a ``<slug>-list`` route.
         """
-        if self.model in registry.measurements:
-            models, base = registry.measurements, Measurement
-        else:
-            models, base = registry.samples, Sample
-        counts = dict(
-            base.objects.published()
-            .outside_private_projects()
-            .order_by()
-            .values_list("polymorphic_ctype")
-            .annotate(count=Count("pk"))
-        )
+        from fairdm.contrib.collections.plugins import all_types, type_counts
+
+        base = Measurement if self.model in registry.measurements else Sample
         entries = []
-        for model_class in models:
-            config = registry.get_for_model(model_class)
+        for entry in all_types(base, type_counts(base.objects.released())):
             try:
-                url = reverse(f"{config.get_slug()}-list")
+                url = reverse(f"{entry.slug}-list")
             except NoReverseMatch:
                 continue
-            ctype = ContentType.objects.get_for_model(model_class)
             entries.append(
                 {
-                    "name": capfirst(str(config.get_verbose_name_plural())),
+                    "name": entry.name,
                     "url": url,
-                    "count": counts.get(ctype.pk, 0),
-                    "is_current": model_class == self.model,
+                    "count": entry.count,
+                    "is_current": entry.model == self.model,
                 }
             )
-        entries.sort(key=lambda entry: (-entry["count"], str(entry["name"])))
         return entries
 
     def get_table_class(self):

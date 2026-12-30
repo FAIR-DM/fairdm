@@ -27,7 +27,7 @@ Your measurement and its sample don't have to be in the same dataset. That's nor
 
 - Your measurement follows your dataset, and the sample follows its own.
 - A visitor who can open your measurement but not its sample sees **The sample this was measured on belongs to a dataset that hasn't been published yet.** in place of the sample.
-- In tables, a sample the reader can't open shows as **Unpublished**.
+- In tables, a sample the reader can't open shows as **Not shown**.
 
 To see everything measured on one sample, open the sample's page, which lists its measurements newest first.
 
@@ -75,4 +75,4 @@ You never set privacy on a measurement. It follows its dataset, so while the dat
 
 ## Delete a measurement
 
-You need the **Can manage** level. Nothing else stops you, and the sample it was made on stays as it is. You [delete a measurement](editing-and-deleting.md#delete-a-record) as you would any record.
+You need the **Can manage** level. Nothing else stops you, and the sample it was made on stays as it is. You [delete a measurement](editing-and-deleting.md#delete-a-record) as you would any record. Once the dataset is [published](publication.md#once-its-published), none of its measurements can be deleted, because other people may cite them and reuse their data.

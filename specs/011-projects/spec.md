@@ -152,7 +152,7 @@ A research group closes a project it registered for a grant that was never award
 
 ### US-12 — A visitor who follows a public dataset's link to its private project is told the project is private
 
-Issue: https://github.com/FAIR-DM/fairdm/issues/913
+Issue: https://github.com/FAIR-DM/fairdm/issues/1066
 
 A visitor reads a public dataset and wants to know what project it came from. The project is private, so they are told so, marked with a lock, and shown nothing else of it. A project's privacy hides only the project, never the public datasets in it (FS-008).
 
@@ -191,13 +191,13 @@ A reader wants a project in numbers: what its datasets hold, field by field, and
 
 ### Loading projects
 
-- `ProjectQuerySet` (the manager `Project.objects`): `get_visible()` keeps public projects; `with_metadata()` loads the owner, descriptions, dates, identifiers, credits and keywords; `with_list_data()` loads the owner, keywords and descriptions and annotates `dataset_count`, the project's datasets that are not private, counted in the query rather than through the dataset manager; `with_contributors()` loads each credit's contributor.
+- `ProjectQuerySet`, behind `Project.objects` (public projects only, `ProjectManager`) and `Project.all_objects` (every project): `released()` keeps public projects and `visible_to(user)` adds those the user holds a level on (FS-008); `with_metadata()` loads the owner, descriptions, dates, identifiers, credits and keywords; `with_list_data()` loads the owner, keywords and descriptions and annotates `dataset_count`, the project's datasets that are not private, counted in the query rather than through the dataset manager; `with_contributors()` loads each credit's contributor.
 - `spatial_coverage(user)` gives the box around the located records a viewer may see in the project; it is FS-017's.
 
 ### The projects list and the create page
 
 - `fairdm/core/project/urls.py`: `projects/` is `ProjectListView` (`project-list`), `projects/create/` is `ProjectCreateView` (`project-create`), and `projects/<uuid>/` holds every page registered on `Project` under the `project` namespace.
-- `ProjectListView` lists `get_visible().with_list_data().with_contributors()` as cards (`project/project_card.html`, drawing `<c-project.card>`), with `ProjectFilter` (`fairdm/core/project/filters.py`). The filter's search, sort, keyword filters and record filters are described in FS-010; which keyword vocabularies get a filter of their own is the `FAIRDM_PROJECT["keywords"]` setting. The create link is offered to a signed-in person.
+- `ProjectListView` lists `released().with_list_data().with_contributors()` as cards (`project/project_card.html`, drawing `<c-project.card>`), with `ProjectFilter` (`fairdm/core/project/filters.py`). The filter's search, sort, keyword filters and record filters are described in FS-010; which keyword vocabularies get a filter of their own is the `FAIRDM_PROJECT["keywords"]` setting. The create link is offered to a signed-in person.
 - `ProjectCreateView` (`LoginRequiredMixin`) uses `ProjectCreateForm`: name, status and visibility, with visibility drawn as inline radio buttons and `Visibility.PUBLIC` as its initial value. The model's own default stays private, for records made where nobody is choosing (`docs/adr/0009-a-form-default-and-a-model-default-may-differ.md`). On success it sets `created_by`, credits the creator through `Crediting(...).make_creator` with the roles Creator, ProjectMember and ContactPerson, and goes to the project's page.
 - `ProjectForm` is the details form the shared Edit details page uses for a project (FS-009): image, name, status, visibility and owner. `ManagerOnlyFieldsMixin` (`fairdm/core/forms.py`) leaves out `visibility` and `owner` for someone who cannot manage the project; `owner` is chosen with `OrganizationChoiceField`.
 
@@ -211,8 +211,8 @@ A reader wants a project in numbers: what its datasets hold, field by field, and
 ### Deleting a project
 
 - Deleting a project keeps its datasets: each dataset's `project` is set to none, and the dataset keeps its samples, measurements, credits and visibility. Deleting the datasets as well is a choice on the project's delete page; it deletes only the datasets the person may delete (FS-008), keeps the rest, and is refused as a whole if any of the project's datasets is published, because a published dataset cannot be deleted (FS-012). Ruled 2026-12-16 (https://github.com/FAIR-DM/fairdm/issues/297).
-- On `main` this is not built: `Dataset.project` is `on_delete=CASCADE`, so a project's datasets are deleted with it, and `prevent_project_deletion_with_datasets`, a `pre_delete` receiver in `fairdm/core/project/models.py`, raises `PublicDatasetsProtect` (carrying the blocking datasets) when the project has a public dataset, however the deletion is attempted.
-- On `main` the shared delete page (`DeleteRecord`, FS-009) lists a project's public datasets as what stops it before anyone confirms, and catches `PublicDatasetsProtect` on confirmation to draw the page again in that state. The API's delete answers with `DeleteRefused` (`fairdm/api/viewsets.py`).
+- On `main` this is not built: `Dataset.project` is `on_delete=CASCADE`, so a project's datasets are deleted with it, and a published dataset among them raises `PublishedDatasetProtect` (FS-016), however the deletion is attempted.
+- On `main` the shared delete page (`DeleteRecord`, FS-009) lists a project's published datasets as what stops it before anyone confirms, and catches `PublishedDatasetProtect` on confirmation to draw the page again in that state. The API's delete answers with `DeleteRefused` (`fairdm/api/viewsets.py`).
 - A private dataset whose samples another dataset's measurements were made on also stops the deletion, through `Measurement.sample` (`on_delete=RESTRICT`, FS-013).
 - On `main` a published dataset that is private is deleted with its project, because the receiver checks only `visibility`.
 
@@ -246,9 +246,9 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/core/project/models.py` (`Project`, `ProjectQuerySet`, `ProjectDescription`, `ProjectDate`, `ProjectIdentifier`, `PublicDatasetsProtect`, `prevent_project_deletion_with_datasets`), `fairdm/core/project/validators.py` (`validate_funding`), `fairdm/core/choices.py` (`ProjectStatus`)
+- `fairdm/core/project/models.py` (`Project`, `ProjectQuerySet`, `ProjectDescription`, `ProjectDate`, `ProjectIdentifier`, `ProjectManager`), `fairdm/core/project/validators.py` (`validate_funding`), `fairdm/core/choices.py` (`ProjectStatus`)
 - `fairdm/core/project/views.py` (`ProjectListView`, `ProjectCreateView`), `fairdm/core/project/urls.py`, `fairdm/core/project/forms.py` (`ProjectForm`, `ProjectCreateForm`), `fairdm/core/project/filters.py` (`ProjectFilter`)
-- `fairdm/core/project/plugins.py` (`Overview`, `DatasetList`, `project_is_visible`), `fairdm/core/project/templates/project/project_detail.html`, `project/project_card.html`, `cotton/project/card.html`
+- `fairdm/core/project/plugins.py` (`Overview`, `DatasetList`), `fairdm/core/project/templates/project/project_detail.html`, `project/project_card.html`, `cotton/project/card.html`
 - `fairdm/core/project/admin.py` (`ProjectAdmin`), `fairdm/core/project/transforms.py` (`to_datacite`)
 - `fairdm/core/editing.py` (`DeleteRecord`, for the protected state), `fairdm/api/viewsets.py` (the delete refusal)
 - Docs: `docs/framework/reference/project.md`, `docs/users/projects/project.md`, `docs/administrators/guides/projects-and-datasets.md`, `docs/administrators/guides/projects-and-datasets.md`, `docs/framework/guides/record-fields.md`, and `docs/adr/0009-a-form-default-and-a-model-default-may-differ.md`

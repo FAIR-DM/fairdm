@@ -44,10 +44,10 @@ class TestARecordLoadedAsAnotherClass:
     @pytest.mark.parametrize(
         ("factory", "load"),
         [
-            (ConcreteSampleFactory, lambda: Sample.objects.non_polymorphic()),
+            (ConcreteSampleFactory, lambda: Sample.all_objects.non_polymorphic()),
             (
                 ConcreteMeasurementFactory,
-                lambda: Measurement.objects.non_polymorphic(),
+                lambda: Measurement.all_objects.non_polymorphic(),
             ),
             (
                 ConcreteMeasurementFactory,

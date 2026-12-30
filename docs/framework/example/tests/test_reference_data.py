@@ -13,7 +13,6 @@ from rest_framework.test import APIClient
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contributors.models import Organization
 from fairdm.contrib.formats.writers import datacite
 from fairdm.contrib.import_export import exports, tasks, widgets
 from fairdm.contrib.import_export.definitions import (
@@ -28,6 +27,7 @@ from fairdm.contrib.import_export.reader import FileProblem, FileReader
 from fairdm.contrib.import_export.runner import ImportRun
 from fairdm.contrib.import_export.schema import KIND_LABELS, Column, TableSchema
 from fairdm.contrib.import_export.undo import ImportUndo
+from fairdm.contributors.models import Organization
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.dataset.models import (
     DATACITE_RELATIONSHIP_TYPES,
@@ -38,6 +38,7 @@ from fairdm.core.dataset.models import (
     DatasetLiteratureRelation,
     DatasetManager,
     DatasetQuerySet,
+    PublishedDatasetProtect,
     get_default_license_pk,
 )
 from fairdm.core.project.models import (
@@ -46,7 +47,6 @@ from fairdm.core.project.models import (
     ProjectDescription,
     ProjectIdentifier,
     ProjectQuerySet,
-    PublicDatasetsProtect,
 )
 from fairdm.core.project.validators import (
     FUNDER_IDENTIFIER_TYPES,
@@ -79,7 +79,7 @@ def types_of(model):
 
 @pytest.mark.django_db
 def test_a_new_project_has_the_defaults_the_page_gives():
-    project = Project.objects.create(name="Alpine lake sediments")
+    project = Project.all_objects.create(name="Alpine lake sediments")
 
     assert project.uuid.startswith("p")
     assert project.visibility == Visibility.PRIVATE
@@ -228,28 +228,37 @@ def test_the_project_queryset_methods():
     DatasetFactory(project=project, visibility=Visibility.PRIVATE)
     private = ProjectFactory(visibility=Visibility.PRIVATE)
 
-    assert isinstance(Project.objects.all(), ProjectQuerySet)
-    assert set(Project.objects.get_visible()) == {project}
-    assert private in Project.objects.all()
-    card = Project.objects.with_list_data().get(pk=project.pk)
+    assert isinstance(Project.all_objects.all(), ProjectQuerySet)
+    assert set(Project.all_objects.released()) == {project}
+    assert private in Project.all_objects.all()
+    card = Project.all_objects.with_list_data().get(pk=project.pk)
     assert card.dataset_count == 1
-    Project.objects.with_contributors().count()
-    Project.objects.with_metadata().count()
-    assert Project.objects.with_level(None, 10).count() == 0
+    Project.all_objects.with_contributors().count()
+    Project.all_objects.with_metadata().count()
+    assert Project.all_objects.with_level(None, 10).count() == 0
 
 
 @pytest.mark.django_db
-def test_a_project_with_a_public_dataset_cannot_be_deleted():
+def test_a_project_with_a_published_dataset_cannot_be_deleted():
     project = ProjectFactory()
-    DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+    dataset = DatasetFactory(project=project, published=True)
 
-    with pytest.raises(PublicDatasetsProtect) as error:
+    with pytest.raises(PublishedDatasetProtect) as error:
         project.delete()
 
     assert str(error.value) == (
-        "Cannot delete project: 1 public dataset must be made private or deleted first."
+        "A published dataset cannot be deleted: other people may cite it."
     )
-    assert error.value.datasets.count() == 1
+    assert error.value.dataset == dataset
+
+
+@pytest.mark.django_db
+def test_a_project_with_a_public_unpublished_dataset_is_deleted():
+    project = ProjectFactory()
+    dataset = DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+    project.delete()
+
+    assert not Dataset.all_objects.filter(pk=dataset.pk).exists()
 
 
 @pytest.mark.django_db
@@ -347,11 +356,11 @@ def test_the_dataset_managers_and_queryset_methods():
     assert Dataset._default_manager is Dataset.objects
     assert not Dataset.objects.filter(pk=private.pk).exists()
     assert Dataset.all_objects.filter(pk=private.pk).exists()
-    assert set(Dataset.all_objects.get_visible()) == {public}
-    assert set(Dataset.all_objects.outside_private_projects()) == {public, private}
-    assert set(Dataset.all_objects.visible_to(None)) == {public}
+    assert set(Dataset.all_objects.released()) == {hidden, public}
+    assert set(Dataset.all_objects.visible_to(None)) == {hidden, public}
     assert set(Dataset.all_objects.published()) == {public}
-    assert not hidden.open_to_everyone
+    assert hidden.open_to_everyone and not hidden.data_is_public
+    assert set(Dataset.objects.all()) == {hidden, public}
     assert public.open_to_everyone and public.data_is_public
     Dataset.all_objects.with_related().count()
     Dataset.all_objects.with_contributors().count()
@@ -509,14 +518,14 @@ def test_the_lookups_of_a_located_queryset(dataset):
 
     assert [
         core.core_number
-        for core in SedimentSample.objects.within_distance(KARLSRUHE, D(km=5))
+        for core in SedimentSample.all_objects.within_distance(KARLSRUHE, D(km=5))
     ] == ["C-14"]
-    nearest = SedimentSample.objects.nearest(KARLSRUHE)
+    nearest = SedimentSample.all_objects.nearest(KARLSRUHE)
     assert round(nearest.first().distance.m) == 635
     assert list(nearest)[-1].distance is None
-    assert near.pk in SedimentSample.objects.inside((8.0, 48.0, 9.0, 50.0)).values_list(
-        "pk", flat=True
-    )
+    assert near.pk in SedimentSample.all_objects.inside(
+        (8.0, 48.0, 9.0, 50.0)
+    ).values_list("pk", flat=True)
     assert organization in Organization.objects.inside((8.0, 48.0, 9.0, 50.0))
 
 
@@ -541,16 +550,23 @@ def test_a_measurement_finds_its_place_for_a_viewer(dataset):
     )
     measurement = GrainSizeMeasurementFactory(dataset=dataset, sample=sample)
 
-    found = Measurement.objects.get(pk=measurement.pk).effective_location_for(None)
+    found = Measurement.all_objects.get(pk=measurement.pk).effective_location_for(None)
     assert isinstance(found, EffectiveLocation)
     assert (found.source, found.point.y) == ("sample", 49.0094)
     assert EffectiveLocation._fields == ("point", "elevation", "uncertainty", "source")
-    annotated = Measurement.objects.with_effective_location(None).get(pk=measurement.pk)
+    annotated = Measurement.all_objects.with_effective_location(None).get(
+        pk=measurement.pk
+    )
     assert annotated.effective_location.y == 49.0094
-    assert Measurement.objects.inside((8.0, 48.0, 9.0, 50.0), user=None).count() == 1
-    assert Measurement.objects.within_distance(KARLSRUHE, 5000, user=None).count() == 1
     assert (
-        Measurement.objects.nearest(KARLSRUHE, user=None).first().distance is not None
+        Measurement.all_objects.inside((8.0, 48.0, 9.0, 50.0), user=None).count() == 1
+    )
+    assert (
+        Measurement.all_objects.within_distance(KARLSRUHE, 5000, user=None).count() == 1
+    )
+    assert (
+        Measurement.all_objects.nearest(KARLSRUHE, user=None).first().distance
+        is not None
     )
     assert Coverage._fields == ("west", "south", "east", "north")
 
@@ -795,7 +811,7 @@ def test_an_export_is_written_in_primary_key_order_with_a_byte_order_mark(datase
     export = exports.TableExport(schema)
 
     csv = export.response(
-        SedimentSample.objects.filter(dataset=dataset).order_by("-pk"),
+        SedimentSample.all_objects.filter(dataset=dataset).order_by("-pk"),
         "csv",
         "Core 14 samples",
     )
@@ -805,7 +821,7 @@ def test_an_export_is_written_in_primary_key_order_with_a_byte_order_mark(datase
     assert text.startswith("﻿")
     assert text.index(first.uuid) < text.index(second.uuid)
     with pytest.raises(ValueError):
-        export.response(SedimentSample.objects.none(), "pdf", "x")
+        export.response(SedimentSample.all_objects.none(), "pdf", "x")
 
 
 @pytest.mark.django_db

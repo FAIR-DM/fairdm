@@ -197,23 +197,23 @@ A registered type's own default permissions, such as `view_sedimentsample` of th
 - **What it does**: Is `with_level(user, level)`, plus every record when the portal-wide right for the model reaches every record for the user, as `PortalRoles.reaches_every_record()` decides. That right is `view_<model>` for `VIEW` and `change_<model>` for `EDIT` and `MANAGE`. A superuser and a Data Curator hold it, and a model-wide permission held any other way does not count. Choice lists and filters offer what this returns. It is on all four querysets.
 - **Returns**: A queryset.
 
+### {py:meth}`~fairdm.core.managers.RecordLevelMixin.released`
+
+- **Signature**: `released()`
+- **What it does**: Finds the records anyone may see, signed in or not. On projects, the public projects. On datasets, the public datasets, whatever their project. On samples and measurements, the records whose own dataset is public and published. It is on all four querysets.
+- **Returns**: A queryset.
+
 ### `visible_to`
 
 - **Signature**: `visible_to(user)`
-- **What it does**: On samples and measurements, finds the records of released datasets, which are public, published and not in a private project, and the records the user holds `VIEW` on. A superuser or a Data Curator sees every record, and a visitor sees released records only. On datasets, combines `get_visible()` with `accessible_to(user, VIEW)`, so a private project hides its datasets from anyone without a level. Call it on `Dataset.all_objects`.
+- **What it does**: Finds the records `released()` finds, and the records the user holds `VIEW` on, on the record or on a record above it. A user whom one of `every_record_permissions` reaches portal-wide, such as a superuser or a Data Curator, sees every record, and a visitor sees released records only. It is on all four querysets, projects included. Call it on `all_objects`, because the default manager has already left out what is not released and no method widens a narrowed query.
 - **Returns**: A queryset.
 
-### `get_visible`
+### `every_record_permissions`
 
-- **Signature**: `get_visible()`
-- **What it does**: On projects, finds the projects whose visibility is public. On datasets, finds the public datasets that are not inside a private project.
-- **Returns**: A queryset.
-
-### `outside_private_projects`
-
-- **Signature**: `outside_private_projects()`
-- **What it does**: Finds the datasets, samples and measurements whose dataset has no project or a public one.
-- **Returns**: A queryset.
+- **Signature**: Class attribute, a tuple of permission codenames.
+- **What it does**: Names the permissions any one of which, when `PortalRoles.reaches_every_record()` finds it reaches every record for a user, shows the user every record of the kind in `visible_to`.
+- **Accepts**: `("project.view_project",)` on projects, `("dataset.view_dataset",)` on datasets, and `("dataset.view_dataset", "dataset.change_dataset")` on samples and measurements.
 
 ### `published`
 
@@ -221,7 +221,34 @@ A registered type's own default permissions, such as `view_sedimentsample` of th
 - **What it does**: Finds the datasets, samples and measurements whose own dataset is published.
 - **Returns**: A queryset.
 
-`Dataset.objects` leaves out private datasets. Use `Dataset.all_objects` when a query must reach them. {py:func}`~fairdm.core.managers.released_to_everyone` and {py:func}`~fairdm.core.managers.no_private_project` build the conditions `visible_to` and `outside_private_projects` use, as `Q` objects, with a prefix for the path to the dataset.
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.with_open_parents`
+
+- **Signature**: `with_open_parents(user)`
+- **What it does**: On samples and measurements, marks each record with `dataset_open` and, on a model with a `sample` foreign key, `sample_open`: whether the user may open the record's dataset and its sample. Every listing that names a record's dataset or sample reads these marks.
+- **Returns**: A queryset.
+
+## Default managers
+
+Each of the four kinds has a default manager that leaves out the records `released()` leaves out, and `all_objects` holds every record.
+
+| Kind | `objects` holds | Manager |
+|---|---|---|
+| Project | The public projects | `ProjectManager` in `fairdm.core.project.models` |
+| Dataset | The public datasets, whatever their project | `DatasetManager` in `fairdm.core.dataset.models` |
+| Sample | The samples whose own dataset is public and published | `SampleManager` in `fairdm.core.sample.managers` |
+| Measurement | The measurements whose own dataset is public and published | `MeasurementManager` in `fairdm.core.measurement.managers` |
+
+### {py:class}`~fairdm.core.managers.ReleasedRecordsManager`
+
+- **Signature**: `ReleasedRecordsManager`, a mixin class in `fairdm.core.managers`.
+- **What it does**: Is the mixin behind each default manager. It narrows `get_queryset()` with `released()`. A registered type's `objects` inherits it. Forward relations and the deletion collector use the unfiltered base manager, so following a relation to a private record, or cascading a deletion to one, is unaffected. A reverse relation follows the default manager, so `dataset.samples`, `dataset.measurements` and `sample.measurements` hold released records only. Use `Sample.all_objects.filter(dataset=dataset)` for every row.
+
+### {py:func}`~fairdm.core.managers.released_to_everyone`
+
+- **Signature**: `released_to_everyone(prefix="")`
+- **Default**: `prefix` is empty.
+- **What it does**: Builds the condition for a sample or measurement anyone may see, as a `Q`: its own dataset is public and published. `prefix` is the path to the record that holds the `dataset` foreign key. The project above has no bearing.
+- **Returns**: A `Q`.
 
 ```{literalinclude} ../example/reference/contribution_levels_and_record_access.py
 :language: python
@@ -231,6 +258,29 @@ A registered type's own default permissions, such as `view_sedimentsample` of th
 ```
 
 django-guardian's `get_objects_for_user` finds nothing for the four core models, so these querysets stand in for it.
+
+## Record methods
+
+Every project, dataset, sample and measurement answers who may see it with these two members of {py:class}`~fairdm.core.abstract.BaseModel`.
+
+### {py:meth}`~fairdm.core.abstract.BaseModel.is_visible_to`
+
+- **Signature**: `is_visible_to(user)`
+- **What it does**: Gives the one answer every surface gives: the pages, the plugin checks, the API's object permission and the pickers. It is true when `open_to_everyone` is true, and otherwise when the kind's `all_objects.visible_to(user)` holds the record.
+- **Accepts**: A user, or `None` or an anonymous user for a visitor.
+- **Returns**: `True` when the user may see the record.
+
+### `open_to_everyone`
+
+- **Signature**: Property, on all four kinds.
+- **What it does**: Tells whether anyone may see the record. A project or dataset is open when its own visibility is public. A sample or measurement is open when its own dataset is public and published, which is `dataset.data_is_public`. A dataset never considers its project.
+- **Returns**: `True` or `False`.
+
+```{literalinclude} ../example/reference/contribution_levels_and_record_access.py
+:language: python
+:caption: reference/contribution_levels_and_record_access.py
+:start-at: def ask_who_may_see(
+```
 
 ## `ManagerOnlyFieldsMixin`
 

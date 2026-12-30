@@ -41,35 +41,31 @@ from fairdm.utils.choices import Visibility
 
 @pytest.mark.django_db
 class TestProjectPreDeleteSignal:
-    def test_pre_delete_signal_blocks_public_datasets(self):
+    def test_a_public_unpublished_dataset_does_not_stop_its_project_being_deleted(
+        self,
+    ):
         from fairdm.core.dataset.models import Dataset
-        from fairdm.core.project.models import PublicDatasetsProtect
         from fairdm.factories import ProjectFactory
 
         project = ProjectFactory(visibility=Visibility.PUBLIC)
-        Dataset.objects.create(
+        dataset = Dataset.objects.create(
             name="Public Dataset", project=project, visibility=Visibility.PUBLIC
         )
 
-        with pytest.raises(PublicDatasetsProtect):
-            project.delete()
+        project.delete()
 
-    def test_a_caught_refusal_leaves_the_surrounding_transaction_usable(self):
-        from django.db import transaction
+        assert not Dataset.all_objects.filter(pk=dataset.pk).exists()
 
-        from fairdm.core.dataset.models import Dataset
-        from fairdm.core.project.models import PublicDatasetsProtect
-        from fairdm.factories import ProjectFactory
+    def test_deleting_the_project_deletes_an_unpublished_datasets_records(self):
+        from fairdm.core.sample.models import Sample
 
         project = ProjectFactory(visibility=Visibility.PUBLIC)
-        Dataset.objects.create(
-            name="Public Dataset", project=project, visibility=Visibility.PUBLIC
-        )
+        dataset = DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+        sample = RockSampleFactory(dataset=dataset)
 
-        with transaction.atomic():
-            with pytest.raises(PublicDatasetsProtect):
-                project.delete()
-            assert type(project).objects.filter(pk=project.pk).exists()
+        project.delete()
+
+        assert not Sample.all_objects.filter(pk=sample.pk).exists()
 
     def test_pre_delete_signal_allows_private_only(self):
         from fairdm.core.dataset.models import Dataset
@@ -83,7 +79,7 @@ class TestProjectPreDeleteSignal:
 
         project.delete()
 
-        assert not Project.objects.filter(pk=pk).exists()
+        assert not Project.all_objects.filter(pk=pk).exists()
 
 
 @pytest.mark.django_db
@@ -92,7 +88,7 @@ class TestProjectDescriptionModel:
         from fairdm.contributors.models import Organization
 
         owner = Organization.objects.create(name="Test Organization")
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name="Test Project",
             status=ProjectStatus.CONCEPT,
             visibility=Visibility.PRIVATE,
@@ -233,11 +229,11 @@ class TestProjectFunding:
 
 @pytest.mark.django_db
 class TestProjectModelIntegration:
-    def test_project_queryset_get_visible(self):
+    def test_project_queryset_released(self):
         public_project = ProjectFactory(visibility=Visibility.PUBLIC)
         private_project = ProjectFactory(visibility=Visibility.PRIVATE)
 
-        visible = Project.objects.get_visible()
+        visible = Project.all_objects.released()
 
         assert public_project in visible
         assert private_project not in visible
@@ -390,9 +386,11 @@ class TestProjectWithMetadataQueryCount:
             keyword_terms=keyword_terms[:1],
         )
         # A fresh queryset for each pass: a used one answers from its result cache.
-        self._touch_all_related(Project.objects.with_metadata().filter(pk=small.pk))
+        self._touch_all_related(Project.all_objects.with_metadata().filter(pk=small.pk))
         with CaptureQueriesContext(connection) as one_project:
-            self._touch_all_related(Project.objects.with_metadata().filter(pk=small.pk))
+            self._touch_all_related(
+                Project.all_objects.with_metadata().filter(pk=small.pk)
+            )
         baseline = len(one_project.captured_queries)
 
         large = [
@@ -416,11 +414,11 @@ class TestProjectWithMetadataQueryCount:
         large_pks = [project.pk for project in large]
 
         self._touch_all_related(
-            Project.objects.with_metadata().filter(pk__in=large_pks)
+            Project.all_objects.with_metadata().filter(pk__in=large_pks)
         )
         with django_assert_num_queries(baseline):
             self._touch_all_related(
-                Project.objects.with_metadata().filter(pk__in=large_pks)
+                Project.all_objects.with_metadata().filter(pk__in=large_pks)
             )
 
 
@@ -434,14 +432,14 @@ class TestProjectListDataAnnotation:
         DatasetFactory(project=project, visibility=Visibility.PUBLIC)
         DatasetFactory(project=project, visibility=Visibility.PRIVATE)
 
-        annotated = Project.objects.with_list_data().get(pk=project.pk)
+        annotated = Project.all_objects.with_list_data().get(pk=project.pk)
 
         assert annotated.dataset_count == 2
 
     def test_dataset_count_is_zero_for_a_project_with_no_datasets(self):
         project = ProjectFactory(visibility=Visibility.PUBLIC)
 
-        annotated = Project.objects.with_list_data().get(pk=project.pk)
+        annotated = Project.all_objects.with_list_data().get(pk=project.pk)
 
         assert annotated.dataset_count == 0
 
@@ -452,7 +450,7 @@ class TestProjectListDataAnnotation:
             related=project, type_id=f"{DESCRIPTION_TYPES}/abstract"
         )
 
-        annotated = Project.objects.with_list_data().get(pk=project.pk)
+        annotated = Project.all_objects.with_list_data().get(pk=project.pk)
 
         assert annotated.dataset_count == 1
 
@@ -704,7 +702,7 @@ class TestProjectSpatialCoverage:
             project=project, visibility=Visibility.PUBLIC, published=True
         )
         private = DatasetFactory(
-            project=project, visibility=Visibility.PRIVATE, published=True
+            project=project, visibility=Visibility.PRIVATE, published=False
         )
         RockSampleFactory(dataset=open_dataset, location=self.at(10.0, 10.0))
         RockSampleFactory(dataset=private, location=self.at(50.0, 50.0))
@@ -713,7 +711,7 @@ class TestProjectSpatialCoverage:
         for viewer in (None, AnonymousUser(), stranger):
             assert project.spatial_coverage(viewer) == Coverage(10.0, 10.0, 10.0, 10.0)
 
-    def test_a_private_project_counts_nothing_for_someone_with_no_level_on_it(self):
+    def test_a_private_project_counts_its_released_datasets_for_anyone(self):
         project = ProjectFactory(visibility=Visibility.PRIVATE)
         dataset = DatasetFactory(
             project=project, visibility=Visibility.PUBLIC, published=True
@@ -722,7 +720,7 @@ class TestProjectSpatialCoverage:
         stranger = PersonFactory(is_active=True)
 
         for viewer in (None, AnonymousUser(), stranger):
-            assert project.spatial_coverage(viewer) is None
+            assert project.spatial_coverage(viewer) == Coverage(10.0, 10.0, 10.0, 10.0)
 
     def test_a_member_of_a_private_dataset_counts_it(self):
         project = ProjectFactory(visibility=Visibility.PUBLIC)

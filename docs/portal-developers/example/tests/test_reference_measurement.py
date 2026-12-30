@@ -190,7 +190,7 @@ class TestEntries:
 
     def test_the_entries_without_a_generated_page_give_their_signature(self):
         text = page()
-        queryset = Measurement.objects.all()
+        queryset = Measurement.all_objects.all()
         for name in ("instance_of", "not_instance_of"):
             signature = plain_signature(getattr(queryset, name), name)
             assert f"- **Signature**: `{signature}`" in text
@@ -212,7 +212,8 @@ class TestEntries:
             "within_distance",
             "nearest",
             "published",
-            "outside_private_projects",
+            "released",
+            "with_open_parents",
             "visible_to",
             "with_level",
             "accessible_to",

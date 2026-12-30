@@ -220,7 +220,7 @@ Every sample type inherits these methods. The examples call them on a core and o
 
 ## Queryset
 
-`Sample.objects` serves {py:class}`~fairdm.core.sample.managers.SampleQuerySet`, which is polymorphic. Every method returns a queryset and chains with the others.
+`Sample.objects` is a {py:class}`~fairdm.core.sample.managers.SampleManager` built on {py:class}`~fairdm.core.managers.ReleasedRecordsManager`. It serves {py:class}`~fairdm.core.sample.managers.SampleQuerySet`, which is polymorphic, and holds only the samples whose own dataset is public and published. `Sample.all_objects` holds every sample, and so does every registered type's own `all_objects`. Reverse relations such as `dataset.samples` follow the default manager, so they hold released samples only. Use `SedimentSample.all_objects.filter(dataset=dataset)` for every row. Every method returns a queryset and chains with the others.
 
 ### {py:meth}`~fairdm.core.sample.managers.SampleQuerySet.with_related`
 
@@ -336,24 +336,37 @@ Every sample type inherits these methods. The examples call them on a core and o
 ```{literalinclude} ../example/reference/sample.py
 :language: python
 :start-after: "# SampleQuerySet.published()"
-:end-before: "# SampleQuerySet.outside_private_projects()"
+:end-before: "# SampleQuerySet.released()"
 ```
 
-### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.outside_private_projects`
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.released`
 
-- **Signature**: `outside_private_projects()`
-- **Returns**: The samples whose own dataset has no project or a public one.
+- **Signature**: `released()`
+- **Returns**: The samples anyone may see: those whose own dataset is public and published. The dataset's project has no bearing.
 
 ```{literalinclude} ../example/reference/sample.py
 :language: python
-:start-after: "# SampleQuerySet.outside_private_projects()"
+:start-after: "# SampleQuerySet.released()"
+:end-before: "# SampleQuerySet.with_open_parents()"
+```
+
+### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.with_open_parents`
+
+- **Signature**: `with_open_parents(user)`
+- **Accepts**: A user, or `None` for a visitor.
+- **Returns**: The samples, each carrying `dataset_open`: whether the user may open the sample's dataset. A listing that names or links a parent reads these marks, so a parent is named only to someone who may see it.
+
+```{literalinclude} ../example/reference/sample.py
+:language: python
+:start-after: "# SampleQuerySet.with_open_parents()"
 :end-before: "# SampleQuerySet.visible_to()"
 ```
 
 ### {py:meth}`~fairdm.core.managers.RecordVisibilityMixin.visible_to`
 
 - **Signature**: `visible_to(user)`
-- **Returns**: The samples the user may see.
+- **What it does**: Is called on `all_objects`, because the default manager has already left out what is not released and no method widens a narrowed query.
+- **Returns**: The samples the user may see: the released ones, and those the user holds a level on.
 
 ```{literalinclude} ../example/reference/sample.py
 :language: python
