@@ -8,7 +8,7 @@ A developer builds a portal on their own machine before anyone uses it, and test
 
 ### US-1 — A developer sets up a new portal on their own machine — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/973
+Delivered in https://github.com/FAIR-DM/fairdm/pull/973 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/840
 
@@ -54,7 +54,7 @@ A contributor to FairDM clones the repository and runs `docker compose up`. They
 
 ### US-4 — A developer signs in as each portal role — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/891
 

@@ -170,7 +170,7 @@ A researcher removes a dataset they set up by mistake. Before confirming, they a
 
 ### US-13 — A user cannot delete a published dataset — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/884
 

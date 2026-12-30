@@ -110,7 +110,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### US-7 — A search engine walks a listing of a portal's public records — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1024
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1024 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/902
 
@@ -124,7 +124,7 @@ A dataset search engine finds a portal's records by crawling. The portal offers 
 
 ### US-8 — A portal administrator learns what the portal tells machines — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1024
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1024 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/903
 

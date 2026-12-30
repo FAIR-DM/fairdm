@@ -110,7 +110,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### US-8 — A developer builds a measurement type on the framework's base and still replaces one component — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/898
 
@@ -121,7 +121,7 @@ Issue: https://github.com/FAIR-DM/fairdm/issues/898
 
 ### US-9 — A developer's type is named and described by its own model unless its configuration says otherwise — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1011
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1011 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/899
 

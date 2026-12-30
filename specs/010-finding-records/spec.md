@@ -138,7 +138,7 @@ A person searching a list, or the whole portal from the header, finds what they 
 
 ### US-9 — A user sorts any list by the columns they expect — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1017
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1017 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/882
 

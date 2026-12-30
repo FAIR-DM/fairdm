@@ -75,7 +75,7 @@ A published dataset cannot be deleted (FS-012 US-13). When one has to come down,
 
 ### US-6 — A developer learns what a dataset lacks before a publication addon submits it — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1026
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1026 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/909
 
@@ -87,7 +87,9 @@ A developer writing an addon that submits datasets to a data repository reads a 
 2. **Given** a published dataset that lacks nothing, **When** an addon asks, **Then** nothing is reported.
 3. **Given** the developer documentation, **When** an addon's author reads it, **Then** it states what an addon may rely on: which formats it reads, what is reported missing, and where a DOI the publisher returns is recorded.
 
-### US-7 — A user's published dataset is public and stays public
+### US-7 — A user's published dataset is public and stays public — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1067
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/913
 
@@ -100,7 +102,9 @@ A dataset is published while its team still has it set to private. Publishing ma
 3. **Given** a published dataset, **When** an administrator tries to save it private in the administration interface, **Then** it is refused with the reason.
 4. **Given** a published dataset, **When** a takedown request for it is granted (US-5), **Then** it is unpublished, and its visibility can be changed again.
 
-### US-8 — A user cannot delete a published dataset's samples and measurements
+### US-8 — A user cannot delete a published dataset's samples and measurements — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1067
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/913
 

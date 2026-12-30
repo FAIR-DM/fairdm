@@ -137,7 +137,7 @@ A laboratory's instrument software holds a token belonging to a researcher on a 
 
 ### US-9 — A member of a dataset's team cannot delete a published dataset through the API — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1009
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1009 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/904
 
@@ -224,7 +224,7 @@ A research group runs its portal on one modest server. Out of the box a crawler 
 
 ### US-15 — A developer's script searches a list through the API — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1014
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1014 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/905
 

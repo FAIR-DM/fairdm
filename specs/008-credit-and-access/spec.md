@@ -244,7 +244,9 @@ Delivered before this spec was written; described from the code in https://githu
 2. **Given** an organisation, **When** its page is read, **Then** the projects and datasets it is credited on, those it owns and those in its projects are counted and listed by the same rule, none twice.
 3. **Given** a person's collaborators, **When** they are listed on their page, **Then** they come only from credits on records the page may name: public projects, public datasets, and samples and measurements the viewer may see. A collaborator met only on a private record is not shown. Where a record sits in a private project is US-18.
 
-### US-17 — A developer releases a dataset and its records by the dataset's own visibility
+### US-17 — A developer releases a dataset and its records by the dataset's own visibility — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1067
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/913
 
@@ -258,7 +260,9 @@ A developer writing a page, a list, a picker or an export asks the record type w
 4. **Given** a person credited on a public dataset in a private project, **When** the projects and datasets a profile may name are read, **Then** the dataset is returned and the project is not.
 5. **Given** every queryset method, filter and permission check a page, list, export, picker or the REST API reads to decide what a viewer may see, **When** it is read, **Then** none of them reads a project's visibility for a dataset, a sample or a measurement.
 
-### US-18 — A user keeps a dataset private, or opens it, whatever its project
+### US-18 — A user keeps a dataset private, or opens it, whatever its project — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1067
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/913
 

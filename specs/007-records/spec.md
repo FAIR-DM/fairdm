@@ -114,7 +114,7 @@ The developer attaches a DOI to a dataset so it can be cited, an IGSN to a sampl
 
 ### US-8 — A user's identifiers stay meaningful — **delivered**
 
-Delivered in https://github.com/FAIR-DM/fairdm/pull/1025
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1025 (v0.12.0)
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/880
 
