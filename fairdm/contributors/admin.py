@@ -381,7 +381,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             return allowed
         return obj.may_be_cared_for_by(user)
 
-    def user_change_password(self, request, id, form_url=""):
+    def user_change_password(self, request, id, form_url=""):  # noqa: A002
         """Offer the password route to a superuser only.
 
         Setting another person's password is taking over their account. Members reset their
