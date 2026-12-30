@@ -36,13 +36,15 @@ class FormulaGuard:
         """Write a cell so a spreadsheet reads it as text.
 
         A cell that starts with a trigger gets the guard in front. So does a cell that
-        already starts with the guard before a trigger, so taking one guard off returns it.
+        already starts with the guard before a trigger, so taking one guard off returns
+        it.
 
         Args:
             value: The cell as the export writes it.
 
         Returns:
-            The text with the guard in front when it needs one, and any other value unchanged.
+            The text with the guard in front when it needs one, and any other value
+            unchanged.
         """
         if isinstance(value, str) and (
             value.startswith(cls.TRIGGERS) or cls.guarded(value)

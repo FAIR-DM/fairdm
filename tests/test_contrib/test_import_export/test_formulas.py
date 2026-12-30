@@ -1,4 +1,4 @@
-"""A cell that a spreadsheet would run as a formula is written as text and read back as it was."""
+"""A cell a spreadsheet would run as a formula is written as text and read back."""
 
 import pytest
 
