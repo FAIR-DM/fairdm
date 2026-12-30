@@ -5,13 +5,67 @@ from __future__ import annotations
 import logging
 
 from django.conf import settings
+from django.dispatch import Signal
 
-from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.exceptions import AccountCareNotRecorded, ClaimingError
 from fairdm.contributors.models import Person
 from fairdm.contributors.services.claiming import claim_via_email
 from fairdm.contributors.services.identifying import Identifying
 
 logger = logging.getLogger(__name__)
+
+account_care_done = Signal()
+"""Sent inside the transaction of each account-care action, with ``actor``, ``verb``,
+``target`` and ``description``. A listener that raises undoes the action. Nothing
+listens unless an addon such as the activity history subscribes."""
+
+
+class AccountCare:
+    """Announce what a person did to another person's account.
+
+    Attributes:
+        EMAIL_CHANGED: The verb for a changed email address.
+        DEACTIVATED: The verb for a deactivated account.
+        REACTIVATED: The verb for a reactivated account.
+        MERGED: The verb for a person merged into another.
+        CLAIM_APPROVED: The verb for an approved claim.
+        CLAIM_DECLINED: The verb for a declined claim.
+    """
+
+    EMAIL_CHANGED = "changed the email address of"
+    DEACTIVATED = "deactivated"
+    REACTIVATED = "reactivated"
+    MERGED = "merged into"
+    CLAIM_APPROVED = "approved the claim of"
+    CLAIM_DECLINED = "declined the claim of"
+
+    @classmethod
+    def record(cls, actor, verb, target, description=""):
+        """Send :data:`account_care_done` and let a failure undo the action.
+
+        Call it inside the transaction of the action.
+
+        Args:
+            actor: The person who acted.
+            verb: One of the verbs of this class.
+            target: The person acted on.
+            description: A name that the actor and target do not carry, such as the
+                profile merged away. Never an email address.
+
+        Raises:
+            AccountCareNotRecorded: A listener failed.
+        """
+        try:
+            account_care_done.send(
+                sender=type(target),
+                actor=actor,
+                verb=verb,
+                target=target,
+                description=description,
+            )
+        except Exception as failure:
+            logger.exception("Could not record %r for %r", verb, actor)
+            raise AccountCareNotRecorded from failure
 
 
 def handle_email_confirmed(sender, request=None, email_address=None, **kwargs):

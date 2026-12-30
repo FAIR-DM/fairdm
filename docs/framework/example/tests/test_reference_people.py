@@ -403,7 +403,7 @@ def test_who_may_edit_a_person():
     assert Contributor(name="x").is_editable_by(person) is False
     assert ghost.is_editable_by(person) is False
     assert ghost.is_editable_by(manager) is True
-    assert person.is_editable_by(manager) is False
+    assert person.is_editable_by(manager) is True
     assert person.is_editable_by(person) is True
     assert [str(label) for label in manager.portal_roles] == ["Community Manager"]
     assert Contributor.objects.get(pk=person.pk).get_absolute_url().startswith("/")

@@ -152,6 +152,7 @@ The merge service lives in `fairdm.contributors.services.merge`.
 | Cannot merge a Person with itself. | Both are the same person |
 | A profile with its name withheld cannot be merged, so its details stay. | Either has its name withheld |
 | `ACCOUNT_MERGE_REFUSAL` | `may_merge_away(person_discard, initiated_by)` is false |
+| `OWN_MERGE_REFUSAL` | `initiated_by` is the kept person, is not a superuser, and the merge is an administrator's rather than one the person proved by ORCID, email or token |
 | `ROLE_MERGE_REFUSAL` | The discarded person is in any group |
 | `REQUEST_MERGE_REFUSAL` | The discarded person has an `OrganizationRequest` waiting |
 
@@ -166,11 +167,14 @@ What moves from the discarded person to the kept person:
 | allauth `SocialAccount` | All moved |
 | guardian `UserObjectPermission` | Copied for objects that are not projects, datasets, samples or measurements |
 | `profile`, `image` and other empty fields | Copied when the kept person's field is empty |
+| `ProfileClaim` and `Invitation` | The discarded person's claims as claimant, the claims on them as the profile, of every status, and their invitations move to the kept person, so decided claims stay on record. A claim between the two people is not moved. `requests_moving(discard, keep)` returns them, and the merge page counts the same query |
+
+When `initiated_by` is not the kept person, the merge is announced with `AccountCare.record`, and a portal with the activity addon writes it to the activity history, naming who merged and into whom. A failure to write it raises `AccountCareNotRecorded` and the whole merge is rolled back.
 
 ### {py:func}`~fairdm.contributors.services.merge.may_merge_away`
 
 - **Signature**: `may_merge_away(person, by)`
-- **What it does**: Asks whether `by` may discard `person`. Only a superuser may discard a person somebody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes.
+- **What it does**: Asks whether `by` may discard `person`, through `Person.account_may_be_changed_by`. A Community Manager may discard an ordinary member's account, and never a superuser's, another role holder's or their own. A superuser may discard anyone. Other staff may discard only a person nobody holds as an account (`Person.holds_an_account()`). With `by` as `None`, as from a shell, it answers yes.
 - **Returns**: `True` or `False`.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
@@ -180,9 +184,21 @@ What moves from the discarded person to the kept person:
 :end-before: def merge_refusals(
 ```
 
+### {py:func}`~fairdm.contributors.services.merge.requests_moving`
+
+- **Signature**: `requests_moving(discard, keep=None)`
+- **What it does**: Returns the claims and the invitations that move when `discard` is merged away. The merge uses it to move them and the merge page uses it to count them. Claims of every status move. With `keep`, a claim between the two people is left out.
+- **Returns**: A tuple of two querysets, the `ProfileClaim` rows and the `Invitation` rows.
+
+### {py:func}`~fairdm.contributors.services.merge.reassign_requests`
+
+- **Signature**: `reassign_requests(keep, discard)`
+- **What it does**: Moves the claims and invitations that `requests_moving(discard, keep)` returns from `discard` to `keep`: a claim `discard` made is made by `keep`, a claim on `discard` as the profile is on `keep`, and each invitation is for `keep`. `merge_persons` calls it inside its transaction, before `discard` is deleted.
+- **Returns**: `None`.
+
 ### Refusal messages
 
-- **What it does**: Names the three sentences a refusal carries. They live in `fairdm.contributors.services.merge`.
+- **What it does**: Names the four sentences a refusal carries. They live in `fairdm.contributors.services.merge`.
 
 ```{literalinclude} ../example/reference/profile_claiming.py
 :language: python
@@ -193,7 +209,8 @@ What moves from the discarded person to the kept person:
 
 | Name | Message |
 |---|---|
-| `ACCOUNT_MERGE_REFUSAL` | Someone can sign in to %(person)s, so only a superuser may merge it into another person. |
+| `ACCOUNT_MERGE_REFUSAL` | You may not merge %(person)s into another person. A superuser's account, another role holder's and your own can be merged away only by a superuser. |
+| `OWN_MERGE_REFUSAL` | You cannot merge a profile into your own account. Another Community Manager or a superuser does that. |
 | `ROLE_MERGE_REFUSAL` | %(person)s holds a portal role. Take the role away before merging, so it is not lost or given to someone else by the merge. |
 | `REQUEST_MERGE_REFUSAL` | %(person)s has an organisation request waiting. Decide it before merging. |
 

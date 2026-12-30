@@ -6,8 +6,10 @@ from allauth.account.models import EmailAddress
 from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
+from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
+from django.shortcuts import redirect
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
@@ -17,6 +19,7 @@ from fairdm.autocomplete.fields import PersonChoiceField
 from fairdm.core.vocabularies import ROR
 from fairdm.portal_roles import PortalRoles
 
+from .exceptions import AccountCareNotRecorded
 from .models import (
     Affiliation,
     ClaimingAuditLog,
@@ -27,6 +30,7 @@ from .models import (
     WithheldProfile,
 )
 from .resources import PersonResource
+from .signals import AccountCare
 
 
 class AffiliationForm(forms.ModelForm):
@@ -155,12 +159,12 @@ class ClaimedStatusFilter(admin.SimpleListFilter):
 def may_change_email_of(request, person) -> bool:
     """Say whether the user may change the email addresses of ``person``.
 
-    A password reset goes to a person's address, so only a superuser changes the
-    address of a person somebody holds as an account (``Person.holds_an_account``).
-    A profile nobody holds stays editable, so it can be given the address an
-    invitation is sent to.
+    A password reset goes to a person's address, so the address of a superuser or
+    another role holder is changed only by a superuser. A Community Manager or Portal
+    Administrator changes an ordinary member's, and never their own
+    (``Person.account_may_be_changed_by``).
     """
-    return person is None or request.user.is_superuser or not person.holds_an_account()
+    return person is None or person.account_may_be_changed_by(request.user)
 
 
 class AccountEmailInline(admin.TabularInline):
@@ -367,9 +371,98 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
                 narrowed.append((name, {**options, "fields": fields}))
         return narrowed
 
+    def has_change_permission(self, request, obj=None):
+        """Refuse a role holder the page of a person they may not act on.
+
+        A Community Manager or Portal Administrator may not act on a superuser or on
+        themselves, whatever the field. A Portal Administrator still opens another role
+        holder's page to give or take a portal role (``may_change_roles_only``).
+        """
+        allowed = super().has_change_permission(request, obj)
+        user = request.user
+        if not allowed or obj is None or user.is_superuser:
+            return allowed
+        if not PortalRoles.cares_for_accounts(user):
+            return allowed
+        return obj.may_be_cared_for_by(user) or self.may_change_roles_only(user, obj)
+
+    @staticmethod
+    def may_change_roles_only(user, obj) -> bool:
+        """Say whether the user may only give or take portal roles on a role holder.
+
+        Args:
+            user: The user acting.
+            obj: The person whose page is opened.
+
+        Returns:
+            True for a Portal Administrator and another role holder who is not a
+            superuser.
+        """
+        return (
+            PortalRoles.is_held_by(user, PortalRoles.PORTAL_ADMINISTRATOR)
+            and user.pk != obj.pk
+            and not obj.is_superuser
+        )
+
+    def user_change_password(self, request, id, form_url=""):  # noqa: A002
+        """Offer the password route to a superuser only.
+
+        Setting another person's password is taking over their account. Members reset
+        their own by email, so no role holder is given this route.
+
+        Raises:
+            PermissionDenied: The user is not a superuser.
+        """
+        if not request.user.is_superuser:
+            raise PermissionDenied
+        return super().user_change_password(request, id, form_url)
+
+    def changeform_view(self, request, object_id=None, form_url="", extra_context=None):
+        """Show an error, saving nothing, when account care could not be recorded."""
+        try:
+            return super().changeform_view(request, object_id, form_url, extra_context)
+        except AccountCareNotRecorded as failure:
+            self.message_user(request, str(failure), level=messages.ERROR)
+            return redirect(request.get_full_path())
+
+    def save_model(self, request, obj, form, change):
+        """Save the person, move a changed sign-in address, and record who did it."""
+        super().save_model(request, obj, form, change)
+        if not change:
+            return
+        if "email" in form.changed_data:
+            obj.replace_sign_in_address(form.initial["email"])
+            AccountCare.record(request.user, AccountCare.EMAIL_CHANGED, obj)
+        if "is_active" in form.changed_data:
+            AccountCare.record(
+                request.user,
+                AccountCare.DEACTIVATED
+                if not obj.is_active
+                else AccountCare.REACTIVATED,
+                obj,
+            )
+
+    def save_formset(self, request, form, formset, change):
+        """Save an inline, and record a changed address against who did it."""
+        super().save_formset(request, form, formset, change)
+        if formset.model is EmailAddress and formset.has_changed():
+            AccountCare.record(request.user, AccountCare.EMAIL_CHANGED, form.instance)
+
     def get_readonly_fields(self, request, obj=None):
         """Show ``email`` read-only to a user who may not change the address."""
         readonly = list(super().get_readonly_fields(request, obj))
+        if (
+            obj is not None
+            and not request.user.is_superuser
+            and PortalRoles.cares_for_accounts(request.user)
+            and not obj.may_be_cared_for_by(request.user)
+        ):
+            # Every field but the roles: the page is open to give or take a portal role.
+            return readonly + [
+                field
+                for field in flatten_fieldsets(self.fieldsets)
+                if field != "groups" and field not in readonly
+            ]
         if not may_change_email_of(request, obj):
             readonly.append("email")
         return readonly
@@ -557,9 +650,8 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         """Render the merge page for a person and merge them into the chosen person on POST.
 
         Merging deletes the discarded person and moves their affiliations, permissions, emails
-        and social account, so the permission check comes first. A non-superuser may
-        not discard a person somebody holds as an account (``may_merge_away``), and is
-        sent back to that person's page.
+        and social account, so the permission check comes first. A person the user may
+        not merge away (``may_merge_away``) sends the user back to that person's page.
 
         Args:
             request: The current request.
@@ -574,7 +666,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         if not self._may_manage_persons(request):
             raise PermissionDenied
 
-        from django.shortcuts import get_object_or_404, redirect
+        from django.shortcuts import get_object_or_404
         from django.template.response import TemplateResponse
         from django.urls import reverse
 
@@ -584,6 +676,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             ACCOUNT_MERGE_REFUSAL,
             may_merge_away,
             merge_persons,
+            requests_moving,
         )
 
         person = get_object_or_404(Person, pk=pk)
@@ -611,16 +704,18 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
                     return redirect(
                         reverse("admin:contributors_person_change", args=[keep.pk])
                     )
-                except ClaimingError as exc:
+                except (ClaimingError, AccountCareNotRecorded) as exc:
                     messages.error(request, str(exc))
         else:
             form = MergePersonForm(exclude_pk=person.pk)
             form.choose(request.GET.get("merge_into"))
 
+        claims, invitations = requests_moving(person)
         context = {
             **self.admin_site.each_context(request),
             "person": person,
             "form": form,
+            "moving": {"claims": claims.count(), "invitations": invitations.count()},
             "opts": self.model._meta,
             "title": _("Merge Person"),
         }

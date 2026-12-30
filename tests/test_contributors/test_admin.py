@@ -1074,14 +1074,8 @@ def account_of_kind(kind):
     raise ValueError(kind)
 
 
-ACCOUNT_KINDS = [
-    "superuser",
-    "claimed",
-    "role holder",
-    "signed in once",
-    "deactivated",
-    "orcid only",
-]
+PROTECTED_KINDS = ["superuser", "role holder"]
+ORDINARY_ACCOUNT_KINDS = ["claimed", "signed in once", "deactivated", "orcid only"]
 
 
 def unchanged_change_form_data(page):
@@ -1113,9 +1107,9 @@ def unchanged_change_form_data(page):
 
 
 @pytest.mark.django_db
-class TestPeopleCareRolesCannotChangeTheEmailOfAnAccount:
+class TestPeopleCareRolesChangeTheEmailOfAnOrdinaryAccountOnly:
     @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
-    @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
+    @pytest.mark.parametrize("kind", PROTECTED_KINDS)
     def test_the_change_page_offers_no_email_field(self, client, role, kind):
         client.force_login(role_holder(role, "people-care@example.com"))
         account = account_of_kind(kind)
@@ -1128,7 +1122,7 @@ class TestPeopleCareRolesCannotChangeTheEmailOfAnAccount:
         assert "email" not in page.context["adminform"].form.fields
 
     @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
-    @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
+    @pytest.mark.parametrize("kind", PROTECTED_KINDS)
     def test_posting_a_new_email_leaves_the_account_unchanged(self, client, role, kind):
         client.force_login(role_holder(role, "people-care@example.com"))
         account = account_of_kind(kind)
@@ -1193,10 +1187,10 @@ class TestPeopleCareRolesCannotChangeTheEmailOfAnAccount:
 
 
 @pytest.mark.django_db
-class TestPeopleCareRolesCannotMergeAwayAnAccount:
+class TestPeopleCareRolesMergeAwayAnOrdinaryAccountOnly:
     # The Portal Administrator cannot open the merge page at all
     # (TestOnlyTheCommunityManagerMergesAndInvites).
-    @pytest.mark.parametrize("kind", ACCOUNT_KINDS)
+    @pytest.mark.parametrize("kind", PROTECTED_KINDS)
     def test_the_merge_page_refuses_to_discard_an_account(self, client, kind):
         holder = role_holder("Community Manager", "people-care@example.com")
         account = account_of_kind(kind)
@@ -1212,12 +1206,12 @@ class TestPeopleCareRolesCannotMergeAwayAnAccount:
         assert response.url == reverse(
             "admin:contributors_person_change", args=[account.pk]
         )
-        messages = [str(m) for m in get_messages(response.wsgi_request)]
-        assert any("sign in to" in message for message in messages)
+        levels = [m.level_tag for m in get_messages(response.wsgi_request)]
+        assert "error" in levels
 
-    def test_opening_the_merge_page_for_an_account_is_refused_too(self, client):
+    def test_opening_the_merge_page_for_a_superuser_is_refused_too(self, client):
         client.force_login(role_holder("Community Manager", "people-care@example.com"))
-        account = account_of_kind("claimed")
+        account = account_of_kind("superuser")
 
         response = client.get(
             reverse("admin:contributors_person_merge", args=[account.pk])
@@ -1254,6 +1248,211 @@ class TestPeopleCareRolesCannotMergeAwayAnAccount:
 
         assert response.status_code == 302
         assert not Person.objects.filter(pk=account.pk).exists()
+
+
+@pytest.mark.django_db
+class TestCommunityManagerAccountCareOnOrdinaryAccounts:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    @pytest.mark.parametrize("kind", ORDINARY_ACCOUNT_KINDS)
+    def test_the_email_of_an_ordinary_account_is_changed_and_recorded(
+        self, client, role, kind
+    ):
+        from actstream.models import Action
+
+        from fairdm.contributors.signals import AccountCare
+
+        holder = role_holder(role, "people-care@example.com")
+        client.force_login(holder)
+        account = account_of_kind(kind)
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.email == "elsewhere@example.net"
+        recorded = Action.objects.get(verb=AccountCare.EMAIL_CHANGED)
+        assert recorded.actor == holder
+        assert recorded.target == account
+        assert recorded.description == ""
+
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_an_ordinary_account_is_deactivated_and_recorded(self, client, role):
+        from actstream.models import Action
+
+        from fairdm.contributors.signals import AccountCare
+
+        holder = role_holder(role, "people-care@example.com")
+        client.force_login(holder)
+        account = account_of_kind("claimed")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data.pop("is_active")
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.is_active is False
+        recorded = Action.objects.get(verb=AccountCare.DEACTIVATED)
+        assert (recorded.actor, recorded.target) == (holder, account)
+
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_a_superuser_cannot_be_changed_at_all(self, client, role):
+        client.force_login(role_holder(role, "people-care@example.com"))
+        account = account_of_kind("superuser")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data.pop("is_active", None)
+        data["first_name"] = "Changed"
+
+        response = client.post(url, data)
+
+        assert response.status_code == 403
+        account.refresh_from_db()
+        assert account.is_active is True
+        assert account.first_name != "Changed"
+
+    def test_a_community_manager_cannot_change_another_role_holder(self, client):
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        account = account_of_kind("role holder")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data.pop("is_active", None)
+        data["first_name"] = "Changed"
+
+        response = client.post(url, data)
+
+        assert response.status_code == 403
+        account.refresh_from_db()
+        assert account.is_active is True
+        assert account.first_name != "Changed"
+
+    def test_a_portal_administrator_changes_only_the_roles_of_a_role_holder(
+        self, client
+    ):
+        from django.contrib.auth.models import Group
+
+        client.force_login(
+            role_holder("Portal Administrator", "portal-admin@example.com")
+        )
+        account = account_of_kind("role holder")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data.pop("is_active", None)
+        data["first_name"] = "Changed"
+        data["email"] = "elsewhere@example.net"
+        manager = Group.objects.get(name="Community Manager")
+        data["groups"] = [*data["groups"], manager.pk]
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.is_active is True
+        assert account.first_name != "Changed"
+        assert account.email == "curator@example.org"
+        assert manager in account.groups.all()
+
+    def test_a_portal_administrator_takes_a_role_from_a_role_holder(self, client):
+        client.force_login(
+            role_holder("Portal Administrator", "portal-admin@example.com")
+        )
+        account = account_of_kind("role holder")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["groups"] = []
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        assert not account.groups.exists()
+
+    def test_a_portal_administrator_cannot_change_their_own_roles(self, client):
+        from django.contrib.auth.models import Group
+
+        holder = role_holder("Portal Administrator", "portal-admin@example.com")
+        client.force_login(holder)
+        url = reverse("admin:contributors_person_change", args=[holder.pk])
+        manager = Group.objects.get(name="Community Manager")
+
+        response = client.post(
+            url, {"groups": [*holder.groups.values_list("pk", flat=True), manager.pk]}
+        )
+
+        assert response.status_code == 403
+        assert manager not in holder.groups.all()
+
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_a_role_holder_cannot_change_their_own_account(self, client, role):
+        holder = role_holder(role, "people-care@example.com")
+        client.force_login(holder)
+        url = reverse("admin:contributors_person_change", args=[holder.pk])
+
+        assert client.get(url).status_code == 200
+        assert client.post(url, {"first_name": "Changed"}).status_code == 403
+
+    def test_a_superuser_may_change_a_role_holder(self, admin_client):
+        holder = role_holder("Community Manager", "people-care@example.com")
+        url = reverse("admin:contributors_person_change", args=[holder.pk])
+        data = unchanged_change_form_data(admin_client.get(url))
+        data["first_name"] = "Changed"
+
+        response = admin_client.post(url, data)
+
+        assert response.status_code == 302
+        holder.refresh_from_db()
+        assert holder.first_name == "Changed"
+
+    def test_the_merge_of_an_ordinary_account_is_offered_and_done(self, client):
+        holder = role_holder("Community Manager", "people-care@example.com")
+        client.force_login(holder)
+        account = account_of_kind("claimed")
+        keep = PersonFactory(email="keep@example.org", is_claimed=True, password="x")
+
+        response = client.post(
+            reverse("admin:contributors_person_merge", args=[account.pk]),
+            {"merge_into": keep.pk},
+        )
+
+        assert response.status_code == 302
+        assert not Person.objects.filter(pk=account.pk).exists()
+
+    def test_the_merge_page_lists_the_claims_and_invitations_that_move(self, client):
+        from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="H")
+        Invitation.objects.create(profile=profile, email="lena@example.com")
+        ProfileClaim.objects.create(
+            claimant=PersonFactory(),
+            profile=profile,
+            profile_name="Lena H",
+            evidence="name",
+        )
+
+        page = client.get(reverse("admin:contributors_person_merge", args=[profile.pk]))
+
+        assert page.context["moving"] == {"claims": 1, "invitations": 1}
+
+    def test_the_merge_page_counts_a_decided_claim_the_merge_moves(self, client):
+        from fairdm.contrib.onboarding.models import ProfileClaim
+
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="H")
+        ProfileClaim.objects.create(
+            claimant=PersonFactory(),
+            profile=profile,
+            profile_name="Lena H",
+            evidence="name",
+            status=ProfileClaim.Status.DECLINED,
+        )
+
+        page = client.get(reverse("admin:contributors_person_merge", args=[profile.pk]))
+
+        assert page.context["moving"] == {"claims": 1, "invitations": 0}
 
 
 @pytest.mark.django_db
@@ -1407,3 +1606,158 @@ class TestPortalAdministratorAssignsOnlyPortalRoles:
         assert set(form_class.base_fields["groups"].queryset) == set(
             Group.objects.all()
         )
+
+
+@pytest.mark.django_db
+class TestPasswordRouteIsForSuperusersOnly:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_a_role_holder_cannot_set_a_members_password(self, client, role):
+        client.force_login(role_holder(role, "people-care@example.com"))
+        member = account_of_kind("claimed")
+        url = reverse("admin:auth_user_password_change", args=[member.pk])
+
+        assert client.get(url).status_code == 403
+        response = client.post(
+            url, {"password1": "a-new-Passw0rd-xyz", "password2": "a-new-Passw0rd-xyz"}
+        )
+
+        assert response.status_code == 403
+        member.refresh_from_db()
+        assert not member.check_password("a-new-Passw0rd-xyz")
+
+    def test_a_superuser_sets_a_members_password(self, admin_client):
+        member = account_of_kind("claimed")
+        url = reverse("admin:auth_user_password_change", args=[member.pk])
+
+        response = admin_client.post(
+            url, {"password1": "a-new-Passw0rd-xyz", "password2": "a-new-Passw0rd-xyz"}
+        )
+
+        assert response.status_code == 302
+        member.refresh_from_db()
+        assert member.check_password("a-new-Passw0rd-xyz")
+
+
+FAILING_RECORD = "fairdm.contrib.activity.receivers.action.send"
+
+
+@pytest.mark.django_db
+class TestAccountCareFailsClosed:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_a_change_that_cannot_be_recorded_is_not_made(self, client, role):
+        from unittest import mock
+
+        holder = role_holder(role, "people-care@example.com")
+        client.force_login(holder)
+        account = account_of_kind("claimed")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+        data.pop("is_active")
+
+        with mock.patch(FAILING_RECORD, side_effect=RuntimeError("down")):
+            response = client.post(url, data, follow=True)
+
+        assert response.status_code == 200
+        account.refresh_from_db()
+        assert account.email == "claimed@example.org"
+        assert account.is_active is True
+        messages = [str(m) for m in get_messages(response.wsgi_request)]
+        assert any("could not be recorded" in m for m in messages)
+
+    def test_an_address_change_in_the_inline_is_recorded_naming_who_and_on_whom(
+        self, admin_client
+    ):
+        from actstream.models import Action
+        from allauth.account.models import EmailAddress
+
+        from fairdm.contributors.signals import AccountCare
+
+        account = account_of_kind("claimed")
+        address = EmailAddress.objects.create(
+            user=account, email=account.email, primary=True, verified=True
+        )
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(admin_client.get(url))
+        data.update(
+            {
+                "emailaddress_set-TOTAL_FORMS": 1,
+                "emailaddress_set-INITIAL_FORMS": 1,
+                "emailaddress_set-0-id": address.pk,
+                "emailaddress_set-0-user": account.pk,
+                "emailaddress_set-0-email": "second@example.net",
+                "emailaddress_set-0-primary": "on",
+                "emailaddress_set-0-verified": "on",
+            }
+        )
+
+        response = admin_client.post(url, data)
+
+        assert response.status_code == 302
+        recorded = Action.objects.get(verb=AccountCare.EMAIL_CHANGED)
+        assert recorded.target == account
+        assert recorded.description == ""
+
+    def test_account_care_works_where_nothing_listens_for_it(self, client):
+        from actstream.models import Action
+
+        from fairdm.contrib.activity import receivers
+        from fairdm.contributors.signals import account_care_done
+
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        account = account_of_kind("claimed")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+        uid = "activity.record_account_care"
+        account_care_done.disconnect(dispatch_uid=uid)
+        try:
+            response = client.post(url, data)
+        finally:
+            account_care_done.connect(receivers.record_account_care, dispatch_uid=uid)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.email == "elsewhere@example.net"
+        assert not Action.objects.exists()
+
+
+@pytest.mark.django_db
+class TestChangingAnEmailMovesTheSignInAddress:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_the_old_address_goes_and_the_new_one_is_primary_and_unverified(
+        self, client, role
+    ):
+        from allauth.account.models import EmailAddress
+
+        client.force_login(role_holder(role, "people-care@example.com"))
+        account = account_of_kind("claimed")
+        EmailAddress.objects.create(
+            user=account, email=account.email, primary=True, verified=True
+        )
+        EmailAddress.objects.create(
+            user=account, email="spare@example.org", primary=False, verified=True
+        )
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+
+        assert client.post(url, data).status_code == 302
+
+        addresses = {a.email: a for a in EmailAddress.objects.filter(user=account)}
+        assert set(addresses) == {"elsewhere@example.net", "spare@example.org"}
+        assert addresses["elsewhere@example.net"].primary is True
+        assert addresses["elsewhere@example.net"].verified is False
+        assert addresses["spare@example.org"].primary is False
+
+    def test_a_profile_with_no_sign_in_addresses_gets_none(self, admin_client):
+        from allauth.account.models import EmailAddress
+
+        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="H")
+        url = reverse("admin:contributors_person_change", args=[profile.pk])
+        data = unchanged_change_form_data(admin_client.get(url))
+        data["email"] = "lena@example.net"
+
+        assert admin_client.post(url, data).status_code == 302
+
+        assert not EmailAddress.objects.filter(user=profile).exists()

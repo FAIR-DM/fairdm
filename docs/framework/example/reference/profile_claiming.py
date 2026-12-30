@@ -70,11 +70,17 @@ def may_merge_away(ghost, request):
 def merge_refusals():
     from fairdm.contributors.services.merge import (
         ACCOUNT_MERGE_REFUSAL,
+        OWN_MERGE_REFUSAL,
         REQUEST_MERGE_REFUSAL,
         ROLE_MERGE_REFUSAL,
     )
 
-    return ACCOUNT_MERGE_REFUSAL, ROLE_MERGE_REFUSAL, REQUEST_MERGE_REFUSAL
+    return (
+        ACCOUNT_MERGE_REFUSAL,
+        OWN_MERGE_REFUSAL,
+        ROLE_MERGE_REFUSAL,
+        REQUEST_MERGE_REFUSAL,
+    )
 
 
 def candidates_for(account):

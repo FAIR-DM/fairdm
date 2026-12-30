@@ -8,14 +8,19 @@ from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
 from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.signals import AccountCare
 
 if TYPE_CHECKING:
     from fairdm.contributors.models import Person
 
 
 ACCOUNT_MERGE_REFUSAL = _(
-    "Someone can sign in to %(person)s, so only a superuser may merge it into "
-    "another person."
+    "You may not merge %(person)s into another person. A superuser's account, "
+    "another role holder's and your own can be merged away only by a superuser."
+)
+OWN_MERGE_REFUSAL = _(
+    "You cannot merge a profile into your own account. Another Community Manager "
+    "or a superuser does that."
 )
 ROLE_MERGE_REFUSAL = _(
     "%(person)s holds a portal role. Take the role away before merging, so it is not "
@@ -29,10 +34,11 @@ REQUEST_MERGE_REFUSAL = _(
 def may_merge_away(person: Person, by: Person | None) -> bool:
     """Say whether ``by`` may merge ``person`` away, deleting it.
 
-    Only a superuser may discard a person somebody holds as an account
-    (:meth:`~fairdm.contributors.models.Person.holds_an_account`), because the
-    survivor takes its credits, levels, organisation ownership, email addresses and
-    sign-ins. Anyone allowed to merge may discard a profile nobody holds.
+    A Community Manager may discard an ordinary member's account, and never a
+    superuser's, another role holder's or their own
+    (:meth:`~fairdm.contributors.models.Person.account_may_be_changed_by`). A superuser
+    may discard anyone. Other staff may discard only a profile nobody holds as an
+    account.
 
     Args:
         person: The person who would be deleted.
@@ -41,7 +47,7 @@ def may_merge_away(person: Person, by: Person | None) -> bool:
     Returns:
         True when the merge may discard ``person``.
     """
-    return by is None or by.is_superuser or not person.holds_an_account()
+    return by is None or person.account_may_be_changed_by(by)
 
 
 def merge_persons(
@@ -79,7 +85,11 @@ def merge_persons(
             (:func:`may_merge_away`), or ``person_discard`` holds a portal role or has
             an organisation request waiting, which the merge would lose.
     """
-    from fairdm.contributors.models import OrganizationRequest, WithheldProfile
+    from fairdm.contributors.models import (
+        ClaimMethod,
+        OrganizationRequest,
+        WithheldProfile,
+    )
 
     if person_keep.pk == person_discard.pk:
         raise ClaimingError("Cannot merge a Person with itself.")
@@ -91,6 +101,13 @@ def merge_persons(
         )
     if not may_merge_away(person_discard, initiated_by):
         raise ClaimingError(ACCOUNT_MERGE_REFUSAL % {"person": person_discard})
+    if (
+        initiated_by is not None
+        and initiated_by.pk == person_keep.pk
+        and not initiated_by.is_superuser
+        and method in (None, ClaimMethod.ADMIN_MERGE)
+    ):
+        raise ClaimingError(OWN_MERGE_REFUSAL)
     if person_discard.groups.exists():
         raise ClaimingError(ROLE_MERGE_REFUSAL % {"person": person_discard})
     if OrganizationRequest.objects.filter(
@@ -105,9 +122,9 @@ def merge_persons(
         _reassign_allauth_records(person_keep, person_discard)
         _transfer_permissions(person_keep, person_discard)
         _merge_profile_fields(person_keep, person_discard)
+        reassign_requests(person_keep, person_discard)
         _invalidate_sessions(person_discard)
 
-        from fairdm.contributors.models import ClaimMethod
         from fairdm.contributors.utils.audit import log_claiming_event
 
         log_claiming_event(
@@ -122,6 +139,13 @@ def merge_persons(
             },
         )
 
+        if initiated_by is not None and initiated_by.pk != person_keep.pk:
+            AccountCare.record(
+                initiated_by,
+                AccountCare.MERGED,
+                person_keep,
+                description=str(person_discard),
+            )
         person_discard.delete()
 
     return person_keep
@@ -285,6 +309,47 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
             keep,
             perm.content_object,  # type: ignore[arg-type]
         )
+
+
+def requests_moving(discard: Person, keep: Person | None = None):
+    """Return the claims and invitations that move when ``discard`` is merged away.
+
+    Claims of every status move, so a decided claim stays on record. A claim between the
+    two people does not move: it has nothing left to ask for. Without ``keep``, as on
+    the page that asks who to merge into, every claim of ``discard`` is counted.
+
+    Args:
+        discard: The person who would be merged away.
+        keep: The person who would remain, if known.
+
+    Returns:
+        A tuple of the claims, as a queryset, and the invitations, as a queryset.
+    """
+    from django.db.models import Q
+
+    from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+
+    claims = ProfileClaim.objects.filter(Q(claimant=discard) | Q(profile=discard))
+    if keep is not None:
+        claims = claims.exclude(
+            Q(claimant=discard, profile=keep) | Q(claimant=keep, profile=discard)
+        )
+    return claims, Invitation.objects.filter(profile=discard)
+
+
+def reassign_requests(keep: Person, discard: Person) -> None:
+    """Move the claims and invitations of the discarded person to the survivor.
+
+    Args:
+        keep: The person who remains.
+        discard: The person merged into ``keep``.
+    """
+    claims, invitations = requests_moving(discard, keep)
+    claim_ids = list(claims.values_list("pk", flat=True))
+    claims = claims.model.objects.filter(pk__in=claim_ids)
+    claims.filter(claimant=discard).update(claimant=keep)
+    claims.filter(profile=discard).update(profile=keep)
+    invitations.update(profile=keep)
 
 
 def _invalidate_sessions(person: Person) -> None:

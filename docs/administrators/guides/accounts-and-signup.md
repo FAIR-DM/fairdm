@@ -80,9 +80,13 @@ To reactivate the account, tick **Active** again and save. The person returns to
 
 ## Changing an email address
 
-A password reset goes to a person's email address, so whoever changes the address of an account in use could take it over. You can change the address of someone who can sign in, or once could, only as a superuser. That covers a claimed account, a person who has signed in, one with a password or a connected ORCID sign-in, a staff account and a superuser, and deactivating the account changes nothing.
+A password reset goes to a person's email address, so whoever changes the address of an account could take it over. As a Community Manager or Portal Administrator you change the address of an ordinary member, including one who signs in. You don't change the address of a superuser, of a person who holds a role, or of your own account. A superuser does those. When you change the address on a person's page, their old address is removed from the addresses they sign in with, so a password reset no longer reaches it. The new address becomes their primary one and stays unverified until they confirm it.
 
-As a Community Manager you can change the address of a profile nobody has ever held, so you can give it the address an invitation goes to. A password reset is never sent to such a profile, because it would hand it a password without anyone claiming it.
+Each change is written to the activity history with your name and the person's. If the history can't be written, nothing is changed and you see an error. A superuser reads the history under **Actions**, in the activity stream section of the administration interface. A portal without the activity addon has no history, and changing an address works all the same.
+
+Setting someone's password is not account care. Members reset their own password by email, and only a superuser sets one on the person's page.
+
+You can give a profile nobody has ever held the address an invitation goes to. A password reset is never sent to such a profile, because it would hand it a password without anyone claiming it.
 
 ## The record of claims
 

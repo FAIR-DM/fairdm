@@ -633,8 +633,9 @@ class TestProfileClaimingExamples:
 
         assert claiming_examples.may_merge_away(ghost, request)
         assert claiming_examples.merge_persons(ada, ghost, superuser) == ada
-        accounts, roles, requests = claiming_examples.merge_refusals()
-        assert "only a superuser" in accounts
+        accounts, own, roles, requests = claiming_examples.merge_refusals()
+        assert "only by a superuser" in accounts
+        assert "your own account" in own
         assert "portal role" in roles
         assert "request waiting" in requests
 

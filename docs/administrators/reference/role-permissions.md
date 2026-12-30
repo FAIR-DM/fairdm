@@ -33,7 +33,7 @@ You give roles on a person's page, as [Portal roles](../guides/portal-roles.md) 
 | Can view and change | Affiliations |
 | Can view and change | Contributions |
 
-Inviting and merging people, deciding **Requests to review** and editing the profiles of people nobody can sign in to and of organizations all need the role itself. A group of your own with the same permissions doesn't give you them.
+Inviting and merging people, deciding **Requests to review** and editing the profiles of people and organizations all need the role itself. A role is decided by who is in its group. Removing a permission from a role's group narrows what the role may do until the next migration, which puts the permission back. A group of your own with the same permissions doesn't give you them.
 
 ## Developer
 

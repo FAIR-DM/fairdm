@@ -1,5 +1,7 @@
 """A community manager's decisions on what people ask the portal for."""
 
+from contextlib import contextmanager
+
 from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.core.mail import send_mail
@@ -10,7 +12,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from fairdm.contrib.identity.models import Identity
-from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.exceptions import AccountCareNotRecorded, ClaimingError
 from fairdm.contributors.models import (
     ClaimMethod,
     Organization,
@@ -24,6 +26,7 @@ from fairdm.contributors.services.withholding import (
     Withholding,
     WithholdingRefused,
 )
+from fairdm.contributors.signals import AccountCare
 
 from .joining import credits_of
 from .models import Invitation, ProfileClaim
@@ -148,6 +151,19 @@ class Reviewing:
         """
         return ProfileClaim.objects.select_for_update().get(pk=claim.pk)
 
+    @staticmethod
+    @contextmanager
+    def refusing_unrecorded():
+        """Turn a decision that could not be recorded into a refusal, once it is undone.
+
+        Raises:
+            ReviewRefused: The decision could not be recorded, so it was not made.
+        """
+        try:
+            yield
+        except AccountCareNotRecorded as failure:
+            raise ReviewRefused(str(failure)) from failure
+
     def approve_claim(self, claim):
         """Join the claimed profile to the claimant's account and approve the claim.
 
@@ -165,7 +181,7 @@ class Reviewing:
                 was, and a refused join keeps its entry in the claiming log.
         """
         refusal = ""
-        with transaction.atomic():
+        with self.refusing_unrecorded(), transaction.atomic():
             locked = self.lock(claim)
             if locked.status != ProfileClaim.Status.PENDING:
                 refusal = _("That claim is already decided.")
@@ -190,6 +206,12 @@ class Reviewing:
                     locked.decided_by = self.by
                     locked.decided = timezone.now()
                     locked.save(update_fields=["status", "decided", "decided_by"])
+                    AccountCare.record(
+                        self.by,
+                        AccountCare.CLAIM_APPROVED,
+                        locked.claimant,
+                        description=locked.profile_name,
+                    )
                     transaction.on_commit(lambda: self.notify(locked, ""), robust=True)
         if refusal:
             raise ReviewRefused(refusal)
@@ -209,7 +231,7 @@ class Reviewing:
                 Nothing is changed.
         """
         refusal = ""
-        with transaction.atomic():
+        with self.refusing_unrecorded(), transaction.atomic():
             locked = self.lock(claim)
             if locked.status != ProfileClaim.Status.PENDING:
                 refusal = _("That claim is already decided.")
@@ -222,6 +244,12 @@ class Reviewing:
                 locked.decision_note = reason
                 locked.save(
                     update_fields=["status", "decided", "decided_by", "decision_note"]
+                )
+                AccountCare.record(
+                    self.by,
+                    AccountCare.CLAIM_DECLINED,
+                    locked.claimant,
+                    description=locked.profile_name,
                 )
                 transaction.on_commit(lambda: self.notify(locked, reason), robust=True)
         if refusal:

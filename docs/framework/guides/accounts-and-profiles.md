@@ -117,7 +117,7 @@ A person, an organization's owner and a community manager edit a profile on one 
 :caption: loans/profile_settings.py
 ```
 
-A field left out of `Meta.fields` is removed from the form. A `sections` tuple groups fields under headings, and a field no section names is drawn after the last one. The page supplies the `<form>` tag and the buttons, so the form carries neither. Who may open the page is the contributor's own `is_editable_by`: the person themselves, or a community manager while nobody can sign in to the profile. The shipped forms and `LinesField` are in the [profile forms reference](../reference/profile-forms.md).
+A field left out of `Meta.fields` is removed from the form. A `sections` tuple groups fields under headings, and a field no section names is drawn after the last one. The page supplies the `<form>` tag and the buttons, so the form carries neither. Who may open the page is the contributor's own `is_editable_by`: the person themselves, or a community manager for any ordinary member. A community manager never opens it for a superuser, for another holder of a shipped portal role or for themselves (`Person.may_be_cared_for_by`). The shipped forms and `LinesField` are in the [profile forms reference](../reference/profile-forms.md).
 
 ## Legal documents
 

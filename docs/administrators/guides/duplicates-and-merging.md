@@ -14,14 +14,14 @@ The panel only suggests. Two people with similar names are often two people, so 
 
 You keep one record and merge the other away, which deletes it. Keep the one the person signs in with, because the kept record's account stays exactly as it was: claimed or not, active or not, with its own primary email address and primary affiliation.
 
-Only a superuser may merge away a person who can sign in, or once could: a claimed account, someone who has signed in, one with a password or a connected ORCID sign-in, a staff account or a superuser. If you try as a Community Manager, you are sent back to that person's page with "Someone can sign in to Ingrid Halvorsen, so only a superuser may merge it into another person." You can still keep that person and merge a duplicate profile into them, which is the usual case.
+As a Community Manager you may merge away an ordinary member's account as well as a profile nobody can sign in to. You may not merge away a superuser or a person who holds a role, and you may not merge a profile into your own account. You are sent back to the person's page with "You may not merge Ingrid Halvorsen into another person." and nothing changes. Another Community Manager, or a superuser, does what you may not. Every merge you make is written to the activity history, with your name and the person kept. If the history can't be written, the merge is not made and you see an error.
 
 ## Merging two people
 
 1. On the **Users** list, tick the one person to merge away.
 2. In the **Action** menu, choose **Merge selected Person into another** and choose **Go**. If you tick none or more than one, you are refused with "Please select exactly one Person to merge."
 3. On the **Merge Person** page, pick the record to keep in **Merge into**. The field searches names, alternative names and ORCID iDs. It doesn't search email addresses, and it never offers a superuser.
-4. Read the table headed "Data to be transferred from", which counts the contributions, identifiers and affiliations that will move.
+4. Read the table headed "Data to be transferred from", which counts the contributions, identifiers, affiliations, claims and invitations that will move. Every claim the person made or that was made on them, whether it is waiting, approved or declined, and their invitations pass to the person you keep, so decided claims stay on record. A claim between the two people stays behind.
 5. Choose **Confirm Merge**.
 
 From **Possible Duplicate Persons**, **Merge** opens the same page for the person whose page you were on, with the suggested person already chosen in **Merge into**. The suggested person is the one kept, so check the direction before you confirm.

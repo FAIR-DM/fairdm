@@ -201,6 +201,39 @@ class PortalRoles:
         return bool(user.groups.filter(name=role.name).exists())
 
     @classmethod
+    def holds_any(cls, user) -> bool:
+        """Say whether a user is a member of the group of any shipped role.
+
+        Membership alone decides: the permissions in the group are not read, so removing
+        one narrows what the role may do, not whether the person holds it, until the
+        next migration runs ``reconcile``.
+
+        Args:
+            user: The user.
+
+        Returns:
+            True when the user is in the group of at least one shipped role.
+        """
+        return bool(user.groups.filter(name__in=cls.shipped_names()).exists())
+
+    @classmethod
+    def cares_for_accounts(cls, user) -> bool:
+        """Say whether a user may look after other people's accounts.
+
+        True for an active holder of the Community Manager or the Portal Administrator
+        role.
+
+        Args:
+            user: The user, or an anonymous user for a visitor.
+
+        Returns:
+            True when the user holds either role.
+        """
+        return cls.is_held_by(user, cls.COMMUNITY_MANAGER) or cls.is_held_by(
+            user, cls.PORTAL_ADMINISTRATOR
+        )
+
+    @classmethod
     def rights_carrying(cls) -> list[str]:
         """Return the stored names of the roles that hold at least one permission.
 

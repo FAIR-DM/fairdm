@@ -834,27 +834,95 @@ class Person(  # type: ignore[django-manager-missing]
             self.name = f"{self.first_name} {self.last_name}".strip()
         super().save(*args, **kwargs)
 
+    def may_be_cared_for_by(self, user) -> bool:
+        """Say whether a user may look after this person's account.
+
+        Account care is changing the email address, deactivating, merging, deciding a
+        claim and editing the name, biography and picture. An active superuser may. A
+        Community Manager or Portal Administrator may for an ordinary member, and never
+        for a superuser, another role holder or themselves.
+
+        Args:
+            user: The user, or an anonymous user for a visitor.
+
+        Returns:
+            True when the user may act on this person.
+        """
+        if not (user.is_authenticated and user.is_active):
+            return False
+        if user.is_superuser:
+            return True
+        if user.pk == self.pk or self.is_superuser or PortalRoles.holds_any(self):
+            return False
+        return PortalRoles.cares_for_accounts(user)
+
+    def account_may_be_changed_by(self, user) -> bool:
+        """Say whether a user may change this person's email address or merge them away.
+
+        Anyone who may look after the account (:meth:`may_be_cared_for_by`) may. A
+        profile nobody holds as an account (:meth:`holds_an_account`) can also be
+        changed by other staff with the right to change people, so it can be given the
+        address an invitation is sent to, but not when it is a superuser's or another
+        role holder's.
+
+        Args:
+            user: The user, or an anonymous user for a visitor.
+
+        Returns:
+            True when the user may change the address or merge the person away.
+        """
+        if self.may_be_cared_for_by(user):
+            return True
+        return (
+            not self.holds_an_account()
+            and not PortalRoles.holds_any(self)
+            and not PortalRoles.cares_for_accounts(user)
+        )
+
+    def replace_sign_in_address(self, previous: str) -> None:
+        """Move the sign-in addresses to this person's new email address.
+
+        The address ``previous`` is removed from the sign-in addresses, so a password
+        reset no longer reaches whoever held it, and the new address becomes the primary
+        one. A new address is unverified until its holder confirms it. A person with no
+        sign-in addresses gets none.
+
+        Args:
+            previous: The email address this person had before.
+        """
+        from allauth.account.models import EmailAddress
+
+        addresses = EmailAddress.objects.filter(user=self)
+        if not self.email or not addresses.exists():
+            return
+        addresses.filter(email__iexact=previous).delete()
+        addresses.update(primary=False)
+        EmailAddress.objects.update_or_create(
+            user=self, email=self.email, defaults={"primary": True}
+        )
+
     def is_editable_by(self, user) -> bool:
         """Say whether a user may edit this profile: the person it describes, or a community manager.
 
-        A community manager may edit it only while nobody can sign in to it and keep it
-        themselves, as :meth:`can_sign_in` says. A superuser, an administrator and the holder of
-        any other portal role get no right from that alone.
+        A community manager may edit an ordinary member's profile, whether or not they
+        sign in, and never a superuser's or another role holder's
+        (:meth:`may_be_cared_for_by`). A superuser and the holder of any other portal
+        role get no right from that alone.
 
         Args:
             user: The user, or an anonymous user for a visitor.
 
         Returns:
             True when the user is this person with an active account, or an active community
-            manager and the person has no active account.
+            manager and the person may be cared for by them.
         """
         if not (user.is_authenticated and user.is_active):
             return False
         if user.pk == self.pk:
             return True
-        return not self.can_sign_in() and PortalRoles.is_held_by(
+        return PortalRoles.is_held_by(
             user, PortalRoles.COMMUNITY_MANAGER
-        )
+        ) and self.may_be_cared_for_by(user)
 
     def can_sign_in(self) -> bool:
         """Say whether this person's account is in use or can be: active, and claimed or signed in.

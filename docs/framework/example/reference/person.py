@@ -27,7 +27,9 @@ def who_may_edit(ghost, community_manager, ada):
     return (
         ghost.is_editable_by(AnonymousUser()),  # False
         ghost.is_editable_by(community_manager),  # True
-        ada.is_editable_by(community_manager),  # False, because she can sign in
+        ada.is_editable_by(
+            community_manager
+        ),  # True, because she is an ordinary member
     )
 
 

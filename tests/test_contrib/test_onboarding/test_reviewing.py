@@ -323,6 +323,36 @@ class TestApproveClaim:
         assert len(mail.outbox) == 1
 
 
+class TestDecisionsAreRecorded:
+    def test_an_approval_is_recorded_with_who_decided_and_on_whose_claim(
+        self, reviewing, manager, claim, claimant
+    ):
+        from actstream.models import Action
+
+        from fairdm.contributors.signals import AccountCare
+
+        reviewing.approve_claim(claim)
+
+        recorded = Action.objects.get(verb=AccountCare.CLAIM_APPROVED)
+        assert (recorded.actor, recorded.target) == (manager, claimant)
+        assert "Lena Hoffmann" in recorded.description
+
+    def test_a_decline_is_recorded_and_a_refused_decision_is_not(
+        self, reviewing, manager, claim, claimant
+    ):
+        from actstream.models import Action
+
+        from fairdm.contributors.signals import AccountCare
+
+        reviewing.decline_claim(claim)
+        with pytest.raises(ReviewRefused):
+            reviewing.approve_claim(claim)
+
+        recorded = Action.objects.get(verb=AccountCare.CLAIM_DECLINED)
+        assert (recorded.actor, recorded.target) == (manager, claimant)
+        assert not Action.objects.filter(verb=AccountCare.CLAIM_APPROVED).exists()
+
+
 class TestDeclineClaim:
     def test_the_claim_is_declined_with_who_when_and_why_and_the_profile_stays(
         self, reviewing, manager, claim, profile
@@ -700,3 +730,24 @@ class TestDecidingOnesOwnClaim:
         claim.refresh_from_db()
         assert claim.status == ProfileClaim.Status.PENDING
         assert Person.objects.filter(pk=claim.profile_id).exists()
+
+
+class TestDecisionsFailClosed:
+    @pytest.mark.parametrize("decision", ["approve_claim", "decline_claim"])
+    def test_a_decision_that_cannot_be_recorded_is_not_made(
+        self, reviewing, claim, profile, decision
+    ):
+        from unittest import mock
+
+        with (
+            mock.patch(
+                "fairdm.contrib.activity.receivers.action.send",
+                side_effect=RuntimeError("down"),
+            ),
+            pytest.raises(ReviewRefused, match="could not be recorded"),
+        ):
+            getattr(reviewing, decision)(claim)
+
+        claim.refresh_from_db()
+        assert claim.status == ProfileClaim.Status.PENDING
+        assert Person.objects.filter(pk=profile.pk).exists()
