@@ -155,9 +155,9 @@ class TestExportResponse:
         self, key, make_record, export_of
     ):
         make_record(RockSample, name="=HYPERLINK(1)")
-        response, _schema = export_of(RockSample, RockSample.all_objects.all(), key)
+        response = export_of(RockSample, RockSample.all_objects.all(), key)[0]
         assert b"'=HYPERLINK(1)" in response.content
-        headings, rows, _lines = FileReader.parse(response.content, key)
+        headings, rows = FileReader.parse(response.content, key)[:2]
         assert rows[0][headings.index("name")] == "=HYPERLINK(1)"
 
     def test_an_empty_optional_value_and_a_missing_location_give_empty_cells(
