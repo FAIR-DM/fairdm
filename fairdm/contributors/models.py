@@ -292,28 +292,6 @@ class Contributor(  # type: ignore[django-manager-missing]
         """Return the URL of the page where the contributor's profile is edited."""
         return reverse("contributor:overview-update", kwargs={"uuid": self.uuid})
 
-    def replace_sign_in_address(self, previous: str) -> None:
-        """Move the sign-in addresses to this person's new email address.
-
-        The address ``previous`` is removed from the sign-in addresses, so a password reset no
-        longer reaches whoever held it, and the new address becomes the primary one. A new
-        address is unverified until its holder confirms it. A person with no sign-in addresses
-        gets none.
-
-        Args:
-            previous: The email address this person had before.
-        """
-        from allauth.account.models import EmailAddress
-
-        addresses = EmailAddress.objects.filter(user=self)
-        if not self.email or not addresses.exists():
-            return
-        addresses.filter(email__iexact=previous).delete()
-        addresses.update(primary=False)
-        EmailAddress.objects.update_or_create(
-            user=self, email=self.email, defaults={"primary": True}
-        )
-
     def is_editable_by(self, user) -> bool:
         """Say whether a user may edit this contributor's profile in the portal.
 
@@ -898,6 +876,28 @@ class Person(  # type: ignore[django-manager-missing]
             not self.holds_an_account()
             and not PortalRoles.holds_any(self)
             and not PortalRoles.cares_for_accounts(user)
+        )
+
+    def replace_sign_in_address(self, previous: str) -> None:
+        """Move the sign-in addresses to this person's new email address.
+
+        The address ``previous`` is removed from the sign-in addresses, so a password reset no
+        longer reaches whoever held it, and the new address becomes the primary one. A new
+        address is unverified until its holder confirms it. A person with no sign-in addresses
+        gets none.
+
+        Args:
+            previous: The email address this person had before.
+        """
+        from allauth.account.models import EmailAddress
+
+        addresses = EmailAddress.objects.filter(user=self)
+        if not self.email or not addresses.exists():
+            return
+        addresses.filter(email__iexact=previous).delete()
+        addresses.update(primary=False)
+        EmailAddress.objects.update_or_create(
+            user=self, email=self.email, defaults={"primary": True}
         )
 
     def is_editable_by(self, user) -> bool:
