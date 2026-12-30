@@ -7,6 +7,8 @@ from pathlib import PurePath
 
 from django.utils.translation import gettext_lazy as _
 
+from .formulas import restore
+
 
 class FileProblem(Exception):
     """A file that cannot be imported, with the reason a person can act on.
@@ -210,7 +212,8 @@ class FileReader:
             fmt: ``csv`` or ``tsv``. A tab is never the delimiter of a ``csv``.
 
         Returns:
-            An iterator of rows of text.
+            An iterator of rows of text, with the guard an export puts before a formula
+            removed.
         """
         text = cls.decode(raw)
         if fmt == "tsv":
@@ -220,7 +223,8 @@ class FileReader:
                 delimiter = csv.Sniffer().sniff(text[:4096], delimiters=",;").delimiter
             except csv.Error:
                 delimiter = ","
-        return csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
+        return ([restore(cell) for cell in row] for row in reader)
 
     @classmethod
     def read_xlsx(cls, raw):

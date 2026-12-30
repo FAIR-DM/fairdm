@@ -24,10 +24,10 @@ These are the formats.
 
 | Key | Label | Content type | What a file is |
 |---|---|---|---|
-| `csv` | CSV | `text/csv; charset=utf-8` | UTF-8, starting with a byte order mark so Excel reads text in any script. An import reads a file with one |
+| `csv` | CSV | `text/csv; charset=utf-8` | UTF-8, starting with a byte order mark so Excel reads text in any script. A cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return is written with a single quote in front, so a spreadsheet never runs it as a formula. An import reads a file with one |
 | `xlsx` | Excel | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | A workbook of three sheets, below |
 | `ods` | OpenDocument | `application/vnd.oasis.opendocument.spreadsheet` | A spreadsheet of the rows |
-| `tsv` | TSV | `text/tab-separated-values; charset=utf-8` | UTF-8, tab-separated |
+| `tsv` | TSV | `text/tab-separated-values; charset=utf-8` | UTF-8, tab-separated. A cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return is written with a single quote in front, so a spreadsheet never runs it as a formula; an import takes that quote off again |
 | `json` | JSON | `application/json` | A list with one object per row, keyed by the column headings |
 
 An Excel file holds the rows on its first sheet, the column guide on its second and the allowed values of each column that has a fixed list on its third. Each sheet is named by `sheet_title`: the type's plural name, then `Column guide` and `Allowed values`, in the active language. A name loses `[ ] : * ? / \`, is cut to `SHEET_NAME_LIMIT` (31) characters, and gets ` (2)` and so on when another sheet has it. Every heading carries a note of the column's label, kind and unit, how to write it, whether a new record needs it and whether an import ignores it. A required heading is shaded one colour, an export-only heading another. Every string is stored as text, so a name that starts with `=` is never run as a formula, and control characters a spreadsheet cannot hold are left out.
@@ -77,6 +77,14 @@ The module holds these constants.
 | `BYTE_ORDER_MARK` | U+FEFF, which starts a CSV file |
 | `MIN_VALIDATED_ROWS` | 5,000, the fewest rows a list validation covers |
 | `SPARE_VALIDATED_ROWS` | 1,000, the rows it covers past the data |
+| `TEXT_KEYS` | `("csv", "tsv")`, the formats whose cells are guarded against formulas |
+
+## Cells that would run as formulas
+
+The module {py:mod}`fairdm.contrib.import_export.formulas` keeps a CSV or TSV cell from running as a formula. It holds `FORMULA_TRIGGERS`, the characters `=`, `+`, `-`, `@`, a tab and a carriage return that start such a cell, and `GUARD`, the single quote an export writes in front of one.
+
+- `neutralise(value)` returns a text starting with a trigger, or a quote followed by quotes and a trigger, with `GUARD` in front. Any other value is returned unchanged.
+- `restore(value)` takes one `GUARD` off a cell that `guarded(value)` says an export wrote, and returns any other cell unchanged. An import of a CSV or TSV file reads every cell through it, so `restore(neutralise(value))` is always the original.
 
 ## What a file holds
 
