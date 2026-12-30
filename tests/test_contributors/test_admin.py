@@ -1300,12 +1300,9 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
         assert (recorded.actor, recorded.target) == (holder, account)
 
     @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
-    @pytest.mark.parametrize("kind", PROTECTED_KINDS)
-    def test_a_superuser_or_role_holder_cannot_be_changed_at_all(
-        self, client, role, kind
-    ):
+    def test_a_superuser_cannot_be_changed_at_all(self, client, role):
         client.force_login(role_holder(role, "people-care@example.com"))
-        account = account_of_kind(kind)
+        account = account_of_kind("superuser")
         url = reverse("admin:contributors_person_change", args=[account.pk])
         data = unchanged_change_form_data(client.get(url))
         data.pop("is_active", None)
@@ -1317,6 +1314,76 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
         account.refresh_from_db()
         assert account.is_active is True
         assert account.first_name != "Changed"
+
+    def test_a_community_manager_cannot_change_another_role_holder(self, client):
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        account = account_of_kind("role holder")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data.pop("is_active", None)
+        data["first_name"] = "Changed"
+
+        response = client.post(url, data)
+
+        assert response.status_code == 403
+        account.refresh_from_db()
+        assert account.is_active is True
+        assert account.first_name != "Changed"
+
+    def test_a_portal_administrator_changes_only_the_roles_of_a_role_holder(
+        self, client
+    ):
+        from django.contrib.auth.models import Group
+
+        client.force_login(
+            role_holder("Portal Administrator", "portal-admin@example.com")
+        )
+        account = account_of_kind("role holder")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data.pop("is_active", None)
+        data["first_name"] = "Changed"
+        data["email"] = "elsewhere@example.net"
+        manager = Group.objects.get(name="Community Manager")
+        data["groups"] = [*data["groups"], manager.pk]
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.is_active is True
+        assert account.first_name != "Changed"
+        assert account.email == "curator@example.org"
+        assert manager in account.groups.all()
+
+    def test_a_portal_administrator_takes_a_role_from_a_role_holder(self, client):
+        client.force_login(
+            role_holder("Portal Administrator", "portal-admin@example.com")
+        )
+        account = account_of_kind("role holder")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["groups"] = []
+
+        response = client.post(url, data)
+
+        assert response.status_code == 302
+        assert not account.groups.exists()
+
+    def test_a_portal_administrator_cannot_change_their_own_roles(self, client):
+        from django.contrib.auth.models import Group
+
+        holder = role_holder("Portal Administrator", "portal-admin@example.com")
+        client.force_login(holder)
+        url = reverse("admin:contributors_person_change", args=[holder.pk])
+        manager = Group.objects.get(name="Community Manager")
+
+        response = client.post(
+            url, {"groups": [*holder.groups.values_list("pk", flat=True), manager.pk]}
+        )
+
+        assert response.status_code == 403
+        assert manager not in holder.groups.all()
 
     @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
     def test_a_role_holder_cannot_change_their_own_account(self, client, role):

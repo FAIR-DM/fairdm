@@ -6,6 +6,7 @@ from allauth.account.models import EmailAddress
 from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
+from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
@@ -369,9 +370,10 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return narrowed
 
     def has_change_permission(self, request, obj=None):
-        """Refuse a Community Manager or Portal Administrator any change to a person they may not care for.
+        """Refuse a Community Manager or Portal Administrator the page of a person they may not act on.
 
-        That is a superuser, another role holder or themselves, whatever the field.
+        That is a superuser or themselves, whatever the field. A Portal Administrator still opens
+        another role holder's page to give or take a portal role (``_may_change_roles_only``).
         """
         allowed = super().has_change_permission(request, obj)
         user = request.user
@@ -379,7 +381,24 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             return allowed
         if not PortalRoles.cares_for_accounts(user):
             return allowed
-        return obj.may_be_cared_for_by(user)
+        return obj.may_be_cared_for_by(user) or self._may_change_roles_only(user, obj)
+
+    @staticmethod
+    def _may_change_roles_only(user, obj) -> bool:
+        """Say whether the user may give or take portal roles on a role holder, and change nothing else.
+
+        Args:
+            user: The user acting.
+            obj: The person whose page is opened.
+
+        Returns:
+            True for a Portal Administrator and another role holder who is not a superuser.
+        """
+        return (
+            PortalRoles.is_held_by(user, PortalRoles.PORTAL_ADMINISTRATOR)
+            and user.pk != obj.pk
+            and not obj.is_superuser
+        )
 
     def user_change_password(self, request, id, form_url=""):  # noqa: A002
         """Offer the password route to a superuser only.
@@ -439,6 +458,18 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
     def get_readonly_fields(self, request, obj=None):
         """Show ``email`` read-only to a user who may not change the address."""
         readonly = list(super().get_readonly_fields(request, obj))
+        if (
+            obj is not None
+            and not request.user.is_superuser
+            and PortalRoles.cares_for_accounts(request.user)
+            and not obj.may_be_cared_for_by(request.user)
+        ):
+            # Every field but the roles: the page is open to give or take a portal role.
+            return readonly + [
+                field
+                for field in flatten_fieldsets(self.fieldsets)
+                if field != "groups" and field not in readonly
+            ]
         if not may_change_email_of(request, obj):
             readonly.append("email")
         return readonly
