@@ -1,9 +1,8 @@
-"""A page can send a strict Content-Security-Policy: no inline handlers, no script from a CDN."""
+"""Pages load their scripts from FairDM itself, with no inline handler."""
 
 import re
 from pathlib import Path
 
-import pytest
 from django.contrib.staticfiles import finders
 
 import fairdm
@@ -24,28 +23,28 @@ LIBRARY_FILES = [
 ]
 
 
-def test_no_template_carries_an_inline_event_handler():
-    root = Path(fairdm.__file__).parent
-    offenders = [
-        str(path.relative_to(root))
-        for path in root.rglob("*.html")
-        if INLINE_HANDLER.search(path.read_text())
-    ]
+class TestScriptsAreServedLocally:
+    def test_no_template_carries_an_inline_event_handler(self):
+        root = Path(fairdm.__file__).parent
+        offenders = [
+            str(path.relative_to(root))
+            for path in root.rglob("*.html")
+            if INLINE_HANDLER.search(path.read_text())
+        ]
 
-    assert offenders == []
+        assert offenders == []
 
+    def test_every_script_a_page_loads_ships_with_fairdm(self):
+        missing = [name for name in LIBRARY_FILES if finders.find(name) is None]
 
-@pytest.mark.parametrize("name", LIBRARY_FILES)
-def test_the_script_a_page_loads_ships_with_fairdm(name):
-    assert finders.find(name) is not None
+        assert missing == []
 
+    def test_no_template_loads_a_script_or_stylesheet_from_another_host(self):
+        root = Path(fairdm.__file__).parent
+        offenders = [
+            str(path.relative_to(root))
+            for path in root.rglob("*.html")
+            if OTHER_HOST.search(path.read_text())
+        ]
 
-def test_no_template_loads_a_script_or_stylesheet_from_another_host():
-    root = Path(fairdm.__file__).parent
-    offenders = [
-        str(path.relative_to(root))
-        for path in root.rglob("*.html")
-        if OTHER_HOST.search(path.read_text())
-    ]
-
-    assert set(offenders) == NOT_YET_LOCAL
+        assert set(offenders) == NOT_YET_LOCAL
