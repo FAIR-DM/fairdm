@@ -1092,14 +1092,9 @@ reason has nowhere to go. `Managing.decline_request` still takes a note, which t
 **ADR:** none — local to this feature, nothing downstream inherits it.
 
 ### D21. The community runs account care, with three safeguards
-The maintainer ruled (2026-12-30) that a portal's community, not its superuser, handles account problems. A Community Manager changes the email address, deactivates and merges ordinary members' accounts, including accounts people sign in to, and decides claims. `Person.may_be_cared_for_by` is the one rule: no acting on a superuser or another holder of a shipped role, and none on oneself. A merge into the manager's own account, a decision on their own claim and a claim through an address they typed are refused or carry credits only. Each email change, deactivation, merge and claim decision is written to the activity history with who did it and on whom. This replaces the rule that only a superuser merges away an account somebody signs in to.
+The maintainer ruled (2026-12-30) that a portal's community, not its superuser, handles account problems. A Community Manager changes the email address, deactivates and merges ordinary members' accounts, including accounts people sign in to, and decides claims. `Person.may_be_cared_for_by` is the one rule: no acting on a superuser or another holder of a shipped role, and none on oneself. A merge into the manager's own account and a decision on their own claim are refused. Each email change, deactivation, merge and claim decision is written to the activity history with who did it and on whom. This replaces the rule that only a superuser merges away an account somebody signs in to.
 
 **ADR:** docs/adr/0021-claims-and-merges-belong-to-a-named-role.md
-
-### D22. A claim through an address a community member typed carries credits only
-An address typed onto a profile in the administration interface is recorded as a change of address. When the profile is claimed by confirming that address, `claim_via_email` clears the level on each of its contributions, because whoever typed the address may be the one signing up with it. An address the person confirmed themselves, or one the profile already held, has no such record and carries its levels. A name-only claim approved by a Community Manager still moves the profile's levels, since a person decided it.
-
-**ADR:** none — local to this feature.
 
 ## Duplicate detection
 

@@ -217,7 +217,6 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 - The administration's invitation and merge actions, and the merge page, are open only to an active holder of the Community Manager role and to a superuser (FS-003). Holding `contributors.change_person` is not enough: a Portal Administrator or a staff member without the role is refused. A Portal Administrator who needs them is given the Community Manager role as well. A superuser keeps them.
 - A Community Manager merges away an ordinary member's account, and never a superuser's, another role holder's or their own (`may_merge_away`, `Person.account_may_be_changed_by`). Nobody but a superuser merges a profile into their own account by an administrator's merge. `merge_persons` raises `ClaimingError` for any other `initiated_by`, and the merge page passes the signed-in user. The merge moves the discarded person's waiting claims and invitations to the survivor, and is written to the activity history.
 - Every claim decision, approved or declined, is written to the activity history with who decided and the claimant. A manager cannot decide a claim they made.
-- A sign-up that takes over a profile through an address a community member typed onto it (`Person.email_was_entered_by_the_community`) receives the credits and no access level on them. An address the person confirmed, or the profile already held, carries its levels.
 - A second decision on an item already decided changes nothing and says so.
 
 ### Claiming

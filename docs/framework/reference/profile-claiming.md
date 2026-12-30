@@ -39,7 +39,7 @@ Every outcome, failures included, is written to the [audit log](#claimingauditlo
 ### {py:func}`~fairdm.contributors.services.claiming.claim_via_email`
 
 - **Signature**: `claim_via_email(person)`
-- **What it does**: Marks an unclaimed person claimed and active after their address is confirmed. It does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking. When somebody typed the address onto the profile (`Person.email_was_entered_by_the_community`), the profile keeps its credits and loses the access level on each, and the records' managers grant access again.
+- **What it does**: Marks an unclaimed person claimed and active after their address is confirmed. It does nothing unless `ACCOUNT_EMAIL_VERIFICATION` is `"mandatory"`, so a receiver can call it without checking.
 - **Returns**: The `Person`, or `None` when it did nothing.
 - **Raises**: The same two `ClaimingError` messages as `claim_via_orcid`.
 

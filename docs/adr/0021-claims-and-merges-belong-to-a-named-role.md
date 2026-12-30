@@ -36,9 +36,7 @@ Community Manager. A superuser continues to hold everything.
 - *The acting person's own benefit.* A role holder cannot merge a profile into their own account,
   cannot decide a claim they made, cannot change their own account in the administration interface
   (so cannot raise their own groups or permissions) and holds no role-wide right over their own
-  credit on a record. A claim made through an address a community member typed onto the profile
-  carries the profile's credits and no access on them, so the records' managers grant access again.
-  An address the person confirmed themselves, or one the profile already held, carries its levels.
+  credit on a record.
 - *A record of every action.* Each change of address, deactivation, reactivation, merge and claim
   decision by a role holder is written to the activity history, naming who did it and on whom.
 

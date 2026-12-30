@@ -68,12 +68,6 @@ The members below answer questions about the account.
 - **Accepts**: A user or an `AnonymousUser`.
 - **Returns**: A `bool`.
 
-### {py:meth}`~fairdm.contributors.models.Person.email_was_entered_by_the_community`
-
-- **Signature**: `email_was_entered_by_the_community()`
-- **What it does**: Answers whether somebody typed the person's current address onto the profile in the administration interface. That change is in the activity history, so it is found there. An address the person confirmed themselves, or that the profile already held, is not.
-- **Returns**: A `bool`. When it is true and the profile is claimed by confirming the address, the profile keeps its credits and loses the access levels on them.
-
 ### `can_reset_password()`
 
 - **Signature**: `can_reset_password()`
