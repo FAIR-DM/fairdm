@@ -1522,3 +1522,33 @@ class TestPortalAdministratorAssignsOnlyPortalRoles:
         assert set(form_class.base_fields["groups"].queryset) == set(
             Group.objects.all()
         )
+
+
+@pytest.mark.django_db
+class TestPasswordRouteIsForSuperusersOnly:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_a_role_holder_cannot_set_a_members_password(self, client, role):
+        client.force_login(role_holder(role, "people-care@example.com"))
+        member = account_of_kind("claimed")
+        url = reverse("admin:auth_user_password_change", args=[member.pk])
+
+        assert client.get(url).status_code == 403
+        response = client.post(
+            url, {"password1": "a-new-Passw0rd-xyz", "password2": "a-new-Passw0rd-xyz"}
+        )
+
+        assert response.status_code == 403
+        member.refresh_from_db()
+        assert not member.check_password("a-new-Passw0rd-xyz")
+
+    def test_a_superuser_sets_a_members_password(self, admin_client):
+        member = account_of_kind("claimed")
+        url = reverse("admin:auth_user_password_change", args=[member.pk])
+
+        response = admin_client.post(
+            url, {"password1": "a-new-Passw0rd-xyz", "password2": "a-new-Passw0rd-xyz"}
+        )
+
+        assert response.status_code == 302
+        member.refresh_from_db()
+        assert member.check_password("a-new-Passw0rd-xyz")

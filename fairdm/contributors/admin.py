@@ -381,6 +381,19 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             return allowed
         return obj.may_be_cared_for_by(user)
 
+    def user_change_password(self, request, id, form_url=""):
+        """Offer the password route to a superuser only.
+
+        Setting another person's password is taking over their account. Members reset their
+        own by email, so no role holder is given this route.
+
+        Raises:
+            PermissionDenied: The user is not a superuser.
+        """
+        if not request.user.is_superuser:
+            raise PermissionDenied
+        return super().user_change_password(request, id, form_url)
+
     def save_model(self, request, obj, form, change):
         """Save the person, and record a changed address or a deactivation against who did it."""
         super().save_model(request, obj, form, change)
