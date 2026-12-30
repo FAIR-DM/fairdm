@@ -474,6 +474,50 @@ class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
         assert received.profile == keep_person
         assert invitation.profile == keep_person
 
+    def test_a_decided_claim_moves_too_so_the_history_is_kept(
+        self, db, keep_person, discard_person
+    ):
+        from fairdm.contrib.onboarding.models import ProfileClaim
+        from fairdm.contributors.services.merge import merge_persons
+        from fairdm.factories import PersonFactory
+
+        claim = ProfileClaim.objects.create(
+            claimant=PersonFactory(),
+            profile=discard_person,
+            profile_name="D",
+            evidence="name",
+            status=ProfileClaim.Status.DECLINED,
+        )
+
+        merge_persons(keep_person, discard_person)
+
+        claim.refresh_from_db()
+        assert (claim.profile, claim.status) == (
+            keep_person,
+            ProfileClaim.Status.DECLINED,
+        )
+
+    def test_a_merge_that_fails_part_way_moves_nothing(
+        self, db, keep_person, discard_person
+    ):
+        from unittest import mock
+
+        from fairdm.contrib.onboarding.models import Invitation
+        from fairdm.contributors.models import Person
+        from fairdm.contributors.services.merge import merge_persons
+
+        Invitation.objects.create(profile=discard_person, email="lena@example.com")
+
+        with mock.patch(
+            "fairdm.contributors.services.merge._invalidate_sessions",
+            side_effect=RuntimeError("down"),
+        ):
+            with pytest.raises(RuntimeError):
+                merge_persons(keep_person, discard_person)
+
+        assert Person.objects.filter(pk=discard_person.pk).exists()
+        assert Invitation.objects.get().profile == discard_person
+
     def test_a_claim_the_survivor_made_on_the_discarded_person_is_left_without_a_profile(
         self, db, keep_person, discard_person
     ):
@@ -702,13 +746,14 @@ class TestMergeFailsClosed:
 
         Invitation.objects.create(profile=discard_person, email="lena@example.com")
 
-        with mock.patch(
-            "fairdm.contrib.activity.receivers.action.send",
-            side_effect=RuntimeError("down"),
-        ), pytest.raises(AccountCareNotRecorded):
-            merge_persons(
-                keep_person, discard_person, initiated_by=community_manager
-            )
+        with (
+            mock.patch(
+                "fairdm.contrib.activity.receivers.action.send",
+                side_effect=RuntimeError("down"),
+            ),
+            pytest.raises(AccountCareNotRecorded),
+        ):
+            merge_persons(keep_person, discard_person, initiated_by=community_manager)
 
         assert Person.objects.filter(pk=discard_person.pk).exists()
         assert Invitation.objects.get().profile == discard_person

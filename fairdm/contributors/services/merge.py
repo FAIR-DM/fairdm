@@ -310,26 +310,45 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
         )
 
 
-def _reassign_requests(keep: Person, discard: Person) -> None:
-    """Move the claims and invitations that wait on the discarded person to the survivor.
+def requests_moving(discard: Person, keep: Person | None = None):
+    """Return the claims and invitations that move when ``discard`` is merged away.
 
-    A claim between the two people has nothing left to ask for. One the survivor made on the
-    discarded person loses its profile, and one the discarded person made on the survivor
-    goes with them, as they would without this function.
+    Claims of every status move, so a decided claim stays on record. A claim between the two
+    people does not move: it has nothing left to ask for. Without ``keep``, as on the page
+    that asks who to merge into, every claim of ``discard`` is counted.
+
+    Args:
+        discard: The person who would be merged away.
+        keep: The person who would remain, if known.
+
+    Returns:
+        A tuple of the claims, as a queryset, and the invitations, as a queryset.
+    """
+    from django.db.models import Q
+
+    from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
+
+    claims = ProfileClaim.objects.filter(Q(claimant=discard) | Q(profile=discard))
+    if keep is not None:
+        claims = claims.exclude(
+            Q(claimant=discard, profile=keep) | Q(claimant=keep, profile=discard)
+        )
+    return claims, Invitation.objects.filter(profile=discard)
+
+
+def _reassign_requests(keep: Person, discard: Person) -> None:
+    """Move the claims and invitations of the discarded person to the survivor.
 
     Args:
         keep: The person who remains.
         discard: The person merged into ``keep``.
     """
-    from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
-
-    ProfileClaim.objects.filter(claimant=discard).exclude(profile=keep).update(
-        claimant=keep
-    )
-    ProfileClaim.objects.filter(profile=discard).exclude(claimant=keep).update(
-        profile=keep
-    )
-    Invitation.objects.filter(profile=discard).update(profile=keep)
+    claims, invitations = requests_moving(discard, keep)
+    claim_ids = list(claims.values_list("pk", flat=True))
+    claims = claims.model.objects.filter(pk__in=claim_ids)
+    claims.filter(claimant=discard).update(claimant=keep)
+    claims.filter(profile=discard).update(profile=keep)
+    invitations.update(profile=keep)
 
 
 def _invalidate_sessions(person: Person) -> None:

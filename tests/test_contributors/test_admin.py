@@ -1437,6 +1437,23 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
 
         assert page.context["moving"] == {"claims": 1, "invitations": 1}
 
+    def test_the_merge_page_counts_a_decided_claim_the_merge_moves(self, client):
+        from fairdm.contrib.onboarding.models import ProfileClaim
+
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="H")
+        ProfileClaim.objects.create(
+            claimant=PersonFactory(),
+            profile=profile,
+            profile_name="Lena H",
+            evidence="name",
+            status=ProfileClaim.Status.DECLINED,
+        )
+
+        page = client.get(reverse("admin:contributors_person_merge", args=[profile.pk]))
+
+        assert page.context["moving"] == {"claims": 1, "invitations": 0}
+
 
 @pytest.mark.django_db
 class TestOnlyTheCommunityManagerMergesAndInvites:

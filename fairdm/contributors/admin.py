@@ -9,7 +9,6 @@ from django.contrib.admin.helpers import ActionForm
 from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
-from django.db.models import Q
 from django.shortcuts import redirect
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
@@ -676,6 +675,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             ACCOUNT_MERGE_REFUSAL,
             may_merge_away,
             merge_persons,
+            requests_moving,
         )
 
         person = get_object_or_404(Person, pk=pk)
@@ -709,19 +709,12 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             form = MergePersonForm(exclude_pk=person.pk)
             form.choose(request.GET.get("merge_into"))
 
-        from fairdm.contrib.onboarding.models import Invitation, ProfileClaim
-
+        claims, invitations = requests_moving(person)
         context = {
             **self.admin_site.each_context(request),
             "person": person,
             "form": form,
-            "moving": {
-                "claims": ProfileClaim.objects.filter(
-                    Q(claimant=person) | Q(profile=person),
-                    status=ProfileClaim.Status.PENDING,
-                ).count(),
-                "invitations": Invitation.objects.filter(profile=person).count(),
-            },
+            "moving": {"claims": claims.count(), "invitations": invitations.count()},
             "opts": self.model._meta,
             "title": _("Merge Person"),
         }
