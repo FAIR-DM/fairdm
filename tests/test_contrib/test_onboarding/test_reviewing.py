@@ -739,10 +739,13 @@ class TestDecisionsFailClosed:
     ):
         from unittest import mock
 
-        with mock.patch(
-            "fairdm.contrib.activity.receivers.action.send",
-            side_effect=RuntimeError("down"),
-        ), pytest.raises(ReviewRefused, match="could not be recorded"):
+        with (
+            mock.patch(
+                "fairdm.contrib.activity.receivers.action.send",
+                side_effect=RuntimeError("down"),
+            ),
+            pytest.raises(ReviewRefused, match="could not be recorded"),
+        ):
             getattr(reviewing, decision)(claim)
 
         claim.refresh_from_db()

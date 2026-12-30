@@ -1353,7 +1353,7 @@ class TestCommunityManagerOverview:
     def test_a_person_with_an_active_account_is_offered_the_action(
         self, get_page, community_manager, claimed_person
     ):
-        response, page = get_page(
+        response, _page = get_page(
             claimed_person.get_absolute_url(), viewer=community_manager
         )
 
