@@ -7,7 +7,7 @@ from pathlib import PurePath
 
 from django.utils.translation import gettext_lazy as _
 
-from .formulas import restore
+from .formulas import FormulaGuard
 
 
 class FileProblem(Exception):
@@ -224,7 +224,7 @@ class FileReader:
             except csv.Error:
                 delimiter = ","
         reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
-        return ([restore(cell) for cell in row] for row in reader)
+        return ([FormulaGuard.restore(cell) for cell in row] for row in reader)
 
     @classmethod
     def read_xlsx(cls, raw):

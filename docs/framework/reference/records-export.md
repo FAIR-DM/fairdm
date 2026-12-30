@@ -81,10 +81,11 @@ The module holds these constants.
 
 ## Cells that would run as formulas
 
-The module {py:mod}`fairdm.contrib.import_export.formulas` keeps a CSV or TSV cell from running as a formula. It holds `FORMULA_TRIGGERS`, the characters `=`, `+`, `-`, `@`, a tab and a carriage return that start such a cell, and `GUARD`, the single quote an export writes in front of one.
+{py:class}`~fairdm.contrib.import_export.formulas.FormulaGuard` keeps a CSV or TSV cell from running as a formula. Its `TRIGGERS` are the characters `=`, `+`, `-`, `@`, a tab and a carriage return that start such a cell, and its `GUARD` is the single quote an export writes in front of one. All three methods are class methods.
 
-- `neutralise(value)` returns a text starting with a trigger, or a quote followed by quotes and a trigger, with `GUARD` in front. Any other value is returned unchanged.
-- `restore(value)` takes one `GUARD` off a cell that `guarded(value)` says an export wrote, and returns any other cell unchanged. An import of a CSV or TSV file reads every cell through it, so `restore(neutralise(value))` is always the original.
+- `neutralise(value)` returns a text starting with a trigger, or with a guard followed by a trigger, with `GUARD` in front. Any other value is returned unchanged.
+- `guarded(text)` says whether a text is one or more guards followed by a trigger.
+- `restore(value)` takes one `GUARD` off a cell that `guarded` says an export wrote, and returns any other cell unchanged. An import of a CSV or TSV file reads every cell through it, so `FormulaGuard.restore(FormulaGuard.neutralise(value))` is always the original.
 
 ## What a file holds
 

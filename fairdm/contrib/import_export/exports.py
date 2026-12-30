@@ -21,7 +21,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from .formulas import neutralise
+from .formulas import FormulaGuard
 from .widgets import render_cell
 
 SHEET_NAME_LIMIT = 31
@@ -179,7 +179,9 @@ class TableExport:
             data = tablib.Dataset(headers=self.schema.headings)
             for row in rows:
                 data.append(
-                    [neutralise(cell) for cell in row] if key in TEXT_KEYS else row
+                    [FormulaGuard.neutralise(cell) for cell in row]
+                    if key in TEXT_KEYS
+                    else row
                 )
             payload = data.export(key)
             if isinstance(payload, str):
