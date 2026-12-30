@@ -508,12 +508,14 @@ class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
 
         Invitation.objects.create(profile=discard_person, email="lena@example.com")
 
-        with mock.patch(
-            "fairdm.contributors.services.merge._invalidate_sessions",
-            side_effect=RuntimeError("down"),
+        with (
+            mock.patch(
+                "fairdm.contributors.services.merge._invalidate_sessions",
+                side_effect=RuntimeError("down"),
+            ),
+            pytest.raises(RuntimeError),
         ):
-            with pytest.raises(RuntimeError):
-                merge_persons(keep_person, discard_person)
+            merge_persons(keep_person, discard_person)
 
         assert Person.objects.filter(pk=discard_person.pk).exists()
         assert Invitation.objects.get().profile == discard_person
