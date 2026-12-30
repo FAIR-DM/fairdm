@@ -756,7 +756,7 @@ class TestIdentifierUniquePerType:
         duplicate = ContributorIdentifier(
             related=person,
             type_id=f"{IDENTIFIER_TYPES}/orcid",
-            value="0000-0001-9999-9999",
+            value="0000-0001-5109-3700",
         )
 
         with pytest.raises(ValidationError) as excinfo:
