@@ -72,4 +72,4 @@ class TestImportMenuComponent:
         page = render_menu(chooser)
 
         button = page.select_one("button[aria-haspopup=dialog]")
-        assert chooser["id"] in button["onclick"]
+        assert button["data-dialog-open"] == chooser["id"]

@@ -102,7 +102,7 @@ class TestIdentifiersCard:
         )
 
         assert "PORTALONE" in page.get_text()
-        assert "PORTALONE" in page.select_one("button:not(.mvpl-toggle)")["onclick"]
+        assert page.select_one("button:not(.mvpl-toggle)")["data-copy"] == "PORTALONE"
         assert page.select_one("button:not(.mvpl-toggle)")["aria-label"]
 
     def test_a_given_permalink_is_listed_as_a_link_beside_a_button_that_copies_it(
@@ -121,8 +121,8 @@ class TestIdentifiersCard:
 
         anchor = page.find("a", href=link)
         assert anchor is not None
-        assert link in anchor.find_next_sibling("button")["onclick"]
-        assert "PORTALONE" in page.select_one("button:not(.mvpl-toggle)")["onclick"]
+        assert anchor.find_next_sibling("button")["data-copy"] == link
+        assert page.select_one("button:not(.mvpl-toggle)")["data-copy"] == "PORTALONE"
 
     def test_no_permalink_means_no_permalink_row(self, render_card, soup):
         page = soup(

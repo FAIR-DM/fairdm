@@ -286,8 +286,8 @@ class TestChartLibrary:
             "overview/page.html", {**page_context, "has_charts": True}
         )
 
-        assert "echarts@" not in without
-        assert "echarts@" in with_chart
+        assert "echarts.min.js" not in without
+        assert "echarts.min.js" in with_chart
 
     def test_a_template_can_serve_the_chart_library_itself(
         self, child_template, render_template, page_context
@@ -300,7 +300,7 @@ class TestChartLibrary:
         html = render_template(name, {**page_context, "has_charts": True})
 
         assert "/own/echarts.js" in html
-        assert "echarts@" not in html
+        assert "echarts.min.js" not in html
 
 
 @pytest.mark.django_db
@@ -313,8 +313,8 @@ class TestMapLibrary:
             "overview/page.html", {**page_context, "has_map": True}
         )
 
-        assert "maplibre-gl@" not in without
-        assert "maplibre-gl@" in with_map
+        assert "maplibre-gl.js" not in without
+        assert "maplibre-gl.js" in with_map
 
     def test_a_template_can_serve_the_map_library_itself(
         self, child_template, render_template, page_context
@@ -329,7 +329,7 @@ class TestMapLibrary:
         html = render_template(name, {**page_context, "has_map": True})
 
         assert "/own/maplibre.js" in html
-        assert "maplibre-gl@" not in html
+        assert "maplibre-gl.js" not in html
 
 
 def _public_dataset():
@@ -378,7 +378,7 @@ class TestPermalinkOnEveryOverviewPage:
         card = page.select_one("[data-card=identifiers]")
 
         assert card.select_one(f"a[href='{permalink}']") is not None
-        copies = [b.get("data-copy", "") + b.get("onclick", "") for b in card("button")]
+        copies = [b.get("data-copy", "") for b in card("button")]
         assert any(permalink in copy for copy in copies)
 
     def test_every_choice_in_the_share_menu_carries_the_permalink(self, shown):
@@ -424,7 +424,7 @@ class TestSampleMapOnTheOverviewPage:
         assert (
             element["data-points-url"] == f"{record.get_absolute_url()}sample-points/"
         )
-        assert any("maplibre-gl@" in (s.get("src") or "") for s in page("script"))
+        assert any("maplibre-gl.js" in (s.get("src") or "") for s in page("script"))
 
     def test_samples_none_of_which_is_located_give_the_panel_without_a_map(
         self, kind, client
@@ -433,4 +433,4 @@ class TestSampleMapOnTheOverviewPage:
 
         assert page.select_one("[data-card=coverage]") is not None
         assert page.select_one("[data-map]") is None
-        assert not any("maplibre-gl@" in (s.get("src") or "") for s in page("script"))
+        assert not any("maplibre-gl.js" in (s.get("src") or "") for s in page("script"))

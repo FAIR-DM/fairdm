@@ -123,8 +123,7 @@
                   class="record-card__copy"
                   title="{% translate 'Copy dataset identifier' %}"
                   aria-label="{% translate 'Copy dataset identifier' %}"
-                  onclick="event.preventDefault(); event.stopPropagation(); navigator.clipboard.writeText(this.dataset.uuid);"
-                  data-uuid="{{ object.uuid }}">
+                  data-card-copy="{{ object.uuid }}">
             <c-icon name="copy" />
           </button>
         </span>
