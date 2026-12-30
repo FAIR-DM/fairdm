@@ -428,12 +428,12 @@ class TestMergeByARoleHolder:
     ):
         from actstream.models import Action
 
-        from fairdm.contrib.activity.receivers import MERGED
         from fairdm.contributors.services.merge import merge_persons
+        from fairdm.contributors.signals import AccountCare
 
         merge_persons(keep_person, discard_person, initiated_by=community_manager)
 
-        recorded = Action.objects.get(verb=MERGED)
+        recorded = Action.objects.get(verb=AccountCare.MERGED)
         assert recorded.actor == community_manager
         assert recorded.target == keep_person
         assert recorded.public is False
@@ -687,3 +687,28 @@ class TestMergeRefusesWhatWouldBeLost:
             merge_persons(keep_person, discard_person)
 
         assert Person.objects.filter(pk=discard_person.pk).exists()
+
+
+class TestMergeFailsClosed:
+    def test_a_merge_that_cannot_be_recorded_is_not_done(
+        self, db, keep_person, discard_person, community_manager
+    ):
+        from unittest import mock
+
+        from fairdm.contrib.onboarding.models import Invitation
+        from fairdm.contributors.exceptions import AccountCareNotRecorded
+        from fairdm.contributors.models import Person
+        from fairdm.contributors.services.merge import merge_persons
+
+        Invitation.objects.create(profile=discard_person, email="lena@example.com")
+
+        with mock.patch(
+            "fairdm.contrib.activity.receivers.action.send",
+            side_effect=RuntimeError("down"),
+        ), pytest.raises(AccountCareNotRecorded):
+            merge_persons(
+                keep_person, discard_person, initiated_by=community_manager
+            )
+
+        assert Person.objects.filter(pk=discard_person.pk).exists()
+        assert Invitation.objects.get().profile == discard_person

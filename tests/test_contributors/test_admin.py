@@ -1259,7 +1259,7 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
     ):
         from actstream.models import Action
 
-        from fairdm.contrib.activity.receivers import EMAIL_CHANGED
+        from fairdm.contributors.signals import AccountCare
 
         holder = role_holder(role, "people-care@example.com")
         client.force_login(holder)
@@ -1273,16 +1273,16 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
         assert response.status_code == 302
         account.refresh_from_db()
         assert account.email == "elsewhere@example.net"
-        recorded = Action.objects.get(verb=EMAIL_CHANGED)
+        recorded = Action.objects.get(verb=AccountCare.EMAIL_CHANGED)
         assert recorded.actor == holder
         assert recorded.target == account
-        assert "elsewhere@example.net" in recorded.description
+        assert recorded.description == ""
 
     @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
     def test_an_ordinary_account_is_deactivated_and_recorded(self, client, role):
         from actstream.models import Action
 
-        from fairdm.contrib.activity.receivers import DEACTIVATED
+        from fairdm.contributors.signals import AccountCare
 
         holder = role_holder(role, "people-care@example.com")
         client.force_login(holder)
@@ -1296,7 +1296,7 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
         assert response.status_code == 302
         account.refresh_from_db()
         assert account.is_active is False
-        recorded = Action.objects.get(verb=DEACTIVATED)
+        recorded = Action.objects.get(verb=AccountCare.DEACTIVATED)
         assert (recorded.actor, recorded.target) == (holder, account)
 
     @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
@@ -1619,3 +1619,87 @@ class TestPasswordRouteIsForSuperusersOnly:
         assert response.status_code == 302
         member.refresh_from_db()
         assert member.check_password("a-new-Passw0rd-xyz")
+
+
+FAILING_RECORD = "fairdm.contrib.activity.receivers.action.send"
+
+
+@pytest.mark.django_db
+class TestAccountCareFailsClosed:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_a_change_that_cannot_be_recorded_is_not_made(self, client, role):
+        from unittest import mock
+
+        holder = role_holder(role, "people-care@example.com")
+        client.force_login(holder)
+        account = account_of_kind("claimed")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+        data.pop("is_active")
+
+        with mock.patch(FAILING_RECORD, side_effect=RuntimeError("down")):
+            response = client.post(url, data, follow=True)
+
+        assert response.status_code == 200
+        account.refresh_from_db()
+        assert account.email == "claimed@example.org"
+        assert account.is_active is True
+        messages = [str(m) for m in get_messages(response.wsgi_request)]
+        assert any("could not be recorded" in m for m in messages)
+
+    def test_an_address_change_in_the_inline_is_recorded_naming_who_and_on_whom(
+        self, admin_client
+    ):
+        from actstream.models import Action
+        from allauth.account.models import EmailAddress
+
+        from fairdm.contributors.signals import AccountCare
+
+        account = account_of_kind("claimed")
+        address = EmailAddress.objects.create(
+            user=account, email=account.email, primary=True, verified=True
+        )
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(admin_client.get(url))
+        data.update(
+            {
+                "emailaddress_set-TOTAL_FORMS": 1,
+                "emailaddress_set-INITIAL_FORMS": 1,
+                "emailaddress_set-0-id": address.pk,
+                "emailaddress_set-0-user": account.pk,
+                "emailaddress_set-0-email": "second@example.net",
+                "emailaddress_set-0-primary": "on",
+                "emailaddress_set-0-verified": "on",
+            }
+        )
+
+        response = admin_client.post(url, data)
+
+        assert response.status_code == 302
+        recorded = Action.objects.get(verb=AccountCare.EMAIL_CHANGED)
+        assert recorded.target == account
+        assert recorded.description == ""
+
+    def test_account_care_works_where_nothing_listens_for_it(self, client):
+        from actstream.models import Action
+
+        from fairdm.contrib.activity import receivers
+        from fairdm.contributors.signals import account_care_done
+
+        client.force_login(role_holder("Community Manager", "people-care@example.com"))
+        account = account_of_kind("claimed")
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+        uid = "activity.record_account_care"
+        account_care_done.disconnect(dispatch_uid=uid)
+        try:
+            response = client.post(url, data)
+        finally:
+            account_care_done.connect(receivers.record_account_care, dispatch_uid=uid)
+
+        assert response.status_code == 302
+        account.refresh_from_db()
+        assert account.email == "elsewhere@example.net"
+        assert not Action.objects.exists()

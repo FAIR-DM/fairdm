@@ -10,6 +10,7 @@ from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
+from django.shortcuts import redirect
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
@@ -19,6 +20,7 @@ from fairdm.autocomplete.fields import PersonChoiceField
 from fairdm.core.vocabularies import ROR
 from fairdm.portal_roles import PortalRoles
 
+from .exceptions import AccountCareNotRecorded
 from .models import (
     Affiliation,
     ClaimingAuditLog,
@@ -29,6 +31,7 @@ from .models import (
     WithheldProfile,
 )
 from .resources import PersonResource
+from .signals import AccountCare
 
 
 class AffiliationForm(forms.ModelForm):
@@ -413,47 +416,35 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             raise PermissionDenied
         return super().user_change_password(request, id, form_url)
 
+    def changeform_view(self, request, object_id=None, form_url="", extra_context=None):
+        """Show an error, with nothing saved, when an account-care action could not be recorded."""
+        try:
+            return super().changeform_view(request, object_id, form_url, extra_context)
+        except AccountCareNotRecorded as failure:
+            self.message_user(request, str(failure), level=messages.ERROR)
+            return redirect(request.get_full_path())
+
     def save_model(self, request, obj, form, change):
         """Save the person, and record a changed address or a deactivation against who did it."""
         super().save_model(request, obj, form, change)
         if not change:
             return
-        from fairdm.contrib.activity import receivers
-
         if "email" in form.changed_data:
-            receivers.record(
-                request.user,
-                receivers.EMAIL_CHANGED,
-                target=obj,
-                description=obj.email or "",
-            )
+            AccountCare.record(request.user, AccountCare.EMAIL_CHANGED, obj)
         if "is_active" in form.changed_data:
-            receivers.record(
+            AccountCare.record(
                 request.user,
-                receivers.DEACTIVATED if not obj.is_active else receivers.REACTIVATED,
-                target=obj,
+                AccountCare.DEACTIVATED
+                if not obj.is_active
+                else AccountCare.REACTIVATED,
+                obj,
             )
 
     def save_formset(self, request, form, formset, change):
         """Save an inline, and record a changed address against who did it."""
         super().save_formset(request, form, formset, change)
         if formset.model is EmailAddress and formset.has_changed():
-            from fairdm.contrib.activity import receivers
-
-            receivers.record(
-                request.user,
-                receivers.EMAIL_CHANGED,
-                target=form.instance,
-                description=", ".join(
-                    sorted(
-                        {
-                            f.instance.email
-                            for f in formset.forms
-                            if f.has_changed() and f.instance.pk
-                        }
-                    )
-                ),
-            )
+            AccountCare.record(request.user, AccountCare.EMAIL_CHANGED, form.instance)
 
     def get_readonly_fields(self, request, obj=None):
         """Show ``email`` read-only to a user who may not change the address."""
@@ -674,7 +665,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         if not self._may_manage_persons(request):
             raise PermissionDenied
 
-        from django.shortcuts import get_object_or_404, redirect
+        from django.shortcuts import get_object_or_404
         from django.template.response import TemplateResponse
         from django.urls import reverse
 
@@ -711,7 +702,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
                     return redirect(
                         reverse("admin:contributors_person_change", args=[keep.pk])
                     )
-                except ClaimingError as exc:
+                except (ClaimingError, AccountCareNotRecorded) as exc:
                     messages.error(request, str(exc))
         else:
             form = MergePersonForm(exclude_pk=person.pk)

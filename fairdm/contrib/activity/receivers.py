@@ -2,7 +2,9 @@
 
 Every action is recorded not public: the panels read them back through the access rules
 of the record they name, and no other feed exposes them. A failure to record is logged
-and never reaches the save that caused it.
+and never reaches the save that caused it. The exception is account care: what a
+Community Manager or Portal Administrator does to another person's account is recorded in
+the transaction of the action, and a failure undoes the action.
 """
 
 import logging
@@ -12,6 +14,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.db import models, transaction
 
 from fairdm.contributors.models import Contribution
+from fairdm.contributors.signals import account_care_done
 from fairdm.core.dataset.models import (
     Dataset,
     DatasetDate,
@@ -30,12 +33,6 @@ logger = logging.getLogger(__name__)
 EDITED = "edited"
 PUBLISHED = "published"
 JOINED = "joined"
-EMAIL_CHANGED = "changed the email address of"
-DEACTIVATED = "deactivated"
-REACTIVATED = "reactivated"
-MERGED = "merged into"
-CLAIM_APPROVED = "approved the claim of"
-CLAIM_DECLINED = "declined the claim of"
 
 UNREPORTED_FIELDS = frozenset({"modified", "visibility", "published"})
 """Fields whose change is not an edit: a timestamp, and two with lines of their own."""
@@ -50,22 +47,24 @@ RELATED_MODELS = (
 )
 
 
-def record(actor, verb, target=None, description=""):
+def record(actor, verb, target=None):
     """Record one action, not public, and never raise.
 
     Args:
-        actor: The object the action is about, or the person who did it.
-        verb: One of the verbs of this module, such as ``EDITED`` or ``MERGED``.
+        actor: The object the action is about.
+        verb: One of ``EDITED``, ``PUBLISHED`` or ``JOINED``.
         target: The object the action was done to, if any.
-        description: What else the record says, such as the address or the name involved.
     """
     try:
         with transaction.atomic():
-            action.send(
-                actor, verb=verb, target=target, description=description, public=False
-            )
+            action.send(actor, verb=verb, target=target, public=False)
     except Exception:
         logger.exception("Could not record %r for %r", verb, actor)
+
+
+def record_account_care(sender, actor, verb, target, description="", **kwargs):
+    """Record an account-care action, and let a failure reach the action so it is undone."""
+    action.send(actor, verb=verb, target=target, description=description, public=False)
 
 
 def record_edit(sender, instance, created, **kwargs):
@@ -140,4 +139,7 @@ def connect():
         )
     post_save.connect(
         record_joined, sender=Contribution, dispatch_uid="activity.record_joined"
+    )
+    account_care_done.connect(
+        record_account_care, dispatch_uid="activity.record_account_care"
     )

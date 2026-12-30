@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
-from fairdm.contrib.activity.receivers import MERGED, record
 from fairdm.contributors.exceptions import ClaimingError
+from fairdm.contributors.signals import AccountCare
 
 if TYPE_CHECKING:
     from fairdm.contributors.models import Person
@@ -139,10 +139,10 @@ def merge_persons(
         )
 
         if initiated_by is not None and initiated_by.pk != person_keep.pk:
-            record(
+            AccountCare.record(
                 initiated_by,
-                MERGED,
-                target=person_keep,
+                AccountCare.MERGED,
+                person_keep,
                 description=str(person_discard),
             )
         person_discard.delete()
