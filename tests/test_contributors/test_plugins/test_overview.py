@@ -1341,17 +1341,23 @@ class TestCommunityManagerOverview:
         assert len(_edit_links(page, person.get_update_url())) == 1
         assert response.context["can_edit"] is True
 
-    def test_a_person_with_an_active_account_is_offered_none(
+    def test_a_superuser_is_offered_none(self, get_page, community_manager):
+        root = PersonFactory(is_superuser=True, is_staff=True, password="x")
+        update_url = root.get_update_url()
+
+        response, page = get_page(root.get_absolute_url(), viewer=community_manager)
+
+        assert page.select(f"a[href^='{update_url}']") == []
+        assert response.context["can_edit"] is False
+
+    def test_a_person_with_an_active_account_is_offered_the_action(
         self, get_page, community_manager, claimed_person
     ):
-        update_url = claimed_person.get_update_url()
-
         response, page = get_page(
             claimed_person.get_absolute_url(), viewer=community_manager
         )
 
-        assert page.select(f"a[href^='{update_url}']") == []
-        assert response.context["can_edit"] is False
+        assert response.context["can_edit"] is True
 
     # FS-004 US-8 scenario 1
     def test_on_a_person_they_see_no_checklist(self, get_page, community_manager):

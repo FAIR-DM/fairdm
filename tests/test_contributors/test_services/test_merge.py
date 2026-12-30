@@ -450,10 +450,16 @@ class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
 
         other = PersonFactory(is_claimed=True, password="x")
         made = ProfileClaim.objects.create(
-            claimant=discard_person, profile=other, profile_name="Other", evidence="name"
+            claimant=discard_person,
+            profile=other,
+            profile_name="Other",
+            evidence="name",
         )
         received = ProfileClaim.objects.create(
-            claimant=other, profile=discard_person, profile_name="Discard", evidence="name"
+            claimant=other,
+            profile=discard_person,
+            profile_name="Discard",
+            evidence="name",
         )
         invitation = Invitation.objects.create(
             profile=discard_person, email="discard@example.org"
@@ -475,7 +481,10 @@ class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
         from fairdm.contributors.services.merge import merge_persons
 
         claim = ProfileClaim.objects.create(
-            claimant=keep_person, profile=discard_person, profile_name="D", evidence="name"
+            claimant=keep_person,
+            profile=discard_person,
+            profile_name="D",
+            evidence="name",
         )
 
         merge_persons(keep_person, discard_person)

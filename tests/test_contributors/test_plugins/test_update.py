@@ -997,59 +997,49 @@ class TestCommunityManagerUpdate:
         assert person.is_active is False
 
     # FS-004 US-8 scenario 3
-    def test_a_person_with_an_active_account_is_refused_and_nothing_is_stored(
-        self, signed_in, community_manager, keeper, profile_data
-    ):
-        before = _stored(keeper)
-
-        response = signed_in(community_manager).post(_update_url(keeper), profile_data)
-
-        assert response.status_code == 403
-        assert _stored(keeper) == before
-
-    def test_an_active_account_that_signed_in_without_being_marked_claimed_is_refused(
+    def test_a_superuser_is_refused_and_nothing_is_stored(
         self, signed_in, community_manager, profile_data
     ):
-        person = PersonFactory(
-            name="Superuser Made",
-            is_active=True,
-            is_claimed=False,
-            password="x",
-            last_login=timezone.now(),
+        root = PersonFactory(
+            name="Root", is_superuser=True, is_staff=True, password="x"
         )
-        before = _stored(person)
+        before = _stored(root)
 
-        response = signed_in(community_manager).post(_update_url(person), profile_data)
+        response = signed_in(community_manager).post(_update_url(root), profile_data)
 
         assert response.status_code == 403
-        assert _stored(person) == before
+        assert _stored(root) == before
+
+    def test_another_role_holder_is_refused_and_nothing_is_stored(
+        self, signed_in, community_manager, profile_data
+    ):
+        curator = PersonFactory(name="Curator", is_active=True, is_claimed=True)
+        curator.groups.add(Group.objects.get(name=PortalRoles.DATA_CURATOR.name))
+        before = _stored(curator)
+
+        response = signed_in(community_manager).post(_update_url(curator), profile_data)
+
+        assert response.status_code == 403
+        assert _stored(curator) == before
+
+    def test_an_active_account_is_edited_and_stays_active(
+        self, signed_in, community_manager, keeper, profile_data
+    ):
+        response = signed_in(community_manager).post(_update_url(keeper), profile_data)
+
+        keeper.refresh_from_db()
+        assert response.status_code == 302
+        assert keeper.is_active is True
 
     # FS-004 US-8 scenario 4
-    def test_a_profile_claimed_after_the_page_was_opened_refuses_the_save(
+    def test_a_profile_given_a_role_after_the_page_was_opened_refuses_the_save(
         self, signed_in, community_manager, profile_data
     ):
         person = _invited()
         browser = signed_in(community_manager)
         assert browser.get(_update_url(person)).status_code == 200
         before = _stored(person)
-        person.is_claimed = True
-        person.last_login = timezone.now()
-        person.save()
-
-        response = browser.post(_update_url(person), profile_data)
-
-        assert response.status_code == 403
-        assert _stored(person) == before
-
-    def test_an_account_made_active_after_the_page_was_opened_refuses_the_save(
-        self, signed_in, community_manager, profile_data
-    ):
-        person = _inactive()
-        browser = signed_in(community_manager)
-        assert browser.get(_update_url(person)).status_code == 200
-        before = _stored(person)
-        person.is_active = True
-        person.save()
+        person.groups.add(Group.objects.get(name=PortalRoles.DATA_CURATOR.name))
 
         response = browser.post(_update_url(person), profile_data)
 

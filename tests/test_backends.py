@@ -517,7 +517,9 @@ class TestPortalRoleRightsOnAPerson:
         assert manager.has_perm("contributors.change_contribution", theirs)
 
     def test_the_right_on_an_organisation_is_not_narrowed(self, organization):
-        assert self._manager().has_perm("contributors.change_organization", organization)
+        assert self._manager().has_perm(
+            "contributors.change_organization", organization
+        )
 
 
 @pytest.mark.django_db

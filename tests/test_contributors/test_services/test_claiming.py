@@ -205,7 +205,10 @@ class TestClaimViaEmailAnAddressTheCommunityTyped:
 
         profile, credit = credited
         record(
-            PersonFactory(), EMAIL_CHANGED, target=profile, description="lena@example.org"
+            PersonFactory(),
+            EMAIL_CHANGED,
+            target=profile,
+            description="lena@example.org",
         )
 
         claim_via_email(profile)
@@ -233,7 +236,10 @@ class TestClaimViaEmailAnAddressTheCommunityTyped:
 
         profile, credit = credited
         record(
-            PersonFactory(), EMAIL_CHANGED, target=profile, description="old@example.org"
+            PersonFactory(),
+            EMAIL_CHANGED,
+            target=profile,
+            description="old@example.org",
         )
 
         claim_via_email(profile)

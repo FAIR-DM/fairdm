@@ -703,6 +703,7 @@ class TestContributorCredits:
         assert sample in person.samples
         assert measurement in person.measurements
 
+
 class TestCollaborators:
     @pytest.mark.django_db
     def test_excludes_the_contributor_credited_on_an_unrelated_object(self, person):

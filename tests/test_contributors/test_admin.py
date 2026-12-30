@@ -1360,7 +1360,10 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
         profile = Person.objects.create_unclaimed(first_name="Lena", last_name="H")
         Invitation.objects.create(profile=profile, email="lena@example.com")
         ProfileClaim.objects.create(
-            claimant=PersonFactory(), profile=profile, profile_name="Lena H", evidence="name"
+            claimant=PersonFactory(),
+            profile=profile,
+            profile_name="Lena H",
+            evidence="name",
         )
 
         page = client.get(reverse("admin:contributors_person_merge", args=[profile.pk]))
