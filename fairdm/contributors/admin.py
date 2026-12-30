@@ -425,11 +425,12 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             return redirect(request.get_full_path())
 
     def save_model(self, request, obj, form, change):
-        """Save the person, and record a changed address or a deactivation against who did it."""
+        """Save the person, move the sign-in address with a changed email, and record who did it."""
         super().save_model(request, obj, form, change)
         if not change:
             return
         if "email" in form.changed_data:
+            obj.replace_sign_in_address(form.initial["email"])
             AccountCare.record(request.user, AccountCare.EMAIL_CHANGED, obj)
         if "is_active" in form.changed_data:
             AccountCare.record(

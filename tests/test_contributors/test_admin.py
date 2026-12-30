@@ -1703,3 +1703,44 @@ class TestAccountCareFailsClosed:
         account.refresh_from_db()
         assert account.email == "elsewhere@example.net"
         assert not Action.objects.exists()
+
+
+@pytest.mark.django_db
+class TestChangingAnEmailMovesTheSignInAddress:
+    @pytest.mark.parametrize("role", PEOPLE_CARE_ROLES)
+    def test_the_old_address_goes_and_the_new_one_is_primary_and_unverified(
+        self, client, role
+    ):
+        from allauth.account.models import EmailAddress
+
+        client.force_login(role_holder(role, "people-care@example.com"))
+        account = account_of_kind("claimed")
+        EmailAddress.objects.create(
+            user=account, email=account.email, primary=True, verified=True
+        )
+        EmailAddress.objects.create(
+            user=account, email="spare@example.org", primary=False, verified=True
+        )
+        url = reverse("admin:contributors_person_change", args=[account.pk])
+        data = unchanged_change_form_data(client.get(url))
+        data["email"] = "elsewhere@example.net"
+
+        assert client.post(url, data).status_code == 302
+
+        addresses = {a.email: a for a in EmailAddress.objects.filter(user=account)}
+        assert set(addresses) == {"elsewhere@example.net", "spare@example.org"}
+        assert addresses["elsewhere@example.net"].primary is True
+        assert addresses["elsewhere@example.net"].verified is False
+        assert addresses["spare@example.org"].primary is False
+
+    def test_a_profile_with_no_sign_in_addresses_gets_none(self, admin_client):
+        from allauth.account.models import EmailAddress
+
+        profile = Person.objects.create_unclaimed(first_name="Lena", last_name="H")
+        url = reverse("admin:contributors_person_change", args=[profile.pk])
+        data = unchanged_change_form_data(admin_client.get(url))
+        data["email"] = "lena@example.net"
+
+        assert admin_client.post(url, data).status_code == 302
+
+        assert not EmailAddress.objects.filter(user=profile).exists()
