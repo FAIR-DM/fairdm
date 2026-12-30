@@ -27,6 +27,7 @@ from ordered_model.models import OrderedModel
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.core.abstract import AbstractIdentifier
+from fairdm.core.identifiers import validate_identifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
@@ -51,9 +52,6 @@ from .profiles import language_names, link_host
 from .validators import validate_iso_639_1_language_codes
 
 logger = logging.getLogger(__name__)
-
-ORCID_PATTERN = r"^\d{4}-\d{4}-\d{4}-\d{3}[0-9X]$"
-"""The form of an ORCID iD, without its address."""
 
 ROR_PATTERN = r"^0[a-z0-9]{6}[0-9]{2}$"
 """The form of a ROR ID, without its address."""
@@ -987,8 +985,6 @@ class Person(  # type: ignore[django-manager-missing]
 
     def clean(self):
         """Normalise the email and validate it, the links and the ORCID iD."""
-        import re
-
         from django.core.exceptions import ValidationError
         from django.core.validators import URLValidator, validate_email
 
@@ -1023,16 +1019,11 @@ class Person(  # type: ignore[django-manager-missing]
                     ) from None
 
         orcid = self.identifiers.filter(type_id=ORCID).first() if self.pk else None
-        if orcid and not re.match(ORCID_PATTERN, orcid.value):
-            raise ValidationError(
-                {
-                    "identifiers": _(
-                        "Invalid ORCID format: %(value)s. Expected format: "
-                        "0000-0000-0000-0000"
-                    )
-                    % {"value": orcid.value}
-                }
-            )
+        if orcid:
+            try:
+                validate_identifier(ORCID, orcid.value)
+            except ValidationError as error:
+                raise ValidationError({"identifiers": error}) from None
 
     def orcid(self):
         """Return the person's ORCID identifier.

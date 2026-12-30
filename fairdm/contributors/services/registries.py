@@ -15,11 +15,11 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django_countries import countries
 
+from fairdm.core.identifiers import ORCID_PATTERN
 from fairdm.core.vocabularies import ORCID, ROR
 
 from ..choices import OrganizationType
 from ..models import (
-    ORCID_PATTERN,
     ROR_PATTERN,
     ContributorIdentifier,
     Person,
