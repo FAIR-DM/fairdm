@@ -70,7 +70,7 @@ The four portal roles are declared once in `fairdm.portal_roles`, installed into
 ### {py:meth}`~fairdm.portal_roles.PortalRoles.holds_any`
 
 - **Signature**: `holds_any(user)`
-- **What it does**: Says whether the user is in the group of any shipped role. Membership alone decides. The permissions in the group are never read, so a portal cannot narrow a shipped role by removing permissions from its group, and `reconcile()` restores them.
+- **What it does**: Says whether the user is in the group of any shipped role. Membership alone decides. The permissions in the group are not read, so removing one narrows what the role may do, not whether the person holds it, until the next migration, when `reconcile()` restores it.
 - **Accepts**: A user.
 - **Returns**: A boolean.
 

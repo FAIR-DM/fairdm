@@ -648,9 +648,8 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         """Render the merge page for a person and merge them into the chosen person on POST.
 
         Merging deletes the discarded person and moves their affiliations, permissions, emails
-        and social account, so the permission check comes first. A non-superuser may
-        not discard a person somebody holds as an account (``may_merge_away``), and is
-        sent back to that person's page.
+        and social account, so the permission check comes first. A person the user may
+        not merge away (``may_merge_away``) sends the user back to that person's page.
 
         Args:
             request: The current request.

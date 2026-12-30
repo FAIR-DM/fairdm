@@ -61,6 +61,13 @@ The members below answer questions about the account.
 - **Accepts**: A user or an `AnonymousUser`.
 - **Returns**: A `bool`.
 
+### {py:meth}`~fairdm.contributors.models.Person.replace_sign_in_address`
+
+- **Signature**: `replace_sign_in_address(previous)`
+- **What it does**: Moves the allauth sign-in addresses to the person's new `email`. The address `previous` is removed, so a password reset no longer reaches it, and the new address becomes the primary one, unverified unless the person had already verified it. Other addresses stay. A person with no sign-in addresses gets none. The person's page in the administration interface calls it when the email changes.
+- **Accepts**: The email address the person had before.
+- **Returns**: `None`.
+
 ### {py:meth}`~fairdm.contributors.models.Person.account_may_be_changed_by`
 
 - **Signature**: `account_may_be_changed_by(user)`

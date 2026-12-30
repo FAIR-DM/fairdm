@@ -204,8 +204,9 @@ class PortalRoles:
     def holds_any(cls, user) -> bool:
         """Say whether a user is a member of the group of any shipped role.
 
-        Membership alone decides: the permissions in the group are never read, so removing one
-        does not narrow the role, and ``reconcile`` restores it.
+        Membership alone decides: the permissions in the group are not read, so removing one
+        narrows what the role may do, not whether the person holds it, until the next
+        migration runs ``reconcile``.
 
         Args:
             user: The user.

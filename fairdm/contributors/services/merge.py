@@ -19,8 +19,8 @@ ACCOUNT_MERGE_REFUSAL = _(
     "another role holder's and your own can be merged away only by a superuser."
 )
 OWN_MERGE_REFUSAL = _(
-    "A profile cannot be merged into your own account by you. Another "
-    "Community Manager decides that."
+    "You cannot merge a profile into your own account. Another Community Manager "
+    "or a superuser does that."
 )
 ROLE_MERGE_REFUSAL = _(
     "%(person)s holds a portal role. Take the role away before merging, so it is not "

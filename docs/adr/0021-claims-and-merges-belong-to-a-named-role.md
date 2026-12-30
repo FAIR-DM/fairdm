@@ -32,15 +32,20 @@ Community Manager. A superuser continues to hold everything.
 - *The person acted on.* A Community Manager or Portal Administrator cannot act on a superuser or on
   another holder of a shipped role. That covers the email address, deactivation, merging, and edits
   to the name, biography and picture. The administration interface and `Person.is_editable_by` give
-  the same answer, because both ask `Person.may_be_cared_for_by`.
+  the same answer, because both ask `Person.may_be_cared_for_by`. Giving and taking portal roles is
+  not account care: a Portal Administrator still changes the roles of another role holder, and of
+  nobody else who is out of reach, as the Portal Administrator role is for. Setting a password for
+  another person is a superuser's alone, for it takes the account over.
 - *The acting person's own benefit.* A role holder cannot merge a profile into their own account,
   cannot decide a claim they made, cannot change their own account in the administration interface
-  (so cannot raise their own groups or permissions) and holds no role-wide right over their own
-  credit on a record.
+  (so cannot raise their own groups or permissions).
 - *A record of every action.* Each change of address, deactivation, reactivation, merge and claim
-  decision by a role holder is written to the activity history, naming who did it and on whom.
+  decision by a role holder is written to the activity history, naming who did it and on whom. The
+  action and its record happen in one transaction, so an action that cannot be recorded is not
+  made. The contributors app sends a signal and the activity addon listens, so a portal without the
+  addon has no history and account care still works.
 
 **The role is decided by group membership.** A person holds a shipped role when they belong to its
-group. The check never reads the permissions in the group, so a portal cannot narrow a shipped role
-by removing permissions from its group: `PortalRoles.reconcile()` restores them. A portal that
+group, and the safeguards read membership only. Removing a permission from the group narrows what
+the role may do until the next migration, when `PortalRoles.reconcile()` restores it. A portal that
 wants a smaller set of powers makes a group of its own, which is never a shipped role.

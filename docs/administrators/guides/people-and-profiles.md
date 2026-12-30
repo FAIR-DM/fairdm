@@ -32,7 +32,7 @@ You see **Edit profile** on an ordinary member's profile, whether or not they si
 
 Your edit does not claim the profile or activate it.
 
-In the administration interface you can also change a profile's names, biography and email address, under **Community**, then **Users**. It leaves the whole page read-only for a superuser, for a person who holds a role and for your own account, as [Changing an email address](accounts-and-signup.md#changing-an-email-address) explains. Changing an address and deactivating an account are written to the activity history.
+In the administration interface you can also change a profile's names, biography and email address, under **Community**, then **Users**. It leaves the whole page read-only for a superuser and for your own account. On a person who holds a role it leaves everything read-only except the roles, which only a Portal Administrator changes. [Changing an email address](accounts-and-signup.md#changing-an-email-address) explains the address. Changing an address and deactivating an account are written to the activity history, and if the history can't be written, nothing is changed.
 
 ## Invitations
 
@@ -46,7 +46,7 @@ You see how many invitations were sent, such as "2 invitations were sent.", and 
 
 The person follows the link and answers in one of three ways:
 
-- **Set up an account.** They sign up with the invited address and the profile becomes theirs. When you typed the address onto the profile yourself, the profile comes with its credits and no access on them, and the managers of each record grant it again. They don't confirm the address again, because the link proved it, and this works even when signup is [invitation-only](accounts-and-signup.md#who-may-sign-up).
+- **Set up an account.** They sign up with the invited address and the profile becomes theirs. They don't confirm the address again, because the link proved it, and this works even when signup is [invitation-only](accounts-and-signup.md#who-may-sign-up).
 - **It isn't them.** The answer waits on **Requests to review**. You sort out the credit with the record's managers and mark the answer dealt with.
 - **They don't want to be listed.** They say why: they did not take part, they took part but want no name shown, or something else. The answer waits on **Requests to review**, where you withhold the name or keep the profile as it is.
 

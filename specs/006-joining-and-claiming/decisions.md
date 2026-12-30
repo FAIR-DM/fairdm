@@ -895,7 +895,7 @@ sibling specifications and the code on `main`, and is recorded here with why.
 - Q: Who may open the page and decide what is on it? → A: A person holding the Community Manager
   portal role, as the portal already decides who holds a role: an active member of the role's
   group. A superuser or a holder of another portal role gets no right from that alone, the same
-  rule that already decides who may edit a profile nobody can sign in to.
+  rule that already decides who may edit a profile.
 - Q: What does a claimant learn, and how? → A: They are emailed once the claim is decided. An
   approval tells them the profile is now part of theirs. A decline tells them so, with the
   community manager's reason when one was given. The reason is not required.
@@ -926,7 +926,7 @@ sibling specifications and the code on `main`, and is recorded here with why.
 The prototype let a superuser and a Portal Administrator in as well. `main` decides role holding in
 `PortalRoles.is_held_by()` (`fairdm/portal_roles.py`), which reads group membership only and says a
 superuser in no group holds no role, and `Person.is_editable_by()` already gives the Community
-Manager alone the right to edit a profile nobody can sign in to. The page follows `main`, so the
+Manager the right to edit an ordinary member's profile. The page follows `main`, so the
 portal has one answer to "who is a community manager".
 
 **ADR:** none — local to this feature, nothing downstream inherits it.
@@ -1092,7 +1092,7 @@ reason has nowhere to go. `Managing.decline_request` still takes a note, which t
 **ADR:** none — local to this feature, nothing downstream inherits it.
 
 ### D21. The community runs account care, with three safeguards
-The maintainer ruled (2026-12-30) that a portal's community, not its superuser, handles account problems. A Community Manager changes the email address, deactivates and merges ordinary members' accounts, including accounts people sign in to, and decides claims. `Person.may_be_cared_for_by` is the one rule: no acting on a superuser or another holder of a shipped role, and none on oneself. A merge into the manager's own account and a decision on their own claim are refused. Each email change, deactivation, merge and claim decision is written to the activity history with who did it and on whom. This replaces the rule that only a superuser merges away an account somebody signs in to.
+The maintainer ruled (2026-12-30) that a portal's community, not its superuser, handles account problems. A Community Manager changes the email address, deactivates and merges ordinary members' accounts, including accounts people sign in to, and decides claims. `Person.may_be_cared_for_by` is the one rule: no acting on a superuser or another holder of a shipped role, and none on oneself. A merge into the manager's own account and a decision on their own claim are refused. Each email change, deactivation, merge and claim decision is written to the activity history with who did it and on whom, in the transaction of the action: an action that cannot be recorded is not made, and a portal without the activity addon has no history. A merge moves claims of every status, so decided claims stay on record. Only a superuser sets another person's password. This replaces the rule that only a superuser merges away an account somebody signs in to.
 
 **ADR:** docs/adr/0021-claims-and-merges-belong-to-a-named-role.md
 

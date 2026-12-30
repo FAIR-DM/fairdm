@@ -38,7 +38,7 @@ You give a role to someone who can sign in. A profile made only to credit someon
 
 ## Portal Administrator
 
-You look after your portal as a whole: its name, its logos and the organization that runs it, set on the [portal identity](portal-identity.md), and who holds which role. You can open and change any person's page, because that is where roles are given. Your view of the page leaves out the password, staff and superuser fields, and the tables of email addresses, affiliations and identifiers.
+You look after your portal as a whole: its name, its logos and the organization that runs it, set on the [portal identity](portal-identity.md), and who holds which role. You can open any person's page, because that is where roles are given. On an ordinary member you can also change the email address and deactivate the account. On another role holder's page you change only their roles, and on a superuser's page or your own you change nothing, so nobody raises their own access. Your view of the page leaves out the password, staff and superuser fields, and the tables of email addresses, affiliations and identifiers.
 
 You can't change what a role is allowed to do, because a person who could edit groups could give their own role any permission. You can't add or delete people, merge them or send invitations either. Those belong to the Community Manager, so give yourself that role as well if you do that work.
 
