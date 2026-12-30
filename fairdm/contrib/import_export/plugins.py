@@ -48,8 +48,8 @@ STEPS = [
 ]
 
 
-def can_import(request, dataset):
-    """Say whether the request's user may import into a dataset.
+def can_see_imports(request, dataset):
+    """Say whether the user may read a dataset's imports and download its templates.
 
     Args:
         request: The current request.
@@ -61,6 +61,23 @@ def can_import(request, dataset):
     if dataset is None or not request.user.is_authenticated:
         return False
     return has_perm(request, "dataset.import_data", dataset)
+
+
+def can_import(request, dataset):
+    """Say whether the user may import a file into a dataset, or undo an import.
+
+    A published dataset takes no file and undoes no import, whoever asks: its records
+    stay as they were when it was published.
+
+    Args:
+        request: The current request.
+        dataset: The dataset, or None when no record has been resolved.
+
+    Returns:
+        True when the dataset is not published and the user may see its imports
+        (:func:`can_see_imports`).
+    """
+    return can_see_imports(request, dataset) and not dataset.published
 
 
 def import_chooser(dataset, kind=None):
@@ -86,7 +103,9 @@ def import_chooser(dataset, kind=None):
             entries.append(
                 {
                     "name": schema.name,
-                    "count": definition.model.objects.filter(dataset=dataset).count(),
+                    "count": definition.model.all_objects.filter(
+                        dataset=dataset
+                    ).count(),
                     "url": reverse(dataset, "import", type=definition.name),
                     "required": [str(c.label) for c in schema.required],
                     "columns": len(schema.importable) - 1,
@@ -323,7 +342,7 @@ class ImportStart(DefinitionMixin, ImportPage):
         schema = self.definition.table_schema()
         base = reverse(self.dataset, "import", type=self.definition.name)
         records = records_url(self.dataset, self.definition)
-        count = self.definition.model.objects.filter(dataset=self.dataset).count()
+        count = self.definition.model.all_objects.filter(dataset=self.dataset).count()
         context["schema"] = schema
         context["record_count"] = count
         context["column_count"] = len(schema.columns)
@@ -366,7 +385,9 @@ class ImportStart(DefinitionMixin, ImportPage):
 
 
 class ImportTemplate(DefinitionMixin, ImportPage):
-    """Download a file with a type's headings and nothing else."""
+    """Download a file with a type's headings and nothing else, published or not."""
+
+    check = staticmethod(can_see_imports)
 
     url_path = "template.<str:fmt>"
     name = "template"
@@ -407,7 +428,9 @@ ImportStart.extra_views = [ImportTemplate]
 
 @plugins.register(Dataset, menu=False)
 class DatasetImports(ImportPage):
-    """Every import into the dataset, newest first."""
+    """Every import into the dataset, newest first, a published dataset's too."""
+
+    check = staticmethod(can_see_imports)
 
     url_path = "imports"
     name = "imports"
@@ -429,7 +452,11 @@ class DatasetImports(ImportPage):
         context["jobs"] = self.dataset.import_jobs.select_related(
             "created_by", "imported_by"
         )
-        context["import_chooser"] = import_chooser(self.dataset)
+        context["import_chooser"] = (
+            import_chooser(self.dataset)
+            if can_import(self.request, self.dataset)
+            else None
+        )
         return context
 
 
@@ -605,6 +632,8 @@ class JobDetail(JobPage):
             shown.
     """
 
+    check = staticmethod(can_see_imports)
+
     url_path = "<int:job>"
     name = "job"
     template_name = "import_export/import_job.html"
@@ -701,6 +730,8 @@ class JobDetail(JobPage):
             A redirect to the job, or to the import page after a discard.
         """
         job = self.job
+        if not can_import(request, self.dataset):
+            return redirect(job.get_absolute_url())
         action = request.POST.get("action")
         rule = self.ACTIONS.get(action)
         if rule is None or (action == "import" and not job.writes):
@@ -794,6 +825,7 @@ class JobDetail(JobPage):
             job.error.splitlines() if job.status == ImportJob.Status.IMPORTED else []
         )
         context["undo_blocked"] = self.undo_blocked()
+        context["can_act"] = can_import(self.request, self.dataset)
         context["warnings"] = (
             HeadingMatcher(context["schema"]).warnings(job)
             if job.status in self.CHECK_STATUSES
@@ -849,18 +881,19 @@ class JobDetail(JobPage):
         again, because a record can change between this page and the request.
 
         Returns:
-            None when the job is not imported or nothing stands in the way. Otherwise
-            a dict of ``entries``, up to ``blocked_shown`` dicts of the record's
-            ``label``, ``reason`` and ``url`` (empty for a deleted record), and
-            ``more``, how many further records are in the way.
+            None when the job is not imported, its dataset is published (no undo is
+            offered at all) or nothing stands in the way. Otherwise a dict of
+            ``entries``, up to ``blocked_shown`` dicts of the record's ``label``,
+            ``reason`` and ``url`` (empty for a deleted record), and ``more``, how many
+            further records are in the way.
         """
         job = self.job
-        if job.status != ImportJob.Status.IMPORTED:
+        if job.status != ImportJob.Status.IMPORTED or self.dataset.published:
             return None
         found = ImportUndo(job).conflicts(limit=self.blocked_shown, lock=False)
         if not found["entries"]:
             return None
-        records = job.model.objects.in_bulk(e["pk"] for e in found["entries"])
+        records = job.model.all_objects.in_bulk(e["pk"] for e in found["entries"])
         for entry in found["entries"]:
             record = records.get(entry["pk"])
             entry["url"] = record.get_absolute_url() if record else ""
@@ -895,6 +928,8 @@ class JobDetail(JobPage):
 
 class JobStatus(JobPage):
     """The progress component, asked for every second while the job runs."""
+
+    check = staticmethod(can_see_imports)
 
     url_path = "<int:job>/status"
     name = "status"
@@ -935,6 +970,8 @@ class JobStatus(JobPage):
 
 class JobProblems(JobPage):
     """The uploaded file back, with each row's problems written beside it."""
+
+    check = staticmethod(can_see_imports)
 
     url_path = "<int:job>/problems.xlsx"
     name = "problems"

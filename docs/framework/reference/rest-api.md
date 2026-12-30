@@ -135,9 +135,10 @@ A record names another by its short identifier and its address in the API, never
 }
 ```
 
-- A reference is `null` when the caller may not see the record it would name. That covers a dataset read inside a private project and a measurement's sample in another, private dataset, and both are named for a caller with at least the view level on the record.
+- A reference is `null` when the caller may not see the record it would name. That covers a dataset's project when the project is private, and a measurement's sample in another, private dataset, and both are named for a caller with at least the view level on the record.
 - A contributor the people list leaves out, such as a superuser, reads `null` in a reference to them.
 - A parent is sent as a bare string or as the `{"uuid", "url"}` object a response carries.
+- A list of references, such as a sample's related samples, holds every related record, private ones included, and reads `null` in place of each the caller may not see. `RecordReferenceField` with `many=True` builds it as a `RecordReferenceListField`, which reads the relation through `every_related(record, name)` (`fairdm.api.serializers`) rather than through the related model's default manager, which leaves out what is not released.
 
 ### Credits
 
@@ -377,7 +378,7 @@ The project list and the dataset list take `?contributor=` with the short identi
 GET /api/v1/datasets/?contributor=cXq7Lw0eR2sNn4KcJ8VdZb3
 ```
 
-- The answer holds public records only, whoever asks. A private project, a private dataset and a public dataset inside a private project are never returned or counted.
+- The answer holds public records only, whoever asks. A private project and a private dataset are never returned or counted, and a public dataset is returned whatever its project's visibility.
 - A project an organization owns but is not credited on is not in its list.
 - An identifier that names nobody, the identifier of a superuser or of the anonymous account, and a database number all give an empty list with status `200`.
 
@@ -445,15 +446,46 @@ Any signed-in person may create a project. The answer to a caller who holds no l
 | Change, or create inside, at the edit level | `200` or `201` |
 | Delete, change visibility or move at the manage level | `200` or `204` |
 
-The `404` for a private record is deliberate, so a caller cannot tell a private record from one that does not exist. A sample or measurement is public when its dataset is public and published and not in a private project, and {py:func}`~fairdm.api.filters.get_public_filter` returns these conditions for a model as a `Q`, an empty one for a model with no visibility rule. A public dataset that is not yet published answers to everyone for its own record, while its samples and measurements are listed, counted and returned only to a person with a level on them.
+The `404` for a private record is deliberate, so a caller cannot tell a private record from one that does not exist. A project or dataset is public when its own visibility is public, and a sample or measurement when its own dataset is public and published. The project above a dataset has no bearing. A public dataset that is not yet published answers to everyone for its own record, while its samples and measurements are listed, counted and returned only to a person with a level on them.
 
-Three rules about what a request may change apply to projects, datasets, samples and measurements, as they do to the portal's update forms.
+Four rules about what a request may change apply to projects, datasets, samples and measurements, as they do to the portal's update forms.
 
 - **Visibility and a record's parent need the manage level.** A `PUT` or `PATCH` that sets `visibility`, `owner`, or a `project`, `dataset` or `sample` field to a value different from the stored one answers `403` and stores nothing, unless the caller can manage the record. Sending the stored value is not a change. The serializers carry the fields in `manager_only_fields`.
+- **A published dataset cannot be made private.** A `PUT` or `PATCH` that sets a published dataset's `visibility` to private answers `400` on `visibility`, with `A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it.`
 - **A move that would leave the record with nobody to manage it answers `400`.** The error is on the parent field and reads `Nobody who can sign in would be able to manage this sample there. Choose another, or give someone the “Can manage” level on it first.`
 - **A record is created only inside a parent the caller holds the edit level on.** The `project`, `dataset` and `sample` fields accept only records the caller can edit, so a `POST` naming any other answers `400`.
 
 The person who creates a record is listed on it at the manage level, which makes them its creator. A superuser who creates one is not listed, because a superuser cannot be a contributor. No django-guardian permission is stored.
+
+### {py:class}`~fairdm.api.filters.FairDMVisibilityFilter`
+
+- **Signature**: A filter backend, first in `DEFAULT_FILTER_BACKENDS`.
+- **What it does**: Narrows a project, dataset, sample or measurement list to `all_objects.visible_to(user)`. People, organizations and affiliations are listed to everyone. Any other model raises `ImproperlyConfigured`, so a portal's own viewset, such as the loans example, names its own `filter_backends`.
+
+### {py:func}`~fairdm.api.filters.get_public_filter`
+
+- **Signature**: `get_public_filter(model)`
+- **Returns**: The condition for the rows of `model` that anyone may see, as a `Q`: the released condition for a project, dataset, sample or measurement, and an empty `Q` for people, organizations and affiliations.
+- **Raises**: `ImproperlyConfigured` for any other model.
+
+### {py:meth}`~fairdm.api.permissions.FairDMObjectPermissions.can_see`
+
+- **Signature**: `can_see(request, view, obj)`
+- **What it does**: Decides a read of one object. For a project, dataset, sample or measurement it asks `obj.is_visible_to(request.user)`, and for any other model it asks for the stored guardian `view` permission.
+- **Returns**: `True` when the caller may see the object.
+
+### `DatasetSerializer.validate_visibility`
+
+- **Signature**: `validate_visibility(value)`
+- **What it does**: Refuses a `visibility` other than public on a published dataset, with `Dataset.published_stays_public_message()`.
+- **Raises**: A `ValidationError` on `visibility`, which the API answers as `400`.
+
+```{literalinclude} ../example/reference/rest_api.py
+:language: python
+:caption: reference/rest_api.py
+:start-at: def who_may_see
+```
+
 
 ## Writing records
 
@@ -482,7 +514,7 @@ Content-Type: application/json
 {"core_number": "C-15"}
 ```
 
-Two writes that reach the same record at once are applied in turn and the later one wins. {py:class}`~fairdm.api.viewsets.DeleteRefused` answers `409` with a `detail` that gives the reason, and nothing is deleted, in two states the portal also refuses. A project with a public dataset is answered `This project has public datasets. Make them private or delete them first.` and a record other records depend on, such as a sample with measurements made on it, `Other records depend on this one. Delete or move them first.` The reason names no other record, because the caller may not be allowed to see them.
+Two writes that reach the same record at once are applied in turn and the later one wins. {py:class}`~fairdm.api.viewsets.DeleteRefused` answers `409` with a `detail` that gives the reason, and nothing is deleted, in two states the portal also refuses. A published dataset is answered `A published dataset cannot be deleted.`, a sample or measurement in one `The samples and measurements of a published dataset cannot be deleted.`, a project that holds one `This project holds a published dataset, which cannot be deleted.` and a record other records depend on, such as a sample with measurements made on it, `Other records depend on this one. Delete or move them first.` The reason names no other record, because the caller may not be allowed to see them.
 
 ## Status codes
 

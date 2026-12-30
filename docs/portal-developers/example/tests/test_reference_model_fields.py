@@ -235,7 +235,7 @@ class TestPartialDateField:
 
         later = examples.date_samples(year_only, month_known, full_date)
 
-        stored = SedimentSample.objects.order_by("pk").values_list(
+        stored = SedimentSample.all_objects.order_by("pk").values_list(
             "collected_on", flat=True
         )
         assert [str(value) for value in stored] == ["1987", "1987-06", "1987-06-14"]

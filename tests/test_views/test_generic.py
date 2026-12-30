@@ -16,6 +16,7 @@ from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.contributors.choices import ContributionLevel
 from fairdm.contributors.models import Affiliation
 from fairdm.contributors.services.identifying import Identifying
+from fairdm.core.dataset.models import Dataset
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
     AffiliationFactory,
@@ -247,9 +248,11 @@ class TestFairDMHomeViewCounts:
     def test_samples_are_counted_only_in_public_published_datasets(self):
         RockSampleFactory(dataset=public_dataset(published=True))
         RockSampleFactory(dataset=public_dataset(published=False))
-        RockSampleFactory(
-            dataset=DatasetFactory(visibility=Visibility.PRIVATE, published=True)
+        hidden = DatasetFactory(visibility=Visibility.PRIVATE)
+        Dataset.all_objects.filter(pk=hidden.pk).update(
+            visibility=Visibility.PRIVATE, published=True
         )
+        RockSampleFactory(dataset=Dataset.all_objects.get(pk=hidden.pk))
 
         assert self.figures()["Samples"] == 1
 
@@ -267,13 +270,13 @@ class TestFairDMHomeViewLatestDatasets:
 
         assert list(view.get_latest_datasets()) == [shown]
 
-    def test_a_public_dataset_in_a_private_project_is_left_out(self):
-        DatasetFactory(
+    def test_a_public_dataset_in_a_private_project_is_listed(self):
+        shown = DatasetFactory(
             project=ProjectFactory(visibility=Visibility.PRIVATE),
             visibility=Visibility.PUBLIC,
         )
 
-        assert list(view.get_latest_datasets()) == []
+        assert list(view.get_latest_datasets()) == [shown]
 
     def test_the_most_recently_changed_come_first_up_to_the_limit(self):
         first, second, third = public_dataset(), public_dataset(), public_dataset()
@@ -463,7 +466,10 @@ class TestDashboard:
         for state, fields in states.items():
             by_state[state] = DatasetFactory(**fields)
             hold(person, by_state[state], ContributionLevel.VIEW)
-        hidden = DatasetFactory(published=True, visibility=Visibility.PRIVATE)
+        hidden = DatasetFactory(visibility=Visibility.PRIVATE)
+        Dataset.all_objects.filter(pk=hidden.pk).update(
+            visibility=Visibility.PRIVATE, published=True
+        )
         hold(person, hidden, ContributionLevel.VIEW)
 
         work = home_for(person).get_work()

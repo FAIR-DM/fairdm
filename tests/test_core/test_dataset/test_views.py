@@ -45,15 +45,15 @@ def _keywords(count=3):
 
 @pytest.mark.django_db
 class TestDatasetListView:
-    def test_a_public_dataset_in_a_private_project_is_left_out(self, client):
-        hidden = DatasetFactory(
+    def test_a_public_dataset_in_a_private_project_is_listed(self, client):
+        shown = DatasetFactory(
             project=ProjectFactory(visibility=Visibility.PRIVATE),
             visibility=Visibility.PUBLIC,
         )
 
         response = client.get(reverse("dataset-list"))
 
-        assert hidden not in list(response.context["object_list"])
+        assert shown in list(response.context["object_list"])
 
 
 @pytest.mark.django_db
@@ -318,9 +318,7 @@ class TestDatasetCreateView:
         response = client.get(reverse("dataset-create"))
         assert response.status_code == 200
 
-    def test_a_valid_post_redirects_and_credits_the_creator_in_every_role(
-        self, client
-    ):
+    def test_a_valid_post_redirects_and_credits_the_creator_in_every_role(self, client):
         user = UserFactory()
         client.force_login(user)
         project = ProjectFactory()
@@ -653,8 +651,8 @@ class TestDatasetDeleteView:
 
         assert response.status_code == 302
         assert response.url == reverse("dataset-list")
-        assert not Sample.objects.filter(pk=sample_pk).exists()
-        assert not Measurement.objects.filter(pk=measurement_pk).exists()
+        assert not Sample.all_objects.filter(pk=sample_pk).exists()
+        assert not Measurement.all_objects.filter(pk=measurement_pk).exists()
 
     def test_deletion_is_refused_while_another_dataset_measures_its_samples(
         self, client
@@ -702,8 +700,8 @@ class TestDatasetDeleteView:
 
         assert response.status_code == 302
         assert response.url == reverse("dataset-list")
-        assert not Measurement.objects.filter(pk=measurement_pk).exists()
-        assert Sample.objects.filter(pk=sample.pk).exists()
+        assert not Measurement.all_objects.filter(pk=measurement_pk).exists()
+        assert Sample.all_objects.filter(pk=sample.pk).exists()
 
     def test_preview_shows_counted_lines_for_two_sample_types_and_one_measurement_type(
         self, client
@@ -803,8 +801,8 @@ class TestDatasetDeleteView:
         response = client.post(url, data={"confirmation": "Countable Dataset"})
 
         assert response.status_code == 302
-        assert Sample.objects.filter(pk__in=sample_pks).count() == 0
-        assert Measurement.objects.filter(pk__in=measurement_pks).count() == 0
+        assert Sample.all_objects.filter(pk__in=sample_pks).count() == 0
+        assert Measurement.all_objects.filter(pk__in=measurement_pks).count() == 0
 
 
 @pytest.mark.django_db
@@ -909,6 +907,23 @@ class TestDatasetCardRendering:
         DatasetFactory(project=None, visibility=Visibility.PUBLIC)
         _, markup = self._card(client)
         assert "record-card__parent" not in markup
+
+    def test_a_public_dataset_in_a_private_project_does_not_name_the_project(
+        self, client
+    ):
+        project = ProjectFactory(
+            name="Hidden expedition", visibility=Visibility.PRIVATE
+        )
+        DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+        text, markup = self._card(client)
+        assert "Hidden expedition" not in text
+        assert "record-card__parent" not in markup
+
+    def test_a_dataset_in_a_public_project_names_the_project(self, client):
+        project = ProjectFactory(name="Open expedition", visibility=Visibility.PUBLIC)
+        DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+        text, _ = self._card(client)
+        assert "Open expedition" in text
 
     def test_an_unlicensed_dataset_draws_no_licence_row(self, client):
         DatasetFactory(visibility=Visibility.PUBLIC, license=None)

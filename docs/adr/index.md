@@ -66,4 +66,6 @@ do not restate earlier ones, only build past them.
 0057-the-setting-up-panel-has-a-place-in-each-column
 0058-the-database-and-gpg-checks-run-once-at-web-start
 0059-the-core-never-imports-a-contrib-app
+0060-every-record-kinds-default-manager-holds-what-everyone-may-see
+0061-publishing-a-dataset-makes-it-public
 ```

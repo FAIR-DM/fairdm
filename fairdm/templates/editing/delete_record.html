@@ -10,13 +10,15 @@
           <c-mvp.text>
             {% translate "A published dataset cannot be deleted, because other people may cite it and reuse its data." %}
           </c-mvp.text>
+        {% elif protected_kind == "published_record" %}
+          <c-mvp.text>
+            {% translate "The samples and measurements of a published dataset cannot be deleted, because other people may cite them and reuse their data." %}
+          </c-mvp.text>
         {% else %}
           {% if protected_objects %}
             <c-mvp.text>
               {% if protected_kind == "measurements" %}
                 {% translate "It is referenced by the following measurements, which must be removed or updated first:" %}
-              {% elif protected_kind == "datasets" %}
-                {% translate "It holds the following public datasets, which must be removed or made private first:" %}
               {% else %}
                 {% translate "It is referenced by the following records, which must be removed or updated first:" %}
               {% endif %}

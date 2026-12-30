@@ -32,8 +32,11 @@ class Crediting:
     """
 
     def __init__(self, record):
-        if hasattr(record, "get_real_instance"):
-            record = record.get_real_instance()
+        if hasattr(record, "get_real_instance_class"):
+            real = record.get_real_instance_class()
+            if real is not None and real is not type(record):
+                # Read past the default manager, which leaves out unreleased records.
+                record = real._base_manager.get(pk=record.pk)
         self.record = record
 
     @contextmanager
@@ -47,11 +50,10 @@ class Crediting:
         Yields:
             Nothing. Read the record's contributors only inside the block.
         """
-        model = type(self.record)
-        manager = getattr(model, "all_objects", model._default_manager)
         with transaction.atomic():
             list(
-                manager.select_for_update()
+                RecordAccess(self.record)
+                .model.all_objects.select_for_update()
                 .filter(pk=self.record.pk)
                 .values_list("pk", flat=True)
             )

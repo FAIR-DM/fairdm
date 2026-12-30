@@ -45,7 +45,6 @@ from fairdm.contrib.formats.rendering import FormatsViewSetMixin
 from fairdm.contributors.models import Affiliation, Organization, Person
 from fairdm.core.dataset.models import PublishedDatasetProtect
 from fairdm.core.models import Dataset, Project
-from fairdm.core.project.models import PublicDatasetsProtect
 
 #: The actions of a generated viewset, each of which is titled with its type's name.
 ACTIONS = ("list", "retrieve", "create", "update", "partial_update", "destroy")
@@ -87,27 +86,26 @@ class BaseViewSet(FormatsViewSetMixin, ModelViewSet):
         """Delete the record, and refuse what the portal refuses.
 
         Raises:
-            DeleteRefused: When the record is a published dataset, holds one, has public
-                datasets, or other records depend on it.
-                The reason is written here and names no other record, which the caller may not
-                be allowed to see.
+            DeleteRefused: When the record is a published dataset, holds one, is a
+                sample or measurement in one, or other records depend on it. The reason
+                is written here and names no other record, which the caller may not be
+                allowed to see.
         """
         try:
             instance.delete()
         except PublishedDatasetProtect as error:
             if isinstance(instance, Dataset):
                 reason = _("A published dataset cannot be deleted.")
-            else:
+            elif isinstance(instance, Project):
                 reason = _(
                     "This project holds a published dataset, which cannot be deleted."
                 )
-            raise DeleteRefused(reason) from error
-        except PublicDatasetsProtect as error:
-            raise DeleteRefused(
-                _(
-                    "This project has public datasets. Make them private or delete them first."
+            else:
+                reason = _(
+                    "The samples and measurements of a published dataset cannot be "
+                    "deleted."
                 )
-            ) from error
+            raise DeleteRefused(reason) from error
         except (ProtectedError, RestrictedError) as error:
             raise DeleteRefused(
                 _("Other records depend on this one. Delete or move them first.")
@@ -129,7 +127,7 @@ class ProjectViewSet(BaseViewSet):
 
     def get_queryset(self):
         """Return all projects, with what the serializer reads loaded."""
-        return ProjectSerializer.load_related(Project.objects.all())
+        return ProjectSerializer.load_related(Project.all_objects.all())
 
     def perform_create(self, serializer: serializers.BaseSerializer) -> None:
         """Save a new project, recording the request user as its creator."""

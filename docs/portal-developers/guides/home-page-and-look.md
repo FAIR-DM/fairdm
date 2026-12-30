@@ -17,7 +17,7 @@ A visitor who has not signed in lands on a page of sections: a hero, the portal'
 
 `HOME_PAGE_CONFIG` sets the hero. `title`, `lead` and `eyebrow`, the small line above the title, are text, and `{site_name}` in any of them becomes the portal's name. Set one to `False` to hide it, and `logo` to `False` to hide the logo. `image` takes a static file's path or an address for a picture beside the words. `PORTAL_DESCRIPTION` is what the about section says. A description saved for the portal in the administration pages takes its place.
 
-Every section shows only what a visitor who has not signed in may open. A private dataset, a public dataset in a private project and the records of an unpublished dataset are never counted or named. A section with nothing to show, such as the latest datasets on a new portal, is left out.
+Every section shows only what a visitor who has not signed in may open. A private dataset and the records of an unpublished dataset are never counted or named. A section with nothing to show, such as the latest datasets on a new portal, is left out.
 
 ## A section of your own
 
@@ -53,7 +53,7 @@ FairDM routes from `config.urls` unless `DJANGO_ROOT_URLCONF` names another modu
 :::{admonition} A section may show only public records
 :class: warning
 
-The landing page is open to everyone. A method you override must return only records a visitor who has not signed in may open, which is what `get_visible()` gives. Starting from `Dataset.objects.all()` would put private datasets on the front page.
+The landing page is open to everyone. A method you override must return only records a visitor who has not signed in may open, which is what `released()` gives. Starting from `Dataset.all_objects.all()` would put private datasets on the front page.
 :::
 
 ## The theme

@@ -21,7 +21,7 @@ def seed():
 def counts():
     """What the command leaves behind: names, and how many records each dataset holds."""
     return {
-        "projects": sorted(Project.objects.values_list("name", flat=True)),
+        "projects": sorted(Project.all_objects.values_list("name", flat=True)),
         "datasets": sorted(Dataset.all_objects.values_list("name", flat=True)),
         "samples": sorted(
             Dataset.all_objects.annotate(n=Count("samples")).values_list("name", "n")
@@ -42,7 +42,7 @@ class TestSeedRecordLists:
         with pytest.raises(CommandError):
             seed()
 
-        assert not Project.objects.filter(name=MAIN).exists()
+        assert not Project.all_objects.filter(name=MAIN).exists()
 
     @pytest.mark.slow
     def test_run_twice_it_creates_each_record_once(self):
@@ -52,4 +52,4 @@ class TestSeedRecordLists:
         seed()
 
         assert counts() == first
-        assert Project.objects.filter(name=MAIN).count() == 1
+        assert Project.all_objects.filter(name=MAIN).count() == 1

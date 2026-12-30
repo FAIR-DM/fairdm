@@ -104,6 +104,11 @@ class TestDatasetExamples:
         )
         assert Dataset.all_objects.filter(pk=dataset.pk).exists()
 
+    def test_a_published_dataset_cannot_be_made_private(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
+
+        assert dataset_examples.publish(dataset) == (True, True)
+
     def test_an_unpublished_dataset_is_deleted(self):
         dataset = DatasetFactory(published=False)
 
@@ -152,13 +157,17 @@ class TestProjectExamples:
     def test_date_types_are_start_then_end(self):
         assert project_examples.date_types() == ["start", "end"]
 
-    def test_delete_is_refused_while_a_public_dataset_remains(self, project):
-        DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+    def test_delete_is_refused_while_a_published_dataset_remains(self, project):
+        DatasetFactory(project=project, published=True)
 
         assert project_examples.delete(project) == (
-            "Cannot delete project: 1 public dataset must be made private "
-            "or deleted first."
+            "A published dataset cannot be deleted: other people may cite it."
         )
+
+    def test_delete_goes_through_for_a_public_unpublished_dataset(self, project):
+        DatasetFactory(project=project, visibility=Visibility.PUBLIC)
+
+        assert project_examples.delete(project) is None
 
 
 @pytest.mark.django_db

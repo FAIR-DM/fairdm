@@ -144,4 +144,4 @@ def visible_samples(request):
     """Narrow the sediment samples to those the viewer may open."""
     from sediments.models import SedimentSample
 
-    return SedimentSample.objects.visible_to(request.user)
+    return SedimentSample.all_objects.visible_to(request.user)

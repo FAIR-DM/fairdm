@@ -57,17 +57,28 @@ class TestRecordVisibilityMixin:
         released = make(DatasetFactory(visibility=Visibility.PUBLIC, published=True))
         make(DatasetFactory(visibility=Visibility.PUBLIC, published=False))
 
-        assert set(model.objects.visible_to(AnonymousUser())) == {released}
+        assert set(model.all_objects.visible_to(AnonymousUser())) == {released}
 
-    def test_a_visitor_sees_no_record_in_a_private_project(self, model, make):
+    def test_a_private_project_does_not_hide_its_public_published_datasets_records(
+        self, model, make
+    ):
         project = ProjectFactory(visibility=Visibility.PRIVATE)
-        make(
+        released = make(
             DatasetFactory(
                 project=project, visibility=Visibility.PUBLIC, published=True
             )
         )
 
-        assert not model.objects.visible_to(AnonymousUser()).exists()
+        assert set(model.all_objects.visible_to(AnonymousUser())) == {released}
+
+    def test_a_visitor_sees_no_record_of_a_private_published_dataset(self, model, make):
+        dataset = DatasetFactory(visibility=Visibility.PRIVATE)
+        Dataset.all_objects.filter(pk=dataset.pk).update(
+            visibility=Visibility.PRIVATE, published=True
+        )
+        make(Dataset.all_objects.get(pk=dataset.pk))
+
+        assert not model.all_objects.visible_to(AnonymousUser()).exists()
 
     def test_a_team_member_also_sees_their_datasets_records(self, model, make):
         held = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
@@ -76,7 +87,7 @@ class TestRecordVisibilityMixin:
         user = PersonFactory(is_active=True)
         ContributionFactory(content_object=held, contributor=user, level=VIEW)
 
-        assert set(model.objects.visible_to(user)) == {mine}
+        assert set(model.all_objects.visible_to(user)) == {mine}
 
     def test_a_level_on_the_project_above_the_dataset_shows_its_records(
         self, model, make
@@ -90,7 +101,7 @@ class TestRecordVisibilityMixin:
         user = PersonFactory(is_active=True)
         ContributionFactory(content_object=project, contributor=user, level=VIEW)
 
-        assert set(model.objects.visible_to(user)) == {mine}
+        assert set(model.all_objects.visible_to(user)) == {mine}
 
     def test_a_person_listed_only_on_one_record_sees_it_and_not_its_siblings(
         self, model, make
@@ -101,7 +112,7 @@ class TestRecordVisibilityMixin:
         user = PersonFactory(is_active=True)
         ContributionFactory(content_object=mine, contributor=user, level=VIEW)
 
-        assert set(model.objects.visible_to(user)) == {mine}
+        assert set(model.all_objects.visible_to(user)) == {mine}
 
     def test_a_stored_guardian_row_alone_shows_nothing(self, model, make):
         held = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
@@ -110,7 +121,7 @@ class TestRecordVisibilityMixin:
         assign_perm("view_dataset", user, held)
         assign_perm("change_dataset", user, held)
 
-        assert not model.objects.visible_to(user).exists()
+        assert not model.all_objects.visible_to(user).exists()
 
     def test_published_keeps_the_records_of_published_datasets(self, model, make):
         kept = make(DatasetFactory(published=True))
@@ -126,7 +137,7 @@ class TestRecordVisibilityMixin:
         measured = XRFMeasurementFactory(dataset=released, sample=_sample(private))
         XRFMeasurementFactory(dataset=private, sample=_sample(released))
 
-        assert set(Measurement.objects.visible_to(AnonymousUser())) == {measured}
+        assert set(Measurement.all_objects.visible_to(AnonymousUser())) == {measured}
 
 
 @pytest.fixture
@@ -308,10 +319,10 @@ class TestModelWideRights:
     def test_a_direct_grant_shows_no_private_sample(self, tree, holder, codename):
         person = direct_grant(holder, codename)
 
-        assert tree["sample"] not in Sample.objects.visible_to(person)
+        assert tree["sample"] not in Sample.all_objects.visible_to(person)
 
     def test_a_data_curator_sees_every_sample(self, tree, holder):
-        assert tree["sample"] in Sample.objects.visible_to(curator(holder))
+        assert tree["sample"] in Sample.all_objects.visible_to(curator(holder))
 
     def test_a_direct_grant_shows_no_private_dataset(self, tree, holder):
         person = direct_grant(holder, "view_dataset")
@@ -357,10 +368,18 @@ class TestDatasetQuerySetVisibleTo:
 
         assert list(Dataset.all_objects.visible_to(None)) == [public]
 
-    def test_a_private_project_hides_a_public_dataset_from_a_visitor(self):
-        DatasetFactory(
+    def test_a_private_project_does_not_hide_a_public_dataset_from_a_visitor(self):
+        public = DatasetFactory(
             visibility=Visibility.PUBLIC,
             project=ProjectFactory(visibility=Visibility.PRIVATE),
+        )
+
+        assert list(Dataset.all_objects.visible_to(None)) == [public]
+
+    def test_a_public_project_does_not_show_a_private_dataset_to_a_visitor(self):
+        DatasetFactory(
+            visibility=Visibility.PRIVATE,
+            project=ProjectFactory(visibility=Visibility.PUBLIC),
         )
 
         assert not Dataset.all_objects.visible_to(None).exists()
@@ -396,3 +415,107 @@ class TestDatasetQuerySetVisibleTo:
         visible = Dataset.all_objects.filter(project=project).visible_to(superuser)
 
         assert list(visible) == [inside]
+
+
+@pytest.mark.django_db
+class TestProjectQuerySetVisibleTo:
+    def test_a_visitor_sees_a_public_project_and_not_a_private_one(self):
+        public = ProjectFactory(visibility=Visibility.PUBLIC)
+        ProjectFactory(visibility=Visibility.PRIVATE)
+
+        assert list(Project.all_objects.visible_to(None)) == [public]
+
+    def test_a_level_on_a_private_project_makes_it_visible(self):
+        held = ProjectFactory(visibility=Visibility.PRIVATE)
+        ProjectFactory(visibility=Visibility.PRIVATE)
+        person = PersonFactory(is_active=True)
+        ContributionFactory(content_object=held, contributor=person, level=VIEW)
+
+        assert list(Project.all_objects.visible_to(person)) == [held]
+
+    def test_a_level_on_a_dataset_alone_does_not_show_its_private_project(self):
+        project = ProjectFactory(visibility=Visibility.PRIVATE)
+        dataset = DatasetFactory(project=project, visibility=Visibility.PRIVATE)
+        person = PersonFactory(is_active=True)
+        ContributionFactory(content_object=dataset, contributor=person, level=VIEW)
+
+        assert not Project.all_objects.visible_to(person).exists()
+
+    def test_a_portal_wide_right_shows_every_project(self):
+        private = ProjectFactory(visibility=Visibility.PRIVATE)
+
+        assert private in Project.all_objects.visible_to(UserFactory(is_superuser=True))
+
+
+@pytest.mark.django_db
+class TestDefaultManagersHidePrivateRows:
+    """``objects`` holds what everyone may see; ``all_objects`` holds every row."""
+
+    def test_projects(self):
+        public = ProjectFactory(visibility=Visibility.PUBLIC)
+        private = ProjectFactory(visibility=Visibility.PRIVATE)
+
+        assert list(Project.objects.all()) == [public]
+        assert set(Project.all_objects.all()) == {public, private}
+
+    def test_datasets_whatever_their_projects_visibility(self):
+        public = DatasetFactory(
+            visibility=Visibility.PUBLIC,
+            project=ProjectFactory(visibility=Visibility.PRIVATE),
+        )
+        DatasetFactory(visibility=Visibility.PRIVATE)
+
+        assert list(Dataset.objects.all()) == [public]
+        assert Dataset.all_objects.count() == 2
+
+    @pytest.mark.parametrize("make", [_sample, _measurement])
+    def test_samples_and_measurements_of_public_published_datasets_only(self, make):
+        released = make(DatasetFactory(visibility=Visibility.PUBLIC, published=True))
+        unpublished = make(
+            DatasetFactory(visibility=Visibility.PUBLIC, published=False)
+        )
+        private = make(DatasetFactory(visibility=Visibility.PRIVATE, published=False))
+        model = type(released).type_of
+
+        assert list(model.objects.all()) == [released]
+        assert set(model.all_objects.all()) == {released, unpublished, private}
+
+    def test_a_datasets_samples_follow_the_default_manager(self):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
+        _sample(dataset)
+
+        assert not dataset.samples.exists()
+        assert Sample.all_objects.filter(dataset=dataset).count() == 1
+
+
+@pytest.mark.django_db
+class TestIsVisibleTo:
+    """Each record answers the same question its kind's ``visible_to`` does."""
+
+    def test_a_public_dataset_in_a_private_project_is_visible_to_a_visitor(self):
+        dataset = DatasetFactory(
+            visibility=Visibility.PUBLIC,
+            project=ProjectFactory(visibility=Visibility.PRIVATE),
+        )
+
+        assert dataset.is_visible_to(AnonymousUser())
+        assert not dataset.project.is_visible_to(AnonymousUser())
+
+    @pytest.mark.parametrize("make", [_sample, _measurement])
+    def test_a_record_is_visible_once_its_dataset_is_public_and_published(self, make):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
+        record = make(dataset)
+        assert not record.is_visible_to(AnonymousUser())
+
+        Dataset.all_objects.filter(pk=dataset.pk).update(published=True)
+        record = type(record).type_of.all_objects.get(pk=record.pk)
+
+        assert record.is_visible_to(AnonymousUser())
+
+    def test_a_level_on_the_record_makes_it_visible(self):
+        sample = _sample(DatasetFactory(visibility=Visibility.PRIVATE))
+        person = PersonFactory(is_active=True)
+        ContributionFactory(content_object=sample, contributor=person, level=VIEW)
+
+        assert sample.is_visible_to(person)
+        assert not sample.dataset.is_visible_to(person)

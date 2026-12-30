@@ -115,7 +115,7 @@ class RecordResource(LocatedResourceMixin, resources.ModelResource):
         self.row_number = kwargs["row_number"]
         portal_id = CellWidget.text_of(row.get("portal_id"))
         self.located = (
-            self.base_model.objects.filter(uuid=portal_id).first()
+            self.base_model.all_objects.filter(uuid=portal_id).first()
             if portal_id
             else None
         )
@@ -191,7 +191,7 @@ class RecordResource(LocatedResourceMixin, resources.ModelResource):
         if not local_id:
             return None
         matches = list(
-            model.objects.filter(dataset=self.dataset, local_id=local_id)[:2]
+            model.all_objects.filter(dataset=self.dataset, local_id=local_id)[:2]
         )
         if len(matches) > 1:
             raise RowProblem(

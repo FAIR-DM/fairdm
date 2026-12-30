@@ -507,7 +507,12 @@ The tasks in {py:mod}`fairdm.contrib.import_export.tasks` run on the portal's Ce
 ### `can_import`
 
 - **Signature**: `can_import(request, dataset)`
-- **Returns**: Whether the person holds `import_data` on the dataset, the check every page uses
+- **Returns**: Whether the person holds `import_data` on the dataset and the dataset is not published, the check the start page and the column-matching page use. A published dataset offers no **Import** button or dialog, and a file checked or imported after publication is refused: the job ends as failed with "The dataset has been published, so no file can be imported into it.", and an undo asked for is refused with "The dataset has been published, so this import can no longer be undone."
+
+### `can_see_imports`
+
+- **Signature**: `can_see_imports(request, dataset)`
+- **Returns**: Whether the person holds `import_data` on the dataset, the check for past imports, job pages and the template download. A published dataset keeps these readable, and the type templates and Table Schema can still be downloaded
 
 ### `records_url`
 

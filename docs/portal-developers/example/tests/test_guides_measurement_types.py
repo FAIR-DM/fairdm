@@ -86,5 +86,5 @@ class TestRegisteringTheType:
     def test_measurements_are_read_at_either_level(self):
         measurement = GrainSizeMeasurementFactory()
 
-        assert type(Measurement.objects.get()) is GrainSizeMeasurement
-        assert list(GrainSizeMeasurement.objects.all()) == [measurement]
+        assert type(Measurement.all_objects.get()) is GrainSizeMeasurement
+        assert list(GrainSizeMeasurement.all_objects.all()) == [measurement]

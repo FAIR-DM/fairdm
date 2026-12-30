@@ -7,10 +7,9 @@ from django.utils.translation import gettext_lazy as _
 from fairdm import plugins
 from fairdm.contrib.activity.lines import ActivityLines, group_days
 from fairdm.core.dataset.models import Dataset
-from fairdm.core.dataset.plugins import dataset_is_visible
 from fairdm.core.project.models import Project
-from fairdm.core.project.plugins import project_is_visible
 from fairdm.plugins import Plugin
+from fairdm.plugins.access import record_is_visible
 from fairdm.plugins.mixins import PrivateRecordNotFoundMixin
 from fairdm.views import FairDMTemplateView
 
@@ -55,11 +54,11 @@ class ActivityList(PrivateRecordNotFoundMixin, Plugin, FairDMTemplateView):
 class ProjectActivity(ActivityList):
     """The full list of a project's recent activity."""
 
-    check = staticmethod(project_is_visible)
+    check = staticmethod(record_is_visible)
 
 
 @plugins.register(Dataset, menu=False)
 class DatasetActivity(ActivityList):
     """The full list of a dataset's recent activity."""
 
-    check = staticmethod(dataset_is_visible)
+    check = staticmethod(record_is_visible)

@@ -285,7 +285,7 @@ class ProjectSeed(BaseCommand):
 
     def showcase(self, users, keywords):
         owner = self.organization("Karlsruhe Institute of Technology")
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name=SHOWCASE,
             status=ProjectStatus.IN_PROGRESS,
             visibility=Visibility.PUBLIC,
@@ -376,9 +376,9 @@ class ProjectSeed(BaseCommand):
                 for factory in measurement_factories:
                     for _ in range(random.randint(1, 3)):
                         lab_name(factory(sample=sample, dataset=dataset))
-            self.backdate(Sample.objects.filter(dataset=dataset), start, now)
+            self.backdate(Sample.all_objects.filter(dataset=dataset), start, now)
             self.backdate(
-                Measurement.objects.filter(dataset=dataset),
+                Measurement.all_objects.filter(dataset=dataset),
                 start + timedelta(days=60),
                 now,
             )
@@ -386,7 +386,7 @@ class ProjectSeed(BaseCommand):
                 added=start + timedelta(days=90 * index),
                 modified=now - timedelta(days=random.randint(1, 120)),
             )
-        Project.objects.filter(pk=project.pk).update(
+        Project.all_objects.filter(pk=project.pk).update(
             added=start, modified=now - timedelta(days=2)
         )
         return project
@@ -422,7 +422,7 @@ class ProjectSeed(BaseCommand):
     def new_team(self, users):
         """Create an empty project and dataset on the teams of ``regular.user2`` and ``staff.user``."""
         second = create_accounts(SEED_ACCOUNTS)["regular.user2"]
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name=NEW_TEAM,
             status=ProjectStatus.CONCEPT,
             visibility=Visibility.PUBLIC,
@@ -437,7 +437,7 @@ class ProjectSeed(BaseCommand):
         grant_team_rights(users["staff.user"], project, dataset)
 
     def empty(self, users):
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name=EMPTY,
             status=ProjectStatus.CONCEPT,
             visibility=Visibility.PRIVATE,
@@ -449,7 +449,7 @@ class ProjectSeed(BaseCommand):
         grant_team_rights(users["staff.user"], project)
 
     def sparse(self, users):
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name=SPARSE,
             status=ProjectStatus.IN_PROGRESS,
             visibility=Visibility.PUBLIC,

@@ -32,6 +32,7 @@ from fairdm.contrib.formats.addresses import format_address
 from fairdm.contrib.formats.registry import formats as format_list
 from fairdm.contrib.formats.writers.citation import written
 from fairdm.contributors.choices import ContributionLevel
+from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import (
     Sample,
@@ -215,7 +216,9 @@ class TestOverviewFollowsItsDataset:
     def test_a_visitor_gets_not_found_unless_the_dataset_is_public_and_published(
         self, client, public, published
     ):
-        sample = RockSampleFactory(dataset=_dataset(public=public, published=published))
+        dataset = _dataset(public=public, published=False)
+        Dataset.all_objects.filter(pk=dataset.pk).update(published=published)
+        sample = RockSampleFactory(dataset=dataset)
 
         assert client.get(sample.get_absolute_url()).status_code == 404
 
@@ -298,7 +301,7 @@ class TestOverviewMeasurements:
             4, dataset=rock.dataset, sample=rock
         )
         for minute, measurement in enumerate(measurements):
-            Measurement.objects.filter(pk=measurement.pk).update(
+            Measurement.all_objects.filter(pk=measurement.pk).update(
                 added=datetime(2026, 1, 1, 0, minute, tzinfo=UTC)
             )
 

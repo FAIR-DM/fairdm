@@ -10,13 +10,13 @@ from loans.models import Loan
 from sediments.factories import GrainSizeMeasurementFactory, SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contributors.models import Organization
 from fairdm.contrib.import_export.definitions import get_definition
 from fairdm.contrib.import_export.exports import TableExport
 from fairdm.contrib.import_export.matching import HeadingMatcher
 from fairdm.contrib.import_export.models import ImportJob
 from fairdm.contrib.import_export.reader import FileReader
 from fairdm.contrib.import_export.runner import ImportRun
+from fairdm.contributors.models import Organization
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.factories import (
@@ -36,6 +36,13 @@ KARLSRUHE = Point(8.4037, 49.0069, srid=4326)
 def dataset():
     project = ProjectFactory(visibility=Visibility.PUBLIC)
     return DatasetFactory(project=project, visibility=Visibility.PUBLIC, published=True)
+
+
+def unpublished(dataset):
+    """Hold the data back: a dataset takes files only before it is published."""
+    type(dataset).all_objects.filter(pk=dataset.pk).update(published=False)
+    dataset.published = False
+    return dataset
 
 
 @pytest.fixture
@@ -64,7 +71,7 @@ def names(queryset):
 
 @pytest.mark.django_db
 def test_a_record_holds_its_place_as_a_point_an_elevation_and_an_uncertainty(cores):
-    sample = Sample.objects.get(pk=cores["karlsruhe"].pk)
+    sample = Sample.all_objects.get(pk=cores["karlsruhe"].pk)
 
     assert sample.location.srid == 4326
     assert sample.location.x == 8.4115
@@ -88,17 +95,17 @@ def test_the_database_refuses_an_elevation_without_a_point_and_a_negative_uncert
 
 @pytest.mark.django_db
 def test_samples_inside_an_area(cores):
-    assert names(Sample.objects.inside((8.0, 47.0, 9.0, 48.0))) == {"C-15"}
-    assert names(Sample.objects.inside((8.0, 48.0, 9.0, 50.0))) == {"C-14"}
+    assert names(Sample.all_objects.inside((8.0, 47.0, 9.0, 48.0))) == {"C-15"}
+    assert names(Sample.all_objects.inside((8.0, 48.0, 9.0, 50.0))) == {"C-14"}
     triangle = Polygon(((0, 40), (20, 40), (10, 60), (0, 40)), srid=4326)
-    assert names(Sample.objects.inside(triangle)) == {"C-14", "C-15"}
+    assert names(Sample.all_objects.inside(triangle)) == {"C-14", "C-15"}
 
 
 @pytest.mark.django_db
 def test_samples_within_a_distance_of_a_point(cores):
-    assert names(Sample.objects.within_distance(KARLSRUHE, D(km=5))) == {"C-14"}
-    assert names(Sample.objects.within_distance(KARLSRUHE, 5_000)) == {"C-14"}
-    assert names(Sample.objects.within_distance(KARLSRUHE, D(km=200))) == {
+    assert names(Sample.all_objects.within_distance(KARLSRUHE, D(km=5))) == {"C-14"}
+    assert names(Sample.all_objects.within_distance(KARLSRUHE, 5_000)) == {"C-14"}
+    assert names(Sample.all_objects.within_distance(KARLSRUHE, D(km=200))) == {
         "C-14",
         "C-15",
     }
@@ -106,7 +113,7 @@ def test_samples_within_a_distance_of_a_point(cores):
 
 @pytest.mark.django_db
 def test_samples_nearest_a_point_come_with_a_distance_and_unplaced_ones_last(cores):
-    found = list(Sample.objects.nearest(KARLSRUHE))
+    found = list(Sample.all_objects.nearest(KARLSRUHE))
 
     assert [sample.core_number for sample in found] == ["C-14", "C-15", "C-16"]
     assert round(found[0].distance.m) == 635
@@ -124,10 +131,10 @@ def test_a_lookup_combines_with_visibility_and_with_other_filters(cores, dataset
     )
     box = (8.0, 48.0, 9.0, 50.0)
 
-    assert names(Sample.objects.visible_to(None).inside(box)) == {"C-14"}
-    assert names(Sample.objects.inside(box).visible_to(None)) == {"C-14"}
-    assert names(Sample.objects.inside(box)) == {"C-14", "C-99"}
-    assert hidden.pk in Sample.objects.inside(box).values_list("pk", flat=True)
+    assert names(Sample.all_objects.visible_to(None).inside(box)) == {"C-14"}
+    assert names(Sample.all_objects.inside(box).visible_to(None)) == {"C-14"}
+    assert names(Sample.all_objects.inside(box)) == {"C-14", "C-99"}
+    assert hidden.pk in Sample.all_objects.inside(box).values_list("pk", flat=True)
 
 
 @pytest.mark.django_db
@@ -138,7 +145,7 @@ def test_loans_of_the_samples_near_a_site(cores):
     Loan.objects.create(
         sample=cores["zurich"], borrower=PersonFactory(), purpose="Isotopes"
     )
-    nearby = Sample.objects.visible_to(None).within_distance(KARLSRUHE, D(km=5))
+    nearby = Sample.all_objects.visible_to(None).within_distance(KARLSRUHE, D(km=5))
 
     assert list(Loan.objects.filter(sample__in=nearby.values("pk"))) == [near]
 
@@ -172,15 +179,15 @@ def test_a_measurement_borrows_its_samples_place_only_for_someone_who_may_open_i
     assert own.effective_location_for(None).source == "own"
 
     box = (8.0, 48.0, 9.0, 50.0)
-    assert [m.pk for m in Measurement.objects.inside(box, user=None)] == [
+    assert [m.pk for m in Measurement.all_objects.inside(box, user=None)] == [
         open_measurement.pk
     ]
-    annotated = Measurement.objects.with_effective_location(None).get(
+    annotated = Measurement.all_objects.with_effective_location(None).get(
         pk=open_measurement.pk
     )
     assert annotated.effective_location.y == 49.0094
     assert (
-        Measurement.objects.with_effective_location(None)
+        Measurement.all_objects.with_effective_location(None)
         .get(pk=secret.pk)
         .effective_location
         is None
@@ -197,7 +204,7 @@ def test_a_dataset_has_the_smallest_box_that_holds_its_places(cores, dataset):
         8.5417,
         49.0094,
     )
-    assert spatial_coverage((SedimentSample.objects.none(), "location")) is None
+    assert spatial_coverage((SedimentSample.all_objects.none(), "location")) is None
 
 
 def test_the_location_input_reads_decimal_degrees():
@@ -262,6 +269,7 @@ def run_import(dataset, raw):
 def test_a_file_places_samples_in_four_columns_and_an_export_writes_them_back(
     dataset, settings, tmp_path
 ):
+    unpublished(dataset)
     settings.MEDIA_ROOT = str(tmp_path)
     raw = (
         b"Name,Core number,Latitude,Longitude,Location elevation,Location uncertainty\n"
@@ -274,10 +282,10 @@ def test_a_file_places_samples_in_four_columns_and_an_export_writes_them_back(
     job.save()
     run.perform(PersonFactory())
 
-    placed = SedimentSample.objects.get(core_number="C-14")
+    placed = SedimentSample.all_objects.get(core_number="C-14")
     assert (placed.location.x, placed.location.y) == (8.4115, 49.0094)
     assert (placed.location_elevation, placed.location_uncertainty) == (112.5, 25)
-    assert SedimentSample.objects.get(core_number="C-15").location is None
+    assert SedimentSample.all_objects.get(core_number="C-15").location is None
 
     schema = get_definition("sedimentsample").table_schema()
     assert schema.headings[-4:] == [
@@ -287,7 +295,7 @@ def test_a_file_places_samples_in_four_columns_and_an_export_writes_them_back(
         "location_uncertainty",
     ]
     response = TableExport(schema).response(
-        SedimentSample.objects.filter(dataset=dataset), "csv", "cores"
+        SedimentSample.all_objects.filter(dataset=dataset), "csv", "cores"
     )
     lines = response.content.decode("utf-8-sig").splitlines()
     assert lines[0].endswith(
@@ -301,6 +309,7 @@ def test_a_file_places_samples_in_four_columns_and_an_export_writes_them_back(
 def test_a_row_with_one_coordinate_is_a_problem_and_nothing_is_imported(
     dataset, settings, tmp_path
 ):
+    unpublished(dataset)
     settings.MEDIA_ROOT = str(tmp_path)
     raw = b"Name,Core number,Latitude\nCore 14,C-14,49.0094\n"
 
@@ -382,7 +391,7 @@ def test_the_input_names_what_is_missing():
 
 @pytest.mark.django_db
 def test_a_sample_is_created_with_a_point_an_elevation_and_an_uncertainty(dataset):
-    SedimentSample.objects.create(
+    SedimentSample.all_objects.create(
         name="Core 14",
         core_number="C-14",
         dataset=dataset,
@@ -391,7 +400,7 @@ def test_a_sample_is_created_with_a_point_an_elevation_and_an_uncertainty(datase
         location_uncertainty=25,
     )
 
-    assert Sample.objects.inside((8.4115, 49.0094, 9.0, 50.0)).count() == 1
+    assert Sample.all_objects.inside((8.4115, 49.0094, 9.0, 50.0)).count() == 1
 
 
 @pytest.mark.django_db

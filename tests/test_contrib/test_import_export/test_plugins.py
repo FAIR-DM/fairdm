@@ -1139,9 +1139,13 @@ class TestChooser:
         }
         rocks = entries[reverse(open_dataset, "import", type="rocksample")]
         xrf = entries[reverse(open_dataset, "import", type="xrfmeasurement")]
-        assert rocks["count"] == RockSample.objects.filter(dataset=open_dataset).count()
         assert (
-            xrf["count"] == XRFMeasurement.objects.filter(dataset=open_dataset).count()
+            rocks["count"]
+            == RockSample.all_objects.filter(dataset=open_dataset).count()
+        )
+        assert (
+            xrf["count"]
+            == XRFMeasurement.all_objects.filter(dataset=open_dataset).count()
         )
 
     def test_each_entry_names_what_a_new_record_needs(self, open_dataset):
@@ -1167,7 +1171,7 @@ class TestImportsList:
 
 def import_row_for(job, record, outcome, number, **overrides):
     """Store the row an import of the record would have left on the job."""
-    fresh = type(record).objects.get(pk=record.pk)
+    fresh = type(record).all_objects.get(pk=record.pk)
     return ImportRowFactory(
         job=job,
         number=number,
@@ -1198,8 +1202,8 @@ def imported_job(open_dataset):
     import_row_for(job, changed, Outcome.UPDATE, 2, before={"hardness_mohs": "7.0"})
     return (
         job,
-        RockSample.objects.get(pk=added.pk),
-        RockSample.objects.get(pk=changed.pk),
+        RockSample.all_objects.get(pk=added.pk),
+        RockSample.all_objects.get(pk=changed.pk),
     )
 
 
@@ -1220,8 +1224,8 @@ class TestJobUndo:
         assert response["Location"] == job_url(job)
         assert job.status == Status.UNDOING
         assert queued == [(tasks.undo_job, (job.pk, editor.pk))]
-        assert RockSample.objects.filter(pk=added.pk).exists()
-        assert str(RockSample.objects.get(pk=changed.pk).hardness_mohs) == "6.5"
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
+        assert str(RockSample.all_objects.get(pk=changed.pk).hardness_mohs) == "6.5"
 
     def test_anyone_with_the_edit_level_may_undo_not_only_who_imported(
         self, client, open_dataset, person_at, job_url, imported_job, queued
@@ -1243,14 +1247,14 @@ class TestJobUndo:
         self.post(editor_client, job_url(job))
         job.refresh_from_db()
         assert job.status == status
-        assert RockSample.objects.filter(pk=added.pk).exists()
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
         assert not queued
 
     def test_a_refusal_after_the_task_names_the_records_on_the_job_page(
         self, editor_client, editor, job_url, imported_job, queued
     ):
         job, added, changed = imported_job
-        RockSample.objects.filter(pk=changed.pk).update(rock_type="gabbro")
+        RockSample.all_objects.filter(pk=changed.pk).update(rock_type="gabbro")
         self.post(editor_client, job_url(job))
         tasks.undo_job(job.pk, editor.pk)
         label = job.rows.get(record_pk=changed.pk).label
@@ -1258,14 +1262,14 @@ class TestJobUndo:
         listed = [item.get_text() for item in page.select("[data-ie-refusal] li")]
         job.refresh_from_db()
         assert job.status == Status.IMPORTED
-        assert RockSample.objects.filter(pk=added.pk).exists()
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
         assert [text for text in listed if label in text]
 
     def test_a_changed_record_replaces_the_undo_button_with_a_note_naming_it(
         self, editor_client, job_url, imported_job
     ):
         job, _added, changed = imported_job
-        RockSample.objects.filter(pk=changed.pk).update(rock_type="gabbro")
+        RockSample.all_objects.filter(pk=changed.pk).update(rock_type="gabbro")
         page = parse(editor_client.get(job_url(job)))
         note = page.select_one("[data-ie-no-undo]")
         assert note is not None

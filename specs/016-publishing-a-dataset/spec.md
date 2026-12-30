@@ -127,7 +127,7 @@ A researcher on a published dataset's team spots a sample they would rather not 
 ### Reading what is published
 
 - `DatasetQuerySet.published()` returns the datasets whose flag is set. It is called on `Dataset.all_objects`, because the default manager leaves private datasets out (FS-012).
-- `RecordVisibilityMixin.published()` (`fairdm/core/managers.py`), on the sample and measurement querysets, returns the records whose own dataset is published (`dataset__published`), never their sample's. `Sample.objects` and `Measurement.objects` are not narrowed by publication: `published()` is a queryset method, called where it is wanted (ADR 0018).
+- `RecordVisibilityMixin.published()` (`fairdm/core/managers.py`), on the sample and measurement querysets, returns the records whose own dataset is published (`dataset__published`), never their sample's. `Sample.objects` and `Measurement.objects` hold only the records whose own dataset is public and published (`released()`); `all_objects` holds every row (ADR 0060).
 
 ### What publishing releases
 
@@ -135,7 +135,7 @@ A researcher on a published dataset's team spots a sample they would rather not 
 - Publishing a dataset makes it public, wherever the flag is set, and a published dataset cannot be made private again on its details page, through the API or in the administration interface; only a granted takedown request (US-5) unpublishes it (US-7). A published dataset is therefore always public, and its records are released.
 - A dataset that is not published releases no sample or measurement to anyone without a level on it: a visitor reads its description where it is public, and no figures, charts, map or variables drawn from its records (FS-012 US-9). Its team sees them (FS-008).
 - Nothing caches what a listing holds, so unpublishing a dataset withdraws its records at the next request.
-- **What the code does today, until https://github.com/FAIR-DM/fairdm/issues/913.** Setting the flag does not change the dataset's visibility: the administration interface saves a private dataset as published (`tests/test_core/test_dataset/test_admin.py`), and nothing refuses making a published dataset private. Most views release a record when its own dataset is public and published and no private project is above it (`released_to_everyone()`, `RecordVisibilityMixin.visible_to`, `Dataset.data_is_public`, `dataset_records_visible`), and `data_is_public` checks both fields because they are still set separately. The portal-wide listings test that the record's own dataset is published and that no private project is above it, without its visibility (`DataTableView.get_queryset`, FS-013, FS-014).
+- Marking a dataset published saves it public as well (`Dataset.save`), and `Dataset.clean` and the API serializer refuse a published dataset made private (`makes_published_private`, `published_stays_public_message`). A dataset published before that rule may still be private; `data_is_public` checks both fields, so its records stay unreleased until its visibility is changed.
 - "The dataset is public" is only a recommended item on the checklist (FS-012 US-10), because publishing makes the dataset public.
 
 ### Publishing from the dataset's page
@@ -146,8 +146,8 @@ A researcher on a published dataset's team spots a sample they would rather not 
 
 ### Deleting and taking down a published dataset
 
-- A published dataset cannot be deleted (FS-012 US-13; through the API, FS-020 US-9). On `main` nothing refuses it (https://github.com/FAIR-DM/fairdm/issues/884, https://github.com/FAIR-DM/fairdm/issues/904). Deleting a project together with its datasets is refused if any of them is published (FS-011).
-- Nor can any of its samples and measurements, by any route: their delete pages (FS-013 US-9, FS-014 US-13), the API (FS-020), the administration interface, or undoing an import, which a published dataset does not offer (FS-018 US-13) (US-8). On `main` none of these reads the `published` flag (https://github.com/FAIR-DM/fairdm/issues/913).
+- A published dataset cannot be deleted (FS-012 US-13; through the API, FS-020 US-9): a `pre_delete` receiver raises `PublishedDatasetProtect`. Deleting a project together with its datasets is refused if any of them is published (FS-011).
+- Nor can any of its samples and measurements, by any route: their delete pages (FS-013 US-9, FS-014 US-13), the API (FS-020), the administration interface, or undoing an import, which a published dataset does not offer (FS-018 US-13) (US-8). `prevent_published_record_deletion`, a `pre_delete` receiver on `Sample` and `Measurement`, raises `PublishedDatasetProtect` with the record, and the delete page, the API and the administration interface (`RecordAdminMixin`) each refuse with the reason before it is reached.
 - Removing a published dataset, or any of its records, means unpublishing it first, through a takedown request the portal's data assessors review (US-5, https://github.com/FAIR-DM/fairdm/issues/296). The request is a record of its own, not a switch. It is not built.
 - A published dataset offers no import and no undo, on its pages or anywhere else, so a file can neither add to it nor change it; its records can still be exported (FS-018 US-13). Today `can_import`, `RecordResource`, `ImportRun` and `ImportUndo` read no `published` flag (https://github.com/FAIR-DM/fairdm/issues/913).
 

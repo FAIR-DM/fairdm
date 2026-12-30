@@ -29,13 +29,10 @@ from fairdm.core.dataset.models import (
 from fairdm.core.descriptions import VocabularyDescriptionsForm
 from fairdm.core.forms import KeywordForm
 from fairdm.core.identifiers import does_not_resolve
+from fairdm.core.inlines import is_protected_by_publication
 from fairdm.core.measurement.models import Measurement, MeasurementDescription
 from fairdm.core.project.forms import ProjectForm
-from fairdm.core.project.models import (
-    Project,
-    ProjectDescription,
-    PublicDatasetsProtect,
-)
+from fairdm.core.project.models import Project, ProjectDescription
 from fairdm.core.related_records import (
     DatasetDatesInline,
     DatasetIdentifierInline,
@@ -52,7 +49,6 @@ from fairdm.plugins import registry as plugin_registry
 from fairdm.plugins import reverse as plugin_reverse
 from fairdm.plugins.access import can_open, has_perm
 from fairdm.registry import registry
-from fairdm.utils.choices import Visibility
 from fairdm.views import FairDMDeleteView, FairDMUpdateView
 
 
@@ -489,7 +485,7 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         ]
         ends = {end for item in relations for end in (item.source_id, item.target_id)}
         seen = set(
-            Sample.objects.visible_to(self.request.user)
+            Sample.all_objects.visible_to(self.request.user)
             .filter(pk__in=ends)
             .values_list("pk", flat=True)
         ) | {record.pk}
@@ -535,15 +531,12 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         context["published_objects"] = []
         context["published_unlisted"] = 0
         if model is Project:
-            public = list(record.datasets.filter(visibility=Visibility.PUBLIC))
-            if public:
-                context["protected_objects"] = public
             published = Dataset.all_objects.filter(project=record, published=True)
             context["published_objects"] = list(published.visible_to(self.request.user))
             context["published_unlisted"] = published.count() - len(
                 context["published_objects"]
             )
-        elif model is Dataset and record.published:
+        elif is_protected_by_publication(record):
             context["protected_objects"] = [record]
         if (
             context["protected_objects"]
@@ -552,11 +545,14 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         ):
             context["is_protected"] = True
             context["form"] = None
-            context["protected_kind"] = (
-                "published"
-                if model is Dataset
-                else self.protected_kind(context["protected_objects"])
-            )
+            if model is Dataset:
+                context["protected_kind"] = "published"
+            elif model in {Sample, Measurement} and record.dataset.published:
+                context["protected_kind"] = "published_record"
+            else:
+                context["protected_kind"] = self.protected_kind(
+                    context["protected_objects"]
+                )
             listed, unlisted = self.split_protected(context["protected_objects"])
             context["protected_objects"] = listed
             context["protected_unlisted"] = unlisted
@@ -574,11 +570,10 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
             protected: The objects that stop the deletion.
 
         Returns:
-            ``"measurements"`` or ``"datasets"`` when every object is one, else ``"records"``.
+            ``"measurements"`` when every object is one, else ``"records"``.
         """
-        for kind, model in (("measurements", Measurement), ("datasets", Dataset)):
-            if all(isinstance(item, model) for item in protected):
-                return kind
+        if all(isinstance(item, Measurement) for item in protected):
+            return "measurements"
         return "records"
 
     def split_protected(self, protected):
@@ -596,7 +591,7 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
         measurements = [item for item in protected if isinstance(item, Measurement)]
         others = [item for item in protected if not isinstance(item, Measurement)]
         seen = set(
-            Measurement.objects.visible_to(self.request.user)
+            Measurement.all_objects.visible_to(self.request.user)
             .filter(pk__in=[item.pk for item in measurements])
             .values_list("pk", flat=True)
         )
@@ -646,15 +641,12 @@ class DeleteRecord(RecordEditingPage, FairDMDeleteView):
             return super().form_valid(form)
         except PublishedDatasetProtect:
             # The dataset may have been published after this request read it.
-            if isinstance(self.base_object, Dataset):
-                self.base_object.refresh_from_db(fields=["published"])
-            return self.render_to_response(
-                self.get_context_data(object=self.base_object)
-            )
-        except PublicDatasetsProtect:
-            return self.render_to_response(
-                self.get_context_data(object=self.base_object)
-            )
+            record = self.base_object
+            if isinstance(record, Dataset):
+                record.refresh_from_db(fields=["published"])
+            elif hasattr(record, "dataset"):
+                record.dataset.refresh_from_db(fields=["published"])
+            return self.render_to_response(self.get_context_data(object=record))
 
 
 EDITING_PAGES = (

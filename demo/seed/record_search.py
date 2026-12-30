@@ -202,10 +202,10 @@ class RecordSearchSeed:
 
     def projects_and_datasets(self, regular, people):
         """Return the datasets by name: two private ones the regular user manages and public ones."""
-        private, _ = Project.objects.get_or_create(
+        private, _ = Project.all_objects.get_or_create(
             name=PRIVATE_PROJECT, defaults={"visibility": Visibility.PRIVATE}
         )
-        public, _ = Project.objects.get_or_create(
+        public, _ = Project.all_objects.get_or_create(
             name=PUBLIC_PROJECT, defaults={"visibility": Visibility.PUBLIC}
         )
         grant_team_rights(regular, private)
@@ -237,9 +237,9 @@ class RecordSearchSeed:
         """Add twelve rock samples with local IDs to a dataset, the first three with an IGSN."""
         for number in range(1, 13):
             name = f"Spring AS-{number:03d}"
-            sample = RockSample.objects.filter(name=name, dataset=dataset).first()
+            sample = RockSample.all_objects.filter(name=name, dataset=dataset).first()
             if sample is None:
-                sample = RockSample.objects.create(
+                sample = RockSample.all_objects.create(
                     name=name,
                     dataset=dataset,
                     local_id=f"AS25-{number:03d}",
@@ -281,7 +281,7 @@ class RecordSearchSeed:
         Returns:
             The dataset.
         """
-        project, _ = Project.objects.get_or_create(
+        project, _ = Project.all_objects.get_or_create(
             name=PUBLIC_PROJECT, defaults={"visibility": Visibility.PUBLIC}
         )
         dataset, _ = Dataset.all_objects.get_or_create(
@@ -293,10 +293,10 @@ class RecordSearchSeed:
             },
         )
         rock_type = ContentType.objects.get_for_model(RockSample)
-        held = Sample.objects.filter(dataset=dataset).count()
+        held = Sample.all_objects.filter(dataset=dataset).count()
         for start in range(held + 1, count + 1, BATCH_SIZE):
             stop = min(start + BATCH_SIZE, count + 1)
-            created = Sample.objects.bulk_create(
+            created = Sample.all_objects.bulk_create(
                 [
                     Sample(
                         name=f"Core sample {number:06d}",

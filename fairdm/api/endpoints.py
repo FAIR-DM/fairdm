@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
-from django.db.models import ForeignKey, ManyToManyField
+from django.db.models import ForeignKey, ManyToManyField, Prefetch
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework.filters import OrderingFilter
 
@@ -84,7 +84,8 @@ def load_relations(queryset, serializer_cls):
     Returns:
         The queryset with each foreign key and one-to-one among the serializer's fields
         selected and each many-to-many prefetched, apart from the parents it already
-        loads.
+        loads. A many-to-many to a project, dataset, sample or measurement holds every
+        related record, private ones included.
     """
     model = queryset.model
     declared = serializer_cls.Meta.fields
@@ -102,7 +103,12 @@ def load_relations(queryset, serializer_cls):
         except FieldDoesNotExist:
             continue
         if isinstance(field, ManyToManyField):
-            prefetched.append(name)
+            target = field.related_model
+            if hasattr(target, "all_objects"):
+                # Every related record: a reference decides which ones to show.
+                prefetched.append(Prefetch(name, queryset=target.all_objects.all()))
+            else:
+                prefetched.append(name)
         elif isinstance(field, ForeignKey):
             selected.append(name)
     return queryset.select_related(*selected).prefetch_related(*prefetched)
@@ -141,7 +147,7 @@ def generate_viewset(config: Any, base_class: type = BaseViewSet) -> type:
     # Via the accessor so a configuration overriding get_filterset_class() is honoured.
     filterset_class = config.get_filterset_class()
 
-    queryset = model.objects.all()
+    queryset = model.all_objects.all()
     if hasattr(queryset, "non_polymorphic"):
         queryset = queryset.non_polymorphic()
     if hasattr(serializer_cls, "load_related"):

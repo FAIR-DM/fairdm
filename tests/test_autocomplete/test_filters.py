@@ -27,7 +27,7 @@ class TestRecordMultipleFilter:
             "third": make_dataset(
                 "Third", visibility=Visibility.PUBLIC, published=True
             ),
-            "private": make_dataset("Hidden", published=True),
+            "private": make_dataset("Hidden"),
         }
         datasets["samples"] = {
             key: CustomSampleFactory(dataset=dataset, name=f"Sample of {key}")
@@ -62,7 +62,7 @@ class TestRecordMultipleFilter:
 
         filterset = SampleFilter(
             data={"dataset": [datasets["first"].pk, datasets["second"].pk]},
-            queryset=CustomSample.objects.all(),
+            queryset=CustomSample.all_objects.all(),
             request=request,
         )
 
@@ -80,7 +80,7 @@ class TestRecordMultipleFilter:
 
         filterset = SampleFilter(
             data={"dataset": [mine.pk]},
-            queryset=CustomSample.objects.all(),
+            queryset=CustomSample.all_objects.all(),
             request=request,
         )
 
@@ -141,7 +141,7 @@ class TestRecordMultipleFilter:
 
         filterset = SampleFilter(
             data={"dataset": [datasets["first"].pk]},
-            queryset=CustomSample.objects.all(),
+            queryset=CustomSample.all_objects.all(),
             request=request,
         )
 
@@ -164,7 +164,9 @@ class TestTagFilter:
 
     def filterset(self, in_request, data, user=None):
         request = in_request(user or AnonymousUser())
-        return ProjectFilter(data=data, queryset=Project.objects.all(), request=request)
+        return ProjectFilter(
+            data=data, queryset=Project.all_objects.all(), request=request
+        )
 
     def test_two_chosen_tags_narrow_the_list_to_the_projects_with_either(
         self, in_request, projects

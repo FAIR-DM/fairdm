@@ -195,7 +195,7 @@ class TestCredit:
         self, record_chain, somebody
     ):
         real = record_chain.sample
-        base = real.type_of.objects.non_polymorphic().get(pk=real.pk)
+        base = real.type_of.all_objects.non_polymorphic().get(pk=real.pk)
 
         Crediting(base).credit(somebody)
 
@@ -1189,7 +1189,7 @@ class TestCreditThroughABaseClassInstance:
 
     @pytest.fixture
     def base(self, real):
-        return real.type_of.objects.non_polymorphic().get(pk=real.pk)
+        return real.type_of.all_objects.non_polymorphic().get(pk=real.pk)
 
     def test_the_crediting_service_grants_the_level_on_the_real_record(
         self, real, base, somebody

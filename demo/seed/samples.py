@@ -72,7 +72,7 @@ class SampleSeed(BaseCommand):
         users = example_accounts()
         remove_own_projects([PROJECT], users)
 
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name=PROJECT,
             status=ProjectStatus.IN_PROGRESS,
             visibility=Visibility.PUBLIC,

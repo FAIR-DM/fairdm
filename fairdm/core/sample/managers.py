@@ -2,7 +2,11 @@
 
 from polymorphic.managers import PolymorphicQuerySet
 
-from fairdm.core.managers import RecordVisibilityMixin
+from fairdm.core.managers import (
+    PolymorphicManager,
+    RecordVisibilityMixin,
+    ReleasedRecordsManager,
+)
 from fairdm.location.managers import LocatedQuerySet
 
 
@@ -185,3 +189,10 @@ class SampleQuerySet(LocatedQuerySet, RecordVisibilityMixin, PolymorphicQuerySet
             return self.none()
 
         return self.filter(id__in=ancestor_ids)
+
+
+class SampleManager(
+    ReleasedRecordsManager,
+    PolymorphicManager.from_queryset(SampleQuerySet),  # type: ignore[misc]
+):
+    """The default manager for ``Sample``: samples released to everyone."""

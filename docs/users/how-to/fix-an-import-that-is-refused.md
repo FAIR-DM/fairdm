@@ -52,7 +52,14 @@ The check marks rows **Left out** when **What the file may do** rules them out, 
 
 To add new rows and update existing ones in one go, upload the file again and choose **Add new records and update existing ones**. An import changes only the dataset you started it from, so import rows for another dataset's records from that dataset's page.
 
+## The dataset has been published
+
+A file checked or imported after its dataset was published is refused, and the import ends as failed with **The dataset has been published, so no file can be imported into it.** A published dataset can't take new records, because other people may cite it. A mistake in its records is recorded in the dataset's [withdrawal date](../guides/editing-and-deleting.md#record-key-dates) instead.
+
 ## The undo is refused
+
+An undo on a published dataset's import is refused with **The dataset has been published, so this import can no longer be undone.** For any other dataset:
+
 
 You see **This import can no longer be undone:** with up to twenty records in the way. Someone edited, deleted or added measurements to a record after the import, and undoing would throw that work away.
 

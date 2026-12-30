@@ -229,7 +229,7 @@ class RecordListSeed(BaseCommand):
         Returns:
             The project.
         """
-        return Project.objects.create(
+        return Project.all_objects.create(
             name=name,
             status=ProjectStatus.IN_PROGRESS,
             visibility=visibility,

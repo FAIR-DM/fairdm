@@ -108,17 +108,17 @@ On a plugin page `object` is the record. The link is `c-button`, FairDM's own co
 
 ## Records people may see
 
-Opening a record and seeing it are separate questions. A sample or measurement is released when its own dataset is public and published and no private project holds that dataset. A level on the record, or on its dataset or project, shows it as well. `visible_to` puts both rules in one queryset:
+Opening a record and seeing it are separate questions. A sample or measurement is released when its own dataset is public and published, whatever its dataset's project says. A level on the record, or on its dataset or project, shows it as well. `visible_to` puts both rules in one queryset:
 
 ```pycon
 >>> from fairdm.core.sample.models import Sample
->>> set(Sample.objects.visible_to(None)) == {released}
+>>> set(Sample.all_objects.visible_to(None)) == {released}
 True
->>> set(Sample.objects.visible_to(team)) == {released, hidden}
+>>> set(Sample.all_objects.visible_to(team)) == {released, hidden}
 True
 ```
 
-A visitor and a stranger get the released samples only. Someone credited on one sample sees that sample and not its siblings. A user whom a portal role reaches on every dataset sees everything. The dataset queryset has the same method, called on `Dataset.all_objects`, because the [`Dataset.objects` manager](records.md#managers-and-visibility) leaves out private datasets.
+A visitor and a stranger get the released samples only. Someone credited on one sample sees that sample and not its siblings. A user whom a portal role reaches on every dataset sees everything. Every kind has the same method, projects included, and you call it on `all_objects`, because the [default manager](records.md#managers-and-visibility) has already left out what is not released and no method widens a narrowed query. `record.is_visible_to(user)` gives the same answer for one record, and is what the pages, the plugin checks and the API ask.
 
 Two more queryset methods read levels. `with_level(user, level)` returns the records on which a user holds at least that level. `accessible_to(user, level)` adds every record when a shipped role's right reaches them all, and is what choice lists and filters offer. Use them in place of django-guardian's `get_objects_for_user`, which finds nothing for the four core models.
 

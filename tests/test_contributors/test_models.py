@@ -1193,7 +1193,9 @@ class TestOrganizationCardCounts:
 
 
 class TestGetVisibleContributions:
-    def test_a_visitor_gets_the_public_records_only(self, credited_world):
+    def test_a_visitor_gets_the_released_records_whatever_their_project(
+        self, credited_world
+    ):
         world = credited_world
 
         contributions = world.person.get_visible_contributions(AnonymousUser())
@@ -1203,6 +1205,9 @@ class TestGetVisibleContributions:
             world.public_dataset,
             world.public_sample,
             world.public_measurement,
+            world.dataset_in_private_project,
+            world.sample_in_private_project,
+            world.measurement_in_private_project,
         )
 
     def test_the_person_gets_what_a_visitor_gets(self, credited_world):
@@ -1227,7 +1232,7 @@ class TestGetVisibleContributions:
 
         assert _credited(world.private_project).isdisjoint(_records(contributions))
 
-    def test_a_sample_and_a_measurement_inside_a_private_project_are_left_out_for_its_team(
+    def test_records_inside_a_private_project_are_listed_for_its_team(
         self, credited_world
     ):
         world = credited_world
@@ -1245,9 +1250,12 @@ class TestGetVisibleContributions:
 
         records = _records(world.person.get_visible_contributions(member))
 
-        assert _credited(
-            world.sample_in_private_project, world.measurement_in_private_project
-        ).isdisjoint(records)
+        assert (
+            _credited(
+                world.sample_in_private_project, world.measurement_in_private_project
+            )
+            <= records
+        )
 
     def test_a_sample_in_a_private_dataset_follows_who_may_open_the_dataset(
         self, credited_world
@@ -1278,12 +1286,15 @@ class TestPublicRecordSources:
 
         assert set(world.person.get_public_projects()) == {world.public_project}
 
-    def test_the_public_datasets_leave_out_private_ones_and_those_in_private_projects(
+    def test_the_public_datasets_leave_out_private_ones_whatever_their_project(
         self, credited_world
     ):
         world = credited_world
 
-        assert set(world.person.get_public_datasets()) == {world.public_dataset}
+        assert set(world.person.get_public_datasets()) == {
+            world.public_dataset,
+            world.dataset_in_private_project,
+        }
 
     def test_a_dataset_with_no_project_is_public_when_it_is_public(self, db):
         person = PersonFactory()
@@ -1301,7 +1312,15 @@ class TestVisibleRoleCounts:
 
         counts = world.person.get_role_counts(contributions)
 
-        assert set(counts) == {"Creator", "Data Collector", "Collector", "Support"}
+        assert set(counts) == {
+            "Creator",
+            "Data Collector",
+            "Collector",
+            "Support",
+            "Producer",
+            "Preparer",
+            "Collection",
+        }
 
     def test_each_role_counts_the_records_it_is_held_on(self, credited_world):
         world = credited_world
@@ -1327,8 +1346,19 @@ class TestVisibleCollaborators:
             world.person.get_collaborators(contributions=contributions)
         )
 
-        assert world.private_mate not in collaborators
         assert world.private_dataset_mate not in collaborators
+
+    def test_a_collaborator_on_released_records_of_a_private_project_is_present(
+        self, credited_world
+    ):
+        world = credited_world
+        contributions = world.person.get_visible_contributions(AnonymousUser())
+
+        collaborators = list(
+            world.person.get_collaborators(contributions=contributions)
+        )
+
+        assert world.private_mate in collaborators
 
     def test_the_most_frequent_collaborator_comes_first(self, credited_world):
         world = credited_world
@@ -1338,8 +1368,9 @@ class TestVisibleCollaborators:
             world.person.get_collaborators(contributions=contributions)
         )
 
-        assert collaborators == [world.open_mate, world.sample_mate]
-        assert collaborators[0].collaboration_count == 2
+        assert set(collaborators[:2]) == {world.open_mate, world.private_mate}
+        assert [c.collaboration_count for c in collaborators] == [2, 2, 1]
+        assert collaborators[2] == world.sample_mate
 
     def test_collaborators_with_the_same_count_are_ordered_by_name(self, db):
         person = PersonFactory()
@@ -1711,14 +1742,12 @@ class TestOrganizationPublicRecordSources:
         assert set(datasets) == {inside, inside_credited, credited}
         assert len(datasets) == 3
 
-    def test_a_dataset_in_a_private_project_is_left_out_even_when_it_owns_the_project(
-        self,
-    ):
+    def test_a_public_dataset_in_a_private_project_it_owns_is_listed(self):
         organization = OrganizationFactory()
         private = ProjectFactory(owner=organization, visibility=Visibility.PRIVATE)
-        DatasetFactory(project=private, visibility=Visibility.PUBLIC)
+        shown = DatasetFactory(project=private, visibility=Visibility.PUBLIC)
 
-        assert list(organization.get_public_datasets()) == []
+        assert list(organization.get_public_datasets()) == [shown]
 
     def test_what_its_members_are_credited_on_is_not_its_own(self):
         organization = OrganizationFactory()

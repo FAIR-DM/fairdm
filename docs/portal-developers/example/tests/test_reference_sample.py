@@ -174,7 +174,7 @@ class TestEntries:
 
     def test_the_polymorphic_filters_take_the_types_as_positional_arguments(self):
         text = page()
-        queryset = Sample.objects.all()
+        queryset = Sample.all_objects.all()
         for name in ("instance_of", "not_instance_of"):
             signature = plain_signature(getattr(queryset, name), name)
             assert f"- **Signature**: `{signature}`" in text
@@ -198,7 +198,8 @@ class TestEntries:
             "within_distance",
             "nearest",
             "published",
-            "outside_private_projects",
+            "released",
+            "with_open_parents",
             "visible_to",
             "with_level",
             "accessible_to",

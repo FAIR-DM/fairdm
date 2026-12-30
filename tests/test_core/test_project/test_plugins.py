@@ -943,8 +943,8 @@ class TestOverviewCharts:
         # The page reads the type through the cache, which outlives the test's rollback.
         request.addfinalizer(ContentType.objects.clear_cache)
         stale = ContentType.objects.create(app_label="demo", model="removedsample")
-        sample = Sample.objects.filter(dataset=overview_showcase.published).first()
-        Sample.objects.filter(pk=sample.pk).update(polymorphic_ctype=stale)
+        sample = Sample.all_objects.filter(dataset=overview_showcase.published).first()
+        Sample.all_objects.filter(pk=sample.pk).update(polymorphic_ctype=stale)
 
         response = _page(client, overview_showcase.project)
 

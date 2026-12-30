@@ -117,7 +117,7 @@ class TestRegistryAutoGenerateFilters:
 class TestRegistryAutoGenerateTables:
     def test_auto_generated_table_includes_the_type_s_own_fields(self):
         config = registry.get_for_model(XRFMeasurement)
-        table = config.get_table_class()(XRFMeasurement.objects.none())
+        table = config.get_table_class()(XRFMeasurement.all_objects.none())
 
         column_names = list(table.columns.columns.keys())
         assert "sample" in column_names

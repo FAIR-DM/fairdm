@@ -23,8 +23,9 @@ The unit of citation and distribution, aligned with DataCite. A discrete body of
 and the next begins is the research team's decision, not the framework's: they may split by
 location, time, sample type, or any combination.
 
-A dataset has a visibility of its own, which decides who may open it while its project is public.
-A private project hides every dataset in it, whatever that dataset's own visibility is.
+A dataset has a visibility of its own, which alone decides who may open it. Its project's
+visibility has no bearing: a public dataset in a private project opens to everyone. A team keeps a
+dataset private, for instance under embargo, by making the dataset private.
 
 Implemented by `Dataset` in `fairdm/core/dataset/models.py`.
 
@@ -319,8 +320,11 @@ by `polymorphic_ctype`; queries return instances of the correct subtype without 
 `Visibility` is a two-value choice, `PRIVATE` (0) and `PUBLIC` (1), defined in
 `fairdm/utils/choices.py`.
 
-Access flows downward. A private project hides everything beneath it. Under a public project, each
-dataset's own visibility decides, and samples and measurements follow their dataset. A
+Each dataset's own visibility decides who may see it, whatever its project's. Samples and
+measurements follow their own dataset: they are released to everyone once it is public and
+published. Publishing a dataset makes it public, and a published dataset cannot be made private.
+Each kind's default manager (`objects`) holds only what everyone may see; `all_objects` holds every
+row, and `all_objects.visible_to(user)` what one person may see. A
 contributor's page goes further and names only public projects and public datasets, for every
 viewer. A person who holds a level on a record opens it whatever the visibility of the records
 above it, and gains nothing over those records from it.

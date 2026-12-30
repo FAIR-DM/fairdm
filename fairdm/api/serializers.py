@@ -3,7 +3,7 @@
 import copy
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any, cast
 from urllib.parse import urlencode
 
 from controlled_vocabularies.models import Record
@@ -19,10 +19,11 @@ from quantityfield.fields import QuantityFieldMixin
 from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.fields import get_error_detail
+from rest_framework.relations import MANY_RELATION_KWARGS
 from rest_framework.reverse import reverse
 from rest_framework.utils.field_mapping import ClassLookupDict
 
-from fairdm.api.filters import FairDMVisibilityFilter, get_public_filter
+from fairdm.api.filters import FairDMVisibilityFilter
 from fairdm.contributors.access import RecordAccess
 from fairdm.contributors.choices import ContributionLevel
 from fairdm.contributors.models import (
@@ -35,10 +36,7 @@ from fairdm.contributors.models import (
 from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.models import Dataset, Measurement, Project, Sample
 from fairdm.core.vocabularies import ROR, notation
-
-if TYPE_CHECKING:
-    from rest_framework.request import Request
-    from rest_framework.views import APIView
+from fairdm.utils.choices import Visibility
 
 
 class CreatorCreditMixin:
@@ -71,9 +69,9 @@ class CreatorCreditMixin:
         user = getattr(request, "user", None)
         stored = self.instance if isinstance(self.instance, Model) else None
         for name, manager in (
-            ("project", Project.objects),
+            ("project", Project.all_objects),
             ("dataset", Dataset.all_objects),
-            ("sample", Sample.objects),
+            ("sample", Sample.all_objects),
         ):
             field = fields.get(name)
             if not isinstance(field, serializers.RelatedField) or field.read_only:
@@ -160,6 +158,36 @@ class CreatorCreditMixin:
         return super().update(instance, validated_data)
 
 
+def every_related(record, name):
+    """Return every record a many-to-many relation holds, private ones included.
+
+    A relation reads through its target's default manager, which leaves out what is not
+    released; a reference decides for itself which targets the requesting user may see.
+
+    Args:
+        record: The record.
+        name: The name of the many-to-many relation.
+
+    Returns:
+        The related records, as a queryset.
+    """
+    relation = getattr(record, name)
+    if name in getattr(record, "_prefetched_objects_cache", {}):
+        # Loaded once for the page, past the default manager (``load_relations``).
+        return relation.all()
+    return relation.model._base_manager.filter(**relation.core_filters)
+
+
+class RecordReferenceListField(serializers.ManyRelatedField):
+    """A list of record references reading every related record, private ones too."""
+
+    def get_attribute(self, instance):
+        """Read the relation through :func:`every_related`; nothing when unsaved."""
+        if instance.pk is None:
+            return []
+        return every_related(instance, self.source_attrs[-1])
+
+
 @extend_schema_field(
     {
         "type": "object",
@@ -181,6 +209,19 @@ class RecordReferenceField(serializers.SlugRelatedField):
     A page of records is checked in one query: :class:`RecordListSerializer` calls
     :meth:`prime` with the page before it is serialized.
     """
+
+    @classmethod
+    def many_init(cls, *args, **kwargs):
+        """Build a list of references reading every related record, private ones too.
+
+        Returns:
+            A :class:`RecordReferenceListField`.
+        """
+        list_kwargs = {"child_relation": cls(*args, **kwargs)}
+        for key in kwargs:
+            if key in MANY_RELATION_KWARGS:
+                list_kwargs[key] = kwargs[key]
+        return RecordReferenceListField(**list_kwargs)
 
     def __init__(self, **kwargs):
         """Look records up by ``uuid`` unless told otherwise.
@@ -244,16 +285,10 @@ class RecordReferenceField(serializers.SlugRelatedField):
         if issubclass(core, Contributor):
             context = cast("dict[str, Any]", self.context)
             return set(pks) - self.hidden_contributor_pks(context)
-        if not get_public_filter(core):
+        if not RecordAccess.is_core_model(core):
             return set(pks)
-        manager = getattr(core, "all_objects", core._default_manager)
-        queryset = manager.filter(pk__in=pks)
-        if hasattr(queryset, "non_polymorphic"):
-            queryset = queryset.non_polymorphic()
         request = self.context.get("request") or SimpleNamespace(user=AnonymousUser())
-        visible = FairDMVisibilityFilter().filter_queryset(
-            cast("Request", request), queryset, cast("APIView", None)
-        )
+        visible = core.all_objects.visible_to(request.user).filter(pk__in=pks)
         return set(visible.values_list("pk", flat=True))
 
     def prime(self, records, many: str | None = None) -> None:
@@ -268,7 +303,7 @@ class RecordReferenceField(serializers.SlugRelatedField):
             pks = {
                 related.pk
                 for record in records
-                for related in getattr(record, name).all()
+                for related in every_related(record, name)
             }
         elif len(self.source_attrs) == 1 and records:
             name = self.source_attrs[0]
@@ -891,7 +926,7 @@ class DatasetSerializer(RecordSerializer):
     parents = ("project", "license")
 
     project = RecordReferenceField(
-        queryset=Project.objects.all(), allow_null=True, required=False
+        queryset=Project.all_objects.all(), allow_null=True, required=False
     )
     license = LicenseSerializer(read_only=True)
 
@@ -912,6 +947,24 @@ class DatasetSerializer(RecordSerializer):
             *RecordSerializer.metadata_fields,
         ]
         read_only_fields = ["image", "published"]
+
+    def validate_visibility(self, value):
+        """Refuse making a published dataset private.
+
+        Args:
+            value: The visibility sent.
+
+        Returns:
+            The visibility.
+
+        Raises:
+            serializers.ValidationError: The dataset is published and the value is
+            not public.
+        """
+        dataset = self.instance if isinstance(self.instance, Dataset) else None
+        if dataset is not None and dataset.published and value != Visibility.PUBLIC:
+            raise serializers.ValidationError(Dataset.published_stays_public_message())
+        return value
 
 
 #: The fields every sample carries, whatever its type declares.
@@ -984,7 +1037,7 @@ class BaseMeasurementSerializer(RecordSerializer):
     common_fields = MEASUREMENT_FIELDS
     parents = ("sample", "dataset")
 
-    sample = RecordReferenceField(queryset=Sample.objects.non_polymorphic())
+    sample = RecordReferenceField(queryset=Sample.all_objects.non_polymorphic())
     dataset = RecordReferenceField(queryset=Dataset.all_objects.all())
     location = GeoJSONPointField()
 

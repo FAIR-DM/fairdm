@@ -392,7 +392,7 @@ class TestTheDatasetFilters:
         DatasetFactory()
 
         unasked = GrainSizeMeasurementFilter(
-            {}, queryset=GrainSizeMeasurement.objects.all()
+            {}, queryset=GrainSizeMeasurement.all_objects.all()
         )
 
         assert list(unasked.form.fields["dataset"].queryset) == []

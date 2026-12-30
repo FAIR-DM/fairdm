@@ -79,7 +79,7 @@ class TestMeasurementContributionInlineRoleVocabulary:
         from demo.models import XRFMeasurement
         from fairdm.contributors.models import Contribution
 
-        xrf = XRFMeasurement.objects.create(
+        xrf = XRFMeasurement.all_objects.create(
             name="XRF Test",
             sample=sample,
             dataset=sample.dataset,
@@ -144,7 +144,7 @@ class TestMeasurementContributionInlineRoleVocabulary:
     ):
         from demo.models import XRFMeasurement
 
-        xrf = XRFMeasurement.objects.create(
+        xrf = XRFMeasurement.all_objects.create(
             name="XRF Test",
             sample=sample,
             dataset=sample.dataset,

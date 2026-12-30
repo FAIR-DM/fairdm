@@ -159,7 +159,7 @@ class TestAFilterSet:
     def test_finer_than_compares_the_number_in_micrometres(self):
         measurement = GrainSizeMeasurementFactory()  # 48.25 μm
         filterset = GrainSizeMeasurementFilter(
-            {"finer_than": "50"}, queryset=GrainSizeMeasurement.objects.all()
+            {"finer_than": "50"}, queryset=GrainSizeMeasurement.all_objects.all()
         )
 
         assert list(filterset.qs) == [measurement]
@@ -180,7 +180,7 @@ class TestSearchLivesInTheFilterSet:
         GrainSizeMeasurementFactory(method="sieving")
 
         filterset = GrainSizeSearchFilter(
-            {"q": "laser"}, queryset=GrainSizeMeasurement.objects.all()
+            {"q": "laser"}, queryset=GrainSizeMeasurement.all_objects.all()
         )
 
         assert list(filterset.qs) == [measurement]

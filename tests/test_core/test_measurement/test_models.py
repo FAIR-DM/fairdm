@@ -144,7 +144,7 @@ class TestMeasurementDeletion:
         with pytest.raises(RestrictedError):
             measurement.sample.delete()
 
-        assert Measurement.objects.filter(pk=measurement.pk).exists()
+        assert Measurement.all_objects.filter(pk=measurement.pk).exists()
 
     def test_deleting_the_sample_dataset_is_refused_while_a_measurement_elsewhere_refers_to_it(
         self, measurement, second_dataset
@@ -155,7 +155,7 @@ class TestMeasurementDeletion:
         with pytest.raises(RestrictedError):
             measurement.sample.dataset.delete()
 
-        assert Measurement.objects.filter(pk=measurement.pk).exists()
+        assert Measurement.all_objects.filter(pk=measurement.pk).exists()
 
 
 @pytest.mark.django_db
@@ -175,7 +175,7 @@ class TestGetValue:
         stored = ICP_MS_MeasurementFactory(
             sample=sample, value="120.5", uncertainty="-2.5"
         )
-        measurement = type(stored).objects.get(pk=stored.pk)
+        measurement = type(stored).all_objects.get(pk=stored.pk)
 
         assert measurement.get_value() == measurement.value
         assert measurement.print_value() == str(measurement.value)
@@ -363,6 +363,6 @@ class TestMeasurementEffectiveLocation:
         sample.location = GEOSPoint(1.0, 2.0, srid=4326)
         sample.save()
 
-        stored = Measurement.objects.get(pk=measurement.pk)
+        stored = Measurement.all_objects.get(pk=measurement.pk)
         assert (stored.location.x, stored.location.y) == (8.4318, 49.09495)
         assert stored.effective_location_for(None).source == "own"

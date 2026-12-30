@@ -120,7 +120,7 @@ def tutorial_records(curator_client):
         name=PROJECT,
         visibility=str(Visibility.PUBLIC.value),
     )
-    project = Project.objects.get(name=PROJECT)
+    project = Project.all_objects.get(name=PROJECT)
     submit(
         client,
         "/admin/dataset/dataset/add/",
@@ -143,7 +143,7 @@ def tutorial_records(curator_client):
         collected_on=SAMPLE["collected_on"],
         texture=concept_uri("texture", SAMPLE["texture"]),
     )
-    sample = SedimentSample.objects.get(name=SAMPLE["name"])
+    sample = SedimentSample.all_objects.get(name=SAMPLE["name"])
     submit(
         client,
         "/admin/sediments/grainsizemeasurement/add/",
@@ -154,7 +154,7 @@ def tutorial_records(curator_client):
         value_0=MEASUREMENT["value"],
         value_1="micrometer",
     )
-    return sample, GrainSizeMeasurement.objects.get(name=MEASUREMENT["name"])
+    return sample, GrainSizeMeasurement.all_objects.get(name=MEASUREMENT["name"])
 
 
 def test_the_admin_lists_the_two_types_the_page_names(curator_client):

@@ -131,7 +131,7 @@ class TestSearchingMoreFields:
         SedimentSampleFactory(dataset=dataset, core_number="C-15", name="Bottom")
         filterset = registry.get_for_model(SedimentSample).get_filterset_class()
 
-        found = filterset({"q": "C-14"}, queryset=SedimentSample.objects.all()).qs
+        found = filterset({"q": "C-14"}, queryset=SedimentSample.all_objects.all()).qs
 
         assert [sample.core_number for sample in found] == ["C-14", "C-15"]
 

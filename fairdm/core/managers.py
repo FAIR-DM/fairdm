@@ -5,37 +5,29 @@ from django.db.models import CharField, Count, Exists, OuterRef, Q
 from django.db.models.functions import Cast
 from polymorphic import managers
 
+from fairdm.utils.choices import Visibility
 
-def no_private_project(prefix: str = "") -> Q:
-    """Return the condition for a dataset that no private project hides.
+
+def released_to_everyone(prefix: str = "") -> Q:
+    """Return the condition for a sample or measurement anyone may see.
+
+    Its own dataset is public and published. The project above that dataset has no
+    bearing.
 
     Args:
-        prefix: The path from the queried model to the dataset, such as ``"dataset__"``.
-
-    Returns:
-        A ``Q`` object: the dataset has no project or a public one.
-    """
-    from fairdm.utils.choices import Visibility
-
-    return Q(**{f"{prefix}project__isnull": True}) | Q(
-        **{f"{prefix}project__visibility": Visibility.PUBLIC}
-    )
-
-
-def released_to_everyone() -> Q:
-    """Return the condition for a record anyone may see.
-
-    Its own dataset is public and published, and no private project hides that dataset. A dataset
-    with no project counts on its own.
+        prefix: The path from the queried model to the record that holds the ``dataset``
+            foreign key, such as ``"sample__"``. Empty for a sample or measurement
+            itself.
 
     Returns:
         A ``Q`` object over a model with a ``dataset`` foreign key.
     """
-    from fairdm.utils.choices import Visibility
-
     return Q(
-        dataset__visibility=Visibility.PUBLIC, dataset__published=True
-    ) & no_private_project("dataset__")
+        **{
+            f"{prefix}dataset__visibility": Visibility.PUBLIC,
+            f"{prefix}dataset__published": True,
+        }
+    )
 
 
 class PolymorphicManager(managers.PolymorphicManager):
@@ -68,12 +60,59 @@ class PolymorphicManager(managers.PolymorphicManager):
 
 
 class RecordLevelMixin:
-    """The ``with_level`` queryset method, shared by projects, datasets, samples and measurements.
+    """The level and visibility queryset methods every record kind shares.
 
     A record is held on its own contributions and on those of the records above it: a dataset on
     its project, a sample or measurement on its dataset and that dataset's project. A measurement
     follows its own dataset, not its sample's.
+
+    Attributes:
+        every_record_permissions: The permissions any one of which, when it reaches
+            every record (``PortalRoles.reaches_every_record``), shows a user every
+            record of the kind.
     """
+
+    every_record_permissions: tuple[str, ...] = ()
+
+    def released(self):
+        """Return the records anyone may see, signed in or not.
+
+        Returns:
+            The records released to everyone.
+        """
+        raise NotImplementedError
+
+    def visible_to(self, user):
+        """Return the records the user may see.
+
+        Those released to everyone (``released()``), and those the user holds a level
+        on, on the record itself or on a record above it. Someone listed only on one
+        record sees that record and not its siblings. A user one of
+        ``every_record_permissions`` reaches on every record, as it does a superuser or
+        a Data Curator, sees every record.
+
+        Call it on ``all_objects``: the default manager has already left out what is not
+        released, and no method widens a narrowed query.
+
+        Args:
+            user: The user, or ``None`` or an anonymous user for a visitor.
+
+        Returns:
+            The records the user may see.
+        """
+        from fairdm.contributors.choices import ContributionLevel
+        from fairdm.portal_roles import PortalRoles
+
+        released = self.released()
+        if user is None or not user.is_authenticated:
+            return released
+        if any(
+            PortalRoles.reaches_every_record(user, permission)
+            for permission in self.every_record_permissions
+        ):
+            return self
+        held = self.with_level(user, ContributionLevel.VIEW).values("pk")
+        return released | self.filter(pk__in=held)
 
     def with_level(self, user, level):
         """Return the records the user holds at least a level on.
@@ -156,6 +195,8 @@ class RecordVisibilityMixin(RecordLevelMixin):
     ``dataset`` foreign key.
     """
 
+    every_record_permissions = ("dataset.view_dataset", "dataset.change_dataset")
+
     def published(self):
         """Return the records whose own dataset is published.
 
@@ -168,39 +209,56 @@ class RecordVisibilityMixin(RecordLevelMixin):
         """
         return self.filter(dataset__published=True)
 
-    def outside_private_projects(self):
-        """Return the records no private project hides, for a listing that does not ask who looks.
+    def with_open_parents(self, user):
+        """Mark each record with whether the user may open its dataset and its sample.
 
-        Returns:
-            The records whose own dataset has no project or a public one.
-        """
-        return self.filter(no_private_project("dataset__"))
-
-    def visible_to(self, user):
-        """Return the records the user may see.
-
-        Those whose own dataset is public and published, unless a private project hides that
-        dataset, and those the user holds a level on, on the record itself or from its dataset or
-        that dataset's project. Someone listed only on one record sees that record and not its
-        siblings. A user whom ``view_dataset`` or ``change_dataset`` reaches on every record, as
-        it does a superuser or a Data Curator, sees every record.
+        Every listing that names a record's dataset or sample reads these marks, so a
+        parent is linked and named exactly when the viewer may see it, by
+        ``visible_to``.
 
         Args:
-            user: The user, or ``None`` for a visitor.
+            user: The user, or ``None`` or an anonymous user for a visitor.
 
         Returns:
-            The records the user may see.
+            The records, each carrying ``dataset_open`` and, where the model has a
+            ``sample`` foreign key, ``sample_open``.
         """
-        from fairdm.contributors.choices import ContributionLevel
-        from fairdm.portal_roles import PortalRoles
+        from fairdm.core.dataset.models import Dataset
 
-        released = released_to_everyone()
-        if user is None or not user.is_authenticated:
-            return self.filter(released)
-        if any(
-            PortalRoles.reaches_every_record(user, permission)
-            for permission in ("dataset.view_dataset", "dataset.change_dataset")
-        ):
-            return self
-        held = self.with_level(user, ContributionLevel.VIEW).values("pk")
-        return self.filter(released | Q(pk__in=held))
+        datasets = Dataset.all_objects.visible_to(user).filter(
+            pk=OuterRef("dataset_id")
+        )
+        queryset = self.annotate(dataset_open=Exists(datasets))
+        if any(field.name == "sample" for field in self.model._meta.get_fields()):
+            from fairdm.core.sample.models import Sample
+
+            samples = Sample.all_objects.visible_to(user).filter(
+                pk=OuterRef("sample_id")
+            )
+            queryset = queryset.annotate(sample_open=Exists(samples))
+        return queryset
+
+    def released(self):
+        """Return the records whose own dataset is public and published.
+
+        Returns:
+            The records anyone may see.
+        """
+        return self.filter(released_to_everyone())
+
+
+class ReleasedRecordsManager:
+    """The default manager of every record kind: what everyone may see.
+
+    A private project or dataset, and a sample or measurement whose dataset is not
+    public and published, is not in ``objects``. ``all_objects`` returns every row, and
+    ``all_objects.visible_to(user)`` the rows a given user may see. Forward relations
+    and the deletion collector use the unfiltered base manager, so following a relation
+    to a private record, or cascading a deletion to one, is unaffected.
+
+    Mix it in before a manager built from a queryset that has ``released()``.
+    """
+
+    def get_queryset(self):
+        """Leave out the records not released to everyone."""
+        return super().get_queryset().released()

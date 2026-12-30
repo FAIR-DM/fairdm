@@ -30,14 +30,14 @@ class TestImportUndo:
         def test_changes_with_any_stored_value(self, import_job, open_dataset):
             record = RockSampleFactory(dataset=open_dataset, rock_type="granite")
             before = ImportUndo(import_job).digest(record)
-            RockSample.objects.filter(pk=record.pk).update(rock_type="basalt")
+            RockSample.all_objects.filter(pk=record.pk).update(rock_type="basalt")
             record.refresh_from_db()
             assert ImportUndo(import_job).digest(record) != before
 
         def test_changes_with_the_modified_time_alone(self, import_job, open_dataset):
             record = RockSampleFactory(dataset=open_dataset)
             before = ImportUndo(import_job).digest(record)
-            RockSample.objects.filter(pk=record.pk).update(
+            RockSample.all_objects.filter(pk=record.pk).update(
                 modified=record.modified + timedelta(seconds=1)
             )
             record.refresh_from_db()
@@ -45,8 +45,12 @@ class TestImportUndo:
 
         def test_is_the_same_for_two_reads(self, import_job, open_dataset):
             record = RockSampleFactory(dataset=open_dataset)
-            first = ImportUndo(import_job).digest(RockSample.objects.get(pk=record.pk))
-            second = ImportUndo(import_job).digest(RockSample.objects.get(pk=record.pk))
+            first = ImportUndo(import_job).digest(
+                RockSample.all_objects.get(pk=record.pk)
+            )
+            second = ImportUndo(import_job).digest(
+                RockSample.all_objects.get(pk=record.pk)
+            )
             assert first == second
 
         def test_equal_at_import_and_at_a_later_read(
@@ -71,14 +75,14 @@ class TestImportUndo:
             ImportJob.objects.filter(pk=job.pk).update(status="importing")
             ImportRun(job).perform(None)
             row = job.rows.get()
-            later = RockSample.objects.get(pk=row.record_pk)
+            later = RockSample.all_objects.get(pk=row.record_pk)
             assert str(later.hardness_mohs) == "6.5"
             assert row.digest == ImportUndo(job).digest(later)
 
 
 def import_row_for(job, record, outcome, number, **overrides):
     """Store the row an import of the record would have left on the job."""
-    fresh = type(record).objects.get(pk=record.pk)
+    fresh = type(record).all_objects.get(pk=record.pk)
     return ImportRowFactory(
         job=job,
         number=number,
@@ -111,8 +115,8 @@ def imported(open_dataset):
     )
     return (
         job,
-        RockSample.objects.get(pk=added.pk),
-        RockSample.objects.get(pk=changed.pk),
+        RockSample.all_objects.get(pk=added.pk),
+        RockSample.all_objects.get(pk=changed.pk),
     )
 
 
@@ -142,7 +146,7 @@ class TestConflicts:
 
     def test_a_queryset_update_that_skips_modified_is_one(self, imported):
         job, _added, changed = imported
-        RockSample.objects.filter(pk=changed.pk).update(rock_type="gabbro")
+        RockSample.all_objects.filter(pk=changed.pk).update(rock_type="gabbro")
         found = ImportUndo(job).conflicts()
         assert [entry["pk"] for entry in found["entries"]] == [changed.pk]
 
@@ -198,7 +202,7 @@ class TestConflicts:
 
     def test_the_list_stops_at_the_limit_and_counts_the_rest(self, imported):
         job, added, changed = imported
-        RockSample.objects.filter(pk__in=[added.pk, changed.pk]).update(
+        RockSample.all_objects.filter(pk__in=[added.pk, changed.pk]).update(
             rock_type="gabbro"
         )
         found = ImportUndo(job).conflicts(limit=1)
@@ -222,7 +226,7 @@ class TestUndo:
         assert str(changed.hardness_mohs) == "6.5"
         found = ImportUndo(job).undo(None)
         assert found["entries"] == []
-        assert not RockSample.objects.filter(pk=added.pk).exists()
+        assert not RockSample.all_objects.filter(pk=added.pk).exists()
         changed.refresh_from_db()
         assert str(changed.hardness_mohs) == "7.0"
 
@@ -301,7 +305,7 @@ class TestUndo:
             ImportUndo(job).undo(None)
         job.refresh_from_db()
         assert job.status == ImportJob.Status.UNDOING
-        assert RockSample.objects.filter(pk=added.pk).exists()
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
         changed.refresh_from_db()
         assert str(changed.hardness_mohs) == "6.5"
 
@@ -309,13 +313,13 @@ class TestUndo:
         self, undoing
     ):
         job, added, changed = undoing
-        RockSample.objects.filter(pk=changed.pk).update(rock_type="gabbro")
+        RockSample.all_objects.filter(pk=changed.pk).update(rock_type="gabbro")
         found = ImportUndo(job).undo(None)
         assert [entry["pk"] for entry in found["entries"]] == [changed.pk]
         job.refresh_from_db()
         assert job.status == ImportJob.Status.IMPORTED
         assert job.undone_at is None
-        assert RockSample.objects.filter(pk=added.pk).exists()
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
         changed.refresh_from_db()
         assert changed.rock_type == "gabbro"
         assert str(changed.hardness_mohs) == "6.5"
@@ -349,7 +353,7 @@ class TestUndo:
         job, added, _changed = imported
         ImportJob.objects.filter(pk=job.pk).update(status=status)
         assert ImportUndo(job).undo(None) is None
-        assert RockSample.objects.filter(pk=added.pk).exists()
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
 
     def test_the_job_returns_to_imported_with_the_message_when_released(self, undoing):
         job, added, _changed = undoing
@@ -357,7 +361,7 @@ class TestUndo:
         job.refresh_from_db()
         assert job.status == ImportJob.Status.IMPORTED
         assert job.error == "It broke."
-        assert RockSample.objects.filter(pk=added.pk).exists()
+        assert RockSample.all_objects.filter(pk=added.pk).exists()
 
     def test_a_release_leaves_a_job_that_is_not_undoing_alone(self, imported):
         job, _added, _changed = imported
@@ -397,7 +401,7 @@ class TestUndoOfEmptyValues:
         ImportJob.objects.filter(pk=job.pk).update(status=ImportJob.Status.IMPORTING)
         ImportRun(job).perform(editor_for_undo)
         job.refresh_from_db()
-        filled = RockSample.objects.get(pk=record.pk)
+        filled = RockSample.all_objects.get(pk=record.pk)
         assert filled.hardness_mohs is not None
         assert filled.weight_grams is not None
         assert filled.location is not None
@@ -409,7 +413,7 @@ class TestUndoOfEmptyValues:
         assert found["entries"] == []
         job.refresh_from_db()
         assert job.status == ImportJob.Status.UNDONE
-        restored = RockSample.objects.get(pk=record.pk)
+        restored = RockSample.all_objects.get(pk=record.pk)
         assert restored.hardness_mohs is None
         assert restored.weight_grams is None
         assert restored.location is None

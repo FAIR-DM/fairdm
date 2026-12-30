@@ -54,7 +54,7 @@ class TestProjectCreateView:
 
         assert response.status_code == 302
 
-        project = Project.objects.get(name="Creator Recorded Project")
+        project = Project.all_objects.get(name="Creator Recorded Project")
         assert project.created_by == user
 
 
@@ -111,7 +111,7 @@ class TestProjectListing:
         )
         now = timezone.now()
         for project, age in ((bravo, 1), (charlie, 2), (alpha, 3)):
-            Project.objects.filter(pk=project.pk).update(
+            Project.all_objects.filter(pk=project.pk).update(
                 modified=now - timedelta(days=age)
             )
 
@@ -131,11 +131,11 @@ class TestProjectListing:
         )
         now = timezone.now()
         for project, age in ((second, 3), (third, 2), (first, 1)):
-            Project.objects.filter(pk=project.pk).update(
+            Project.all_objects.filter(pk=project.pk).update(
                 added=now - timedelta(days=age)
             )
         for project, age in ((third, 1), (first, 2), (second, 3)):
-            Project.objects.filter(pk=project.pk).update(
+            Project.all_objects.filter(pk=project.pk).update(
                 modified=now - timedelta(days=age)
             )
 
@@ -250,7 +250,7 @@ class TestProjectCreateViewExtended:
             },
         )
         assert response.status_code == 302
-        project = Project.objects.get(name="Redirect Test Project")
+        project = Project.all_objects.get(name="Redirect Test Project")
         expected_url = reverse("project:overview", kwargs={"uuid": project.uuid})
         assert response.url == expected_url
 
@@ -267,7 +267,7 @@ class TestProjectCreateViewExtended:
         )
         assert response.status_code == 302
 
-        project = Project.objects.get(name="Permission Test Project")
+        project = Project.all_objects.get(name="Permission Test Project")
 
         expected_perms = [
             "view_project",
@@ -295,7 +295,7 @@ class TestProjectCreateViewExtended:
         )
         assert response.status_code == 302
 
-        project = Project.objects.get(name="Manager Project")
+        project = Project.all_objects.get(name="Manager Project")
         assert RecordAccess(project).own_level(user) == ContributionLevel.MANAGE
         assert not UserObjectPermission.objects.exists()
 
@@ -314,7 +314,7 @@ class TestProjectCreateViewExtended:
         )
         assert response.status_code == 302
 
-        project = Project.objects.get(name="Admin Project")
+        project = Project.all_objects.get(name="Admin Project")
         assert project.contributors.count() == 0
 
     def test_creator_added_as_contributor_with_roles(self, client, user):
@@ -330,7 +330,7 @@ class TestProjectCreateViewExtended:
         )
         assert response.status_code == 302
 
-        project = Project.objects.get(name="Contributor Role Test Project")
+        project = Project.all_objects.get(name="Contributor Role Test Project")
 
         contributor = project.contributors.filter(contributor=user).first()
         assert contributor is not None, "User should be a contributor"
@@ -510,7 +510,7 @@ class TestProjectDeleteView:
 
         assert response.status_code == 200
         assert response.context["is_protected"] is True
-        assert Project.objects.filter(pk=project.pk).exists()
+        assert Project.all_objects.filter(pk=project.pk).exists()
 
     def test_project_delete_confirmation_ignores_surrounding_whitespace(self, client):
         project = ProjectFactory(name="Spaced Project")
@@ -524,7 +524,7 @@ class TestProjectDeleteView:
         response = client.post(url, data={"confirmation": "  Spaced Project  "})
         assert response.status_code == 302
         assert response.url == reverse("project-list")
-        assert not Project.objects.filter(pk=pk).exists()
+        assert not Project.all_objects.filter(pk=pk).exists()
 
 
 @pytest.mark.django_db

@@ -22,7 +22,7 @@ A few people hold a role across the whole portal. A Data Curator can open, chang
 
 You never set privacy on a sample or a measurement. Each follows the dataset that holds it, so you decide in one place. If your dataset is private, so is every sample and measurement in it.
 
-A project works the same way one level up. A private project hides every dataset in it, even one you set to **Public**. Strangers can't open it, but anyone with a level on the dataset or the project still can.
+A project's visibility has no bearing on who can see its datasets. A private project's page is closed to strangers, but each dataset in it is open to everyone or only to the people who hold a level, as the dataset's own **Visibility** says.
 
 If you make a measurement on a sample that sits in someone else's dataset, the two datasets are judged separately. Your measurement follows your dataset, and the sample follows its own.
 
@@ -37,6 +37,8 @@ Make a dataset private while it's under embargo, or while only your team should 
 5. Check **Access from other records**, below the lists, for anyone who can open the dataset because of a level on its project. You change those people on the project's own **Contributors** tab.
 
 Your dataset now shows a **Private** badge and the notice **This dataset is private. Only people with access to it can open this page.** Everyone else, signed in or not, is told the dataset doesn't exist, and it leaves the datasets list for them. Projects have the same **Visibility** setting, on the project's own edit page.
+
+A published dataset can't be made private, because other people may cite it. The page refuses the change with **A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it.** A project's visibility doesn't change who can open its datasets, so making a project private doesn't hide them.
 
 If one team works on every dataset in a project, credit the team on the project rather than on each dataset. Their level reaches every dataset in it.
 
@@ -78,6 +80,6 @@ You can't remove or lower the last person who can manage a record. Give someone 
 
 The lists of projects, datasets, samples and measurements look the same to everyone, signed in or not. They hold only public projects and datasets, and only the samples and measurements of published datasets, so your own private and unpublished work doesn't appear there. You find it on **Home** once you've signed in, on the dataset's own page, or with the search in the header, which also finds private records you hold a level on.
 
-In a list you never get a link to a record you can't open. In its place you see a placeholder, such as **Unpublished** in the **Sample** column of a measurement. Read it as "there's a record here that you can't open yet".
+In a list you never get a link to a record you can't open. In its place you see a placeholder, such as **Not shown** in the **Sample** column of a measurement. Read it as "there's a record here that you can't open yet".
 
 When you're ready for everyone to read about your dataset, [make it public](publication.md#make-it-public).

@@ -23,14 +23,17 @@ class TestContributorTabs:
 
         assert set(response.context["object_list"]) == {world.public_project}
 
-    def test_the_datasets_tab_lists_the_public_datasets_outside_private_projects_only(
+    def test_the_datasets_tab_lists_the_public_datasets_whatever_their_project(
         self, get_page, credited_world
     ):
         world = credited_world
 
         response, _ = get_page(_tab_url(world.person, "datasets"))
 
-        assert set(response.context["object_list"]) == {world.public_dataset}
+        assert set(response.context["object_list"]) == {
+            world.public_dataset,
+            world.dataset_in_private_project,
+        }
 
     def test_each_listed_record_carries_the_counts_its_card_draws(
         self, get_page, credited_world
@@ -41,7 +44,12 @@ class TestContributorTabs:
         datasets, _ = get_page(_tab_url(world.person, "datasets"))
 
         (project,) = projects.context["object_list"]
-        (dataset,) = datasets.context["object_list"]
+        by_pk = {d.pk: d for d in datasets.context["object_list"]}
+        assert set(by_pk) == {
+            world.public_dataset.pk,
+            world.dataset_in_private_project.pk,
+        }
+        dataset = by_pk[world.public_dataset.pk]
         assert project.dataset_count == 1
         assert dataset.sample_count == 1
         assert dataset.measurement_count == 1

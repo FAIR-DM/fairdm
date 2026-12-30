@@ -30,7 +30,7 @@ from demo.models import (
 )
 from fairdm.contrib.import_export.schema import Column
 from fairdm.core.measurement.models import Measurement
-from fairdm.factories import DatasetFactory, ProjectFactory
+from fairdm.factories import DatasetFactory
 from fairdm.registry import registry
 from fairdm.registry.config import ModelConfiguration
 from fairdm.utils.choices import Visibility
@@ -193,7 +193,13 @@ def factory_for():
 
 @pytest.fixture
 def open_dataset():
-    """A published dataset anyone may see."""
+    """A public dataset open to imports: anyone may see it; it is not published."""
+    return DatasetFactory(visibility=Visibility.PUBLIC, published=False)
+
+
+@pytest.fixture
+def released_dataset():
+    """A published dataset: anyone sees it and its records; nothing is imported."""
     return DatasetFactory(visibility=Visibility.PUBLIC, published=True)
 
 
@@ -224,27 +230,25 @@ def make_record(open_dataset):
 
 
 @pytest.fixture
-def named_rocks(open_dataset):
-    """Five rocks of the open dataset, three of them granite."""
+def named_rocks(released_dataset):
+    """Five rocks of the released dataset, three of them granite."""
     names = ["Granite A", "Granite B", "Granite C", "Basalt A", "Basalt B"]
     return [
-        RockSampleFactory(dataset=open_dataset, name=name, rock_type=name.split()[0])
+        RockSampleFactory(
+            dataset=released_dataset, name=name, rock_type=name.split()[0]
+        )
         for name in names
     ]
 
 
 @pytest.fixture
 def private_rocks():
-    """Rocks no visitor may list: private, unpublished or in a private project."""
+    """Rocks no visitor may list: in a private dataset, and in an unpublished one."""
     private = DatasetFactory(visibility=Visibility.PRIVATE, published=False)
     unpublished = DatasetFactory(visibility=Visibility.PUBLIC, published=False)
-    hidden_project = ProjectFactory(visibility=Visibility.PRIVATE)
-    inside = DatasetFactory(
-        project=hidden_project, visibility=Visibility.PUBLIC, published=True
-    )
     return [
         RockSampleFactory(dataset=dataset, name=f"Secret {number}")
-        for number, dataset in enumerate([private, unpublished, inside])
+        for number, dataset in enumerate([private, unpublished])
     ]
 
 

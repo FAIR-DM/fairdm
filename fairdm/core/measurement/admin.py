@@ -7,7 +7,14 @@ from polymorphic.admin import (
     PolymorphicParentModelAdmin,
 )
 
-from ..inlines import ContributionInline, DatasetListFilter, OneRowPerTypeInline
+from ..inlines import (
+    ContributionInline,
+    DatasetListFilter,
+    OneRowPerTypeInline,
+    RecordAdminMixin,
+    RecordListFilter,
+    RecordParentAdminMixin,
+)
 from .models import (
     Measurement,
     MeasurementDate,
@@ -34,7 +41,7 @@ class MeasurementIdentifierInline(OneRowPerTypeInline):
     model = MeasurementIdentifier
 
 
-class MeasurementChildAdmin(PolymorphicChildModelAdmin):
+class MeasurementChildAdmin(RecordAdminMixin, PolymorphicChildModelAdmin):
     """Base admin for measurement child models, with inlines for their related records.
 
     Subclass it for each measurement type and set ``base_model``. Declare ``base_fieldsets``
@@ -50,7 +57,11 @@ class MeasurementChildAdmin(PolymorphicChildModelAdmin):
         "added",
         "modified",
     ]
-    list_filter = [("dataset", DatasetListFilter), "sample", "added"]
+    list_filter = [
+        ("dataset", DatasetListFilter),
+        ("sample", RecordListFilter),
+        "added",
+    ]
     search_fields = ["name", "uuid"]
     readonly_fields = ["uuid", "added", "modified"]
     autocomplete_fields = ["dataset", "sample"]
@@ -98,7 +109,7 @@ class MeasurementChildAdmin(PolymorphicChildModelAdmin):
 
 
 @admin.register(Measurement)
-class MeasurementParentAdmin(PolymorphicParentModelAdmin):
+class MeasurementParentAdmin(RecordParentAdminMixin, PolymorphicParentModelAdmin):
     """Polymorphic parent admin registered for ``Measurement``.
 
     It offers the type selection when adding a measurement and routes to the child admin of each
@@ -117,7 +128,7 @@ class MeasurementParentAdmin(PolymorphicParentModelAdmin):
     list_filter = [
         PolymorphicChildModelFilter,
         ("dataset", DatasetListFilter),
-        "sample",
+        ("sample", RecordListFilter),
         "added",
     ]
     search_fields = ["name", "uuid"]

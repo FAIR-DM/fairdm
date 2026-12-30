@@ -28,7 +28,7 @@ from fairdm.core.dataset.models import (
     DatasetDescription,
     DatasetIdentifier,
 )
-from fairdm.core.editing import EDITING_PAGES, edit_links
+from fairdm.core.editing import edit_links
 from fairdm.core.measurement.models import (
     Measurement,
     MeasurementDate,
@@ -525,16 +525,19 @@ class TestEditLinks:
     ):
         case = make_case("sample", public=False)
         manager = person_at(case, ContributionLevel.MANAGE)
-        request = RequestFactory().get(case.own_url)
-        request.user = manager
-        edit_links(request, case.record)  # warm one-time caches
-        with CaptureQueriesContext(connection) as together:
-            edit_links(request, case.record)
-        with CaptureQueriesContext(connection) as apart:
-            for page in EDITING_PAGES:
-                page.may_be_used_by(request, case.record)
 
-        assert len(together) < len(apart)
+        def request_for(user):
+            request = RequestFactory().get(case.own_url)
+            request.user = user
+            return request
+
+        edit_links(request_for(manager), case.record)  # warm one-time caches
+        with CaptureQueriesContext(connection) as captured:
+            edit_links(request_for(manager), case.record)
+
+        sample_table = f'FROM "{Sample._meta.db_table}"'
+        asked = [q for q in captured.captured_queries if sample_table in q["sql"]]
+        assert len(asked) == 1
 
     def test_a_person_who_may_only_edit_is_offered_every_part_but_delete(
         self, make_case, person_at
@@ -1649,11 +1652,11 @@ class TestDeleteRecord:
         assert relation in listed
         assert response.context["related_unlisted"] == 0
 
-    def test_a_project_with_a_public_dataset_lists_it_and_offers_no_confirmation(
+    def test_a_project_with_a_published_dataset_names_it_and_offers_no_confirmation(
         self, make_case, person_at
     ):
         case = make_case("project", public=True)
-        public = case.record.datasets.get()
+        published = case.record.datasets.get()
         manager = person_at(case, ContributionLevel.MANAGE)
         client = browser_as(manager)
 
@@ -1661,14 +1664,14 @@ class TestDeleteRecord:
 
         assert response.status_code == 200
         assert response.context["is_protected"] is True
-        assert public in response.context["protected_objects"]
+        assert published in response.context["published_objects"]
         assert response.context["form"] is None
         assert 'name="confirmation"' not in response.content.decode()
 
         response = client.post(case.url("delete"), {"confirmation": case.record.name})
 
         assert response.status_code == 200
-        assert Project.objects.filter(pk=case.record.pk).exists()
+        assert Project.all_objects.filter(pk=case.record.pk).exists()
 
     def test_a_published_dataset_says_it_cannot_be_deleted_and_offers_no_confirmation(
         self, make_case, person_at
@@ -1723,7 +1726,7 @@ class TestDeleteRecord:
         response = client.post(case.url("delete"), {"confirmation": case.record.name})
 
         assert response.status_code == 200
-        assert Project.objects.filter(pk=case.record.pk).exists()
+        assert Project.all_objects.filter(pk=case.record.pk).exists()
 
     def test_a_sample_with_measurements_names_those_the_viewer_may_see_and_counts_the_rest(
         self, make_case, person_at
@@ -1765,8 +1768,8 @@ class TestDeleteRecord:
         response = client.post(case.url("delete"), {"confirmation": sample.name})
 
         assert response.status_code == 200
-        assert Sample.objects.filter(pk=sample.pk).exists()
-        assert Measurement.objects.filter(pk=hidden.pk).exists()
+        assert Sample.all_objects.filter(pk=sample.pk).exists()
+        assert Measurement.all_objects.filter(pk=hidden.pk).exists()
 
     def test_a_dataset_whose_sample_is_measured_in_another_dataset_shows_the_protected_state(
         self, make_case, person_at
@@ -1789,7 +1792,7 @@ class TestDeleteRecord:
 
         assert response.status_code == 200
         assert still_exists(case.record)
-        assert Sample.objects.filter(pk=sample.pk).exists()
+        assert Sample.all_objects.filter(pk=sample.pk).exists()
 
     def test_a_project_that_became_protected_after_the_page_was_opened_is_not_deleted(
         self, make_case, person_at
@@ -1800,14 +1803,14 @@ class TestDeleteRecord:
         client = browser_as(manager)
         assert client.get(case.url("delete")).context["is_protected"] is False
 
-        dataset.visibility = Visibility.PUBLIC
+        dataset.published = True
         dataset.save()
         response = client.post(case.url("delete"), {"confirmation": case.record.name})
 
         assert response.status_code == 200
         assert response.context["is_protected"] is True
-        assert dataset in response.context["protected_objects"]
-        assert Project.objects.filter(pk=case.record.pk).exists()
+        assert dataset in response.context["published_objects"]
+        assert Project.all_objects.filter(pk=case.record.pk).exists()
 
     def test_a_sample_that_became_protected_after_the_page_was_opened_is_not_deleted(
         self, make_case, person_at
@@ -1822,7 +1825,7 @@ class TestDeleteRecord:
 
         assert response.status_code == 200
         assert response.context["is_protected"] is True
-        assert Sample.objects.filter(pk=case.record.pk).exists()
+        assert Sample.all_objects.filter(pk=case.record.pk).exists()
 
     def test_a_measurement_without_a_name_is_confirmed_by_its_portal_id(
         self, make_case, person_at
@@ -1836,14 +1839,14 @@ class TestDeleteRecord:
         refused = client.post(case.url("delete"), {"confirmation": "a note"})
 
         assert refused.status_code == 200
-        assert Measurement.objects.filter(pk=case.record.pk).exists()
+        assert Measurement.all_objects.filter(pk=case.record.pk).exists()
 
         response = client.post(
             case.url("delete"), {"confirmation": str(case.record.uuid)}
         )
 
         assert response.status_code == 302
-        assert not Measurement.objects.filter(pk=case.record.pk).exists()
+        assert not Measurement.all_objects.filter(pk=case.record.pk).exists()
 
     def test_the_back_control_leads_to_the_records_own_page(self, make_case, person_at):
         kind = "project"

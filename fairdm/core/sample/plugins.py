@@ -23,7 +23,7 @@ from fairdm.core.vocabularies import (
     SAMPLE_STATUS_UNKNOWN,
 )
 from fairdm.plugins import Plugin
-from fairdm.plugins.access import has_perm
+from fairdm.plugins.access import has_perm, record_is_visible
 from fairdm.views.permalink import get_permalink
 
 from .models import Sample, SampleRelation
@@ -135,7 +135,6 @@ class Overview(TypedOverviewPlugin):
 
     def get_context_data(self, **kwargs):
         """Add the sample and everything the overview page draws."""
-        from fairdm.core.project.plugins import project_is_visible
 
         context = super().get_context_data(**kwargs)
         sample = self.base_object
@@ -145,14 +144,16 @@ class Overview(TypedOverviewPlugin):
         measurements = self.get_measurements()
         relations = self.get_related_samples()
         status = self.get_status()
+        dataset_visible = record_is_visible(self.request, sample.dataset)
         project = sample.dataset.project
-        if project is not None and not project_is_visible(self.request, project):
+        if project is not None and not record_is_visible(self.request, project):
             project = None
         identifiers = self.get_identifiers()
 
         context["sample"] = sample
         context.update(
             {
+                "dataset_visible": dataset_visible,
                 "record": sample,
                 "overview_icon": "sample",
                 "can_manage": has_perm(
@@ -284,7 +285,7 @@ class Overview(TypedOverviewPlugin):
         Returns:
             The measurements, as a queryset.
         """
-        return Measurement.objects.filter(sample=self.base_object).visible_to(
+        return Measurement.all_objects.filter(sample=self.base_object).visible_to(
             self.request.user
         )
 
@@ -298,7 +299,10 @@ class Overview(TypedOverviewPlugin):
         """
         sample = self.base_object
         queryset = (
-            self.get_visible_measurements().select_related("dataset").order_by("-added")
+            self.get_visible_measurements()
+            .select_related("dataset")
+            .with_open_parents(self.request.user)
+            .order_by("-added")
         )
         total = queryset.count()
         items = [
@@ -365,8 +369,9 @@ class Overview(TypedOverviewPlugin):
             for r in SampleRelation.objects.filter(target=sample, type="child_of")
         ]
         visible = (
-            Sample.objects.filter(pk__in=parents + children)
+            Sample.all_objects.filter(pk__in=parents + children)
             .visible_to(self.request.user)
+            .with_open_parents(self.request.user)
             .in_bulk()
         )
 

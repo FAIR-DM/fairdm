@@ -93,3 +93,10 @@ class TestContributionLevelsExamples:
         assert sample.dataset in set(held)
         assert sample.dataset in set(offered)
         assert sample in set(visible)
+
+    def test_a_sample_says_who_may_see_it(self):
+        sample = SedimentSampleFactory()
+        editor = credit(sample.dataset, ContributionLevel.EDIT)
+
+        assert levels.ask_who_may_see(editor, sample) == (True, False)
+        assert levels.ask_who_may_see(None, sample) == (False, False)

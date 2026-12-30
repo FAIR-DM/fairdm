@@ -21,7 +21,8 @@ def create_sample(dataset):
         location=Point(8.4115, 49.0094, srid=4326),
     )
     # sample.uuid is a short identifier beginning with "s".
-    # dataset.samples.all() holds every sample of the dataset, each as its own type.
+    # Sample.all_objects.filter(dataset=dataset) holds every sample of the dataset,
+    # each as its own type. dataset.samples.all() holds the released ones only.
     return sample
 
 
@@ -216,13 +217,24 @@ def published_samples():
     return SedimentSample.objects.published()
 
 
-# SampleQuerySet.outside_private_projects()
+# SampleQuerySet.released()
 
 from sediments.models import SedimentSample
 
 
 def listed_samples():
-    return SedimentSample.objects.published().outside_private_projects()
+    return SedimentSample.all_objects.released()
+
+
+# SampleQuerySet.with_open_parents()
+
+from sediments.models import SedimentSample
+
+
+def samples_with_open_parents(user):
+    return SedimentSample.all_objects.with_open_parents(
+        user
+    )  # each carries .dataset_open
 
 
 # SampleQuerySet.visible_to()
@@ -231,7 +243,7 @@ from sediments.models import SedimentSample
 
 
 def samples_for(user):
-    return SedimentSample.objects.visible_to(user).with_related()
+    return SedimentSample.all_objects.visible_to(user).with_related()
 
 
 # SampleQuerySet.with_level()
@@ -242,7 +254,7 @@ from fairdm.contributors.choices import ContributionLevel
 
 
 def samples_user_edits(user):
-    return SedimentSample.objects.with_level(user, ContributionLevel.EDIT)
+    return SedimentSample.all_objects.with_level(user, ContributionLevel.EDIT)
 
 
 # SampleQuerySet.accessible_to()
@@ -253,7 +265,7 @@ from fairdm.contributors.choices import ContributionLevel
 
 
 def samples_user_may_edit(user):
-    return SedimentSample.objects.accessible_to(user, ContributionLevel.EDIT)
+    return SedimentSample.all_objects.accessible_to(user, ContributionLevel.EDIT)
 
 
 # SampleQuerySet.instance_of()

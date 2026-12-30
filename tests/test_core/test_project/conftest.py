@@ -100,13 +100,13 @@ def _build_overview_showcase():
     ICP_MS_MeasurementFactory(dataset=private, sample=soils[0])
 
     # Two months apart, so the running total has a shape to draw.
-    Sample.objects.filter(pk__in=[s.pk for s in rocks]).update(
+    Sample.all_objects.filter(pk__in=[s.pk for s in rocks]).update(
         added=datetime(2026, 1, 15, tzinfo=UTC)
     )
-    Sample.objects.exclude(pk__in=[s.pk for s in rocks]).update(
+    Sample.all_objects.exclude(pk__in=[s.pk for s in rocks]).update(
         added=datetime(2026, 3, 15, tzinfo=UTC)
     )
-    Measurement.objects.update(added=datetime(2026, 2, 15, tzinfo=UTC))
+    Measurement.all_objects.update(added=datetime(2026, 2, 15, tzinfo=UTC))
 
     return SimpleNamespace(
         project=project,

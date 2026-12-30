@@ -32,6 +32,7 @@ from fairdm.factories import (
     SampleIdentifierFactory,
     SampleRelationFactory,
 )
+from fairdm.utils.choices import Visibility
 
 
 @pytest.mark.django_db
@@ -49,7 +50,7 @@ class TestSamplePolymorphism:
             sample.pk: type(sample) for sample in each_registered_sample_type
         }
 
-        results_by_pk = {sample.pk: type(sample) for sample in Sample.objects.all()}
+        results_by_pk = {sample.pk: type(sample) for sample in Sample.all_objects.all()}
 
         assert results_by_pk == expected_types
 
@@ -57,7 +58,7 @@ class TestSamplePolymorphism:
 @pytest.mark.django_db
 class TestSampleStatus:
     def test_no_status_stated_reads_as_unknown(self, dataset):
-        sample = RockSample.objects.create(
+        sample = RockSample.all_objects.create(
             name="Unstated Status Rock",
             dataset=dataset,
             rock_type="igneous",
@@ -80,10 +81,10 @@ class TestNoRemoteVocabulary:
 
         monkeypatch.setattr(socket.socket, "connect", _refuse_connect)
 
-        loaded = Sample.objects.get(pk=rock_sample.pk)
+        loaded = Sample.all_objects.get(pk=rock_sample.pk)
         assert loaded.status_id == f"{SAMPLE_STATUS}/unknown"
 
-        created = RockSample.objects.create(
+        created = RockSample.all_objects.create(
             name="Offline Rock",
             dataset=dataset,
             rock_type="igneous",
@@ -95,19 +96,22 @@ class TestNoRemoteVocabulary:
 
 @pytest.mark.django_db
 class TestStatusMigration:
-    def test_forward_rewrites_every_status_to_unknown(self, dataset):
+    def test_forward_rewrites_every_status_to_unknown(self):
         import importlib
 
         from django.apps import apps as django_apps
         from django.db import connection
 
-        rock = RockSample.objects.create(
+        # The migration runs here against the live models, whose default manager
+        # lists released samples only. A real migration's models list every row.
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        rock = RockSample.all_objects.create(
             name="Legacy Rock",
             dataset=dataset,
             rock_type="igneous",
             collection_date="2024-01-15",
         )
-        water = WaterSample.objects.create(
+        water = WaterSample.all_objects.create(
             name="Legacy Water",
             dataset=dataset,
             water_source="river",
@@ -136,8 +140,12 @@ class TestStatusMigration:
         schema_editor = SimpleNamespace(connection=connection)
         migration.migrate_status_to_unknown(django_apps, schema_editor)
 
-        assert Sample.objects.get(pk=rock.pk).status_id == f"{SAMPLE_STATUS}/unknown"
-        assert Sample.objects.get(pk=water.pk).status_id == f"{SAMPLE_STATUS}/unknown"
+        assert (
+            Sample.all_objects.get(pk=rock.pk).status_id == f"{SAMPLE_STATUS}/unknown"
+        )
+        assert (
+            Sample.all_objects.get(pk=water.pk).status_id == f"{SAMPLE_STATUS}/unknown"
+        )
 
 
 @pytest.mark.django_db
@@ -225,7 +233,7 @@ class TestSampleLocation:
             location_uncertainty=0,
         )
 
-        stored = Sample.objects.get(pk=sample.pk)
+        stored = Sample.all_objects.get(pk=sample.pk)
         assert (stored.location.x, stored.location.y) == (8.4115, 49.0094)
         assert (stored.location_elevation, stored.location_uncertainty) == (-12.5, 0)
 
@@ -265,7 +273,7 @@ class TestSampleLocation:
         assert form.is_valid(), form.errors
         form.save()
 
-        stored = RockSample.objects.get(pk=sample.pk)
+        stored = RockSample.all_objects.get(pk=sample.pk)
         assert stored.location is None
         assert (stored.location_elevation, stored.location_uncertainty) == (None, None)
 
@@ -300,7 +308,7 @@ class TestSamplePrefetch:
 
     def _load(self, dataset):
         samples = list(
-            Sample.objects.filter(dataset=dataset)
+            Sample.all_objects.filter(dataset=dataset)
             .with_related()
             .with_metadata()
             .with_keywords()
@@ -343,12 +351,14 @@ class TestSampleQuerySetChaining:
         WaterSampleFactory(dataset=dataset, name="Other")
 
         forward = (
-            Sample.objects.with_related()
+            Sample.all_objects.with_related()
             .with_metadata()
             .with_keywords()
             .filter(name="Target")
         )
-        backward = Sample.objects.filter(name="Target").with_related().with_metadata()
+        backward = (
+            Sample.all_objects.filter(name="Target").with_related().with_metadata()
+        )
 
         assert list(forward) == [target]
         assert list(backward) == [target]
@@ -365,7 +375,7 @@ class TestSampleQuerySetByRelationship:
         SampleRelation.objects.create(source=child1, target=parent, type="child_of")
         SampleRelation.objects.create(source=child2, target=parent, type="child_of")
 
-        results = Sample.objects.by_relationship(relationship_type="child_of")
+        results = Sample.all_objects.by_relationship(relationship_type="child_of")
 
         # Every sample in a matching relation, the targets as well as the sources.
         assert set(results.values_list("pk", flat=True)) == {
@@ -377,7 +387,9 @@ class TestSampleQuerySetByRelationship:
     def test_by_relationship_returns_empty_for_no_matches(self):
         _sample = RockSampleFactory()
 
-        results = Sample.objects.by_relationship(relationship_type="nonexistent_type")
+        results = Sample.all_objects.by_relationship(
+            relationship_type="nonexistent_type"
+        )
 
         assert results.count() == 0
 
@@ -390,7 +402,7 @@ class TestSampleQuerySetByRelationship:
         SampleRelation.objects.create(source=child1, target=parent, type="child_of")
         SampleRelation.objects.create(source=child2, target=parent, type="child_of")
 
-        children = Sample.objects.by_relationship(
+        children = Sample.all_objects.by_relationship(
             related_to=parent, relationship_type="child_of"
         )
 
@@ -603,14 +615,16 @@ class TestSingleTraversalImplementation:
         grandparent, parent, child = sample_hierarchy_chain
 
         assert set(grandparent.get_descendants()) == set(
-            Sample.objects.get_descendants(grandparent)
+            Sample.all_objects.get_descendants(grandparent)
         )
         assert set(grandparent.get_descendants()) == {parent, child}
 
     def test_get_ancestors_matches_the_queryset(self, sample_hierarchy_chain):
         grandparent, parent, child = sample_hierarchy_chain
 
-        assert set(child.get_ancestors()) == set(Sample.objects.get_ancestors(child))
+        assert set(child.get_ancestors()) == set(
+            Sample.all_objects.get_ancestors(child)
+        )
         assert set(child.get_ancestors()) == {grandparent, parent}
 
 

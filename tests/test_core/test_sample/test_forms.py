@@ -269,7 +269,7 @@ class TestSampleEditPageLocation:
         response = client.post(url, payload)
 
         assert response.status_code == 302
-        stored = RockSample.objects.get(pk=sample.pk)
+        stored = RockSample.all_objects.get(pk=sample.pk)
         assert stored.location.srid == 4326
         assert stored.location.x == pytest.approx(8.4115, abs=1e-5)
         assert stored.location.y == pytest.approx(49.0094, abs=1e-5)
@@ -285,7 +285,7 @@ class TestSampleEditPageLocation:
 
         assert response.status_code == 200
         assert "location" in response.context["form"].errors
-        stored = RockSample.objects.get(pk=sample.pk)
+        stored = RockSample.all_objects.get(pk=sample.pk)
         assert stored.location is None
         assert stored.location_elevation is None
         assert stored.location_uncertainty is None

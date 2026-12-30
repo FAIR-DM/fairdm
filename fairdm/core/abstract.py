@@ -2,6 +2,7 @@
 
 import re
 from html import unescape
+from typing import Any
 
 from controlled_vocabularies.fields import MultiConceptField
 from django.contrib.contenttypes.fields import GenericRelation
@@ -74,6 +75,24 @@ class BaseModel(models.Model):
     def __str__(self):
         """Use the record's name."""
         return f"{self.name}"
+
+    def is_visible_to(self, user) -> bool:
+        """Say whether a user may see this record, on its page and wherever listed.
+
+        The one answer every surface gives: the record is released to everyone
+        (``open_to_everyone``), or the record's kind's ``all_objects.visible_to(user)``
+        holds it.
+
+        Args:
+            user: The user, or ``None`` or an anonymous user for a visitor.
+
+        Returns:
+            True when the user may see the record.
+        """
+        if getattr(self, "open_to_everyone", False):
+            return True
+        model: Any = getattr(self, "type_of", None) or type(self)
+        return bool(model.all_objects.visible_to(user).filter(pk=self.pk).exists())
 
     @property
     def icon(self):
@@ -353,6 +372,11 @@ class BasePolymorphicModel(  # type: ignore[misc]
         blank=True,
         db_index=True,
     )
+
+    @property
+    def open_to_everyone(self) -> bool:
+        """Whether anyone may see this record: its dataset is public and published."""
+        return bool(self.dataset.data_is_public)
 
     def get_api_route_name(self):
         """Return the route of the record's own type: ``samples-<plural name>``.

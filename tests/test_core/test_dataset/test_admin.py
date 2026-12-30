@@ -36,7 +36,7 @@ from fairdm.utils.choices import Visibility
 
 @pytest.mark.django_db
 class TestDatasetAdminPublished:
-    def test_marking_published_persists_independently_of_visibility(self, admin_client):
+    def test_marking_published_makes_a_private_dataset_public(self, admin_client):
         dataset = DatasetFactory(name="Test Dataset", visibility=Visibility.PRIVATE)
         url = reverse("admin:dataset_dataset_change", args=[dataset.pk])
 
@@ -68,7 +68,7 @@ class TestDatasetAdminPublished:
         )
         dataset.refresh_from_db()
         assert dataset.published is True
-        assert dataset.visibility == Visibility.PRIVATE.value
+        assert dataset.visibility == Visibility.PUBLIC.value
 
 
 @pytest.mark.django_db

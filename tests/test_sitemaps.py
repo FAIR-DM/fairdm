@@ -57,7 +57,9 @@ class TestWhatTheListingHolds:
         for record in (project, dataset, sample, measurement):
             assert f"http://testserver{record.get_absolute_url()}" in addresses
 
-    def test_a_private_project_and_what_it_hides_are_left_out(self, client):
+    def test_a_private_project_is_left_out_and_its_released_records_are_listed(
+        self, client
+    ):
         project = ProjectFactory(funding=None, visibility=Visibility.PRIVATE)
         dataset = DatasetFactory(
             project=project, visibility=Visibility.PUBLIC, published=True
@@ -66,8 +68,9 @@ class TestWhatTheListingHolds:
 
         addresses = listed(client)
 
-        for record in (project, dataset, sample, measurement):
-            assert f"http://testserver{record.get_absolute_url()}" not in addresses
+        assert f"http://testserver{project.get_absolute_url()}" not in addresses
+        for record in (dataset, sample, measurement):
+            assert f"http://testserver{record.get_absolute_url()}" in addresses
 
     def test_a_private_dataset_and_its_records_are_left_out(self, client):
         dataset = DatasetFactory(visibility=Visibility.PRIVATE, published=False)

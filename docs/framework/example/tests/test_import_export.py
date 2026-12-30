@@ -10,8 +10,6 @@ from rest_framework.test import APIClient
 from sediments.factories import SedimentSampleFactory
 from sediments.models import SedimentSample
 
-from fairdm.contributors.choices import ContributionLevel
-from fairdm.contributors.services.crediting import Crediting
 from fairdm.contrib.formats.registry import MetadataFormat, formats
 from fairdm.contrib.import_export.definitions import (
     ImportDefinition,
@@ -25,6 +23,8 @@ from fairdm.contrib.import_export.models import ImportJob
 from fairdm.contrib.import_export.reader import FileProblem, FileReader
 from fairdm.contrib.import_export.runner import ImportRun
 from fairdm.contrib.import_export.undo import ImportUndo
+from fairdm.contributors.choices import ContributionLevel
+from fairdm.contributors.services.crediting import Crediting
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.plugins import reverse
 from fairdm.utils.choices import Visibility
@@ -40,6 +40,13 @@ FILE = (
 def dataset():
     project = ProjectFactory(visibility=Visibility.PUBLIC)
     return DatasetFactory(project=project, visibility=Visibility.PUBLIC, published=True)
+
+
+def unpublished(dataset):
+    """Hold the data back: a dataset takes files only before it is published."""
+    type(dataset).all_objects.filter(pk=dataset.pk).update(published=False)
+    dataset.published = False
+    return dataset
 
 
 @pytest.fixture(autouse=True)
@@ -180,6 +187,7 @@ def test_a_file_that_cannot_be_read_is_refused_with_a_reason():
 
 @pytest.mark.django_db
 def test_the_check_reads_every_row_and_writes_nothing(dataset):
+    unpublished(dataset)
     job = upload(dataset)
 
     ImportRun(job).check()
@@ -191,11 +199,12 @@ def test_the_check_reads_every_row_and_writes_nothing(dataset):
         (1, "new"),
         (2, "new"),
     ]
-    assert SedimentSample.objects.count() == 0
+    assert SedimentSample.all_objects.count() == 0
 
 
 @pytest.mark.django_db
 def test_the_import_writes_the_checked_rows_and_an_undo_puts_them_back(dataset):
+    unpublished(dataset)
     job = upload(dataset)
     run = ImportRun(job)
     run.check()
@@ -207,7 +216,7 @@ def test_the_import_writes_the_checked_rows_and_an_undo_puts_them_back(dataset):
 
     job.refresh_from_db()
     assert job.status == "imported"
-    stored = SedimentSample.objects.get(core_number="C-1")
+    stored = SedimentSample.all_objects.get(core_number="C-1")
     assert (stored.name, stored.local_id, stored.dataset) == (
         "Core one",
         "C-1",
@@ -221,11 +230,12 @@ def test_the_import_writes_the_checked_rows_and_an_undo_puts_them_back(dataset):
 
     job.refresh_from_db()
     assert job.status == "undone"
-    assert SedimentSample.objects.count() == 0
+    assert SedimentSample.all_objects.count() == 0
 
 
 @pytest.mark.django_db
 def test_a_second_file_updates_the_records_the_first_made(dataset):
+    unpublished(dataset)
     first = upload(dataset)
     ImportRun(first).check()
     first.status = ImportJob.Status.IMPORTING
@@ -244,6 +254,7 @@ def test_a_second_file_updates_the_records_the_first_made(dataset):
 
 @pytest.mark.django_db
 def test_a_file_with_a_problem_imports_nothing(dataset):
+    unpublished(dataset)
     job = upload(dataset, b"Name,Core number,Depth\nCore one,,1,5\nCore two,C-2,1.5\n")
 
     ImportRun(job).check()
@@ -258,11 +269,12 @@ def test_a_file_with_a_problem_imports_nothing(dataset):
             "message": "A Core number is needed here, and this cell is empty.",
         }
     ]
-    assert SedimentSample.objects.count() == 0
+    assert SedimentSample.all_objects.count() == 0
 
 
 @pytest.mark.django_db
 def test_only_people_who_may_import_open_the_import_pages(dataset):
+    unpublished(dataset)
     address = reverse(dataset, "import", type="sedimentsample")
 
     assert address == f"/datasets/{dataset.uuid}/import/sedimentsample/"
@@ -278,7 +290,7 @@ def test_only_people_who_may_import_open_the_import_pages(dataset):
 def test_an_export_writes_the_schemas_columns_in_every_format(dataset):
     SedimentSampleFactory(dataset=dataset, core_number="C-1", name="Core one")
     schema = get_definition("sedimentsample").table_schema()
-    rows = SedimentSample.objects.filter(dataset=dataset)
+    rows = SedimentSample.all_objects.filter(dataset=dataset)
 
     assert [f.key for f in EXPORT_FORMATS] == ["csv", "xlsx", "ods", "tsv", "json"]
     csv = TableExport(schema).response(rows, "csv", "Sediment samples")

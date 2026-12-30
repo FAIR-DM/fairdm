@@ -54,7 +54,7 @@ class TestGetObjectsForUserNormalisesPolymorphicContentType:
         assign_perm("view_sample", user, granted)
 
         naive_perm = f"{RockSample._meta.app_label}.view_{RockSample._meta.model_name}"
-        results = get_objects_for_user(user, naive_perm, RockSample.objects.all())
+        results = get_objects_for_user(user, naive_perm, RockSample.all_objects.all())
 
         assert granted in results
         assert ungranted not in results

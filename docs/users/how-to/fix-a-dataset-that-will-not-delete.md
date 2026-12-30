@@ -34,8 +34,7 @@ Type the name into **Type the name to confirm** as the page shows it, with the s
 
 ## The project won't delete
 
-You see **It holds the following public datasets, which must be removed or made private first:** or **It holds the following published datasets, which cannot be deleted:** because you can't delete a project while it holds a public dataset or a published one.
+You see **It holds the following published datasets, which cannot be deleted:** because you can't delete a project while it holds a published dataset.
 
-1. Open each public dataset the page lists, select **Edit**, and set **Visibility** to **Private**, or delete it.
-2. Move any published dataset into another project. If it has nowhere else to go, keep the project, because a published dataset can't be deleted.
-3. Return to the project and select **Delete this project** again.
+1. Move each published dataset the page lists into another project. If it has nowhere else to go, keep the project, because a published dataset can't be deleted.
+2. Return to the project and select **Delete this project** again.

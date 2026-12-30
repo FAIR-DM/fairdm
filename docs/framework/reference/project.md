@@ -148,12 +148,25 @@ The project answers what stage it is in and where it lies with these.
 
 ## Queryset methods
 
-`Project.objects` is a {py:class}`~fairdm.core.project.models.ProjectQuerySet` manager and hides nothing, so it returns private projects too.
+### {py:class}`Project.objects <fairdm.core.project.models.ProjectManager>`
 
-### `get_visible()`
+- **What it does**: Is the default manager, built on {py:class}`~fairdm.core.managers.ReleasedRecordsManager`, which leaves out what `released()` leaves out.
+- **Returns**: Every public project.
 
-- **Signature**: `get_visible()`
-- **Returns**: The public projects.
+### {py:class}`Project.all_objects <fairdm.core.project.models.ProjectQuerySet>`
+
+- **Returns**: Every project. Call `visible_to()` and the other methods below on it, because no method widens a queryset the default manager has narrowed.
+
+### {py:meth}`~fairdm.core.project.models.ProjectQuerySet.released`
+
+- **Signature**: `released()`
+- **Returns**: The public projects, which anyone may open.
+
+### {py:meth}`~fairdm.core.managers.RecordLevelMixin.visible_to`
+
+- **Signature**: `visible_to(user=None)`
+- **Default**: `user` is `None`, a visitor.
+- **Returns**: The projects `released()` returns and those the user holds a level on. Every project for a user whom one of `every_record_permissions`, here `("project.view_project",)`, reaches portal-wide.
 
 ### `with_contributors()`
 
@@ -168,7 +181,7 @@ The project answers what stage it is in and where it lies with these.
 ### `with_list_data()`
 
 - **Signature**: `with_list_data()`
-- **Returns**: The projects with what a card draws loaded, and `dataset_count` annotated, which counts datasets that are not private.
+- **Returns**: The projects with what a card draws loaded, and `dataset_count` annotated, which counts the datasets that are not private.
 
 ### {py:meth}`~fairdm.core.managers.RecordLevelMixin.with_level`
 
@@ -219,13 +232,12 @@ The contributor roles of the collection, in the order it lists them, are `creato
 
 ## Deleting a project
 
-A project that still has a public dataset cannot be deleted. A project with only private datasets is deleted, and its datasets go with it.
+A project that holds a published dataset cannot be deleted, because the dataset cannot be. A project whose datasets are all unpublished, public or private, is deleted, and its datasets go with it.
 
-### {py:func}`~fairdm.core.project.models.prevent_project_deletion_with_datasets`
+### {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`
 
-- **Signature**: A `pre_delete` receiver.
-- **What it does**: Stops the deletion of a project that has a public dataset.
-- **Raises**: {py:class}`~fairdm.core.project.models.PublicDatasetsProtect`, whose `datasets` holds the blocking queryset.
+- **What it does**: Is raised through the deletion of the project by the dataset's own rule, {py:func}`~fairdm.core.dataset.models.prevent_published_dataset_deletion`, as [Dataset](dataset.md#deleting-a-dataset) describes.
+- **Raises**: {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset.
 
 ```{literalinclude} ../example/reference/project.py
 :language: python

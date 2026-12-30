@@ -18,4 +18,4 @@ class TestVisibleTo:
             dataset=DatasetFactory(visibility=Visibility.PUBLIC, published=False)
         )
 
-        assert set(Sample.objects.visible_to(None)) == {released}
+        assert set(Sample.all_objects.visible_to(None)) == {released}

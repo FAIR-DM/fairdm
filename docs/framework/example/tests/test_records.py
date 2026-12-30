@@ -15,6 +15,7 @@ from fairdm.contributors.choices import ContributionLevel
 from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
+from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample, SampleRelation
 from fairdm.factories import DatasetFactory, PersonFactory, ProjectFactory
 from fairdm.utils.choices import Visibility
@@ -56,8 +57,8 @@ def test_the_records_reach_each_other_through_their_related_names(core, dataset)
 def test_a_query_on_the_base_returns_each_record_as_its_own_type(core, dataset):
     measurement = GrainSizeMeasurementFactory(dataset=dataset, sample=core)
 
-    assert type(Sample.objects.get(pk=core.pk)) is SedimentSample
-    assert type(Measurement.objects.get(pk=measurement.pk)) is GrainSizeMeasurement
+    assert type(Sample.all_objects.get(pk=core.pk)) is SedimentSample
+    assert type(Measurement.all_objects.get(pk=measurement.pk)) is GrainSizeMeasurement
     assert type(core.get_non_polymorphic_instance()) is Sample
     assert Sample.type_of is Sample
     assert SedimentSample.type_of is Sample
@@ -66,7 +67,7 @@ def test_a_query_on_the_base_returns_each_record_as_its_own_type(core, dataset):
 @pytest.mark.django_db
 def test_a_base_sample_or_measurement_cannot_be_saved(dataset):
     with pytest.raises(ValidationError) as refused:
-        Sample.objects.create(name="Core", dataset=dataset)
+        Sample.all_objects.create(name="Core", dataset=dataset)
 
     assert refused.value.messages == [
         "Cannot create base Sample instances directly. Please use a specific "
@@ -90,8 +91,8 @@ def test_deleting_the_dataset_takes_its_samples_and_measurements(core, dataset):
 
     dataset.delete()
 
-    assert not Sample.objects.filter(pk=core.pk).exists()
-    assert not Measurement.objects.exists()
+    assert not Sample.all_objects.filter(pk=core.pk).exists()
+    assert not Measurement.all_objects.exists()
 
 
 @pytest.mark.django_db
@@ -110,13 +111,13 @@ def test_publication_is_a_method_and_not_a_default():
     quiet = SedimentSampleFactory(dataset=published)
     other = SedimentSampleFactory(dataset=held_back)
 
-    assert set(Sample.objects.all()) == {quiet, other}
-    assert set(Sample.objects.published()) == {quiet}
+    assert set(Sample.all_objects.all()) == {quiet, other}
+    assert set(Sample.all_objects.published()) == {quiet}
     assert set(Dataset.all_objects.published()) == {published}
 
 
 @pytest.mark.django_db
-def test_a_private_project_hides_what_is_public_beneath_it():
+def test_a_private_project_does_not_hide_what_is_public_beneath_it():
     hidden = ProjectFactory(visibility=Visibility.PRIVATE)
     dataset = DatasetFactory(
         project=hidden, visibility=Visibility.PUBLIC, published=True
@@ -124,15 +125,15 @@ def test_a_private_project_hides_what_is_public_beneath_it():
     sample = SedimentSampleFactory(dataset=dataset)
 
     assert dataset in Dataset.objects.all()
-    assert dataset not in Dataset.objects.get_visible()
-    assert dataset not in Dataset.objects.outside_private_projects()
-    assert sample not in Sample.objects.outside_private_projects()
-    assert sample not in Sample.objects.visible_to(None)
+    assert dataset in Dataset.objects.released()
+    assert sample in Sample.all_objects.released()
+    assert sample in Sample.all_objects.visible_to(None)
+    assert hidden not in Project.objects.all()
 
 
 @pytest.mark.django_db
 def test_chaining_a_queryset_method_keeps_the_polymorphic_type(core):
-    samples = Sample.objects.with_related().with_metadata().filter(pk=core.pk)
+    samples = Sample.all_objects.with_related().with_metadata().filter(pk=core.pk)
 
     assert [type(s) for s in samples] == [SedimentSample]
 
@@ -149,8 +150,8 @@ def test_a_subsample_is_recorded_from_child_to_parent(core, dataset):
     assert set(core.get_descendants()) == {section, piece}
     assert set(core.get_descendants(depth=1)) == {section}
     assert set(piece.get_ancestors(depth=2)) == {section, core}
-    assert list(Sample.objects.by_relationship(related_to=core)) == [section]
-    assert set(Sample.objects.by_relationship(relationship_type="child_of")) == {
+    assert list(Sample.all_objects.by_relationship(related_to=core)) == [section]
+    assert set(Sample.all_objects.by_relationship(relationship_type="child_of")) == {
         core,
         section,
         piece,

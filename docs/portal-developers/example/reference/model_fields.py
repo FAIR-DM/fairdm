@@ -92,7 +92,7 @@ def date_samples(year_only, month_known, full_date):
     for sample in (year_only, month_known, full_date):
         sample.save()
     # The two samples whose recorded date reaches June 1987 or later
-    return SedimentSample.objects.filter(collected_on__gte="1987-06")
+    return SedimentSample.all_objects.filter(collected_on__gte="1987-06")
 
 
 # ConceptField

@@ -33,7 +33,9 @@ class TestTrigramIndexes:
 
         unserved = {}
         for model, fields in searches.items():
-            queryset = SearchFilter(fields=fields).filter(model.objects.all(), "abc")
+            queryset = SearchFilter(fields=fields).filter(
+                model._base_manager.all(), "abc"
+            )
             scans = plan(queryset).count("Bitmap Index Scan on")
             if scans < len(fields):
                 unserved[model.__name__] = scans

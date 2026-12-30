@@ -4,7 +4,7 @@ from collections import OrderedDict
 
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, Q
+from django.db.models import Count
 from django.utils.translation import gettext, ngettext
 from django.utils.translation import gettext_lazy as _
 from partial_dates import Precision
@@ -30,7 +30,7 @@ from fairdm.core.vocabularies import (
     DATE_TYPES,
     DOI,
 )
-from fairdm.plugins.access import has_perm
+from fairdm.plugins.access import has_perm, record_is_visible
 from fairdm.plugins.mixins import (
     PrivateRecordNotFoundMixin,
 )
@@ -48,35 +48,13 @@ from .models import (
 DATASET_SETTINGS = getattr(settings, "FAIRDM_DATASET", {})
 
 
-def dataset_is_visible(request, obj):
-    """Return whether the request's user may view a dataset.
-
-    A public dataset no private project hides is visible to anyone. Otherwise the viewer needs
-    ``dataset.view_dataset``, which a level on the dataset or its project gives.
-    The plugin lookup reads through ``Dataset.all_objects`` so a private dataset's owner can
-    still open it, which is why this check is needed. It is set as ``Overview.check``.
-
-    Args:
-        request: The current request.
-        obj: The dataset, or ``None`` when no record has been resolved.
-
-    Returns:
-        True when the page may be shown.
-    """
-    if obj is None:
-        return True
-    if obj.open_to_everyone:
-        return True
-    return has_perm(request, "dataset.view_dataset", obj)
-
-
 def dataset_records_visible(request, obj):
     """Return whether the request's user is offered a dataset's Samples and Measurements tabs.
 
-    The dataset's overview opens for the viewer and so do its records: the dataset is published
-    and no private project hides it, or the viewer holds a level on the dataset or its project,
-    or a portal-wide right to view datasets. Anyone else is not offered the tabs, and their
-    addresses answer 404.
+    The dataset's overview opens for the viewer and so do its records: the dataset is
+    public and published, or the viewer holds a level on the dataset or its project, or
+    a portal-wide right to view datasets. Its project's visibility has no bearing.
+    Anyone else is not offered the tabs, and their addresses answer 404.
 
     Args:
         request: The current request.
@@ -87,9 +65,9 @@ def dataset_records_visible(request, obj):
     """
     if obj is None:
         return True
-    if not dataset_is_visible(request, obj):
+    if not record_is_visible(request, obj):
         return False
-    if obj.published and obj.open_to_everyone:
+    if obj.data_is_public:
         return True
     return has_perm(request, "dataset.view_dataset", obj)
 
@@ -116,7 +94,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
 
     url_path = None
     model = Dataset
-    check = staticmethod(dataset_is_visible)
+    check = staticmethod(record_is_visible)
     template_name = "dataset/dataset_detail.html"
     bookkeeping_fields = {
         "id",
@@ -144,7 +122,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         dataset = self.base_object
         if not dataset_records_visible(self.request, dataset):
             return Sample.objects.none()
-        return Sample.objects.filter(dataset=dataset).visible_to(self.request.user)
+        return Sample.all_objects.filter(dataset=dataset).visible_to(self.request.user)
 
     def get_context_data(self, **kwargs):
         """Add the dataset and everything the overview page draws."""
@@ -153,8 +131,8 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         can_manage = has_perm(self.request, "dataset.change_dataset", dataset)
         shows_records = dataset_records_visible(self.request, dataset)
         user = self.request.user
-        all_samples = Sample.objects.filter(dataset=dataset)
-        all_measurements = Measurement.objects.filter(dataset=dataset)
+        all_samples = Sample.all_objects.filter(dataset=dataset)
+        all_measurements = Measurement.all_objects.filter(dataset=dataset)
         samples = all_samples.visible_to(user)
         measurements = all_measurements.visible_to(user)
         data_types = self.get_record_types(all_samples, all_measurements)
@@ -569,21 +547,16 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         Returns:
             The project and how many other datasets in it the viewer may see, or ``None``.
         """
-        from fairdm.contributors.choices import ContributionLevel
-        from fairdm.core.project.plugins import project_is_visible
 
         dataset = self.base_object
         project = dataset.project
-        if project is None or not project_is_visible(self.request, project):
+        if project is None or not record_is_visible(self.request, project):
             return None
-        siblings = Dataset.all_objects.filter(project=project).exclude(pk=dataset.pk)
-        if not has_perm(self.request, "project.change_project", project):
-            visible = Q(visibility=Visibility.PUBLIC)
-            user = self.request.user
-            if user.is_authenticated:
-                held = Dataset.all_objects.accessible_to(user, ContributionLevel.VIEW)
-                visible |= Q(pk__in=held.values("pk"))
-            siblings = siblings.filter(visible)
+        siblings = (
+            Dataset.all_objects.filter(project=project)
+            .exclude(pk=dataset.pk)
+            .visible_to(self.request.user)
+        )
         return {"project": project, "siblings": siblings.count()}
 
     def get_citation_details(self, page):

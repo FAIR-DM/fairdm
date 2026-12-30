@@ -31,7 +31,7 @@
 
 {% block overview.facts %}
   {% if sample_visible %}<li><span class="ov-facts__label">{% translate "Measured on" %}</span><a href="{{ sample.get_absolute_url }}" class="ov-crumb record-sample">{{ sample }}</a></li>{% endif %}
-  <li><span class="ov-facts__label">{% translate "Dataset" %}</span><a href="{{ measurement.dataset.get_absolute_url }}">{{ measurement.dataset }}</a></li>
+  {% if dataset_visible %}<li><span class="ov-facts__label">{% translate "Dataset" %}</span><a href="{{ measurement.dataset.get_absolute_url }}">{{ measurement.dataset }}</a></li>{% endif %}
   {% if primary_identifier %}<li><span class="ov-facts__label">{{ primary_identifier.type }}</span><a href="{{ primary_identifier.link }}" class="ov-mono">{{ primary_identifier.value }}</a></li>{% endif %}
 {% endblock overview.facts %}
 
@@ -84,7 +84,7 @@
             <a href="{{ sample.get_absolute_url }}" class="ov-specimen__name">{{ sample }}</a>
             <div class="ov-row__meta">
               {% if sample.local_id %}<span class="ov-mono">{{ sample.local_id }}</span>{% endif %}
-              <span>{% translate "in" %} <a href="{{ sample.dataset.get_absolute_url }}">{{ sample.dataset }}</a></span>
+              {% if sample_dataset_visible %}<span>{% translate "in" %} <a href="{{ sample.dataset.get_absolute_url }}">{{ sample.dataset }}</a></span>{% endif %}
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@
               <tr>
                 <td><a href="{{ row.measurement.get_absolute_url }}">{{ row.measurement.name|default:row.measurement.uuid }}</a></td>
                 <td class="ov-dim">{{ row.type|capfirst }}</td>
-                <td class="ov-dim">{% if row.measurement.dataset_id != measurement.dataset_id %}{{ row.measurement.dataset }}{% else %}{% translate "This dataset" %}{% endif %}</td>
+                <td class="ov-dim">{% if row.measurement.dataset_id != measurement.dataset_id %}{% if row.measurement.dataset_open %}{{ row.measurement.dataset }}{% endif %}{% else %}{% translate "This dataset" %}{% endif %}</td>
                 <td class="ov-num ov-dim">{{ row.measurement.added|naturalday:"j M Y"|capfirst }}</td>
               </tr>
             {% endfor %}

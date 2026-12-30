@@ -177,7 +177,7 @@ Everything in this section is in `fairdm.contrib.activity.plugins`. Each plugin 
 
 ### `ProjectActivity` and `DatasetActivity`
 
-- **What it does**: Registers the list on `Project` and on `Dataset`. The project's list is at the project's address followed by `activity/` under the URL name `project:activity`, checked by `project_is_visible`. The dataset's is at the dataset's address followed by `activity/` under `dataset:activity`, checked by `dataset_is_visible`.
+- **What it does**: Registers the list on `Project` and on `Dataset`. The project's list is at the project's address followed by `activity/` under the URL name `project:activity`, checked by `record_is_visible`. The dataset's is at the dataset's address followed by `activity/` under `dataset:activity`, checked by `record_is_visible`.
 
 ```{literalinclude} ../example/reference/recent_activity.py
 :language: python

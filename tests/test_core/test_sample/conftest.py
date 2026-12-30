@@ -34,7 +34,7 @@ def dataset(db, project):
 def rock_sample(db, dataset):
     from demo.models import RockSample
 
-    return RockSample.objects.create(
+    return RockSample.all_objects.create(
         name="Test Rock",
         dataset=dataset,
         rock_type="igneous",

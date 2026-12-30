@@ -10,8 +10,6 @@ from django.utils.translation import gettext_lazy as _
 from django_tables2.utils import Accessor
 from easy_icons import icon
 
-from fairdm.utils.choices import Visibility
-
 
 def render_concept_many_to_many(value):
     """Render a concept many-to-many value as comma-separated links.
@@ -66,13 +64,13 @@ class BaseTable(tables.Table):
     id = tables.Column(verbose_name=_("ID"), visible=False)
     dataset = tables.Column(orderable=False, verbose_name="")
 
-    def render_dataset(self, value):
-        """Link the dataset icon unless the dataset is private.
+    def render_dataset(self, value, record):
+        """Link the dataset icon where the viewer may open the dataset.
 
-        A published dataset can still be private, and its records stay in the listing
-        without a link to a page the visitor cannot read.
+        A listing marks its rows with ``with_open_parents(user)``, and the mark decides.
+        A row without it is linked when the dataset is public.
         """
-        if value.visibility != Visibility.PRIVATE:
+        if dataset_is_open(record, value):
             return format_html(
                 '<a href="{}">{}</a>', value.get_absolute_url(), icon("dataset")
             )
@@ -224,31 +222,40 @@ class MeasurementTable(BaseTable):
         )
 
     def render_sample(self, value, record):
-        """Link the sample only when its dataset is published and no private project hides it.
+        """Link the sample where the viewer may open it, else say that it is not shown.
 
-        A listing that marks its rows with ``sample_open`` (the tabs of a dataset, project or
-        contributor) decides by that alone: the sample is named and linked exactly when the
-        viewer may open it, which includes a viewer credited on it.
+        A listing marks its rows with ``with_open_parents(user)``, and ``sample_open``
+        decides: the sample is named and linked exactly when the viewer may see it,
+        which includes a viewer credited on it. A row without the mark links a sample
+        anyone may see.
 
         Args:
             value: The measurement's sample.
             record: The measurement's row.
 
         Returns:
-            The sample's name as a link, or a word saying it is not open to the viewer.
+            The sample's name as a link, or a word saying it is not shown to the viewer.
         """
         sample_open = getattr(record, "sample_open", None)
-        if sample_open is not None:
-            if sample_open:
-                return format_html(
-                    '<a href="{}">{}</a>', value.get_absolute_url(), value
-                )
-            return _("Unpublished")
-        dataset = value.dataset
-        hidden_by_project = (
-            dataset.project is not None
-            and dataset.project.visibility != Visibility.PUBLIC
-        )
-        if dataset.published and not hidden_by_project:
+        if sample_open is None:
+            sample_open = value.open_to_everyone
+        if sample_open:
             return format_html('<a href="{}">{}</a>', value.get_absolute_url(), value)
-        return _("Unpublished")
+        return _("Not shown")
+
+
+def dataset_is_open(record, dataset) -> bool:
+    """Say whether a row's dataset may be opened by the viewer.
+
+    Args:
+        record: The row, marked with ``dataset_open`` by ``with_open_parents(user)`` or
+            not.
+        dataset: The row's dataset.
+
+    Returns:
+        The mark when the row carries it, else whether the dataset is public.
+    """
+    dataset_open = getattr(record, "dataset_open", None)
+    if dataset_open is None:
+        return bool(dataset.open_to_everyone)
+    return bool(dataset_open)

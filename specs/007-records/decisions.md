@@ -183,15 +183,15 @@ not be deleted. The field is `CASCADE` (`models.py:583`), and the model's own do
 states the opposite of the field a dozen lines below it: "The project field uses PROTECT to prevent
 accidental deletion of projects that have associated datasets."
 
-The docstring is the only thing wrong. `fairdm/core/project/models.py:280` registers a `pre_delete`
-receiver raising `PublicDatasetsProtect` whenever a project has any publicly visible dataset, tested
-at `tests/test_core/test_project/test_models.py:180`. That guard is now FS-011's (FR-023 of the old project pages specification)
-and 003 settled it there.
+The docstring is the only thing wrong. A `pre_delete` receiver on `Dataset`
+(`fairdm/core/dataset/models.py`) raises `PublishedDatasetProtect` for a published dataset, and a
+project deletion that would cascade to one reaches the same refusal. That guard is FS-011's (FR-023
+of the old project pages specification) and 003 settled it there.
 
-So the behaviour is deliberate and complete: a project with public datasets cannot be deleted at all,
-and a project whose datasets are all private deletes and takes them with it. A private dataset is its
-author's unpublished work under a project they are removing; `PROTECT` would leave them unable to
-delete either.
+So the behaviour is deliberate and complete: a project holding a published dataset cannot be
+deleted at all, and a project whose datasets are all unpublished deletes and takes them with it. An
+unpublished dataset is its author's work under a project they are removing; `PROTECT` would leave
+them unable to delete either.
 
 Settled in the code's favour. The requirement is restated to describe what happens, the guard stays
 with FS-011, and the false docstring is corrected here.

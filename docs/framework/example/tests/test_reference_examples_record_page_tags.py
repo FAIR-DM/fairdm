@@ -44,7 +44,7 @@ class TestRecordPageTagExamples:
         assert "See all" not in html
 
     def test_the_chooser_is_offered_to_an_editor_and_not_to_a_visitor(self):
-        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC)
         editor = PersonFactory()
         ContributionFactory(
             content_object=dataset, contributor=editor, level=ContributionLevel.EDIT

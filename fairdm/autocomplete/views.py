@@ -8,9 +8,11 @@ from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ValidationError
 from django.db.models import (
+    BooleanField,
     Case,
     CharField,
     Exists,
+    ExpressionWrapper,
     IntegerField,
     OuterRef,
     Q,
@@ -44,7 +46,7 @@ from fairdm.contributors.models import (
 )
 from fairdm.contributors.services.registries import RegistryUnavailable, Ror
 from fairdm.core.dataset.models import Dataset
-from fairdm.core.managers import no_private_project, released_to_everyone
+from fairdm.core.managers import released_to_everyone
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
 from fairdm.core.sample.models import Sample, SampleIdentifier
@@ -264,9 +266,9 @@ class RecordAutocompleteView(
         """Return every record of the kind, before any visibility rule.
 
         Returns:
-            A queryset over the kind's records.
+            A queryset over the kind's records, private ones included.
         """
-        return self.model.objects.all()
+        return self.model.all_objects.all()
 
     def public_q(self):
         """Return the condition under which a record is public.
@@ -299,9 +301,7 @@ class RecordAutocompleteView(
         elif self.scope == PROFILE:
             offered = self.credited_to(user, owner)
         else:
-            offered = records.filter(self.public_q()) | records.accessible_to(
-                user, ContributionLevel.VIEW
-            )
+            offered = records.visible_to(user)
         if type is not None:
             offered = offered.filter(
                 polymorphic_ctype=ContentType.objects.get_for_model(type)
@@ -475,26 +475,26 @@ class DatasetAutocompleteView(RecordAutocompleteView):
     noun_plural = _("datasets")
     search_lookups = SearchFields.icontains(SearchFields.dataset)
     exact_lookups = ["uuid__iexact"]
-    value_fields = ["visibility", "project__name", "project__visibility"]
+    value_fields = ["visibility", "project__name"]
 
-    def base_queryset(self):
-        """Return every dataset, private ones included."""
-        return Dataset.all_objects.all()
+    def get_queryset(self):
+        """Mark each dataset with whether the person searching may see its project."""
+        projects = Project.all_objects.visible_to(self.request.user).filter(
+            pk=OuterRef("project_id")
+        )
+        return super().get_queryset().annotate(project_is_open=Exists(projects))
 
-    def public_q(self):
-        """Return the condition for a dataset that is public along with its project."""
-        return Q(visibility=Visibility.PUBLIC) & no_private_project()
+    def get_value_fields(self):
+        """Add whether the person may see the dataset's project, and so its name."""
+        return [*super().get_value_fields(), "project_is_open"]
 
     def describe(self, result):
-        """Show the dataset's project, and mark it private when it or its project is."""
-        project_visibility = result.pop("project__visibility")
-        project = result.pop("project__name")
+        """Show the dataset's project to someone who may see it; mark a private one."""
+        name = result.pop("project__name")
+        project = name if result.pop("project_is_open") else None
         result["project"] = project
-        result["detail"] = project or _("No project")
+        result["detail"] = project or ("" if name else _("No project"))
         super().describe(result)
-        result["private"] = result["private"] or (
-            project_visibility is not None and project_visibility != Visibility.PUBLIC
-        )
 
 
 class ProjectAutocompleteView(RecordAutocompleteView):
@@ -521,8 +521,7 @@ DATASET_RECORD_FIELDS = ["local_id", "dataset__name", "polymorphic_ctype"]
 class DatasetRecordsAutocompleteView(RecordAutocompleteView):
     """Offer samples or measurements, the records that sit inside a dataset.
 
-    A record of these kinds is public when its dataset is public and published and no private
-    project hides it.
+    A record of these kinds is public when its own dataset is public and published.
     """
 
     allowed_filter_fields = ["dataset", "polymorphic_ctype"]
@@ -574,38 +573,46 @@ class DatasetRecordsAutocompleteView(RecordAutocompleteView):
         lookups = SearchFields.icontains(
             registry.get_for_model(model).get_search_fields()
         )
-        found = model._default_manager.filter(
+        found = model.all_objects.filter(
             functools.reduce(operator.or_, (Q(**{lookup: query}) for lookup in lookups))
         )
         return Q(pk__in=found.values("pk")) | self.exact_q(query)
 
+    def get_queryset(self):
+        """Mark each record released or not, and whether its dataset may be seen."""
+        datasets = Dataset.all_objects.visible_to(self.request.user).filter(
+            pk=OuterRef("dataset_id")
+        )
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                dataset_is_open=Exists(datasets),
+                is_released=ExpressionWrapper(
+                    self.public_q(), output_field=BooleanField()
+                ),
+            )
+        )
+
     def get_value_fields(self):
-        """Add the visibility of the record's dataset and project, which decide its badge."""
-        return [
-            *super().get_value_fields(),
-            "dataset__visibility",
-            "dataset__published",
-            "dataset__project__visibility",
-        ]
+        """Add whether the record is released and whether its dataset may be seen."""
+        return [*super().get_value_fields(), "dataset_is_open", "is_released"]
 
     def describe(self, result):
-        """Show the record's type, local ID and dataset, and mark it private unless released."""
+        """Show the record's type, local ID and its dataset when the person may see it.
+
+        A record is marked private unless its own dataset is public and published.
+        """
         kind = ContentType.objects.get_for_id(result.pop("polymorphic_ctype"))
         result["type"] = str(kind.model_class()._meta.verbose_name)
-        result["dataset"] = result.pop("dataset__name")
+        dataset = result.pop("dataset__name")
+        result["dataset"] = dataset if result.pop("dataset_is_open") else ""
         result["detail"] = " · ".join(
             part
             for part in (result["type"], result["local_id"], result["dataset"])
             if part
         )
-        dataset_visibility = result.pop("dataset__visibility")
-        published = result.pop("dataset__published")
-        project_visibility = result.pop("dataset__project__visibility")
-        result["private"] = not (
-            dataset_visibility == Visibility.PUBLIC
-            and published
-            and project_visibility in (None, Visibility.PUBLIC)
-        )
+        result["private"] = not result.pop("is_released")
 
 
 class SampleAutocompleteView(DatasetRecordsAutocompleteView):

@@ -79,7 +79,7 @@ FairDM uses [django-polymorphic](https://django-polymorphic.readthedocs.io/) for
 :start-at: from sediments.models
 ```
 
-A list from `Sample.objects` costs one query, and one more for each type it holds. A list of one type, read through its own model, joins its table in the same query.
+A list from `Sample.all_objects` costs one query, and one more for each type it holds. A list of one type, read through its own model, joins its table in the same query.
 
 This layout is what lets a portal describe its own science without changing anything shared:
 

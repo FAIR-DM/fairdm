@@ -36,7 +36,6 @@ from fairdm.db.indexes import trigram_index
 from fairdm.db.models import PolymorphicModel, PrefetchPolymorphicManager
 from fairdm.location.db import geography_index
 from fairdm.portal_roles import PortalRoles
-from fairdm.utils.choices import Visibility
 from fairdm.utils.models import PolymorphicMixin
 from fairdm.utils.utils import default_image_path
 
@@ -391,7 +390,7 @@ class Contributor(  # type: ignore[django-manager-missing]
     def projects(self):
         """The projects this contributor is credited on."""
         Project = apps.get_model("project.Project")
-        return Project.objects.filter(contributors__contributor=self)
+        return Project.all_objects.filter(contributors__contributor=self)
 
     @property
     def datasets(self):
@@ -408,10 +407,10 @@ class Contributor(  # type: ignore[django-manager-missing]
         Returns:
             The projects, as a queryset.
         """
-        return self.projects.get_visible()
+        return self.projects.released()
 
     def get_public_datasets(self):
-        """List the public datasets this contributor is credited on, outside private projects.
+        """List the public datasets this contributor is credited on.
 
         The one source behind a contributor's page: its figure, its card and its Datasets tab.
         A subclass that has more datasets to show overrides it.
@@ -419,7 +418,7 @@ class Contributor(  # type: ignore[django-manager-missing]
         Returns:
             The datasets, as a queryset.
         """
-        return self.datasets.get_visible()
+        return self.datasets.released()
 
     def get_associated_records(self, base_model):
         """List the samples or measurements that belong on this contributor's page.
@@ -439,8 +438,8 @@ class Contributor(  # type: ignore[django-manager-missing]
         Dataset = apps.get_model("dataset.Dataset")
         Project = apps.get_model("project.Project")
         datasets = Dataset.all_objects.filter(contributors__contributor=self)
-        projects = Project.objects.filter(contributors__contributor=self)
-        return base_model.objects.filter(
+        projects = Project.all_objects.filter(contributors__contributor=self)
+        return base_model.all_objects.filter(
             Q(pk__in=self.credited_object_ids(base_model))
             | Q(dataset__in=datasets.values("pk"))
             | Q(dataset__project__in=projects.values("pk"))
@@ -450,13 +449,15 @@ class Contributor(  # type: ignore[django-manager-missing]
     def samples(self):
         """The samples this contributor is credited on, whatever their concrete type."""
         Sample = apps.get_model("sample.Sample")
-        return Sample.objects.filter(pk__in=self.credited_object_ids(Sample))
+        return Sample.all_objects.filter(pk__in=self.credited_object_ids(Sample))
 
     @property
     def measurements(self):
         """The measurements this contributor is credited on, whatever their concrete type."""
         Measurement = apps.get_model("measurement.Measurement")
-        return Measurement.objects.filter(pk__in=self.credited_object_ids(Measurement))
+        return Measurement.all_objects.filter(
+            pk__in=self.credited_object_ids(Measurement)
+        )
 
     def get_credit_totals(self):
         """Count this contributor's credits on records anyone may see, by kind.
@@ -550,12 +551,13 @@ class Contributor(  # type: ignore[django-manager-missing]
     def get_visible_contributions(self, user):
         """List the contributor's credits on records a profile may name, newest first.
 
-        A project or dataset counts only when it is one of :meth:`get_public_projects` or
-        :meth:`get_public_datasets`, whoever is asking. A sample or measurement counts when its
-        own dataset lets the user see it and that dataset's project, where it has one, is
-        public. Each contribution returned carries ``kind`` (``project``, ``dataset``,
-        ``sample`` or ``measurement``). Projects and datasets also carry ``record``; samples and
-        measurements are resolved to ids and not loaded, as no card lists them.
+        A project or dataset counts only when it is one of :meth:`get_public_projects`
+        or :meth:`get_public_datasets`, whoever is asking. A sample or measurement
+        counts when its own dataset lets the user see it, whatever that dataset's
+        project. Each contribution returned carries ``kind`` (``project``, ``dataset``,
+        ``sample`` or ``measurement``). Projects and datasets also carry ``record``;
+        samples and measurements are resolved to ids and not loaded, as no card lists
+        them.
 
         Args:
             user: The user, or an anonymous user for a visitor.
@@ -569,18 +571,11 @@ class Contributor(  # type: ignore[django-manager-missing]
             "sample": apps.get_model("sample.Sample"),
             "measurement": apps.get_model("measurement.Measurement"),
         }
-        in_public_project = Q(dataset__project__isnull=True) | Q(
-            dataset__project__visibility=Visibility.PUBLIC
-        )
         visible = {
             "project": self.get_public_projects(),
             "dataset": self.get_public_datasets(),
-            "sample": kinds["sample"]
-            .objects.visible_to(user)
-            .filter(in_public_project),
-            "measurement": kinds["measurement"]
-            .objects.visible_to(user)
-            .filter(in_public_project),
+            "sample": kinds["sample"].all_objects.visible_to(user),
+            "measurement": kinds["measurement"].all_objects.visible_to(user),
         }
         contributions = list(
             self.contributions.select_related("content_type")
@@ -1842,13 +1837,13 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
         Project = apps.get_model("project.Project")
         return Project.objects.filter(
             Q(pk__in=self.projects.values("pk")) | Q(owner=self)
-        ).get_visible()
+        ).released()
 
     def get_public_datasets(self):
         """List the public datasets the organisation is credited on or that sit in its projects.
 
-        A dataset in a private project is left out, whoever owns the project, and none is
-        listed twice.
+        A public dataset is listed whatever its project's visibility, and none is listed
+        twice.
 
         Returns:
             The datasets, as a queryset.
@@ -1856,7 +1851,7 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
         Dataset = apps.get_model("dataset.Dataset")
         return Dataset.objects.filter(
             Q(pk__in=self.datasets.values("pk")) | Q(project__owner=self)
-        ).get_visible()
+        ).released()
 
     def get_associated_records(self, base_model):
         """List the records that belong on the organisation's page, those in its projects too.
@@ -1870,7 +1865,7 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
         Returns:
             The records, as a queryset.
         """
-        owned = base_model.objects.filter(dataset__project__owner=self)
+        owned = base_model.all_objects.filter(dataset__project__owner=self)
         return super().get_associated_records(base_model) | owned
 
     def get_current_memberships(self):

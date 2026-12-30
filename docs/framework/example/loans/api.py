@@ -1,3 +1,4 @@
+from rest_framework.filters import OrderingFilter
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
@@ -15,10 +16,11 @@ class LoanViewSet(ReadOnlyModelViewSet):
 
     serializer_class = LoanSerializer
     permission_classes = [IsAuthenticated]
+    filter_backends = [OrderingFilter]
     ordering_fields = ["requested", "status"]
 
     def get_queryset(self):
-        samples = Sample.objects.accessible_to(
+        samples = Sample.all_objects.accessible_to(
             self.request.user, ContributionLevel.VIEW
         )
         return Loan.objects.filter(sample__in=samples.values("pk")).select_related(

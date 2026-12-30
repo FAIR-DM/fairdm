@@ -211,13 +211,13 @@ class TestRestore:
 
     def sample_names(self):
         """Return the names of the samples in the database."""
-        return set(Sample.objects.values_list("name", flat=True))
+        return set(Sample.all_objects.values_list("name", flat=True))
 
     @pytest.mark.usefixtures("private_key")
     def test_dbrestore_gives_back_the_records_at_the_time_of_the_backup(self):
         RockSampleFactory(name="Basalt")
         run_backup("database")
-        Sample.objects.filter(name="Basalt").delete()
+        Sample.all_objects.filter(name="Basalt").delete()
         RockSampleFactory(name="Granite")
 
         call_command("dbrestore", "--decrypt", "--noinput")

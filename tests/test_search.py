@@ -276,13 +276,16 @@ class TestVisibility:
             "measurements": 1,
         }
 
-    def test_a_public_dataset_in_a_private_project_is_hidden_without_a_level(self):
+    def test_a_public_dataset_in_a_private_project_is_found_without_a_level(self):
         project = ProjectFactory(visibility=Visibility.PRIVATE)
-        DatasetFactory(name=WORD, project=project, visibility=Visibility.PUBLIC)
+        dataset = DatasetFactory(
+            name=WORD, project=project, visibility=Visibility.PUBLIC
+        )
 
         groups = panel(self.client_for(PersonFactory()), WORD)
 
-        assert "datasets" not in groups
+        assert urls(groups["datasets"]) == [dataset.get_absolute_url()]
+        assert "projects" not in groups
 
     def test_a_private_dataset_outside_any_project_follows_the_level_on_it(self):
         dataset = DatasetFactory(name=WORD, project=None, visibility=Visibility.PRIVATE)

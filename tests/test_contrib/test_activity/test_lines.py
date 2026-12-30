@@ -71,7 +71,7 @@ def add_samples(dataset, count=1, when=None):
     """Add samples to the dataset, all added at ``when`` if it is given."""
     samples = [ConcreteSampleFactory(dataset=dataset) for _ in range(count)]
     if when is not None:
-        Sample.objects.filter(pk__in=[s.pk for s in samples]).update(added=when)
+        Sample.all_objects.filter(pk__in=[s.pk for s in samples]).update(added=when)
     return samples
 
 
@@ -81,7 +81,7 @@ def add_measurements(dataset, sample, count=1, when=None):
         ConcreteMeasurementFactory(dataset=dataset, sample=sample) for _ in range(count)
     ]
     if when is not None:
-        Measurement.objects.filter(pk__in=[m.pk for m in measurements]).update(
+        Measurement.all_objects.filter(pk__in=[m.pk for m in measurements]).update(
             added=when
         )
     return measurements
@@ -437,15 +437,16 @@ class TestActivityLinesRemoval:
         self, clean_slate
     ):
         project = make_project()
-        dataset = make_dataset(project)
+        dataset = make_dataset(project, published=False)
+        member = team_member(dataset)
         clean_slate()
         first, second = add_samples(dataset, 2, when=at(2026, 7, 1))
 
         first.delete()
-        assert kinds(lines_of(project))["sample"] == 1
+        assert kinds(lines_of(project, member))["sample"] == 1
         second.delete()
 
-        assert kinds(lines_of(project))["sample"] == 0
+        assert kinds(lines_of(project, member))["sample"] == 0
 
     def test_a_deleted_dataset_takes_its_lines(self, clean_slate):
         project = make_project()

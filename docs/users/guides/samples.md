@@ -87,4 +87,4 @@ The **Samples** list in the navigation holds only the samples of published datas
 
 ## Delete a sample
 
-You need the **Can manage** level. You can't delete a sample while any measurement is recorded on it, because those results would be left describing nothing. Delete the measurements first, then [delete the sample](editing-and-deleting.md#delete-a-record) as you would any record.
+You need the **Can manage** level. You can't delete a sample while any measurement is recorded on it, because those results would be left describing nothing. Delete the measurements first, then [delete the sample](editing-and-deleting.md#delete-a-record) as you would any record. Once the dataset is [published](publication.md#once-its-published), none of its samples can be deleted, because other people may cite them and reuse their data.

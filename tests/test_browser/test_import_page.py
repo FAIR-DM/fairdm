@@ -8,12 +8,20 @@ import pytest
 from playwright.sync_api import expect
 
 from demo.models import RockSample  # noqa: F401
+from fairdm.factories import DatasetFactory
 from fairdm.plugins import reverse
+from fairdm.utils.choices import Visibility
 from tests.conftest import requires_browser, wait_until_still
 
 pytestmark = requires_browser
 
 ROCKS = b"name,rock_type,collection_date\nGranite A,granite,2024-06-30\n"
+
+
+@pytest.fixture
+def open_dataset():
+    """A dataset anyone may see, not published, so files may be imported into it."""
+    return DatasetFactory(visibility=Visibility.PUBLIC, published=False)
 
 
 @pytest.fixture

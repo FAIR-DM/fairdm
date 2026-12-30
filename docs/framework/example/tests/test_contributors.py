@@ -92,7 +92,7 @@ def test_a_ghost_can_be_credited_but_is_not_a_manager(sample):
 
 
 def test_crediting_takes_a_sample_held_as_its_base_class(sample):
-    base = Sample.objects.get(pk=sample.pk)
+    base = Sample.all_objects.get(pk=sample.pk)
     contribution = Crediting(base).add(PersonFactory())
 
     assert Crediting(base).record.__class__ is SedimentSample

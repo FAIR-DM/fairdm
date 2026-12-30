@@ -58,7 +58,7 @@ class TestProjectUpdateForm:
 
         owner = Organization.objects.create(name="Test Organization")
 
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name="Active Project",
             status=ProjectStatus.IN_PROGRESS,
             visibility=Visibility.PRIVATE,
@@ -96,7 +96,7 @@ class TestProjectOwnerField:
 
         owner = Organization.objects.create(name="Test Organization")
         manager = UserFactory()
-        project = Project.objects.create(
+        project = Project.all_objects.create(
             name="Owned", status=ProjectStatus.CONCEPT, visibility=Visibility.PRIVATE
         )
         ContributionFactory(

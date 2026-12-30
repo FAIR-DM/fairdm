@@ -13,7 +13,7 @@ A field campaign or a lab run produces dozens or hundreds of records at once, an
 
 ## Before you start
 
-You need the **Can edit** level on the dataset, or on its project. With **Can view** you won't see the **Import** button, so ask a manager of the dataset to [give you **Can edit**](access.md#let-a-colleague-in).
+You need the **Can edit** level on the dataset, or on its project. With **Can view** you won't see the **Import** button, so ask a manager of the dataset to [give you **Can edit**](access.md#let-a-colleague-in). A [published](publication.md#once-its-published) dataset has no **Import** button for anyone.
 
 Put your records in a CSV, tab-separated, Excel or OpenDocument file of up to 20 MB and 50,000 rows. The headings go in the first row and each row after it is one record. Each type takes its own [columns](../reference/import-file-columns.md), with rules for writing dates, numbers and locations, and the import page lists them for the type you choose, with an example of each.
 
@@ -104,6 +104,8 @@ The import stays in the list, marked as undone.
 :class: warning
 
 You can't undo an import once any of its records has changed since. That includes a record edited, even saved without a change, a record deleted, or a sample the import added that now has measurements on it. Undoing then would throw away someone's later work. You'll see **This import can no longer be undone**, with the records in the way. Look over your records straight after an import, and undo then if something is wrong.
+
+A dataset that has been published can't take back an import either. **Undo this import** isn't offered, and an undo asked for is refused with **The dataset has been published, so this import can no longer be undone.**
 ```
 
 ## Past imports

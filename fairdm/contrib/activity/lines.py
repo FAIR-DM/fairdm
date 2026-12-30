@@ -180,7 +180,7 @@ class ActivityLines:
             Rows of ``dataset_id``, ``day``, ``count`` and ``newest``, newest first.
         """
         return (
-            model.objects.visible_to(self.user)
+            model.all_objects.visible_to(self.user)
             .filter(dataset__in=self.datasets.values("pk"))
             .order_by()
             .annotate(day=TruncDate("added"))

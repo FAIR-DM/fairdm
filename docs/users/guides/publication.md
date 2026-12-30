@@ -26,9 +26,9 @@ Make your dataset public when you want the community to find it, cite it, or kno
 
 Anyone can now open your dataset's page and find it in the datasets list. Its badge reads **Unpublished**, and visitors are told that the records open to everyone once the dataset is published.
 
-If the dataset sits in a private project, nobody outside your team can open it yet. Make the project public first, on its own edit page.
+A dataset's visibility decides who can open it, whatever its project's visibility is. A public dataset in a private project is open to everyone, though the project's own page stays private.
 
-To take it out of public view again, [make it private](access.md#keep-work-private) in the same place.
+To take it out of public view again, [make it private](access.md#keep-work-private) in the same place. You can do that only while the dataset is unpublished.
 
 ## Publish it
 
@@ -50,9 +50,15 @@ When your dataset is both public and published:
 - Its badge reads **Published**, and its card in the datasets list says how many samples and measurements it holds.
 - The **Ready to publish?** list leaves the page.
 
-You can no longer delete it, because other people may already cite it and rely on its data. A project that holds a published dataset can't be deleted either. If the data turns out to be wrong, record a [withdrawal date](editing-and-deleting.md#record-key-dates) among the dataset's dates instead. The page then tells visitors the dataset was withdrawn on that date, and that it's kept so existing citations still work.
+You can no longer delete it, because other people may already cite it and rely on its data. A project that holds a published dataset can't be deleted either, though a project with only public, unpublished datasets can. If the data turns out to be wrong, record a [withdrawal date](editing-and-deleting.md#record-key-dates) among the dataset's dates instead. The page then tells visitors the dataset was withdrawn on that date, and that it's kept so existing citations still work.
 
-If the dataset's project is private, its records stay hidden from strangers even after publishing.
+Publishing also locks the dataset against three changes, because other people may cite it and reuse its data:
+
+- **It stays public.** A published dataset can't be made private. The page refuses the change with **A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it.**
+- **Its records can't be deleted.** The samples and measurements of a published dataset have no delete option, and their delete page says they can't be deleted.
+- **Nothing more can be imported into it.** A published dataset has no **Import** button, and **Undo this import** is no longer offered on its past imports. You can still read its past imports and download the type templates.
+
+A dataset's project plays no part in this. A published dataset's records are open to everyone whether its project is public or private.
 
 ## DOIs
 

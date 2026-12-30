@@ -14,6 +14,7 @@ from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from import_export.results import RowResult
 
 from fairdm.core.dataset.models import Dataset
@@ -22,6 +23,12 @@ from .models import ImportJob, ImportRow
 from .reader import FileProblem, FileReader
 from .resources import RowProblem
 from .undo import ImportUndo
+
+#: Why a file is not imported into a published dataset: its records stay as they were
+#: cited.
+PUBLISHED_REFUSAL = gettext_lazy(
+    "The dataset has been published, so no file can be imported into it."
+)
 
 
 class DatasetChanged(Exception):
@@ -331,9 +338,12 @@ class ImportRun:
     def check(self):
         """Check the file against the dataset and keep every row's outcome.
 
-        Nothing is written to the dataset. A file that cannot be read ends the job as
-        failed.
+        Nothing is written to the dataset. A file that cannot be read, or a dataset
+        published since the file was taken, ends the job as failed.
         """
+        if Dataset.all_objects.filter(pk=self.job.dataset_id, published=True).exists():
+            self.fail(str(PUBLISHED_REFUSAL))
+            return
         try:
             rows = self.run(dry_run=True, user=self.job.created_by)[0]
         except FileProblem as problem:
@@ -346,9 +356,9 @@ class ImportRun:
 
         The dataset is locked first, so imports of one dataset write one at a time and
         the second reads what the first wrote. Nothing happens unless the job is
-        importing once the lock is held. When the import finds anything other than
-        what the check showed, nothing is saved and the job returns to the check with
-        the new outcomes.
+        importing once the lock is held, and a dataset published since the check ends
+        the job as failed. When the import finds anything other than what the check
+        showed, nothing is saved and the job returns to the check with the new outcomes.
 
         Args:
             user: The person who started the import.
@@ -356,9 +366,12 @@ class ImportRun:
         job = self.job
         try:
             with transaction.atomic():
-                Dataset.all_objects.select_for_update().get(pk=job.dataset_id)
+                dataset = Dataset.all_objects.select_for_update().get(pk=job.dataset_id)
                 job.refresh_from_db()
                 if job.status != ImportJob.Status.IMPORTING:
+                    return
+                if dataset.published:
+                    self.fail(str(PUBLISHED_REFUSAL))
                     return
                 rows, written = self.run(dry_run=False, user=user)
                 self.confirm(rows)
@@ -412,7 +425,7 @@ class ImportRun:
         for chunk in batched(numbers, self.FRESH_CHUNK, strict=False):
             fresh = {
                 record.pk: record
-                for record in self.job.model.objects.filter(
+                for record in self.job.model.all_objects.filter(
                     pk__in=[written[number][0] for number in chunk]
                 )
             }

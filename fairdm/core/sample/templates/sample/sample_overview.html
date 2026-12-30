@@ -35,7 +35,7 @@
 {% endblock overview.badges %}
 
 {% block overview.facts %}
-  <li><span class="ov-facts__label">{% translate "Dataset" %}</span><a href="{{ sample.dataset.get_absolute_url }}">{{ sample.dataset }}</a></li>
+  {% if dataset_visible %}<li><span class="ov-facts__label">{% translate "Dataset" %}</span><a href="{{ sample.dataset.get_absolute_url }}">{{ sample.dataset }}</a></li>{% endif %}
   {% if sample.local_id %}<li><span class="ov-facts__label">{% translate "Local ID" %}</span><span class="ov-mono">{{ sample.local_id }}</span></li>{% endif %}
   {% if primary_identifier %}<li><span class="ov-facts__label">{{ primary_identifier.type }}</span><a href="{{ primary_identifier.link }}" class="ov-mono">{{ primary_identifier.value }}</a></li>{% endif %}
   {% if location %}<li><span class="ov-facts__label">{% translate "Taken at" %}</span><a href="#location" class="ov-mono">{{ location.y|floatformat:4 }}, {{ location.x|floatformat:4 }}</a></li>{% endif %}
@@ -98,7 +98,7 @@
             <c-overview.row kind="measurement" icon="measurement" href="{{ entry.measurement.get_absolute_url }}" title="{{ entry.measurement }}" data-type="{{ entry.type_key }}">
               <c-slot name="meta">
                 <span>{{ entry.type }}</span>
-                {% if entry.elsewhere %}<span>{% translate "in" %} <a href="{{ entry.measurement.dataset.get_absolute_url }}">{{ entry.measurement.dataset }}</a></span>{% endif %}
+                {% if entry.elsewhere and entry.measurement.dataset_open %}<span>{% translate "in" %} <a href="{{ entry.measurement.dataset.get_absolute_url }}">{{ entry.measurement.dataset }}</a></span>{% endif %}
               </c-slot>
               <c-slot name="end">{{ entry.measurement.added|naturalday:"j M Y"|capfirst }}</c-slot>
             </c-overview.row>
@@ -134,7 +134,7 @@
               {% if entry.sample.image %}<c-slot name="mark"><img src="{{ entry.sample.image|thumbnail_url:'core_small' }}" alt="" /></c-slot>{% endif %}
               <c-slot name="meta">
                 <span>{{ entry.relation }}</span>
-                {% if entry.elsewhere %}<span>{% translate "in" %} <a href="{{ entry.sample.dataset.get_absolute_url }}">{{ entry.sample.dataset }}</a></span>{% endif %}
+                {% if entry.elsewhere and entry.sample.dataset_open %}<span>{% translate "in" %} <a href="{{ entry.sample.dataset.get_absolute_url }}">{{ entry.sample.dataset }}</a></span>{% endif %}
               </c-slot>
             </c-overview.row>
           {% endfor %}

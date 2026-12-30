@@ -726,7 +726,7 @@ class SampleCellWidget(CellWidget):
                 the dataset has the Local ID or name, or when the Local ID or name is
                 shared by several samples.
         """
-        visible = Sample.objects.visible_to(self.user)
+        visible = Sample.all_objects.visible_to(self.user)
         found = visible.filter(uuid=text).first()
         if found is not None:
             return found

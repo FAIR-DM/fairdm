@@ -203,6 +203,6 @@ class ReviewRequestsSeed:
         datasets = Dataset.all_objects.filter(name__in=DATASETS)
         datasets.update(published=False)
         datasets.delete()
-        Project.objects.filter(name=PROJECT).delete()
+        Project.all_objects.filter(name=PROJECT).delete()
         Organization.objects.filter(name__in=ORGANIZATIONS).delete()
         Person.objects.filter(email__in=[address(key) for key in PEOPLE]).delete()

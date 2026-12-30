@@ -42,7 +42,7 @@ def _records():
     only their numbers are compared.
     """
     return {
-        "projects": sorted(Project.objects.values_list("name", flat=True)),
+        "projects": sorted(Project.all_objects.values_list("name", flat=True)),
         "datasets": sorted(Dataset.all_objects.values_list("name", flat=True)),
         "samples per dataset": sorted(
             Dataset.all_objects.annotate(n=Count("samples")).values_list("name", "n")
@@ -56,7 +56,7 @@ def _records():
 
 
 def _seeded_projects():
-    return Project.objects.filter(name__in=EVERY_SEEDED_PROJECT_NAME)
+    return Project.all_objects.filter(name__in=EVERY_SEEDED_PROJECT_NAME)
 
 
 @pytest.fixture(scope="class")
@@ -167,7 +167,7 @@ class TestSeedOverviewsTeams:
     def test_the_staff_user_may_change_the_seeded_records_that_have_a_team(self):
         staff = Person.objects.get(email=ACCOUNTS["staff"])
 
-        showcase = Project.objects.get(name=SHOWCASE)
+        showcase = Project.all_objects.get(name=SHOWCASE)
         datasets = Dataset.all_objects.filter(project=showcase)
         assert staff.has_perm("project.change_project", showcase)
         assert datasets.exists()
@@ -177,7 +177,7 @@ class TestSeedOverviewsTeams:
     def test_the_staff_user_is_on_the_team_of_the_empty_project(self):
         staff = Person.objects.get(email=ACCOUNTS["staff"])
 
-        empty = Project.objects.get(name=EMPTY)
+        empty = Project.all_objects.get(name=EMPTY)
 
         assert staff.has_perm("project.change_project", empty)
 
@@ -204,11 +204,11 @@ class TestSeedOverviewsTeams:
         assert [second.has_perm("dataset.change_dataset", d) for d in datasets] == [
             True
         ]
-        assert not Sample.objects.filter(dataset__in=datasets).exists()
+        assert not Sample.all_objects.filter(dataset__in=datasets).exists()
 
     def test_the_regular_user_may_not_open_the_private_empty_project(self, client):
         client.login(email=ACCOUNTS["regular"], password=DEV_ACCOUNT_PASSWORD)
-        empty = Project.objects.get(name=EMPTY)
+        empty = Project.all_objects.get(name=EMPTY)
 
         response = client.get(reverse("project:overview", kwargs={"uuid": empty.uuid}))
 
@@ -231,9 +231,9 @@ class TestSeedOverviewsLeavesOtherRecordsAlone:
         _seed()
         _seed()
 
-        assert Project.objects.filter(pk__in=[p.pk for p in foreign]).count() == len(
-            foreign
-        )
+        assert Project.all_objects.filter(
+            pk__in=[p.pk for p in foreign]
+        ).count() == len(foreign)
         assert Dataset.all_objects.filter(
             pk__in=[d.pk for d in foreign_datasets]
         ).count() == len(foreign_datasets)

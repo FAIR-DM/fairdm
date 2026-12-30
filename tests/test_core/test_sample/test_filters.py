@@ -37,13 +37,13 @@ class TestSampleFilterDatasetFiltering:
             name="Dataset 2", project=project, visibility=Visibility.PUBLIC
         )
 
-        sample1 = RockSample.objects.create(
+        sample1 = RockSample.all_objects.create(
             name="Rock in Dataset 1",
             dataset=dataset1,
             rock_type="igneous",
             collection_date="2024-01-01",
         )
-        sample2 = RockSample.objects.create(
+        sample2 = RockSample.all_objects.create(
             name="Rock in Dataset 2",
             dataset=dataset2,
             rock_type="sedimentary",
@@ -52,7 +52,7 @@ class TestSampleFilterDatasetFiltering:
 
         filterset = SampleFilter(
             data={"dataset": [dataset1.id]},
-            queryset=RockSample.objects.all(),
+            queryset=RockSample.all_objects.all(),
             request=request_for(user),
         )
         assert filterset.is_valid()
@@ -62,14 +62,14 @@ class TestSampleFilterDatasetFiltering:
 
 class TestSampleFilterStatusFiltering:
     def test_filter_by_status(self, dataset):
-        available = RockSample.objects.create(
+        available = RockSample.all_objects.create(
             name="Available Rock",
             dataset=dataset,
             status_id=f"{SAMPLE_STATUS}/available",
             rock_type="igneous",
             collection_date="2024-01-01",
         )
-        stored = RockSample.objects.create(
+        stored = RockSample.all_objects.create(
             name="Stored Rock",
             dataset=dataset,
             status_id=f"{SAMPLE_STATUS}/stored",
@@ -79,7 +79,7 @@ class TestSampleFilterStatusFiltering:
 
         filterset = SampleFilter(
             data={"status": "available"},
-            queryset=RockSample.objects.all(),
+            queryset=RockSample.all_objects.all(),
         )
 
         assert filterset.is_valid()
@@ -109,13 +109,13 @@ class TestSampleFilterPolymorphicTypeFiltering:
     def test_filter_by_polymorphic_type(self, user, project, dataset):
         from django.contrib.contenttypes.models import ContentType
 
-        rock_sample = RockSample.objects.create(
+        rock_sample = RockSample.all_objects.create(
             name="Rock Sample",
             dataset=dataset,
             rock_type="igneous",
             collection_date="2024-01-01",
         )
-        water_sample = WaterSample.objects.create(
+        water_sample = WaterSample.all_objects.create(
             name="Water Sample",
             dataset=dataset,
             water_source="river",
@@ -129,14 +129,14 @@ class TestSampleFilterPolymorphicTypeFiltering:
         from fairdm.core.sample.models import Sample
 
         filterset = SampleFilter(
-            data={"polymorphic_ctype": rock_ct.id}, queryset=Sample.objects.all()
+            data={"polymorphic_ctype": rock_ct.id}, queryset=Sample.all_objects.all()
         )
         assert filterset.is_valid()
         assert rock_sample in filterset.qs
         assert water_sample not in filterset.qs
 
         filterset = SampleFilter(
-            data={"polymorphic_ctype": water_ct.id}, queryset=Sample.objects.all()
+            data={"polymorphic_ctype": water_ct.id}, queryset=Sample.all_objects.all()
         )
         assert filterset.is_valid()
         assert water_sample in filterset.qs
@@ -145,14 +145,14 @@ class TestSampleFilterPolymorphicTypeFiltering:
 
 class TestSampleFilterSearchFunctionality:
     def test_search_by_name_local_id_uuid(self, user, project, dataset):
-        sample1 = RockSample.objects.create(
+        sample1 = RockSample.all_objects.create(
             name="Granite Sample XYZ",
             local_id="ROCK-001",
             dataset=dataset,
             rock_type="igneous",
             collection_date="2024-01-01",
         )
-        sample2 = RockSample.objects.create(
+        sample2 = RockSample.all_objects.create(
             name="Basalt Sample",
             local_id="ROCK-002",
             dataset=dataset,
@@ -161,14 +161,14 @@ class TestSampleFilterSearchFunctionality:
         )
 
         filterset = SampleFilter(
-            data={"q": "Granite"}, queryset=RockSample.objects.all()
+            data={"q": "Granite"}, queryset=RockSample.all_objects.all()
         )
         assert filterset.is_valid()
         assert sample1 in filterset.qs
         assert sample2 not in filterset.qs
 
         filterset = SampleFilter(
-            data={"q": "ROCK-002"}, queryset=RockSample.objects.all()
+            data={"q": "ROCK-002"}, queryset=RockSample.all_objects.all()
         )
         assert filterset.is_valid()
         assert sample2 in filterset.qs
@@ -176,7 +176,7 @@ class TestSampleFilterSearchFunctionality:
 
         uuid_fragment = str(sample1.uuid)[:8]
         filterset = SampleFilter(
-            data={"q": uuid_fragment}, queryset=RockSample.objects.all()
+            data={"q": uuid_fragment}, queryset=RockSample.all_objects.all()
         )
         assert filterset.is_valid()
         assert sample1 in filterset.qs
@@ -190,7 +190,7 @@ class TestSampleFilterDescriptionFiltering:
         SampleDescriptionFactory(related=iron, value="Rich in iron oxide minerals")
 
         filterset = SampleFilter(
-            data={"description": "silica"}, queryset=Sample.objects.all()
+            data={"description": "silica"}, queryset=Sample.all_objects.all()
         )
 
         assert filterset.is_valid()
@@ -214,7 +214,7 @@ class TestSampleFilterDateRangeFiltering:
 
         filterset = SampleFilter(
             data={"date_after": "2024-01-10", "date_before": "2024-02-01"},
-            queryset=Sample.objects.all(),
+            queryset=Sample.all_objects.all(),
         )
 
         assert filterset.is_valid()

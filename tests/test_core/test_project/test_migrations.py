@@ -9,6 +9,7 @@ from django.db import migrations
 from fairdm.core.choices import ProjectStatus
 from fairdm.core.project.models import Project
 from fairdm.factories import ProjectFactory
+from fairdm.utils.choices import Visibility
 
 
 class TestFundingShapeMigrationIsIrreversible:
@@ -35,9 +36,13 @@ class TestRemovingTheCollaboratorsStatusMovesProjectsToInProgress:
 
     @pytest.mark.django_db
     def test_a_project_at_the_removed_status_ends_in_progress(self):
-        searching = ProjectFactory()
-        complete = ProjectFactory(status=ProjectStatus.COMPLETE)
-        Project.objects.filter(pk=searching.pk).update(status=4)
+        # The migration runs here against the live models, whose default manager
+        # lists public projects only. A real migration's models list every row.
+        searching = ProjectFactory(visibility=Visibility.PUBLIC)
+        complete = ProjectFactory(
+            status=ProjectStatus.COMPLETE, visibility=Visibility.PUBLIC
+        )
+        Project.all_objects.filter(pk=searching.pk).update(status=4)
 
         self.migration().move_to_in_progress(django_apps, None)
 

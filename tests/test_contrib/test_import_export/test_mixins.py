@@ -14,7 +14,7 @@ from demo.factories import RockSampleFactory, XRFMeasurementFactory
 from demo.models import RockSample, XRFMeasurement
 from fairdm.contrib.collections.plugins import Samples
 from fairdm.contrib.import_export.exports import EXPORT_FORMATS
-from fairdm.factories import DatasetFactory, UserFactory
+from fairdm.factories import DatasetFactory, ProjectFactory, UserFactory
 from fairdm.registry import registry
 from fairdm.utils.choices import Visibility
 
@@ -25,12 +25,12 @@ class TestExportRequest:
     """What a request carrying ``export`` is answered with."""
 
     def test_a_datasets_tab_exports_the_datasets_rows_only(
-        self, client, tab_url, csv_rows, open_dataset, named_rocks
+        self, client, tab_url, csv_rows, released_dataset, named_rocks
     ):
         RockSampleFactory(name="Elsewhere", dataset=DatasetFactory(published=True))
 
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample), {"export": "csv"}
+            tab_url(released_dataset, "samples", RockSample), {"export": "csv"}
         )
 
         assert response.status_code == 200
@@ -41,30 +41,30 @@ class TestExportRequest:
 
     @pytest.mark.parametrize("key", ["xls", ""])
     def test_a_key_that_is_no_format_answers_404_and_sends_no_file(
-        self, client, tab_url, open_dataset, named_rocks, key
+        self, client, tab_url, released_dataset, named_rocks, key
     ):
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample), {"export": key}
+            tab_url(released_dataset, "samples", RockSample), {"export": key}
         )
 
         assert response.status_code == 404
         assert "Content-Disposition" not in response
 
     def test_a_tab_holding_nothing_exports_the_shown_types_headings_and_no_rows(
-        self, client, tab_url, csv_rows, open_dataset
+        self, client, tab_url, csv_rows, released_dataset
     ):
-        response = client.get(tab_url(open_dataset, "samples"), {"export": "csv"})
+        response = client.get(tab_url(released_dataset, "samples"), {"export": "csv"})
 
         assert response.status_code == 200
         assert response["Content-Disposition"].startswith("attachment")
         assert csv_rows(response) == []
 
     def test_a_tab_with_no_type_registered_answers_404_and_sends_no_file(
-        self, client, tab_url, open_dataset, monkeypatch
+        self, client, tab_url, released_dataset, monkeypatch
     ):
         monkeypatch.setattr(type(registry), "samples", property(lambda self: []))
 
-        response = client.get(tab_url(open_dataset, "samples"), {"export": "csv"})
+        response = client.get(tab_url(released_dataset, "samples"), {"export": "csv"})
 
         assert response.status_code == 404
         assert "Content-Disposition" not in response
@@ -81,12 +81,12 @@ class TestExportRequest:
         assert response.status_code == 404
 
     def test_a_search_exports_the_matching_rows_from_every_page(
-        self, client, tab_url, csv_rows, open_dataset, named_rocks, monkeypatch
+        self, client, tab_url, csv_rows, released_dataset, named_rocks, monkeypatch
     ):
         monkeypatch.setattr(Samples, "paginate_by", 2)
 
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample),
+            tab_url(released_dataset, "samples", RockSample),
             {"q": "granite", "export": "csv"},
         )
 
@@ -97,22 +97,22 @@ class TestExportRequest:
         ]
 
     def test_scope_all_exports_every_row_whatever_the_search(
-        self, client, tab_url, csv_rows, open_dataset, named_rocks, monkeypatch
+        self, client, tab_url, csv_rows, released_dataset, named_rocks, monkeypatch
     ):
         monkeypatch.setattr(Samples, "paginate_by", 2)
 
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample),
+            tab_url(released_dataset, "samples", RockSample),
             {"q": "granite", "export": "csv", "scope": "all"},
         )
 
         assert len(csv_rows(response)) == len(named_rocks)
 
     def test_the_page_in_the_address_does_not_change_the_file(
-        self, client, tab_url, open_dataset, named_rocks, monkeypatch
+        self, client, tab_url, released_dataset, named_rocks, monkeypatch
     ):
         monkeypatch.setattr(Samples, "paginate_by", 2)
-        url = tab_url(open_dataset, "samples", RockSample)
+        url = tab_url(released_dataset, "samples", RockSample)
 
         first = client.get(url, {"export": "csv"})
         later = client.get(url, {"export": "csv", "page": "2"})
@@ -120,9 +120,9 @@ class TestExportRequest:
         assert later.content == first.content
 
     def test_a_request_without_export_renders_the_page(
-        self, client, tab_url, open_dataset, named_rocks
+        self, client, tab_url, released_dataset, named_rocks
     ):
-        response = client.get(tab_url(open_dataset, "samples", RockSample))
+        response = client.get(tab_url(released_dataset, "samples", RockSample))
 
         assert response.status_code == 200
         assert "Content-Disposition" not in response
@@ -132,7 +132,7 @@ class TestExportVisibility:
     """Nobody downloads what the table would not show them."""
 
     @pytest.mark.parametrize(("scope", "signed_in"), [("", False), ("all", True)])
-    def test_a_portal_wide_export_holds_no_private_rocks(
+    def test_a_portal_wide_export_holds_released_rocks_and_no_private_ones(
         self,
         client,
         listing_url,
@@ -142,6 +142,14 @@ class TestExportVisibility:
         scope,
         signed_in,
     ):
+        in_private_project = RockSampleFactory(
+            name="Released in a private project",
+            dataset=DatasetFactory(
+                project=ProjectFactory(visibility=Visibility.PRIVATE),
+                visibility=Visibility.PUBLIC,
+                published=True,
+            ),
+        )
         if signed_in:
             client.force_login(UserFactory())
 
@@ -150,15 +158,15 @@ class TestExportVisibility:
         )
 
         names = {row["name"] for row in csv_rows(response)}
-        assert names == {rock.name for rock in named_rocks}
+        assert names == {rock.name for rock in [*named_rocks, in_private_project]}
 
     def test_a_measurement_whose_sample_the_viewer_may_not_open_is_still_listed(
-        self, client, listing_url, csv_rows, open_dataset, private_rocks
+        self, client, listing_url, csv_rows, released_dataset, private_rocks
     ):
         hidden = private_rocks[0]
-        visible_sample = RockSampleFactory(dataset=open_dataset)
-        XRFMeasurementFactory(dataset=open_dataset, sample=hidden)
-        XRFMeasurementFactory(dataset=open_dataset, sample=visible_sample)
+        visible_sample = RockSampleFactory(dataset=released_dataset)
+        XRFMeasurementFactory(dataset=released_dataset, sample=hidden)
+        XRFMeasurementFactory(dataset=released_dataset, sample=visible_sample)
 
         response = client.get(listing_url(XRFMeasurement), {"export": "csv"})
 
@@ -188,24 +196,24 @@ class TestExportStability:
 class TestExportMenuContext:
     """What the page hands the menu."""
 
-    def test_a_tab_with_no_records_has_no_menu(self, client, tab_url, open_dataset):
-        response = client.get(tab_url(open_dataset, "samples"))
+    def test_a_tab_with_no_records_has_no_menu(self, client, tab_url, released_dataset):
+        response = client.get(tab_url(released_dataset, "samples"))
 
         assert response.context["export_menu"] is None
 
     def test_a_search_with_no_match_has_no_menu(
-        self, client, tab_url, open_dataset, named_rocks
+        self, client, tab_url, released_dataset, named_rocks
     ):
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample), {"q": "zzzzzz"}
+            tab_url(released_dataset, "samples", RockSample), {"q": "zzzzzz"}
         )
 
         assert response.context["export_menu"] is None
 
     def test_a_table_nobody_asked_to_narrow_is_not_filtered_and_names_its_type(
-        self, client, tab_url, open_dataset, named_rocks
+        self, client, tab_url, released_dataset, named_rocks
     ):
-        response = client.get(tab_url(open_dataset, "samples", RockSample))
+        response = client.get(tab_url(released_dataset, "samples", RockSample))
 
         menu = response.context["export_menu"]
         assert menu["filtered"] is False
@@ -214,10 +222,10 @@ class TestExportMenuContext:
         assert menu["type_name"] == config.get_verbose_name_plural()
 
     def test_a_search_makes_the_menu_filtered_and_counts_the_rows_it_shows(
-        self, client, tab_url, open_dataset, named_rocks
+        self, client, tab_url, released_dataset, named_rocks
     ):
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample), {"q": "granite"}
+            tab_url(released_dataset, "samples", RockSample), {"q": "granite"}
         )
 
         menu = response.context["export_menu"]
@@ -225,12 +233,12 @@ class TestExportMenuContext:
         assert menu["shown"] == response.context["result_count"] == 3
 
     def test_the_urls_keep_the_search_and_drop_the_page(
-        self, client, tab_url, open_dataset, named_rocks, monkeypatch
+        self, client, tab_url, released_dataset, named_rocks, monkeypatch
     ):
         monkeypatch.setattr(Samples, "paginate_by", 2)
 
         response = client.get(
-            tab_url(open_dataset, "samples", RockSample),
+            tab_url(released_dataset, "samples", RockSample),
             {"q": "granite", "page": "2", "sort": "name"},
         )
 
@@ -306,21 +314,21 @@ class TestExportQueries:
 
     @pytest.mark.parametrize("model", [RockSample, XRFMeasurement])
     def test_more_rows_cost_what_fewer_do(
-        self, client, tab_url, open_dataset, model, django_assert_max_num_queries
+        self, client, tab_url, released_dataset, model, django_assert_max_num_queries
     ):
-        sample = RockSampleFactory(dataset=open_dataset)
+        sample = RockSampleFactory(dataset=released_dataset)
 
         def add(count):
             """Add records of the type to the dataset."""
             if model is RockSample:
-                RockSampleFactory.create_batch(count, dataset=open_dataset)
+                RockSampleFactory.create_batch(count, dataset=released_dataset)
             else:
                 XRFMeasurementFactory.create_batch(
-                    count, dataset=open_dataset, sample=sample
+                    count, dataset=released_dataset, sample=sample
                 )
 
         kind = "samples" if model is RockSample else "measurements"
-        url = tab_url(open_dataset, kind, model)
+        url = tab_url(released_dataset, kind, model)
         add(1)
         client.get(url, {"export": "csv"})
         with CaptureQueriesContext(connection) as few:

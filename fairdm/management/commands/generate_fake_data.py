@@ -209,14 +209,14 @@ class Command(BaseCommand):
         if clear_data:
             self.stdout.write(self.style.WARNING("Clearing existing data..."))
             with transaction.atomic():
-                Measurement.objects.all().delete()
-                Sample.objects.all().delete()
-                # A published dataset is never deleted, so the clear unpublishes them
-                # first. Generated datasets are private, so the privacy-first default
-                # manager would leave every one of them behind.
+                # A published dataset and its records are never deleted, so the clear
+                # unpublishes them first. Generated records are private, so the
+                # privacy-first default managers would leave every one of them behind.
                 Dataset.all_objects.filter(published=True).update(published=False)
+                Measurement.all_objects.all().delete()
+                Sample.all_objects.all().delete()
                 Dataset.all_objects.all().delete()
-                Project.objects.all().delete()
+                Project.all_objects.all().delete()
                 Contribution.objects.all().delete()
                 Person.objects.all().delete()
                 Organization.objects.all().delete()
@@ -258,8 +258,8 @@ class Command(BaseCommand):
         # Counted through `all_objects`: what the command generated is private, and the
         # summary reports what it did, not what a visitor would see.
         total_datasets = Dataset.all_objects.count()
-        total_samples = Sample.objects.count()
-        total_measurements = Measurement.objects.count()
+        total_samples = Sample.all_objects.count()
+        total_measurements = Measurement.all_objects.count()
         total_contributions = Contribution.objects.count()
 
         self.stdout.write(f"  Datasets: {total_datasets}")

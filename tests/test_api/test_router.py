@@ -45,7 +45,7 @@ class TestCustomViewset:
             """Projects a portal highlights."""
 
             serializer_class = ProjectSerializer
-            queryset = Project.objects.all()
+            queryset = Project.all_objects.all()
             http_method_names = ["get"]
 
         return FeaturedProjectViewSet

@@ -123,10 +123,10 @@ class Command(BaseCommand):
                 f"Refusing to seed development data: the resolved environment {environment!r} "
                 "is not a development one."
             )
-        if not Project.objects.filter(name=SHOWCASE).exists():
+        if not Project.all_objects.filter(name=SHOWCASE).exists():
             call_command("seed_overviews")
         with transaction.atomic():
-            self.showcase = Project.objects.filter(name=SHOWCASE).latest("pk")
+            self.showcase = Project.all_objects.filter(name=SHOWCASE).latest("pk")
             self.datasets = list(
                 Dataset.all_objects.filter(project=self.showcase).order_by("pk")
             )
@@ -187,7 +187,7 @@ class Command(BaseCommand):
     def samples(self, n, offset=0):
         dataset_ids = [d.pk for d in self.datasets]
         return list(
-            Sample.objects.filter(dataset_id__in=dataset_ids).order_by("pk")[
+            Sample.all_objects.filter(dataset_id__in=dataset_ids).order_by("pk")[
                 offset : offset + n
             ]
         )
@@ -195,7 +195,7 @@ class Command(BaseCommand):
     def measurements(self, n, offset=0):
         dataset_ids = [d.pk for d in self.datasets]
         return list(
-            Measurement.objects.filter(dataset_id__in=dataset_ids).order_by("pk")[
+            Measurement.all_objects.filter(dataset_id__in=dataset_ids).order_by("pk")[
                 offset : offset + n
             ]
         )

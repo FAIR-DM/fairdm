@@ -78,7 +78,7 @@ class TestColumnClassesFromAnAccessor:
                 model = Sample
                 fields = ("related",)
 
-        column = Listing(Sample.objects.none()).columns["related"]
+        column = Listing(Sample.all_objects.none()).columns["related"]
 
         assert "rel" in column.attrs["th"]["class"].split()
 
@@ -91,7 +91,7 @@ class TestColumnClassesFromAnAccessor:
                 fields = ("related",)
 
         with pytest.warns(DeprecationWarning, match="separate path components"):
-            column = Listing(Sample.objects.none()).columns["related"]
+            column = Listing(Sample.all_objects.none()).columns["related"]
 
         assert "rel" in column.attrs["th"]["class"].split()
 
@@ -120,15 +120,15 @@ class TestSampleColumn:
         assert "Hidden Sample" not in sample_cell
         assert sample.get_absolute_url() not in sample_cell
 
-    def test_a_measurement_whose_sample_is_in_a_private_project_shows_no_name_and_no_link(
+    def test_a_released_sample_in_a_private_project_is_named_and_linked(
         self, client, published_dataset
     ):
-        hidden_dataset = DatasetFactory(
+        walled_dataset = DatasetFactory(
             project=ProjectFactory(visibility=Visibility.PRIVATE),
             visibility=Visibility.PUBLIC,
             published=True,
         )
-        sample = RockSampleFactory(name="Hidden Sample", dataset=hidden_dataset)
+        sample = RockSampleFactory(name="Released Sample", dataset=walled_dataset)
         measurement = ExampleMeasurementFactory(
             sample=sample, dataset=published_dataset
         )
@@ -138,24 +138,8 @@ class TestSampleColumn:
         row = next(r for r in table.rows if r.record == measurement)
         sample_cell = row.get_cell("sample")
 
-        assert "Hidden Sample" not in sample_cell
-        assert sample.get_absolute_url() not in sample_cell
-
-
-@pytest.mark.django_db
-class TestDatasetColumn:
-    def test_a_published_but_private_datasets_records_show_no_link_to_the_dataset(
-        self, client
-    ):
-        dataset = DatasetFactory(published=True, visibility=Visibility.PRIVATE)
-        sample = RockSampleFactory(name="Visible Sample", dataset=dataset)
-
-        slug = registry.get_for_model(RockSample).get_slug()
-        response = client.get(reverse(f"{slug}-list"))
-        content = response.content.decode()
-
-        assert "Visible Sample" in content
-        assert dataset.get_absolute_url() not in content
+        assert "Released Sample" in sample_cell
+        assert sample.get_absolute_url() in sample_cell
 
 
 @pytest.mark.django_db
@@ -171,7 +155,9 @@ class TestOrdering:
         row_count = 5
         samples = RockSampleFactory.create_batch(row_count, dataset=published_dataset)
         same_instant = timezone.now()
-        Sample.objects.filter(pk__in=[s.pk for s in samples]).update(added=same_instant)
+        Sample.all_objects.filter(pk__in=[s.pk for s in samples]).update(
+            added=same_instant
+        )
 
         slug = registry.get_for_model(RockSample).get_slug()
         url = reverse(f"{slug}-list")

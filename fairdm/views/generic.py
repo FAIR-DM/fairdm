@@ -130,12 +130,12 @@ class FairDMHomeView(MVPHomeView):
             A list of dicts, each with a ``title``, an ``icon`` name and a ``value``.
         """
         figures = [
-            (gettext_lazy("Datasets"), "dataset", Dataset.objects.get_visible()),
-            (gettext_lazy("Samples"), "sample", Sample.objects.visible_to(None)),
+            (gettext_lazy("Datasets"), "dataset", Dataset.objects.released()),
+            (gettext_lazy("Samples"), "sample", Sample.all_objects.visible_to(None)),
             (
                 gettext_lazy("Measurements"),
                 "measurement",
-                Measurement.objects.visible_to(None),
+                Measurement.all_objects.visible_to(None),
             ),
             (gettext_lazy("People"), "member", Person.objects.real()),
             (gettext_lazy("Organizations"), "organization", Organization.objects),
@@ -153,7 +153,7 @@ class FairDMHomeView(MVPHomeView):
             At most ``latest_limit`` datasets, loaded for their cards.
         """
         return (
-            Dataset.objects.get_visible()
+            Dataset.objects.released()
             .with_list_data()
             .order_by("-modified")[: self.latest_limit]
         )
@@ -165,7 +165,7 @@ class FairDMHomeView(MVPHomeView):
             At most ``latest_limit`` projects, loaded for their cards.
         """
         return (
-            Project.objects.get_visible()
+            Project.objects.released()
             .with_list_data()
             .with_contributors()
             .order_by("-added")[: self.latest_limit]
@@ -183,7 +183,7 @@ class FairDMHomeView(MVPHomeView):
             ``description``, ``count`` and ``url``, and ``more``, how many were left out.
         """
         seen = dict(
-            base.objects.visible_to(None)
+            base.all_objects.visible_to(None)
             .non_polymorphic()
             .order_by()
             .values_list("polymorphic_ctype__model")
@@ -299,7 +299,7 @@ class FairDMHomeView(MVPHomeView):
         person = self.request.user
         limit = self.dashboard_work_limit
         held_datasets = Dataset.all_objects.with_level(person, ContributionLevel.VIEW)
-        held_projects = Project.objects.with_level(person, ContributionLevel.VIEW)
+        held_projects = Project.all_objects.with_level(person, ContributionLevel.VIEW)
         datasets = list(
             held_datasets.select_related("project")
             .annotate(
@@ -314,7 +314,7 @@ class FairDMHomeView(MVPHomeView):
             ).order_by("-modified", "-pk")[:limit]
         )
         self.label_access(Dataset.all_objects, datasets)
-        self.label_access(Project.objects, projects)
+        self.label_access(Project.all_objects, projects)
         for dataset in datasets:
             if dataset.data_is_public:
                 dataset.state = "published"

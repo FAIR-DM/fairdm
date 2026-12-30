@@ -13,7 +13,6 @@ from literature.ui.filters import ItemFilterSet
 from mvp.search import Kind, Result, register
 from mvp.search.registry import default_registry
 
-from fairdm.contributors.choices import ContributionLevel
 from fairdm.contributors.filters import OrganizationFilter, PersonFilter
 from fairdm.core.dataset.filters import DatasetFilter
 from fairdm.core.measurement.filters import MeasurementFilter
@@ -114,12 +113,10 @@ class ProjectKind(RecordKind):
     ordering = ("name", "pk")
 
     def records(self, user):
-        """Return the public projects and those the person holds a level on."""
+        """Return the projects the person may see."""
         from fairdm.core.project.models import Project
 
-        return Project.objects.get_visible() | Project.objects.accessible_to(
-            user, ContributionLevel.VIEW
-        )
+        return Project.all_objects.visible_to(user)
 
     def describe(self, item):
         """Name the record type, as the project has no parent."""
@@ -176,14 +173,34 @@ class SampleKind(RecordKind):
     ordering = ("name", "pk")
 
     def records(self, user):
-        """Return the samples the person may open, with their dataset."""
+        """Return the samples the person may open.
+
+        Each sample is marked with whether the person may open its dataset: someone
+        listed on one sample alone may open it inside a private dataset, whose name is
+        not theirs to read.
+
+        Args:
+            user: The signed-in user, or an anonymous one.
+
+        Returns:
+            The samples, each carrying ``dataset_is_open``.
+        """
+        from fairdm.core.dataset.models import Dataset
         from fairdm.core.sample.models import Sample
 
-        return Sample.objects.visible_to(user).select_related("dataset")
+        datasets = Dataset.all_objects.visible_to(user).filter(
+            pk=OuterRef("dataset_id")
+        )
+        return (
+            Sample.all_objects.visible_to(user)
+            .select_related("dataset")
+            .annotate(dataset_is_open=Exists(datasets))
+        )
 
     def describe(self, item):
-        """Name the sample's type, then its local ID and dataset."""
-        parts = [item.local_id, item.dataset.name if item.dataset_id else ""]
+        """Name the sample's type, its local ID and, where the viewer may open it, its
+        dataset."""
+        parts = [item.local_id, item.dataset.name if item.dataset_is_open else ""]
         return str(item._meta.verbose_name).capitalize(), " · ".join(
             part for part in parts if part
         )
@@ -216,9 +233,9 @@ class MeasurementKind(RecordKind):
         from fairdm.core.measurement.models import Measurement
         from fairdm.core.sample.models import Sample
 
-        samples = Sample.objects.visible_to(user).filter(pk=OuterRef("sample_id"))
+        samples = Sample.all_objects.visible_to(user).filter(pk=OuterRef("sample_id"))
         return (
-            Measurement.objects.visible_to(user)
+            Measurement.all_objects.visible_to(user)
             .select_related("sample")
             .annotate(sample_is_open=Exists(samples))
         )

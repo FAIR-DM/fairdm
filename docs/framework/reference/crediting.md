@@ -15,7 +15,7 @@ The methods below make, change and remove [a credit](../guides/contributors-and-
 
 ## The Crediting class
 
-`Crediting(record)` takes a record of any registered type. A sample or measurement held as its base class is credited as its real type, so `Crediting(Sample.objects.get(pk=pk))` and `Crediting(sedimentsample)` change the same rows. Every method that changes a credit runs inside {py:meth}`~fairdm.contributors.services.crediting.Crediting.locked`.
+`Crediting(record)` takes a record of any registered type. A sample or measurement held as its base class is credited as its real type, so `Crediting(Sample.all_objects.get(pk=pk))` and `Crediting(sedimentsample)` change the same rows. Every method that changes a credit runs inside {py:meth}`~fairdm.contributors.services.crediting.Crediting.locked`.
 
 | Attribute | Type | What it holds |
 |---|---|---|

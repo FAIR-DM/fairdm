@@ -5,6 +5,7 @@ from typing import NamedTuple
 from controlled_vocabularies.fields import ConceptField
 from controlled_vocabularies.models import Record
 from django.contrib.gis import geos
+from django.db.models.signals import pre_delete
 from django.utils.functional import Promise, classproperty
 from django.utils.translation import gettext_lazy as _
 from pint.errors import DimensionalityError
@@ -22,6 +23,7 @@ from ..abstract import (
     BasePolymorphicModel,
     LocatedModel,
 )
+from ..dataset.models import prevent_published_record_deletion
 from ..managers import PolymorphicManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
@@ -29,7 +31,7 @@ from ..vocabularies import (
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
 )
-from .managers import MeasurementQuerySet
+from .managers import MeasurementManager, MeasurementQuerySet
 
 
 class EffectiveLocation(NamedTuple):
@@ -63,7 +65,9 @@ class Measurement(  # type: ignore[misc]
         CONTRIBUTOR_ROLES: The roles a contributor can hold on a measurement.
         DESCRIPTION_TYPES: The description types a measurement can carry.
         DATE_TYPES: The date types a measurement can carry.
-        objects: The manager, with the ``MeasurementQuerySet`` helpers.
+        objects: The default manager: measurements whose dataset is public and
+            published.
+        all_objects: Every measurement, with the same ``MeasurementQuerySet`` helpers.
         dataset: The dataset this measurement belongs to.
         uuid: Unique short identifier with an ``m`` prefix.
         contributors: Generic relation to contributor records.
@@ -79,7 +83,9 @@ class Measurement(  # type: ignore[misc]
     DATE_TYPES = f"{DATE_TYPES}/measurement"
     IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/measurement"
 
-    objects = PolymorphicManager.from_queryset(MeasurementQuerySet)()  # type: ignore[assignment,misc]
+    # `objects` is declared first, so Django takes it as `_default_manager`.
+    objects = MeasurementManager()  # type: ignore[misc]
+    all_objects = PolymorphicManager.from_queryset(MeasurementQuerySet)()
 
     uuid = ShortUUIDField(
         editable=False,
@@ -203,7 +209,7 @@ class Measurement(  # type: ignore[misc]
                 "own",
             )
         row = (
-            Measurement.objects.filter(pk=self.pk)
+            Measurement.all_objects.filter(pk=self.pk)
             .with_effective_location(user)
             .values_list(
                 "effective_location",
@@ -312,3 +318,10 @@ class MeasurementIdentifier(VocabularyGuardedSave, AbstractIdentifier):
         help_text=_("The measurement this identifier belongs to."),
         on_delete=models.CASCADE,
     )
+
+
+pre_delete.connect(
+    prevent_published_record_deletion,
+    sender=Measurement,
+    dispatch_uid="fairdm.prevent_published_measurement_deletion",
+)

@@ -23,7 +23,9 @@ def make_record(kind, visibility=Visibility.PUBLIC):
     """Return a project or a dataset, with the visibility."""
     if kind == "project":
         return ProjectFactory(visibility=visibility)
-    return DatasetFactory(visibility=visibility, published=True)
+    return DatasetFactory(
+        visibility=visibility, published=visibility == Visibility.PUBLIC
+    )
 
 
 def address(record):
@@ -81,7 +83,7 @@ class TestActivityPage:
         today = timezone.now()
         for days_ago in range(30 - len(ActivityLines(dataset, None))):
             sample = ConcreteSampleFactory(dataset=dataset)
-            Sample.objects.filter(pk=sample.pk).update(
+            Sample.all_objects.filter(pk=sample.pk).update(
                 added=today - timedelta(days=days_ago + 1)
             )
         assert len(ActivityLines(dataset, None)) == 30

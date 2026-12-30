@@ -93,7 +93,7 @@ class TestPersonOverview:
 
         assert response.status_code == 404
 
-    def test_the_cards_and_figures_cover_the_public_projects_and_datasets_only(
+    def test_the_cards_and_figures_cover_public_projects_and_datasets_whatever_project(
         self, get_page, credited_world
     ):
         world = credited_world
@@ -101,15 +101,16 @@ class TestPersonOverview:
         response, page = get_page(world.person.get_absolute_url())
 
         assert _entries(page, "projects") == [world.public_project.get_absolute_url()]
-        assert _entries(page, "datasets") == [world.public_dataset.get_absolute_url()]
+        assert sorted(_entries(page, "datasets")) == sorted(
+            [
+                world.public_dataset.get_absolute_url(),
+                world.dataset_in_private_project.get_absolute_url(),
+            ]
+        )
         assert _figure(page, _tab_url(world.person, "projects")) == 1
-        assert _figure(page, _tab_url(world.person, "datasets")) == 1
+        assert _figure(page, _tab_url(world.person, "datasets")) == 2
         content = response.content.decode()
-        for record in (
-            world.private_project,
-            world.private_dataset,
-            world.dataset_in_private_project,
-        ):
+        for record in (world.private_project, world.private_dataset):
             assert record.get_absolute_url() not in content
             assert record.name not in content
 
@@ -138,8 +139,17 @@ class TestPersonOverview:
 
         collaborators = _hrefs(_card(page, "people"))
         assert world.open_mate.get_absolute_url() in collaborators
-        assert world.private_mate.get_absolute_url() not in collaborators
         assert world.private_dataset_mate.get_absolute_url() not in collaborators
+
+    def test_someone_on_released_records_of_a_private_project_is_a_collaborator(
+        self, get_page, credited_world
+    ):
+        world = credited_world
+
+        _, page = get_page(world.person.get_absolute_url())
+
+        collaborators = _hrefs(_card(page, "people"))
+        assert world.private_mate.get_absolute_url() in collaborators
 
     def test_a_card_lists_the_records_it_has_room_for_with_those_in_progress_first(
         self, get_page, claimed_person, monkeypatch
@@ -151,7 +161,7 @@ class TestPersonOverview:
         projects = [_public_project(status=status) for status in statuses]
         for day, project in enumerate(projects, start=1):
             claimed_person.add_to(project)
-            Project.objects.filter(pk=project.pk).update(
+            Project.all_objects.filter(pk=project.pk).update(
                 modified=datetime(2026, 1, day, tzinfo=UTC)
             )
         in_progress = [p for p in projects if p.is_active]
@@ -368,7 +378,15 @@ class TestPersonOverview:
         _, page = get_page(world.person.get_absolute_url())
 
         names = {dt.get_text(strip=True) for dt in _card(page, "roles").select("dt")}
-        assert names == {"Creator", "Data Collector", "Collector", "Support"}
+        assert names == {
+            "Creator",
+            "Data Collector",
+            "Collector",
+            "Support",
+            "Producer",
+            "Preparer",
+            "Collection",
+        }
 
     def test_the_collaborators_card_shows_the_faces_it_has_room_for_and_counts_the_rest(
         self, get_page, claimed_person, monkeypatch
@@ -738,8 +756,8 @@ class TestOrganizationOverview:
         _, page = get_page(organization.get_absolute_url())
 
         assert _figure(page, _tab_url(organization, "projects")) == 3
-        assert _figure(page, _tab_url(organization, "datasets")) == 3
-        assert len(_entries(page, "datasets")) == 3
+        assert _figure(page, _tab_url(organization, "datasets")) == 4
+        assert len(_entries(page, "datasets")) == 4
 
     # FS-005 US-5 scenario 2
     @pytest.mark.parametrize("who", ["visitor", "member"])
@@ -759,13 +777,15 @@ class TestOrganizationOverview:
             world.owned_private,
             world.credited_private,
             world.inside_private,
-            world.inside_private_project,
             world.credited_private_dataset,
         ):
             assert record.get_absolute_url() not in content
             assert record.name not in content
+        assert world.inside_private_project.get_absolute_url() in _entries(
+            page, "datasets"
+        )
         assert _figure(page, _tab_url(world.organization, "projects")) == 3
-        assert _figure(page, _tab_url(world.organization, "datasets")) == 3
+        assert _figure(page, _tab_url(world.organization, "datasets")) == 4
 
     # FS-005 US-5 scenario 2
     def test_the_records_of_its_members_are_not_counted_as_its_own(

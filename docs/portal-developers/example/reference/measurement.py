@@ -152,13 +152,24 @@ def published_measurements():
     return GrainSizeMeasurement.objects.with_related().published()
 
 
-# MeasurementQuerySet.outside_private_projects()
+# MeasurementQuerySet.released()
 
 from sediments.models import GrainSizeMeasurement
 
 
 def listed_measurements():
-    return GrainSizeMeasurement.objects.published().outside_private_projects()
+    return GrainSizeMeasurement.all_objects.released()
+
+
+# MeasurementQuerySet.with_open_parents()
+
+from sediments.models import GrainSizeMeasurement
+
+
+def measurements_with_open_parents(user):
+    return GrainSizeMeasurement.all_objects.with_open_parents(
+        user
+    )  # each carries .dataset_open and .sample_open
 
 
 # MeasurementQuerySet.visible_to()
@@ -167,7 +178,7 @@ from sediments.models import GrainSizeMeasurement
 
 
 def measurements_for(user):
-    return GrainSizeMeasurement.objects.visible_to(user)
+    return GrainSizeMeasurement.all_objects.visible_to(user)
 
 
 # MeasurementQuerySet.with_level()
@@ -178,7 +189,7 @@ from fairdm.contributors.choices import ContributionLevel
 
 
 def measurements_user_edits(user):
-    return GrainSizeMeasurement.objects.with_level(user, ContributionLevel.EDIT)
+    return GrainSizeMeasurement.all_objects.with_level(user, ContributionLevel.EDIT)
 
 
 # MeasurementQuerySet.accessible_to()
@@ -189,7 +200,7 @@ from fairdm.contributors.choices import ContributionLevel
 
 
 def measurements_user_may_edit(user):
-    return GrainSizeMeasurement.objects.accessible_to(user, ContributionLevel.EDIT)
+    return GrainSizeMeasurement.all_objects.accessible_to(user, ContributionLevel.EDIT)
 
 
 # MeasurementQuerySet.instance_of()
@@ -212,3 +223,12 @@ from fairdm.core.measurement.models import Measurement
 
 def other_measurements_among_all():
     return Measurement.objects.not_instance_of(GrainSizeMeasurement)
+
+
+# is_protected_by_publication()
+
+from fairdm.core.inlines import is_protected_by_publication
+
+
+def protected(measurement):
+    return is_protected_by_publication(measurement)

@@ -217,7 +217,7 @@ class TestRecordEditingPageExamples:
 class TestRecordsExportExamples:
     def test_a_csv_file_starts_with_the_byte_order_mark_and_the_headings(self, sample):
         schema = get_definition("sedimentsample").table_schema()
-        cores = SedimentSample.objects.filter(pk=sample.pk)
+        cores = SedimentSample.all_objects.filter(pk=sample.pk)
 
         extension, response = records_export.export_cores(schema, cores)
 

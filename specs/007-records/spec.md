@@ -157,7 +157,7 @@ Delivered before this spec was written; described from the code in https://githu
 ### The hierarchy
 
 - `Project` → `Dataset.project` (optional, reverse `datasets`; `CASCADE` on `main`, where FS-011 has a project's datasets kept when it is deleted) → `Sample.dataset` (required, `CASCADE`, reverse `samples`) and `Measurement.dataset` (required, `CASCADE`, reverse `measurements`). `Measurement.sample` is required and `RESTRICT`, reverse `measurements`, and may name a sample of another dataset (FS-014). `Sample` and `Measurement` are polymorphic bases a portal's own types inherit (FS-015).
-- On `main` deleting a project is refused while any of its datasets is public (`PublicDatasetsProtect`); FS-011 has its datasets kept instead. Deleting a dataset whose samples another dataset's measurements name is refused by the `RESTRICT`. Following a relation to a dataset, or deleting a record a dataset depends on, sees every dataset whatever its visibility (FS-012).
+- On `main` deleting a project is refused while any of its datasets is published (`PublishedDatasetProtect`, FS-016); FS-011 has its datasets kept instead. Deleting a dataset whose samples another dataset's measurements name is refused by the `RESTRICT`. Following a relation to a dataset, or deleting a record a dataset depends on, sees every dataset whatever its visibility (FS-012).
 - A sample may come from another sample (FS-013). That relation is between samples and is not part of this hierarchy.
 
 ### What every record carries

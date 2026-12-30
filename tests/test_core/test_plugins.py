@@ -61,7 +61,7 @@ class TestRecordOverviewPluginIdentifiers:
     def test_an_igsn_links_to_doi_org(self):
         from demo.models import RockSample
 
-        sample = RockSample.objects.create(
+        sample = RockSample.all_objects.create(
             name="Core",
             dataset=DatasetFactory(),
             rock_type="igneous",
@@ -78,7 +78,7 @@ class TestRecordOverviewPluginIdentifiers:
     def test_a_legacy_igsn_handle_that_doi_org_cannot_resolve_is_not_linked(self):
         from demo.models import RockSample
 
-        sample = RockSample.objects.create(
+        sample = RockSample.all_objects.create(
             name="Core",
             dataset=DatasetFactory(),
             rock_type="igneous",
@@ -328,8 +328,8 @@ class TestRecordOverviewPluginTypeMix:
         XRFMeasurementFactory(sample=rocks[0], dataset=dataset)
 
         mix = _plugin_for(dataset).get_type_mix(
-            Sample.objects.filter(dataset=dataset),
-            Measurement.objects.filter(dataset=dataset),
+            Sample.all_objects.filter(dataset=dataset),
+            Measurement.all_objects.filter(dataset=dataset),
         )
 
         assert [n for _label, n in mix["samples"]] == [3]
@@ -342,7 +342,7 @@ class TestRecordOverviewPluginTypeMix:
 
         assert (
             _plugin_for(DatasetFactory()).get_type_mix(
-                Sample.objects.none(), Measurement.objects.none()
+                Sample.all_objects.none(), Measurement.all_objects.none()
             )
             is None
         )
@@ -361,7 +361,7 @@ class TestGetSamplePoints:
         RockSampleFactory.create_batch(3, dataset=dataset, location=None)
 
         points = _plugin_for(dataset).get_sample_points(
-            Sample.objects.filter(dataset=dataset)
+            Sample.all_objects.filter(dataset=dataset)
         )
 
         assert points["type"] == "FeatureCollection"
@@ -379,7 +379,7 @@ class TestGetSamplePoints:
         )
 
         [feature] = _plugin_for(dataset).get_sample_points(
-            Sample.objects.filter(dataset=dataset)
+            Sample.all_objects.filter(dataset=dataset)
         )["features"]
 
         assert feature["type"] == "Feature"
@@ -402,7 +402,7 @@ class TestGetSamplePoints:
             )
 
         points = _plugin_for(dataset).get_sample_points(
-            Sample.objects.filter(dataset=dataset)
+            Sample.all_objects.filter(dataset=dataset)
         )
 
         assert [f["properties"]["name"] for f in points["features"]] == [
@@ -420,7 +420,7 @@ class TestGetSamplePoints:
         monkeypatch.setattr(ContentType, "model_class", lambda self: None)
 
         [feature] = _plugin_for(dataset).get_sample_points(
-            Sample.objects.filter(dataset=dataset)
+            Sample.all_objects.filter(dataset=dataset)
         )["features"]
 
         assert feature["properties"]["type"] == ""
@@ -428,7 +428,9 @@ class TestGetSamplePoints:
     def test_no_samples_give_an_empty_collection(self):
         from fairdm.core.sample.models import Sample
 
-        points = _plugin_for(DatasetFactory()).get_sample_points(Sample.objects.none())
+        points = _plugin_for(DatasetFactory()).get_sample_points(
+            Sample.all_objects.none()
+        )
 
         assert points == {"type": "FeatureCollection", "features": []}
 
@@ -442,7 +444,7 @@ class TestGetSampleMap:
 
         assert (
             _plugin_for(DatasetFactory()).get_sample_map(
-                Sample.objects.none(), None, self.POINTS_URL
+                Sample.all_objects.none(), None, self.POINTS_URL
             )
             is None
         )
@@ -459,7 +461,7 @@ class TestGetSampleMap:
         coverage = Coverage(west=7.9, south=48.9, east=7.9, north=48.9)
 
         result = _plugin_for(dataset).get_sample_map(
-            Sample.objects.filter(dataset=dataset), coverage, self.POINTS_URL
+            Sample.all_objects.filter(dataset=dataset), coverage, self.POINTS_URL
         )
 
         assert result["located"] == 2
@@ -475,7 +477,7 @@ class TestGetSampleMap:
         RockSampleFactory(dataset=first, location=Point(8.1, 49.0, srid=4326))
         RockSampleFactory(dataset=second, location=Point(8.2, 49.1, srid=4326))
         RockSampleFactory(dataset=DatasetFactory(), location=None)
-        samples = Sample.objects.all()
+        samples = Sample.all_objects.all()
         coverage = Coverage(west=7.9, south=48.9, east=8.2, north=49.1)
         plugin = _plugin_for(first)
 
@@ -496,7 +498,7 @@ class TestGetSampleMap:
         coverage = Coverage(west=7.8, south=48.8, east=8.7, north=49.2)
 
         result = _plugin_for(dataset).get_sample_map(
-            Sample.objects.filter(dataset=dataset), coverage, self.POINTS_URL
+            Sample.all_objects.filter(dataset=dataset), coverage, self.POINTS_URL
         )
 
         assert result["bounds"] == [7.8, 48.8, 8.7, 49.2]
@@ -513,7 +515,7 @@ class TestGetSampleMap:
         coverage = Coverage(west=179.0, south=10.0, east=-179.0, north=20.0)
 
         result = _plugin_for(dataset).get_sample_map(
-            Sample.objects.filter(dataset=dataset), coverage, self.POINTS_URL
+            Sample.all_objects.filter(dataset=dataset), coverage, self.POINTS_URL
         )
 
         assert result["bounds"] == [179.0, 10.0, 181.0, 20.0]
@@ -526,7 +528,7 @@ class TestGetSampleMap:
         RockSampleFactory.create_batch(2, dataset=dataset, location=None)
 
         result = _plugin_for(dataset).get_sample_map(
-            Sample.objects.filter(dataset=dataset), None, self.POINTS_URL
+            Sample.all_objects.filter(dataset=dataset), None, self.POINTS_URL
         )
 
         assert result["located"] == 0
@@ -632,7 +634,7 @@ class TestSamplePoints:
             )
         else:
             record = dataset = DatasetFactory(
-                visibility=Visibility.PRIVATE, published=True
+                visibility=Visibility.PRIVATE, published=False
             )
         RockSampleFactory(dataset=dataset, location=Point(7.9, 48.9, srid=4326))
         if signed_in:

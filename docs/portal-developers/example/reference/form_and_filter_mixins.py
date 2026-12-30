@@ -67,7 +67,9 @@ from fairdm.core.sample.models import Sample
 
 
 def filtered_samples(request):
-    return SampleFilter(request.GET, queryset=Sample.objects.all(), request=request).qs
+    return SampleFilter(
+        request.GET, queryset=Sample.all_objects.all(), request=request
+    ).qs
 
 
 # Example: a measurement filter set in use
@@ -76,7 +78,7 @@ from sediments.models import GrainSizeMeasurement
 
 
 def grain_sizes_from_2025(request):
-    queryset = GrainSizeMeasurement.objects.all()
+    queryset = GrainSizeMeasurement.all_objects.all()
     data = {"q": "Run", "date_after": "2025"}
     return GrainSizeMeasurementFilter(data, queryset=queryset, request=request).qs
 
@@ -87,7 +89,7 @@ from fairdm.core.measurement.models import Measurement
 
 
 def filtered_measurements(request):
-    queryset = Measurement.objects.all()
+    queryset = Measurement.all_objects.all()
     return MeasurementFilter(request.GET, queryset=queryset, request=request).qs
 
 

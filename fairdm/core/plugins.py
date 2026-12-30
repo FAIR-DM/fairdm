@@ -33,6 +33,7 @@ from fairdm.core.overview import (
 from fairdm.core.vocabularies import DOI, IGSN
 from fairdm.plugins import Plugin
 from fairdm.plugins import reverse as plugin_reverse
+from fairdm.plugins.access import record_is_visible
 from fairdm.views import FairDMTemplateView
 
 
@@ -64,7 +65,9 @@ class OverviewPlugin(Plugin, FairDMTemplateView):
 
             def get_context_data(self, **kwargs):
                 context = super().get_context_data(**kwargs)
-                context["measurements"] = self.base_object.measurements.all()
+                context["measurements"] = Measurement.all_objects.visible_to(
+                    self.request.user
+                ).filter(sample=self.base_object)
                 return context
         ```
     """
@@ -802,27 +805,6 @@ class SamplePoints(Plugin):
         return JsonResponse(self.owner.get_sample_points(self.owner.get_map_samples()))
 
 
-def _visible_through(base_model):
-    """Build a plugin ``check`` that asks the base model's manager whether the user may see a record.
-
-    The subtype's own manager is never asked: a portal's type may declare a plain ``QuerySet``
-    manager with no ``visible_to``.
-
-    Args:
-        base_model: The core model the records share, such as ``Sample``.
-
-    Returns:
-        A ``check(request, obj)`` predicate.
-    """
-
-    def check(request, obj):
-        if obj is None:
-            return True
-        return base_model.objects.visible_to(request.user).filter(pk=obj.pk).exists()
-
-    return check
-
-
 class TypedOverviewPlugin(RecordOverviewPlugin):
     """The overview of a record portals subclass: a sample or a measurement.
 
@@ -836,9 +818,8 @@ class TypedOverviewPlugin(RecordOverviewPlugin):
 
     **The record follows its dataset.** It opens for everyone once its own dataset is public and
     published, and otherwise only for people who hold a level on the record, or on its dataset or that dataset's
-    project (``visible_to``). Anyone else gets a
-    404, so the address never confirms the record exists. ``PrivateRecordNotFoundMixin`` can't be
-    reused here: it reads ``obj.open_to_everyone``, which samples and measurements don't have.
+    project (``is_visible_to``). Anyone else gets a
+    404, so the address never confirms the record exists.
     """
 
     base_model = None
@@ -852,10 +833,10 @@ class TypedOverviewPlugin(RecordOverviewPlugin):
         return obj is None
 
     def __init_subclass__(cls, **kwargs):
-        """Give a subclass that names its ``base_model`` a visibility check that reads through it."""
+        """Give a subclass naming its ``base_model`` the record's visibility check."""
         super().__init_subclass__(**kwargs)
         if cls.base_model is not None:
-            cls.check = staticmethod(_visible_through(cls.base_model))
+            cls.check = staticmethod(record_is_visible)
 
     def handle_no_permission(self):
         """Answer a viewer who may not open the record exactly as for a record that does not exist."""

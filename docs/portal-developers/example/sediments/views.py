@@ -8,7 +8,7 @@ class HomeView(FairDMHomeView):
 
     def get_latest_datasets(self):
         return (
-            Dataset.objects.get_visible()
+            Dataset.objects.released()
             .with_list_data()
             .filter(published=True)
             .order_by("-modified")[: self.latest_limit]

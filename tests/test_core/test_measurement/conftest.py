@@ -56,7 +56,7 @@ def measurement(db, sample):
 def xrf_measurement(db, sample):
     from demo.models import XRFMeasurement
 
-    return XRFMeasurement.objects.create(
+    return XRFMeasurement.all_objects.create(
         name="XRF Analysis",
         sample=sample,
         dataset=sample.dataset,

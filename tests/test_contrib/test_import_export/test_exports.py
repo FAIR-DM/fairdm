@@ -107,7 +107,7 @@ class TestExportResponse:
         self, model, key, make_record, export_of, read_back
     ):
         records = [make_record(model) for _ in range(2)]
-        response, schema = export_of(model, model.objects.order_by("pk"), key)
+        response, schema = export_of(model, model.all_objects.order_by("pk"), key)
         headings, rows = read_back(response, key)
         assert headings == schema.headings
         assert headings[0] == "portal_id"
@@ -118,7 +118,7 @@ class TestExportResponse:
         self, key, make_record, export_of
     ):
         make_record(RockSample)
-        response, _schema = export_of(RockSample, RockSample.objects.all(), key)
+        response, _schema = export_of(RockSample, RockSample.all_objects.all(), key)
         chosen = format_for(key)
         assert isinstance(response, HttpResponse)
         assert response.status_code == 200
@@ -130,7 +130,7 @@ class TestExportResponse:
     def test_a_name_in_any_script_still_names_the_file(self, make_record, export_of):
         make_record(RockSample)
         response, _schema = export_of(
-            RockSample, RockSample.objects.all(), "csv", stem="Dünnschliff 東京"
+            RockSample, RockSample.all_objects.all(), "csv", stem="Dünnschliff 東京"
         )
         assert "dünnschliff-東京.csv" in unquote(response["Content-Disposition"])
 
@@ -139,34 +139,34 @@ class TestExportResponse:
     ):
         make_record(RockSample)
         make_record(RockSample)
-        response, schema = export_of(RockSample, RockSample.objects.all(), "json")
+        response, schema = export_of(RockSample, RockSample.all_objects.all(), "json")
         records = json.loads(response.content)
         assert len(records) == 2
         assert all(list(record) == schema.headings for record in records)
 
     def test_a_csv_file_starts_with_a_byte_order_mark(self, make_record, export_of):
         make_record(RockSample)
-        response, _schema = export_of(RockSample, RockSample.objects.all(), "csv")
+        response, _schema = export_of(RockSample, RockSample.all_objects.all(), "csv")
         assert response.content.startswith(b"\xef\xbb\xbf")
 
     def test_an_empty_optional_value_and_a_missing_location_give_empty_cells(
         self, make_record, export_of, read_back
     ):
         make_record(RockSample, location=None, local_id="")
-        response, _schema = export_of(RockSample, RockSample.objects.all(), "csv")
+        response, _schema = export_of(RockSample, RockSample.all_objects.all(), "csv")
         headings, rows = read_back(response, "csv")
         for heading in ("local_id", "latitude", "longitude"):
             assert rows[0][headings.index(heading)] == ""
 
     @pytest.mark.parametrize("key", ["csv", "xlsx"])
     def test_no_rows_write_the_headings_alone(self, key, export_of, read_back):
-        response, schema = export_of(RockSample, RockSample.objects.none(), key)
+        response, schema = export_of(RockSample, RockSample.all_objects.none(), key)
         headings, rows = read_back(response, key)
         assert headings == schema.headings
         assert rows == []
 
     def test_no_rows_write_an_empty_json_list(self, export_of):
-        response, _schema = export_of(RockSample, RockSample.objects.none(), "json")
+        response, _schema = export_of(RockSample, RockSample.all_objects.none(), "json")
         assert json.loads(response.content) == []
 
 
@@ -176,7 +176,7 @@ class TestExportOrder:
         self, make_record, export_of, read_back
     ):
         records = [make_record(RockSample, name=name) for name in ("c", "a", "b")]
-        queryset = RockSample.objects.order_by("-name")
+        queryset = RockSample.all_objects.order_by("-name")
         response, _schema = export_of(RockSample, queryset, "csv")
         _headings, rows = read_back(response, "csv")
         assert [row[0] for row in rows] == [

@@ -414,8 +414,9 @@ class TestGeneratedRelatedRecordFilters:
             visibility=Visibility.PUBLIC,
             project=ProjectFactory(visibility=Visibility.PUBLIC),
         )
-        published_private = DatasetFactory(
-            published=True, visibility=Visibility.PRIVATE
+        published_private = DatasetFactory(visibility=Visibility.PRIVATE)
+        Dataset.all_objects.filter(pk=published_private.pk).update(
+            visibility=Visibility.PRIVATE, published=True
         )
         request = RequestFactory().get("/")
         request.user = AnonymousUser()

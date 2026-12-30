@@ -287,7 +287,7 @@ def test_the_field_tags_on_a_sediment_sample():
 
     assert get_registry_info(sample).model is SedimentSample
     assert get_registry_info(SedimentSample).model is SedimentSample
-    assert get_registry_info(SedimentSample.objects.all()).model is SedimentSample
+    assert get_registry_info(SedimentSample.all_objects.all()).model is SedimentSample
     assert (
         render(
             "{% get_registry_info object as info %}{{ info }}",
@@ -1179,22 +1179,21 @@ def test_the_queryset_methods_return_what_the_page_says():
     person = PersonFactory()
     Crediting(private).add(person)
 
-    assert list(Dataset.all_objects.get_visible()) == [open_dataset]
-    assert set(Dataset.all_objects.outside_private_projects()) == {open_dataset}
-    assert set(Dataset.all_objects.visible_to(None)) == {open_dataset}
+    assert set(Dataset.all_objects.released()) == {open_dataset, private}
+    assert set(Dataset.all_objects.visible_to(None)) == {open_dataset, private}
     assert set(Dataset.all_objects.visible_to(person)) == {open_dataset, private}
     assert set(Dataset.all_objects.with_level(person, ContributionLevel.VIEW)) == {
         private
     }
     assert list(Dataset.all_objects.with_level(person, ContributionLevel.EDIT)) == []
     assert list(Dataset.all_objects.with_level(None, ContributionLevel.VIEW)) == []
-    assert list(SedimentSample.objects.visible_to(None)) == [sample]
-    assert set(SedimentSample.objects.visible_to(person)) == {sample, hidden}
-    assert list(SedimentSample.objects.outside_private_projects()) == [sample]
-    assert set(SedimentSample.objects.published()) == {sample, hidden}
+    assert set(SedimentSample.all_objects.visible_to(None)) == {sample, hidden}
+    assert set(SedimentSample.all_objects.visible_to(person)) == {sample, hidden}
+    assert set(SedimentSample.all_objects.released()) == {sample, hidden}
+    assert set(SedimentSample.all_objects.published()) == {sample, hidden}
     from fairdm.core.project.models import Project
 
-    assert project not in Project.objects.get_visible()
+    assert project not in Project.all_objects.released()
     assert set(Dataset.all_objects.accessible_to(person, ContributionLevel.VIEW)) == {
         private
     }
@@ -1219,11 +1218,12 @@ def test_a_curator_is_offered_every_record_by_accessible_to():
 def test_the_visibility_conditions_are_q_objects_with_the_prefix_the_page_describes():
     from django.db.models import Q
 
-    from fairdm.core.managers import no_private_project, released_to_everyone
+    from fairdm.core.managers import released_to_everyone
 
     assert isinstance(released_to_everyone(), Q)
-    assert "dataset__project__isnull" in str(no_private_project("dataset__"))
-    assert "project__isnull" in str(no_private_project())
+    assert "dataset__published" in str(released_to_everyone())
+    assert "dataset__published" in str(released_to_everyone("sample__"))
+    assert "project" not in str(released_to_everyone("dataset__"))
 
 
 @pytest.mark.django_db
@@ -1841,7 +1841,7 @@ def test_writing_a_record_follows_the_page():
 
 
 @pytest.mark.django_db
-def test_a_project_with_a_public_dataset_and_a_sample_with_measurements_refuse_deletion():
+def test_a_project_holding_a_published_dataset_and_a_measured_sample_is_kept():
     from sediments.factories import GrainSizeMeasurementFactory
 
     manager = PersonFactory(is_claimed=True)
@@ -1854,7 +1854,7 @@ def test_a_project_with_a_public_dataset_and_a_sample_with_measurements_refuse_d
     assert response.status_code == 409
     assert (
         response.json()["detail"]
-        == "This project has public datasets. Make them private or delete them first."
+        == "This project holds a published dataset, which cannot be deleted."
     )
     dataset = DatasetFactory(visibility=Visibility.PRIVATE)
     sample = SedimentSampleFactory(dataset=dataset)

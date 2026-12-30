@@ -46,7 +46,7 @@ class TestAdminSearch:
 
         def found(term):
             queryset, _ = admin_instance.get_search_results(
-                request, Project.objects.all(), term
+                request, Project.all_objects.all(), term
             )
             return set(queryset)
 
@@ -324,7 +324,7 @@ class TestAdminExportActionsQueryCount:
 
         with CaptureQueriesContext(connection) as context:
             action_method(
-                request, Project.objects.filter(pk__in=[p.pk for p in projects])
+                request, Project.all_objects.filter(pk__in=[p.pk for p in projects])
             )
 
         def query_count(table):

@@ -55,6 +55,25 @@ def literature_relation(dataset, item):
     # "Is Documented By"
 
 
+def publish(dataset):
+    from django.core.exceptions import ValidationError
+
+    from fairdm.utils.choices import Visibility
+
+    dataset.published = True
+    dataset.save()
+    # the dataset is public now
+    dataset.visibility = Visibility.PRIVATE
+    refused = dataset.makes_published_private()  # True
+    try:
+        dataset.clean()
+    except ValidationError as error:
+        return refused, error.message_dict["visibility"] == [
+            dataset.published_stays_public_message()
+        ]
+    # (True, True)
+
+
 def delete(dataset):
     from fairdm.core.dataset.models import PublishedDatasetProtect
 

@@ -268,9 +268,9 @@ def test_visible_to_shows_released_records_and_the_teams_own(project):
     team = credit(hidden, ContributionLevel.VIEW)
     stranger = PersonFactory()
 
-    assert set(Sample.objects.visible_to(None)) == {released}
-    assert set(Sample.objects.visible_to(stranger)) == {released}
-    assert set(Sample.objects.visible_to(team)) == {released, hidden}
+    assert set(Sample.all_objects.visible_to(None)) == {released}
+    assert set(Sample.all_objects.visible_to(stranger)) == {released}
+    assert set(Sample.all_objects.visible_to(team)) == {released, hidden}
 
 
 @pytest.mark.django_db
@@ -304,13 +304,15 @@ def test_with_level_and_accessible_to_read_levels(sample, dataset):
     curator.groups.add(Group.objects.get(name="Data Curator"))
     other = SedimentSampleFactory(dataset=DatasetFactory())
 
-    assert list(Sample.objects.with_level(editor, ContributionLevel.EDIT)) == [sample]
-    assert list(Sample.objects.with_level(viewer, ContributionLevel.EDIT)) == []
-    assert set(Sample.objects.accessible_to(curator, ContributionLevel.EDIT)) == {
+    assert list(Sample.all_objects.with_level(editor, ContributionLevel.EDIT)) == [
+        sample
+    ]
+    assert list(Sample.all_objects.with_level(viewer, ContributionLevel.EDIT)) == []
+    assert set(Sample.all_objects.accessible_to(curator, ContributionLevel.EDIT)) == {
         sample,
         other,
     }
-    assert list(Sample.objects.with_level(curator, ContributionLevel.EDIT)) == []
+    assert list(Sample.all_objects.with_level(curator, ContributionLevel.EDIT)) == []
 
 
 @pytest.mark.django_db
@@ -322,7 +324,9 @@ def test_guardians_own_lookup_finds_no_core_record(sample):
     editor = credit(sample, ContributionLevel.EDIT)
 
     assert list(guardian_objects(editor, "sample.change_sample", Sample)) == []
-    assert list(Sample.objects.with_level(editor, ContributionLevel.EDIT)) == [sample]
+    assert list(Sample.all_objects.with_level(editor, ContributionLevel.EDIT)) == [
+        sample
+    ]
 
 
 @pytest.mark.django_db
