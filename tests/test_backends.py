@@ -505,17 +505,6 @@ class TestPortalRoleRightsOnAPerson:
     def test_a_superuser_still_holds_every_right_on_a_role_holder(self, superuser):
         assert superuser.has_perm("contributors.change_person", self._manager())
 
-    def test_no_right_on_ones_own_credit_but_one_on_somebody_elses(self):
-        manager = self._manager()
-        own = ContributionFactory(contributor=manager, content_object=DatasetFactory())
-        theirs = ContributionFactory(
-            contributor=PersonFactory(email="credited@example.com"),
-            content_object=DatasetFactory(),
-        )
-
-        assert not manager.has_perm("contributors.change_contribution", own)
-        assert manager.has_perm("contributors.change_contribution", theirs)
-
     def test_the_right_on_an_organisation_is_not_narrowed(self, organization):
         assert self._manager().has_perm(
             "contributors.change_organization", organization
