@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.activity.receivers.record
     :summary:
     ```
+* - {py:obj}`record_account_care <fairdm.contrib.activity.receivers.record_account_care>`
+  - ```{autodoc2-docstring} fairdm.contrib.activity.receivers.record_account_care
+    :summary:
+    ```
 * - {py:obj}`record_edit <fairdm.contrib.activity.receivers.record_edit>`
   - ```{autodoc2-docstring} fairdm.contrib.activity.receivers.record_edit
     :summary:
@@ -143,6 +147,13 @@
 :canonical: fairdm.contrib.activity.receivers.record
 
 ```{autodoc2-docstring} fairdm.contrib.activity.receivers.record
+```
+````
+
+````{py:function} record_account_care(sender, actor, verb, target, description='', **kwargs)
+:canonical: fairdm.contrib.activity.receivers.record_account_care
+
+```{autodoc2-docstring} fairdm.contrib.activity.receivers.record_account_care
 ```
 ````
 

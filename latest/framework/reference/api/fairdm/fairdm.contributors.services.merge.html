@@ -416,10 +416,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_MERGE_REFUSAL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.OWN_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">OWN_MERGE_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.REQUEST_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.may_merge_away"><code class="docutils literal notranslate"><span class="pre">may_merge_away()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.merge_persons"><code class="docutils literal notranslate"><span class="pre">merge_persons()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.requests_moving"><code class="docutils literal notranslate"><span class="pre">requests_moving()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.reassign_requests"><code class="docutils literal notranslate"><span class="pre">reassign_requests()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -443,6 +446,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.merge_persons" title="fairdm.contributors.services.merge.merge_persons"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge_persons</span></code></a></p></td>
 <td><p>Merge <code class="docutils literal notranslate"><span class="pre">person_discard</span></code> into <code class="docutils literal notranslate"><span class="pre">person_keep</span></code> in one atomic transaction.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.requests_moving" title="fairdm.contributors.services.merge.requests_moving"><code class="xref py py-obj docutils literal notranslate"><span class="pre">requests_moving</span></code></a></p></td>
+<td><p>Return the claims and invitations that move when <code class="docutils literal notranslate"><span class="pre">discard</span></code> is merged away.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.reassign_requests" title="fairdm.contributors.services.merge.reassign_requests"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reassign_requests</span></code></a></p></td>
+<td><p>Move the claims and invitations of the discarded person to the survivor.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -454,10 +463,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL" title="fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ACCOUNT_MERGE_REFUSAL</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL" title="fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.OWN_MERGE_REFUSAL" title="fairdm.contributors.services.merge.OWN_MERGE_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OWN_MERGE_REFUSAL</span></code></a></p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.REQUEST_MERGE_REFUSAL" title="fairdm.contributors.services.merge.REQUEST_MERGE_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL" title="fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.services.merge.REQUEST_MERGE_REFUSAL" title="fairdm.contributors.services.merge.REQUEST_MERGE_REFUSAL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></a></p></td>
 <td></td>
 </tr>
 </tbody>
@@ -469,6 +481,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dl class="py data">
 <dt class="sig sig-object py" id="fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL">
 <span class="sig-name descname"><span class="pre">ACCOUNT_MERGE_REFUSAL</span></span><a class="headerlink" aria-label="Link to this definition: ACCOUNT_MERGE_REFUSAL" href="#fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL" title="Link to this definition">¶</a></dt>
+<dd><p>‘_(…)’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contributors.services.merge.OWN_MERGE_REFUSAL">
+<span class="sig-name descname"><span class="pre">OWN_MERGE_REFUSAL</span></span><a class="headerlink" aria-label="Link to this definition: OWN_MERGE_REFUSAL" href="#fairdm.contributors.services.merge.OWN_MERGE_REFUSAL" title="Link to this definition">¶</a></dt>
 <dd><p>‘_(…)’</p>
 </dd></dl>
 
@@ -486,12 +504,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contributors.services.merge.may_merge_away">
-<span class="sig-name descname"><span class="pre">may_merge_away</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../../../_modules/fairdm/contributors/services/merge.html#may_merge_away"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: may_merge_away" href="#fairdm.contributors.services.merge.may_merge_away" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">may_merge_away</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: may_merge_away" href="#fairdm.contributors.services.merge.may_merge_away" title="Link to this definition">¶</a></dt>
 <dd><p>Say whether <code class="docutils literal notranslate"><span class="pre">by</span></code> may merge <code class="docutils literal notranslate"><span class="pre">person</span></code> away, deleting it.</p>
-<p>Only a superuser may discard a person somebody holds as an account
-(:meth:<code class="docutils literal notranslate"><span class="pre">~fairdm.contributors.models.Person.holds_an_account</span></code>), because the
-survivor takes its credits, levels, organisation ownership, email addresses and
-sign-ins. Anyone allowed to merge may discard a profile nobody holds.</p>
+<p>A Community Manager may discard an ordinary member’s account, and never a
+superuser’s, another role holder’s or their own
+(:meth:<code class="docutils literal notranslate"><span class="pre">~fairdm.contributors.models.Person.account_may_be_changed_by</span></code>). A superuser
+may discard anyone. Other staff may discard only a profile nobody holds as an
+account.</p>
 <p>Args:
 person: The person who would be deleted.
 by: The person asking, or None for code that runs without one, such as a shell.</p>
@@ -501,7 +520,7 @@ True when the merge may discard <code class="docutils literal notranslate"><span
 
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contributors.services.merge.merge_persons">
-<span class="sig-name descname"><span class="pre">merge_persons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person_keep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">person_discard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initiated_by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></span><a class="reference internal" href="../../../../_modules/fairdm/contributors/services/merge.html#merge_persons"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: merge_persons" href="#fairdm.contributors.services.merge.merge_persons" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">merge_persons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">person_keep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">person_discard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initiated_by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></span><a class="headerlink" aria-label="Link to this definition: merge_persons" href="#fairdm.contributors.services.merge.merge_persons" title="Link to this definition">¶</a></dt>
 <dd><p>Merge <code class="docutils literal notranslate"><span class="pre">person_discard</span></code> into <code class="docutils literal notranslate"><span class="pre">person_keep</span></code> in one atomic transaction.</p>
 <p>The kept person receives the discarded person’s contributions, identifiers,
 affiliations, email addresses and stored permissions on other objects, and the
@@ -526,6 +545,29 @@ ClaimingError: Both arguments are the same person, either has its name
 withheld, <code class="docutils literal notranslate"><span class="pre">initiated_by</span></code> may not discard <code class="docutils literal notranslate"><span class="pre">person_discard</span></code>
 (:func:<code class="docutils literal notranslate"><span class="pre">may_merge_away</span></code>), or <code class="docutils literal notranslate"><span class="pre">person_discard</span></code> holds a portal role or has
 an organisation request waiting, which the merge would lose.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contributors.services.merge.requests_moving">
+<span class="sig-name descname"><span class="pre">requests_moving</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">discard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: requests_moving" href="#fairdm.contributors.services.merge.requests_moving" title="Link to this definition">¶</a></dt>
+<dd><p>Return the claims and invitations that move when <code class="docutils literal notranslate"><span class="pre">discard</span></code> is merged away.</p>
+<p>Claims of every status move, so a decided claim stays on record. A claim between the
+two people does not move: it has nothing left to ask for. Without <code class="docutils literal notranslate"><span class="pre">keep</span></code>, as on
+the page that asks who to merge into, every claim of <code class="docutils literal notranslate"><span class="pre">discard</span></code> is counted.</p>
+<p>Args:
+discard: The person who would be merged away.
+keep: The person who would remain, if known.</p>
+<p>Returns:
+A tuple of the claims, as a queryset, and the invitations, as a queryset.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contributors.services.merge.reassign_requests">
+<span class="sig-name descname"><span class="pre">reassign_requests</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">discard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: reassign_requests" href="#fairdm.contributors.services.merge.reassign_requests" title="Link to this definition">¶</a></dt>
+<dd><p>Move the claims and invitations of the discarded person to the survivor.</p>
+<p>Args:
+keep: The person who remains.
+discard: The person merged into <code class="docutils literal notranslate"><span class="pre">keep</span></code>.</p>
 </dd></dl>
 
 </section>
@@ -557,10 +599,13 @@ an organisation request waiting, which the merge would lose.</p>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">ACCOUNT_MERGE_REFUSAL</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.OWN_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">OWN_MERGE_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.REQUEST_MERGE_REFUSAL"><code class="docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.may_merge_away"><code class="docutils literal notranslate"><span class="pre">may_merge_away()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.merge_persons"><code class="docutils literal notranslate"><span class="pre">merge_persons()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.requests_moving"><code class="docutils literal notranslate"><span class="pre">requests_moving()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.merge.reassign_requests"><code class="docutils literal notranslate"><span class="pre">reassign_requests()</span></code></a></li>
 </ul>
 </li>
 </ul>

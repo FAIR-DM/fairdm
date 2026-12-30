@@ -26,3 +26,19 @@ Bases: {py:obj}`Exception`
 ```
 
 ````
+
+````{py:exception} AccountCareNotRecorded(message=None)
+:canonical: fairdm.contributors.exceptions.AccountCareNotRecorded
+
+Bases: {py:obj}`Exception`
+
+```{autodoc2-docstring} fairdm.contributors.exceptions.AccountCareNotRecorded
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.exceptions.AccountCareNotRecorded.__init__
+```
+
+````

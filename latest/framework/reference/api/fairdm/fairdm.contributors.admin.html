@@ -504,6 +504,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.ordering"><code class="docutils literal notranslate"><span class="pre">UserAdmin.ordering</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.actions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.get_fieldsets"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_fieldsets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.has_change_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.may_change_roles_only"><code class="docutils literal notranslate"><span class="pre">UserAdmin.may_change_roles_only()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.user_change_password"><code class="docutils literal notranslate"><span class="pre">UserAdmin.user_change_password()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.changeform_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.changeform_view()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.save_model"><code class="docutils literal notranslate"><span class="pre">UserAdmin.save_model()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.save_formset"><code class="docutils literal notranslate"><span class="pre">UserAdmin.save_formset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.get_readonly_fields"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_readonly_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.get_form"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_form()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.formfield_for_manytomany"><code class="docutils literal notranslate"><span class="pre">UserAdmin.formfield_for_manytomany()</span></code></a></li>
@@ -744,10 +750,10 @@ has not claimed. A deactivated account no longer counts as claimed.</p>
 <dt class="sig sig-object py" id="fairdm.contributors.admin.may_change_email_of">
 <span class="sig-name descname"><span class="pre">may_change_email_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">person</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: may_change_email_of" href="#fairdm.contributors.admin.may_change_email_of" title="Link to this definition">¶</a></dt>
 <dd><p>Say whether the user may change the email addresses of <code class="docutils literal notranslate"><span class="pre">person</span></code>.</p>
-<p>A password reset goes to a person’s address, so only a superuser changes the
-address of a person somebody holds as an account (<code class="docutils literal notranslate"><span class="pre">Person.holds_an_account</span></code>).
-A profile nobody holds stays editable, so it can be given the address an
-invitation is sent to.</p>
+<p>A password reset goes to a person’s address, so the address of a superuser or
+another role holder is changed only by a superuser. A Community Manager or Portal
+Administrator changes an ordinary member’s, and never their own
+(<code class="docutils literal notranslate"><span class="pre">Person.account_may_be_changed_by</span></code>).</p>
 </dd></dl>
 
 <dl class="py class">
@@ -1115,6 +1121,55 @@ membership grants a role’s rights.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.has_change_permission">
+<span class="sig-name descname"><span class="pre">has_change_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: has_change_permission" href="#fairdm.contributors.admin.UserAdmin.has_change_permission" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a role holder the page of a person they may not act on.</p>
+<p>A Community Manager or Portal Administrator may not act on a superuser or on
+themselves, whatever the field. A Portal Administrator still opens another role
+holder’s page to give or take a portal role (<code class="docutils literal notranslate"><span class="pre">may_change_roles_only</span></code>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.may_change_roles_only">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">may_change_roles_only</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: may_change_roles_only" href="#fairdm.contributors.admin.UserAdmin.may_change_roles_only" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the user may only give or take portal roles on a role holder.</p>
+<p>Args:
+user: The user acting.
+obj: The person whose page is opened.</p>
+<p>Returns:
+True for a Portal Administrator and another role holder who is not a
+superuser.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.user_change_password">
+<span class="sig-name descname"><span class="pre">user_change_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: user_change_password" href="#fairdm.contributors.admin.UserAdmin.user_change_password" title="Link to this definition">¶</a></dt>
+<dd><p>Offer the password route to a superuser only.</p>
+<p>Setting another person’s password is taking over their account. Members reset
+their own by email, so no role holder is given this route.</p>
+<p>Raises:
+PermissionDenied: The user is not a superuser.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.changeform_view">
+<span class="sig-name descname"><span class="pre">changeform_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: changeform_view" href="#fairdm.contributors.admin.UserAdmin.changeform_view" title="Link to this definition">¶</a></dt>
+<dd><p>Show an error, saving nothing, when account care could not be recorded.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.save_model">
+<span class="sig-name descname"><span class="pre">save_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">change</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: save_model" href="#fairdm.contributors.admin.UserAdmin.save_model" title="Link to this definition">¶</a></dt>
+<dd><p>Save the person, move a changed sign-in address, and record who did it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.save_formset">
+<span class="sig-name descname"><span class="pre">save_formset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">change</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: save_formset" href="#fairdm.contributors.admin.UserAdmin.save_formset" title="Link to this definition">¶</a></dt>
+<dd><p>Save an inline, and record a changed address against who did it.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contributors.admin.UserAdmin.get_readonly_fields">
 <span class="sig-name descname"><span class="pre">get_readonly_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_readonly_fields" href="#fairdm.contributors.admin.UserAdmin.get_readonly_fields" title="Link to this definition">¶</a></dt>
 <dd><p>Show <code class="docutils literal notranslate"><span class="pre">email</span></code> read-only to a user who may not change the address.</p>
@@ -1208,9 +1263,8 @@ A redirect to the person’s change page.</p>
 <span class="sig-name descname"><span class="pre">merge_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: merge_view" href="#fairdm.contributors.admin.UserAdmin.merge_view" title="Link to this definition">¶</a></dt>
 <dd><p>Render the merge page for a person and merge them into the chosen person on POST.</p>
 <p>Merging deletes the discarded person and moves their affiliations, permissions, emails
-and social account, so the permission check comes first. A non-superuser may
-not discard a person somebody holds as an account (<code class="docutils literal notranslate"><span class="pre">may_merge_away</span></code>), and is
-sent back to that person’s page.</p>
+and social account, so the permission check comes first. A person the user may
+not merge away (<code class="docutils literal notranslate"><span class="pre">may_merge_away</span></code>) sends the user back to that person’s page.</p>
 <p>Args:
 request: The current request.
 pk: The primary key of the person to discard.</p>
@@ -1612,6 +1666,12 @@ new_owner: The person to become owner.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.ordering"><code class="docutils literal notranslate"><span class="pre">UserAdmin.ordering</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.actions"><code class="docutils literal notranslate"><span class="pre">UserAdmin.actions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.get_fieldsets"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_fieldsets()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.has_change_permission"><code class="docutils literal notranslate"><span class="pre">UserAdmin.has_change_permission()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.may_change_roles_only"><code class="docutils literal notranslate"><span class="pre">UserAdmin.may_change_roles_only()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.user_change_password"><code class="docutils literal notranslate"><span class="pre">UserAdmin.user_change_password()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.changeform_view"><code class="docutils literal notranslate"><span class="pre">UserAdmin.changeform_view()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.save_model"><code class="docutils literal notranslate"><span class="pre">UserAdmin.save_model()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.save_formset"><code class="docutils literal notranslate"><span class="pre">UserAdmin.save_formset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.get_readonly_fields"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_readonly_fields()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.get_form"><code class="docutils literal notranslate"><span class="pre">UserAdmin.get_form()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.admin.UserAdmin.formfield_for_manytomany"><code class="docutils literal notranslate"><span class="pre">UserAdmin.formfield_for_manytomany()</span></code></a></li>

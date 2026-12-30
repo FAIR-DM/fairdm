@@ -737,6 +737,30 @@ Bases: {py:obj}`django.contrib.auth.models.AbstractUser.Meta`
 
 ````
 
+````{py:method} may_be_cared_for_by(user) -> bool
+:canonical: fairdm.contributors.models.Person.may_be_cared_for_by
+
+```{autodoc2-docstring} fairdm.contributors.models.Person.may_be_cared_for_by
+```
+
+````
+
+````{py:method} account_may_be_changed_by(user) -> bool
+:canonical: fairdm.contributors.models.Person.account_may_be_changed_by
+
+```{autodoc2-docstring} fairdm.contributors.models.Person.account_may_be_changed_by
+```
+
+````
+
+````{py:method} replace_sign_in_address(previous: str) -> None
+:canonical: fairdm.contributors.models.Person.replace_sign_in_address
+
+```{autodoc2-docstring} fairdm.contributors.models.Person.replace_sign_in_address
+```
+
+````
+
 ````{py:method} is_editable_by(user) -> bool
 :canonical: fairdm.contributors.models.Person.is_editable_by
 

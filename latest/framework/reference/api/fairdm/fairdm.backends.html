@@ -607,7 +607,9 @@ perm: The permission, with or without its app label.
 obj: The object asked about.</p>
 <p>Returns:
 Whether a shipped portal role reaches every record with this permission.
-False for a model-level question and for <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code>.</p>
+False for a model-level question and for <code class="docutils literal notranslate"><span class="pre">manage_organization</span></code>. On a
+person, also False for a superuser, another role holder and the user
+themselves.</p>
 </dd></dl>
 
 </dd></dl>

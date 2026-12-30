@@ -413,6 +413,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groups()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#rights-carrying"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rights_carrying()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#is-held-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_held_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#holds-any"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_any()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#cares-for-accounts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cares_for_accounts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#permissions-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reaches-every-record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reaches_every_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reconcile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reconcile()</span></code></a></li>
@@ -582,6 +584,24 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
+</section>
+<section id="holds-any">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.holds_any" title="fairdm.portal_roles.PortalRoles.holds_any"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_any()</span></code></a><a class="headerlink" aria-label="Link to this heading: holds_any()" href="#holds-any" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">holds_any(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Says whether the user is in the group of any shipped role. Membership alone decides. The permissions in the group are not read, so removing one narrows what the role may do, not whether the person holds it, until the next migration, when <code class="docutils literal notranslate"><span class="pre">reconcile()</span></code> restores it.</p></li>
+<li><p><strong>Accepts</strong>: A user.</p></li>
+<li><p><strong>Returns</strong>: A boolean.</p></li>
+</ul>
+</section>
+<section id="cares-for-accounts">
+<h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.cares_for_accounts" title="fairdm.portal_roles.PortalRoles.cares_for_accounts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cares_for_accounts()</span></code></a><a class="headerlink" aria-label="Link to this heading: cares_for_accounts()" href="#cares-for-accounts" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">cares_for_accounts(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Says whether the user is an active Community Manager or Portal Administrator, the two roles that look after other people’s accounts.</p></li>
+<li><p><strong>Accepts</strong>: A user, which may be anonymous.</p></li>
+<li><p><strong>Returns</strong>: A boolean.</p></li>
+</ul>
 </section>
 <section id="permissions-of">
 <h3><a class="reference internal" href="api/fairdm/fairdm.portal_roles.html#fairdm.portal_roles.PortalRoles.permissions_of" title="fairdm.portal_roles.PortalRoles.permissions_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a><a class="headerlink" aria-label="Link to this heading: permissions_of()" href="#permissions-of" title="Link to this heading">¶</a></h3>
@@ -846,6 +866,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groups()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#rights-carrying"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rights_carrying()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#is-held-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_held_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#holds-any"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_any()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#cares-for-accounts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cares_for_accounts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#permissions-of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">permissions_of()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reaches-every-record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reaches_every_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#reconcile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reconcile()</span></code></a></li>

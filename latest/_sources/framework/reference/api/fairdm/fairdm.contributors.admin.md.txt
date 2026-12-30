@@ -827,6 +827,55 @@ Bases: {py:obj}`django.contrib.auth.admin.UserAdmin`, {py:obj}`hijack.contrib.ad
 
 ````
 
+````{py:method} has_change_permission(request, obj=None)
+:canonical: fairdm.contributors.admin.UserAdmin.has_change_permission
+
+```{autodoc2-docstring} fairdm.contributors.admin.UserAdmin.has_change_permission
+```
+
+````
+
+````{py:method} may_change_roles_only(user, obj) -> bool
+:canonical: fairdm.contributors.admin.UserAdmin.may_change_roles_only
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contributors.admin.UserAdmin.may_change_roles_only
+```
+
+````
+
+````{py:method} user_change_password(request, id, form_url='')
+:canonical: fairdm.contributors.admin.UserAdmin.user_change_password
+
+```{autodoc2-docstring} fairdm.contributors.admin.UserAdmin.user_change_password
+```
+
+````
+
+````{py:method} changeform_view(request, object_id=None, form_url='', extra_context=None)
+:canonical: fairdm.contributors.admin.UserAdmin.changeform_view
+
+```{autodoc2-docstring} fairdm.contributors.admin.UserAdmin.changeform_view
+```
+
+````
+
+````{py:method} save_model(request, obj, form, change)
+:canonical: fairdm.contributors.admin.UserAdmin.save_model
+
+```{autodoc2-docstring} fairdm.contributors.admin.UserAdmin.save_model
+```
+
+````
+
+````{py:method} save_formset(request, form, formset, change)
+:canonical: fairdm.contributors.admin.UserAdmin.save_formset
+
+```{autodoc2-docstring} fairdm.contributors.admin.UserAdmin.save_formset
+```
+
+````
+
 ````{py:method} get_readonly_fields(request, obj=None)
 :canonical: fairdm.contributors.admin.UserAdmin.get_readonly_fields
 

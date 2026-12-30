@@ -413,6 +413,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.exceptions.ClaimingError"><code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.exceptions.AccountCareNotRecorded"><code class="docutils literal notranslate"><span class="pre">AccountCareNotRecorded</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -435,6 +436,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Signal an expected, user-facing claiming failure.</p>
 <p>Raised for an inactive person, an already claimed person, or a tampered or
 expired token. Unexpected programmer errors raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> instead.</p>
+<p class="rubric">Initialization</p>
+<p>Initialize self.  See help(type(self)) for accurate signature.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fairdm.contributors.exceptions.AccountCareNotRecorded">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AccountCareNotRecorded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/contributors/exceptions.html#AccountCareNotRecorded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: AccountCareNotRecorded" href="#fairdm.contributors.exceptions.AccountCareNotRecorded" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Signal that an account-care action could not be recorded, so it was not done.</p>
+<p>Raised from inside the transaction of the action, which rolls back with it.</p>
 <p class="rubric">Initialization</p>
 <p>Initialize self.  See help(type(self)) for accurate signature.</p>
 </dd></dl>
@@ -466,6 +477,7 @@ expired token. Unexpected programmer errors raise <code class="docutils literal 
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.exceptions.ClaimingError"><code class="docutils literal notranslate"><span class="pre">ClaimingError</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.exceptions.AccountCareNotRecorded"><code class="docutils literal notranslate"><span class="pre">AccountCareNotRecorded</span></code></a></li>
 </ul>
 </li>
 </ul>

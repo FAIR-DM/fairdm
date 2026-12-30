@@ -422,6 +422,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.UNREPORTED_FIELDS"><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.RELATED_MODELS"><code class="docutils literal notranslate"><span class="pre">RELATED_MODELS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record"><code class="docutils literal notranslate"><span class="pre">record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_account_care"><code class="docutils literal notranslate"><span class="pre">record_account_care()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_edit"><code class="docutils literal notranslate"><span class="pre">record_edit()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_published"><code class="docutils literal notranslate"><span class="pre">record_published()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_related_saved"><code class="docutils literal notranslate"><span class="pre">record_related_saved()</span></code></a></li>
@@ -441,7 +442,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Record what happens to a project or dataset as actions of django-activity-stream.</p>
 <p>Every action is recorded not public: the panels read them back through the access rules
 of the record they name, and no other feed exposes them. A failure to record is logged
-and never reaches the save that caused it.</p>
+and never reaches the save that caused it. The exception is account care: what a
+Community Manager or Portal Administrator does to another person’s account is recorded
+in the transaction of the action, and a failure undoes the action.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="functions">
@@ -451,22 +454,25 @@ and never reaches the save that caused it.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record" title="fairdm.contrib.activity.receivers.record"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record</span></code></a></p></td>
 <td><p>Record one action, not public, and never raise.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_edit" title="fairdm.contrib.activity.receivers.record_edit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_edit</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_account_care" title="fairdm.contrib.activity.receivers.record_account_care"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_account_care</span></code></a></p></td>
+<td><p>Record an account-care action; a failure reaches the action and undoes it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_edit" title="fairdm.contrib.activity.receivers.record_edit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_edit</span></code></a></p></td>
 <td><p>Record an edit of a project or dataset when a reported field changed.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_published" title="fairdm.contrib.activity.receivers.record_published"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_published</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_published" title="fairdm.contrib.activity.receivers.record_published"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_published</span></code></a></p></td>
 <td><p>Record that a dataset was published, on creation or when the flag is set.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_related_saved" title="fairdm.contrib.activity.receivers.record_related_saved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_related_saved</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_related_saved" title="fairdm.contrib.activity.receivers.record_related_saved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_related_saved</span></code></a></p></td>
 <td><p>Record an edit of the record a description, date or identifier belongs to.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_related_deleted" title="fairdm.contrib.activity.receivers.record_related_deleted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_related_deleted</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_related_deleted" title="fairdm.contrib.activity.receivers.record_related_deleted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_related_deleted</span></code></a></p></td>
 <td><p>Record an edit of a related row’s record, unless the row went with it.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_joined" title="fairdm.contrib.activity.receivers.record_joined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_joined</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.record_joined" title="fairdm.contrib.activity.receivers.record_joined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">record_joined</span></code></a></p></td>
 <td><p>Record a contributor being added to a project or dataset.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.connect" title="fairdm.contrib.activity.receivers.connect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connect</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.activity.receivers.connect" title="fairdm.contrib.activity.receivers.connect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connect</span></code></a></p></td>
 <td><p>Connect every receiver of this module to the signals it listens to.</p></td>
 </tr>
 </tbody>
@@ -549,6 +555,12 @@ target: The object the action was done to, if any.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contrib.activity.receivers.record_account_care">
+<span class="sig-name descname"><span class="pre">record_account_care</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: record_account_care" href="#fairdm.contrib.activity.receivers.record_account_care" title="Link to this definition">¶</a></dt>
+<dd><p>Record an account-care action; a failure reaches the action and undoes it.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contrib.activity.receivers.record_edit">
 <span class="sig-name descname"><span class="pre">record_edit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: record_edit" href="#fairdm.contrib.activity.receivers.record_edit" title="Link to this definition">¶</a></dt>
 <dd><p>Record an edit of a project or dataset when a reported field changed.</p>
@@ -619,6 +631,7 @@ target: The object the action was done to, if any.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.UNREPORTED_FIELDS"><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.RELATED_MODELS"><code class="docutils literal notranslate"><span class="pre">RELATED_MODELS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record"><code class="docutils literal notranslate"><span class="pre">record()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_account_care"><code class="docutils literal notranslate"><span class="pre">record_account_care()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_edit"><code class="docutils literal notranslate"><span class="pre">record_edit()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_published"><code class="docutils literal notranslate"><span class="pre">record_published()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.activity.receivers.record_related_saved"><code class="docutils literal notranslate"><span class="pre">record_related_saved()</span></code></a></li>

@@ -175,6 +175,24 @@ Bases: {py:obj}`typing.NamedTuple`
 
 ````
 
+````{py:method} holds_any(user) -> bool
+:canonical: fairdm.portal_roles.PortalRoles.holds_any
+:classmethod:
+
+```{autodoc2-docstring} fairdm.portal_roles.PortalRoles.holds_any
+```
+
+````
+
+````{py:method} cares_for_accounts(user) -> bool
+:canonical: fairdm.portal_roles.PortalRoles.cares_for_accounts
+:classmethod:
+
+```{autodoc2-docstring} fairdm.portal_roles.PortalRoles.cares_for_accounts
+```
+
+````
+
 ````{py:method} rights_carrying() -> list[str]
 :canonical: fairdm.portal_roles.PortalRoles.rights_carrying
 :classmethod:

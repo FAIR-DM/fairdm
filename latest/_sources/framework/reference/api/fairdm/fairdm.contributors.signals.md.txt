@@ -9,6 +9,18 @@
 
 ## Module Contents
 
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`AccountCare <fairdm.contributors.signals.AccountCare>`
+  - ```{autodoc2-docstring} fairdm.contributors.signals.AccountCare
+    :summary:
+    ```
+````
+
 ### Functions
 
 ````{list-table}
@@ -43,6 +55,10 @@
   - ```{autodoc2-docstring} fairdm.contributors.signals.logger
     :summary:
     ```
+* - {py:obj}`account_care_done <fairdm.contributors.signals.account_care_done>`
+  - ```{autodoc2-docstring} fairdm.contributors.signals.account_care_done
+    :summary:
+    ```
 ````
 
 ### API
@@ -56,6 +72,93 @@
 ```
 
 ````
+
+````{py:data} account_care_done
+:canonical: fairdm.contributors.signals.account_care_done
+:value: >
+   'Signal(...)'
+
+```{autodoc2-docstring} fairdm.contributors.signals.account_care_done
+```
+
+````
+
+`````{py:class} AccountCare
+:canonical: fairdm.contributors.signals.AccountCare
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare
+```
+
+````{py:attribute} EMAIL_CHANGED
+:canonical: fairdm.contributors.signals.AccountCare.EMAIL_CHANGED
+:value: >
+   'changed the email address of'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.EMAIL_CHANGED
+```
+
+````
+
+````{py:attribute} DEACTIVATED
+:canonical: fairdm.contributors.signals.AccountCare.DEACTIVATED
+:value: >
+   'deactivated'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.DEACTIVATED
+```
+
+````
+
+````{py:attribute} REACTIVATED
+:canonical: fairdm.contributors.signals.AccountCare.REACTIVATED
+:value: >
+   'reactivated'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.REACTIVATED
+```
+
+````
+
+````{py:attribute} MERGED
+:canonical: fairdm.contributors.signals.AccountCare.MERGED
+:value: >
+   'merged into'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.MERGED
+```
+
+````
+
+````{py:attribute} CLAIM_APPROVED
+:canonical: fairdm.contributors.signals.AccountCare.CLAIM_APPROVED
+:value: >
+   'approved the claim of'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.CLAIM_APPROVED
+```
+
+````
+
+````{py:attribute} CLAIM_DECLINED
+:canonical: fairdm.contributors.signals.AccountCare.CLAIM_DECLINED
+:value: >
+   'declined the claim of'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.CLAIM_DECLINED
+```
+
+````
+
+````{py:method} record(actor, verb, target, description='')
+:canonical: fairdm.contributors.signals.AccountCare.record
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.record
+```
+
+````
+
+`````
 
 ````{py:function} handle_email_confirmed(sender, request=None, email_address=None, **kwargs)
 :canonical: fairdm.contributors.signals.handle_email_confirmed

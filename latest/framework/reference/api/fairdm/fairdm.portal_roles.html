@@ -429,6 +429,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.shipped_names"><code class="docutils literal notranslate"><span class="pre">PortalRoles.shipped_names()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.groups"><code class="docutils literal notranslate"><span class="pre">PortalRoles.groups()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.is_held_by"><code class="docutils literal notranslate"><span class="pre">PortalRoles.is_held_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.holds_any"><code class="docutils literal notranslate"><span class="pre">PortalRoles.holds_any()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.cares_for_accounts"><code class="docutils literal notranslate"><span class="pre">PortalRoles.cares_for_accounts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.rights_carrying"><code class="docutils literal notranslate"><span class="pre">PortalRoles.rights_carrying()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.reaches_every_record"><code class="docutils literal notranslate"><span class="pre">PortalRoles.reaches_every_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.permissions_of"><code class="docutils literal notranslate"><span class="pre">PortalRoles.permissions_of()</span></code></a></li>
@@ -574,6 +576,31 @@ True when the user is authenticated, active and in the group named <code class="
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.portal_roles.PortalRoles.holds_any">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">holds_any</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: holds_any" href="#fairdm.portal_roles.PortalRoles.holds_any" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a user is a member of the group of any shipped role.</p>
+<p>Membership alone decides: the permissions in the group are not read, so removing
+one narrows what the role may do, not whether the person holds it, until the
+next migration runs <code class="docutils literal notranslate"><span class="pre">reconcile</span></code>.</p>
+<p>Args:
+user: The user.</p>
+<p>Returns:
+True when the user is in the group of at least one shipped role.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.portal_roles.PortalRoles.cares_for_accounts">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cares_for_accounts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: cares_for_accounts" href="#fairdm.portal_roles.PortalRoles.cares_for_accounts" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a user may look after other people’s accounts.</p>
+<p>True for an active holder of the Community Manager or the Portal Administrator
+role.</p>
+<p>Args:
+user: The user, or an anonymous user for a visitor.</p>
+<p>Returns:
+True when the user holds either role.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.portal_roles.PortalRoles.rights_carrying">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rights_carrying</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" aria-label="Link to this definition: rights_carrying" href="#fairdm.portal_roles.PortalRoles.rights_carrying" title="Link to this definition">¶</a></dt>
 <dd><p>Return the stored names of the roles that hold at least one permission.</p>
@@ -667,6 +694,8 @@ touched, and a group this method did not create or rename is never looked at.</p
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.shipped_names"><code class="docutils literal notranslate"><span class="pre">PortalRoles.shipped_names()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.groups"><code class="docutils literal notranslate"><span class="pre">PortalRoles.groups()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.is_held_by"><code class="docutils literal notranslate"><span class="pre">PortalRoles.is_held_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.holds_any"><code class="docutils literal notranslate"><span class="pre">PortalRoles.holds_any()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.cares_for_accounts"><code class="docutils literal notranslate"><span class="pre">PortalRoles.cares_for_accounts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.rights_carrying"><code class="docutils literal notranslate"><span class="pre">PortalRoles.rights_carrying()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.reaches_every_record"><code class="docutils literal notranslate"><span class="pre">PortalRoles.reaches_every_record()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.portal_roles.PortalRoles.permissions_of"><code class="docutils literal notranslate"><span class="pre">PortalRoles.permissions_of()</span></code></a></li>

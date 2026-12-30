@@ -415,6 +415,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#unreported-fields"><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#account-care">Account care</a></li>
 <li><a class="daisy-toc-link reference internal" href="#gathering-the-lines">Gathering the lines</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#activitylines"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLines</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#line"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a></li>
@@ -494,6 +495,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Some of django-activity-stream’s views show actions that are not public, to anyone.</p>
 </div>
 </section>
+</section>
+<section id="account-care">
+<h2>Account care<a class="headerlink" aria-label="Link to this heading: Account care" href="#account-care" title="Link to this heading">¶</a></h2>
+<p>A Community Manager or Portal Administrator changing another person’s email address, deactivating or reactivating an account, merging a person into another and deciding a claim are recorded too, with the person who acted as the actor and the person acted on as the target. The description names a profile only where neither of them does, such as the profile merged away. It never holds an email address.</p>
+<p>The contributors app sends <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.signals.account_care_done</span></code> for each of these through <code class="docutils literal notranslate"><span class="pre">AccountCare.record</span></code>, inside the transaction of the action. <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity.receivers.record_account_care</span></code> listens and writes the action. Unlike the lines above, a failure to write it is not logged and forgotten: <code class="docutils literal notranslate"><span class="pre">AccountCare.record</span></code> raises <code class="docutils literal notranslate"><span class="pre">AccountCareNotRecorded</span></code> and the action is rolled back, so no account is changed without a record. A portal without <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.activity</span></code> has no listener, and account care works with no history.</p>
+<p>The verbs are the constants of <code class="docutils literal notranslate"><span class="pre">AccountCare</span></code>: <code class="docutils literal notranslate"><span class="pre">EMAIL_CHANGED</span></code>, <code class="docutils literal notranslate"><span class="pre">DEACTIVATED</span></code>, <code class="docutils literal notranslate"><span class="pre">REACTIVATED</span></code>, <code class="docutils literal notranslate"><span class="pre">MERGED</span></code>, <code class="docutils literal notranslate"><span class="pre">CLAIM_APPROVED</span></code> and <code class="docutils literal notranslate"><span class="pre">CLAIM_DECLINED</span></code>.</p>
 </section>
 <section id="gathering-the-lines">
 <h2>Gathering the lines<a class="headerlink" aria-label="Link to this heading: Gathering the lines" href="#gathering-the-lines" title="Link to this heading">¶</a></h2>
@@ -805,6 +812,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#unreported-fields"><code class="docutils literal notranslate"><span class="pre">UNREPORTED_FIELDS</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#account-care">Account care</a></li>
 <li><a class="daisy-toc-link reference internal" href="#gathering-the-lines">Gathering the lines</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#activitylines"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActivityLines</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#line"><code class="xref py py-class docutils literal notranslate"><span class="pre">Line</span></code></a></li>

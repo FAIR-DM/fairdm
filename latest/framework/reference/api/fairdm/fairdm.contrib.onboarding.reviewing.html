@@ -422,6 +422,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.evidence"><code class="docutils literal notranslate"><span class="pre">Reviewing.evidence()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.claim_sides"><code class="docutils literal notranslate"><span class="pre">Reviewing.claim_sides()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.lock"><code class="docutils literal notranslate"><span class="pre">Reviewing.lock()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.refusing_unrecorded"><code class="docutils literal notranslate"><span class="pre">Reviewing.refusing_unrecorded()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.approve_claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.approve_claim()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.decline_claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.decline_claim()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.decide_request"><code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request()</span></code></a></li>
@@ -545,6 +546,14 @@ what <code class="docutils literal notranslate"><span class="pre">credits_of</sp
 claim: The <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> the manager acted on, however old.</p>
 <p>Returns:
 The claim as it stands now.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.onboarding.reviewing.Reviewing.refusing_unrecorded">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">refusing_unrecorded</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: refusing_unrecorded" href="#fairdm.contrib.onboarding.reviewing.Reviewing.refusing_unrecorded" title="Link to this definition">¶</a></dt>
+<dd><p>Turn a decision that could not be recorded into a refusal, once it is undone.</p>
+<p>Raises:
+ReviewRefused: The decision could not be recorded, so it was not made.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -699,6 +708,7 @@ reason: What the manager said, empty for nothing.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.evidence"><code class="docutils literal notranslate"><span class="pre">Reviewing.evidence()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.claim_sides"><code class="docutils literal notranslate"><span class="pre">Reviewing.claim_sides()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.lock"><code class="docutils literal notranslate"><span class="pre">Reviewing.lock()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.refusing_unrecorded"><code class="docutils literal notranslate"><span class="pre">Reviewing.refusing_unrecorded()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.approve_claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.approve_claim()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.decline_claim"><code class="docutils literal notranslate"><span class="pre">Reviewing.decline_claim()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.onboarding.reviewing.Reviewing.decide_request"><code class="docutils literal notranslate"><span class="pre">Reviewing.decide_request()</span></code></a></li>

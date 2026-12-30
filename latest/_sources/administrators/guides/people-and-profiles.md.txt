@@ -28,11 +28,11 @@ Every row is written as soon as you submit the file, with no preview. The import
 
 When an import spelled a name wrong or a profile needs a photo and a biography, you correct it on the portal's own pages. Open the person's page and choose **Edit profile**. Choose **Save**, and you return to the profile with "Your changes were saved."
 
-You see **Edit profile** only while nobody can sign in to the profile and look after it themselves. That is the case when the account is deactivated, or when the profile is unclaimed and nobody has signed in to it. Once a person can sign in, only they edit their profile. A superuser and the holders of other roles never see the button, though a superuser can still change a person in the administration interface.
+You see **Edit profile** on an ordinary member's profile, whether or not they sign in. You don't see it on your own profile as a Community Manager's right, or on the profile of a superuser or of someone who holds a role, though the person themselves edits their own. A superuser and the holders of other roles never see the button, though a superuser can still change a person in the administration interface.
 
-Your edit does not claim the profile or activate it. If the person claims the profile while you have the page open, saving is refused and nothing is stored.
+Your edit does not claim the profile or activate it.
 
-In the administration interface you can also change a profile's names, biography and email address, under **Community**, then **Users**. It leaves the email address read-only for a person who can sign in, as [Changing an email address](accounts-and-signup.md#changing-an-email-address) explains.
+In the administration interface you can also change a profile's names, biography and email address, under **Community**, then **Users**. It leaves the whole page read-only for a superuser and for your own account. On a person who holds a role it leaves everything read-only except the roles, which only a Portal Administrator changes. [Changing an email address](accounts-and-signup.md#changing-an-email-address) explains the address. Changing an address and deactivating an account are written to the activity history, and if the history can't be written, nothing is changed.
 
 ## Invitations
 

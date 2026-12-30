@@ -437,11 +437,33 @@ superuser account to do it, which is the outcome the role set exists to prevent.
 </section>
 <section id="consequences">
 <h2>Consequences<a class="headerlink" aria-label="Link to this heading: Consequences" href="#consequences" title="Link to this heading">¶</a></h2>
-<p>A portal that wants these operations to stay with the deployer removes the permissions from the
-role. A superuser continues to hold everything.</p>
-<p>The reasoning in the views’ own docstrings is superseded by this record rather than deleted: the
-argument it makes is right about staff flags and is why the replacement is a role rather than a
-wider flag.</p>
+<p><strong>What the role is for.</strong> A portal’s community, and not its superuser, handles account problems. A
+Community Manager looks after ordinary members’ accounts, including accounts people sign in to:
+changing an email address, deactivating, merging and deciding claims. A Portal Administrator may do
+the same through the administration interface, except that merging and inviting stay with the
+Community Manager. A superuser continues to hold everything.</p>
+<p><strong>Three narrow safeguards go with those powers, and nothing more.</strong></p>
+<ul class="simple">
+<li><p><em>The person acted on.</em> A Community Manager or Portal Administrator cannot act on a superuser or on
+another holder of a shipped role. That covers the email address, deactivation, merging, and edits
+to the name, biography and picture. The administration interface and <code class="docutils literal notranslate"><span class="pre">Person.is_editable_by</span></code> give
+the same answer, because both ask <code class="docutils literal notranslate"><span class="pre">Person.may_be_cared_for_by</span></code>. Giving and taking portal roles is
+not account care: a Portal Administrator still changes the roles of another role holder, and of
+nobody else who is out of reach, as the Portal Administrator role is for. Setting a password for
+another person is a superuser’s alone, for it takes the account over.</p></li>
+<li><p><em>The acting person’s own benefit.</em> A role holder cannot merge a profile into their own account,
+cannot decide a claim they made, cannot change their own account in the administration interface
+(so cannot raise their own groups or permissions).</p></li>
+<li><p><em>A record of every action.</em> Each change of address, deactivation, reactivation, merge and claim
+decision by a role holder is written to the activity history, naming who did it and on whom. The
+action and its record happen in one transaction, so an action that cannot be recorded is not
+made. The contributors app sends a signal and the activity addon listens, so a portal without the
+addon has no history and account care still works.</p></li>
+</ul>
+<p><strong>The role is decided by group membership.</strong> A person holds a shipped role when they belong to its
+group, and the safeguards read membership only. Removing a permission from the group narrows what
+the role may do until the next migration, when <code class="docutils literal notranslate"><span class="pre">PortalRoles.reconcile()</span></code> restores it. A portal that
+wants a smaller set of powers makes a group of its own, which is never a shipped role.</p>
 </section>
 </section>
 

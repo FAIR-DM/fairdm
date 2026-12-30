@@ -303,7 +303,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="portal-administrator">
 <h2>Portal Administrator<a class="headerlink" aria-label="Link to this heading: Portal Administrator" href="#portal-administrator" title="Link to this heading">¶</a></h2>
-<p>You look after your portal as a whole: its name, its logos and the organization that runs it, set on the <a class="reference internal" href="portal-identity.html"><span class="std std-doc">portal identity</span></a>, and who holds which role. You can open and change any person’s page, because that is where roles are given. Your view of the page leaves out the password, staff and superuser fields, and the tables of email addresses, affiliations and identifiers.</p>
+<p>You look after your portal as a whole: its name, its logos and the organization that runs it, set on the <a class="reference internal" href="portal-identity.html"><span class="std std-doc">portal identity</span></a>, and who holds which role. You can open any person’s page, because that is where roles are given. On an ordinary member you can also change the email address and deactivate the account. On another role holder’s page you change only their roles, and on a superuser’s page or your own you change nothing, so nobody raises their own access. Your view of the page leaves out the password, staff and superuser fields, and the tables of email addresses, affiliations and identifiers.</p>
 <p>You can’t change what a role is allowed to do, because a person who could edit groups could give their own role any permission. You can’t add or delete people, merge them or send invitations either. Those belong to the Community Manager, so give yourself that role as well if you do that work.</p>
 </section>
 <section id="data-curator">
@@ -318,10 +318,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>You merge two people who are the same researcher, as <a class="reference internal" href="duplicates-and-merging.html"><span class="std std-doc">Duplicates and merging</span></a> describes.</p></li>
 <li><p>You send invitations to people credited before they joined.</p></li>
 <li><p>You decide the requests on <strong>Requests to review</strong>, as <a class="reference internal" href="requests-to-review.html"><span class="std std-doc">Requests to review</span></a> describes.</p></li>
-<li><p>You edit the profile of a person nobody can sign in to, and of any organization.</p></li>
+<li><p>You edit the profile of any ordinary member, whether or not they sign in, and of any organization.</p></li>
 </ul>
 <p>A superuser can merge and invite too, but not do the last two, because the review page and the profile editing page ask for the role itself. A superuser who does that work holds the role as well.</p>
-<p>Account care stays with Community Managers rather than drifting to whoever holds the superuser account, so give the role only to people you trust with it. Even so, you can’t act on accounts in use. Changing the email address of someone who can sign in, and merging such a person away, are left to a superuser. You can’t add or delete people either, and the role holds nothing over projects, datasets, samples or measurements.</p>
+<p>Account care stays with Community Managers rather than drifting to whoever holds the superuser account, so give the role only to people you trust with it. You change the email address, deactivate, merge and decide claims on ordinary members’ accounts, including accounts people sign in to. Three safeguards go with that. You can’t act on a superuser or on another person who holds a role. You can’t act for your own benefit: you can’t merge a profile into your own account, decide a claim you made, or change your own account or roles. And each of these actions is written to the activity history, naming you and the person it was done to. You can’t add or delete people, and the role holds nothing over projects, datasets, samples or measurements.</p>
 </section>
 <section id="developer">
 <h2>Developer<a class="headerlink" aria-label="Link to this heading: Developer" href="#developer" title="Link to this heading">¶</a></h2>

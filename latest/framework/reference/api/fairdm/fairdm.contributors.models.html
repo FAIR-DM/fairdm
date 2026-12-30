@@ -491,6 +491,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.save"><code class="docutils literal notranslate"><span class="pre">Person.save()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.may_be_cared_for_by"><code class="docutils literal notranslate"><span class="pre">Person.may_be_cared_for_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.account_may_be_changed_by"><code class="docutils literal notranslate"><span class="pre">Person.account_may_be_changed_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.replace_sign_in_address"><code class="docutils literal notranslate"><span class="pre">Person.replace_sign_in_address()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.is_editable_by"><code class="docutils literal notranslate"><span class="pre">Person.is_editable_by()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.can_sign_in"><code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.holds_an_account"><code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code></a></li>
@@ -1368,17 +1371,59 @@ username: Removed, as people sign in by email.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.models.Person.may_be_cared_for_by">
+<span class="sig-name descname"><span class="pre">may_be_cared_for_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: may_be_cared_for_by" href="#fairdm.contributors.models.Person.may_be_cared_for_by" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a user may look after this person’s account.</p>
+<p>Account care is changing the email address, deactivating, merging, deciding a
+claim and editing the name, biography and picture. An active superuser may. A
+Community Manager or Portal Administrator may for an ordinary member, and never
+for a superuser, another role holder or themselves.</p>
+<p>Args:
+user: The user, or an anonymous user for a visitor.</p>
+<p>Returns:
+True when the user may act on this person.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.models.Person.account_may_be_changed_by">
+<span class="sig-name descname"><span class="pre">account_may_be_changed_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: account_may_be_changed_by" href="#fairdm.contributors.models.Person.account_may_be_changed_by" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a user may change this person’s email address or merge them away.</p>
+<p>Anyone who may look after the account (:meth:<code class="docutils literal notranslate"><span class="pre">may_be_cared_for_by</span></code>) may. A
+profile nobody holds as an account (:meth:<code class="docutils literal notranslate"><span class="pre">holds_an_account</span></code>) can also be
+changed by other staff with the right to change people, so it can be given the
+address an invitation is sent to, but not when it is a superuser’s or another
+role holder’s.</p>
+<p>Args:
+user: The user, or an anonymous user for a visitor.</p>
+<p>Returns:
+True when the user may change the address or merge the person away.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.models.Person.replace_sign_in_address">
+<span class="sig-name descname"><span class="pre">replace_sign_in_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">previous</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: replace_sign_in_address" href="#fairdm.contributors.models.Person.replace_sign_in_address" title="Link to this definition">¶</a></dt>
+<dd><p>Move the sign-in addresses to this person’s new email address.</p>
+<p>The address <code class="docutils literal notranslate"><span class="pre">previous</span></code> is removed from the sign-in addresses, so a password
+reset no longer reaches whoever held it, and the new address becomes the primary
+one. A new address is unverified until its holder confirms it. A person with no
+sign-in addresses gets none.</p>
+<p>Args:
+previous: The email address this person had before.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contributors.models.Person.is_editable_by">
 <span class="sig-name descname"><span class="pre">is_editable_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" aria-label="Link to this definition: is_editable_by" href="#fairdm.contributors.models.Person.is_editable_by" title="Link to this definition">¶</a></dt>
 <dd><p>Say whether a user may edit this profile: the person it describes, or a community manager.</p>
-<p>A community manager may edit it only while nobody can sign in to it and keep it
-themselves, as :meth:<code class="docutils literal notranslate"><span class="pre">can_sign_in</span></code> says. A superuser, an administrator and the holder of
-any other portal role get no right from that alone.</p>
+<p>A community manager may edit an ordinary member’s profile, whether or not they
+sign in, and never a superuser’s or another role holder’s
+(:meth:<code class="docutils literal notranslate"><span class="pre">may_be_cared_for_by</span></code>). A superuser and the holder of any other portal
+role get no right from that alone.</p>
 <p>Args:
 user: The user, or an anonymous user for a visitor.</p>
 <p>Returns:
 True when the user is this person with an active account, or an active community
-manager and the person has no active account.</p>
+manager and the person may be cared for by them.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2838,6 +2883,9 @@ details: Extra structured details.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.save"><code class="docutils literal notranslate"><span class="pre">Person.save()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.may_be_cared_for_by"><code class="docutils literal notranslate"><span class="pre">Person.may_be_cared_for_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.account_may_be_changed_by"><code class="docutils literal notranslate"><span class="pre">Person.account_may_be_changed_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.replace_sign_in_address"><code class="docutils literal notranslate"><span class="pre">Person.replace_sign_in_address()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.is_editable_by"><code class="docutils literal notranslate"><span class="pre">Person.is_editable_by()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.can_sign_in"><code class="docutils literal notranslate"><span class="pre">Person.can_sign_in()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Person.holds_an_account"><code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code></a></li>

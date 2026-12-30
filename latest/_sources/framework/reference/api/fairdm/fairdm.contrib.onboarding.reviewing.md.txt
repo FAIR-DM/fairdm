@@ -105,6 +105,15 @@ Bases: {py:obj}`ValueError`
 
 ````
 
+````{py:method} refusing_unrecorded()
+:canonical: fairdm.contrib.onboarding.reviewing.Reviewing.refusing_unrecorded
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.reviewing.Reviewing.refusing_unrecorded
+```
+
+````
+
 ````{py:method} approve_claim(claim)
 :canonical: fairdm.contrib.onboarding.reviewing.Reviewing.approve_claim
 

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contributors.signals.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, claim_verified_sign_up, Claim the profil..." />
-<meta name="description" content="Signal handlers for the contributors app. Module Contents: Functions:,, handle_email_confirmed, Claim the unclaimed person whose email was just confirmed.,, claim_verified_sign_up, Claim the profil..." />
+<meta property="og:description" content="Signal handlers for the contributors app. Module Contents: Classes:,, AccountCare, Announce what a person did to another person’s account.,,,, Functions:,, handle_email_confirmed, Claim the unclaim..." />
+<meta name="description" content="Signal handlers for the contributors app. Module Contents: Classes:,, AccountCare, Announce what a person did to another person’s account.,,,, Functions:,, handle_email_confirmed, Claim the unclaim..." />
 
     <title>fairdm.contributors.signals &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -411,10 +411,22 @@ commentsRunWhenDOMLoaded(addUtterances);
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.account_care_done"><code class="docutils literal notranslate"><span class="pre">account_care_done</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare"><code class="docutils literal notranslate"><span class="pre">AccountCare</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.EMAIL_CHANGED"><code class="docutils literal notranslate"><span class="pre">AccountCare.EMAIL_CHANGED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.DEACTIVATED"><code class="docutils literal notranslate"><span class="pre">AccountCare.DEACTIVATED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.REACTIVATED"><code class="docutils literal notranslate"><span class="pre">AccountCare.REACTIVATED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.MERGED"><code class="docutils literal notranslate"><span class="pre">AccountCare.MERGED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.CLAIM_APPROVED"><code class="docutils literal notranslate"><span class="pre">AccountCare.CLAIM_APPROVED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.CLAIM_DECLINED"><code class="docutils literal notranslate"><span class="pre">AccountCare.CLAIM_DECLINED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.record"><code class="docutils literal notranslate"><span class="pre">AccountCare.record()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.handle_email_confirmed"><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.claim_verified_sign_up"><code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.link_orcid_on_connect"><code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a></li>
@@ -432,6 +444,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Signal handlers for the contributors app.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.signals.AccountCare" title="fairdm.contributors.signals.AccountCare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AccountCare</span></code></a></p></td>
+<td><p>Announce what a person did to another person’s account.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="functions">
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
@@ -459,6 +482,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.signals.logger" title="fairdm.contributors.signals.logger"><code class="xref py py-obj docutils literal notranslate"><span class="pre">logger</span></code></a></p></td>
 <td></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contributors.signals.account_care_done" title="fairdm.contributors.signals.account_care_done"><code class="xref py py-obj docutils literal notranslate"><span class="pre">account_care_done</span></code></a></p></td>
+<td><p>Sent inside the transaction of each account-care action, with <code class="docutils literal notranslate"><span class="pre">actor</span></code>, <code class="docutils literal notranslate"><span class="pre">verb</span></code>,
+<code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code>. A listener that raises undoes the action. Nothing
+listens unless an addon such as the activity history subscribes.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -469,6 +497,79 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.contributors.signals.logger">
 <span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" aria-label="Link to this definition: logger" href="#fairdm.contributors.signals.logger" title="Link to this definition">¶</a></dt>
 <dd><p>‘getLogger(…)’</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.account_care_done">
+<span class="sig-name descname"><span class="pre">account_care_done</span></span><a class="headerlink" aria-label="Link to this definition: account_care_done" href="#fairdm.contributors.signals.account_care_done" title="Link to this definition">¶</a></dt>
+<dd><p>‘Signal(…)’</p>
+<p>Sent inside the transaction of each account-care action, with <code class="docutils literal notranslate"><span class="pre">actor</span></code>, <code class="docutils literal notranslate"><span class="pre">verb</span></code>,
+<code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code>. A listener that raises undoes the action. Nothing
+listens unless an addon such as the activity history subscribes.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AccountCare</span></span><a class="headerlink" aria-label="Link to this definition: AccountCare" href="#fairdm.contributors.signals.AccountCare" title="Link to this definition">¶</a></dt>
+<dd><p>Announce what a person did to another person’s account.</p>
+<p>Attributes:
+EMAIL_CHANGED: The verb for a changed email address.
+DEACTIVATED: The verb for a deactivated account.
+REACTIVATED: The verb for a reactivated account.
+MERGED: The verb for a person merged into another.
+CLAIM_APPROVED: The verb for an approved claim.
+CLAIM_DECLINED: The verb for a declined claim.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.EMAIL_CHANGED">
+<span class="sig-name descname"><span class="pre">EMAIL_CHANGED</span></span><a class="headerlink" aria-label="Link to this definition: EMAIL_CHANGED" href="#fairdm.contributors.signals.AccountCare.EMAIL_CHANGED" title="Link to this definition">¶</a></dt>
+<dd><p>‘changed the email address of’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.DEACTIVATED">
+<span class="sig-name descname"><span class="pre">DEACTIVATED</span></span><a class="headerlink" aria-label="Link to this definition: DEACTIVATED" href="#fairdm.contributors.signals.AccountCare.DEACTIVATED" title="Link to this definition">¶</a></dt>
+<dd><p>‘deactivated’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.REACTIVATED">
+<span class="sig-name descname"><span class="pre">REACTIVATED</span></span><a class="headerlink" aria-label="Link to this definition: REACTIVATED" href="#fairdm.contributors.signals.AccountCare.REACTIVATED" title="Link to this definition">¶</a></dt>
+<dd><p>‘reactivated’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.MERGED">
+<span class="sig-name descname"><span class="pre">MERGED</span></span><a class="headerlink" aria-label="Link to this definition: MERGED" href="#fairdm.contributors.signals.AccountCare.MERGED" title="Link to this definition">¶</a></dt>
+<dd><p>‘merged into’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.CLAIM_APPROVED">
+<span class="sig-name descname"><span class="pre">CLAIM_APPROVED</span></span><a class="headerlink" aria-label="Link to this definition: CLAIM_APPROVED" href="#fairdm.contributors.signals.AccountCare.CLAIM_APPROVED" title="Link to this definition">¶</a></dt>
+<dd><p>‘approved the claim of’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.CLAIM_DECLINED">
+<span class="sig-name descname"><span class="pre">CLAIM_DECLINED</span></span><a class="headerlink" aria-label="Link to this definition: CLAIM_DECLINED" href="#fairdm.contributors.signals.AccountCare.CLAIM_DECLINED" title="Link to this definition">¶</a></dt>
+<dd><p>‘declined the claim of’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.signals.AccountCare.record">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: record" href="#fairdm.contributors.signals.AccountCare.record" title="Link to this definition">¶</a></dt>
+<dd><p>Send :data:<code class="docutils literal notranslate"><span class="pre">account_care_done</span></code> and let a failure undo the action.</p>
+<p>Call it inside the transaction of the action.</p>
+<p>Args:
+actor: The person who acted.
+verb: One of the verbs of this class.
+target: The person acted on.
+description: A name that the actor and target do not carry, such as the
+profile merged away. Never an email address.</p>
+<p>Raises:
+AccountCareNotRecorded: A listener failed.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
@@ -555,10 +656,22 @@ None.</p>
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.logger"><code class="docutils literal notranslate"><span class="pre">logger</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.account_care_done"><code class="docutils literal notranslate"><span class="pre">account_care_done</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare"><code class="docutils literal notranslate"><span class="pre">AccountCare</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.EMAIL_CHANGED"><code class="docutils literal notranslate"><span class="pre">AccountCare.EMAIL_CHANGED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.DEACTIVATED"><code class="docutils literal notranslate"><span class="pre">AccountCare.DEACTIVATED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.REACTIVATED"><code class="docutils literal notranslate"><span class="pre">AccountCare.REACTIVATED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.MERGED"><code class="docutils literal notranslate"><span class="pre">AccountCare.MERGED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.CLAIM_APPROVED"><code class="docutils literal notranslate"><span class="pre">AccountCare.CLAIM_APPROVED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.CLAIM_DECLINED"><code class="docutils literal notranslate"><span class="pre">AccountCare.CLAIM_DECLINED</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.AccountCare.record"><code class="docutils literal notranslate"><span class="pre">AccountCare.record()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.handle_email_confirmed"><code class="docutils literal notranslate"><span class="pre">handle_email_confirmed()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.claim_verified_sign_up"><code class="docutils literal notranslate"><span class="pre">claim_verified_sign_up()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.signals.link_orcid_on_connect"><code class="docutils literal notranslate"><span class="pre">link_orcid_on_connect()</span></code></a></li>

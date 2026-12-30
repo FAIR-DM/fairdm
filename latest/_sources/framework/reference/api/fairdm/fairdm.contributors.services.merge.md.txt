@@ -23,6 +23,14 @@
   - ```{autodoc2-docstring} fairdm.contributors.services.merge.merge_persons
     :summary:
     ```
+* - {py:obj}`requests_moving <fairdm.contributors.services.merge.requests_moving>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.merge.requests_moving
+    :summary:
+    ```
+* - {py:obj}`reassign_requests <fairdm.contributors.services.merge.reassign_requests>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.merge.reassign_requests
+    :summary:
+    ```
 ````
 
 ### Data
@@ -33,6 +41,10 @@
 
 * - {py:obj}`ACCOUNT_MERGE_REFUSAL <fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL>`
   - ```{autodoc2-docstring} fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
+    :summary:
+    ```
+* - {py:obj}`OWN_MERGE_REFUSAL <fairdm.contributors.services.merge.OWN_MERGE_REFUSAL>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.merge.OWN_MERGE_REFUSAL
     :summary:
     ```
 * - {py:obj}`ROLE_MERGE_REFUSAL <fairdm.contributors.services.merge.ROLE_MERGE_REFUSAL>`
@@ -53,6 +65,16 @@
    '_(...)'
 
 ```{autodoc2-docstring} fairdm.contributors.services.merge.ACCOUNT_MERGE_REFUSAL
+```
+
+````
+
+````{py:data} OWN_MERGE_REFUSAL
+:canonical: fairdm.contributors.services.merge.OWN_MERGE_REFUSAL
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.contributors.services.merge.OWN_MERGE_REFUSAL
 ```
 
 ````
@@ -88,5 +110,19 @@
 :canonical: fairdm.contributors.services.merge.merge_persons
 
 ```{autodoc2-docstring} fairdm.contributors.services.merge.merge_persons
+```
+````
+
+````{py:function} requests_moving(discard: fairdm.contributors.models.Person, keep: fairdm.contributors.models.Person | None = None)
+:canonical: fairdm.contributors.services.merge.requests_moving
+
+```{autodoc2-docstring} fairdm.contributors.services.merge.requests_moving
+```
+````
+
+````{py:function} reassign_requests(keep: fairdm.contributors.models.Person, discard: fairdm.contributors.models.Person) -> None
+:canonical: fairdm.contributors.services.merge.reassign_requests
+
+```{autodoc2-docstring} fairdm.contributors.services.merge.reassign_requests
 ```
 ````

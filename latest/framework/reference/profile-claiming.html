@@ -423,6 +423,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#merge-service">Merge service</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#merge-persons"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_persons()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#may-merge-away"><code class="xref py py-func docutils literal notranslate"><span class="pre">may_merge_away()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#requests-moving"><code class="xref py py-func docutils literal notranslate"><span class="pre">requests_moving()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reassign-requests"><code class="xref py py-func docutils literal notranslate"><span class="pre">reassign_requests()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#refusal-messages">Refusal messages</a></li>
 </ul>
 </li>
@@ -767,10 +769,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ACCOUNT_MERGE_REFUSAL</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">may_merge_away(person_discard,</span> <span class="pre">initiated_by)</span></code> is false</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWN_MERGE_REFUSAL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">initiated_by</span></code> is the kept person, is not a superuser, and the merge is an administrator’s rather than one the person proved by ORCID, email or token</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></p></td>
 <td><p>The discarded person is in any group</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></p></td>
 <td><p>The discarded person has an <code class="docutils literal notranslate"><span class="pre">OrganizationRequest</span></code> waiting</p></td>
 </tr>
 </tbody>
@@ -805,15 +810,19 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code> and other empty fields</p></td>
 <td><p>Copied when the kept person’s field is empty</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> and <code class="docutils literal notranslate"><span class="pre">Invitation</span></code></p></td>
+<td><p>The discarded person’s claims as claimant, the claims on them as the profile, of every status, and their invitations move to the kept person, so decided claims stay on record. A claim between the two people is not moved. <code class="docutils literal notranslate"><span class="pre">requests_moving(discard,</span> <span class="pre">keep)</span></code> returns them, and the merge page counts the same query</p></td>
+</tr>
 </tbody>
 </table>
 </div>
+<p>When <code class="docutils literal notranslate"><span class="pre">initiated_by</span></code> is not the kept person, the merge is announced with <code class="docutils literal notranslate"><span class="pre">AccountCare.record</span></code>, and a portal with the activity addon writes it to the activity history, naming who merged and into whom. A failure to write it raises <code class="docutils literal notranslate"><span class="pre">AccountCareNotRecorded</span></code> and the whole merge is rolled back.</p>
 </section>
 <section id="may-merge-away">
 <h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.merge.html#fairdm.contributors.services.merge.may_merge_away" title="fairdm.contributors.services.merge.may_merge_away"><code class="xref py py-func docutils literal notranslate"><span class="pre">may_merge_away()</span></code></a><a class="headerlink" aria-label="Link to this heading: may_merge_away()" href="#may-merge-away" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">may_merge_away(person,</span> <span class="pre">by)</span></code></p></li>
-<li><p><strong>What it does</strong>: Asks whether <code class="docutils literal notranslate"><span class="pre">by</span></code> may discard <code class="docutils literal notranslate"><span class="pre">person</span></code>. Only a superuser may discard a person somebody holds as an account (<code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code>). With <code class="docutils literal notranslate"><span class="pre">by</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code>, as from a shell, it answers yes.</p></li>
+<li><p><strong>What it does</strong>: Asks whether <code class="docutils literal notranslate"><span class="pre">by</span></code> may discard <code class="docutils literal notranslate"><span class="pre">person</span></code>, through <code class="docutils literal notranslate"><span class="pre">Person.account_may_be_changed_by</span></code>. A Community Manager may discard an ordinary member’s account, and never a superuser’s, another role holder’s or their own. A superuser may discard anyone. Other staff may discard only a person nobody holds as an account (<code class="docutils literal notranslate"><span class="pre">Person.holds_an_account()</span></code>). With <code class="docutils literal notranslate"><span class="pre">by</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code>, as from a shell, it answers yes.</p></li>
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id12">
@@ -828,21 +837,43 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </div>
 </section>
+<section id="requests-moving">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.merge.html#fairdm.contributors.services.merge.requests_moving" title="fairdm.contributors.services.merge.requests_moving"><code class="xref py py-func docutils literal notranslate"><span class="pre">requests_moving()</span></code></a><a class="headerlink" aria-label="Link to this heading: requests_moving()" href="#requests-moving" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">requests_moving(discard,</span> <span class="pre">keep=None)</span></code></p></li>
+<li><p><strong>What it does</strong>: Returns the claims and the invitations that move when <code class="docutils literal notranslate"><span class="pre">discard</span></code> is merged away. The merge uses it to move them and the merge page uses it to count them. Claims of every status move. With <code class="docutils literal notranslate"><span class="pre">keep</span></code>, a claim between the two people is left out.</p></li>
+<li><p><strong>Returns</strong>: A tuple of two querysets, the <code class="docutils literal notranslate"><span class="pre">ProfileClaim</span></code> rows and the <code class="docutils literal notranslate"><span class="pre">Invitation</span></code> rows.</p></li>
+</ul>
+</section>
+<section id="reassign-requests">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.services.merge.html#fairdm.contributors.services.merge.reassign_requests" title="fairdm.contributors.services.merge.reassign_requests"><code class="xref py py-func docutils literal notranslate"><span class="pre">reassign_requests()</span></code></a><a class="headerlink" aria-label="Link to this heading: reassign_requests()" href="#reassign-requests" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">reassign_requests(keep,</span> <span class="pre">discard)</span></code></p></li>
+<li><p><strong>What it does</strong>: Moves the claims and invitations that <code class="docutils literal notranslate"><span class="pre">requests_moving(discard,</span> <span class="pre">keep)</span></code> returns from <code class="docutils literal notranslate"><span class="pre">discard</span></code> to <code class="docutils literal notranslate"><span class="pre">keep</span></code>: a claim <code class="docutils literal notranslate"><span class="pre">discard</span></code> made is made by <code class="docutils literal notranslate"><span class="pre">keep</span></code>, a claim on <code class="docutils literal notranslate"><span class="pre">discard</span></code> as the profile is on <code class="docutils literal notranslate"><span class="pre">keep</span></code>, and each invitation is for <code class="docutils literal notranslate"><span class="pre">keep</span></code>. <code class="docutils literal notranslate"><span class="pre">merge_persons</span></code> calls it inside its transaction, before <code class="docutils literal notranslate"><span class="pre">discard</span></code> is deleted.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
 <section id="refusal-messages">
 <h3>Refusal messages<a class="headerlink" aria-label="Link to this heading: Refusal messages" href="#refusal-messages" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>What it does</strong>: Names the three sentences a refusal carries. They live in <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.services.merge</span></code>.</p></li>
+<li><p><strong>What it does</strong>: Names the four sentences a refusal carries. They live in <code class="docutils literal notranslate"><span class="pre">fairdm.contributors.services.merge</span></code>.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id13">
 <div class="code-block-caption"><span class="caption-text">reference/profile_claiming.py</span><a class="headerlink" aria-label="Link to this code: reference/profile_claiming.py" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">merge_refusals</span><span class="p">():</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.services.merge</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">ACCOUNT_MERGE_REFUSAL</span><span class="p">,</span>
+        <span class="n">OWN_MERGE_REFUSAL</span><span class="p">,</span>
         <span class="n">REQUEST_MERGE_REFUSAL</span><span class="p">,</span>
         <span class="n">ROLE_MERGE_REFUSAL</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">ACCOUNT_MERGE_REFUSAL</span><span class="p">,</span> <span class="n">ROLE_MERGE_REFUSAL</span><span class="p">,</span> <span class="n">REQUEST_MERGE_REFUSAL</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">ACCOUNT_MERGE_REFUSAL</span><span class="p">,</span>
+        <span class="n">OWN_MERGE_REFUSAL</span><span class="p">,</span>
+        <span class="n">ROLE_MERGE_REFUSAL</span><span class="p">,</span>
+        <span class="n">REQUEST_MERGE_REFUSAL</span><span class="p">,</span>
+    <span class="p">)</span>
 
 
 </pre></div>
@@ -856,12 +887,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ACCOUNT_MERGE_REFUSAL</span></code></p></td>
-<td><p>Someone can sign in to %(person)s, so only a superuser may merge it into another person.</p></td>
+<td><p>You may not merge %(person)s into another person. A superuser’s account, another role holder’s and your own can be merged away only by a superuser.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWN_MERGE_REFUSAL</span></code></p></td>
+<td><p>You cannot merge a profile into your own account. Another Community Manager or a superuser does that.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ROLE_MERGE_REFUSAL</span></code></p></td>
 <td><p>%(person)s holds a portal role. Take the role away before merging, so it is not lost or given to someone else by the merge.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REQUEST_MERGE_REFUSAL</span></code></p></td>
 <td><p>%(person)s has an organisation request waiting. Decide it before merging.</p></td>
 </tr>
 </tbody>
@@ -2040,6 +2074,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#merge-service">Merge service</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#merge-persons"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_persons()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#may-merge-away"><code class="xref py py-func docutils literal notranslate"><span class="pre">may_merge_away()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#requests-moving"><code class="xref py py-func docutils literal notranslate"><span class="pre">requests_moving()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#reassign-requests"><code class="xref py py-func docutils literal notranslate"><span class="pre">reassign_requests()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#refusal-messages">Refusal messages</a></li>
 </ul>
 </li>

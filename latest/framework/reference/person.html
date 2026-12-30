@@ -412,6 +412,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#id1"><code class="xref py py-attr docutils literal notranslate"><span class="pre">account_state</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-sign-in"><code class="docutils literal notranslate"><span class="pre">can_sign_in()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holds-an-account"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_an_account()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#may-be-cared-for-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">may_be_cared_for_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#replace-sign-in-address"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace_sign_in_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#account-may-be-changed-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">account_may_be_changed_by()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-reset-password"><code class="docutils literal notranslate"><span class="pre">can_reset_password()</span></code></a></li>
 </ul>
 </li>
@@ -576,6 +579,33 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> for a superuser, a staff member, a claimed person, one who has signed in, one with a usable password and one with a connected sign-in such as ORCID.</p></li>
 </ul>
 </section>
+<section id="may-be-cared-for-by">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.may_be_cared_for_by" title="fairdm.contributors.models.Person.may_be_cared_for_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">may_be_cared_for_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: may_be_cared_for_by()" href="#may-be-cared-for-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">may_be_cared_for_by(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may look after the person’s account: change the email address, deactivate, merge, decide a claim, and edit the name, biography and picture. An active superuser may. An active Community Manager or Portal Administrator may for an ordinary member, and never for a superuser, another holder of a shipped role or themselves. The administration interface and <code class="docutils literal notranslate"><span class="pre">is_editable_by</span></code> both ask this method.</p></li>
+<li><p><strong>Accepts</strong>: A user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+</section>
+<section id="replace-sign-in-address">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.replace_sign_in_address" title="fairdm.contributors.models.Person.replace_sign_in_address"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace_sign_in_address()</span></code></a><a class="headerlink" aria-label="Link to this heading: replace_sign_in_address()" href="#replace-sign-in-address" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">replace_sign_in_address(previous)</span></code></p></li>
+<li><p><strong>What it does</strong>: Moves the allauth sign-in addresses to the person’s new <code class="docutils literal notranslate"><span class="pre">email</span></code>. The address <code class="docutils literal notranslate"><span class="pre">previous</span></code> is removed, so a password reset no longer reaches it, and the new address becomes the primary one, unverified unless the person had already verified it. Other addresses stay. A person with no sign-in addresses gets none. The person’s page in the administration interface calls it when the email changes.</p></li>
+<li><p><strong>Accepts</strong>: The email address the person had before.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</section>
+<section id="account-may-be-changed-by">
+<h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.account_may_be_changed_by" title="fairdm.contributors.models.Person.account_may_be_changed_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">account_may_be_changed_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: account_may_be_changed_by()" href="#account-may-be-changed-by" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">account_may_be_changed_by(user)</span></code></p></li>
+<li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may change the person’s email address or merge the person away. It is true where <code class="docutils literal notranslate"><span class="pre">may_be_cared_for_by</span></code> is, and also for other staff when nobody holds the person as an account (<code class="docutils literal notranslate"><span class="pre">holds_an_account()</span></code>) and the person holds no shipped role, so a profile can be given the address an invitation goes to. A Community Manager or Portal Administrator is never let in by that second route.</p></li>
+<li><p><strong>Accepts</strong>: A user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code>.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+</section>
 <section id="can-reset-password">
 <span id="can_reset_password"></span><h3><code class="docutils literal notranslate"><span class="pre">can_reset_password()</span></code><a class="headerlink" aria-label="Link to this heading: can_reset_password()" href="#can-reset-password" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -609,7 +639,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3><a class="reference internal" href="api/fairdm/fairdm.contributors.models.html#fairdm.contributors.models.Person.is_editable_by" title="fairdm.contributors.models.Person.is_editable_by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_editable_by()</span></code></a><a class="headerlink" aria-label="Link to this heading: is_editable_by()" href="#is-editable-by" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">is_editable_by(user)</span></code></p></li>
-<li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may open and save the profile editing page. The answer is true for the person’s own active account. It is also true for an active community manager, but only while nobody can sign in to the profile, as <code class="docutils literal notranslate"><span class="pre">can_sign_in()</span></code> says. A superuser, an administrator or the holder of any other portal role gets no right from that alone.</p></li>
+<li><p><strong>What it does</strong>: Answers whether <code class="docutils literal notranslate"><span class="pre">user</span></code> may open and save the profile editing page. The answer is true for the person’s own active account. It is also true for an active community manager, whether or not the person signs in, as long as <code class="docutils literal notranslate"><span class="pre">may_be_cared_for_by</span></code> allows it: never for a superuser, another holder of a shipped role or the manager themselves. A superuser, an administrator or the holder of any other portal role gets no right from that alone.</p></li>
 <li><p><strong>Accepts</strong>: A user or an <code class="docutils literal notranslate"><span class="pre">AnonymousUser</span></code>.</p></li>
 <li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
 </ul>
@@ -622,7 +652,9 @@ commentsRunWhenDOMLoaded(addUtterances);
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">ghost</span><span class="o">.</span><span class="n">is_editable_by</span><span class="p">(</span><span class="n">AnonymousUser</span><span class="p">()),</span>  <span class="c1"># False</span>
         <span class="n">ghost</span><span class="o">.</span><span class="n">is_editable_by</span><span class="p">(</span><span class="n">community_manager</span><span class="p">),</span>  <span class="c1"># True</span>
-        <span class="n">ada</span><span class="o">.</span><span class="n">is_editable_by</span><span class="p">(</span><span class="n">community_manager</span><span class="p">),</span>  <span class="c1"># False, because she can sign in</span>
+        <span class="n">ada</span><span class="o">.</span><span class="n">is_editable_by</span><span class="p">(</span>
+            <span class="n">community_manager</span>
+        <span class="p">),</span>  <span class="c1"># True, because she is an ordinary member</span>
     <span class="p">)</span>
 
 
@@ -1026,6 +1058,9 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#id1"><code class="xref py py-attr docutils literal notranslate"><span class="pre">account_state</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-sign-in"><code class="docutils literal notranslate"><span class="pre">can_sign_in()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#holds-an-account"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holds_an_account()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#may-be-cared-for-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">may_be_cared_for_by()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#replace-sign-in-address"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace_sign_in_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#account-may-be-changed-by"><code class="xref py py-meth docutils literal notranslate"><span class="pre">account_may_be_changed_by()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#can-reset-password"><code class="docutils literal notranslate"><span class="pre">can_reset_password()</span></code></a></li>
 </ul>
 </li>

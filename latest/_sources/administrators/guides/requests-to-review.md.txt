@@ -20,7 +20,7 @@ Each claim shows two sides. **Asked by** is the newcomer, with their email addre
 
 **Decline** opens a box headed "Why you decline". Write a reason or leave it empty, and choose **Decline and send**. The profile stays as it was. You see "Declined. Ingrid Halvorsen is emailed the decision.", and the newcomer gets your reason when you gave one.
 
-You can't decide your own claim, so a claim made by a Community Manager waits for another. You are refused with "This is your own claim, so another Community Manager decides it." When a join can no longer happen, because the profile was claimed or signed in to in the meantime, you are refused with "Ingrid Halvorsen can no longer be joined. You can still decline."
+Each decision you make on a claim is written to the activity history, with your name and the claimant's. If the history can't be written, the decision is not made and you see an error. You can't decide your own claim, so a claim made by a Community Manager waits for another. You are refused with "This is your own claim, so another Community Manager decides it." When a join can no longer happen, because the profile was claimed or signed in to in the meantime, you are refused with "Ingrid Halvorsen can no longer be joined. You can still decline."
 
 ## Organisations nobody manages
 
