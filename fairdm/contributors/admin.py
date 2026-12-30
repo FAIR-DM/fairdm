@@ -159,9 +159,9 @@ class ClaimedStatusFilter(admin.SimpleListFilter):
 def may_change_email_of(request, person) -> bool:
     """Say whether the user may change the email addresses of ``person``.
 
-    A password reset goes to a person's address, so the address of a superuser or another
-    role holder is changed only by a superuser. A Community Manager or Portal Administrator
-    changes an ordinary member's, and never their own
+    A password reset goes to a person's address, so the address of a superuser or
+    another role holder is changed only by a superuser. A Community Manager or Portal
+    Administrator changes an ordinary member's, and never their own
     (``Person.account_may_be_changed_by``).
     """
     return person is None or person.account_may_be_changed_by(request.user)
@@ -372,10 +372,11 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return narrowed
 
     def has_change_permission(self, request, obj=None):
-        """Refuse a Community Manager or Portal Administrator the page of a person they may not act on.
+        """Refuse a role holder the page of a person they may not act on.
 
-        That is a superuser or themselves, whatever the field. A Portal Administrator still opens
-        another role holder's page to give or take a portal role (``_may_change_roles_only``).
+        A Community Manager or Portal Administrator may not act on a superuser or on
+        themselves, whatever the field. A Portal Administrator still opens another role
+        holder's page to give or take a portal role (``_may_change_roles_only``).
         """
         allowed = super().has_change_permission(request, obj)
         user = request.user
@@ -387,14 +388,15 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
 
     @staticmethod
     def _may_change_roles_only(user, obj) -> bool:
-        """Say whether the user may give or take portal roles on a role holder, and change nothing else.
+        """Say whether the user may only give or take portal roles on a role holder.
 
         Args:
             user: The user acting.
             obj: The person whose page is opened.
 
         Returns:
-            True for a Portal Administrator and another role holder who is not a superuser.
+            True for a Portal Administrator and another role holder who is not a
+            superuser.
         """
         return (
             PortalRoles.is_held_by(user, PortalRoles.PORTAL_ADMINISTRATOR)
@@ -405,8 +407,8 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
     def user_change_password(self, request, id, form_url=""):  # noqa: A002
         """Offer the password route to a superuser only.
 
-        Setting another person's password is taking over their account. Members reset their
-        own by email, so no role holder is given this route.
+        Setting another person's password is taking over their account. Members reset
+        their own by email, so no role holder is given this route.
 
         Raises:
             PermissionDenied: The user is not a superuser.
@@ -416,7 +418,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
         return super().user_change_password(request, id, form_url)
 
     def changeform_view(self, request, object_id=None, form_url="", extra_context=None):
-        """Show an error, with nothing saved, when an account-care action could not be recorded."""
+        """Show an error, saving nothing, when account care could not be recorded."""
         try:
             return super().changeform_view(request, object_id, form_url, extra_context)
         except AccountCareNotRecorded as failure:
@@ -424,7 +426,7 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             return redirect(request.get_full_path())
 
     def save_model(self, request, obj, form, change):
-        """Save the person, move the sign-in address with a changed email, and record who did it."""
+        """Save the person, move a changed sign-in address, and record who did it."""
         super().save_model(request, obj, form, change)
         if not change:
             return

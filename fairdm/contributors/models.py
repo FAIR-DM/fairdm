@@ -837,10 +837,10 @@ class Person(  # type: ignore[django-manager-missing]
     def may_be_cared_for_by(self, user) -> bool:
         """Say whether a user may look after this person's account.
 
-        Account care is changing the email address, deactivating, merging, deciding a claim and
-        editing the name, biography and picture. An active superuser may. A Community Manager or
-        Portal Administrator may for an ordinary member, and never for a superuser, another role
-        holder or themselves.
+        Account care is changing the email address, deactivating, merging, deciding a
+        claim and editing the name, biography and picture. An active superuser may. A
+        Community Manager or Portal Administrator may for an ordinary member, and never
+        for a superuser, another role holder or themselves.
 
         Args:
             user: The user, or an anonymous user for a visitor.
@@ -859,10 +859,11 @@ class Person(  # type: ignore[django-manager-missing]
     def account_may_be_changed_by(self, user) -> bool:
         """Say whether a user may change this person's email address or merge them away.
 
-        Anyone who may look after the account (:meth:`may_be_cared_for_by`) may. A profile nobody
-        holds as an account (:meth:`holds_an_account`) can also be changed by other staff with
-        the right to change people, so it can be given the address an invitation is sent to, but
-        not when it is a superuser's or another role holder's.
+        Anyone who may look after the account (:meth:`may_be_cared_for_by`) may. A
+        profile nobody holds as an account (:meth:`holds_an_account`) can also be
+        changed by other staff with the right to change people, so it can be given the
+        address an invitation is sent to, but not when it is a superuser's or another
+        role holder's.
 
         Args:
             user: The user, or an anonymous user for a visitor.
@@ -881,10 +882,10 @@ class Person(  # type: ignore[django-manager-missing]
     def replace_sign_in_address(self, previous: str) -> None:
         """Move the sign-in addresses to this person's new email address.
 
-        The address ``previous`` is removed from the sign-in addresses, so a password reset no
-        longer reaches whoever held it, and the new address becomes the primary one. A new
-        address is unverified until its holder confirms it. A person with no sign-in addresses
-        gets none.
+        The address ``previous`` is removed from the sign-in addresses, so a password
+        reset no longer reaches whoever held it, and the new address becomes the primary
+        one. A new address is unverified until its holder confirms it. A person with no
+        sign-in addresses gets none.
 
         Args:
             previous: The email address this person had before.
@@ -903,9 +904,10 @@ class Person(  # type: ignore[django-manager-missing]
     def is_editable_by(self, user) -> bool:
         """Say whether a user may edit this profile: the person it describes, or a community manager.
 
-        A community manager may edit an ordinary member's profile, whether or not they sign in,
-        and never a superuser's or another role holder's (:meth:`may_be_cared_for_by`). A
-        superuser and the holder of any other portal role get no right from that alone.
+        A community manager may edit an ordinary member's profile, whether or not they
+        sign in, and never a superuser's or another role holder's
+        (:meth:`may_be_cared_for_by`). A superuser and the holder of any other portal
+        role get no right from that alone.
 
         Args:
             user: The user, or an anonymous user for a visitor.

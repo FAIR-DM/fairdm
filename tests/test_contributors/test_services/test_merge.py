@@ -520,7 +520,7 @@ class TestMergeMovesWhatTheDiscardedPersonWaitedOn:
         assert Person.objects.filter(pk=discard_person.pk).exists()
         assert Invitation.objects.get().profile == discard_person
 
-    def test_a_claim_the_survivor_made_on_the_discarded_person_is_left_without_a_profile(
+    def test_the_survivors_claim_on_the_discarded_person_loses_its_profile(
         self, db, keep_person, discard_person
     ):
         from fairdm.contrib.onboarding.models import ProfileClaim

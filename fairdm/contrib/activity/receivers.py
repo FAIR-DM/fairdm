@@ -3,8 +3,8 @@
 Every action is recorded not public: the panels read them back through the access rules
 of the record they name, and no other feed exposes them. A failure to record is logged
 and never reaches the save that caused it. The exception is account care: what a
-Community Manager or Portal Administrator does to another person's account is recorded in
-the transaction of the action, and a failure undoes the action.
+Community Manager or Portal Administrator does to another person's account is recorded
+in the transaction of the action, and a failure undoes the action.
 """
 
 import logging
@@ -63,7 +63,7 @@ def record(actor, verb, target=None):
 
 
 def record_account_care(sender, actor, verb, target, description="", **kwargs):
-    """Record an account-care action, and let a failure reach the action so it is undone."""
+    """Record an account-care action; a failure reaches the action and undoes it."""
     action.send(actor, verb=verb, target=target, description=description, public=False)
 
 

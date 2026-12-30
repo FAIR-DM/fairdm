@@ -167,8 +167,9 @@ class PortalRolePermissionBackend(BaseBackend):
 
         Returns:
             Whether a shipped portal role reaches every record with this permission.
-            False for a model-level question and for ``manage_organization``. On a person,
-            also False for a superuser, another role holder and the user themselves.
+            False for a model-level question and for ``manage_organization``. On a
+            person, also False for a superuser, another role holder and the user
+            themselves.
         """
         if obj is None or perm in MANAGE_ORGANIZATION:
             return False

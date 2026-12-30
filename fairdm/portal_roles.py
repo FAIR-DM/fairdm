@@ -204,9 +204,9 @@ class PortalRoles:
     def holds_any(cls, user) -> bool:
         """Say whether a user is a member of the group of any shipped role.
 
-        Membership alone decides: the permissions in the group are not read, so removing one
-        narrows what the role may do, not whether the person holds it, until the next
-        migration runs ``reconcile``.
+        Membership alone decides: the permissions in the group are not read, so removing
+        one narrows what the role may do, not whether the person holds it, until the
+        next migration runs ``reconcile``.
 
         Args:
             user: The user.
@@ -220,7 +220,8 @@ class PortalRoles:
     def cares_for_accounts(cls, user) -> bool:
         """Say whether a user may look after other people's accounts.
 
-        True for an active holder of the Community Manager or the Portal Administrator role.
+        True for an active holder of the Community Manager or the Portal Administrator
+        role.
 
         Args:
             user: The user, or an anonymous user for a visitor.

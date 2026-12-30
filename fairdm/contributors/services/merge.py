@@ -34,10 +34,11 @@ REQUEST_MERGE_REFUSAL = _(
 def may_merge_away(person: Person, by: Person | None) -> bool:
     """Say whether ``by`` may merge ``person`` away, deleting it.
 
-    A Community Manager may discard an ordinary member's account, and never a superuser's,
-    another role holder's or their own
-    (:meth:`~fairdm.contributors.models.Person.account_may_be_changed_by`). A superuser may
-    discard anyone. Other staff may discard only a profile nobody holds as an account.
+    A Community Manager may discard an ordinary member's account, and never a
+    superuser's, another role holder's or their own
+    (:meth:`~fairdm.contributors.models.Person.account_may_be_changed_by`). A superuser
+    may discard anyone. Other staff may discard only a profile nobody holds as an
+    account.
 
     Args:
         person: The person who would be deleted.
@@ -313,9 +314,9 @@ def _transfer_permissions(keep: Person, discard: Person) -> None:
 def requests_moving(discard: Person, keep: Person | None = None):
     """Return the claims and invitations that move when ``discard`` is merged away.
 
-    Claims of every status move, so a decided claim stays on record. A claim between the two
-    people does not move: it has nothing left to ask for. Without ``keep``, as on the page
-    that asks who to merge into, every claim of ``discard`` is counted.
+    Claims of every status move, so a decided claim stays on record. A claim between the
+    two people does not move: it has nothing left to ask for. Without ``keep``, as on
+    the page that asks who to merge into, every claim of ``discard`` is counted.
 
     Args:
         discard: The person who would be merged away.

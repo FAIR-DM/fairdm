@@ -16,8 +16,8 @@ logger = logging.getLogger(__name__)
 
 account_care_done = Signal()
 """Sent inside the transaction of each account-care action, with ``actor``, ``verb``,
-``target`` and ``description``. A listener that raises undoes the action. Nothing listens
-unless an addon such as the activity history subscribes."""
+``target`` and ``description``. A listener that raises undoes the action. Nothing
+listens unless an addon such as the activity history subscribes."""
 
 
 class AccountCare:
