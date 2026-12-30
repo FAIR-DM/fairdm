@@ -4,10 +4,10 @@
 class FormulaGuard:
     """Write and read the cells of a CSV or TSV file so none runs as a formula.
 
-    A spreadsheet program reads a cell that starts with ``=``, ``+``, ``-``, ``@``, a tab
-    or a carriage return as a formula. An export writes such a cell with a single quote
-    in front, and an import takes exactly that quote off again, so a file the portal
-    wrote reads back unchanged.
+    A spreadsheet program reads a cell that starts with ``=``, ``+``, ``-``, ``@``, a
+    tab or a carriage return as a formula. An export writes such a cell with a single
+    quote in front, and an import takes exactly that quote off again, so a file the
+    portal wrote reads back unchanged.
 
     Attributes:
         GUARD: What an export writes in front of a cell that would run as a formula.
