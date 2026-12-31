@@ -137,6 +137,22 @@ Bases: {py:obj}`fairdm.db.models.PrefetchPolymorphicQuerySet`
 
 ````
 
+````{py:method} claimable()
+:canonical: fairdm.contributors.managers.PersonQuerySet.claimable
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.claimable
+```
+
+````
+
+````{py:method} claimable_by(email)
+:canonical: fairdm.contributors.managers.PersonQuerySet.claimable_by
+
+```{autodoc2-docstring} fairdm.contributors.managers.PersonQuerySet.claimable_by
+```
+
+````
+
 ````{py:method} for_cards()
 :canonical: fairdm.contributors.managers.PersonQuerySet.for_cards
 

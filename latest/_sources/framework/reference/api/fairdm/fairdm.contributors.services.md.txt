@@ -13,13 +13,13 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contributors.services.identifying
-fairdm.contributors.services.merge
+fairdm.contributors.services.matching
 fairdm.contributors.services.withholding
-fairdm.contributors.services.claiming
-fairdm.contributors.services.registries
 fairdm.contributors.services.managing
 fairdm.contributors.services.affiliating
 fairdm.contributors.services.crediting
-fairdm.contributors.services.matching
+fairdm.contributors.services.merge
+fairdm.contributors.services.identifying
+fairdm.contributors.services.claiming
+fairdm.contributors.services.registries
 ```

@@ -83,10 +83,6 @@
   - ```{autodoc2-docstring} fairdm.contributors.models.logger
     :summary:
     ```
-* - {py:obj}`ORCID_PATTERN <fairdm.contributors.models.ORCID_PATTERN>`
-  - ```{autodoc2-docstring} fairdm.contributors.models.ORCID_PATTERN
-    :summary:
-    ```
 * - {py:obj}`ROR_PATTERN <fairdm.contributors.models.ROR_PATTERN>`
   - ```{autodoc2-docstring} fairdm.contributors.models.ROR_PATTERN
     :summary:
@@ -105,16 +101,6 @@
    'getLogger(...)'
 
 ```{autodoc2-docstring} fairdm.contributors.models.logger
-```
-
-````
-
-````{py:data} ORCID_PATTERN
-:canonical: fairdm.contributors.models.ORCID_PATTERN
-:value: >
-   '^\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]$'
-
-```{autodoc2-docstring} fairdm.contributors.models.ORCID_PATTERN
 ```
 
 ````
@@ -1625,7 +1611,7 @@ Bases: {py:obj}`fairdm.contributors.models.Contributor`
 
 ````
 
-````{py:method} has_email_at(address, domains=None)
+````{py:method} has_email_at(address, domains=None, exact=False)
 :canonical: fairdm.contributors.models.Organization.has_email_at
 
 ```{autodoc2-docstring} fairdm.contributors.models.Organization.has_email_at
@@ -1701,14 +1687,6 @@ Bases: {py:obj}`fairdm.contributors.models.Contributor`
 :canonical: fairdm.contributors.models.Organization.clean
 
 ```{autodoc2-docstring} fairdm.contributors.models.Organization.clean
-```
-
-````
-
-````{py:method} update_identifier()
-:canonical: fairdm.contributors.models.Organization.update_identifier
-
-```{autodoc2-docstring} fairdm.contributors.models.Organization.update_identifier
 ```
 
 ````
@@ -2133,6 +2111,14 @@ Bases: {py:obj}`django_lifecycle.mixins.LifecycleModelMixin`, {py:obj}`fairdm.co
 
 ````
 
+````{py:method} store_ror_without_its_address()
+:canonical: fairdm.contributors.models.ContributorIdentifier.store_ror_without_its_address
+
+```{autodoc2-docstring} fairdm.contributors.models.ContributorIdentifier.store_ror_without_its_address
+```
+
+````
+
 ````{py:method} dispatch_sync_task()
 :canonical: fairdm.contributors.models.ContributorIdentifier.dispatch_sync_task
 
@@ -2281,6 +2267,16 @@ Bases: {py:obj}`fairdm.db.models.TextChoices`
 
 ````
 
+````{py:attribute} IMPERSONATION
+:canonical: fairdm.contributors.models.ClaimMethod.IMPERSONATION
+:value: >
+   ('impersonation',)
+
+```{autodoc2-docstring} fairdm.contributors.models.ClaimMethod.IMPERSONATION
+```
+
+````
+
 `````
 
 `````{py:class} ClaimingAuditLogManager
@@ -2395,16 +2391,6 @@ Bases: {py:obj}`fairdm.db.models.Model`
    'ForeignKey(...)'
 
 ```{autodoc2-docstring} fairdm.contributors.models.ClaimingAuditLog.initiated_by
-```
-
-````
-
-````{py:attribute} ip_address
-:canonical: fairdm.contributors.models.ClaimingAuditLog.ip_address
-:value: >
-   'GenericIPAddressField(...)'
-
-```{autodoc2-docstring} fairdm.contributors.models.ClaimingAuditLog.ip_address
 ```
 
 ````

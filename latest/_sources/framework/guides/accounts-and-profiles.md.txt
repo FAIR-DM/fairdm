@@ -87,7 +87,7 @@ Hook in where the data is still there. `merge_persons` writes its log entry befo
 :caption: loans/merging.py
 ```
 
-Connect it from the addon's `ready()` by importing the module. To act on a claim by sign-in instead, connect `post_save` on `Person` and read `update_fields`. Both `claim_via_orcid` and `claim_via_email` save only `is_claimed` and `is_active`, while `join_profile` and `merge_persons` never save `is_claimed`, so the receiver doesn't hear a join. A claim of your own that no service wrote is recorded with `log_claiming_event` and `ClaimMethod.ADMIN_MANUAL`, a method nothing in FairDM uses.
+Connect it from the addon's `ready()` by importing the module. To act on a claim by sign-in instead, connect `post_save` on `Person` and read `update_fields`. Both `claim_via_orcid` and `claim_via_email` save only `is_claimed` and `is_active`, while `join_profile` and `merge_persons` never save `is_claimed`, so the receiver doesn't hear a join. A claim of your own that no service wrote is recorded with `log_claiming_event` and `ClaimMethod.ADMIN_MANUAL`, a method nothing in FairDM uses. Starting and stopping acting as another person with django-hijack is recorded under `ClaimMethod.IMPERSONATION` by receivers FairDM connects.
 
 ## The review page
 

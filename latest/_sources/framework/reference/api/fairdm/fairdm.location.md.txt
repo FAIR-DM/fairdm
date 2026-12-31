@@ -14,9 +14,9 @@
 :maxdepth: 1
 
 fairdm.location.managers
-fairdm.location.resources
-fairdm.location.apps
+fairdm.location.coverage
 fairdm.location.db
 fairdm.location.forms
-fairdm.location.coverage
+fairdm.location.apps
+fairdm.location.resources
 ```

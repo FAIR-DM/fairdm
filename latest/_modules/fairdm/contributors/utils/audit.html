@@ -557,7 +557,6 @@ window.runMermaid = runMermaid;</script>
     <span class="n">source</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">target</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">initiated_by</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">ip_address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">success</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">failure_reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="n">details</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -569,7 +568,6 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        source: The unclaimed person being claimed, if known.</span>
 <span class="sd">        target: The resulting claimed person, or None when the claim failed before linking.</span>
 <span class="sd">        initiated_by: The admin who initiated an admin-driven claim.</span>
-<span class="sd">        ip_address: The requester's IP address.</span>
 <span class="sd">        success: Whether the claim succeeded.</span>
 <span class="sd">        failure_reason: Why the claim failed.</span>
 <span class="sd">        details: JSON-serialisable metadata about the event.</span>
@@ -584,7 +582,6 @@ window.runMermaid = runMermaid;</script>
         <span class="n">source_person</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
         <span class="n">target_person</span><span class="o">=</span><span class="n">target</span><span class="p">,</span>
         <span class="n">initiated_by</span><span class="o">=</span><span class="n">initiated_by</span><span class="p">,</span>
-        <span class="n">ip_address</span><span class="o">=</span><span class="n">ip_address</span><span class="p">,</span>
         <span class="n">success</span><span class="o">=</span><span class="n">success</span><span class="p">,</span>
         <span class="n">failure_reason</span><span class="o">=</span><span class="n">failure_reason</span><span class="p">,</span>
         <span class="n">details</span><span class="o">=</span><span class="n">details</span> <span class="ow">or</span> <span class="p">{},</span>

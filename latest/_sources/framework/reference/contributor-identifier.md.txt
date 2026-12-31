@@ -82,6 +82,11 @@ The members below turn an identifier into an address and check it.
 :end-before: def refresh(
 ```
 
+### `store_ror_without_its_address()`
+
+- **Signature**: `store_ror_without_its_address()`
+- **What it does**: Runs as a hook before every save. A `ror` identifier is stored as the bare ID, so `https://ror.org/02nr0ka47` and `02nr0ka47` are saved as `02nr0ka47`. Other types are left as given.
+
 ## Syncing
 
 Creating an identifier, or changing its `value` or `type`, queues {py:func}`~fairdm.contributors.tasks.sync_contributor_identifier` once the transaction commits. The hook is `dispatch_sync_task()`, which logs a warning and queues nothing when the task cannot be dispatched. The task reads the registry that matches the type, ORCID or ROR, and ignores any other.

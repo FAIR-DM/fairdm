@@ -145,7 +145,7 @@ The helpers `results_from(body)`, `record_of(item)`, `whole_record(body)` and `s
 
 ## Limits
 
-Search terms go in a request's parameters and never into its address. No identifier reaches an address unless it matches `ORCID_PATTERN` or `ROR_PATTERN` of `fairdm.contributors.models`.
+Search terms go in a request's parameters and never into its address. No identifier reaches an address unless it matches `ORCID_PATTERN` of `fairdm.core.identifiers` or `ROR_PATTERN` of `fairdm.contributors.models`.
 
 ### `RESULTS_SHOWN`
 

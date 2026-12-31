@@ -99,7 +99,7 @@
 
 ````
 
-````{py:function} find_duplicate_candidates(person: fairdm.contributors.models.Person, threshold: float = 0.85) -> list[dict]
+````{py:function} find_duplicate_candidates(person: fairdm.contributors.models.Person) -> list[dict]
 :canonical: fairdm.contributors.services.matching.find_duplicate_candidates
 
 ```{autodoc2-docstring} fairdm.contributors.services.matching.find_duplicate_candidates

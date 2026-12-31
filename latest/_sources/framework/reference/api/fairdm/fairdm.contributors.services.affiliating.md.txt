@@ -59,7 +59,7 @@ Bases: {py:obj}`Exception`
 
 ````
 
-````{py:method} confirmed_email_at(organization)
+````{py:method} confirmed_email_at(organization, exact=False)
 :canonical: fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at
 
 ```{autodoc2-docstring} fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at

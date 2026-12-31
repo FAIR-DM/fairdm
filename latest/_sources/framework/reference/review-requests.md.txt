@@ -193,7 +193,7 @@ The example returns the refusal's sentence, so a manager who decides their own c
 
 ## `Withholding`
 
-`Withholding(person)` moves a profile's name and personal details into a `WithheldProfile` and leaves the profile with the placeholder name `WITHHELD_NAME`, "Name withheld". The profile keeps its row, credits, email and affiliations. Every reader of the name gives the placeholder, because the name is gone from the row. `join_profile` and `merge_persons` refuse a withheld profile, and `find_duplicate_candidates` leaves it out. The model is in [WithheldProfile](withheld-profile.md).
+`Withholding(person)` moves a profile's name and personal details into a `WithheldProfile` and leaves the profile with the placeholder name `WITHHELD_NAME`, "Name withheld". The profile keeps its row, credits, email and affiliations. Every reader of the name gives the placeholder, because the name is gone from the row. `join_profile` and `merge_persons` refuse a withheld profile, and `find_duplicate_candidates`, which matches names by the rule that offers profiles to claim, leaves it out. The model is in [WithheldProfile](withheld-profile.md).
 
 ### `Withholding.withhold`
 

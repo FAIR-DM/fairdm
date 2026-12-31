@@ -567,6 +567,7 @@ window.runMermaid = runMermaid;</script>
         <span class="p">)</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">post_migrate</span><span class="p">,</span> <span class="n">pre_delete</span><span class="p">,</span> <span class="n">pre_save</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">hijack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">hijack_ended</span><span class="p">,</span> <span class="n">hijack_started</span>
 
         <span class="kn">from</span><span class="w"> </span><span class="nn">.receivers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
             <span class="n">refuse_shipped_role_deletion</span><span class="p">,</span>
@@ -577,12 +578,22 @@ window.runMermaid = runMermaid;</script>
             <span class="n">claim_verified_sign_up</span><span class="p">,</span>
             <span class="n">handle_email_confirmed</span><span class="p">,</span>
             <span class="n">link_orcid_on_connect</span><span class="p">,</span>
+            <span class="n">record_impersonation_ended</span><span class="p">,</span>
+            <span class="n">record_impersonation_started</span><span class="p">,</span>
             <span class="n">unlink_orcid_on_disconnect</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="n">email_confirmed</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">handle_email_confirmed</span><span class="p">)</span>
         <span class="n">user_signed_up</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
             <span class="n">claim_verified_sign_up</span><span class="p">,</span> <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"contributors.claim_verified_sign_up"</span>
+        <span class="p">)</span>
+        <span class="n">hijack_started</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">record_impersonation_started</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"contributors.record_impersonation_started"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">hijack_ended</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">record_impersonation_ended</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"contributors.record_impersonation_ended"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">social_account_added</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
             <span class="n">link_orcid_on_connect</span><span class="p">,</span> <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"contributors.link_orcid_on_connect"</span>

@@ -43,6 +43,14 @@
   - ```{autodoc2-docstring} fairdm.contributors.signals.unlink_orcid_on_disconnect
     :summary:
     ```
+* - {py:obj}`record_impersonation_started <fairdm.contributors.signals.record_impersonation_started>`
+  - ```{autodoc2-docstring} fairdm.contributors.signals.record_impersonation_started
+    :summary:
+    ```
+* - {py:obj}`record_impersonation_ended <fairdm.contributors.signals.record_impersonation_ended>`
+  - ```{autodoc2-docstring} fairdm.contributors.signals.record_impersonation_ended
+    :summary:
+    ```
 ````
 
 ### Data
@@ -185,5 +193,19 @@
 :canonical: fairdm.contributors.signals.unlink_orcid_on_disconnect
 
 ```{autodoc2-docstring} fairdm.contributors.signals.unlink_orcid_on_disconnect
+```
+````
+
+````{py:function} record_impersonation_started(sender, hijacker=None, hijacked=None, **kwargs)
+:canonical: fairdm.contributors.signals.record_impersonation_started
+
+```{autodoc2-docstring} fairdm.contributors.signals.record_impersonation_started
+```
+````
+
+````{py:function} record_impersonation_ended(sender, hijacker=None, hijacked=None, **kwargs)
+:canonical: fairdm.contributors.signals.record_impersonation_ended
+
+```{autodoc2-docstring} fairdm.contributors.signals.record_impersonation_ended
 ```
 ````

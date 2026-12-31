@@ -19,6 +19,14 @@
   - ```{autodoc2-docstring} fairdm.core.identifiers.normalise_identifier
     :summary:
     ```
+* - {py:obj}`has_valid_check_digit <fairdm.core.identifiers.has_valid_check_digit>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.has_valid_check_digit
+    :summary:
+    ```
+* - {py:obj}`validate_person_identifier <fairdm.core.identifiers.validate_person_identifier>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.validate_person_identifier
+    :summary:
+    ```
 * - {py:obj}`validate_identifier <fairdm.core.identifiers.validate_identifier>`
   - ```{autodoc2-docstring} fairdm.core.identifiers.validate_identifier
     :summary:
@@ -53,6 +61,26 @@
     ```
 * - {py:obj}`LEGACY_IGSN_PATTERN <fairdm.core.identifiers.LEGACY_IGSN_PATTERN>`
   - ```{autodoc2-docstring} fairdm.core.identifiers.LEGACY_IGSN_PATTERN
+    :summary:
+    ```
+* - {py:obj}`ORCID_PATTERN <fairdm.core.identifiers.ORCID_PATTERN>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.ORCID_PATTERN
+    :summary:
+    ```
+* - {py:obj}`ISNI_PATTERN <fairdm.core.identifiers.ISNI_PATTERN>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.ISNI_PATTERN
+    :summary:
+    ```
+* - {py:obj}`ORCID_MESSAGE <fairdm.core.identifiers.ORCID_MESSAGE>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.ORCID_MESSAGE
+    :summary:
+    ```
+* - {py:obj}`ISNI_MESSAGE <fairdm.core.identifiers.ISNI_MESSAGE>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.ISNI_MESSAGE
+    :summary:
+    ```
+* - {py:obj}`CHECK_DIGIT_MESSAGE <fairdm.core.identifiers.CHECK_DIGIT_MESSAGE>`
+  - ```{autodoc2-docstring} fairdm.core.identifiers.CHECK_DIGIT_MESSAGE
     :summary:
     ```
 * - {py:obj}`DOI_MESSAGE <fairdm.core.identifiers.DOI_MESSAGE>`
@@ -107,6 +135,56 @@
 
 ````
 
+````{py:data} ORCID_PATTERN
+:canonical: fairdm.core.identifiers.ORCID_PATTERN
+:value: >
+   '^\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]$'
+
+```{autodoc2-docstring} fairdm.core.identifiers.ORCID_PATTERN
+```
+
+````
+
+````{py:data} ISNI_PATTERN
+:canonical: fairdm.core.identifiers.ISNI_PATTERN
+:value: >
+   '^(\\d{4} ?){3}\\d{3}[0-9X]$'
+
+```{autodoc2-docstring} fairdm.core.identifiers.ISNI_PATTERN
+```
+
+````
+
+````{py:data} ORCID_MESSAGE
+:canonical: fairdm.core.identifiers.ORCID_MESSAGE
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.identifiers.ORCID_MESSAGE
+```
+
+````
+
+````{py:data} ISNI_MESSAGE
+:canonical: fairdm.core.identifiers.ISNI_MESSAGE
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.identifiers.ISNI_MESSAGE
+```
+
+````
+
+````{py:data} CHECK_DIGIT_MESSAGE
+:canonical: fairdm.core.identifiers.CHECK_DIGIT_MESSAGE
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.identifiers.CHECK_DIGIT_MESSAGE
+```
+
+````
+
 ````{py:data} DOI_MESSAGE
 :canonical: fairdm.core.identifiers.DOI_MESSAGE
 :value: >
@@ -131,6 +209,20 @@
 :canonical: fairdm.core.identifiers.normalise_identifier
 
 ```{autodoc2-docstring} fairdm.core.identifiers.normalise_identifier
+```
+````
+
+````{py:function} has_valid_check_digit(value)
+:canonical: fairdm.core.identifiers.has_valid_check_digit
+
+```{autodoc2-docstring} fairdm.core.identifiers.has_valid_check_digit
+```
+````
+
+````{py:function} validate_person_identifier(type_id, value)
+:canonical: fairdm.core.identifiers.validate_person_identifier
+
+```{autodoc2-docstring} fairdm.core.identifiers.validate_person_identifier
 ```
 ````
 

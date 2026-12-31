@@ -134,6 +134,14 @@ Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`fairdm.views.FairDMUpdateView`
 
 ````
 
+````{py:method} get_form_kwargs()
+:canonical: fairdm.contributors.plugins.update.Update.get_form_kwargs
+
+```{autodoc2-docstring} fairdm.contributors.plugins.update.Update.get_form_kwargs
+```
+
+````
+
 ````{py:method} get_page_title()
 :canonical: fairdm.contributors.plugins.update.Update.get_page_title
 

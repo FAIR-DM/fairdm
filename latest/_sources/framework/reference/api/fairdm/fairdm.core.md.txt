@@ -13,10 +13,10 @@
 :titlesonly:
 :maxdepth: 3
 
-fairdm.core.project
-fairdm.core.measurement
-fairdm.core.sample
 fairdm.core.dataset
+fairdm.core.sample
+fairdm.core.measurement
+fairdm.core.project
 ```
 
 ## Submodules
@@ -25,26 +25,26 @@ fairdm.core.dataset
 :titlesonly:
 :maxdepth: 1
 
-fairdm.core.inlines
-fairdm.core.managers
-fairdm.core.descriptions
-fairdm.core.portal_ids
-fairdm.core.filters
-fairdm.core.sorting
-fairdm.core.citation
-fairdm.core.identifiers
-fairdm.core.overview
-fairdm.core.choices
-fairdm.core.abstract
-fairdm.core.editing
-fairdm.core.searching
-fairdm.core.related_records
-fairdm.core.formsets
-fairdm.core.vocabularies
-fairdm.core.forms
-fairdm.core.image_utils
-fairdm.core.plugins
 fairdm.core.models
 fairdm.core.utils
 fairdm.core.urls
+fairdm.core.choices
+fairdm.core.inlines
+fairdm.core.portal_ids
+fairdm.core.related_records
+fairdm.core.managers
+fairdm.core.citation
+fairdm.core.descriptions
+fairdm.core.identifiers
+fairdm.core.editing
+fairdm.core.overview
+fairdm.core.forms
+fairdm.core.plugins
+fairdm.core.filters
+fairdm.core.formsets
+fairdm.core.vocabularies
+fairdm.core.image_utils
+fairdm.core.abstract
+fairdm.core.sorting
+fairdm.core.searching
 ```

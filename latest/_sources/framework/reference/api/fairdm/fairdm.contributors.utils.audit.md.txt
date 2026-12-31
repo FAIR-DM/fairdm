@@ -23,7 +23,7 @@
 
 ### API
 
-````{py:function} log_claiming_event(method: str, source: fairdm.contributors.models.Person | None, target: fairdm.contributors.models.Person | None, initiated_by: fairdm.contributors.models.Person | None = None, ip_address: str | None = None, success: bool = True, failure_reason: str = '', details: dict[str, typing.Any] | None = None)
+````{py:function} log_claiming_event(method: str, source: fairdm.contributors.models.Person | None, target: fairdm.contributors.models.Person | None, initiated_by: fairdm.contributors.models.Person | None = None, success: bool = True, failure_reason: str = '', details: dict[str, typing.Any] | None = None)
 :canonical: fairdm.contributors.utils.audit.log_claiming_event
 
 ```{autodoc2-docstring} fairdm.contributors.utils.audit.log_claiming_event

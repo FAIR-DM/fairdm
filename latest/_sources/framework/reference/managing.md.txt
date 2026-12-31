@@ -25,7 +25,7 @@ The [contributors guide](../guides/contributors-and-credit.md#managing-organizat
 ### {py:meth}`~fairdm.contributors.services.managing.Managing.route_for`
 
 - **Signature**: `route_for(person)`
-- **What it does**: Reads the route that decides a request from the person and changes nothing. The first line that fits decides: `manager` when the person has a current owner or administrator affiliation (an ended one does not count), `managers` when the organization has managers (the person's `email` is evidence only and never decides), `domain` when nobody manages the organization and the person has a verified address at one of its domains, and `community` otherwise.
+- **What it does**: Reads the route that decides a request from the person and changes nothing. The first line that fits decides: `manager` when the person has a current owner or administrator affiliation (an ended one does not count), `managers` when the organization has managers (the person's `email` is evidence only and never decides), `domain` when nobody manages the organization and the person has a verified address whose whole host is one of its domains, and `community` otherwise. A verified address on a host beneath a domain, such as `me@mail.example.org` at `example.org`, sends the request to the `community` and is kept as its evidence; it never makes the person owner at once.
 - **Accepts**: A `Person`.
 - **Returns**: A `Route`.
 
@@ -300,7 +300,7 @@ The methods above are built from these helpers, and a project that adds its own 
 | Field | Type | What it holds |
 |---|---|---|
 | `kind` | `str` | `manager`, `managers`, `domain` or `community` |
-| `email` | `str` or `None` | The person's first verified address at the organization's domains |
+| `email` | `str` or `None` | The person's first verified address at one of the organization's domains, an exact one before one beneath a domain |
 | `managers` | queryset | The organization's current owner and administrator affiliations |
 
 ```{literalinclude} ../example/reference/managing.py

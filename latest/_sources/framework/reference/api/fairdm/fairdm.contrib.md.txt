@@ -15,9 +15,9 @@
 
 fairdm.contrib.identity
 fairdm.contrib.admin
-fairdm.contrib.onboarding
 fairdm.contrib.formats
-fairdm.contrib.collections
-fairdm.contrib.import_export
 fairdm.contrib.activity
+fairdm.contrib.collections
+fairdm.contrib.onboarding
+fairdm.contrib.import_export
 ```

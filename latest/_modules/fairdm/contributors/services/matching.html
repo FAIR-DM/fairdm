@@ -553,7 +553,6 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lower</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext</span> <span class="k">as</span> <span class="n">_</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rapidfuzz.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">Levenshtein</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rapidfuzz.fuzz</span><span class="w"> </span><span class="kn">import</span> <span class="n">token_sort_ratio</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span>
@@ -568,26 +567,25 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="find_duplicate_candidates">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contributors.services.matching.html#fairdm.contributors.services.matching.find_duplicate_candidates">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">find_duplicate_candidates</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.85</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Find people whose names closely match this person's name.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_duplicate_candidates</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Find people whose names match this person's name by the one name rule.</span>
 
-<span class="sd">    Scores use rapidfuzz ``token_sort_ratio``, so reordered names such as</span>
-<span class="sd">    "Smith, John" and "John Smith" score alike.</span>
+<span class="sd">    Two names match as ``name_match`` says, over every name each person is written</span>
+<span class="sd">    under, so reordered names such as "Smith, John" and "John Smith" match.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        person: The person to find duplicates for.</span>
-<span class="sd">        threshold: Minimum similarity score between 0 and 1.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        ``{"person": Person, "score": float}`` dicts with a score from 0 to 1, highest</span>
-<span class="sd">        first. The person itself is excluded, and so is every profile with its name</span>
-<span class="sd">        withheld, since they all share one name.</span>
+<span class="sd">        ``{"person": Person, "match": EXACT or LOOSE}`` dicts, exact matches first and</span>
+<span class="sd">        then by name. The person itself is excluded, and so is every profile with its</span>
+<span class="sd">        name withheld, since they all share one name.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Person</span> <span class="k">as</span> <span class="n">PersonModel</span>
 
-    <span class="n">query_name</span> <span class="o">=</span> <span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">mine</span> <span class="o">=</span> <span class="n">names_of</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
     <span class="k">if</span> <span class="p">(</span>
-        <span class="ow">not</span> <span class="n">query_name</span>
+        <span class="ow">not</span> <span class="n">mine</span>
         <span class="ow">or</span> <span class="n">PersonModel</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">withheld__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
     <span class="p">):</span>
         <span class="k">return</span> <span class="p">[]</span>
@@ -596,17 +594,23 @@ window.runMermaid = runMermaid;</script>
     <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span>
         <span class="n">PersonModel</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
         <span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">withheld__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">only</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">only</span><span class="p">(</span><span class="s2">"pk"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"alternative_names"</span><span class="p">,</span> <span class="s2">"first_name"</span><span class="p">,</span> <span class="s2">"last_name"</span><span class="p">)</span>
     <span class="p">):</span>
-        <span class="n">candidate_name</span> <span class="o">=</span> <span class="p">(</span><span class="n">candidate</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">candidate_name</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="n">raw_score</span> <span class="o">=</span> <span class="n">token_sort_ratio</span><span class="p">(</span><span class="n">query_name</span><span class="p">,</span> <span class="n">candidate_name</span><span class="p">)</span>
-        <span class="n">score</span> <span class="o">=</span> <span class="n">raw_score</span> <span class="o">/</span> <span class="mf">100.0</span>
-        <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">:</span>
-            <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"person"</span><span class="p">:</span> <span class="n">candidate</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">:</span> <span class="n">score</span><span class="p">})</span>
+        <span class="n">verdicts</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">how</span>
+            <span class="k">for</span> <span class="n">theirs</span> <span class="ow">in</span> <span class="n">names_of</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">ours</span> <span class="ow">in</span> <span class="n">mine</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">how</span> <span class="o">:=</span> <span class="n">name_match</span><span class="p">(</span><span class="n">ours</span><span class="p">,</span> <span class="n">theirs</span><span class="p">))</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">verdicts</span><span class="p">:</span>
+            <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"person"</span><span class="p">:</span> <span class="n">candidate</span><span class="p">,</span>
+                    <span class="s2">"match"</span><span class="p">:</span> <span class="n">EXACT</span> <span class="k">if</span> <span class="n">EXACT</span> <span class="ow">in</span> <span class="n">verdicts</span> <span class="k">else</span> <span class="n">LOOSE</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
 
-    <span class="n">candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">candidates</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"match"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">EXACT</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"person"</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">candidates</span></div>
 
 
@@ -825,9 +829,7 @@ window.runMermaid = runMermaid;</script>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.contributors.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContributorIdentifier</span><span class="p">,</span> <span class="n">Person</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.vocabularies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ORCID</span>
 
-    <span class="n">pool</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-        <span class="n">is_claimed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">last_login__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">is_superuser</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="p">[</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="o">*</span><span class="n">exclude</span><span class="p">])</span>
+    <span class="n">pool</span> <span class="o">=</span> <span class="n">Person</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">claimable</span><span class="p">()</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="p">[</span><span class="n">person</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="o">*</span><span class="n">exclude</span><span class="p">])</span>
     <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="n">orcid</span> <span class="o">=</span> <span class="p">(</span>

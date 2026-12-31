@@ -327,7 +327,7 @@ Bases: {py:obj}`fairdm.contributors.forms.profile.ProfileForm`
 
 ``````
 
-``````{py:class} OrganizationProfileForm(*args, **kwargs)
+``````{py:class} OrganizationProfileForm(*args, user=None, **kwargs)
 :canonical: fairdm.contributors.forms.profile.OrganizationProfileForm
 
 Bases: {py:obj}`fairdm.contributors.forms.profile.ProfileForm`
@@ -455,6 +455,14 @@ Bases: {py:obj}`fairdm.contributors.forms.profile.ProfileForm`
    ((None, ['image', 'name', 'alternative_names', ('type', 'parent')]), (), (), ())
 
 ```{autodoc2-docstring} fairdm.contributors.forms.profile.OrganizationProfileForm.sections
+```
+
+````
+
+````{py:method} parent_choices(user)
+:canonical: fairdm.contributors.forms.profile.OrganizationProfileForm.parent_choices
+
+```{autodoc2-docstring} fairdm.contributors.forms.profile.OrganizationProfileForm.parent_choices
 ```
 
 ````

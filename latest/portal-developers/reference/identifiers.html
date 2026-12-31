@@ -252,6 +252,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-forms">The forms</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#normalise-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalise_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-valid-check-digit"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_valid_check_digit()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#validate-person-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_person_identifier()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#validate-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_identifier()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#resolver-link"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolver_link()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#does-not-resolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">does_not_resolve()</span></code></a></li>
@@ -284,6 +286,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>A DataCite DOI in that form, or a legacy handle <code class="docutils literal notranslate"><span class="pre">10273/&lt;suffix&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10.60516/AU1101</span></code>, <code class="docutils literal notranslate"><span class="pre">10273/BGRB5054RX05201</span></code></p></td>
 </tr>
+<tr class="row-even"><td><p>ORCID iD</p></td>
+<td><p>Four groups of four digits joined by hyphens, the last character a digit or <code class="docutils literal notranslate"><span class="pre">X</span></code>, with a correct check digit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0000-0002-1825-0097</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ISNI</p></td>
+<td><p>Sixteen digits or <code class="docutils literal notranslate"><span class="pre">X</span></code>, in groups of four, with a correct check digit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0000</span> <span class="pre">0001</span> <span class="pre">2281</span> <span class="pre">955X</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ROR ID</p></td>
+<td><p>The bare ID, stored without <code class="docutils literal notranslate"><span class="pre">https://ror.org/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02nr0ka47</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -291,14 +305,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h2>
-<p>Each function takes the address of the identifier’s type and the value, and acts only on a DOI and an IGSN.</p>
+<p>Each function takes the address of the identifier’s type and the value, and acts only on the types the forms table lists.</p>
 <section id="normalise-identifier">
 <h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.normalise_identifier" title="fairdm.core.identifiers.normalise_identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalise_identifier()</span></code></a><a class="headerlink" aria-label="Link to this heading: normalise_identifier()" href="#normalise-identifier" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">normalise_identifier(type_id,</span> <span class="pre">value)</span></code></p></li>
 <li><p><strong>What it does</strong>: Removes the prefix a DOI or an IGSN is commonly pasted with: <code class="docutils literal notranslate"><span class="pre">https://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">http://doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://dx.doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">http://dx.doi.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">https://igsn.org/</span></code>, <code class="docutils literal notranslate"><span class="pre">hdl.handle.net/</span></code>, <code class="docutils literal notranslate"><span class="pre">doi:</span></code> or <code class="docutils literal notranslate"><span class="pre">igsn:</span></code>.</p></li>
+<li><p><strong>ROR IDs</strong>: Removes the address <code class="docutils literal notranslate"><span class="pre">https://ror.org/</span></code>, with or without <code class="docutils literal notranslate"><span class="pre">www.</span></code> and with <code class="docutils literal notranslate"><span class="pre">http</span></code> or <code class="docutils literal notranslate"><span class="pre">https</span></code>, so a ROR ID is stored as the bare ID.</p></li>
 <li><p><strong>Accepts</strong>: The address of the identifier’s type, and the value.</p></li>
-<li><p><strong>Returns</strong>: The bare value for a DOI and an IGSN. Any other value as it was.</p></li>
+<li><p><strong>Returns</strong>: The bare value for a DOI, an IGSN and a ROR ID. Any other value as it was.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.identifiers</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalise_identifier</span>
@@ -309,11 +324,30 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </section>
+<section id="has-valid-check-digit">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.has_valid_check_digit" title="fairdm.core.identifiers.has_valid_check_digit"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_valid_check_digit()</span></code></a><a class="headerlink" aria-label="Link to this heading: has_valid_check_digit()" href="#has-valid-check-digit" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">has_valid_check_digit(value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Checks the last character of an ORCID iD or an ISNI against the fifteen before it, worked out with ISO 7064 MOD 11-2, <code class="docutils literal notranslate"><span class="pre">X</span></code> standing for 10. Hyphens and spaces between the groups are ignored.</p></li>
+<li><p><strong>Accepts</strong>: The identifier, already known to be in its form.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the check digit is correct.</p></li>
+</ul>
+</section>
+<section id="validate-person-identifier">
+<h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.validate_person_identifier" title="fairdm.core.identifiers.validate_person_identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_person_identifier()</span></code></a><a class="headerlink" aria-label="Link to this heading: validate_person_identifier()" href="#validate-person-identifier" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">validate_person_identifier(type_id,</span> <span class="pre">value)</span></code></p></li>
+<li><p><strong>What it does</strong>: Refuses an ORCID iD or an ISNI in the wrong form or with a wrong check digit. <code class="docutils literal notranslate"><span class="pre">validate_identifier</span></code> calls it for those two types.</p></li>
+<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">ORCID</span></code> or <code class="docutils literal notranslate"><span class="pre">ISNI</span></code>, and the value.</p></li>
+<li><p><strong>Returns</strong>: Nothing.</p></li>
+<li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with the code <code class="docutils literal notranslate"><span class="pre">invalid_orcid</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_isni</span></code>, and a message naming the form expected or the wrong check digit.</p></li>
+</ul>
+</section>
 <section id="validate-identifier">
 <h3><a class="reference internal" href="../../framework/reference/api/fairdm/fairdm.core.identifiers.html#fairdm.core.identifiers.validate_identifier" title="fairdm.core.identifiers.validate_identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_identifier()</span></code></a><a class="headerlink" aria-label="Link to this heading: validate_identifier()" href="#validate-identifier" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">validate_identifier(type_id,</span> <span class="pre">value)</span></code></p></li>
-<li><p><strong>What it does</strong>: Refuses a value that does not have the form its type defines, as <a class="reference internal" href="#the-forms">the forms</a> list. Every other type accepts any value.</p></li>
+<li><p><strong>What it does</strong>: Refuses a value that does not have the form its type defines, as <a class="reference internal" href="#the-forms">the forms</a> list. A ROR ID has no form checked here. Every other type accepts any value.</p></li>
 <li><p><strong>Accepts</strong>: The same, with the value already normalised.</p></li>
 <li><p><strong>Returns</strong>: Nothing.</p></li>
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code> with a message that names the form expected.</p></li>
@@ -401,6 +435,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#the-forms">The forms</a></li>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#normalise-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalise_identifier()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#has-valid-check-digit"><code class="xref py py-func docutils literal notranslate"><span class="pre">has_valid_check_digit()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#validate-person-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_person_identifier()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#validate-identifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_identifier()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#resolver-link"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolver_link()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#does-not-resolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">does_not_resolve()</span></code></a></li>
