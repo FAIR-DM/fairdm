@@ -18,7 +18,7 @@ from django.utils.encoding import force_str
 from django.utils.functional import classproperty
 from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
-from django_lifecycle import AFTER_CREATE, AFTER_UPDATE, hook
+from django_lifecycle import AFTER_CREATE, AFTER_UPDATE, BEFORE_SAVE, hook
 from django_lifecycle.mixins import LifecycleModelMixin
 from easy_thumbnails.fields import ThumbnailerImageField
 from model_utils import FieldTracker
@@ -27,6 +27,7 @@ from ordered_model.models import OrderedModel
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.core.abstract import AbstractIdentifier
+from fairdm.core.identifiers import normalise_identifier, validate_identifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
@@ -51,9 +52,6 @@ from .profiles import language_names, link_host
 from .validators import validate_iso_639_1_language_codes
 
 logger = logging.getLogger(__name__)
-
-ORCID_PATTERN = r"^\d{4}-\d{4}-\d{4}-\d{3}[0-9X]$"
-"""The form of an ORCID iD, without its address."""
 
 ROR_PATTERN = r"^0[a-z0-9]{6}[0-9]{2}$"
 """The form of a ROR ID, without its address."""
@@ -987,8 +985,6 @@ class Person(  # type: ignore[django-manager-missing]
 
     def clean(self):
         """Normalise the email and validate it, the links and the ORCID iD."""
-        import re
-
         from django.core.exceptions import ValidationError
         from django.core.validators import URLValidator, validate_email
 
@@ -1023,16 +1019,11 @@ class Person(  # type: ignore[django-manager-missing]
                     ) from None
 
         orcid = self.identifiers.filter(type_id=ORCID).first() if self.pk else None
-        if orcid and not re.match(ORCID_PATTERN, orcid.value):
-            raise ValidationError(
-                {
-                    "identifiers": _(
-                        "Invalid ORCID format: %(value)s. Expected format: "
-                        "0000-0000-0000-0000"
-                    )
-                    % {"value": orcid.value}
-                }
-            )
+        if orcid:
+            try:
+                validate_identifier(ORCID, orcid.value)
+            except ValidationError as error:
+                raise ValidationError({"identifiers": error}) from None
 
     def orcid(self):
         """Return the person's ORCID identifier.
@@ -1692,7 +1683,7 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
             )
         return [domain.lower() for domain in self.synced_data.get("domains") or []]
 
-    def has_email_at(self, address, domains=None):
+    def has_email_at(self, address, domains=None, exact=False):
         """Say whether an email address is at the organization.
 
         The address is at the organization when its whole host, in lower case, is
@@ -1705,6 +1696,8 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
             domains: The organization's domains when the caller has read them
                 already, so that a loop over addresses reads them once. Read from
                 ``domains()`` when None.
+            exact: Count only an address whose whole host is one of the domains, never
+                a host beneath one.
 
         Returns:
             True when the address is at one of the organization's domains.
@@ -1713,7 +1706,8 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
             domains = self.domains()
         host = address.rpartition("@")[2].lower()
         return any(
-            host == domain.lower() or host.endswith("." + domain.lower())
+            host == domain.lower()
+            or (not exact and host.endswith("." + domain.lower()))
             for domain in domains
         )
 
@@ -1786,14 +1780,6 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
                         % {"value": ror.value}
                     }
                 ) from None
-
-    @hook(AFTER_CREATE)
-    def update_identifier(self):
-        """Create the ROR identifier from ``synced_data`` after the organisation is created."""
-        if self.synced_data:
-            ror = self.synced_data.get("id")
-            if ror:
-                self.identifiers.get_or_create(type_id=ROR, defaults={"value": ror})
 
     @classmethod
     def from_ror(cls, ror):
@@ -2356,6 +2342,11 @@ class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
                     }
                 )
 
+    @hook(BEFORE_SAVE)
+    def store_ror_without_its_address(self):
+        """Keep a ROR ID as the bare identifier, as one or as an address."""
+        self.value = normalise_identifier(self.type_id, self.value)
+
     @hook(AFTER_CREATE)
     @hook(AFTER_UPDATE, when_any=["value", "type"], has_changed=True)
     def dispatch_sync_task(self):
@@ -2431,6 +2422,7 @@ class ClaimMethod(models.TextChoices):
     TOKEN = "token", _("Claim Token Link")
     ADMIN_MERGE = "admin_merge", _("Admin-Initiated Merge")
     ADMIN_MANUAL = "admin_manual", _("Admin Manual Activation")
+    IMPERSONATION = "impersonation", _("Impersonation")
 
 
 class ClaimingAuditLogManager(models.Manager):
@@ -2495,7 +2487,6 @@ class ClaimingAuditLog(models.Model):
         source_person: The unclaimed person being claimed.
         target_person: The resulting claimed person.
         initiated_by: The admin who started the claim, when admin-driven.
-        ip_address: The requester's IP address.
         success: Whether the claim succeeded.
         failure_reason: Why the claim failed.
         details: Extra structured details.
@@ -2542,13 +2533,6 @@ class ClaimingAuditLog(models.Model):
         related_name="claim_log_initiated",
         verbose_name=_("initiated by"),
         help_text=_("Admin who initiated the claim, if admin-driven."),
-    )
-
-    ip_address = models.GenericIPAddressField(
-        null=True,
-        blank=True,
-        verbose_name=_("IP address"),
-        help_text=_("The address the claim request came from."),
     )
 
     success = models.BooleanField(

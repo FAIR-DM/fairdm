@@ -16,6 +16,37 @@ from mvp_compliance.exceptions import PublishError
 from mvp_compliance.models import Document
 from sediments.factories import SedimentSampleFactory
 
+from fairdm.contrib.onboarding import invitations
+from fairdm.contrib.onboarding.forms import (
+    IdentifierForm,
+    InvitationForm,
+    NameForm,
+    identifier_formset,
+    join_names,
+    link_formset_class,
+)
+from fairdm.contrib.onboarding.joining import ask
+from fairdm.contrib.onboarding.middleware import OnboardingMiddleware
+from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
+from fairdm.contrib.onboarding.organization_forms import (
+    NewOrganizationForm,
+    TakeControlForm,
+)
+from fairdm.contrib.onboarding.organization_views import OrganizationPeopleView
+from fairdm.contrib.onboarding.picker import (
+    MANAGE_PICKER,
+    ROR_ADDRESS,
+    ROR_MIN_CHARACTERS,
+    affiliation_results,
+    registry_id_of,
+)
+from fairdm.contrib.onboarding.review_views import ReviewRequestsView
+from fairdm.contrib.onboarding.reviewing import (
+    OWN_CLAIM_REFUSAL,
+    Reviewing,
+    ReviewRefused,
+)
+from fairdm.contrib.onboarding.steps import STEPS, Step
 from fairdm.contributors import signals
 from fairdm.contributors.access import RecordAccess
 from fairdm.contributors.adapters import (
@@ -88,37 +119,6 @@ from fairdm.contributors.utils.transforms import (
     SchemaOrgTransform,
     contributor_to_csljson,
 )
-from fairdm.contrib.onboarding import invitations
-from fairdm.contrib.onboarding.forms import (
-    IdentifierForm,
-    InvitationForm,
-    NameForm,
-    identifier_formset,
-    join_names,
-    link_formset_class,
-)
-from fairdm.contrib.onboarding.joining import ask
-from fairdm.contrib.onboarding.middleware import OnboardingMiddleware
-from fairdm.contrib.onboarding.models import Invitation, Onboarding, ProfileClaim
-from fairdm.contrib.onboarding.organization_forms import (
-    NewOrganizationForm,
-    TakeControlForm,
-)
-from fairdm.contrib.onboarding.organization_views import OrganizationPeopleView
-from fairdm.contrib.onboarding.picker import (
-    MANAGE_PICKER,
-    ROR_ADDRESS,
-    ROR_MIN_CHARACTERS,
-    affiliation_results,
-    registry_id_of,
-)
-from fairdm.contrib.onboarding.review_views import ReviewRequestsView
-from fairdm.contrib.onboarding.reviewing import (
-    OWN_CLAIM_REFUSAL,
-    Reviewing,
-    ReviewRefused,
-)
-from fairdm.contrib.onboarding.steps import STEPS, Step
 from fairdm.core.vocabularies import (
     CONTRIBUTOR_ROLES,
     ISNI,
@@ -430,19 +430,17 @@ def test_managing_route_and_take_control_on_the_domain_route():
         name="Geological Survey", synced_data={"domains": ["survey.example"]}
     )
     ada = account(name="Ada Byron")
-    EmailAddress.objects.create(
-        user=ada, email="ada@mail.survey.example", verified=True
-    )
+    EmailAddress.objects.create(user=ada, email="ada@survey.example", verified=True)
     managing = Managing(survey, by=ada)
 
     route = managing.route_for(ada)
     request = managing.take_control(ada, position="Librarian")
 
     assert isinstance(route, Route)
-    assert (route.kind, route.email) == ("domain", "ada@mail.survey.example")
+    assert (route.kind, route.email) == ("domain", "ada@survey.example")
     assert request.status == OrganizationRequest.Status.APPROVED
     assert request.evidence == OrganizationRequest.Evidence.EMAIL_DOMAIN
-    assert request.evidence_detail == "ada@mail.survey.example"
+    assert request.evidence_detail == "ada@survey.example"
     assert request.goes_to == OrganizationRequest.GoesTo.DOMAIN
     assert request.decided_by == ada
     assert Affiliation.objects.get(person=ada, organization=survey).type == Type.OWNER
@@ -943,7 +941,7 @@ def test_find_duplicate_candidates():
     found = find_duplicate_candidates(ada)
 
     assert [row["person"] for row in found] == [twin]
-    assert 0.85 <= found[0]["score"] < 1
+    assert found[0]["match"] == "exact"
     assert find_duplicate_candidates(PersonFactory(name="")) == []
 
 
@@ -1042,7 +1040,7 @@ def test_log_claiming_event_and_manager():
         method=ClaimMethod.ADMIN_MANUAL, source=ghost, target=ada, success=True
     )
 
-    assert (row.failure_reason, row.details, row.ip_address) == ("", {}, None)
+    assert (row.failure_reason, row.details) == ("", {})
     with pytest.raises(ValueError):
         row.save()
     assert [(m.name, m.value, str(m.label)) for m in ClaimMethod] == [
@@ -1051,6 +1049,7 @@ def test_log_claiming_event_and_manager():
         ("TOKEN", "token", "Claim Token Link"),
         ("ADMIN_MERGE", "admin_merge", "Admin-Initiated Merge"),
         ("ADMIN_MANUAL", "admin_manual", "Admin Manual Activation"),
+        ("IMPERSONATION", "impersonation", "Impersonation"),
     ]
     assert list(ClaimingAuditLog.objects.for_person(ghost.pk)) == [row]
     assert list(ClaimingAuditLog.objects.by_method("admin_manual")) == [row]

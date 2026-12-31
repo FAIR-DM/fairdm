@@ -11,7 +11,7 @@ from fairdm.core.identifiers import (
     resolver_link,
     validate_identifier,
 )
-from fairdm.core.vocabularies import DOI, IDENTIFIER_TYPES, IGSN
+from fairdm.core.vocabularies import DOI, IDENTIFIER_TYPES, IGSN, ISNI, ORCID
 from fairdm.factories import DatasetFactory
 
 GRANT_NUMBER = f"{IDENTIFIER_TYPES}/grant-number"
@@ -25,6 +25,11 @@ class TestValidateIdentifier:
             (DOI, "10.1002/(SICI)1097-4571(199806)49:8<693::AID-ASI4>3.0.CO;2-O"),
             (IGSN, "10.60516/AU1101"),
             (IGSN, "10273/BGRB5054RX05201"),
+            (ORCID, "0000-0002-1825-0097"),
+            (ORCID, "0000-0001-5109-3700"),
+            (ORCID, "0000-0002-1694-233X"),
+            (ISNI, "0000000121032683"),
+            (ISNI, "0000 0001 2281 955X"),
             (GRANT_NUMBER, "anything at all"),
         ],
     )
@@ -38,6 +43,9 @@ class TestValidateIdentifier:
             (DOI, "10.1000/", "10.<registrant>/<suffix>"),
             (DOI, "10273/BGRB5054RX05201", "10.<registrant>/<suffix>"),
             (IGSN, "AU1101", "10273/<suffix>"),
+            (ORCID, "0000-0002-1825-009", "0000-0000-0000-0000"),
+            (ORCID, "0000000218250097", "0000-0000-0000-0000"),
+            (ISNI, "0000 0001 2281", "16 digits"),
         ],
     )
     def test_a_value_in_the_wrong_form_is_refused_naming_the_form_expected(
@@ -47,6 +55,23 @@ class TestValidateIdentifier:
             validate_identifier(type_id, value)
 
         assert expected in exc_info.value.messages[0]
+
+
+class TestCheckDigit:
+    @pytest.mark.parametrize(
+        ("type_id", "value"),
+        [
+            (ORCID, "0000-0002-1825-0098"),
+            (ORCID, "0000-0000-0000-0000"),
+            (ISNI, "0000000121032684"),
+            (ISNI, "0000 0001 2281 9550"),
+        ],
+    )
+    def test_a_value_whose_check_digit_is_wrong_is_refused(self, type_id, value):
+        with pytest.raises(ValidationError) as exc_info:
+            validate_identifier(type_id, value)
+
+        assert "check digit" in exc_info.value.messages[0]
 
 
 class TestNormaliseIdentifier:

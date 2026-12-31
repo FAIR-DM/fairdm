@@ -80,6 +80,39 @@ class PersonQuerySet(PrefetchPolymorphicQuerySet):
         """
         return self.filter(is_active=True, is_claimed=False, email__isnull=False)
 
+    def claimable(self):
+        """Filter to the profiles a person may take over.
+
+        A profile is claimable when it is active, unclaimed, has never signed in, has
+        not been withheld at its owner's request and is not a superuser's.
+
+        Returns:
+            The profiles nobody has taken over and nobody has asked to keep private.
+        """
+        return self.filter(
+            is_active=True,
+            is_claimed=False,
+            last_login__isnull=True,
+            is_superuser=False,
+            withheld__isnull=True,
+        )
+
+    def claimable_by(self, email):
+        """Filter to the claimable profiles credited under an email address.
+
+        The address is compared without regard to letter case or surrounding spaces.
+
+        Args:
+            email: The address a person signed up with or confirmed.
+
+        Returns:
+            The claimable profiles with that address, none when it is empty.
+        """
+        address = (email or "").strip()
+        if not address:
+            return self.none()
+        return self.claimable().filter(email__iexact=address)
+
     def for_cards(self):
         """Prefetch everything a person's card reads, so a listing costs no query per person.
 

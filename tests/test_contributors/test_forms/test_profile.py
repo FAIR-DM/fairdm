@@ -374,6 +374,68 @@ class TestOrganizationProfileForm:
 
         assert form.is_valid(), form.errors
 
+    def test_an_administrator_is_offered_only_the_organizations_they_keep(
+        self, organization
+    ):
+        from fairdm.contributors.models import Affiliation
+        from fairdm.factories import AffiliationFactory
+
+        keeper = PersonFactory(is_active=True)
+        kept = OrganizationFactory()
+        AffiliationFactory(
+            person=keeper,
+            organization=kept,
+            type=Affiliation.MembershipType.ADMIN,
+        )
+        member_only = OrganizationFactory()
+        AffiliationFactory(
+            person=keeper,
+            organization=member_only,
+            type=Affiliation.MembershipType.MEMBER,
+        )
+        stranger = OrganizationFactory()
+
+        form = OrganizationProfileForm(instance=organization, user=keeper)
+        offered = set(form.fields["parent"].queryset)
+
+        assert kept in offered
+        assert member_only not in offered
+        assert stranger not in offered
+
+    def test_the_stored_parent_stays_offered_to_someone_who_does_not_keep_it(self):
+        parent = OrganizationFactory()
+        child = OrganizationFactory(parent=parent)
+
+        form = OrganizationProfileForm(instance=child, user=PersonFactory())
+
+        assert list(form.fields["parent"].queryset) == [parent]
+
+    def test_a_parent_the_person_does_not_keep_is_refused(
+        self, organization, organization_profile_data
+    ):
+        stranger = OrganizationFactory()
+        organization_profile_data["parent"] = stranger.pk
+
+        form = OrganizationProfileForm(
+            organization_profile_data, instance=organization, user=PersonFactory()
+        )
+
+        assert form.has_error("parent")
+
+    def test_a_community_manager_is_offered_every_organization(self, organization):
+        from django.contrib.auth.models import Group
+
+        from fairdm.portal_roles import PortalRoles
+
+        PortalRoles.reconcile()
+        manager = PersonFactory(is_active=True)
+        manager.groups.add(Group.objects.get(name=PortalRoles.COMMUNITY_MANAGER.name))
+        other = OrganizationFactory()
+
+        form = OrganizationProfileForm(instance=organization, user=manager)
+
+        assert other in form.fields["parent"].queryset
+
     def test_the_organization_itself_is_refused_as_its_parent_with_the_reason_on_the_field(
         self, organization, organization_profile_data
     ):

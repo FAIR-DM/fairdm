@@ -45,15 +45,7 @@ def credited_profile(email):
     Returns:
         The profile, or None.
     """
-    if not email:
-        return None
-    return Person.objects.filter(
-        email__iexact=email.strip(),
-        is_active=True,
-        is_claimed=False,
-        last_login__isnull=True,
-        withheld__isnull=True,
-    ).first()
+    return Person.objects.claimable_by(email).first()
 
 
 PENDING_SIGN_UP = "fairdm_pending_sign_up"

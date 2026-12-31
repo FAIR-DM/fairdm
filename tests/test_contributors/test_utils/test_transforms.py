@@ -250,3 +250,132 @@ class TestTransformValidation:
 
         assert transform.validate({"name": "Doe, Jane", "nameType": "Personal"}) is True
         assert transform.validate(["Doe, Jane"]) is False
+
+
+@pytest.mark.django_db
+class TestAnIdentifierStaysWithItsHolder:
+    """Importing a record never takes an identifier from the contributor holding it."""
+
+    def test_datacite_import_reuses_the_holder(self, person, orcid_identifier):
+        data = {
+            "name": "Someone Else",
+            "nameType": "Personal",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": orcid_identifier.value,
+                    "nameIdentifierScheme": "ORCID",
+                }
+            ],
+        }
+
+        imported = DataCiteTransform().import_data(data)
+
+        assert imported.pk == person.pk
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_datacite_import_into_another_contributor_leaves_the_identifier(
+        self, person, orcid_identifier
+    ):
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory()
+        data = {
+            "name": other.name,
+            "nameType": "Personal",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": orcid_identifier.value,
+                    "nameIdentifierScheme": "ORCID",
+                }
+            ],
+        }
+
+        DataCiteTransform().import_data(data, instance=other)
+
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_schema_org_import_reuses_the_holder(self, person, orcid_identifier):
+        data = {
+            "@type": "Person",
+            "name": "Someone Else",
+            "@id": f"https://orcid.org/{orcid_identifier.value}",
+        }
+
+        imported = SchemaOrgTransform().import_data(data)
+
+        assert imported.pk == person.pk
+
+    def test_schema_org_import_into_another_contributor_leaves_the_identifier(
+        self, person, orcid_identifier
+    ):
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory()
+        data = {
+            "@type": "Person",
+            "name": other.name,
+            "@id": f"https://orcid.org/{orcid_identifier.value}",
+        }
+
+        SchemaOrgTransform().import_data(data, instance=other)
+
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_csl_import_into_another_contributor_leaves_the_identifier(
+        self, person, orcid_identifier
+    ):
+        from fairdm.factories import PersonFactory
+
+        other = PersonFactory()
+        data = {"given": "A", "family": "B", "ORCID": orcid_identifier.value}
+
+        CSLJSONTransform().import_data(data, instance=other)
+
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk
+
+    def test_datacite_import_finds_a_holder_stored_with_a_bare_ror_id(
+        self, organization
+    ):
+        from fairdm.core.vocabularies import ROR
+
+        ContributorIdentifier.objects.create(
+            related=organization, type_id=ROR, value="02nr0ka47"
+        )
+        data = {
+            "name": "Renamed",
+            "nameType": "Organizational",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": "https://ror.org/02nr0ka47",
+                    "nameIdentifierScheme": "ROR",
+                }
+            ],
+        }
+
+        imported = DataCiteTransform().import_data(data)
+
+        assert imported.pk == organization.pk
+
+    def test_a_record_of_the_other_kind_leaves_the_holder_alone(
+        self, person, orcid_identifier
+    ):
+        data = {
+            "name": "An Institute",
+            "nameType": "Organizational",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": orcid_identifier.value,
+                    "nameIdentifierScheme": "ORCID",
+                }
+            ],
+        }
+
+        imported = DataCiteTransform().import_data(data)
+
+        assert imported.pk != person.pk
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk

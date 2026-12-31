@@ -30,7 +30,7 @@ def second_of_a_type(ada):
     from fairdm.core.vocabularies import ORCID
 
     second = ContributorIdentifier(
-        related=ada, type_id=ORCID, value="0000-0002-1825-0098"
+        related=ada, type_id=ORCID, value="0000-0001-5109-3700"
     )
     try:
         second.clean()

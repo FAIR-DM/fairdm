@@ -217,6 +217,7 @@ def test_the_claim_methods_have_these_values():
         "TOKEN": "token",
         "ADMIN_MERGE": "admin_merge",
         "ADMIN_MANUAL": "admin_manual",
+        "IMPERSONATION": "impersonation",
     }
 
 

@@ -4,6 +4,7 @@ from crispy_forms.layout import Div, Fieldset, Layout
 from django import forms
 from django.core.exceptions import NON_FIELD_ERRORS, ValidationError
 from django.core.validators import FileExtensionValidator, URLValidator
+from django.db.models import Q
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 from mvp_forms.widgets import ImageInput
@@ -12,8 +13,9 @@ from fairdm.autocomplete.fields import OrganizationChoiceField
 from fairdm.core import image_utils
 from fairdm.forms import ModelForm
 from fairdm.location.forms import LocationField
+from fairdm.portal_roles import PortalRoles
 
-from ..models import Organization, Person
+from ..models import Affiliation, Organization, Person
 from ..profiles import language_names
 from ..validators import ISO_639_1_CODES
 
@@ -321,6 +323,8 @@ class OrganizationProfileForm(ProfileForm):
 
     Args:
         *args: Passed to ``ModelForm``.
+        user: The person editing. Without one, every organization may be chosen as the
+            parent.
         **kwargs: Passed to ``ModelForm``.
 
     Attributes:
@@ -328,7 +332,9 @@ class OrganizationProfileForm(ProfileForm):
         name: The organization's name.
         alternative_names: Other names, one per line.
         parent: The organization this one is part of. The organization itself and any
-            organization beneath it are refused.
+            organization beneath it are refused. A community manager may choose any
+            other organization; anyone else only those they keep the record of, and the
+            parent already stored.
         location: The organization's point in WGS 84, typed as a latitude and a longitude.
         website: The first stored link. Clearing it promotes the next link on reopening.
         links: The other web addresses, one per line.
@@ -418,11 +424,11 @@ class OrganizationProfileForm(ProfileForm):
         (_("Online"), ["website", "links"]),
     )
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         # A form built outside a request serves no person and accepts every organization.
         if "parent" in self.fields:
-            self.fields["parent"].queryset = Organization.objects.all()
+            self.fields["parent"].queryset = self.parent_choices(user)
         stored = self.instance.links or []
         self.link_limit = max(MAX_LINKS, len(stored))
         self.fields["links"].max_entries = self.link_limit
@@ -430,6 +436,25 @@ class OrganizationProfileForm(ProfileForm):
             self.initial["website"] = stored[0] if stored else ""
             stored = stored[1:]
         self.initial["links"] = stored
+
+    def parent_choices(self, user):
+        """List the organizations the editing person may place this one under.
+
+        Args:
+            user: The person editing, or None when the form serves no person.
+
+        Returns:
+            Every organization for no person and for a community manager. Otherwise the
+            organizations the person keeps the record of, and the parent already stored.
+        """
+        if user is None or PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER):
+            return Organization.objects.all()
+        kept = Affiliation.objects.current().filter(
+            person_id=user.pk, type__gte=Affiliation.MembershipType.ADMIN
+        )
+        return Organization.objects.filter(
+            Q(pk__in=kept.values("organization_id")) | Q(pk=self.instance.parent_id)
+        )
 
     def clean_location(self):
         """Keep the point of the cleaned location, which the model field takes."""

@@ -139,7 +139,7 @@ def organizations_of(ghost):
 def find_duplicate_candidates(ghost):
     from fairdm.contributors.services.matching import find_duplicate_candidates
 
-    return find_duplicate_candidates(ghost, threshold=0.9)
+    return find_duplicate_candidates(ghost)
 
 
 def credits_of(ghost):

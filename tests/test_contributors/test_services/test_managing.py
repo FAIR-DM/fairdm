@@ -81,12 +81,31 @@ class TestRouteFor:
     def test_nobody_manages_it_and_a_verified_address_at_the_domain_is_the_domain(
         self, organization, person
     ):
+        confirm(person, "me@example.org")
+
+        route = Managing(organization).route_for(person)
+
+        assert (route.kind, route.email) == ("domain", "me@example.org")
+        assert list(route.managers) == []
+
+    def test_an_address_beneath_the_domain_goes_to_the_community_with_the_address(
+        self, organization, person
+    ):
         confirm(person, "me@mail.example.org")
 
         route = Managing(organization).route_for(person)
 
-        assert (route.kind, route.email) == ("domain", "me@mail.example.org")
-        assert list(route.managers) == []
+        assert (route.kind, route.email) == ("community", "me@mail.example.org")
+
+    def test_an_exact_address_wins_over_one_beneath_the_domain(
+        self, organization, person
+    ):
+        confirm(person, "me@mail.example.org")
+        confirm(person, "me@example.org")
+
+        route = Managing(organization).route_for(person)
+
+        assert (route.kind, route.email) == ("domain", "me@example.org")
 
     @pytest.mark.parametrize("verified", [True, False])
     def test_no_matching_verified_address_goes_to_the_community(

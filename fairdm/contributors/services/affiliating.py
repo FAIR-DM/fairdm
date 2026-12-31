@@ -46,7 +46,7 @@ class Affiliating:
         """
         return self.confirmed_email_at(organization) is not None
 
-    def confirmed_email_at(self, organization):
+    def confirmed_email_at(self, organization, exact=False):
         """Return the person's first verified address at the organization.
 
         The address is compared as ``has_confirmed_email_at`` describes. Addresses the
@@ -54,6 +54,8 @@ class Affiliating:
 
         Args:
             organization: The organization, whose ``domains()`` are compared.
+            exact: Count only an address whose whole host is one of the domains, never
+                a host beneath one.
 
         Returns:
             The address, or None when none of the verified ones is at the
@@ -71,7 +73,7 @@ class Affiliating:
             (
                 address
                 for address in addresses
-                if organization.has_email_at(address, domains)
+                if organization.has_email_at(address, domains, exact=exact)
             ),
             None,
         )

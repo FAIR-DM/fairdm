@@ -7,14 +7,14 @@
     <div class="module" style="margin-top: 1.5em;">
       <h2>{% trans "Possible Duplicate Persons" %}</h2>
       <p class="help">
-        {% trans "These persons have similar names and may be duplicates. Review and merge if appropriate." %}
+        {% trans "These persons have names that match this person's and may be duplicates. Review and merge if appropriate." %}
       </p>
       <table>
         <thead>
           <tr>
             <th>{% trans "Name" %}</th>
             <th>{% trans "Email" %}</th>
-            <th>{% trans "Similarity" %}</th>
+            <th>{% trans "Match" %}</th>
             <th>{% trans "Actions" %}</th>
           </tr>
         </thead>
@@ -26,7 +26,7 @@
                    target="_blank">{{ entry.person }}</a>
               </td>
               <td>{{ entry.person.email|default:"—" }}</td>
-              <td>{{ entry.percent|floatformat:0 }}%</td>
+              <td>{% if entry.match == "exact" %}{% trans "Exact match" %}{% else %}{% trans "Loose match" %}{% endif %}</td>
               <td>
                 <a href="{% url 'admin:contributors_person_merge' original.pk %}?merge_into={{ entry.person.pk }}"
                    class="button">{% trans "Merge" %}</a>

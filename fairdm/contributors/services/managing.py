@@ -82,7 +82,9 @@ class Managing:
         """Say where the person's wish to manage the organization goes.
 
         The order is: the person already manages it, there are managers, the person
-        has a verified address at its domains, and otherwise the community.
+        has a verified address at exactly one of its domains, and otherwise the
+        community. An address on a host beneath a domain is evidence for the
+        community to weigh, never ownership at once.
 
         Args:
             person: The person who wants to manage it.
@@ -91,7 +93,9 @@ class Managing:
             A ``Route``.
         """
         managers = self.organization.affiliations.managers().select_related("person")
-        email = Affiliating(person).confirmed_email_at(self.organization)
+        affiliating = Affiliating(person)
+        email = affiliating.confirmed_email_at(self.organization, exact=True)
+        beneath = None if email else affiliating.confirmed_email_at(self.organization)
         if any(affiliation.person_id == person.pk for affiliation in managers):
             kind = "manager"
         elif managers:
@@ -100,7 +104,7 @@ class Managing:
             kind = "domain"
         else:
             kind = "community"
-        return Route(kind, email, managers)
+        return Route(kind, email or beneath, managers)
 
     def has_waiting_request(self, person):
         """Say whether the person has a request to manage the organization waiting.

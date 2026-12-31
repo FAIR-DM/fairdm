@@ -177,3 +177,27 @@ class TestOrcidReceivers:
         )
 
         assert orcid_values(person) == [ORCID_ID]
+
+
+@pytest.mark.django_db
+class TestImpersonationIsRecorded:
+    def test_starting_and_ending_each_write_a_row(self):
+        from hijack.signals import hijack_ended, hijack_started
+
+        from fairdm.contributors.models import ClaimingAuditLog, ClaimMethod
+        from fairdm.factories import PersonFactory
+
+        staff = PersonFactory()
+        target = PersonFactory()
+
+        hijack_started.send(sender=None, hijacker=staff, hijacked=target, request=None)
+        hijack_ended.send(sender=None, hijacker=staff, hijacked=target, request=None)
+
+        rows = ClaimingAuditLog.objects.filter(method=ClaimMethod.IMPERSONATION)
+        assert [
+            (r.initiated_by, r.source_person, r.details["event"])
+            for r in rows.order_by("pk")
+        ] == [
+            (staff, target, "started"),
+            (staff, target, "ended"),
+        ]

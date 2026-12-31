@@ -30,8 +30,8 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 
 ### {py:meth}`~fairdm.contributors.services.affiliating.Affiliating.confirmed_email_at`
 
-- **Signature**: `confirmed_email_at(organization)`
-- **What it does**: Reads the person's verified addresses in the order they were added, and stops at the first one at one of `organization.domains()`. An unverified address never counts.
+- **Signature**: `confirmed_email_at(organization, exact=False)`
+- **What it does**: Reads the person's verified addresses in the order they were added, and stops at the first one at one of `organization.domains()`, or exactly at one of them when `exact` is `True`. An unverified address never counts.
 - **Returns**: The address, or `None`.
 
 ```{literalinclude} ../example/reference/affiliating.py
@@ -192,8 +192,8 @@ An address is at an organization when its whole host, in lower case, equals one 
 
 ### `Organization.has_email_at(address, domains=None)`
 
-- **Signature**: `has_email_at(address, domains=None)`
-- **Default**: `domains` is `None`, so the organization's own are read.
+- **Signature**: `has_email_at(address, domains=None, exact=False)`
+- **Default**: `domains` is `None`, so the organization's own are read. `exact` is `False`, so a host beneath a domain counts.
 - **What it does**: Asks whether the address is at the organization. A caller that checks several addresses passes the domains it read, so they are read once.
 - **Returns**: `True` or `False`.
 

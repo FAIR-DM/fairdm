@@ -202,10 +202,10 @@ Two members tell which email addresses belong to an organisation.
 
 ### `has_email_at()`
 
-- **Signature**: `has_email_at(address, domains=None)`
-- **Default**: `domains` is `None`, and the method reads them.
-- **What it does**: Answers whether the whole host of the address is one of the domains or ends with a dot and one of them. Pass `domains` to read them once for a loop of addresses.
-- **Accepts**: `address`, and `domains` when the caller has read them.
+- **Signature**: `has_email_at(address, domains=None, exact=False)`
+- **Default**: `domains` is `None`, and the method reads them. `exact` is `False`.
+- **What it does**: Answers whether the whole host of the address is one of the domains or ends with a dot and one of them. Pass `domains` to read them once for a loop of addresses. With `exact=True` only a host that is one of the domains counts, never one beneath it.
+- **Accepts**: `address`, `domains` when the caller has read them, and `exact`.
 - **Returns**: A `bool`.
 
 ```{literalinclude} ../example/reference/organization.py
@@ -260,11 +260,6 @@ The members below check an organisation and build one from ROR.
 | `parent` | `parent_loop` | An organization cannot be part of itself or of one of its own sub-organizations. |
 | `links` | | Invalid URL: *the link* |
 | `identifiers` | | Invalid ROR format: *the value*. Expected format: 0xxxxxx00 |
-
-### `update_identifier()`
-
-- **Signature**: `update_identifier()`
-- **What it does**: Runs as a hook after creation. It creates the ROR identifier from `synced_data["id"]` when there is one.
 
 ### `from_ror()`
 

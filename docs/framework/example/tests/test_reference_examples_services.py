@@ -228,9 +228,7 @@ class TestManagingExamples:
 
     def test_start_takes_control_by_the_domain(self, survey):
         ada = account(name="Ada Byron")
-        EmailAddress.objects.create(
-            user=ada, email="ada@mail.survey.example", verified=True
-        )
+        EmailAddress.objects.create(user=ada, email="ada@survey.example", verified=True)
 
         request = managing_examples.start(survey, ada)
 
@@ -240,14 +238,12 @@ class TestManagingExamples:
 
     def test_the_route_and_the_request(self, survey):
         ada = account(name="Ada Byron")
-        EmailAddress.objects.create(
-            user=ada, email="ada@mail.survey.example", verified=True
-        )
+        EmailAddress.objects.create(user=ada, email="ada@survey.example", verified=True)
         managing = Managing(survey, by=ada)
 
         assert managing_examples.route_for(managing, ada) == "domain"
         assert managing_examples.route_fields(managing, ada)[1] == (
-            "ada@mail.survey.example"
+            "ada@survey.example"
         )
         assert not managing_examples.has_waiting_request(managing, ada)
         request = managing_examples.take_control(managing, ada)
@@ -649,7 +645,7 @@ class TestProfileClaimingExamples:
         assert claiming_examples.organizations_of(ghost) == set()
         twin = PersonFactory(name=ghost.name)
         found = claiming_examples.find_duplicate_candidates(ghost)
-        assert [row["person"] for row in found] == [twin]
+        assert (found[0]["person"], found[0]["match"]) == (twin, "exact")
 
     def test_candidate_fields(self, ada, ghost):
         [candidate] = claiming_candidates(ada)
