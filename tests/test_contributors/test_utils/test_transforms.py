@@ -254,7 +254,7 @@ class TestTransformValidation:
 
 @pytest.mark.django_db
 class TestAnIdentifierStaysWithItsHolder:
-    """Importing a record never takes an identifier from the contributor that holds it."""
+    """Importing a record never takes an identifier from the contributor holding it."""
 
     def test_datacite_import_reuses_the_holder(self, person, orcid_identifier):
         data = {

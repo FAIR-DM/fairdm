@@ -2344,7 +2344,7 @@ class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
 
     @hook(BEFORE_SAVE)
     def store_ror_without_its_address(self):
-        """Keep a ROR ID as the bare identifier, whether it was given as one or as an address."""
+        """Keep a ROR ID as the bare identifier, as one or as an address."""
         self.value = normalise_identifier(self.type_id, self.value)
 
     @hook(AFTER_CREATE)

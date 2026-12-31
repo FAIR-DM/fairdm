@@ -43,7 +43,7 @@ LEGACY_IGSN_PATTERN = re.compile(r"^10273/\S+$")
 #: An ORCID iD: four groups of four characters, the last of which may be ``X``.
 ORCID_PATTERN = r"^\d{4}-\d{4}-\d{4}-\d{3}[0-9X]$"
 
-#: An ISNI: sixteen characters, the last of which may be ``X``, in one run or in groups of four.
+#: An ISNI: sixteen characters, the last may be ``X``, in one run or in groups of four.
 ISNI_PATTERN = r"^(\d{4} ?){3}\d{3}[0-9X]$"
 
 ORCID_MESSAGE = _(

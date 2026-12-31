@@ -59,7 +59,7 @@ class Update(Plugin, FairDMUpdateView):
         return import_string(path) if path else self.shipped_forms[kind]
 
     def get_form_kwargs(self):
-        """Tell an organization's form who is editing, so it offers only their organizations."""
+        """Tell an organization's form who is editing, so it offers their organizations."""
         kwargs = super().get_form_kwargs()
         if issubclass(self.get_form_class(), OrganizationProfileForm):
             kwargs["user"] = self.request.user
