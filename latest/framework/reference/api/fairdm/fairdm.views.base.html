@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.views.base.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Base views that add SEO metadata to the django-mvp views. Module Contents: Classes:,, FairDMTemplateView, Template-only page with AdminLTE layout and SEO metadata support.,, FairDMListView, Paginat..." />
-<meta name="description" content="Base views that add SEO metadata to the django-mvp views. Module Contents: Classes:,, FairDMTemplateView, Template-only page with AdminLTE layout and SEO metadata support.,, FairDMListView, Paginat..." />
+<meta property="og:description" content="Base views that add SEO metadata to the django-mvp views. Module Contents: Classes:,, PageScriptsAlreadyLoaded, Leave out of a form’s media the scripts base.html loads on every page.,, FairDMTempla..." />
+<meta name="description" content="Base views that add SEO metadata to the django-mvp views. Module Contents: Classes:,, PageScriptsAlreadyLoaded, Leave out of a form’s media the scripts base.html loads on every page.,, FairDMTempla..." />
 
     <title>fairdm.views.base &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -414,11 +414,20 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.PAGE_SCRIPTS"><code class="docutils literal notranslate"><span class="pre">PAGE_SCRIPTS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.PageScriptsAlreadyLoaded"><code class="docutils literal notranslate"><span class="pre">PageScriptsAlreadyLoaded</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.PageScriptsAlreadyLoaded.media"><code class="docutils literal notranslate"><span class="pre">PageScriptsAlreadyLoaded.media</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.leave_out_page_scripts"><code class="docutils literal notranslate"><span class="pre">leave_out_page_scripts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTemplateView"><code class="docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView"><code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.paginate_by"><code class="docutils literal notranslate"><span class="pre">FairDMListView.paginate_by</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.grid"><code class="docutils literal notranslate"><span class="pre">FairDMListView.grid</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.get_filterset"><code class="docutils literal notranslate"><span class="pre">FairDMListView.get_filterset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.get_breadcrumbs"><code class="docutils literal notranslate"><span class="pre">FairDMListView.get_breadcrumbs()</span></code></a></li>
 </ul>
 </li>
@@ -428,6 +437,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMDeleteView"><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTableView"><code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTableView.paginate_by"><code class="docutils literal notranslate"><span class="pre">FairDMTableView.paginate_by</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTableView.get_filterset"><code class="docutils literal notranslate"><span class="pre">FairDMTableView.get_filterset()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -447,26 +457,51 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMTemplateView" title="fairdm.views.base.FairDMTemplateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.PageScriptsAlreadyLoaded" title="fairdm.views.base.PageScriptsAlreadyLoaded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PageScriptsAlreadyLoaded</span></code></a></p></td>
+<td><p>Leave out of a form’s media the scripts <code class="docutils literal notranslate"><span class="pre">base.html</span></code> loads on every page.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMTemplateView" title="fairdm.views.base.FairDMTemplateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></p></td>
 <td><p>Template-only page with AdminLTE layout and SEO metadata support.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMListView" title="fairdm.views.base.FairDMListView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMListView" title="fairdm.views.base.FairDMListView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></p></td>
 <td><p>Paginated, filterable list page with card layout and SEO metadata support.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMDetailView" title="fairdm.views.base.FairDMDetailView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMDetailView" title="fairdm.views.base.FairDMDetailView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></p></td>
 <td><p>Object detail page with AdminLTE layout and SEO metadata support.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMCreateView" title="fairdm.views.base.FairDMCreateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMCreateView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMCreateView" title="fairdm.views.base.FairDMCreateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMCreateView</span></code></a></p></td>
 <td><p>Object creation form with AdminLTE layout and SEO metadata support.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMUpdateView" title="fairdm.views.base.FairDMUpdateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMUpdateView" title="fairdm.views.base.FairDMUpdateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></p></td>
 <td><p>Object update form with AdminLTE layout and SEO metadata support.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMDeleteView" title="fairdm.views.base.FairDMDeleteView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMDeleteView" title="fairdm.views.base.FairDMDeleteView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></p></td>
 <td><p>Object deletion confirmation page with AdminLTE layout and SEO metadata support.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMTableView" title="fairdm.views.base.FairDMTableView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMTableView" title="fairdm.views.base.FairDMTableView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></p></td>
 <td><p>Filtered table list page with AdminLTE layout and SEO metadata support.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.leave_out_page_scripts" title="fairdm.views.base.leave_out_page_scripts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">leave_out_page_scripts</span></code></a></p></td>
+<td><p>Keep a list’s filter form from loading a script the page has already loaded.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data">
+<h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.PAGE_SCRIPTS" title="fairdm.views.base.PAGE_SCRIPTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PAGE_SCRIPTS</span></code></a></p></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -474,6 +509,39 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.views.base.PAGE_SCRIPTS">
+<span class="sig-name descname"><span class="pre">PAGE_SCRIPTS</span></span><a class="headerlink" aria-label="Link to this definition: PAGE_SCRIPTS" href="#fairdm.views.base.PAGE_SCRIPTS" title="Link to this definition">¶</a></dt>
+<dd><p>‘frozenset(…)’</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.views.base.PageScriptsAlreadyLoaded">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PageScriptsAlreadyLoaded</span></span><a class="headerlink" aria-label="Link to this definition: PageScriptsAlreadyLoaded" href="#fairdm.views.base.PageScriptsAlreadyLoaded" title="Link to this definition">¶</a></dt>
+<dd><p>Leave out of a form’s media the scripts <code class="docutils literal notranslate"><span class="pre">base.html</span></code> loads on every page.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.views.base.PageScriptsAlreadyLoaded.media">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">media</span></span><a class="headerlink" aria-label="Link to this definition: media" href="#fairdm.views.base.PageScriptsAlreadyLoaded.media" title="Link to this definition">¶</a></dt>
+<dd><p>Return the form’s media without the scripts in <code class="docutils literal notranslate"><span class="pre">PAGE_SCRIPTS</span></code>.</p>
+<p>Returns:
+The media the form’s widgets declare, less those scripts.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.views.base.leave_out_page_scripts">
+<span class="sig-name descname"><span class="pre">leave_out_page_scripts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filterset</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: leave_out_page_scripts" href="#fairdm.views.base.leave_out_page_scripts" title="Link to this definition">¶</a></dt>
+<dd><p>Keep a list’s filter form from loading a script the page has already loaded.</p>
+<p>django-mvp writes the filter form’s media into the page, and an autocomplete
+filter’s media holds django-tomselect’s script, which <code class="docutils literal notranslate"><span class="pre">base.html</span></code> already loads.
+A script loaded twice runs twice.</p>
+<p>Args:
+filterset: The view’s bound filterset, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>Returns:
+The same filterset, its form’s media less the scripts every page loads.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMTemplateView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMTemplateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMTemplateView" href="#fairdm.views.base.FairDMTemplateView" title="Link to this definition">¶</a></dt>
@@ -585,6 +653,17 @@ class ProjectListView(FairDMListView):
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMListView.grid">
 <span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" aria-label="Link to this definition: grid" href="#fairdm.views.base.FairDMListView.grid" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.base.FairDMListView.get_filterset">
+<span class="sig-name descname"><span class="pre">get_filterset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filterset_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_filterset" href="#fairdm.views.base.FairDMListView.get_filterset" title="Link to this definition">¶</a></dt>
+<dd><p>Return the view’s filterset, its form’s media less what every page loads.</p>
+<p>Args:
+filterset_class: The class to build, as django-mvp’s <code class="docutils literal notranslate"><span class="pre">get_filterset</span></code>
+takes.</p>
+<p>Returns:
+The bound filterset, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the view has none.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -782,6 +861,17 @@ class MeasurementTableView(FairDMTableView):
 <dd><p>100</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.views.base.FairDMTableView.get_filterset">
+<span class="sig-name descname"><span class="pre">get_filterset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filterset_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_filterset" href="#fairdm.views.base.FairDMTableView.get_filterset" title="Link to this definition">¶</a></dt>
+<dd><p>Return the view’s filterset, its form’s media less what every page loads.</p>
+<p>Args:
+filterset_class: The class to build, as django-mvp’s <code class="docutils literal notranslate"><span class="pre">get_filterset</span></code>
+takes.</p>
+<p>Returns:
+The bound filterset, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the view has none.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -810,11 +900,20 @@ class MeasurementTableView(FairDMTableView):
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
+<li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.PAGE_SCRIPTS"><code class="docutils literal notranslate"><span class="pre">PAGE_SCRIPTS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.PageScriptsAlreadyLoaded"><code class="docutils literal notranslate"><span class="pre">PageScriptsAlreadyLoaded</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.PageScriptsAlreadyLoaded.media"><code class="docutils literal notranslate"><span class="pre">PageScriptsAlreadyLoaded.media</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.leave_out_page_scripts"><code class="docutils literal notranslate"><span class="pre">leave_out_page_scripts()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTemplateView"><code class="docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView"><code class="docutils literal notranslate"><span class="pre">FairDMListView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.paginate_by"><code class="docutils literal notranslate"><span class="pre">FairDMListView.paginate_by</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.grid"><code class="docutils literal notranslate"><span class="pre">FairDMListView.grid</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.get_filterset"><code class="docutils literal notranslate"><span class="pre">FairDMListView.get_filterset()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMListView.get_breadcrumbs"><code class="docutils literal notranslate"><span class="pre">FairDMListView.get_breadcrumbs()</span></code></a></li>
 </ul>
 </li>
@@ -824,6 +923,7 @@ class MeasurementTableView(FairDMTableView):
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMDeleteView"><code class="docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTableView"><code class="docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTableView.paginate_by"><code class="docutils literal notranslate"><span class="pre">FairDMTableView.paginate_by</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.views.base.FairDMTableView.get_filterset"><code class="docutils literal notranslate"><span class="pre">FairDMTableView.get_filterset()</span></code></a></li>
 </ul>
 </li>
 </ul>

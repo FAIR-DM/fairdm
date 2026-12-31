@@ -15,6 +15,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`PageScriptsAlreadyLoaded <fairdm.views.base.PageScriptsAlreadyLoaded>`
+  - ```{autodoc2-docstring} fairdm.views.base.PageScriptsAlreadyLoaded
+    :summary:
+    ```
 * - {py:obj}`FairDMTemplateView <fairdm.views.base.FairDMTemplateView>`
   - ```{autodoc2-docstring} fairdm.views.base.FairDMTemplateView
     :summary:
@@ -45,7 +49,64 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`leave_out_page_scripts <fairdm.views.base.leave_out_page_scripts>`
+  - ```{autodoc2-docstring} fairdm.views.base.leave_out_page_scripts
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PAGE_SCRIPTS <fairdm.views.base.PAGE_SCRIPTS>`
+  - ```{autodoc2-docstring} fairdm.views.base.PAGE_SCRIPTS
+    :summary:
+    ```
+````
+
 ### API
+
+````{py:data} PAGE_SCRIPTS
+:canonical: fairdm.views.base.PAGE_SCRIPTS
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.views.base.PAGE_SCRIPTS
+```
+
+````
+
+`````{py:class} PageScriptsAlreadyLoaded
+:canonical: fairdm.views.base.PageScriptsAlreadyLoaded
+
+```{autodoc2-docstring} fairdm.views.base.PageScriptsAlreadyLoaded
+```
+
+````{py:property} media
+:canonical: fairdm.views.base.PageScriptsAlreadyLoaded.media
+
+```{autodoc2-docstring} fairdm.views.base.PageScriptsAlreadyLoaded.media
+```
+
+````
+
+`````
+
+````{py:function} leave_out_page_scripts(filterset)
+:canonical: fairdm.views.base.leave_out_page_scripts
+
+```{autodoc2-docstring} fairdm.views.base.leave_out_page_scripts
+```
+````
 
 ````{py:class} FairDMTemplateView(**kwargs)
 :canonical: fairdm.views.base.FairDMTemplateView
@@ -93,6 +154,14 @@ Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp.views.MVPListView`
    None
 
 ```{autodoc2-docstring} fairdm.views.base.FairDMListView.grid
+```
+
+````
+
+````{py:method} get_filterset(filterset_class=None)
+:canonical: fairdm.views.base.FairDMListView.get_filterset
+
+```{autodoc2-docstring} fairdm.views.base.FairDMListView.get_filterset
 ```
 
 ````
@@ -191,6 +260,14 @@ Bases: {py:obj}`meta.views.MetadataMixin`, {py:obj}`mvp_tables.views.MVPTableVie
    100
 
 ```{autodoc2-docstring} fairdm.views.base.FairDMTableView.paginate_by
+```
+
+````
+
+````{py:method} get_filterset(filterset_class=None)
+:canonical: fairdm.views.base.FairDMTableView.get_filterset
+
+```{autodoc2-docstring} fairdm.views.base.FairDMTableView.get_filterset
 ```
 
 ````

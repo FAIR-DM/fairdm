@@ -416,7 +416,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmtemplateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmlistview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-filter-forms-scripts">The filter form’s scripts</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmdetailview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmcreateview-and-fairdmupdateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
@@ -854,6 +857,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
+<section id="the-filter-forms-scripts">
+<h3>The filter form’s scripts<a class="headerlink" aria-label="Link to this heading: The filter form’s scripts" href="#the-filter-forms-scripts" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">base.html</span></code> loads django-tomselect’s script on every page, and an autocomplete filter’s widget adds the same script to the filter form’s media, which the list and table pages write into the page. Both views pass their filterset through <code class="docutils literal notranslate"><span class="pre">leave_out_page_scripts(filterset)</span></code>, which gives the filterset’s form the <code class="docutils literal notranslate"><span class="pre">PageScriptsAlreadyLoaded</span></code> mixin: the form’s <code class="docutils literal notranslate"><span class="pre">media</span></code> then holds its stylesheets and every script except those in <code class="docutils literal notranslate"><span class="pre">PAGE_SCRIPTS</span></code>, so the script loads once. A view that overrides <code class="docutils literal notranslate"><span class="pre">get_filterset()</span></code> keeps this as long as it calls <code class="docutils literal notranslate"><span class="pre">super()</span></code>.</p>
+</section>
 </section>
 <section id="fairdmdetailview">
 <h2><a class="reference internal" href="api/fairdm/fairdm.views.base.html#fairdm.views.base.FairDMDetailView" title="fairdm.views.base.FairDMDetailView"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a><a class="headerlink" aria-label="Link to this heading: FairDMDetailView" href="#fairdmdetailview" title="Link to this heading">¶</a></h2>
@@ -1212,7 +1219,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmtemplateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmlistview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdmtableview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#the-filter-forms-scripts">The filter form’s scripts</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmdetailview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmcreateview-and-fairdmupdateview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMCreateView</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdmdeleteview"><code class="xref py py-class docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></li>
