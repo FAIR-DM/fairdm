@@ -23,7 +23,8 @@ Each function takes the address of the identifier's type and the value, and acts
 ### {py:func}`~fairdm.core.identifiers.normalise_identifier`
 
 - **Signature**: `normalise_identifier(type_id, value)`
-- **What it does**: Removes the prefix a DOI, an IGSN or a ROR ID is commonly pasted with: `https://ror.org/` for a ROR ID, and for the others `https://doi.org/`, `http://doi.org/`, `https://dx.doi.org/`, `http://dx.doi.org/`, `https://igsn.org/`, `hdl.handle.net/`, `doi:` or `igsn:`.
+- **What it does**: Removes the prefix a DOI or an IGSN is commonly pasted with: `https://doi.org/`, `http://doi.org/`, `https://dx.doi.org/`, `http://dx.doi.org/`, `https://igsn.org/`, `hdl.handle.net/`, `doi:` or `igsn:`.
+- **ROR IDs**: Removes the address `https://ror.org/`, with or without `www.` and with `http` or `https`, so a ROR ID is stored as the bare ID.
 - **Accepts**: The address of the identifier's type, and the value.
 - **Returns**: The bare value for a DOI, an IGSN and a ROR ID. Any other value as it was.
 
