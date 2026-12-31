@@ -1,12 +1,16 @@
 """The application-shell settings in ``fairdm/conf/settings/addons.py``."""
 
 import json
+import posixpath
+import re
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import pytest
 from bs4 import BeautifulSoup
 from django.conf import settings
 from django.contrib.staticfiles import finders
+from django.templatetags.static import static
 from django.urls import reverse
 from waffle import get_waffle_sample_model, sample_is_active
 
@@ -71,4 +75,34 @@ class TestInstallableApp:
             if finders.find(name) is None
         ]
 
+        assert missing == []
+
+
+@pytest.mark.django_db
+class TestIconStylesheet:
+    """Pages draw Bootstrap Icons from the portal's own static files."""
+
+    STYLESHEET = "libs/bootstrap-icons/bootstrap-icons.min.css"
+
+    def test_a_page_links_the_icon_stylesheet_from_static_files_not_the_cdn(
+        self, client
+    ):
+        response = client.get(reverse("home"))
+        soup = BeautifulSoup(response.content, "html.parser")
+        stylesheets = [
+            link["href"] for link in soup.select('link[rel="stylesheet"][href]')
+        ]
+
+        assert static(self.STYLESHEET) in stylesheets
+        assert [href for href in stylesheets if "cdn.jsdelivr.net" in href] == []
+
+    def test_every_font_the_icon_stylesheet_names_is_a_static_file(self):
+        css = Path(finders.find(self.STYLESHEET)).read_text()
+        fonts = re.findall(r'url\("?([^")?#]+)', css)
+
+        assert fonts
+        folder = posixpath.dirname(self.STYLESHEET)
+        missing = [
+            font for font in fonts if not finders.find(posixpath.join(folder, font))
+        ]
         assert missing == []
