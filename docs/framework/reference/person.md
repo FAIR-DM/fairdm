@@ -126,7 +126,7 @@ The two methods below keep a person's data consistent.
 | `email` | Claimed users cannot remove their email address. |
 | `email` | Enter a valid email address. |
 | `links` | Invalid URL: *the link* |
-| `identifiers` | Invalid ORCID format: *the value*. Expected format: 0000-0000-0000-0000 |
+| `identifiers` | *the value* is not a valid ORCID iD, or has a wrong check digit |
 
 ```{literalinclude} ../example/reference/person.py
 :language: python

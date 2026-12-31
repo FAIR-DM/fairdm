@@ -361,7 +361,10 @@ def test_clean_messages():
         person.clean()
     assert error.value.message_dict == {
         "identifiers": [
-            "Invalid ORCID format: 12345. Expected format: 0000-0000-0000-0000"
+            (
+                "'12345' is not a valid ORCID iD. Expected the form "
+                "0000-0000-0000-0000, with an X allowed as the last character."
+            )
         ]
     }
 
@@ -1080,7 +1083,7 @@ def test_identifier_resolver_urls_and_messages():
     assert ror.resolver_url == "https://ror.org/04aj4c181"
 
     second = ContributorIdentifier(
-        related=person, type_id=ORCID, value="0000-0002-1825-0098"
+        related=person, type_id=ORCID, value="0000-0001-5109-3700"
     )
     with pytest.raises(ValidationError) as error:
         second.clean()
@@ -1129,7 +1132,7 @@ def test_a_new_identifier_queues_a_sync(
         )
     assert queued == [ident.pk]
     with django_capture_on_commit_callbacks(execute=True):
-        ident.value = "0000-0002-1825-0098"
+        ident.value = "0000-0001-5109-3700"
         ident.save()
     assert queued == [ident.pk, ident.pk]
     with django_capture_on_commit_callbacks(execute=True):
@@ -1368,7 +1371,10 @@ def test_a_form_reports_a_stored_failure_on_a_missing_field_as_non_field():
     form = PersonProfileForm(data, instance=person)
     assert not form.is_valid()
     assert form.non_field_errors() == [
-        "Invalid ORCID format: 12345. Expected format: 0000-0000-0000-0000"
+        (
+            "'12345' is not a valid ORCID iD. Expected the form "
+            "0000-0000-0000-0000, with an X allowed as the last character."
+        )
     ]
 
 

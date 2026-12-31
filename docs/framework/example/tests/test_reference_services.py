@@ -430,19 +430,17 @@ def test_managing_route_and_take_control_on_the_domain_route():
         name="Geological Survey", synced_data={"domains": ["survey.example"]}
     )
     ada = account(name="Ada Byron")
-    EmailAddress.objects.create(
-        user=ada, email="ada@mail.survey.example", verified=True
-    )
+    EmailAddress.objects.create(user=ada, email="ada@survey.example", verified=True)
     managing = Managing(survey, by=ada)
 
     route = managing.route_for(ada)
     request = managing.take_control(ada, position="Librarian")
 
     assert isinstance(route, Route)
-    assert (route.kind, route.email) == ("domain", "ada@mail.survey.example")
+    assert (route.kind, route.email) == ("domain", "ada@survey.example")
     assert request.status == OrganizationRequest.Status.APPROVED
     assert request.evidence == OrganizationRequest.Evidence.EMAIL_DOMAIN
-    assert request.evidence_detail == "ada@mail.survey.example"
+    assert request.evidence_detail == "ada@survey.example"
     assert request.goes_to == OrganizationRequest.GoesTo.DOMAIN
     assert request.decided_by == ada
     assert Affiliation.objects.get(person=ada, organization=survey).type == Type.OWNER
@@ -1051,6 +1049,7 @@ def test_log_claiming_event_and_manager():
         ("TOKEN", "token", "Claim Token Link"),
         ("ADMIN_MERGE", "admin_merge", "Admin-Initiated Merge"),
         ("ADMIN_MANUAL", "admin_manual", "Admin Manual Activation"),
+        ("IMPERSONATION", "impersonation", "Impersonation"),
     ]
     assert list(ClaimingAuditLog.objects.for_person(ghost.pk)) == [row]
     assert list(ClaimingAuditLog.objects.by_method("admin_manual")) == [row]
