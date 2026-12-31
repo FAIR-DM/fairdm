@@ -974,8 +974,8 @@ class ClaimingAuditLogAdmin(admin.ModelAdmin):
 class WithheldProfileAdmin(admin.ModelAdmin):
     """Read-only list of the profiles whose name is withheld, who decided and when.
 
-    The details name the person, so they are never shown. A person who looks after accounts
-    can erase the kept details of the selected profiles for good.
+    The details name the person, so they are never shown. A superuser can erase the kept
+    details of the selected profiles for good, after a confirmation.
     """
 
     list_display = ["person", "withheld_by", "added"]

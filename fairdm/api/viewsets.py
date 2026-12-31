@@ -183,8 +183,8 @@ class PersonViewSet(FormatsViewSetMixin, ReadOnlyModelViewSet):
         """Return the people the portal's own lists show, with what the serializer reads.
 
         Leaves out superusers and the anonymous account, as ``Person.objects.real()`` does.
-        The list also leaves out deactivated accounts, which keep their name on the records
-        they are credited on.
+        The list also leaves out deactivated accounts, which keep their name on the
+        records they are credited on.
         """
         people = Person.objects.real()
         if self.action == "list":

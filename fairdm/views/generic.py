@@ -264,7 +264,9 @@ class FairDMHomeView(MVPHomeView):
         return first + list(rest[: limit - len(first)])
 
     def get_people(self):
-        """Return people for the row of faces, those credited on the most public records first.
+        """Return people for the row of faces.
+
+        Those credited on the most public records come first.
 
         Leaves out deactivated accounts and profiles whose name is withheld.
 
@@ -275,7 +277,9 @@ class FairDMHomeView(MVPHomeView):
         return self.most_credited(listed, self.people_limit)
 
     def get_organizations(self):
-        """Return organizations to name, those credited on the most public records first.
+        """Return organizations to name.
+
+        Those credited on the most public records come first.
 
         Returns:
             At most ``organization_limit`` organizations.
