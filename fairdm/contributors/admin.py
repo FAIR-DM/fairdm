@@ -1038,7 +1038,8 @@ class WithheldProfileAdmin(admin.ModelAdmin):
             self.message_user(
                 request,
                 _(
-                    "You may not look after the account of: %(names)s. Nothing was erased."
+                    "You may not look after the account of: %(names)s, "
+                    "so their details were kept."
                 )
                 % {"names": ", ".join(refused)},
                 level=messages.WARNING,
