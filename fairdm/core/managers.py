@@ -1,5 +1,7 @@
 """The querysets and the default manager shared by the four core record kinds."""
 
+from typing import Self
+
 from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import CharField, Count, Exists, OuterRef, Q
@@ -216,7 +218,7 @@ class RecordQuerySet(RecordLevelMixin, QuerySet):
     kind has. A kind's own queryset adds what only it needs.
     """
 
-    def with_metadata(self):
+    def with_metadata(self) -> Self:
         """Prefetch the descriptions, dates and identifiers.
 
         Returns:
