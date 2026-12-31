@@ -366,3 +366,32 @@ class TestWithEffectiveLocation:
             list(Measurement.all_objects.with_effective_location(None))
 
         assert len(several.captured_queries) == len(one.captured_queries)
+
+
+@pytest.mark.django_db
+class TestGetTypeCounts:
+    def test_counts_each_type_in_one_query(self, django_assert_num_queries):
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        ExampleMeasurementFactory.create_batch(
+            2, dataset=dataset, sample=RockSampleFactory(dataset=dataset)
+        )
+
+        with django_assert_num_queries(1):
+            counts = Measurement.all_objects.get_type_counts()
+
+        assert list(counts.values()) == [2]
+        assert [ct.model_class().__name__ for ct in counts] == ["ExampleMeasurement"]
+
+
+@pytest.mark.django_db
+class TestBulkCreateRefusesABareBaseRow:
+    def test_a_bare_measurement_is_refused_and_nothing_is_created(self):
+        dataset = DatasetFactory()
+        sample = RockSampleFactory(dataset=dataset)
+
+        with pytest.raises(ValidationError):
+            Measurement.all_objects.bulk_create(
+                [Measurement(dataset=dataset, sample=sample, name="Bare")]
+            )
+
+        assert Measurement.all_objects.count() == 0
