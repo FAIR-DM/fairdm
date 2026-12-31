@@ -93,6 +93,12 @@ A person who asks not to be named keeps their credits and loses their name.
 - **What it does**: In one transaction, locks the person, deletes the photo file the kept details still name, empties `details`, empties the `email` of the person's invitations, deletes the person's sign-in addresses and clears the person's `email`. The profile keeps the placeholder name and its credits, the `WithheldProfile` row stays so the name still counts as withheld, and the name can no longer be restored. The admin offers it to a superuser as the action **Erase the kept details and email of the selected profiles** on the withheld profiles. It asks for confirmation first and writes an entry in the admin history.
 - **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld.
 
+### {py:func}`~fairdm.contributors.services.withholding.delete_photo`
+
+- **Signature**: `delete_photo(name)`
+- **What it does**: Once the surrounding transaction commits, deletes the thumbnails made from the photo called `name` and then the photo file itself. `withhold` and `erase` use it, so a change that rolls back deletes nothing.
+- **Accepts**: `name`, the photo's name in the image field's storage.
+
 ### {py:class}`~fairdm.contributors.services.withholding.WithholdingRefused`
 
 - **Signature**: `WithholdingRefused`, an `Exception`.

@@ -88,9 +88,7 @@ class Withholding:
                     )
                 )
             photo = locked.image.name if locked.image else ""
-            photo_removable = bool(photo) and Person._meta.get_field(
-                "image"
-            ).storage.exists(photo)
+            photo_removable = bool(photo) and locked.image.storage.exists(photo)
             identifiers = ContributorIdentifier.objects.filter(related=locked)
             affiliations = Affiliation.objects.filter(person=locked)
             kept = WithheldProfile.objects.create(
@@ -241,7 +239,7 @@ class Withholding:
             if kept is None:
                 raise WithholdingRefused(_("This profile's name is not withheld."))
             photo = kept.details.get("image")
-            if photo and Person._meta.get_field("image").storage.exists(photo):
+            if photo and Person(image=photo).image.storage.exists(photo):
                 delete_photo(photo)
             kept.details = {}
             kept.save(update_fields=["details"])

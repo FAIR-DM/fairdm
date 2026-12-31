@@ -215,7 +215,7 @@ class TestWithholdingPersonalDetails:
     ):
         from easy_thumbnails.files import get_thumbnailer
 
-        storage, name = stored_photo
+        storage = stored_photo[0]
         subject.refresh_from_db()
         thumb = get_thumbnailer(subject.image).get_thumbnail({"size": (20, 20)}).name
         assert storage.exists(thumb)
