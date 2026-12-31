@@ -18,6 +18,7 @@ from fairdm.contrib.import_export.exports import (
     TableExport,
     format_for,
 )
+from fairdm.contrib.import_export.reader import FileReader
 from fairdm.registry import registry
 
 TYPES = [*registry.samples, *registry.measurements]
@@ -148,6 +149,16 @@ class TestExportResponse:
         make_record(RockSample)
         response, _schema = export_of(RockSample, RockSample.all_objects.all(), "csv")
         assert response.content.startswith(b"\xef\xbb\xbf")
+
+    @pytest.mark.parametrize("key", ["csv", "tsv"])
+    def test_a_name_that_could_run_as_a_formula_is_written_as_text_and_reads_back(
+        self, key, make_record, export_of
+    ):
+        make_record(RockSample, name="=HYPERLINK(1)")
+        response = export_of(RockSample, RockSample.all_objects.all(), key)[0]
+        assert b"'=HYPERLINK(1)" in response.content
+        headings, rows = FileReader.parse(response.content, key)[:2]
+        assert rows[0][headings.index("name")] == "=HYPERLINK(1)"
 
     def test_an_empty_optional_value_and_a_missing_location_give_empty_cells(
         self, make_record, export_of, read_back

@@ -372,12 +372,14 @@ the column is "filled with the sample's name" wherever the viewer may see that n
 
 **ADR:** none — local to this feature, nothing downstream inherits it
 
-### D12. Excel cells are always text, never formulas
+### D12. No cell of an exported file runs as a formula
 
-openpyxl turns a string that starts with `=` into a formula. A name typed by a contributor and
-downloaded by someone else would then run in their spreadsheet. The workbook writer stores every
-string as text. CSV and TSV are written unchanged: a leading quote would change the value an import
-reads back (FR-008), and the unchanged file is the round trip this feature exists for.
+openpyxl turns a string that starts with `=` into a formula, and a spreadsheet opens a CSV or TSV
+cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return as one. A name typed by a
+contributor and downloaded by someone else would then run in their spreadsheet. The workbook writer
+stores every string as text. The CSV and TSV writers put a single quote in front of such a cell, and
+a CSV or TSV import takes exactly one quote off a cell that is a quote followed by one of those
+characters (or by more quotes and then one), so a file the portal wrote reads back unchanged (FR-008).
 
 **ADR:** none — local to this feature, nothing downstream inherits it
 

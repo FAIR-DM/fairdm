@@ -21,6 +21,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+from .formulas import FormulaGuard
 from .widgets import render_cell
 
 SHEET_NAME_LIMIT = 31
@@ -28,6 +29,9 @@ SHEET_NAME_LIMIT = 31
 
 FORBIDDEN_IN_SHEET_NAME = re.compile(r"[\[\]:*?/\\]")
 """The characters Excel does not allow in a sheet's name."""
+
+TEXT_KEYS = ("csv", "tsv")
+"""The formats written as plain text, whose cells are guarded against formulas."""
 
 SAMPLE_COLUMNS = ("sample_name", "sample")
 """The columns that name a sample, written only for a sample the viewer may open."""
@@ -174,7 +178,11 @@ class TableExport:
         else:
             data = tablib.Dataset(headers=self.schema.headings)
             for row in rows:
-                data.append(row)
+                data.append(
+                    [FormulaGuard.neutralise(cell) for cell in row]
+                    if key in TEXT_KEYS
+                    else row
+                )
             payload = data.export(key)
             if isinstance(payload, str):
                 prefix = BYTE_ORDER_MARK if key == "csv" else ""
