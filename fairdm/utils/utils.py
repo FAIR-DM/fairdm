@@ -70,36 +70,6 @@ def get_subclasses(model):
     return [m for m in models if issubclass(m, model) and m != model]
 
 
-def get_inheritance_chain(model, base_model):
-    """Return the inheritance chain of a model up to a base model.
-
-    Walks the model's method resolution order and collects every model class that is a subclass
-    of ``base_model``.
-
-    Args:
-        model: The Django model class for which to determine the inheritance chain.
-        base_model: The base model class where the chain ends.
-
-    Returns:
-        The model classes in the chain, starting from ``model`` and ending at ``base_model``.
-
-    Example:
-        >>> class A(models.Model):
-        ...     pass
-        >>> class B(A):
-        ...     pass
-        >>> class C(B):
-        ...     pass
-        >>> get_inheritance_chain(C, A)
-        [C, B, A]
-    """
-    chain = []
-    for base in model.__mro__:
-        if hasattr(base, "_meta") and issubclass(base, base_model):
-            chain.append(base)
-    return chain
-
-
 def get_model_class(uuid: str):
     """Return the core model class a UUID belongs to.
 

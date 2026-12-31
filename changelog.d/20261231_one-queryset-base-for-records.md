@@ -6,3 +6,4 @@
 ### Removed
 
 - **Breaking for portal code: `fairdm.core.managers.PolymorphicManager` is removed.** Use `fairdm.db.models.PrefetchPolymorphicManager` where a custom manager for a sample or measurement type needs the same base.
+- **Breaking for portal code: `fairdm.utils.get_inheritance_chain()` is removed.** Call `get_inheritance_chain()` on the model, as in `Sample.get_inheritance_chain()`, which returns the same classes from the model up to its base.
