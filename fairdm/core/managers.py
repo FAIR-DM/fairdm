@@ -262,9 +262,9 @@ class PolymorphicRecordQuerySet(RecordQuerySet, PrefetchPolymorphicQuerySet):
     def bulk_create(self, objs, *args, **kwargs):
         """Create the records, refusing a bare base row as saving one does.
 
-        ``bulk_create`` sends no ``pre_save``, so a bare ``Sample`` or ``Measurement`` would
-        reach the database past the guard that refuses it. Each is put to the guard's own
-        receiver first.
+        ``bulk_create`` sends no ``pre_save``, so a bare ``Sample`` or ``Measurement``
+        would reach the database past the guard that refuses it. Each is put to the
+        guard's own receiver first.
 
         Args:
             objs: The records to create.

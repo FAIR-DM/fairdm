@@ -35,7 +35,7 @@ from .vocabularies import ABSTRACT, ISNI, collection_members
 
 
 class BaseModel(models.Model):
-    """Abstract base for the core records, adding an image, name, keywords, tags and options.
+    """Abstract base for the core records: image, name, keywords, tags and options.
 
     Attributes:
         PARENT_RECORDS: The records above this kind that a credit also holds it on, as

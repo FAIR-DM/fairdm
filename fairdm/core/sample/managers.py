@@ -83,7 +83,8 @@ class SampleQuerySet(LocatedQuerySet, DatasetRecordQuerySet):
 
         Args:
             sample: The sample to start from.
-            start: The relation end each level is matched on, ``"target"`` or ``"source"``.
+            start: The relation end each level is matched on, ``"target"`` or
+                ``"source"``.
             end: The relation end read from each matched relation.
             max_depth: The maximum depth to traverse. ``None`` is unlimited.
 
