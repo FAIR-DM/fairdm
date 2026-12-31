@@ -23,14 +23,14 @@ fairdm.conf.settings
 :maxdepth: 1
 
 fairdm.conf.redis_urls
+fairdm.conf.environment
 fairdm.conf.checks
-fairdm.conf.urls
 fairdm.conf.addons
 fairdm.conf.development
 fairdm.conf.setup
-fairdm.conf.environment
 fairdm.conf.contract
 fairdm.conf.celery
+fairdm.conf.urls
 ```
 
 ## Package Contents

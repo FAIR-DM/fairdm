@@ -1,0 +1,79 @@
+# {py:mod}`fairdm.contrib.import_export.formulas`
+
+```{py:module} fairdm.contrib.import_export.formulas
+```
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`FormulaGuard <fairdm.contrib.import_export.formulas.FormulaGuard>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} FormulaGuard
+:canonical: fairdm.contrib.import_export.formulas.FormulaGuard
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard
+```
+
+````{py:attribute} GUARD
+:canonical: fairdm.contrib.import_export.formulas.FormulaGuard.GUARD
+:value: >
+   "'"
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard.GUARD
+```
+
+````
+
+````{py:attribute} TRIGGERS
+:canonical: fairdm.contrib.import_export.formulas.FormulaGuard.TRIGGERS
+:value: >
+   ('=', '+', '-', '@', '\t', '\r')
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard.TRIGGERS
+```
+
+````
+
+````{py:method} guarded(text)
+:canonical: fairdm.contrib.import_export.formulas.FormulaGuard.guarded
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard.guarded
+```
+
+````
+
+````{py:method} neutralise(value)
+:canonical: fairdm.contrib.import_export.formulas.FormulaGuard.neutralise
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard.neutralise
+```
+
+````
+
+````{py:method} restore(value)
+:canonical: fairdm.contrib.import_export.formulas.FormulaGuard.restore
+:classmethod:
+
+```{autodoc2-docstring} fairdm.contrib.import_export.formulas.FormulaGuard.restore
+```
+
+````
+
+`````

@@ -13,10 +13,10 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.location.resources
-fairdm.location.coverage
-fairdm.location.forms
-fairdm.location.apps
 fairdm.location.managers
+fairdm.location.resources
+fairdm.location.apps
 fairdm.location.db
+fairdm.location.forms
+fairdm.location.coverage
 ```

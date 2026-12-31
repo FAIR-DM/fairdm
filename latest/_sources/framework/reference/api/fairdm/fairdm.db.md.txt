@@ -13,8 +13,8 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.db.signals
 fairdm.db.fields
-fairdm.db.models
+fairdm.db.signals
 fairdm.db.indexes
+fairdm.db.models
 ```

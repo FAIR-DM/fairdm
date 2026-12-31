@@ -51,6 +51,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.import_export.exports.FORBIDDEN_IN_SHEET_NAME
     :summary:
     ```
+* - {py:obj}`TEXT_KEYS <fairdm.contrib.import_export.exports.TEXT_KEYS>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.exports.TEXT_KEYS
+    :summary:
+    ```
 * - {py:obj}`SAMPLE_COLUMNS <fairdm.contrib.import_export.exports.SAMPLE_COLUMNS>`
   - ```{autodoc2-docstring} fairdm.contrib.import_export.exports.SAMPLE_COLUMNS
     :summary:
@@ -91,6 +95,16 @@
    'compile(...)'
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.exports.FORBIDDEN_IN_SHEET_NAME
+```
+
+````
+
+````{py:data} TEXT_KEYS
+:canonical: fairdm.contrib.import_export.exports.TEXT_KEYS
+:value: >
+   ('csv', 'tsv')
+
+```{autodoc2-docstring} fairdm.contrib.import_export.exports.TEXT_KEYS
 ```
 
 ````

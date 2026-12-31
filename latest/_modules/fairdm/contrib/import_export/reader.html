@@ -549,6 +549,8 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.formulas</span><span class="w"> </span><span class="kn">import</span> <span class="n">FormulaGuard</span>
+
 
 <div class="viewcode-block" id="FileProblem">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.contrib.import_export.reader.html#fairdm.contrib.import_export.reader.FileProblem">[docs]</a>
@@ -780,7 +782,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            fmt: ``csv`` or ``tsv``. A tab is never the delimiter of a ``csv``.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            An iterator of rows of text.</span>
+<span class="sd">            An iterator of rows of text, with the guard an export puts before a formula</span>
+<span class="sd">            removed.</span>
 <span class="sd">        """</span>
         <span class="n">text</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"tsv"</span><span class="p">:</span>
@@ -790,7 +793,8 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">delimiter</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">Sniffer</span><span class="p">()</span><span class="o">.</span><span class="n">sniff</span><span class="p">(</span><span class="n">text</span><span class="p">[:</span><span class="mi">4096</span><span class="p">],</span> <span class="n">delimiters</span><span class="o">=</span><span class="s2">",;"</span><span class="p">)</span><span class="o">.</span><span class="n">delimiter</span>
             <span class="k">except</span> <span class="n">csv</span><span class="o">.</span><span class="n">Error</span><span class="p">:</span>
                 <span class="n">delimiter</span> <span class="o">=</span> <span class="s2">","</span>
-        <span class="k">return</span> <span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="n">delimiter</span><span class="p">)</span></div>
+        <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">),</span> <span class="n">delimiter</span><span class="o">=</span><span class="n">delimiter</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">([</span><span class="n">FormulaGuard</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FileReader.read_xlsx">
