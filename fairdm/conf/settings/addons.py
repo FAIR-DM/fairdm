@@ -72,6 +72,10 @@ MVP_CONFIG = {
     # are `fairdm/static/brand/pwa/`, drawn from `brand/icon.svg` by
     # `manage.py mvp_pwa_icons`.
     "pwa": {"theme_color": "#F3F6F8"},
+    # Bootstrap Icons 1.13.1, the release django-mvp names, served from the portal's
+    # own static files rather than a public CDN, so a page sends no visitor's address
+    # elsewhere and works offline. The font files sit beside it in `fonts/`.
+    "icon_stylesheet": "libs/bootstrap-icons/bootstrap-icons.min.css",
 }
 
 # Addresses a person who has not agreed to a required document can still reach. Without this

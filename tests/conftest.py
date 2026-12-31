@@ -241,27 +241,6 @@ BROWSER_TIMEOUT_MS = 20_000
 #: on a busy machine, so it gets longer than an action does.
 BROWSER_NAVIGATION_TIMEOUT_MS = 60_000
 
-VENDORED = Path(__file__).resolve().parent / "fixtures" / "vendor"
-
-_ICONS = r"https://cdn\.jsdelivr\.net/npm/bootstrap-icons@1\.13\.1/font/"
-
-#: What the browser tests serve in place of the hosts a page asks for, so no browser
-#: test needs the network: ``(address pattern, file to send, content type)``. The
-#: pattern matches the whole URL. Each file is a copy of the published release, and
-#: the page's integrity hash is checked against it.
-STAND_INS = (
-    (
-        re.compile(_ICONS + r"bootstrap-icons\.min\.css"),
-        VENDORED / "bootstrap-icons.min.css",
-        "text/css",
-    ),
-    (
-        re.compile(_ICONS + r"fonts/bootstrap-icons\.woff2(?:\?.*)?"),
-        VENDORED / "bootstrap-icons.woff2",
-        "font/woff2",
-    ),
-)
-
 #: Every web address that is not on this machine. Only these go through Python: a
 #: test that waits with ``wait_until`` does not run Playwright, so a request held for
 #: Python's answer would stall until the test's next browser call.
@@ -321,35 +300,17 @@ def wait_until_still(page):
 def answer_request(route, request, external):
     """Answer one request a browser context makes.
 
-    Only requests to other machines reach this function (see ``OFF_THIS_MACHINE``).
-    One to an address in ``STAND_INS`` is answered from the repository. Any other is
-    refused and recorded in ``external``, which fails the test when it ends, so a page
-    cannot reach the network without a test noticing.
+    Only requests to other machines reach this function (see
+    ``OFF_THIS_MACHINE``). Each is refused and recorded in ``external``, which
+    fails the test when it ends, so a page cannot reach the network without a
+    test noticing.
 
     Args:
         route: The Playwright route for the request.
         request: The Playwright request.
         external: A list that collects ``"METHOD url"`` for each refused request.
     """
-    url = request.url
-    for pattern, path, content_type in STAND_INS:
-        if pattern.fullmatch(url):
-            try:
-                body = path.read_bytes()
-            except OSError as error:
-                # An unanswered route hangs the page until its timeout and hides why.
-                external.append(
-                    f"{request.method} {url} (stand-in unreadable: {error})"
-                )
-                route.abort("failed")
-                return
-            route.fulfill(
-                body=body,
-                content_type=content_type,
-                headers={"access-control-allow-origin": "*"},
-            )
-            return
-    external.append(f"{request.method} {url}")
+    external.append(f"{request.method} {request.url}")
     route.abort("blockedbyclient")
 
 
@@ -459,8 +420,8 @@ def _browser_defaults(request, monkeypatch):
     monkeypatch.setattr(browser, "new_page", configured_page)
     yield
     assert not external, (
-        "the browser test reached the network. Vendor what the page asks for "
-        "(see STAND_INS in tests/conftest.py): " + ", ".join(external)
+        "the browser test reached the network. Serve what the page asks for from "
+        "the portal's static files (fairdm/static/libs/): " + ", ".join(external)
     )
 
 
