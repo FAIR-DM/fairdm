@@ -39,6 +39,7 @@ class PortalRoles:
             "auth.view_group",
             "contributors.view_person",
             "contributors.change_person",
+            "contributors.view_withheldprofile",
             "identity.change_identity",
             "identity.view_authority",
             "identity.change_authority",
@@ -136,6 +137,7 @@ class PortalRoles:
         permissions=(
             "contributors.view_person",
             "contributors.change_person",
+            "contributors.view_withheldprofile",
             "contributors.view_organization",
             "contributors.change_organization",
             "contributors.view_affiliation",

@@ -207,18 +207,19 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 3. **Given** "Don't list me", **When** the community manager keeps the profile as it is, or **Given** "This isn't me", **When** they mark it dealt with, **Then** the answer is recorded as reviewed with who reviewed it and nothing else changes.
 4. **Given** a profile somebody can now sign in to, **When** the community manager tries to withhold its name, **Then** it is refused, and the answer can only be kept or dealt with.
 
-### US-15 — A superuser erases what was kept of a withheld name — **delivered**
+### US-15 — A community manager erases what was kept of a withheld name — **delivered**
 
 Delivered in https://github.com/FAIR-DM/fairdm/pull/1079
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/937
 
-On the withheld profiles in the administration, a superuser erases what was kept of a profile whose owner asks to be forgotten.
+On the withheld profiles in the administration, a community manager erases what was kept of a profile whose owner asks to be forgotten.
 
 **Acceptance scenarios**
 
-1. **Given** a withheld profile, **When** the community manager erases its kept details, **Then** the kept name, other names, biography, links, personal identifiers and affiliations, any photo file the details still name, and every email address held for the profile are deleted after a confirmation, the profile keeps the placeholder name and its credits, and the name can never be restored.
-2. **Given** a person who is not a superuser, **When** they open the withheld profiles, **Then** they are offered no action to erase.
+1. **Given** a withheld profile, **When** the community manager erases its kept details, **Then** the kept name, other names, biography, links, personal identifiers and affiliations, any photo file the details still name, and every email address held for the profile are deleted after a confirmation, the profile keeps the placeholder name and its credits, and the name can never be restored. The erase is recorded in the activity history, naming who erased whom, and when it cannot be recorded nothing is erased.
+2. **Given** a superuser, another holder of a shipped role or the community manager's own profile, **When** a community manager tries to erase its kept details, **Then** nothing is erased, and the message names the profile. A superuser may erase any.
+3. **Given** a person who holds neither the Community Manager nor the Portal Administrator role and is not a superuser, **When** they open the withheld profiles, **Then** they are offered no action to erase.
 
 ## Behaviour
 

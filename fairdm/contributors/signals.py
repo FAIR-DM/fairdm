@@ -30,6 +30,7 @@ class AccountCare:
         MERGED: The verb for a person merged into another.
         CLAIM_APPROVED: The verb for an approved claim.
         CLAIM_DECLINED: The verb for a declined claim.
+        ERASED: The verb for the kept details of a withheld name erased.
     """
 
     EMAIL_CHANGED = "changed the email address of"
@@ -38,6 +39,7 @@ class AccountCare:
     MERGED = "merged into"
     CLAIM_APPROVED = "approved the claim of"
     CLAIM_DECLINED = "declined the claim of"
+    ERASED = "erased the kept details of"
 
     @classmethod
     def record(cls, actor, verb, target, description=""):

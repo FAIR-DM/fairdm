@@ -51,11 +51,11 @@ Some of django-activity-stream's views show actions that are not public, to anyo
 
 ## Account care
 
-A Community Manager or Portal Administrator changing another person's email address, deactivating or reactivating an account, merging a person into another and deciding a claim are recorded too, with the person who acted as the actor and the person acted on as the target. The description names a profile only where neither of them does, such as the profile merged away. It never holds an email address.
+A Community Manager or Portal Administrator changing another person's email address, deactivating or reactivating an account, merging a person into another and deciding a claim, and erasing the kept details of a withheld name are recorded too, with the person who acted as the actor and the person acted on as the target. The description names a profile only where neither of them does, such as the profile merged away. It never holds an email address.
 
 The contributors app sends `fairdm.contributors.signals.account_care_done` for each of these through `AccountCare.record`, inside the transaction of the action. `fairdm.contrib.activity.receivers.record_account_care` listens and writes the action. Unlike the lines above, a failure to write it is not logged and forgotten: `AccountCare.record` raises `AccountCareNotRecorded` and the action is rolled back, so no account is changed without a record. A portal without `fairdm.contrib.activity` has no listener, and account care works with no history.
 
-The verbs are the constants of `AccountCare`: `EMAIL_CHANGED`, `DEACTIVATED`, `REACTIVATED`, `MERGED`, `CLAIM_APPROVED` and `CLAIM_DECLINED`.
+The verbs are the constants of `AccountCare`: `EMAIL_CHANGED`, `DEACTIVATED`, `REACTIVATED`, `MERGED`, `CLAIM_APPROVED`, `CLAIM_DECLINED` and `ERASED`.
 
 ## Gathering the lines
 

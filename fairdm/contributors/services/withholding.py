@@ -15,6 +15,7 @@ from ..models import (
     Person,
     WithheldProfile,
 )
+from ..signals import AccountCare
 
 WITHHELD_NAME = gettext_lazy("Name withheld")
 """The name a withheld profile shows to every reader."""
@@ -222,7 +223,7 @@ class Withholding:
         self.person.refresh_from_db()
         return self.person
 
-    def erase(self) -> None:
+    def erase(self, by: Person | None = None) -> None:
         """Remove the kept details and every email address held for good.
 
         For a person who asks to be forgotten. The email on the profile, on its
@@ -230,8 +231,13 @@ class Withholding:
         keeps the placeholder name and its credits, and the name can no longer be
         restored.
 
+        Args:
+            by: The person who erases. Their act is recorded as account care, and when
+                it cannot be recorded nothing is erased.
+
         Raises:
             WithholdingRefused: The name is not withheld.
+            AccountCareNotRecorded: The act could not be recorded, so nothing changed.
         """
         with transaction.atomic():
             locked = Person.objects.select_for_update().get(pk=self.person.pk)
@@ -247,4 +253,6 @@ class Withholding:
             EmailAddress.objects.filter(user=locked).delete()
             locked.email = None
             locked.save(update_fields=["email"])
+            if by is not None:
+                AccountCare.record(by, AccountCare.ERASED, locked)
         self.person.refresh_from_db()

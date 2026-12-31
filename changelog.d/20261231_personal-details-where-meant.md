@@ -8,4 +8,4 @@
 
 ### Added
 
-- `Withholding.erase()` and an admin action on withheld profiles delete the kept details and every email address held for the person for good, for a person who asks to be forgotten. A superuser runs it after a confirmation page.
+- `Withholding.erase()` and an admin action on withheld profiles delete the kept details and every email address held for the person for good, for a person who asks to be forgotten. A Community Manager, a Portal Administrator or a superuser runs it after a confirmation page, under the rules for looking after accounts: never for a superuser, another role holder or oneself, and every erase is recorded in the activity history. The Community Manager and Portal Administrator roles can open the list of withheld profiles.

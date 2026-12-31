@@ -89,9 +89,10 @@ A person who asks not to be named keeps their credits and loses their name.
 
 ### {py:meth}`~fairdm.contributors.services.withholding.Withholding.erase`
 
-- **Signature**: `erase()`
-- **What it does**: In one transaction, locks the person, deletes the photo file the kept details still name, empties `details`, empties the `email` of the person's invitations, deletes the person's sign-in addresses and clears the person's `email`. The profile keeps the placeholder name and its credits, the `WithheldProfile` row stays so the name still counts as withheld, and the name can no longer be restored. The admin offers it to a superuser as the action **Erase the kept details and email of the selected profiles** on the withheld profiles. It asks for confirmation first and writes an entry in the admin history.
-- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld.
+- **Signature**: `erase(by=None)`
+- **What it does**: In one transaction, locks the person, deletes the photo file the kept details still name, empties `details`, empties the `email` of the person's invitations, deletes the person's sign-in addresses and clears the person's `email`. The profile keeps the placeholder name and its credits, the `WithheldProfile` row stays so the name still counts as withheld, and the name can no longer be restored. With `by`, it sends `AccountCare.ERASED` through `AccountCare.record` inside the transaction, so the activity history names who erased whom, and a failure to record undoes the erase. The admin offers it as the action **Erase the kept details and email of the selected profiles** on the withheld profiles, to a superuser and to a holder of the Community Manager or Portal Administrator role. It asks for confirmation first and writes an entry in the admin history. The action follows `Person.may_be_cared_for_by`: a holder of those roles may not erase for a superuser, another role holder or themselves, and each such profile is skipped and named in the message.
+- **Accepts**: `by`, the person who erases, or `None`.
+- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld, and `AccountCareNotRecorded` when `by` is given and the act could not be recorded.
 
 ### {py:func}`~fairdm.contributors.services.withholding.delete_photo`
 

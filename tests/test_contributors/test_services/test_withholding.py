@@ -610,12 +610,37 @@ class TestWithheldProfileAdmin:
                 assert value not in response.content.decode()
 
 
+@pytest.fixture
+def care_giver(db):
+    """A Community Manager."""
+    from django.contrib.auth.models import Group
+
+    from fairdm.portal_roles import PortalRoles
+
+    PortalRoles.reconcile()
+    manager = PersonFactory(is_active=True, is_claimed=True)
+    manager.groups.add(Group.objects.get(name=PortalRoles.COMMUNITY_MANAGER.name))
+    return manager
+
+
+def withheld_profile(person):
+    """Give a person the placeholder name and kept details of a withheld profile."""
+    return WithheldProfile.objects.create(
+        person=person, details={"name": "Kept Name", "identifiers": []}
+    )
+
+
 @pytest.mark.django_db
 class TestEraseAction:
-    def erase(self, client, kept, **extra):
+    def erase(self, client, *kept, **extra):
         return client.post(
             reverse("admin:contributors_withheldprofile_changelist"),
-            {"action": "erase_details", "_selected_action": [kept.pk], **extra},
+            {
+                "action": "erase_details",
+                "_selected_action": [k.pk for k in kept],
+                **extra,
+            },
+            follow=True,
         )
 
     def withheld(self, subject, decider):
@@ -646,7 +671,99 @@ class TestEraseAction:
         assert kept.details == {}
         assert LogEntry.objects.filter(object_id=str(kept.pk)).exists()
 
-    def test_somebody_who_is_not_a_superuser_cannot_erase(
+    def test_a_community_manager_opens_the_screen_and_erases_for_an_ordinary_member(
+        self, client, care_giver, subject, decider
+    ):
+        client.force_login(care_giver)
+        kept = self.withheld(subject, decider)
+
+        screen = client.get(reverse("admin:contributors_withheldprofile_changelist"))
+        self.erase(client, kept, confirm_erase="yes")
+
+        assert screen.status_code == 200
+        kept.refresh_from_db()
+        assert kept.details == {}
+
+    def test_the_erase_is_recorded_with_who_erased_whom(
+        self, client, care_giver, subject, decider
+    ):
+        from actstream.models import Action
+
+        from fairdm.contributors.signals import AccountCare
+
+        client.force_login(care_giver)
+        kept = self.withheld(subject, decider)
+
+        self.erase(client, kept, confirm_erase="yes")
+
+        recorded = Action.objects.get(verb=AccountCare.ERASED)
+        assert recorded.actor == care_giver
+        assert recorded.target == subject
+
+    @pytest.mark.parametrize("who", ["superuser", "role holder", "themselves"])
+    def test_a_community_manager_is_refused_on_who_account_care_refuses_and_it_is_said(
+        self, client, care_giver, decider, who
+    ):
+        from django.contrib.auth.models import Group
+
+        from fairdm.portal_roles import PortalRoles
+
+        if who == "themselves":
+            person = care_giver
+        else:
+            person = PersonFactory(is_active=True, is_claimed=False)
+            if who == "superuser":
+                person.is_superuser = True
+                person.save()
+            else:
+                person.groups.add(Group.objects.get(name=PortalRoles.DATA_CURATOR.name))
+        kept = withheld_profile(person)
+        client.force_login(care_giver)
+
+        response = self.erase(client, kept, confirm_erase="yes")
+
+        kept.refresh_from_db()
+        assert kept.details
+        assert person.name in " ".join(str(m) for m in response.context["messages"])
+
+    def test_the_people_a_community_manager_may_help_are_erased_and_the_others_named(
+        self, client, care_giver, subject, decider
+    ):
+        client.force_login(care_giver)
+        ordinary = self.withheld(subject, decider)
+        refused = withheld_profile(care_giver)
+
+        self.erase(client, ordinary, refused, confirm_erase="yes")
+
+        ordinary.refresh_from_db()
+        refused.refresh_from_db()
+        assert ordinary.details == {}
+        assert refused.details
+
+    def test_a_record_that_cannot_be_written_undoes_the_erase(
+        self, client, care_giver, subject, decider
+    ):
+        from fairdm.contributors.signals import account_care_done
+
+        def fail(sender, **kwargs):
+            raise RuntimeError("history is down")
+
+        client.force_login(care_giver)
+        kept = self.withheld(subject, decider)
+        subject.email = "zelda@quillfeather.example.org"
+        subject.save()
+        account_care_done.connect(fail, dispatch_uid="test-erase-fails")
+        try:
+            self.erase(client, kept, confirm_erase="yes")
+        finally:
+            account_care_done.disconnect(dispatch_uid="test-erase-fails")
+
+        kept.refresh_from_db()
+        subject.refresh_from_db()
+        assert kept.details
+        assert subject.email == "zelda@quillfeather.example.org"
+
+    def test_somebody_who_does_not_look_after_accounts_cannot_erase(
         self, client, subject, decider
     ):
         from django.contrib.auth.models import Permission

@@ -985,15 +985,21 @@ class WithheldProfileAdmin(admin.ModelAdmin):
     actions = ["erase_details"]
 
     def has_erase_permission(self, request):
-        """Allow only a superuser to erase kept details, which cannot be undone."""
-        return request.user.is_superuser
+        """Allow a superuser, or somebody who looks after accounts, to erase details."""
+        return request.user.is_superuser or PortalRoles.cares_for_accounts(request.user)
 
     @admin.action(
         description=_("Erase the kept details and email of the selected profiles"),
         permissions=["erase"],
     )
     def erase_details(self, request, queryset):
-        """Ask for confirmation, then erase what was kept of each selected profile."""
+        """Ask for confirmation, then erase what was kept of each profile allowed.
+
+        Erasing is account care, so it follows the same rule as the other account care:
+        nobody erases for a superuser, another role holder or themselves unless they
+        are a superuser. A profile the rule refuses is skipped and named.
+        """
+        kept_profiles = queryset.select_related("person")
         if "confirm_erase" not in request.POST:
             return TemplateResponse(
                 request,
@@ -1002,24 +1008,41 @@ class WithheldProfileAdmin(admin.ModelAdmin):
                     **self.admin_site.each_context(request),
                     "title": _("Erase the kept details?"),
                     "opts": self.model._meta,
-                    "profiles": queryset.select_related("person"),
+                    "profiles": kept_profiles,
                     "action_checkbox_name": helpers.ACTION_CHECKBOX_NAME,
                 },
             )
-        count = 0
-        for kept in queryset.select_related("person"):
-            Withholding(kept.person).erase()
+        erased, refused = 0, []
+        for kept in kept_profiles:
+            if not kept.person.may_be_cared_for_by(request.user):
+                refused.append(str(kept.person))
+                continue
+            try:
+                Withholding(kept.person).erase(by=request.user)
+            except AccountCareNotRecorded as failure:
+                self.message_user(request, str(failure), level=messages.ERROR)
+                return
             self.log_change(request, kept, _("Erased the kept details and email."))
-            count += 1
-        self.message_user(
-            request,
-            ngettext(
-                "The kept details of %(count)d profile was erased.",
-                "The kept details of %(count)d profiles were erased.",
-                count,
+            erased += 1
+        if erased:
+            self.message_user(
+                request,
+                ngettext(
+                    "The kept details of %(count)d profile was erased.",
+                    "The kept details of %(count)d profiles were erased.",
+                    erased,
+                )
+                % {"count": erased},
             )
-            % {"count": count},
-        )
+        if refused:
+            self.message_user(
+                request,
+                _(
+                    "You may not look after the account of: %(names)s. Nothing was erased."
+                )
+                % {"names": ", ".join(refused)},
+                level=messages.WARNING,
+            )
 
     def has_add_permission(self, request):
         """Never allow adding a record."""
