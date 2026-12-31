@@ -1,16 +1,11 @@
 """QuerySet for samples, with helpers that load related records and traverse sample hierarchies."""
 
-from polymorphic.managers import PolymorphicQuerySet
-
-from fairdm.core.managers import (
-    PolymorphicManager,
-    RecordVisibilityMixin,
-    ReleasedRecordsManager,
-)
+from fairdm.core.managers import DatasetRecordQuerySet, ReleasedRecordsManager
+from fairdm.db.models import PrefetchPolymorphicManager
 from fairdm.location.managers import LocatedQuerySet
 
 
-class SampleQuerySet(LocatedQuerySet, RecordVisibilityMixin, PolymorphicQuerySet):
+class SampleQuerySet(LocatedQuerySet, DatasetRecordQuerySet):
     """QuerySet for samples, whose methods chain with the standard queryset operations.
 
     ``inside()``, ``within_distance()`` and ``nearest()`` find samples by their location.
@@ -47,18 +42,6 @@ class SampleQuerySet(LocatedQuerySet, RecordVisibilityMixin, PolymorphicQuerySet
         """
         return self.prefetch_related("keywords")
 
-    def with_metadata(self):
-        """Prefetch the descriptions, dates and identifiers.
-
-        Returns:
-            The queryset with the prefetches applied.
-        """
-        return self.prefetch_related(
-            "descriptions",
-            "dates",
-            "identifiers",
-        )
-
     def by_relationship(self, related_to=None, relationship_type=None):
         """Filter samples by their relationship to another sample.
 
@@ -91,13 +74,56 @@ class SampleQuerySet(LocatedQuerySet, RecordVisibilityMixin, PolymorphicQuerySet
 
         return self.filter(id__in=sample_ids)
 
+    def walk(self, sample, start, end, max_depth=None):
+        """Return the samples reached from a sample along ``child_of`` relations.
+
+        The one breadth-first traversal behind :meth:`get_descendants` and
+        :meth:`get_ancestors`, which suits moderate depths. A ``SampleRelation`` has
+        ``source`` as the child and ``target`` as the parent.
+
+        Args:
+            sample: The sample to start from.
+            start: The relation end each level is matched on, ``"target"`` or ``"source"``.
+            end: The relation end read from each matched relation.
+            max_depth: The maximum depth to traverse. ``None`` is unlimited.
+
+        Returns:
+            A queryset of the samples reached.
+        """
+        from .models import SampleRelation
+
+        if max_depth is not None and max_depth <= 0:
+            return self.none()
+
+        reached = set()
+        visited = {sample.id}
+        current_level = {sample.id}
+        depth = 0
+
+        while current_level and (max_depth is None or depth < max_depth):
+            next_level = set(
+                SampleRelation.objects.filter(
+                    **{f"{start}_id__in": current_level, "type": "child_of"}
+                ).values_list(f"{end}_id", flat=True)
+            )
+            next_level -= visited
+            if not next_level:
+                break
+            reached |= next_level
+            visited |= next_level
+            current_level = next_level
+            depth += 1
+
+        if not reached:
+            return self.none()
+
+        return self.filter(id__in=reached)
+
     def get_descendants(self, sample, max_depth=None):
         """Return the descendants of a sample in the hierarchy.
 
-        The single traversal implementation for descendants, which ``Sample.get_descendants()``
-        delegates to. A ``SampleRelation`` has ``source`` as the child and ``target`` as the
-        parent, so the walk goes from each level's ``target`` to its ``source``. It is an iterative
-        breadth-first search, which suits moderate depths.
+        ``Sample.get_descendants()`` delegates to it. The walk goes from each level's
+        ``target`` to its ``source``.
 
         Args:
             sample: The sample to find descendants of.
@@ -106,47 +132,13 @@ class SampleQuerySet(LocatedQuerySet, RecordVisibilityMixin, PolymorphicQuerySet
         Returns:
             A queryset of the descendant samples.
         """
-        from .models import SampleRelation
-
-        if max_depth is not None and max_depth <= 0:
-            return self.none()
-
-        descendant_ids = set()
-        visited = {sample.id}
-        current_level = {sample.id}
-        depth = 0
-
-        while current_level:
-            if max_depth is not None and depth >= max_depth:
-                break
-
-            next_level = set(
-                SampleRelation.objects.filter(
-                    target_id__in=current_level, type="child_of"
-                ).values_list("source_id", flat=True)
-            )
-
-            next_level = next_level - visited
-
-            if not next_level:
-                break
-
-            descendant_ids.update(next_level)
-            visited.update(next_level)
-            current_level = next_level
-            depth += 1
-
-        if not descendant_ids:
-            return self.none()
-
-        return self.filter(id__in=descendant_ids)
+        return self.walk(sample, "target", "source", max_depth)
 
     def get_ancestors(self, sample, max_depth=None):
         """Return the ancestors of a sample in the hierarchy.
 
-        The single traversal implementation for ancestors, which ``Sample.get_ancestors()``
-        delegates to. It walks the reverse direction of ``get_descendants()``, from each level's
-        ``source`` to its ``target``, as an iterative breadth-first search.
+        ``Sample.get_ancestors()`` delegates to it. The walk goes the other way from
+        :meth:`get_descendants`, from each level's ``source`` to its ``target``.
 
         Args:
             sample: The sample to find ancestors of.
@@ -155,44 +147,11 @@ class SampleQuerySet(LocatedQuerySet, RecordVisibilityMixin, PolymorphicQuerySet
         Returns:
             A queryset of the ancestor samples.
         """
-        from .models import SampleRelation
-
-        if max_depth is not None and max_depth <= 0:
-            return self.none()
-
-        ancestor_ids = set()
-        visited = {sample.id}
-        current_level = {sample.id}
-        depth = 0
-
-        while current_level:
-            if max_depth is not None and depth >= max_depth:
-                break
-
-            next_level = set(
-                SampleRelation.objects.filter(
-                    source_id__in=current_level, type="child_of"
-                ).values_list("target_id", flat=True)
-            )
-
-            next_level = next_level - visited
-
-            if not next_level:
-                break
-
-            ancestor_ids.update(next_level)
-            visited.update(next_level)
-            current_level = next_level
-            depth += 1
-
-        if not ancestor_ids:
-            return self.none()
-
-        return self.filter(id__in=ancestor_ids)
+        return self.walk(sample, "source", "target", max_depth)
 
 
 class SampleManager(
     ReleasedRecordsManager,
-    PolymorphicManager.from_queryset(SampleQuerySet),  # type: ignore[misc]
+    PrefetchPolymorphicManager.from_queryset(SampleQuerySet),  # type: ignore[misc]
 ):
     """The default manager for ``Sample``: samples released to everyone."""

@@ -2,8 +2,6 @@
 
 from typing import Any
 
-from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count
 from django.utils.translation import gettext, ngettext
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import RedirectView
@@ -328,23 +326,16 @@ class Overview(TypedOverviewPlugin):
             ``key`` is the model's label, which each listed measurement carries as
             ``type_key``.
         """
-        rows = (
-            self.get_visible_measurements()
-            .values("polymorphic_ctype")
-            .annotate(n=Count("pk"))
-            .order_by("-n", "polymorphic_ctype")
-        )
         types = []
-        for row in rows:
-            model = ContentType.objects.get_for_id(
-                row["polymorphic_ctype"]
-            ).model_class()
+        counts = self.get_visible_measurements().get_type_counts()
+        for content_type, count in counts.items():
+            model = content_type.model_class()
             if model is not None:
                 types.append(
                     {
                         "key": model._meta.label_lower,
                         "label": sentence_case(model._meta.verbose_name_plural),
-                        "n": row["n"],
+                        "n": count,
                     }
                 )
         return types

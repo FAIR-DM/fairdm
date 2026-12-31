@@ -185,13 +185,12 @@ class FairDMHomeView(MVPHomeView):
             A dict with ``shown``, at most ``record_type_limit`` types each with a ``name``,
             ``description``, ``count`` and ``url``, and ``more``, how many were left out.
         """
-        seen = dict(
-            base.all_objects.visible_to(None)
-            .non_polymorphic()
-            .order_by()
-            .values_list("polymorphic_ctype__model")
-            .annotate(count=Count("pk"))
-        )
+        seen = {
+            content_type.model_class(): count
+            for content_type, count in base.all_objects.visible_to(None)
+            .get_type_counts()
+            .items()
+        }
         types = []
         for model in models:
             config = registry.get_for_model(model)
@@ -206,7 +205,7 @@ class FairDMHomeView(MVPHomeView):
                 {
                     "name": config.get_verbose_name_plural(),
                     "description": description,
-                    "count": seen.get(model._meta.model_name, 0),
+                    "count": seen.get(model, 0),
                     "url": url,
                 }
             )

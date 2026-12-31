@@ -17,7 +17,6 @@ from shortuuid.django_fields import ShortUUIDField
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
-from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
 from ..abstract import (
@@ -26,7 +25,7 @@ from ..abstract import (
     AbstractIdentifier,
     VisibleModel,
 )
-from ..managers import RecordLevelMixin, ReleasedRecordsManager
+from ..managers import RecordQuerySet, ReleasedRecordsManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -129,7 +128,7 @@ class DatasetLiteratureRelation(models.Model):
         return f"{self.dataset} {self.get_relationship_type_display()} {self.literature_item}"
 
 
-class DatasetQuerySet(RecordLevelMixin, QuerySet):
+class DatasetQuerySet(RecordQuerySet):
     """QuerySet for datasets, with helpers that load related records in a bounded number of queries.
 
     None of the methods widens an already-narrowed query. ``Dataset.objects`` excludes private
@@ -207,13 +206,7 @@ class DatasetQuerySet(RecordLevelMixin, QuerySet):
         Returns:
             The queryset with the prefetches applied.
         """
-        return self.prefetch_related(
-            "descriptions",
-            "dates",
-            "identifiers",
-            "contributors",
-            "keywords",
-        )
+        return super().with_metadata().prefetch_related("contributors", "keywords")
 
 
 class DatasetManager(
@@ -240,6 +233,7 @@ class Dataset(VisibleModel):
     DATE_TYPES = f"{DATE_TYPES}/dataset"
     DESCRIPTION_TYPES = f"{DESCRIPTION_TYPES}/dataset"
     IDENTIFIER_TYPES = f"{IDENTIFIER_TYPES}/dataset"
+    PARENT_RECORDS = (("project.Project", "project_id"),)
 
     # `objects` is declared first, so Django takes it as `_default_manager`.
     objects = DatasetManager()  # type: ignore[misc]

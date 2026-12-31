@@ -3,17 +3,13 @@
 from django.contrib.gis.db.models import PointField
 from django.contrib.gis.db.models.functions import Distance
 from django.db.models import Case, F, When
-from polymorphic.managers import PolymorphicQuerySet
 
-from fairdm.core.managers import (
-    PolymorphicManager,
-    RecordVisibilityMixin,
-    ReleasedRecordsManager,
-)
+from fairdm.core.managers import DatasetRecordQuerySet, ReleasedRecordsManager
+from fairdm.db.models import PrefetchPolymorphicManager
 from fairdm.location.managers import Spatial
 
 
-class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):
+class MeasurementQuerySet(DatasetRecordQuerySet):
     """QuerySet for measurements, whose methods chain with the standard queryset operations.
 
     ``with_related()`` prefetches direct relationships without deep nesting, which views add
@@ -151,21 +147,9 @@ class MeasurementQuerySet(RecordVisibilityMixin, PolymorphicQuerySet):
             .order_by(F("distance").asc(nulls_last=True))
         )
 
-    def with_metadata(self):
-        """Prefetch the descriptions, dates and identifiers.
-
-        Returns:
-            The queryset with the prefetches applied.
-        """
-        return self.prefetch_related(
-            "descriptions",
-            "dates",
-            "identifiers",
-        )
-
 
 class MeasurementManager(
     ReleasedRecordsManager,
-    PolymorphicManager.from_queryset(MeasurementQuerySet),  # type: ignore[misc]
+    PrefetchPolymorphicManager.from_queryset(MeasurementQuerySet),  # type: ignore[misc]
 ):
     """The default manager for ``Measurement``: those released to everyone."""

@@ -1,10 +1,12 @@
-"""Polymorphic manager and the record-visibility queryset mixin shared by the core record types."""
+"""The querysets and the default manager shared by the four core record kinds."""
 
+from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import CharField, Count, Exists, OuterRef, Q
 from django.db.models.functions import Cast
-from polymorphic import managers
+from django.db.models.signals import pre_save
 
+from fairdm.db.models import PrefetchPolymorphicQuerySet, QuerySet
 from fairdm.utils.choices import Visibility
 
 
@@ -28,35 +30,6 @@ def released_to_everyone(prefix: str = "") -> Q:
             f"{prefix}dataset__published": True,
         }
     )
-
-
-class PolymorphicManager(managers.PolymorphicManager):
-    """Polymorphic manager that can count records per child type."""
-
-    def get_type_counts(self):
-        """Count the records of each polymorphic child type.
-
-        Returns:
-            A dictionary mapping each child model class to the number of
-            records of that type.
-        """
-        type_counts = (
-            self.get_queryset()
-            .values("polymorphic_ctype")
-            .annotate(count=Count("id"))
-            .order_by()
-        )
-
-        content_type_ids = [entry["polymorphic_ctype"] for entry in type_counts]
-        content_types = ContentType.objects.filter(id__in=content_type_ids).in_bulk()
-        content_type_map = {
-            ct_id: content_types[ct_id].model_class() for ct_id in content_type_ids
-        }
-
-        return {
-            content_type_map[entry["polymorphic_ctype"]]: entry["count"]
-            for entry in type_counts
-        }
 
 
 class RecordLevelMixin:
@@ -126,8 +99,6 @@ class RecordLevelMixin:
             None for a visitor or an inactive user.
         """
         from fairdm.contributors.models import Contribution
-        from fairdm.core.dataset.models import Dataset
-        from fairdm.core.project.models import Project
 
         if user is None or not (user.is_authenticated and user.is_active):
             return self.none()
@@ -141,23 +112,14 @@ class RecordLevelMixin:
                 )
             )
 
-        project_type = ContentType.objects.get_for_model(Project)
-        dataset_type = ContentType.objects.get_for_model(Dataset)
         if hasattr(self.model, "polymorphic_ctype"):
-            own = holds(OuterRef("polymorphic_ctype_id"), "pk")
-        elif self.model._meta.model_name == "dataset":
-            own = holds(dataset_type, "pk")
+            condition = holds(OuterRef("polymorphic_ctype_id"), "pk")
         else:
-            own = holds(project_type, "pk")
-        if self.model._meta.model_name == "project":
-            return self.filter(own)
-        if self.model._meta.model_name == "dataset":
-            return self.filter(own | holds(project_type, "project_id"))
-        return self.filter(
-            own
-            | holds(dataset_type, "dataset_id")
-            | holds(project_type, "dataset__project_id")
-        )
+            condition = holds(ContentType.objects.get_for_model(self.model), "pk")
+        for label, key in self.model.PARENT_RECORDS:
+            parent = apps.get_model(label)
+            condition |= holds(ContentType.objects.get_for_model(parent), key)
+        return self.filter(condition)
 
     def accessible_to(self, user, level):
         """Return the records the user holds a level on, and every record for a portal-wide right.
@@ -245,6 +207,80 @@ class RecordVisibilityMixin(RecordLevelMixin):
             The records anyone may see.
         """
         return self.filter(released_to_everyone())
+
+
+class RecordQuerySet(RecordLevelMixin, QuerySet):
+    """The queryset every record kind builds on.
+
+    It carries the level and visibility methods and the prefetch of the typed rows every
+    kind has. A kind's own queryset adds what only it needs.
+    """
+
+    def with_metadata(self):
+        """Prefetch the descriptions, dates and identifiers.
+
+        Returns:
+            The queryset with the prefetches applied.
+        """
+        return self.prefetch_related("descriptions", "dates", "identifiers")
+
+
+class PolymorphicRecordQuerySet(RecordQuerySet, PrefetchPolymorphicQuerySet):
+    """The queryset of a record kind with registered types: samples and measurements."""
+
+    def get_type_counts(self):
+        """Count the records of each type, in one query.
+
+        Returns:
+            A dictionary mapping each type's content type to the number of records of
+            that type, the most numerous first. Call ``model_class()`` on the key for
+            the model, which is ``None`` when the type's model no longer exists.
+        """
+        rows = (
+            self.order_by()
+            .values("polymorphic_ctype")
+            .annotate(count=Count("pk"))
+            .order_by("-count", "polymorphic_ctype")
+        )
+        return {
+            ContentType.objects.get_for_id(row["polymorphic_ctype"]): row["count"]
+            for row in rows
+        }
+
+    def bulk_create(self, objs, *args, **kwargs):
+        """Create the records, refusing a bare base row as saving one does.
+
+        ``bulk_create`` sends no ``pre_save``, so a bare ``Sample`` or ``Measurement`` would
+        reach the database past the guard that refuses it. Each is put to the guard's own
+        receiver first.
+
+        Args:
+            objs: The records to create.
+            *args: Positional arguments for ``QuerySet.bulk_create``.
+            **kwargs: Keyword arguments for ``QuerySet.bulk_create``.
+
+        Returns:
+            The created records.
+
+        Raises:
+            ValidationError: One of the records is a bare base row.
+        """
+        objs = list(objs)
+        base = self.model.type_of
+        for obj in objs:
+            if type(obj) is base:
+                pre_save.send(
+                    sender=base,
+                    instance=obj,
+                    raw=False,
+                    using=self.db,
+                    update_fields=None,
+                )
+        return super().bulk_create(objs, *args, **kwargs)
+
+
+class DatasetRecordQuerySet(RecordVisibilityMixin, PolymorphicRecordQuerySet):
+    """The queryset of the records that sit in a dataset: samples and measurements."""
 
 
 class ReleasedRecordsManager:

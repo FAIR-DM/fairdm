@@ -11,7 +11,6 @@ from shortuuid.django_fields import ShortUUIDField
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
-from fairdm.db.models import QuerySet
 from fairdm.utils.choices import Visibility
 
 from ..abstract import (
@@ -21,7 +20,7 @@ from ..abstract import (
     VisibleModel,
 )
 from ..choices import ProjectStatus
-from ..managers import RecordLevelMixin, ReleasedRecordsManager
+from ..managers import RecordQuerySet, ReleasedRecordsManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -33,7 +32,7 @@ from ..vocabularies import (
 from .validators import validate_funding
 
 
-class ProjectQuerySet(RecordLevelMixin, QuerySet):
+class ProjectQuerySet(RecordQuerySet):
     """QuerySet for projects, with helpers that load related records in a bounded number of queries."""
 
     every_record_permissions = ("project.view_project",)
@@ -63,12 +62,11 @@ class ProjectQuerySet(RecordLevelMixin, QuerySet):
         Returns:
             The queryset with the related records loaded.
         """
-        return self.select_related("owner").prefetch_related(
-            "descriptions",
-            "dates",
-            "identifiers",
-            "contributors",
-            "keywords",
+        return (
+            super()
+            .with_metadata()
+            .select_related("owner")
+            .prefetch_related("contributors", "keywords")
         )
 
     def with_list_data(self) -> "ProjectQuerySet":
