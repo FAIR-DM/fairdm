@@ -1,7 +1,7 @@
 {% extends "page_view.html" %}
 {% load i18n humanize %}
 {% block page.actions %}
-  <a class="btn btn-sm btn-ghost" href="{{ imports_url }}"><i class="bi bi-clock-history" aria-hidden="true"></i> {% translate "Past imports" %}</a>
+  <a class="btn btn-sm btn-ghost" href="{{ imports_url }}"><c-icon name="timeline" aria-hidden="true" /> {% translate "Past imports" %}</a>
 {% endblock page.actions %}
 {% block page.content %}
 <div class="ie ie-page">
@@ -26,7 +26,7 @@
       {% elif job.status == "failed" %}
         <c-import.panel :title="_('The file could not be read')" tone="error">
           <p class="ie-lead">{{ job.error }}</p>
-          <div class="ie-actions"><a class="btn btn-primary" href="{{ start_url }}"><i class="bi bi-upload" aria-hidden="true"></i> {% translate "Choose another file" %}</a></div>
+          <div class="ie-actions"><a class="btn btn-primary" href="{{ start_url }}"><c-icon name="upload" aria-hidden="true" /> {% translate "Choose another file" %}</a></div>
         </c-import.panel>
 
       {% elif job.status == "problems" %}
@@ -36,7 +36,7 @@
           <p class="ie-lead">{% translate "A file goes in whole or not at all, so nothing has been written. Download the file with each problem written beside its row, correct it, and upload it again." %}</p>
           <div class="ie-actions">
             {% if job.file %}<a class="btn btn-primary" href="{{ problems_url }}" download><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> {% translate "Download the file with its problems marked" %}</a>{% endif %}
-            <a class="btn btn-ghost" href="{{ start_url }}"><i class="bi bi-upload" aria-hidden="true"></i> {% translate "Upload a corrected file" %}</a>
+            <a class="btn btn-ghost" href="{{ start_url }}"><c-icon name="upload" aria-hidden="true" /> {% translate "Upload a corrected file" %}</a>
             <form method="post" class="ie-actions__form">{% csrf_token %}<button type="submit" name="action" value="discard" class="btn btn-ghost">{% translate "Don't import" %}</button></form>
           </div>
         </c-import.panel>
@@ -45,7 +45,7 @@
         <c-import.panel :title="_('Nothing would change')" tone="ready">
           <p class="ie-lead">{% blocktranslate count n=job.row_count %}The row matches a stored record exactly, or is left out.{% plural %}All {{ n }} rows match stored records exactly, or are left out.{% endblocktranslate %}</p>
           <div class="ie-actions">
-            <a class="btn btn-primary" href="{{ records_url }}"><i class="bi bi-table" aria-hidden="true"></i> {% translate "Back to the records" %}</a>
+            <a class="btn btn-primary" href="{{ records_url }}"><c-icon name="data" aria-hidden="true" /> {% translate "Back to the records" %}</a>
             <a class="btn btn-ghost" href="{{ columns_url }}">{% translate "Change the columns or options" %}</a>
             <form method="post" class="ie-actions__form">{% csrf_token %}<button type="submit" name="action" value="discard" class="btn btn-ghost">{% translate "Don't import" %}</button></form>
           </div>
@@ -70,7 +70,7 @@
           <form method="post" class="ie-actions" data-ie-once>
             {% csrf_token %}
             <button type="submit" name="action" value="import" class="btn btn-primary">
-              <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+              <c-icon name="import" aria-hidden="true" />
               {% blocktranslate count n=job.writes %}Import {{ n }} row{% plural %}Import {{ n }} rows{% endblocktranslate %}
             </button>
             <button type="submit" name="action" value="discard" class="btn btn-ghost">{% translate "Don't import" %}</button>
@@ -85,7 +85,7 @@
         <c-import.panel :title="done_title" tone="done" icon="check-circle-fill">
           <p class="ie-lead">{% blocktranslate with who=job.imported_by.get_full_name|default:job.imported_by when=job.imported_at|naturaltime %}Imported by {{ who }} {{ when }}.{% endblocktranslate %}</p>
           <div class="ie-actions">
-            <a class="btn btn-primary" href="{{ records_url }}"><i class="bi bi-table" aria-hidden="true"></i> {% blocktranslate with type=job.type_name %}See the {{ type }}{% endblocktranslate %}</a>
+            <a class="btn btn-primary" href="{{ records_url }}"><c-icon name="data" aria-hidden="true" /> {% blocktranslate with type=job.type_name %}See the {{ type }}{% endblocktranslate %}</a>
             {% if not can_act %}
               <span class="ie-note" data-ie-no-undo>{% translate "The dataset has been published, so this import can no longer be undone." %}</span>
             {% elif undo_blocked %}
@@ -165,7 +165,7 @@
                   {% if row.problem_list %}
                     <ul class="ie-row__problems">
                       {% for p in row.problem_list %}
-                        <li data-ie-problem><i class="bi bi-x-circle" aria-hidden="true"></i>{% if p.label %}<span class="ie-row__col">{{ p.label }}</span>{% endif %}<span>{{ p.message }}</span></li>
+                        <li data-ie-problem><c-icon name="cancel" aria-hidden="true" />{% if p.label %}<span class="ie-row__col">{{ p.label }}</span>{% endif %}<span>{{ p.message }}</span></li>
                       {% endfor %}
                     </ul>
                   {% elif row.changes %}
@@ -215,7 +215,7 @@
         {% if job.status == "checked" or job.status == "problems" or job.status == "nothing" %}
           <div class="ie-side__actions">
             <a class="btn btn-sm btn-ghost" href="{{ columns_url }}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {% translate "Change column matches" %}</a>
-            <form method="post">{% csrf_token %}<button class="btn btn-sm btn-ghost" name="action" value="recheck"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> {% translate "Check again" %}</button></form>
+            <form method="post">{% csrf_token %}<button class="btn btn-sm btn-ghost" name="action" value="recheck"><c-icon name="rotate" aria-hidden="true" /> {% translate "Check again" %}</button></form>
           </div>
         {% endif %}
       </c-import.panel>

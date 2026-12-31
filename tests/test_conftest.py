@@ -5,12 +5,13 @@ every browser test into a green skip, and an offline guard that lets a request t
 makes a test depend on the network without anyone noticing.
 """
 
+import re
+
 import pytest
 from playwright.sync_api import expect
 
 from tests.conftest import (
     OFF_THIS_MACHINE,
-    STAND_INS,
     RequestsInFlight,
     _should_skip_browser_tests,
     answer_request,
@@ -75,10 +76,14 @@ class TestAnswerRequest:
         assert route.answer == "abort"
         assert external == ["GET https://example.com/tracker.js"]
 
-    def test_a_stand_in_is_answered_from_its_file_and_not_recorded(self):
-        pattern, path, _ = STAND_INS[0]
-        url = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-        assert pattern.fullmatch(url)
+    def test_a_stand_in_is_answered_from_its_file_and_not_recorded(
+        self, monkeypatch, tmp_path
+    ):
+        path = tmp_path / "icons.css"
+        path.write_bytes(b".icon{}")
+        url = "https://cdn.example.com/icons.css"
+        stand_in = (re.compile(re.escape(url)), path, "text/css")
+        monkeypatch.setattr("tests.conftest.STAND_INS", (stand_in,))
 
         route, external = answer(url)
 

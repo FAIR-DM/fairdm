@@ -1,7 +1,7 @@
 {% extends "page_view.html" %}
 {% load i18n %}
 {% block page.actions %}
-  <a class="btn btn-sm btn-ghost" href="{{ records_url }}"><i class="bi bi-table" aria-hidden="true"></i> {% blocktranslate with type=schema.name %}{{ type }} in this dataset{% endblocktranslate %}</a>
+  <a class="btn btn-sm btn-ghost" href="{{ records_url }}"><c-icon name="data" aria-hidden="true" /> {% blocktranslate with type=schema.name %}{{ type }} in this dataset{% endblocktranslate %}</a>
 {% endblock page.actions %}
 {% block page.content %}
 <div class="ie ie-page">
@@ -26,7 +26,7 @@
       <c-import.choice :field="options_form.empty" />
 
       <div class="ie-actions">
-        <button type="submit" class="btn btn-primary" data-ie-submit><i class="bi bi-upload" aria-hidden="true"></i> {% translate "Upload and check" %}</button>
+        <button type="submit" class="btn btn-primary" data-ie-submit><c-icon name="upload" aria-hidden="true" /> {% translate "Upload and check" %}</button>
         <span class="ie-note">{% translate "Nothing is written until you have seen what the file would do." %}</span>
       </div>
     </form>

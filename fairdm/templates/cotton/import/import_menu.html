@@ -4,7 +4,7 @@
 <c-vars chooser label />
 {% load i18n %}
 <button type="button" class="btn btn-sm btn-primary" aria-haspopup="dialog"
-        data-dialog-open="{{ chooser.id }}"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> {{ label }}</button>
+        data-dialog-open="{{ chooser.id }}"><c-icon name="import" aria-hidden="true" /> {{ label }}</button>
 <c-modal id="{{ chooser.id }}" closable>
   <c-modal.header title="{{ chooser.title }}" />
   <c-modal.body>
@@ -33,7 +33,7 @@
                         {% translate "None yet" %}
                       {% endif %}
                     </span>
-                    <i class="bi bi-chevron-right ie-type__go" aria-hidden="true"></i>
+                    <c-icon name="chevron_right" class="ie-type__go" aria-hidden="true" />
                   </a>
                 </li>
               {% endfor %}

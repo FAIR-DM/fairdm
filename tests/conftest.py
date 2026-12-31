@@ -243,24 +243,11 @@ BROWSER_NAVIGATION_TIMEOUT_MS = 60_000
 
 VENDORED = Path(__file__).resolve().parent / "fixtures" / "vendor"
 
-_ICONS = r"https://cdn\.jsdelivr\.net/npm/bootstrap-icons@1\.13\.1/font/"
-
 #: What the browser tests serve in place of the hosts a page asks for, so no browser
 #: test needs the network: ``(address pattern, file to send, content type)``. The
-#: pattern matches the whole URL. Each file is a copy of the published release, and
-#: the page's integrity hash is checked against it.
-STAND_INS = (
-    (
-        re.compile(_ICONS + r"bootstrap-icons\.min\.css"),
-        VENDORED / "bootstrap-icons.min.css",
-        "text/css",
-    ),
-    (
-        re.compile(_ICONS + r"fonts/bootstrap-icons\.woff2(?:\?.*)?"),
-        VENDORED / "bootstrap-icons.woff2",
-        "font/woff2",
-    ),
-)
+#: pattern matches the whole URL. A page loads nothing from another host, so none is
+#: needed now: a request to one is refused and fails the test.
+STAND_INS: tuple[tuple[re.Pattern[str], Path, str], ...] = ()
 
 #: Every web address that is not on this machine. Only these go through Python: a
 #: test that waits with ``wait_until`` does not run Playwright, so a request held for

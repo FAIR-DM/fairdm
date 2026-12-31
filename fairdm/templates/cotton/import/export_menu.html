@@ -4,7 +4,7 @@
 <c-vars menu />
 {% if menu %}
   <details class="dropdown dropdown-end ie-menu" data-ie-menu>
-    <summary class="btn btn-sm btn-ghost"><i class="bi bi-download" aria-hidden="true"></i> {% translate "Export" %} <i class="bi bi-chevron-down ie-caret" aria-hidden="true"></i></summary>
+    <summary class="btn btn-sm btn-ghost"><c-icon name="download" aria-hidden="true" /> {% translate "Export" %} <c-icon name="chevron_down" class="ie-caret" aria-hidden="true" /></summary>
     <div class="dropdown-content ie-menu__panel">
       {% if menu.filtered %}
         <p class="ie-menu__title">{% blocktranslate count n=menu.shown %}The {{ n }} row the filters show{% plural %}The {{ n }} rows the filters show{% endblocktranslate %}</p>
