@@ -572,7 +572,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_people()</span></code></p></li>
 <li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">people</span></code>.</p></li>
-<li><p><strong>Returns</strong>: At most <code class="docutils literal notranslate"><span class="pre">people_limit</span></code> people, credited on the most records first.</p></li>
+<li><p><strong>Returns</strong>: A list of at most <code class="docutils literal notranslate"><span class="pre">people_limit</span></code> people, credited on the most records anyone may see first. A credit on a private or unpublished record adds nothing. Deactivated accounts and profiles whose name is withheld are left out.</p></li>
 </ul>
 </section>
 <section id="get-organizations">
@@ -580,7 +580,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">get_organizations()</span></code></p></li>
 <li><p><strong>What it does</strong>: Feeds <code class="docutils literal notranslate"><span class="pre">organizations</span></code>.</p></li>
-<li><p><strong>Returns</strong>: At most <code class="docutils literal notranslate"><span class="pre">organization_limit</span></code> organizations, credited on the most records first.</p></li>
+<li><p><strong>Returns</strong>: A list of at most <code class="docutils literal notranslate"><span class="pre">organization_limit</span></code> organizations, credited on the most records anyone may see first.</p></li>
 </ul>
 </section>
 </section>

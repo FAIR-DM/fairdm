@@ -54,11 +54,11 @@ An invitation stays open for the time the [`CLAIM_TOKEN_MAX_AGE`](../../portal-d
 
 ## Withholding a name
 
-A person who took part in the work but doesn't want to be named can have their name withheld. Their profile then shows "Name withheld" everywhere it is read: on pages, in lists and searches, in citations, in the API and in every metadata export. The credits stay, so the record still counts the work. So do the email address and the affiliations.
+A person who took part in the work but doesn't want to be named can have their name withheld. Their profile then shows "Name withheld" everywhere it is read: on pages, in lists and searches, in citations, in the API and in every metadata export. The credits stay, so the record still counts the work. So does the email address, which is never shown.
 
-You withhold a name as a Community Manager, on **Requests to review**, by choosing **Withhold their name** on the person's answer to an invitation. The name, biography, photo, links and identifiers move off the profile into a record of their own, and a later sync with ORCID can't bring them back. You can withhold the name only of a profile nobody can sign in to.
+You withhold a name as a Community Manager, on **Requests to review**, by choosing **Withhold their name** on the person's answer to an invitation. The name, biography, links, identifiers and affiliations move off the profile into a record of their own, the photo file is deleted, and a later sync with ORCID can't bring them back. You can withhold the name only of a profile nobody can sign in to.
 
-As a superuser you see every withheld profile under **Community**, then **Withheld profiles**, with who decided and when. That screen never shows the details that were withheld, and no screen gives them back. You also can't merge a withheld profile with another person, so its details stay where they are.
+As a Community Manager or superuser you see every withheld profile under **Community**, then **Withheld profiles**, with who decided and when. That screen never shows the details that were withheld, and no screen gives them back. When the person asks to be forgotten, select their profile there and choose **Erase the kept details and email of the selected profiles**. After a confirmation page, the kept details and every email address held for them are deleted for good, the name can never be restored, and the credits stay. As with the rest of looking after accounts, you can't erase for a superuser, another role holder or yourself, and what you erase is recorded in the activity history, naming you and the person. You also can't merge a withheld profile with another person, so its details stay where they are.
 
 ## When someone asks
 

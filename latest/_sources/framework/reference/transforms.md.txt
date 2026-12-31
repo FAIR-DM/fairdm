@@ -87,15 +87,15 @@ Its type parameter is the kind of contributor `import_data` takes and returns, f
 
 ### `SchemaOrgTransform.export`
 
-- **Signature**: `export(contributor)`
-- **What it does**: Writes `@type` and `name`. A person adds `givenName`, `familyName`, `@id` as the ORCID address, `email` and `affiliation` as an `Organization` with its ROR address as `@id`. An organization adds `@id` as its ROR address. Either adds `address` (`PostalAddress` with `addressLocality` and `addressCountry`) when it has a city or a location, `description` from the profile and `url` from the first link.
-- **Accepts**: A `Contributor`.
+- **Signature**: `export(contributor, include_email=False)`
+- **What it does**: Writes `@type` and `name`. A person adds `givenName`, `familyName`, `@id` as the ORCID address, `email` only when `include_email` is true, and `affiliation` as an `Organization` with its ROR address as `@id`. An organization adds `@id` as its ROR address. Either adds `address` (`PostalAddress` with `addressLocality` and `addressCountry`) when it has a city or a location, `description` from the profile and `url` from the first link.
+- **Accepts**: A `Contributor`, and `include_email`, which is `False` unless the caller asks for the address.
 - **Returns**: A `dict`.
 
-```{admonition} The export includes a person's email address
+```{admonition} The email address is written only when asked for
 :class: warning
 
-A page uses `Contributor.to_public_schema_org()` instead, which leaves the address out.
+A page never asks for it. `Contributor.to_public_schema_org()` always leaves it out.
 ```
 
 ### `SchemaOrgTransform.import_data`
@@ -268,8 +268,8 @@ Four functions wrap the three format transforms.
 
 ### {py:func}`~fairdm.contributors.utils.transforms.contributor_to_schema_org`
 
-- **Signature**: `contributor_to_schema_org(contributor)`
-- **What it does**: Calls `SchemaOrgTransform().export(contributor)`.
+- **Signature**: `contributor_to_schema_org(contributor, include_email=False)`
+- **What it does**: Calls `SchemaOrgTransform().export(contributor, include_email=include_email)`.
 - **Returns**: A `dict`.
 
 ### {py:func}`~fairdm.contributors.utils.transforms.contributor_to_csljson`

@@ -13,10 +13,10 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.autocomplete.urls
+fairdm.autocomplete.fields
+fairdm.autocomplete.views
 fairdm.autocomplete.filters
 fairdm.autocomplete.throttling
 fairdm.autocomplete.apps
-fairdm.autocomplete.fields
-fairdm.autocomplete.views
+fairdm.autocomplete.urls
 ```

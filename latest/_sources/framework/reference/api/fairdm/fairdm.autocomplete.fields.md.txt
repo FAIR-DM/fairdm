@@ -179,6 +179,16 @@ Bases: {py:obj}`fairdm.autocomplete.fields.RecordSelectMixin`, {py:obj}`django_t
 
 ````
 
+````{py:attribute} value_field
+:canonical: fairdm.autocomplete.fields.RecordFieldMixin.value_field
+:value: >
+   'id'
+
+```{autodoc2-docstring} fairdm.autocomplete.fields.RecordFieldMixin.value_field
+```
+
+````
+
 ````{py:attribute} kind
 :canonical: fairdm.autocomplete.fields.RecordFieldMixin.kind
 :value: <Multiline-String>
@@ -393,7 +403,7 @@ Bases: {py:obj}`fairdm.autocomplete.fields.RecordFieldMixin`
 
 `````
 
-````{py:function} record_fields(view_class, kind, *, label, one_label, any_label, count_text, scopes=SCOPES)
+````{py:function} record_fields(view_class, kind, *, label, one_label, any_label, count_text, scopes=SCOPES, value_field='id')
 :canonical: fairdm.autocomplete.fields.record_fields
 
 ```{autodoc2-docstring} fairdm.autocomplete.fields.record_fields

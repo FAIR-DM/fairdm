@@ -201,6 +201,22 @@ Bases: {py:obj}`mvp.views.MVPHomeView`
 
 ````
 
+````{py:method} public_credits()
+:canonical: fairdm.views.generic.FairDMHomeView.public_credits
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.public_credits
+```
+
+````
+
+````{py:method} most_credited(contributors, limit)
+:canonical: fairdm.views.generic.FairDMHomeView.most_credited
+
+```{autodoc2-docstring} fairdm.views.generic.FairDMHomeView.most_credited
+```
+
+````
+
 ````{py:method} get_people()
 :canonical: fairdm.views.generic.FairDMHomeView.get_people
 

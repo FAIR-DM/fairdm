@@ -1078,7 +1078,7 @@ Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
 ````{py:attribute} value_fields
 :canonical: fairdm.autocomplete.views.PersonAutocompleteView.value_fields
 :value: >
-   []
+   ['uuid']
 
 ```{autodoc2-docstring} fairdm.autocomplete.views.PersonAutocompleteView.value_fields
 ```

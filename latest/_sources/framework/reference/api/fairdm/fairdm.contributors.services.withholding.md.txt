@@ -21,6 +21,18 @@
     ```
 ````
 
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`delete_photo <fairdm.contributors.services.withholding.delete_photo>`
+  - ```{autodoc2-docstring} fairdm.contributors.services.withholding.delete_photo
+    :summary:
+    ```
+````
+
 ### Data
 
 ````{list-table}
@@ -43,6 +55,13 @@
 ```{autodoc2-docstring} fairdm.contributors.services.withholding.WITHHELD_NAME
 ```
 
+````
+
+````{py:function} delete_photo(name)
+:canonical: fairdm.contributors.services.withholding.delete_photo
+
+```{autodoc2-docstring} fairdm.contributors.services.withholding.delete_photo
+```
 ````
 
 ````{py:exception} WithholdingRefused()
@@ -85,6 +104,14 @@ Bases: {py:obj}`Exception`
 :canonical: fairdm.contributors.services.withholding.Withholding.restore
 
 ```{autodoc2-docstring} fairdm.contributors.services.withholding.Withholding.restore
+```
+
+````
+
+````{py:method} erase(by: fairdm.contributors.models.Person | None = None) -> None
+:canonical: fairdm.contributors.services.withholding.Withholding.erase
+
+```{autodoc2-docstring} fairdm.contributors.services.withholding.Withholding.erase
 ```
 
 ````

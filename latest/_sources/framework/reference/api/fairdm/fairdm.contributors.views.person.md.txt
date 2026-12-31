@@ -80,7 +80,7 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 ````{py:attribute} queryset
 :canonical: fairdm.contributors.views.person.PersonListView.queryset
 :value: >
-   'real(...)'
+   'active(...)'
 
 ```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.queryset
 ```

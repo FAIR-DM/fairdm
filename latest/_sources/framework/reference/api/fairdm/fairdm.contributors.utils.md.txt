@@ -13,8 +13,8 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contributors.utils.audit
-fairdm.contributors.utils.transforms
 fairdm.contributors.utils.helpers
 fairdm.contributors.utils.tokens
+fairdm.contributors.utils.transforms
+fairdm.contributors.utils.audit
 ```

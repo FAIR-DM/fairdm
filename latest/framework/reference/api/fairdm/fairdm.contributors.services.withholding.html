@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.contributors.services.withholding.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="The one place a person’s name and personal details are withheld and restored. Module Contents: Classes:,, Withholding, Withhold a person’s name and personal details, or give them back.,,,, Data:,, ..." />
-<meta name="description" content="The one place a person’s name and personal details are withheld and restored. Module Contents: Classes:,, Withholding, Withhold a person’s name and personal details, or give them back.,,,, Data:,, ..." />
+<meta property="og:description" content="The one place a person’s name and personal details are withheld and restored. Module Contents: Classes:,, Withholding, Withhold a person’s name and personal details, or give them back.,,,, Function..." />
+<meta name="description" content="The one place a person’s name and personal details are withheld and restored. Module Contents: Classes:,, Withholding, Withhold a person’s name and personal details, or give them back.,,,, Function..." />
 
     <title>fairdm.contributors.services.withholding &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -59,8 +59,8 @@ commentsRunWhenDOMLoaded(addUtterances);
     <link rel="icon" href="../../../../_static/fairdm-symbol-favicon.svg"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="fairdm.contributors.services.managing" href="fairdm.contributors.services.managing.html" />
-    <link rel="prev" title="fairdm.contributors.services.matching" href="fairdm.contributors.services.matching.html" /> 
+    <link rel="next" title="fairdm.contributors.services.claiming" href="fairdm.contributors.services.claiming.html" />
+    <link rel="prev" title="fairdm.contributors.services.merge" href="fairdm.contributors.services.merge.html" /> 
   <meta name="color-scheme" content="light dark">
   <script src="../../../../_static/scripts/mode.js" data-light-theme="light" data-dark-theme="dark" data-default-mode="auto" data-themes=""></script>
   <script defer src="../../../../_static/scripts/keys.js"></script>
@@ -260,32 +260,32 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="../../site-search.html">Site search</a></li>
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="../../python-api.html">Python API</a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in Python API"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
 <li class="daisy-nav-item daisy-nav-branch"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm</span></code></a><button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" aria-expanded="true" aria-label="Show the pages in fairdm"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button><ul class="daisy-nav-list">
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.views.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.views</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.registry.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.registry</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.plugins.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.plugins</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.location.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.location</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.forms.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.forms</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.utils</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.db.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.db</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.autocomplete.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.autocomplete</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.conf.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.conf</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.management.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.management</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.api.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.api</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.templatetags.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.templatetags</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.contrib.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contrib</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backups.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backups</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.factories.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.factories</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link daisy-on-path reference internal" href="fairdm.contributors.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.config.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.config</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backends.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.sitemaps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.sitemaps</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.search.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.search</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.menus.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.menus</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.sitemaps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.sitemaps</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.backends.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.backends</span></code></a></li>
-<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.throttling.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.throttling</span></code></a></li>
 <li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.apps.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.apps</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.portal_roles.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.portal_roles</span></code></a></li>
+<li class="daisy-nav-item"><a class="daisy-nav-link reference internal" href="fairdm.models.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.models</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -415,13 +415,16 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.WITHHELD_NAME"><code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.delete_photo"><code class="docutils literal notranslate"><span class="pre">delete_photo()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.WithholdingRefused"><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding"><code class="docutils literal notranslate"><span class="pre">Withholding</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding.withhold"><code class="docutils literal notranslate"><span class="pre">Withholding.withhold()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding.restore"><code class="docutils literal notranslate"><span class="pre">Withholding.restore()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding.erase"><code class="docutils literal notranslate"><span class="pre">Withholding.erase()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -448,6 +451,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 </section>
+<section id="functions">
+<h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
+<div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contributors.services.withholding.delete_photo" title="fairdm.contributors.services.withholding.delete_photo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delete_photo</span></code></a></p></td>
+<td><p>Delete a photo file and the thumbnails made from it, once the change is saved.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="data">
 <h3>Data<a class="headerlink" aria-label="Link to this heading: Data" href="#data" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
@@ -468,6 +482,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The name a withheld profile shows to every reader.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.contributors.services.withholding.delete_photo">
+<span class="sig-name descname"><span class="pre">delete_photo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: delete_photo" href="#fairdm.contributors.services.withholding.delete_photo" title="Link to this definition">¶</a></dt>
+<dd><p>Delete a photo file and the thumbnails made from it, once the change is saved.</p>
+<p>Args:
+name: The photo’s name in the image field’s storage.</p>
+</dd></dl>
+
 <dl class="py exception">
 <dt class="sig sig-object py" id="fairdm.contributors.services.withholding.WithholdingRefused">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WithholdingRefused</span></span><a class="headerlink" aria-label="Link to this definition: WithholdingRefused" href="#fairdm.contributors.services.withholding.WithholdingRefused" title="Link to this definition">¶</a></dt>
@@ -486,7 +508,8 @@ as it is.</p>
 <p>Withholding moves the details into a <code class="docutils literal notranslate"><span class="pre">WithheldProfile</span></code> and leaves the profile
 with the placeholder name, so every reader of the person, whether a page, a list,
 a search, a citation, the API or a metadata export, gives the placeholder. The
-credits, the email and the affiliations stay.</p>
+photo file is deleted and the affiliations are kept apart with the other details.
+The credits and the email stay. Erasing removes the kept details for good.</p>
 <p>Args:
 person: The person whose name is withheld or restored.</p>
 <p class="rubric">Initialization</p>
@@ -495,8 +518,8 @@ person: The person whose name is withheld or restored.</p>
 <span class="sig-name descname"><span class="pre">withhold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.WithheldProfile" title="fairdm.contributors.models.WithheldProfile"><span class="pre">fairdm.contributors.models.WithheldProfile</span></a></span></span><a class="headerlink" aria-label="Link to this definition: withhold" href="#fairdm.contributors.services.withholding.Withholding.withhold" title="Link to this definition">¶</a></dt>
 <dd><p>Move the person’s name and personal details out of the profile.</p>
 <p>Everything happens in one transaction. The person is locked, so a decision made
-twice at once is made once. The image file stays on disk and only the reference
-goes.</p>
+twice at once is made once. The photo file is deleted from storage, so
+nothing public serves it, and restoring brings back everything but the photo.</p>
 <p>Args:
 by: The person who decides.</p>
 <p>Returns:
@@ -519,6 +542,22 @@ now held by another profile, or the person holds an identifier
 of its type.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.services.withholding.Withholding.erase">
+<span class="sig-name descname"><span class="pre">erase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="fairdm.contributors.models.html#fairdm.contributors.models.Person" title="fairdm.contributors.models.Person"><span class="pre">fairdm.contributors.models.Person</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: erase" href="#fairdm.contributors.services.withholding.Withholding.erase" title="Link to this definition">¶</a></dt>
+<dd><p>Remove the kept details and every email address held for good.</p>
+<p>For a person who asks to be forgotten. The email on the profile, on its
+invitations and among the addresses it signs in with is removed. The profile
+keeps the placeholder name and its credits, and the name can no longer be
+restored.</p>
+<p>Args:
+by: The person who erases. Their act is recorded as account care, and when
+it cannot be recorded nothing is erased.</p>
+<p>Raises:
+WithholdingRefused: The name is not withheld.
+AccountCareNotRecorded: The act could not be recorded, so nothing changed.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -528,12 +567,12 @@ of its type.</p>
         </article>
         
           <nav class="daisy-prev-next mt-12 grid gap-3 border-t border-base-300 pt-6 sm:grid-cols-2" aria-label="Previous and next page">
-              <a href="fairdm.contributors.services.matching.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+              <a href="fairdm.contributors.services.merge.html" rel="prev" class="group flex items-center gap-3 rounded-box border border-base-300 p-4 transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:-translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.services.matching</span></code></span></span>
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Previous</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.services.merge</span></code></span></span>
               </a>
-              <a href="fairdm.contributors.services.managing.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
-                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.services.managing</span></code></span></span>
+              <a href="fairdm.contributors.services.claiming.html" rel="next" class="group flex items-center justify-end gap-3 rounded-box border border-base-300 p-4 text-end transition hover:border-primary/50 hover:bg-base-200 focus-visible:bg-base-200">
+                <span class="min-w-0"><span class="daisy-prev-next-label block text-xs">Next</span><span class="block font-medium"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.contributors.services.claiming</span></code></span></span>
                 <svg class="size-4 shrink-0 opacity-60 transition group-hover:translate-x-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
               </a>
           </nav>
@@ -547,13 +586,16 @@ of its type.</p>
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
+<li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.WITHHELD_NAME"><code class="docutils literal notranslate"><span class="pre">WITHHELD_NAME</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.delete_photo"><code class="docutils literal notranslate"><span class="pre">delete_photo()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.WithholdingRefused"><code class="docutils literal notranslate"><span class="pre">WithholdingRefused</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding"><code class="docutils literal notranslate"><span class="pre">Withholding</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding.withhold"><code class="docutils literal notranslate"><span class="pre">Withholding.withhold()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding.restore"><code class="docutils literal notranslate"><span class="pre">Withholding.restore()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.services.withholding.Withholding.erase"><code class="docutils literal notranslate"><span class="pre">Withholding.erase()</span></code></a></li>
 </ul>
 </li>
 </ul>

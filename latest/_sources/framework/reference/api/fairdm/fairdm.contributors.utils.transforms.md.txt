@@ -143,7 +143,7 @@ Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fa
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.SchemaOrgTransform
 ```
 
-````{py:method} export(contributor: fairdm.contributors.models.Contributor) -> dict
+````{py:method} export(contributor: fairdm.contributors.models.Contributor, include_email: bool = False) -> dict
 :canonical: fairdm.contributors.utils.transforms.SchemaOrgTransform.export
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.SchemaOrgTransform.export
@@ -325,7 +325,7 @@ Bases: {py:obj}`fairdm.contributors.utils.transforms.BaseTransform`\[{py:obj}`fa
 ```
 ````
 
-````{py:function} contributor_to_schema_org(contributor: fairdm.contributors.models.Contributor) -> dict
+````{py:function} contributor_to_schema_org(contributor: fairdm.contributors.models.Contributor, include_email: bool = False) -> dict
 :canonical: fairdm.contributors.utils.transforms.contributor_to_schema_org
 
 ```{autodoc2-docstring} fairdm.contributors.utils.transforms.contributor_to_schema_org

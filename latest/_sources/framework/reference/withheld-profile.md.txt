@@ -30,9 +30,10 @@ A person who asks not to be named keeps their credits and loses their name.
 | `alternative_names` | The list of other names |
 | `profile` | The biography |
 | `links` | The list of links |
-| `image` | The file name of the image, or an empty string |
+| `image` | Empty once the photo file is deleted. A restore never brings the photo back |
 | `synced_data` | The record fetched from ORCID or ROR |
 | `identifiers` | A list of `{"type", "value"}` entries, one per personal identifier |
+| `affiliations` | A list with one entry per affiliation: `organization` (its primary key), `type`, `is_primary`, `start_date` and `end_date` (ISO text or `null`) and `department` |
 
 ```{literalinclude} ../example/reference/withheld_profile.py
 :language: python
@@ -43,7 +44,7 @@ A person who asks not to be named keeps their credits and loses their name.
 
 ## Withholding
 
-`Withholding(person)` is the one place names are withheld and restored. The credits, the email, the account state and the affiliations are untouched.
+`Withholding(person)` is the one place names are withheld and restored. The credits, the email and the account state are untouched.
 
 ### `WITHHELD_NAME`
 
@@ -60,7 +61,7 @@ A person who asks not to be named keeps their credits and loses their name.
 ### {py:meth}`~fairdm.contributors.services.withholding.Withholding.withhold`
 
 - **Signature**: `withhold(by)`
-- **What it does**: In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows, empties the names, biography, links, image reference and synced data, and sets `name` to `WITHHELD_NAME`. The image file stays on disk and only the reference goes.
+- **What it does**: In one transaction, locks the person, copies the details into a `WithheldProfile`, deletes the person's `ContributorIdentifier` rows and `Affiliation` rows, empties the names, biography, links, image reference and synced data, and sets `name` to `WITHHELD_NAME`. The photo file and its thumbnails are deleted from storage once the change is saved, so nothing public serves them, and a restore cannot bring the photo back.
 - **Accepts**: `by`, the person who decides, or `None`.
 - **Returns**: The `WithheldProfile`.
 - **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is already withheld." when the name is already withheld, and with "Somebody can sign in to this profile, so its name cannot be withheld." when `Person.can_sign_in()` is true.
@@ -75,9 +76,9 @@ A person who asks not to be named keeps their credits and loses their name.
 ### {py:meth}`~fairdm.contributors.services.withholding.Withholding.restore`
 
 - **Signature**: `restore()`
-- **What it does**: Copies the details back, recreates the identifiers and deletes the `WithheldProfile`. Recreating an identifier queues a sync, as any new identifier does.
+- **What it does**: Copies the details back, recreates the identifiers and the affiliations and deletes the `WithheldProfile`. Recreating an identifier queues a sync, as any new identifier does. An organization the person already belongs to keeps the affiliation it has, an organization deleted since is left out, and a restored affiliation is primary only when the person has no other primary one.
 - **Returns**: The `Person`.
-- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld, and with "An identifier of this profile is now held by another profile, so its name cannot be restored." when an identifier's value is now held by another profile or the person holds one of its type.
+- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld, and with "An identifier of this profile is now held by another profile, so its name cannot be restored." when an identifier's value is now held by another profile or the person holds one of its type, and with "The details of this profile were erased, so its name cannot be restored." after `erase`.
 
 ```{literalinclude} ../example/reference/withheld_profile.py
 :language: python
@@ -85,6 +86,19 @@ A person who asks not to be named keeps their credits and loses their name.
 :start-at: def restore(
 :end-before: def refused(
 ```
+
+### {py:meth}`~fairdm.contributors.services.withholding.Withholding.erase`
+
+- **Signature**: `erase(by=None)`
+- **What it does**: In one transaction, locks the person, deletes the photo file the kept details still name, empties `details`, empties the `email` of the person's invitations, deletes the person's sign-in addresses and clears the person's `email`. The profile keeps the placeholder name and its credits, the `WithheldProfile` row stays so the name still counts as withheld, and the name can no longer be restored. With `by`, it sends `AccountCare.ERASED` through `AccountCare.record` inside the transaction, so the activity history names who erased whom, and a failure to record undoes the erase. The admin offers it as the action **Erase the kept details and email of the selected profiles** on the withheld profiles, to a superuser and to a holder of the Community Manager or Portal Administrator role. It asks for confirmation first and writes an entry in the admin history. The action follows `Person.may_be_cared_for_by`: a holder of those roles may not erase for a superuser, another role holder or themselves, and each such profile is skipped and named in the message.
+- **Accepts**: `by`, the person who erases, or `None`.
+- **Raises**: `WithholdingRefused`, changing nothing, with "This profile's name is not withheld." when the name is not withheld, and `AccountCareNotRecorded` when `by` is given and the act could not be recorded.
+
+### {py:func}`~fairdm.contributors.services.withholding.delete_photo`
+
+- **Signature**: `delete_photo(name)`
+- **What it does**: Once the surrounding transaction commits, deletes the thumbnails made from the photo called `name` and then the photo file itself. `withhold` and `erase` use it, so a change that rolls back deletes nothing.
+- **Accepts**: `name`, the photo's name in the image field's storage.
 
 ### {py:class}`~fairdm.contributors.services.withholding.WithholdingRefused`
 

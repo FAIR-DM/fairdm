@@ -157,6 +157,16 @@
 
 ````
 
+````{py:attribute} ERASED
+:canonical: fairdm.contributors.signals.AccountCare.ERASED
+:value: >
+   'erased the kept details of'
+
+```{autodoc2-docstring} fairdm.contributors.signals.AccountCare.ERASED
+```
+
+````
+
 ````{py:method} record(actor, verb, target, description='')
 :canonical: fairdm.contributors.signals.AccountCare.record
 :classmethod:

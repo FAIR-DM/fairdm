@@ -10,6 +10,7 @@ You give roles on a person's page, as [Portal roles](../guides/portal-roles.md) 
 |---|---|
 | Can view group | Read the **Groups** screen, and the **Groups** field on a person's page |
 | Can view user, Can change user | Open and change people, and give them roles |
+| Can view withheld profile | Open the list of withheld profiles |
 | Can change Portal Identity | Change your portal's name, description and images |
 | Can view Governing Authority, Can change Governing Authority | Read and change the organization that runs your portal |
 
@@ -29,6 +30,7 @@ You give roles on a person's page, as [Portal roles](../guides/portal-roles.md) 
 | Permission | Applies to |
 |---|---|
 | Can view and change | People |
+| Can view | Withheld profiles |
 | Can view and change | Organizations |
 | Can view and change | Affiliations |
 | Can view and change | Contributions |

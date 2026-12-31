@@ -23,9 +23,9 @@ fairdm.backups.management
 :maxdepth: 1
 
 fairdm.backups.media
-fairdm.backups.run
+fairdm.backups.tasks
 fairdm.backups.keys
 fairdm.backups.signals
 fairdm.backups.apps
-fairdm.backups.tasks
+fairdm.backups.run
 ```

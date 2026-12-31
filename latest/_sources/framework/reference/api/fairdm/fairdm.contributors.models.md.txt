@@ -529,7 +529,7 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ````
 
-````{py:method} to_schema_org()
+````{py:method} to_schema_org(include_email=False)
 :canonical: fairdm.contributors.models.Contributor.to_schema_org
 
 ```{autodoc2-docstring} fairdm.contributors.models.Contributor.to_schema_org

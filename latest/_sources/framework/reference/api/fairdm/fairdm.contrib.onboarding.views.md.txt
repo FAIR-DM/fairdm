@@ -1157,7 +1157,15 @@ Bases: {py:obj}`django.views.generic.TemplateView`
 
 ````
 
-````{py:method} get_context_data(**kwargs)
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.contrib.onboarding.views.InvitationAnsweredView.get
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView.get
+```
+
+````
+
+````{py:method} get_context_data(invitation, **kwargs)
 :canonical: fairdm.contrib.onboarding.views.InvitationAnsweredView.get_context_data
 
 ```{autodoc2-docstring} fairdm.contrib.onboarding.views.InvitationAnsweredView.get_context_data
