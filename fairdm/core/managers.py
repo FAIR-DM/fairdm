@@ -228,7 +228,7 @@ class RecordQuerySet(RecordLevelMixin, QuerySet):
 class PolymorphicRecordQuerySet(RecordQuerySet, PrefetchPolymorphicQuerySet):
     """The queryset of a record kind with registered types: samples and measurements."""
 
-    def get_type_counts(self):
+    def get_content_type_counts(self):
         """Count the records of each type, in one query.
 
         Returns:
@@ -245,6 +245,18 @@ class PolymorphicRecordQuerySet(RecordQuerySet, PrefetchPolymorphicQuerySet):
         return {
             ContentType.objects.get_for_id(row["polymorphic_ctype"]): row["count"]
             for row in rows
+        }
+
+    def get_type_counts(self):
+        """Count the records of each polymorphic child type.
+
+        Returns:
+            A dictionary mapping each child model class to the number of records of that
+            type, the most numerous first.
+        """
+        return {
+            content_type.model_class(): count
+            for content_type, count in self.get_content_type_counts().items()
         }
 
     def bulk_create(self, objs, *args, **kwargs):

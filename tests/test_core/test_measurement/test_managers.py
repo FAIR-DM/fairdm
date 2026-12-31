@@ -377,7 +377,7 @@ class TestGetTypeCounts:
         )
 
         with django_assert_num_queries(1):
-            counts = Measurement.all_objects.get_type_counts()
+            counts = Measurement.all_objects.get_content_type_counts()
 
         assert list(counts.values()) == [2]
         assert [ct.model_class().__name__ for ct in counts] == ["ExampleMeasurement"]

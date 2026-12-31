@@ -735,7 +735,7 @@ class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
         from fairdm.registry import registry
 
         result = []
-        for content_type, count in queryset.get_type_counts().items():
+        for content_type, count in queryset.get_content_type_counts().items():
             model = content_type.model_class()
             if model is None or not registry.is_registered(model):
                 continue

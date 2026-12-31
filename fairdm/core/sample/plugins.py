@@ -327,7 +327,7 @@ class Overview(TypedOverviewPlugin):
             ``type_key``.
         """
         types = []
-        counts = self.get_visible_measurements().get_type_counts()
+        counts = self.get_visible_measurements().get_content_type_counts()
         for content_type, count in counts.items():
             model = content_type.model_class()
             if model is not None:

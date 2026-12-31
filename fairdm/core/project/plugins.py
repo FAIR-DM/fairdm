@@ -294,8 +294,8 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         total = datasets.count()
         public = datasets.filter(visibility=Visibility.PUBLIC).count()
         published = datasets.filter(published=True).count()
-        sample_types = len(samples.get_type_counts())
-        measurement_types = len(measurements.get_type_counts())
+        sample_types = len(samples.get_content_type_counts())
+        measurement_types = len(measurements.get_content_type_counts())
 
         if can_manage and total != public:
             dataset_desc = gettext("%(public)s public · %(private)s private") % {

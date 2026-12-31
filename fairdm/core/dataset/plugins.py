@@ -478,7 +478,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         """
         result = []
         for kind, queryset in (("sample", samples), ("measurement", measurements)):
-            for content_type in queryset.get_type_counts():
+            for content_type in queryset.get_content_type_counts():
                 model = content_type.model_class()
                 if model is None or not registry.is_registered(model):
                     continue
