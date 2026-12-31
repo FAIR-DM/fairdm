@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from django import forms
 from meta.views import MetadataMixin
 from mvp.views import (
     MVPCreateView,
@@ -12,6 +13,55 @@ from mvp.views import (
     MVPUpdateView,
 )
 from mvp_tables.views import MVPTableView
+
+#: django-tomselect's script in both its builds. ``base.html`` loads it on every page.
+PAGE_SCRIPTS = frozenset(
+    {
+        "django_tomselect/js/django-tomselect.min.js",
+        "django_tomselect/js/django-tomselect.js",
+    }
+)
+
+
+class PageScriptsAlreadyLoaded:
+    """Leave out of a form's media the scripts ``base.html`` loads on every page."""
+
+    @property
+    def media(self):
+        """Return the form's media without the scripts in ``PAGE_SCRIPTS``.
+
+        Returns:
+            The media the form's widgets declare, less those scripts.
+        """
+        media = super().media
+        return forms.Media(
+            css=media._css, js=[js for js in media._js if js not in PAGE_SCRIPTS]
+        )
+
+
+def leave_out_page_scripts(filterset):
+    """Keep a list's filter form from loading a script the page has already loaded.
+
+    django-mvp writes the filter form's media into the page, and an autocomplete
+    filter's media holds django-tomselect's script, which ``base.html`` already loads.
+    A script loaded twice runs twice.
+
+    Args:
+        filterset: The view's bound filterset, or ``None``.
+
+    Returns:
+        The same filterset, its form's media less the scripts every page loads.
+    """
+    if filterset is not None and not isinstance(
+        filterset.form, PageScriptsAlreadyLoaded
+    ):
+        # django-filter builds a form class for each filterset, so this changes only
+        # this request's form.
+        form = filterset.form
+        form.__class__ = type(
+            type(form).__name__, (PageScriptsAlreadyLoaded, type(form)), {}
+        )
+    return filterset
 
 
 class FairDMTemplateView(MetadataMixin, MVPTemplateView):
@@ -119,6 +169,18 @@ class FairDMListView(MetadataMixin, MVPListView):
 
     paginate_by = 25
     grid = {"cols": 1, "gap": 2}
+
+    def get_filterset(self, filterset_class=None):
+        """Return the view's filterset, its form's media less what every page loads.
+
+        Args:
+            filterset_class: The class to build, as django-mvp's ``get_filterset``
+                takes.
+
+        Returns:
+            The bound filterset, or ``None`` when the view has none.
+        """
+        return leave_out_page_scripts(super().get_filterset(filterset_class))
 
     def get_breadcrumbs(self):
         """Draw no trail on a top-level list, and lead any other with its type's icon.
@@ -320,3 +382,15 @@ class FairDMTableView(MetadataMixin, MVPTableView):
     """
 
     paginate_by = 100
+
+    def get_filterset(self, filterset_class=None):
+        """Return the view's filterset, its form's media less what every page loads.
+
+        Args:
+            filterset_class: The class to build, as django-mvp's ``get_filterset``
+                takes.
+
+        Returns:
+            The bound filterset, or ``None`` when the view has none.
+        """
+        return leave_out_page_scripts(super().get_filterset(filterset_class))
