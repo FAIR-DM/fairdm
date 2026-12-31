@@ -251,13 +251,6 @@ _ICONS = r"https://cdn\.jsdelivr\.net/npm/bootstrap-icons@1\.13\.1/font/"
 #: the page's integrity hash is checked against it.
 STAND_INS = (
     (
-        re.compile(
-            r"https://cdn\.jsdelivr\.net/npm/htmx\.org@2\.0\.10/dist/htmx\.min\.js"
-        ),
-        VENDORED / "htmx.min.js",
-        "application/javascript",
-    ),
-    (
         re.compile(_ICONS + r"bootstrap-icons\.min\.css"),
         VENDORED / "bootstrap-icons.min.css",
         "text/css",

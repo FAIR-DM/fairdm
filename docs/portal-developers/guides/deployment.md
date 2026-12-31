@@ -206,7 +206,7 @@ Then name both files in `.env`, as `COMPOSE_FILE=compose.production.yaml:compose
 :::{admonition} Any other proxy must say the request was secure
 :class: warning
 
-The portal can also run from its image without the stack, as `docker run --publish 8000:8000 --env-file portal.env sediment-portal`, behind a proxy of your own. That proxy must end TLS and set the `X-Forwarded-Proto` header, which the portal trusts for the scheme the visitor used, or every request is redirected and no page is served. `NUM_PROXIES` is then [the number of proxies in front of it](../how-to/count-api-callers-behind-a-proxy.md).
+The portal can also run from its image without the stack, as `docker run --publish 127.0.0.1:8000:8000 --env-file portal.env sediment-portal`, behind a proxy of your own. Publish the port on `127.0.0.1` (or give the proxy and the portal a network of their own), never on every interface: the portal believes the `X-Forwarded-Proto` header it is sent, so a visitor who reaches the port directly could claim any request was secure. That proxy must end TLS and set the `X-Forwarded-Proto` header, which the portal trusts for the scheme the visitor used, or every request is redirected and no page is served. `NUM_PROXIES` is then [the number of proxies in front of it](../how-to/count-api-callers-behind-a-proxy.md).
 :::
 
 The image's entrypoint takes [commands of its own, starts in a fixed sequence and reads its own variables](../reference/container-images.md).

@@ -129,12 +129,12 @@ The blocks are listed in page order.
 ### `overview.chart_library`
 
 - **Signature**: `{% block overview.chart_library %}`
-- **What it does**: The ECharts script, loaded only when `has_charts` is true. Replace it to serve ECharts yourself.
+- **What it does**: The ECharts script, loaded only when `has_charts` is true from the copy FairDM ships (`libs/echarts/echarts.min.js` in its static files). Replace it to serve a different build.
 
 ### `overview.map_library`
 
 - **Signature**: `{% block overview.map_library %}`
-- **What it does**: MapLibre's script and stylesheet, loaded only when `has_map` is true. Replace it to serve MapLibre yourself.
+- **What it does**: MapLibre's script and stylesheet, loaded only when `has_map` is true from the copies FairDM ships (`libs/maplibre-gl/` in its static files). Replace it to serve a different build.
 
 The template also fills the shell's `head`, `page.title`, `page.content` and `extra_js` blocks, with `overview.notices` to `overview.figures` inside `page.title` and the columns inside `page.content`: `head` carries the schema.org description from `json_ld`, and `extra_js` loads `js/overview.js`, which runs the description tabs, folds long text, copies identifiers and the citation, opens the image at full size, filters a list by type and draws the maps (see [Maps and filters](components.md#maps-and-filters-in-jsoverviewjs)).
 

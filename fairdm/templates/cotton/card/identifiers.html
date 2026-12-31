@@ -42,7 +42,7 @@
             <span class="font-mono break-words">{{ portal_id }}</span>
             <button type="button" class="btn btn-ghost btn-xs shrink-0"
                     aria-label="{% translate 'Copy portal ID' %}" title="{% translate 'Copy portal ID' %}"
-                    onclick="navigator.clipboard.writeText('{{ portal_id|escapejs }}')">
+                    data-copy="{{ portal_id }}">
               <c-icon name="copy" aria-hidden="true" only />
             </button>
           </dd>
@@ -55,7 +55,7 @@
             <a href="{{ permalink }}" class="link link-primary font-mono truncate min-w-0" title="{{ permalink }}">{{ permalink }}</a>
             <button type="button" class="btn btn-ghost btn-xs shrink-0"
                     aria-label="{% translate 'Copy permalink' %}" title="{% translate 'Copy permalink' %}"
-                    onclick="navigator.clipboard.writeText('{{ permalink|escapejs }}')">
+                    data-copy="{{ permalink }}">
               <c-icon name="copy" aria-hidden="true" only />
             </button>
           </dd>

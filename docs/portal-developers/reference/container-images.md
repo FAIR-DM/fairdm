@@ -132,8 +132,10 @@ A start step is a file in the start directory, `/docker-entrypoint.d` unless `FA
 The `worker`, `beat` and any other command run no start steps. A portal adds a step by following [Add a start step to a container](../how-to/add-a-start-step-to-a-container.md).
 
 ```bash
-docker run --rm --publish 8000:8000 --env-file /etc/sediment-portal/portal.env sediment-portal
+docker run --rm --publish 127.0.0.1:8000:8000 --env-file /etc/sediment-portal/portal.env sediment-portal
 ```
+
+The port is published on `127.0.0.1` so that only a proxy on the same machine reaches it. The portal trusts the `X-Forwarded-Proto` header, which anyone who reaches the port directly could set.
 
 ## Portal image build arguments
 

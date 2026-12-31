@@ -4,7 +4,7 @@
 <c-vars chooser label />
 {% load i18n %}
 <button type="button" class="btn btn-sm btn-primary" aria-haspopup="dialog"
-        onclick="document.getElementById('{{ chooser.id }}').showModal()"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> {{ label }}</button>
+        data-dialog-open="{{ chooser.id }}"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> {{ label }}</button>
 <c-modal id="{{ chooser.id }}" closable>
   <c-modal.header title="{{ chooser.title }}" />
   <c-modal.body>
