@@ -381,17 +381,3 @@ class TestGetTypeCounts:
 
         assert list(counts.values()) == [2]
         assert [ct.model_class().__name__ for ct in counts] == ["ExampleMeasurement"]
-
-
-@pytest.mark.django_db
-class TestBulkCreateRefusesABareBaseRow:
-    def test_a_bare_measurement_is_refused_and_nothing_is_created(self):
-        dataset = DatasetFactory()
-        sample = RockSampleFactory(dataset=dataset)
-
-        with pytest.raises(ValidationError):
-            Measurement.all_objects.bulk_create(
-                [Measurement(dataset=dataset, sample=sample, name="Bare")]
-            )
-
-        assert Measurement.all_objects.count() == 0

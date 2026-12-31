@@ -238,7 +238,7 @@ Projects, datasets, samples and measurements build their querysets on one base, 
 
 ### {py:class}`~fairdm.core.managers.PolymorphicRecordQuerySet`
 
-- **What it does**: The queryset of a kind with registered types, samples and measurements. It adds `get_type_counts()`, which maps each model class to the number of records of that type, and `get_content_type_counts()`, which maps each type's content type to its count, the most numerous first. Both take one query. The content type's `model_class()` is `None` when the type's model no longer exists. `bulk_create()` refuses a bare base record, as saving one does.
+- **What it does**: The queryset of a kind with registered types, samples and measurements. It adds `get_type_counts()`, which maps each model class to the number of records of that type, and `get_content_type_counts()`, which maps each type's content type to its count, the most numerous first. Both take one query. The content type's `model_class()` is `None` when the type's model no longer exists.
 
 ### {py:class}`~fairdm.core.managers.DatasetRecordQuerySet`
 

@@ -1,7 +1,6 @@
 """Tests for the sample queryset rules that tests/test_core/test_managers.py misses."""
 
 import pytest
-from django.core.exceptions import ValidationError
 
 from demo.factories import RockSampleFactory
 from fairdm.core.sample.models import Sample
@@ -54,25 +53,3 @@ class TestGetTypeCounts:
 
     def test_an_empty_queryset_has_no_counts(self):
         assert Sample.all_objects.none().get_content_type_counts() == {}
-
-
-@pytest.mark.django_db
-class TestBulkCreateRefusesABareBaseRow:
-    def test_a_bare_sample_is_refused_and_nothing_is_created(self):
-        dataset = DatasetFactory()
-
-        with pytest.raises(ValidationError):
-            Sample.all_objects.bulk_create(
-                [RockSampleFactory.build(dataset=dataset), Sample(dataset=dataset)]
-            )
-
-        assert Sample.all_objects.count() == 0
-
-    def test_registered_types_are_created(self):
-        dataset = DatasetFactory()
-
-        Sample.all_objects.bulk_create(
-            [RockSampleFactory.build(dataset=dataset, name="One")]
-        )
-
-        assert list(Sample.all_objects.values_list("name", flat=True)) == ["One"]

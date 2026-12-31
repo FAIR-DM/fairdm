@@ -6,7 +6,6 @@ from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import CharField, Count, Exists, OuterRef, Q
 from django.db.models.functions import Cast
-from django.db.models.signals import pre_save
 
 from fairdm.db.models import PrefetchPolymorphicQuerySet, QuerySet
 from fairdm.utils.choices import Visibility
@@ -260,37 +259,6 @@ class PolymorphicRecordQuerySet(RecordQuerySet, PrefetchPolymorphicQuerySet):
             content_type.model_class(): count
             for content_type, count in self.get_content_type_counts().items()
         }
-
-    def bulk_create(self, objs, *args, **kwargs):
-        """Create the records, refusing a bare base row as saving one does.
-
-        ``bulk_create`` sends no ``pre_save``, so a bare ``Sample`` or ``Measurement``
-        would reach the database past the guard that refuses it. Each is put to the
-        guard's own receiver first.
-
-        Args:
-            objs: The records to create.
-            *args: Positional arguments for ``QuerySet.bulk_create``.
-            **kwargs: Keyword arguments for ``QuerySet.bulk_create``.
-
-        Returns:
-            The created records.
-
-        Raises:
-            ValidationError: One of the records is a bare base row.
-        """
-        objs = list(objs)
-        base = self.model.type_of
-        for obj in objs:
-            if type(obj) is base:
-                pre_save.send(
-                    sender=base,
-                    instance=obj,
-                    raw=False,
-                    using=self.db,
-                    update_fields=None,
-                )
-        return super().bulk_create(objs, *args, **kwargs)
 
 
 class DatasetRecordQuerySet(RecordVisibilityMixin, PolymorphicRecordQuerySet):
