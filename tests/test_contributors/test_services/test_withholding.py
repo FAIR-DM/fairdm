@@ -155,6 +155,179 @@ class TestWithhold:
         assert kept.details["name"] == f"{FIRST_NAME} {LAST_NAME}"
 
 
+@pytest.fixture
+def stored_photo(subject, settings, tmp_path):
+    """Give the profile a photo that exists on disk, and return its storage and name."""
+    from django.core.files.base import ContentFile
+    from django.core.files.storage import default_storage
+
+    settings.MEDIA_ROOT = tmp_path
+    from io import BytesIO
+
+    from PIL import Image
+
+    picture = BytesIO()
+    Image.new("RGB", (80, 80), "red").save(picture, format="PNG")
+    name = default_storage.save(
+        "contributors/zelda.png", ContentFile(picture.getvalue())
+    )
+    subject.image.name = name
+    subject.save()
+    return default_storage, name
+
+
+@pytest.fixture
+def affiliated(subject):
+    """Put the profile in two organizations, one of them primary."""
+    from fairdm.factories import AffiliationFactory, OrganizationFactory
+
+    home = OrganizationFactory(name="Quillhaven Institute")
+    other = OrganizationFactory(name="Basalt Society")
+    AffiliationFactory(
+        person=subject,
+        organization=home,
+        is_primary=True,
+        start_date="2020-05",
+        department="Rift lab",
+    )
+    AffiliationFactory(person=subject, organization=other, is_primary=False)
+    return home, other
+
+
+@pytest.mark.django_db
+class TestWithholdingPersonalDetails:
+    def test_the_photo_file_is_deleted_from_storage_once_the_change_is_saved(
+        self, subject, decider, stored_photo, django_capture_on_commit_callbacks
+    ):
+        storage, name = stored_photo
+        assert storage.exists(name)
+
+        with django_capture_on_commit_callbacks(execute=False) as callbacks:
+            Withholding(subject).withhold(by=decider)
+        assert storage.exists(name)
+        for callback in callbacks:
+            callback()
+
+        assert not storage.exists(name)
+
+    def test_the_thumbnails_of_the_photo_are_deleted_too(
+        self, subject, decider, stored_photo, django_capture_on_commit_callbacks
+    ):
+        from easy_thumbnails.files import get_thumbnailer
+
+        storage = stored_photo[0]
+        subject.refresh_from_db()
+        thumb = get_thumbnailer(subject.image).get_thumbnail({"size": (20, 20)}).name
+        assert storage.exists(thumb)
+
+        with django_capture_on_commit_callbacks(execute=True):
+            Withholding(subject).withhold(by=decider)
+
+        assert not storage.exists(thumb)
+
+    def test_the_affiliations_are_hidden_from_every_reader(
+        self, subject, decider, affiliated
+    ):
+        Withholding(subject).withhold(by=decider)
+
+        assert not subject.affiliations.exists()
+        assert subject.primary_affiliation() is None
+
+    def test_restoring_brings_the_affiliations_back_as_they_were(
+        self, subject, decider, affiliated
+    ):
+        home, other = affiliated
+        Withholding(subject).withhold(by=decider)
+
+        Withholding(subject).restore()
+
+        primary = subject.affiliations.get(is_primary=True)
+        assert primary.organization == home
+        assert str(primary.start_date) == "2020-05"
+        assert primary.department == "Rift lab"
+        assert subject.affiliations.filter(organization=other).exists()
+
+
+@pytest.mark.django_db
+class TestRestoreAfterAnOrganizationIsDeleted:
+    def test_an_affiliation_to_a_deleted_organization_is_left_out(
+        self, subject, decider, affiliated
+    ):
+        home, other = affiliated
+        Withholding(subject).withhold(by=decider)
+        home.delete()
+
+        Withholding(subject).restore()
+
+        assert list(subject.affiliations.values_list("organization", flat=True)) == [
+            other.pk
+        ]
+
+
+@pytest.mark.django_db
+class TestErase:
+    def test_the_kept_details_and_the_email_are_removed_for_good(
+        self, subject, decider, affiliated, stored_photo
+    ):
+        subject.email = "zelda@quillfeather.example.org"
+        subject.save()
+        Withholding(subject).withhold(by=decider)
+
+        Withholding(subject).erase()
+
+        subject.refresh_from_db()
+        assert subject.name == PLACEHOLDER
+        assert subject.email is None
+        assert WithheldProfile.objects.get(person=subject).details == {}
+
+    def test_the_address_is_removed_from_invitations_and_sign_in_addresses(
+        self, subject, decider
+    ):
+        from allauth.account.models import EmailAddress
+
+        from fairdm.contrib.onboarding.models import Invitation
+
+        subject.email = "zelda@quillfeather.example.org"
+        subject.save()
+        Invitation.objects.create(
+            profile=subject, email=subject.email, invited_by=decider
+        )
+        EmailAddress.objects.create(user=subject, email=subject.email)
+        Withholding(subject).withhold(by=decider)
+
+        Withholding(subject).erase()
+
+        assert not Invitation.objects.filter(profile=subject).exclude(email="").exists()
+        assert not EmailAddress.objects.filter(user=subject).exists()
+
+    def test_an_erased_name_cannot_be_restored(self, subject, decider):
+        Withholding(subject).withhold(by=decider)
+        Withholding(subject).erase()
+
+        with pytest.raises(WithholdingRefused):
+            Withholding(subject).restore()
+
+        subject.refresh_from_db()
+        assert subject.name == PLACEHOLDER
+
+    def test_a_profile_that_is_not_withheld_is_refused(self, subject):
+        with pytest.raises(WithholdingRefused):
+            Withholding(subject).erase()
+
+    def test_a_withheld_photo_that_still_exists_is_deleted(
+        self, subject, decider, stored_photo, django_capture_on_commit_callbacks
+    ):
+        storage, name = stored_photo
+        WithheldProfile.objects.create(
+            person=subject, withheld_by=decider, details={"image": name}
+        )
+
+        with django_capture_on_commit_callbacks(execute=True):
+            Withholding(subject).erase()
+
+        assert not storage.exists(name)
+
+
 @pytest.mark.django_db
 class TestRestore:
     def test_the_details_come_back_and_the_record_is_gone(self, subject, decider):
@@ -435,3 +608,174 @@ class TestWithheldProfileAdmin:
             assert response.status_code == 200
             for value in SECRETS:
                 assert value not in response.content.decode()
+
+
+@pytest.fixture
+def care_giver(db):
+    """A Community Manager."""
+    from django.contrib.auth.models import Group
+
+    from fairdm.portal_roles import PortalRoles
+
+    PortalRoles.reconcile()
+    manager = PersonFactory(is_active=True, is_claimed=True)
+    manager.groups.add(Group.objects.get(name=PortalRoles.COMMUNITY_MANAGER.name))
+    return manager
+
+
+def withheld_profile(person):
+    """Give a person the placeholder name and kept details of a withheld profile."""
+    return WithheldProfile.objects.create(
+        person=person, details={"name": "Kept Name", "identifiers": []}
+    )
+
+
+@pytest.mark.django_db
+class TestEraseAction:
+    def erase(self, client, *kept, **extra):
+        return client.post(
+            reverse("admin:contributors_withheldprofile_changelist"),
+            {
+                "action": "erase_details",
+                "_selected_action": [k.pk for k in kept],
+                **extra,
+            },
+            follow=True,
+        )
+
+    def withheld(self, subject, decider):
+        Withholding(subject).withhold(by=decider)
+        return WithheldProfile.objects.get(person=subject)
+
+    def test_nothing_is_erased_until_it_is_confirmed(
+        self, admin_client, subject, decider
+    ):
+        kept = self.withheld(subject, decider)
+
+        response = self.erase(admin_client, kept)
+
+        assert response.status_code == 200
+        kept.refresh_from_db()
+        assert kept.details
+
+    def test_a_superuser_who_confirms_erases_the_kept_details_and_it_is_logged(
+        self, admin_client, subject, decider
+    ):
+        from django.contrib.admin.models import LogEntry
+
+        kept = self.withheld(subject, decider)
+
+        self.erase(admin_client, kept, confirm_erase="yes")
+
+        kept.refresh_from_db()
+        assert kept.details == {}
+        assert LogEntry.objects.filter(object_id=str(kept.pk)).exists()
+
+    def test_a_community_manager_opens_the_screen_and_erases_for_an_ordinary_member(
+        self, client, care_giver, subject, decider
+    ):
+        client.force_login(care_giver)
+        kept = self.withheld(subject, decider)
+
+        screen = client.get(reverse("admin:contributors_withheldprofile_changelist"))
+        self.erase(client, kept, confirm_erase="yes")
+
+        assert screen.status_code == 200
+        kept.refresh_from_db()
+        assert kept.details == {}
+
+    def test_the_erase_is_recorded_with_who_erased_whom(
+        self, client, care_giver, subject, decider
+    ):
+        from actstream.models import Action
+
+        from fairdm.contributors.signals import AccountCare
+
+        client.force_login(care_giver)
+        kept = self.withheld(subject, decider)
+
+        self.erase(client, kept, confirm_erase="yes")
+
+        recorded = Action.objects.get(verb=AccountCare.ERASED)
+        assert recorded.actor == care_giver
+        assert recorded.target == subject
+
+    @pytest.mark.parametrize("who", ["superuser", "role holder", "themselves"])
+    def test_a_community_manager_is_refused_on_who_account_care_refuses_and_it_is_said(
+        self, client, care_giver, decider, who
+    ):
+        from django.contrib.auth.models import Group
+
+        from fairdm.portal_roles import PortalRoles
+
+        if who == "themselves":
+            person = care_giver
+        else:
+            person = PersonFactory(is_active=True, is_claimed=False)
+            if who == "superuser":
+                person.is_superuser = True
+                person.save()
+            else:
+                person.groups.add(Group.objects.get(name=PortalRoles.DATA_CURATOR.name))
+        kept = withheld_profile(person)
+        client.force_login(care_giver)
+
+        response = self.erase(client, kept, confirm_erase="yes")
+
+        kept.refresh_from_db()
+        assert kept.details
+        assert person.name in " ".join(str(m) for m in response.context["messages"])
+
+    def test_the_people_a_community_manager_may_help_are_erased_and_the_others_named(
+        self, client, care_giver, subject, decider
+    ):
+        client.force_login(care_giver)
+        ordinary = self.withheld(subject, decider)
+        refused = withheld_profile(care_giver)
+
+        self.erase(client, ordinary, refused, confirm_erase="yes")
+
+        ordinary.refresh_from_db()
+        refused.refresh_from_db()
+        assert ordinary.details == {}
+        assert refused.details
+
+    def test_a_record_that_cannot_be_written_undoes_the_erase(
+        self, client, care_giver, subject, decider
+    ):
+        from fairdm.contributors.signals import account_care_done
+
+        def fail(sender, **kwargs):
+            raise RuntimeError("history is down")
+
+        client.force_login(care_giver)
+        kept = self.withheld(subject, decider)
+        subject.email = "zelda@quillfeather.example.org"
+        subject.save()
+        account_care_done.connect(fail, dispatch_uid="test-erase-fails")
+        try:
+            self.erase(client, kept, confirm_erase="yes")
+        finally:
+            account_care_done.disconnect(dispatch_uid="test-erase-fails")
+
+        kept.refresh_from_db()
+        subject.refresh_from_db()
+        assert kept.details
+        assert subject.email == "zelda@quillfeather.example.org"
+
+    def test_somebody_who_does_not_look_after_accounts_cannot_erase(
+        self, client, subject, decider
+    ):
+        from django.contrib.auth.models import Permission
+
+        staff = PersonFactory(is_staff=True, is_active=True)
+        staff.user_permissions.add(
+            Permission.objects.get(codename="view_withheldprofile")
+        )
+        client.force_login(staff)
+        kept = self.withheld(subject, decider)
+
+        self.erase(client, kept, confirm_erase="yes")
+
+        kept.refresh_from_db()
+        assert kept.details

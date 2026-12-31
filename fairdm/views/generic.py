@@ -1,8 +1,11 @@
 """Generic portal views."""
 
+from django.apps import apps
 from django.conf import settings
-from django.db.models import Count
+from django.contrib.contenttypes.models import ContentType
+from django.db.models import CharField, Count, Exists, OuterRef, Q
 from django.db.models.base import Model as Model
+from django.db.models.functions import Cast
 from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext as _
@@ -12,7 +15,7 @@ from mvp.views import MVPHomeView
 from fairdm.contrib.identity.models import Authority, Identity
 from fairdm.contrib.onboarding.models import Onboarding
 from fairdm.contributors.choices import ContributionLevel
-from fairdm.contributors.models import Organization, Person
+from fairdm.contributors.models import Contribution, Organization, Person
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.overview import safe_reverse
@@ -71,7 +74,7 @@ class FairDMHomeView(MVPHomeView):
             sample_types=self.get_record_types(Sample, registry.samples),
             measurement_types=self.get_record_types(Measurement, registry.measurements),
             people=self.get_people(),
-            people_count=Person.objects.real().count(),
+            people_count=Person.objects.real().active().count(),
             organizations=self.get_organizations(),
             allow_registration=settings.ACCOUNT_ALLOW_REGISTRATION,
         )
@@ -137,7 +140,7 @@ class FairDMHomeView(MVPHomeView):
                 "measurement",
                 Measurement.all_objects.visible_to(None),
             ),
-            (gettext_lazy("People"), "member", Person.objects.real()),
+            (gettext_lazy("People"), "member", Person.objects.real().active()),
             (gettext_lazy("Organizations"), "organization", Organization.objects),
         ]
         counted = [
@@ -211,27 +214,77 @@ class FairDMHomeView(MVPHomeView):
         limit = self.record_type_limit
         return {"shown": types[:limit], "more": max(len(types) - limit, 0)}
 
+    def public_credits(self):
+        """Select the credits on the records everyone may see.
+
+        A credit on a private record, or on one that is not yet published, is left out,
+        so the page never reveals that private work exists.
+
+        Returns:
+            A ``Contribution`` queryset.
+        """
+        visible = Q()
+        for base in (Project, Dataset, Sample, Measurement):
+            content_types = [
+                ContentType.objects.get_for_model(model)
+                for model in apps.get_models()
+                if issubclass(model, base)
+            ]
+            released = (
+                base.all_objects.released()
+                .annotate(pk_text=Cast("pk", CharField()))
+                .filter(pk_text=OuterRef("object_id"))
+            )
+            visible |= Q(content_type__in=content_types) & Exists(released)
+        return Contribution.objects.filter(visible)
+
+    def most_credited(self, contributors, limit):
+        """Return the contributors credited on the most public records first.
+
+        Args:
+            contributors: The queryset to choose from.
+            limit: How many to return.
+
+        Returns:
+            A list of at most ``limit`` contributors, those with no public credit last.
+        """
+        ranked = list(
+            self.public_credits()
+            .filter(contributor__in=contributors.values("pk"))
+            .values("contributor")
+            .annotate(credits=Count("pk"))
+            .order_by("-credits", "contributor")[:limit]
+        )
+        first = list(
+            contributors.in_bulk([row["contributor"] for row in ranked]).values()
+        )
+        order = {row["contributor"]: n for n, row in enumerate(ranked)}
+        first.sort(key=lambda contributor: order[contributor.pk])
+        rest = contributors.exclude(pk__in=[c.pk for c in first]).order_by("pk")
+        return first + list(rest[: limit - len(first)])
+
     def get_people(self):
-        """Return people for the row of faces, those credited on the most records first.
+        """Return people for the row of faces.
+
+        Those credited on the most public records come first.
+
+        Leaves out deactivated accounts and profiles whose name is withheld.
 
         Returns:
             At most ``people_limit`` people.
         """
-        return (
-            Person.objects.real()
-            .annotate(credits=Count("contributions"))
-            .order_by("-credits", "pk")[: self.people_limit]
-        )
+        listed = Person.objects.real().active().filter(withheld__isnull=True)
+        return self.most_credited(listed, self.people_limit)
 
     def get_organizations(self):
-        """Return organizations to name, those credited on the most records first.
+        """Return organizations to name.
+
+        Those credited on the most public records come first.
 
         Returns:
             At most ``organization_limit`` organizations.
         """
-        return Organization.objects.annotate(credits=Count("contributions")).order_by(
-            "-credits", "pk"
-        )[: self.organization_limit]
+        return self.most_credited(Organization.objects.all(), self.organization_limit)
 
     def get_dashboard_context(self, context):
         """Add what the dashboard's panels read, under ``dash``."""

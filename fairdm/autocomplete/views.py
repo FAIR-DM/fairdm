@@ -53,6 +53,7 @@ from fairdm.core.sample.models import Sample, SampleIdentifier
 from fairdm.core.searching import SearchFields
 from fairdm.core.vocabularies import ORCID, ROR
 from fairdm.models import TaggedItem
+from fairdm.portal_roles import PortalRoles
 from fairdm.throttling import seconds_to_wait
 from fairdm.utils.choices import Visibility
 
@@ -799,7 +800,7 @@ class PersonAutocompleteView(ContributorAutocompleteView):
     model = Person
     identifier_type = ORCID
     search_lookups = SearchFields.icontains(SearchFields.person)
-    value_fields = []
+    value_fields = ["uuid"]
     near_heading = _("People you have worked with")
     far_heading = _("Everyone else")
 
@@ -860,16 +861,23 @@ class PersonAutocompleteView(ContributorAutocompleteView):
         ).in_bulk(ids)
 
     def describe(self, result, person):
-        """Show the person's primary affiliation and ORCID, and mark one nobody has claimed."""
+        """Show the person's primary affiliation and ORCID.
+
+        The result names the person by their public ``uuid`` and never by their database
+        key. Only somebody who looks after accounts is told that nobody has claimed or
+        signed in to a profile.
+        """
         affiliation = person.primary_affiliation()
         organization = affiliation.organization if affiliation else None
+        result.pop("id")
         result["detail"] = organization.name if organization else ""
-        result["unclaimed"] = not person.is_claimed and person.last_login is None
+        if PortalRoles.cares_for_accounts(self.request.user):
+            result["unclaimed"] = not person.is_claimed and person.last_login is None
         return {
             "organization": organization,
             "identifier": person.get_default_identifier(),
             "identifier_icon": "orcid",
-            "badge": _("Unclaimed") if result["unclaimed"] else "",
+            "badge": _("Unclaimed") if result.get("unclaimed") else "",
         }
 
 

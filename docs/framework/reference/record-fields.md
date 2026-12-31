@@ -324,7 +324,8 @@ Each address replies with a page of results, and a result carries these keys.
 
 | Key | Holds | Present on |
 |---|---|---|
-| `id` | The record's primary key, which the form submits. | Records, people, organizations, publications |
+| `id` | The record's primary key, which the form submits. | Records, organizations, publications |
+| `uuid` | The person's public identifier, which the form submits. A person's result carries no primary key. | People |
 | `name` | The record's name. | Records, people, organizations, tags |
 | `private` | `true` when the record is not public. | Records |
 | `project` | A dataset's project name, or `null`. | Datasets |
@@ -333,7 +334,7 @@ Each address replies with a page of results, and a result carries these keys.
 | `dataset` | The name of the record's dataset. | Samples, measurements |
 | `optgroup` | The heading of the group the result is listed under. Absent when the page holds only public records. | Records, people, organizations |
 | `detail` | A person's primary affiliation, an organization's place, or a ROR entry's kind and place. | People, organizations, ROR |
-| `unclaimed` | `true` when nobody has claimed the profile. | People |
+| `unclaimed` | `true` when nobody has claimed or signed in to the profile, `false` otherwise. Present only for a person who looks after accounts, so no other searcher learns who has signed in. | People |
 | `title`, `authors`, `year`, `doi` | The publication's title, its authors' family names joined with commas, its year or `null`, and its DOI or an empty string. | Publications |
 | `value`, `label` | A ROR entry's address and the organization's name. | ROR |
 | `html` | The row, drawn on the server. | All |
@@ -451,7 +452,7 @@ These names in `fairdm.autocomplete.fields` stand behind the fields.
 
 | Name in `fairdm.autocomplete.fields` | Is |
 |---|---|
-| `record_fields` | Makes the single and the multiple field for one record view. |
-| `RecordFieldMixin`, `RecordChoiceFieldMixin`, `RecordMultipleChoiceFieldMixin` | Carry the arguments, the validation through the view and the kept stored value. |
+| `record_fields` | Makes the single and the multiple field for one record view. Its `value_field` argument names the record field a choice is submitted by, `id` unless given. |
+| `RecordFieldMixin`, `RecordChoiceFieldMixin`, `RecordMultipleChoiceFieldMixin` | Carry the arguments, the validation through the view and the kept stored value. Their `value_field` names the record field a choice is submitted by: `uuid` for a person, `id` otherwise. |
 | `RecordSelectWidget`, `RecordSelectMultipleWidget` | Write the address, the dependency and the count words on the control, built on `RecordSelectMixin`. |
 | `TagsWidget` | Draws the chips of `TagsField`. |

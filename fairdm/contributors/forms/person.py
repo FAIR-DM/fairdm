@@ -70,7 +70,7 @@ class MergePersonForm(forms.Form):
         """Start the form on a person, when submitting that person would be accepted.
 
         Args:
-            value: The primary key of the person, from outside the form. Anything the
+            value: The ``uuid`` of the person, from outside the form. Anything the
                 field would refuse, or the person being merged, chooses nothing.
         """
         try:
@@ -78,7 +78,7 @@ class MergePersonForm(forms.Form):
         except forms.ValidationError:
             return
         if keep.pk != self.exclude_pk:
-            self.initial["merge_into"] = keep.pk
+            self.initial["merge_into"] = keep.uuid
 
     def clean_merge_into(self):
         """Refuse the person being merged as the person that survives."""

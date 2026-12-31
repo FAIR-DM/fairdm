@@ -28,7 +28,7 @@
               <td>{{ entry.person.email|default:"—" }}</td>
               <td>{% if entry.match == "exact" %}{% trans "Exact match" %}{% else %}{% trans "Loose match" %}{% endif %}</td>
               <td>
-                <a href="{% url 'admin:contributors_person_merge' original.pk %}?merge_into={{ entry.person.pk }}"
+                <a href="{% url 'admin:contributors_person_merge' original.pk %}?merge_into={{ entry.person.uuid }}"
                    class="button">{% trans "Merge" %}</a>
                 &nbsp;
                 <a href="{% url 'admin:contributors_person_dismiss_candidate' original.pk entry.person.pk %}"

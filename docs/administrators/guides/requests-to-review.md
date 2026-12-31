@@ -41,5 +41,5 @@ For a person who asked not to be listed, the row gives their reason: "Didn't tak
 :::{admonition} A withheld name stays withheld
 :class: warning
 
-Withholding moves the name, biography, photo, links and identifiers off the profile, and no screen restores them. Withhold a name only when the person has asked for it.
+Withholding moves the name, biography, links, identifiers and affiliations off the profile and deletes the photo, and no screen restores them. Withhold a name only when the person has asked for it.
 :::

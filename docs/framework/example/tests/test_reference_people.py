@@ -895,6 +895,7 @@ def test_withholding_moves_the_details_and_restore_returns_them(core):
         "image",
         "synced_data",
         "identifiers",
+        "affiliations",
     }
     assert kept.details["identifiers"] == [
         {"type": ORCID, "value": "0000-0002-1825-0097"}

@@ -346,14 +346,14 @@ The transforms behind these methods are in [JSON-LD](jsonld.md) and [DataCite](d
 
 ### `to_schema_org()`
 
-- **Signature**: `to_schema_org()`
-- **What it does**: Writes the contributor as a Schema.org `Person` or `Organization` in JSON-LD.
+- **Signature**: `to_schema_org(include_email=False)`
+- **What it does**: Writes the contributor as a Schema.org `Person` or `Organization` in JSON-LD. A person's email address is written only when `include_email` is true.
 - **Returns**: A `dict`.
 
 ### {py:meth}`~fairdm.contributors.models.Contributor.to_public_schema_org`
 
 - **Signature**: `to_public_schema_org()`
-- **What it does**: Writes the same without the email address, safe to publish on a page.
+- **What it does**: Writes the same, which never carries the email address, safe to publish on a page.
 - **Returns**: A `dict`.
 
 ```{literalinclude} ../example/reference/contributor.py

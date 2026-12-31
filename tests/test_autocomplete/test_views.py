@@ -11,6 +11,7 @@ from fairdm.factories import (
     ContributionFactory,
     DatasetFactory,
     ProjectFactory,
+    UserFactory,
 )
 from fairdm.utils.choices import Visibility
 from tests.registry_models.models import ConcreteMeasurement, ConcreteSample
@@ -783,7 +784,7 @@ class TestPersonAutocompleteView:
 
         answer = search(researcher_client, "person", "public", q="smi")
 
-        assert [r["id"] for r in answer["results"]] == [wanted.pk]
+        assert [r["uuid"] for r in answer["results"]] == [wanted.uuid]
 
     def test_a_person_is_found_by_an_alternative_name(
         self, researcher_client, make_person
@@ -793,7 +794,7 @@ class TestPersonAutocompleteView:
 
         answer = search(researcher_client, "person", "public", q="schmidt")
 
-        assert [r["id"] for r in answer["results"]] == [wanted.pk]
+        assert [r["uuid"] for r in answer["results"]] == [wanted.uuid]
 
     def test_an_orcid_typed_exactly_comes_first(self, researcher_client, make_person):
         make_person("Aardvark 0000-0002-1825-0097 fan")
@@ -801,7 +802,7 @@ class TestPersonAutocompleteView:
 
         answer = search(researcher_client, "person", "public", q="0000-0002-1825-0097")
 
-        assert answer["results"][0]["id"] == wanted.pk
+        assert answer["results"][0]["uuid"] == wanted.uuid
         assert len(answer["results"]) == 2
 
     def test_the_people_the_researcher_has_worked_with_come_first(
@@ -813,10 +814,10 @@ class TestPersonAutocompleteView:
 
         answer = search(researcher_client, "person", "public")
 
-        ids = [r["id"] for r in answer["results"] if r["id"] != researcher.pk]
-        assert ids == [colleague.pk, stranger.pk]
-        groups = {r["id"]: r["optgroup"] for r in answer["results"]}
-        assert groups[colleague.pk] != groups[stranger.pk]
+        ids = [r["uuid"] for r in answer["results"] if r["uuid"] != researcher.uuid]
+        assert ids == [colleague.uuid, stranger.uuid]
+        groups = {r["uuid"]: r["optgroup"] for r in answer["results"]}
+        assert groups[colleague.uuid] != groups[stranger.uuid]
 
     def test_a_collaboration_only_through_a_record_the_researcher_cannot_open_does_not_group(
         self, researcher_client, researcher, make_person
@@ -833,8 +834,8 @@ class TestPersonAutocompleteView:
 
         answer = search(researcher_client, "person", "public")
 
-        ids = [r["id"] for r in answer["results"] if r["id"] != researcher.pk]
-        assert ids == [stranger.pk, met_in_private.pk]
+        ids = [r["uuid"] for r in answer["results"] if r["uuid"] != researcher.uuid]
+        assert ids == [stranger.uuid, met_in_private.uuid]
         assert {r.get("optgroup") for r in answer["results"]} == {None}
 
     def test_a_visitor_is_offered_people_with_no_group(self, client, make_person):
@@ -842,7 +843,7 @@ class TestPersonAutocompleteView:
 
         answer = search(client, "person", "public")
 
-        assert [r["id"] for r in answer["results"]] == [wanted.pk]
+        assert [r["uuid"] for r in answer["results"]] == [wanted.uuid]
         assert "optgroup" not in answer["results"][0]
 
     def test_a_superuser_is_not_offered(
@@ -853,9 +854,9 @@ class TestPersonAutocompleteView:
 
         answer = search(researcher_client, "person", "public")
 
-        assert [r["id"] for r in answer["results"] if r["id"] != researcher.pk] == [
-            wanted.pk
-        ]
+        assert [
+            r["uuid"] for r in answer["results"] if r["uuid"] != researcher.uuid
+        ] == [wanted.uuid]
 
     def test_an_email_address_typed_finds_nobody(self, researcher_client, make_person):
         make_person("Dana Smith", email="dana.smith@example.org")
@@ -899,16 +900,42 @@ class TestPersonAutocompleteView:
 
         assert names(reordered) == names(plain)
 
-    def test_an_unclaimed_person_is_marked_and_a_claimed_one_is_not(
+    def test_a_result_names_the_person_by_uuid_and_never_by_database_key(
         self, researcher_client, make_person
     ):
+        person = make_person("Dana Smith")
+
+        (result,) = search(researcher_client, "person", "public", q="Dana")["results"]
+
+        assert result["uuid"] == person.uuid
+        assert "id" not in result
+
+    def test_a_researcher_is_not_told_who_has_signed_in(
+        self, researcher_client, make_person
+    ):
+        make_person("Alpha Newcomer")
+        make_person("Zulu Claimed", claimed=True)
+
+        answer = search(researcher_client, "person", "public")
+
+        assert all("unclaimed" not in result for result in answer["results"])
+        assert "Unclaimed" not in " ".join(r["html"] for r in answer["results"])
+
+    def test_somebody_who_looks_after_accounts_sees_an_unclaimed_profile_marked(
+        self, client, make_person
+    ):
+        from django.contrib.auth.models import Group
+
+        from fairdm.portal_roles import PortalRoles
+
+        PortalRoles.reconcile()
+        manager = UserFactory()
+        manager.groups.add(Group.objects.get(name=PortalRoles.COMMUNITY_MANAGER.name))
+        client.force_login(manager)
         make_person("Alpha Unclaimed")
         make_person("Zulu Claimed", claimed=True)
 
-        results = {
-            r["name"]: r
-            for r in search(researcher_client, "person", "public")["results"]
-        }
+        results = {r["name"]: r for r in search(client, "person", "public")["results"]}
 
         assert results["Alpha Unclaimed"]["unclaimed"] is True
         assert results["Zulu Claimed"]["unclaimed"] is False

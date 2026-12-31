@@ -139,7 +139,7 @@ class TestOwnerAndContributorFilters:
                 kept.append(project)
 
         filterset = ProjectFilter(
-            data={"contributor": [first.pk, second.pk]},
+            data={"contributor": [first.uuid, second.uuid]},
             queryset=Project.all_objects.all(),
             request=request,
         )

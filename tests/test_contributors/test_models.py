@@ -1489,6 +1489,17 @@ class TestAffiliationDisplay:
 
 
 @pytest.mark.django_db
+class TestSchemaOrgEmail:
+    def test_the_address_is_left_out_unless_the_caller_asks_for_it(self):
+        person = PersonFactory(email="private@example.org")
+
+        assert "email" not in person.to_schema_org()
+        assert person.to_schema_org(include_email=True)["email"] == (
+            "private@example.org"
+        )
+
+
+@pytest.mark.django_db
 class TestPublicSchemaOrg:
     def test_the_email_address_is_not_carried(self):
         person = PersonFactory(email="private@example.org")

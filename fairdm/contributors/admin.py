@@ -5,11 +5,13 @@ from smtplib import SMTPException
 from allauth.account.models import EmailAddress
 from django import forms
 from django.contrib import admin, messages
+from django.contrib.admin import helpers
 from django.contrib.admin.helpers import ActionForm
 from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
+from django.template.response import TemplateResponse
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
@@ -30,6 +32,7 @@ from .models import (
     WithheldProfile,
 )
 from .resources import PersonResource
+from .services.withholding import Withholding
 from .signals import AccountCare
 
 
@@ -667,7 +670,6 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             raise PermissionDenied
 
         from django.shortcuts import get_object_or_404
-        from django.template.response import TemplateResponse
         from django.urls import reverse
 
         from fairdm.contributors.exceptions import ClaimingError
@@ -861,9 +863,11 @@ class OrganizationAdmin(admin.ModelAdmin):
             )
             return
 
-        new_owner_pk = request.POST.get("new_owner")
+        new_owner_uuid = request.POST.get("new_owner")
         new_owner = (
-            Person.objects.filter(pk=new_owner_pk).first() if new_owner_pk else None
+            Person.objects.filter(uuid=new_owner_uuid).first()
+            if new_owner_uuid
+            else None
         )
         if new_owner is None:
             self.message_user(
@@ -970,13 +974,76 @@ class ClaimingAuditLogAdmin(admin.ModelAdmin):
 class WithheldProfileAdmin(admin.ModelAdmin):
     """Read-only list of the profiles whose name is withheld, who decided and when.
 
-    The details name the person, so they are never shown.
+    The details name the person, so they are never shown. A superuser can erase the kept
+    details of the selected profiles for good, after a confirmation.
     """
 
     list_display = ["person", "withheld_by", "added"]
     fields = ["person", "withheld_by", "added"]
     readonly_fields = fields  # type: ignore[assignment]
     ordering = ["-added"]
+    actions = ["erase_details"]
+
+    def has_erase_permission(self, request):
+        """Allow a superuser, or somebody who looks after accounts, to erase details."""
+        return request.user.is_superuser or PortalRoles.cares_for_accounts(request.user)
+
+    @admin.action(
+        description=_("Erase the kept details and email of the selected profiles"),
+        permissions=["erase"],
+    )
+    def erase_details(self, request, queryset):
+        """Ask for confirmation, then erase what was kept of each profile allowed.
+
+        Erasing is account care, so it follows the same rule as the other account care:
+        nobody erases for a superuser, another role holder or themselves unless they
+        are a superuser. A profile the rule refuses is skipped and named.
+        """
+        kept_profiles = queryset.select_related("person")
+        if "confirm_erase" not in request.POST:
+            return TemplateResponse(
+                request,
+                "contributors/admin/erase_withheld.html",
+                {
+                    **self.admin_site.each_context(request),
+                    "title": _("Erase the kept details?"),
+                    "opts": self.model._meta,
+                    "profiles": kept_profiles,
+                    "action_checkbox_name": helpers.ACTION_CHECKBOX_NAME,
+                },
+            )
+        erased, refused = 0, []
+        for kept in kept_profiles:
+            if not kept.person.may_be_cared_for_by(request.user):
+                refused.append(str(kept.person))
+                continue
+            try:
+                Withholding(kept.person).erase(by=request.user)
+            except AccountCareNotRecorded as failure:
+                self.message_user(request, str(failure), level=messages.ERROR)
+                return
+            self.log_change(request, kept, _("Erased the kept details and email."))
+            erased += 1
+        if erased:
+            self.message_user(
+                request,
+                ngettext(
+                    "The kept details of %(count)d profile was erased.",
+                    "The kept details of %(count)d profiles were erased.",
+                    erased,
+                )
+                % {"count": erased},
+            )
+        if refused:
+            self.message_user(
+                request,
+                _(
+                    "You may not look after the account of: %(names)s, "
+                    "so their details were kept."
+                )
+                % {"names": ", ".join(refused)},
+                level=messages.WARNING,
+            )
 
     def has_add_permission(self, request):
         """Never allow adding a record."""

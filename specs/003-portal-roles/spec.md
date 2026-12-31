@@ -105,9 +105,9 @@ Declared once in `fairdm/portal_roles.py` as `PortalRole` tuples (`name`, `label
 
 | Role | Permissions | Reaches the admin |
 |---|---|---|
-| Portal Administrator | `auth.view_group`, `contributors.view_person`, `contributors.change_person`, `identity.change_identity`, `identity.view_authority`, `identity.change_authority` | Yes |
+| Portal Administrator | `auth.view_group`, `contributors.view_person`, `contributors.change_person`, `contributors.view_withheldprofile`, `identity.change_identity`, `identity.view_authority`, `identity.change_authority` | Yes |
 | Data Curator | View, add, change and delete on projects, datasets, samples and measurements and on each one's descriptions, dates and identifiers; sample relations; contributions; literature items; `dataset.import_data`; and, read from the registry, every registered sample and measurement type | Yes |
-| Community Manager | View and change on people, organisations, affiliations and contributions | Yes |
+| Community Manager | View and change on people, organisations, affiliations and contributions; view on withheld profiles | Yes |
 | Developer | None | No |
 
 Merging people and sending invitations belong to the Community Manager alone. The actions are offered, and the merge page opens, only to an active holder of the Community Manager role (`PortalRoles.is_held_by`), whatever other roles or permissions a person holds, and to a superuser, who holds everything. The Portal Administrator holds `contributors.change_person` so that it can edit a person's roles, and that permission does not open merging or invitations. A Portal Administrator who needs to merge people or send invitations is given the Community Manager role as well.

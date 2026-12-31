@@ -3026,7 +3026,33 @@ class TestInvitationPage:
             )
         )
 
-        assert response.context["email"] == invitation.email
+        assert response.context["email"] == "l…@example.com"
+        assert "lena@example.com" not in response.content.decode()
+
+    def test_a_reviewed_answer_closes_the_thank_you_page(self, client, invitation):
+        invitations.answer(invitation, Invitation.Answer.NOT_ME)
+        Invitation.objects.filter(pk=invitation.pk).update(reviewed=True)
+
+        response = client.get(
+            reverse(
+                "onboarding:invitation-answered", kwargs={"token": invitation.token}
+            )
+        )
+
+        assert "invitation" not in response.context
+        assert "l…@example.com" not in response.content.decode()
+
+    def test_the_thank_you_page_sends_an_unanswered_invitation_to_the_invitation(
+        self, client, invitation
+    ):
+        response = client.get(
+            reverse(
+                "onboarding:invitation-answered", kwargs={"token": invitation.token}
+            )
+        )
+
+        assert response.status_code == 302
+        assert response.url == self.url(invitation)
 
     def test_the_thank_you_page_opens(self, client, invitation):
         invitations.answer(invitation, Invitation.Answer.NOT_ME)

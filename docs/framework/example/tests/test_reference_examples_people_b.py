@@ -121,6 +121,7 @@ class TestWithheldProfileExamples:
         details = WithheldProfile.objects.get(person=ghost).details
 
         assert sorted(details) == [
+            "affiliations",
             "alternative_names",
             "first_name",
             "identifiers",

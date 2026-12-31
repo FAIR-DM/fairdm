@@ -112,6 +112,8 @@ class RecordFieldMixin:
         label: The field's label when none is given.
         placeholder: The text shown before anything is chosen.
         count_text: The plural word shown beside the number of records chosen.
+        value_field: The record field that names a choice in the address and the form. A
+            field that is not ``id`` also makes the form field look records up by it.
         given_request: A request set on the field, for a field whose form carries none, such as
             a filter's.
         search_in_list: Whether the open list carries a search box of its own. A
@@ -123,6 +125,7 @@ class RecordFieldMixin:
     view_class = None
     given_request = None
     search_in_list = True
+    value_field = "id"
     kind = ""
     scopes = SCOPES
     default_scope = "view"
@@ -177,6 +180,8 @@ class RecordFieldMixin:
         self.form = None
         self.field_name = ""
         kwargs.setdefault("label", self.label)
+        if self.value_field != "id":
+            kwargs.setdefault("to_field_name", self.value_field)
         # A form built from a model hands every field its queryset, which the library
         # warns about. The field keeps it for `allowed()` when there is no request.
         queryset = kwargs.pop("queryset", None)
@@ -205,7 +210,7 @@ class RecordFieldMixin:
                 }
         return TomSelectConfig(
             url=f"autocomplete:{self.kind}-{self.scope}",
-            value_field="id",
+            value_field=self.value_field,
             label_field="name",
             placeholder=self.placeholder,
             minimum_query_length=2,
@@ -388,7 +393,15 @@ class RecordMultipleChoiceFieldMixin(RecordFieldMixin):
 
 
 def record_fields(
-    view_class, kind, *, label, one_label, any_label, count_text, scopes=SCOPES
+    view_class,
+    kind,
+    *,
+    label,
+    one_label,
+    any_label,
+    count_text,
+    scopes=SCOPES,
+    value_field="id",
 ):
     """Make the single and the multiple field that choose one kind of record.
 
@@ -401,6 +414,8 @@ def record_fields(
         count_text: The plural word shown beside the number the multiple field has chosen.
         scopes: The scopes the kind offers. Both fields default to ``view`` where the kind
             offers it.
+        value_field: The record field that names a choice, ``id`` unless the kind is
+            named by another field in addresses and forms.
 
     Returns:
         The single field class and the multiple field class.
@@ -412,6 +427,7 @@ def record_fields(
         "label": label,
         "count_text": count_text,
         "scopes": scopes,
+        "value_field": value_field,
     }
     noun = kind.capitalize()
     single = type(
@@ -477,6 +493,7 @@ PersonChoiceField, PersonMultipleChoiceField = record_fields(
     any_label=_("Any person"),
     count_text=_("people"),
     scopes=("public",),
+    value_field="uuid",
 )
 OrganizationChoiceField, OrganizationMultipleChoiceField = record_fields(
     OrganizationAutocompleteView,

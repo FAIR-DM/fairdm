@@ -242,7 +242,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **What a picker offers depends on what it is for, and each scope is its own view and address**, so neither a request nor validation can reach a wider one (docs/adr/0038-each-autocomplete-scope-is-its-own-view.md).
 - **A public list's filter offers public records to everyone**, signed in or not; a list of one person's records offers that person their private ones.
 - **A stored link the person cannot see is kept and shown without its name.**
-- **People are never found by email**; unclaimed profiles are marked instead.
+- **People are never found by email.** A person who looks after accounts sees unclaimed profiles marked. Nobody else is told who has signed in, and a person's search result names them by `uuid`, never by database key.
 - **Picker addresses are public, so they are limited per caller** and the field, not the request, sets every cost (docs/adr/0039-autocomplete-addresses-are-limited-per-caller.md).
 - **A measurement may name a visible sample from another dataset**; the chosen dataset only puts its samples first.
 - **Markdown is cleaned at render, never at save**, so a change to the rules reaches old text and nothing written is lost.
