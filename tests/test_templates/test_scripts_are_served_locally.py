@@ -20,6 +20,8 @@ LIBRARY_FILES = [
     "libs/maplibre-gl/maplibre-gl.js",
     "libs/maplibre-gl/maplibre-gl.css",
     "js/page-actions.js",
+    "libs/bootstrap-icons/bootstrap-icons.min.css",
+    "libs/bootstrap-icons/fonts/bootstrap-icons.woff2",
 ]
 
 

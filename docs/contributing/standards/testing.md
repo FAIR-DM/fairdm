@@ -250,11 +250,9 @@ declared a non-mirror path because their subject is a script or a page, not a Py
   server's own threads see what the test wrote, and the licences and vocabularies are written
   back when it ends. Sign in with the `sign_in` fixture in
   `tests/test_browser/conftest.py`.
-- **A browser test never reaches the network.** The browser answers the CDN addresses a page asks
-  for from files in `tests/fixtures/vendor/`: the Bootstrap Icons stylesheet and font.
-  Add a pattern to `STAND_INS` in `tests/conftest.py` for a new address, with the exact release
-  the template names, so its integrity hash still matches. Any other request to a host that is
-  not this machine is refused, and the test fails at its end with the addresses it asked for.
+- **A browser test never reaches the network.** Every script, stylesheet and font a page loads
+  ships with FairDM as a static file. A request to a host that is not this machine is refused,
+  and the test fails at its end with the addresses it asked for.
 - **Wait for state, never for a number of milliseconds.** `wait_until_still(page)` waits until no
   htmx request is in flight and nothing is moving. `expect(...)` from `playwright.sync_api` waits
   for an element. `wait_until(condition)` waits for something the server does.
