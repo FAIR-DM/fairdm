@@ -419,8 +419,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.with_related"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.with_related()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.with_keywords"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.with_keywords()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.with_metadata()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.by_relationship"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.by_relationship()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.walk"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.walk()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.get_descendants"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.get_descendants()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.get_ancestors"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.get_ancestors()</span></code></a></li>
 </ul>
@@ -457,8 +457,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleQuerySet">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleQuerySet" href="#fairdm.core.sample.managers.SampleQuerySet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.location.managers.html#fairdm.location.managers.LocatedQuerySet" title="fairdm.location.managers.LocatedQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.location.managers.LocatedQuerySet</span></code></a>, <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordVisibilityMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.managers.PolymorphicQuerySet</span></code></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: SampleQuerySet" href="#fairdm.core.sample.managers.SampleQuerySet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fairdm.location.managers.html#fairdm.location.managers.LocatedQuerySet" title="fairdm.location.managers.LocatedQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.location.managers.LocatedQuerySet</span></code></a>, <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.DatasetRecordQuerySet" title="fairdm.core.managers.DatasetRecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.DatasetRecordQuerySet</span></code></a></p>
 <p>QuerySet for samples, whose methods chain with the standard queryset operations.</p>
 <p><code class="docutils literal notranslate"><span class="pre">inside()</span></code>, <code class="docutils literal notranslate"><span class="pre">within_distance()</span></code> and <code class="docutils literal notranslate"><span class="pre">nearest()</span></code> find samples by their location.</p>
 <p class="rubric">Initialization</p>
@@ -483,14 +483,6 @@ The queryset with the keywords prefetched.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleQuerySet.with_metadata">
-<span class="sig-name descname"><span class="pre">with_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: with_metadata" href="#fairdm.core.sample.managers.SampleQuerySet.with_metadata" title="Link to this definition">¶</a></dt>
-<dd><p>Prefetch the descriptions, dates and identifiers.</p>
-<p>Returns:
-The queryset with the prefetches applied.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleQuerySet.by_relationship">
 <span class="sig-name descname"><span class="pre">by_relationship</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">related_to</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relationship_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: by_relationship" href="#fairdm.core.sample.managers.SampleQuerySet.by_relationship" title="Link to this definition">¶</a></dt>
 <dd><p>Filter samples by their relationship to another sample.</p>
@@ -504,13 +496,28 @@ The samples matching the relationship criteria.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleQuerySet.walk">
+<span class="sig-name descname"><span class="pre">walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: walk" href="#fairdm.core.sample.managers.SampleQuerySet.walk" title="Link to this definition">¶</a></dt>
+<dd><p>Return the samples reached from a sample along <code class="docutils literal notranslate"><span class="pre">child_of</span></code> relations.</p>
+<p>The one breadth-first traversal behind :meth:<code class="docutils literal notranslate"><span class="pre">get_descendants</span></code> and
+:meth:<code class="docutils literal notranslate"><span class="pre">get_ancestors</span></code>, which suits moderate depths. A <code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code> has
+<code class="docutils literal notranslate"><span class="pre">source</span></code> as the child and <code class="docutils literal notranslate"><span class="pre">target</span></code> as the parent.</p>
+<p>Args:
+sample: The sample to start from.
+start: The relation end each level is matched on, <code class="docutils literal notranslate"><span class="pre">&quot;target&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;source&quot;</span></code>.
+end: The relation end read from each matched relation.
+max_depth: The maximum depth to traverse. <code class="docutils literal notranslate"><span class="pre">None</span></code> is unlimited.</p>
+<p>Returns:
+A queryset of the samples reached.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleQuerySet.get_descendants">
 <span class="sig-name descname"><span class="pre">get_descendants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_descendants" href="#fairdm.core.sample.managers.SampleQuerySet.get_descendants" title="Link to this definition">¶</a></dt>
 <dd><p>Return the descendants of a sample in the hierarchy.</p>
-<p>The single traversal implementation for descendants, which <code class="docutils literal notranslate"><span class="pre">Sample.get_descendants()</span></code>
-delegates to. A <code class="docutils literal notranslate"><span class="pre">SampleRelation</span></code> has <code class="docutils literal notranslate"><span class="pre">source</span></code> as the child and <code class="docutils literal notranslate"><span class="pre">target</span></code> as the
-parent, so the walk goes from each level’s <code class="docutils literal notranslate"><span class="pre">target</span></code> to its <code class="docutils literal notranslate"><span class="pre">source</span></code>. It is an iterative
-breadth-first search, which suits moderate depths.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Sample.get_descendants()</span></code> delegates to it. The walk goes from each level’s
+<code class="docutils literal notranslate"><span class="pre">target</span></code> to its <code class="docutils literal notranslate"><span class="pre">source</span></code>.</p>
 <p>Args:
 sample: The sample to find descendants of.
 max_depth: The maximum depth to traverse. <code class="docutils literal notranslate"><span class="pre">None</span></code> is unlimited.</p>
@@ -522,9 +529,8 @@ A queryset of the descendant samples.</p>
 <dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleQuerySet.get_ancestors">
 <span class="sig-name descname"><span class="pre">get_ancestors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_ancestors" href="#fairdm.core.sample.managers.SampleQuerySet.get_ancestors" title="Link to this definition">¶</a></dt>
 <dd><p>Return the ancestors of a sample in the hierarchy.</p>
-<p>The single traversal implementation for ancestors, which <code class="docutils literal notranslate"><span class="pre">Sample.get_ancestors()</span></code>
-delegates to. It walks the reverse direction of <code class="docutils literal notranslate"><span class="pre">get_descendants()</span></code>, from each level’s
-<code class="docutils literal notranslate"><span class="pre">source</span></code> to its <code class="docutils literal notranslate"><span class="pre">target</span></code>, as an iterative breadth-first search.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Sample.get_ancestors()</span></code> delegates to it. The walk goes the other way from
+:meth:<code class="docutils literal notranslate"><span class="pre">get_descendants</span></code>, from each level’s <code class="docutils literal notranslate"><span class="pre">source</span></code> to its <code class="docutils literal notranslate"><span class="pre">target</span></code>.</p>
 <p>Args:
 sample: The sample to find ancestors of.
 max_depth: The maximum depth to traverse. <code class="docutils literal notranslate"><span class="pre">None</span></code> is unlimited.</p>
@@ -537,7 +543,7 @@ A queryset of the ancestor samples.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.sample.managers.SampleManager">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SampleManager</span></span><a class="headerlink" aria-label="Link to this definition: SampleManager" href="#fairdm.core.sample.managers.SampleManager" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicManager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.sample.managers.SampleQuerySet" title="fairdm.core.sample.managers.SampleQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleQuerySet</span></code></a>)</p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">PrefetchPolymorphicManager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.sample.managers.SampleQuerySet" title="fairdm.core.sample.managers.SampleQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampleQuerySet</span></code></a>)</p>
 <p>The default manager for <code class="docutils literal notranslate"><span class="pre">Sample</span></code>: samples released to everyone.</p>
 </dd></dl>
 
@@ -571,8 +577,8 @@ A queryset of the ancestor samples.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.with_related"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.with_related()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.with_keywords"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.with_keywords()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.with_metadata()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.by_relationship"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.by_relationship()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.walk"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.walk()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.get_descendants"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.get_descendants()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.sample.managers.SampleQuerySet.get_ancestors"><code class="docutils literal notranslate"><span class="pre">SampleQuerySet.get_ancestors()</span></code></a></li>
 </ul>

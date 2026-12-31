@@ -621,39 +621,6 @@ window.runMermaid = runMermaid;</script>
 
 
 
-<div class="viewcode-block" id="get_inheritance_chain">
-<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.utils.html#fairdm.utils.utils.get_inheritance_chain">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_inheritance_chain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">base_model</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return the inheritance chain of a model up to a base model.</span>
-
-<span class="sd">    Walks the model's method resolution order and collects every model class that is a subclass</span>
-<span class="sd">    of ``base_model``.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        model: The Django model class for which to determine the inheritance chain.</span>
-<span class="sd">        base_model: The base model class where the chain ends.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        The model classes in the chain, starting from ``model`` and ending at ``base_model``.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; class A(models.Model):</span>
-<span class="sd">        ...     pass</span>
-<span class="sd">        &gt;&gt;&gt; class B(A):</span>
-<span class="sd">        ...     pass</span>
-<span class="sd">        &gt;&gt;&gt; class C(B):</span>
-<span class="sd">        ...     pass</span>
-<span class="sd">        &gt;&gt;&gt; get_inheritance_chain(C, A)</span>
-<span class="sd">        [C, B, A]</span>
-<span class="sd">    """</span>
-    <span class="n">chain</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"_meta"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">base_model</span><span class="p">):</span>
-            <span class="n">chain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">chain</span></div>
-
-
-
 <div class="viewcode-block" id="get_model_class">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.utils.html#fairdm.utils.utils.get_model_class">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_model_class</span><span class="p">(</span><span class="n">uuid</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>

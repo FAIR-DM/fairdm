@@ -422,7 +422,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.inside"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.inside()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.within_distance"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.within_distance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.nearest"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.nearest()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.with_metadata()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementManager"><code class="docutils literal notranslate"><span class="pre">MeasurementManager</span></code></a></li>
@@ -457,8 +456,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.measurement.managers.MeasurementQuerySet">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementQuerySet" href="#fairdm.core.measurement.managers.MeasurementQuerySet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordVisibilityMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.managers.PolymorphicQuerySet</span></code></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: MeasurementQuerySet" href="#fairdm.core.measurement.managers.MeasurementQuerySet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.DatasetRecordQuerySet" title="fairdm.core.managers.DatasetRecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.DatasetRecordQuerySet</span></code></a></p>
 <p>QuerySet for measurements, whose methods chain with the standard queryset operations.</p>
 <p><code class="docutils literal notranslate"><span class="pre">with_related()</span></code> prefetches direct relationships without deep nesting, which views add
 themselves when needed. See docs/portal-developers/guides/measurement-types.md.</p>
@@ -531,20 +530,12 @@ The measurements nearest first, each carrying <code class="docutils literal notr
 <code class="docutils literal notranslate"><span class="pre">None</span></code> for one with no effective location, which comes last.</p>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata">
-<span class="sig-name descname"><span class="pre">with_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: with_metadata" href="#fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata" title="Link to this definition">¶</a></dt>
-<dd><p>Prefetch the descriptions, dates and identifiers.</p>
-<p>Returns:
-The queryset with the prefetches applied.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.measurement.managers.MeasurementManager">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementManager</span></span><a class="headerlink" aria-label="Link to this definition: MeasurementManager" href="#fairdm.core.measurement.managers.MeasurementManager" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicManager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet" title="fairdm.core.measurement.managers.MeasurementQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code></a>)</p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">PrefetchPolymorphicManager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet" title="fairdm.core.measurement.managers.MeasurementQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MeasurementQuerySet</span></code></a>)</p>
 <p>The default manager for <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>: those released to everyone.</p>
 </dd></dl>
 
@@ -581,7 +572,6 @@ The queryset with the prefetches applied.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.inside"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.inside()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.within_distance"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.within_distance()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.nearest"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.nearest()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">MeasurementQuerySet.with_metadata()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.measurement.managers.MeasurementManager"><code class="docutils literal notranslate"><span class="pre">MeasurementManager</span></code></a></li>

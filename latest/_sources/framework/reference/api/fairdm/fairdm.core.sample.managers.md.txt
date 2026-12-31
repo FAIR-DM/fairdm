@@ -27,10 +27,10 @@
 
 ### API
 
-`````{py:class} SampleQuerySet(*args: typing.Any, **kwargs: typing.Any)
+`````{py:class} SampleQuerySet(model=None, query=None, using=None, hints=None)
 :canonical: fairdm.core.sample.managers.SampleQuerySet
 
-Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`polymorphic.managers.PolymorphicQuerySet`
+Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.core.managers.DatasetRecordQuerySet`
 
 ```{autodoc2-docstring} fairdm.core.sample.managers.SampleQuerySet
 ```
@@ -57,18 +57,18 @@ Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.core.
 
 ````
 
-````{py:method} with_metadata()
-:canonical: fairdm.core.sample.managers.SampleQuerySet.with_metadata
-
-```{autodoc2-docstring} fairdm.core.sample.managers.SampleQuerySet.with_metadata
-```
-
-````
-
 ````{py:method} by_relationship(related_to=None, relationship_type=None)
 :canonical: fairdm.core.sample.managers.SampleQuerySet.by_relationship
 
 ```{autodoc2-docstring} fairdm.core.sample.managers.SampleQuerySet.by_relationship
+```
+
+````
+
+````{py:method} walk(sample, start, end, max_depth=None)
+:canonical: fairdm.core.sample.managers.SampleQuerySet.walk
+
+```{autodoc2-docstring} fairdm.core.sample.managers.SampleQuerySet.walk
 ```
 
 ````
@@ -94,7 +94,7 @@ Bases: {py:obj}`fairdm.location.managers.LocatedQuerySet`, {py:obj}`fairdm.core.
 ````{py:class} SampleManager
 :canonical: fairdm.core.sample.managers.SampleManager
 
-Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`PolymorphicManager.from_queryset`\({py:obj}`SampleQuerySet`\)
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`PrefetchPolymorphicManager.from_queryset`\({py:obj}`SampleQuerySet`\)
 
 ```{autodoc2-docstring} fairdm.core.sample.managers.SampleManager
 ```

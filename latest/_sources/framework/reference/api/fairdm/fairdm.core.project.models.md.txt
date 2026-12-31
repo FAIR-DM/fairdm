@@ -46,7 +46,7 @@
 `````{py:class} ProjectQuerySet(model=None, query=None, using=None, hints=None)
 :canonical: fairdm.core.project.models.ProjectQuerySet
 
-Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.models.QuerySet`
+Bases: {py:obj}`fairdm.core.managers.RecordQuerySet`
 
 ```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet
 ```

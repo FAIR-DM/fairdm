@@ -449,6 +449,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.DESCRIPTION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.IDENTIFIER_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.PARENT_RECORDS"><code class="docutils literal notranslate"><span class="pre">Dataset.PARENT_RECORDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.objects"><code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.all_objects"><code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.tracker"><code class="docutils literal notranslate"><span class="pre">Dataset.tracker</span></code></a></li>
@@ -651,7 +652,7 @@ The licence pk, or <code class="docutils literal notranslate"><span class="pre">
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetQuerySet" href="#fairdm.core.dataset.models.DatasetQuerySet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.RecordLevelMixin" title="fairdm.core.managers.RecordLevelMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordLevelMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.QuerySet</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.RecordQuerySet" title="fairdm.core.managers.RecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordQuerySet</span></code></a></p>
 <p>QuerySet for datasets, with helpers that load related records in a bounded number of queries.</p>
 <p>None of the methods widens an already-narrowed query. <code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code> excludes private
 datasets before a caller holds a queryset, so <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> is the route to every
@@ -761,6 +762,12 @@ A dataset created with no licence gets the portal’s default (<code class="docu
 <dt class="sig sig-object py" id="fairdm.core.dataset.models.Dataset.IDENTIFIER_TYPES">
 <span class="sig-name descname"><span class="pre">IDENTIFIER_TYPES</span></span><a class="headerlink" aria-label="Link to this definition: IDENTIFIER_TYPES" href="#fairdm.core.dataset.models.Dataset.IDENTIFIER_TYPES" title="Link to this definition">¶</a></dt>
 <dd><p>None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.dataset.models.Dataset.PARENT_RECORDS">
+<span class="sig-name descname"><span class="pre">PARENT_RECORDS</span></span><a class="headerlink" aria-label="Link to this definition: PARENT_RECORDS" href="#fairdm.core.dataset.models.Dataset.PARENT_RECORDS" title="Link to this definition">¶</a></dt>
+<dd><p>((‘project.Project’, ‘project_id’),)</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1138,6 +1145,7 @@ cross-record check lives in <code class="docutils literal notranslate"><span cla
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.DATE_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.DESCRIPTION_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.DESCRIPTION_TYPES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.IDENTIFIER_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.IDENTIFIER_TYPES</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.PARENT_RECORDS"><code class="docutils literal notranslate"><span class="pre">Dataset.PARENT_RECORDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.objects"><code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.all_objects"><code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.tracker"><code class="docutils literal notranslate"><span class="pre">Dataset.tracker</span></code></a></li>

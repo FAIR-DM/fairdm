@@ -85,6 +85,17 @@ Bases: {py:obj}`fairdm.db.models.Model`
 ```{autodoc2-docstring} fairdm.core.abstract.BaseModel.__init__
 ```
 
+````{py:attribute} PARENT_RECORDS
+:canonical: fairdm.core.abstract.BaseModel.PARENT_RECORDS
+:type: tuple[tuple[str, str], ...]
+:value: >
+   ()
+
+```{autodoc2-docstring} fairdm.core.abstract.BaseModel.PARENT_RECORDS
+```
+
+````
+
 ````{py:attribute} image
 :canonical: fairdm.core.abstract.BaseModel.image
 :value: >
@@ -426,6 +437,16 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.__init__
 ```
+
+````{py:attribute} PARENT_RECORDS
+:canonical: fairdm.core.abstract.BasePolymorphicModel.PARENT_RECORDS
+:value: >
+   (('dataset.Dataset', 'dataset_id'), ('project.Project', 'dataset__project_id'))
+
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.PARENT_RECORDS
+```
+
+````
 
 ````{py:attribute} dataset
 :canonical: fairdm.core.abstract.BasePolymorphicModel.dataset

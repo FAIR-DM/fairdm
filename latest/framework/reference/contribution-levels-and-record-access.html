@@ -442,6 +442,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#with-open-parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#queryset-bases">Queryset bases</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#recordqueryset"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordQuerySet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#polymorphicrecordqueryset"><code class="xref py py-class docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetrecordqueryset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#default-managers">Default managers</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#releasedrecordsmanager"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#released-to-everyone"><code class="xref py py-func docutils literal notranslate"><span class="pre">released_to_everyone()</span></code></a></li>
@@ -811,6 +817,29 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </section>
 </section>
+<section id="queryset-bases">
+<h2>Queryset bases<a class="headerlink" aria-label="Link to this heading: Queryset bases" href="#queryset-bases" title="Link to this heading">¶</a></h2>
+<p>Projects, datasets, samples and measurements build their querysets on one base, so the methods above work the same on each kind.</p>
+<section id="recordqueryset">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.RecordQuerySet" title="fairdm.core.managers.RecordQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordQuerySet</span></code></a><a class="headerlink" aria-label="Link to this heading: RecordQuerySet" href="#recordqueryset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: The queryset every kind builds on. It carries <code class="docutils literal notranslate"><span class="pre">with_level</span></code>, <code class="docutils literal notranslate"><span class="pre">accessible_to</span></code>, <code class="docutils literal notranslate"><span class="pre">released</span></code> and <code class="docutils literal notranslate"><span class="pre">visible_to</span></code>, and <code class="docutils literal notranslate"><span class="pre">with_metadata()</span></code>, which prefetches the descriptions, dates and identifiers each kind has.</p></li>
+<li><p><strong>Accepts</strong>: A kind names the records above it, which a level held there also covers, in its <code class="docutils literal notranslate"><span class="pre">PARENT_RECORDS</span></code> class attribute: pairs of a model label and the lookup from the kind to that record’s primary key. A dataset names its project, and a sample or measurement names its dataset and the project above it. A kind with nothing above it leaves it empty.</p></li>
+</ul>
+</section>
+<section id="polymorphicrecordqueryset">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.PolymorphicRecordQuerySet" title="fairdm.core.managers.PolymorphicRecordQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet</span></code></a><a class="headerlink" aria-label="Link to this heading: PolymorphicRecordQuerySet" href="#polymorphicrecordqueryset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: The queryset of a kind with registered types, samples and measurements. It adds <code class="docutils literal notranslate"><span class="pre">get_type_counts()</span></code>, which maps each model class to the number of records of that type, and <code class="docutils literal notranslate"><span class="pre">get_content_type_counts()</span></code>, which maps each type’s content type to its count, the most numerous first. Both take one query. The content type’s <code class="docutils literal notranslate"><span class="pre">model_class()</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the type’s model no longer exists.</p></li>
+</ul>
+</section>
+<section id="datasetrecordqueryset">
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.DatasetRecordQuerySet" title="fairdm.core.managers.DatasetRecordQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a><a class="headerlink" aria-label="Link to this heading: DatasetRecordQuerySet" href="#datasetrecordqueryset" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>What it does</strong>: The queryset of the records that sit in a dataset, samples and measurements. It joins the polymorphic queryset to <code class="docutils literal notranslate"><span class="pre">visible_to</span></code>, <code class="docutils literal notranslate"><span class="pre">published</span></code> and <code class="docutils literal notranslate"><span class="pre">with_open_parents</span></code>.</p></li>
+</ul>
+</section>
+</section>
 <section id="default-managers">
 <h2>Default managers<a class="headerlink" aria-label="Link to this heading: Default managers" href="#default-managers" title="Link to this heading">¶</a></h2>
 <p>Each of the four kinds has a default manager that leaves out the records <code class="docutils literal notranslate"><span class="pre">released()</span></code> leaves out, and <code class="docutils literal notranslate"><span class="pre">all_objects</span></code> holds every record.</p>
@@ -1035,6 +1064,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#every-record-permissions"><code class="docutils literal notranslate"><span class="pre">every_record_permissions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#published"><code class="docutils literal notranslate"><span class="pre">published</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#with-open-parents"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_open_parents()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#queryset-bases">Queryset bases</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#recordqueryset"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordQuerySet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#polymorphicrecordqueryset"><code class="xref py py-class docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#datasetrecordqueryset"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#default-managers">Default managers</a><ul class="daisy-toc-list">

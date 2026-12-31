@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.abstract.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Abstract base models shared by the core records and their related rows. Module Contents: Classes:,, BaseModel, Abstract base for the core records, adding an image, name, keywords, tags and options...." />
-<meta name="description" content="Abstract base models shared by the core records and their related rows. Module Contents: Classes:,, BaseModel, Abstract base for the core records, adding an image, name, keywords, tags and options...." />
+<meta property="og:description" content="Abstract base models shared by the core records and their related rows. Module Contents: Classes:,, BaseModel, Abstract base for the core records: image, name, keywords, tags and options.,, Located..." />
+<meta name="description" content="Abstract base models shared by the core records and their related rows. Module Contents: Classes:,, BaseModel, Abstract base for the core records: image, name, keywords, tags and options.,, Located..." />
 
     <title>fairdm.core.abstract &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -417,6 +417,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel"><code class="docutils literal notranslate"><span class="pre">BaseModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.PARENT_RECORDS"><code class="docutils literal notranslate"><span class="pre">BaseModel.PARENT_RECORDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.image"><code class="docutils literal notranslate"><span class="pre">BaseModel.image</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.name"><code class="docutils literal notranslate"><span class="pre">BaseModel.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.keywords"><code class="docutils literal notranslate"><span class="pre">BaseModel.keywords</span></code></a></li>
@@ -465,6 +466,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.PARENT_RECORDS"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.PARENT_RECORDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.dataset"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.local_id"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.local_id</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.open_to_everyone"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.open_to_everyone</span></code></a></li>
@@ -559,7 +561,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.abstract.BaseModel" title="fairdm.core.abstract.BaseModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaseModel</span></code></a></p></td>
-<td><p>Abstract base for the core records, adding an image, name, keywords, tags and options.</p></td>
+<td><p>Abstract base for the core records: image, name, keywords, tags and options.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.abstract.LocatedModel" title="fairdm.core.abstract.LocatedModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocatedModel</span></code></a></p></td>
 <td><p>Abstract base for records that can be placed on a map: samples and measurements.</p></td>
@@ -609,8 +611,18 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BaseModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: BaseModel" href="#fairdm.core.abstract.BaseModel" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="fairdm.db.models.html#fairdm.db.models.Model" title="fairdm.db.models.Model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.Model</span></code></a></p>
-<p>Abstract base for the core records, adding an image, name, keywords, tags and options.</p>
+<p>Abstract base for the core records: image, name, keywords, tags and options.</p>
+<p>Attributes:
+PARENT_RECORDS: The records above this kind that a credit also holds it on, as
+<code class="docutils literal notranslate"><span class="pre">(model</span> <span class="pre">label,</span> <span class="pre">lookup)</span></code> pairs: the model’s label and the lookup from this
+kind to the parent’s primary key. None for a kind with nothing above it.</p>
 <p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.PARENT_RECORDS">
+<span class="sig-name descname"><span class="pre">PARENT_RECORDS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" aria-label="Link to this definition: PARENT_RECORDS" href="#fairdm.core.abstract.BaseModel.PARENT_RECORDS" title="Link to this definition">¶</a></dt>
+<dd><p>()</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.abstract.BaseModel.image">
 <span class="sig-name descname"><span class="pre">image</span></span><a class="headerlink" aria-label="Link to this definition: image" href="#fairdm.core.abstract.BaseModel.image" title="Link to this definition">¶</a></dt>
@@ -898,8 +910,15 @@ the refusal usable.</p>
 <p>Abstract base for the polymorphic core records (samples and measurements).</p>
 <p>Attributes:
 dataset: The dataset the record belongs to.
-local_id: The creators’ own identifier for the record within its dataset.</p>
+local_id: The creators’ own identifier for the record within its dataset.
+PARENT_RECORDS: The dataset, and the project above it.</p>
 <p class="rubric">Initialization</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.core.abstract.BasePolymorphicModel.PARENT_RECORDS">
+<span class="sig-name descname"><span class="pre">PARENT_RECORDS</span></span><a class="headerlink" aria-label="Link to this definition: PARENT_RECORDS" href="#fairdm.core.abstract.BasePolymorphicModel.PARENT_RECORDS" title="Link to this definition">¶</a></dt>
+<dd><p>((‘dataset.Dataset’, ‘dataset_id’), (‘project.Project’, ‘dataset__project_id’))</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.core.abstract.BasePolymorphicModel.dataset">
 <span class="sig-name descname"><span class="pre">dataset</span></span><a class="headerlink" aria-label="Link to this definition: dataset" href="#fairdm.core.abstract.BasePolymorphicModel.dataset" title="Link to this definition">¶</a></dt>
@@ -1284,6 +1303,7 @@ The address the identifier resolves to, or None for a type with no resolver.</p>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel"><code class="docutils literal notranslate"><span class="pre">BaseModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.PARENT_RECORDS"><code class="docutils literal notranslate"><span class="pre">BaseModel.PARENT_RECORDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.image"><code class="docutils literal notranslate"><span class="pre">BaseModel.image</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.name"><code class="docutils literal notranslate"><span class="pre">BaseModel.name</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BaseModel.keywords"><code class="docutils literal notranslate"><span class="pre">BaseModel.keywords</span></code></a></li>
@@ -1332,6 +1352,7 @@ The address the identifier resolves to, or None for a type with no resolver.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.PARENT_RECORDS"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.PARENT_RECORDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.dataset"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.dataset</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.local_id"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.local_id</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.abstract.BasePolymorphicModel.open_to_everyone"><code class="docutils literal notranslate"><span class="pre">BasePolymorphicModel.open_to_everyone</span></code></a></li>

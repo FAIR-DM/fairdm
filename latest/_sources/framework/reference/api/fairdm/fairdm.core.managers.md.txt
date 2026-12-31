@@ -15,16 +15,24 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`PolymorphicManager <fairdm.core.managers.PolymorphicManager>`
-  - ```{autodoc2-docstring} fairdm.core.managers.PolymorphicManager
-    :summary:
-    ```
 * - {py:obj}`RecordLevelMixin <fairdm.core.managers.RecordLevelMixin>`
   - ```{autodoc2-docstring} fairdm.core.managers.RecordLevelMixin
     :summary:
     ```
 * - {py:obj}`RecordVisibilityMixin <fairdm.core.managers.RecordVisibilityMixin>`
   - ```{autodoc2-docstring} fairdm.core.managers.RecordVisibilityMixin
+    :summary:
+    ```
+* - {py:obj}`RecordQuerySet <fairdm.core.managers.RecordQuerySet>`
+  - ```{autodoc2-docstring} fairdm.core.managers.RecordQuerySet
+    :summary:
+    ```
+* - {py:obj}`PolymorphicRecordQuerySet <fairdm.core.managers.PolymorphicRecordQuerySet>`
+  - ```{autodoc2-docstring} fairdm.core.managers.PolymorphicRecordQuerySet
+    :summary:
+    ```
+* - {py:obj}`DatasetRecordQuerySet <fairdm.core.managers.DatasetRecordQuerySet>`
+  - ```{autodoc2-docstring} fairdm.core.managers.DatasetRecordQuerySet
     :summary:
     ```
 * - {py:obj}`ReleasedRecordsManager <fairdm.core.managers.ReleasedRecordsManager>`
@@ -53,24 +61,6 @@
 ```{autodoc2-docstring} fairdm.core.managers.released_to_everyone
 ```
 ````
-
-`````{py:class} PolymorphicManager
-:canonical: fairdm.core.managers.PolymorphicManager
-
-Bases: {py:obj}`polymorphic.managers.PolymorphicManager`
-
-```{autodoc2-docstring} fairdm.core.managers.PolymorphicManager
-```
-
-````{py:method} get_type_counts()
-:canonical: fairdm.core.managers.PolymorphicManager.get_type_counts
-
-```{autodoc2-docstring} fairdm.core.managers.PolymorphicManager.get_type_counts
-```
-
-````
-
-`````
 
 `````{py:class} RecordLevelMixin
 :canonical: fairdm.core.managers.RecordLevelMixin
@@ -167,6 +157,78 @@ Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`
 ````
 
 `````
+
+`````{py:class} RecordQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.core.managers.RecordQuerySet
+
+Bases: {py:obj}`fairdm.core.managers.RecordLevelMixin`, {py:obj}`fairdm.db.models.QuerySet`
+
+```{autodoc2-docstring} fairdm.core.managers.RecordQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.managers.RecordQuerySet.__init__
+```
+
+````{py:method} with_metadata() -> typing.Self
+:canonical: fairdm.core.managers.RecordQuerySet.with_metadata
+
+```{autodoc2-docstring} fairdm.core.managers.RecordQuerySet.with_metadata
+```
+
+````
+
+`````
+
+`````{py:class} PolymorphicRecordQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.core.managers.PolymorphicRecordQuerySet
+
+Bases: {py:obj}`fairdm.core.managers.RecordQuerySet`, {py:obj}`fairdm.db.models.PrefetchPolymorphicQuerySet`
+
+```{autodoc2-docstring} fairdm.core.managers.PolymorphicRecordQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.managers.PolymorphicRecordQuerySet.__init__
+```
+
+````{py:method} get_content_type_counts()
+:canonical: fairdm.core.managers.PolymorphicRecordQuerySet.get_content_type_counts
+
+```{autodoc2-docstring} fairdm.core.managers.PolymorphicRecordQuerySet.get_content_type_counts
+```
+
+````
+
+````{py:method} get_type_counts()
+:canonical: fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts
+
+```{autodoc2-docstring} fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts
+```
+
+````
+
+`````
+
+````{py:class} DatasetRecordQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.core.managers.DatasetRecordQuerySet
+
+Bases: {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`fairdm.core.managers.PolymorphicRecordQuerySet`
+
+```{autodoc2-docstring} fairdm.core.managers.DatasetRecordQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.managers.DatasetRecordQuerySet.__init__
+```
+
+````
 
 `````{py:class} ReleasedRecordsManager
 :canonical: fairdm.core.managers.ReleasedRecordsManager

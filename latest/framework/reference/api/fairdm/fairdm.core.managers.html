@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.managers.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Polymorphic manager and the record-visibility queryset mixin shared by the core record types. Module Contents: Classes:,, PolymorphicManager, Polymorphic manager that can count records per child ty..." />
-<meta name="description" content="Polymorphic manager and the record-visibility queryset mixin shared by the core record types. Module Contents: Classes:,, PolymorphicManager, Polymorphic manager that can count records per child ty..." />
+<meta property="og:description" content="The querysets and the default manager shared by the four core record kinds. Module Contents: Classes:,, RecordLevelMixin, The level and visibility queryset methods every record kind shares.,, Recor..." />
+<meta name="description" content="The querysets and the default manager shared by the four core record kinds. Module Contents: Classes:,, RecordLevelMixin, The level and visibility queryset methods every record kind shares.,, Recor..." />
 
     <title>fairdm.core.managers &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -417,10 +417,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.released_to_everyone"><code class="docutils literal notranslate"><span class="pre">released_to_everyone()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager.get_type_counts()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.every_record_permissions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.released()</span></code></a></li>
@@ -436,6 +432,16 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.released()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordQuerySet"><code class="docutils literal notranslate"><span class="pre">RecordQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">RecordQuerySet.with_metadata()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_content_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet.get_content_type_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet.get_type_counts()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager.get_queryset()</span></code></a></li>
 </ul>
@@ -450,21 +456,27 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="module-fairdm.core.managers">
 <span id="fairdm-core-managers"></span><h1><a class="reference internal" href="#module-fairdm.core.managers" title="fairdm.core.managers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairdm.core.managers</span></code></a><a class="headerlink" aria-label="Link to this heading: fairdm.core.managers" href="#module-fairdm.core.managers" title="Link to this heading">¶</a></h1>
-<p>Polymorphic manager and the record-visibility queryset mixin shared by the core record types.</p>
+<p>The querysets and the default manager shared by the four core record kinds.</p>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" aria-label="Link to this heading: Module Contents" href="#module-contents" title="Link to this heading">¶</a></h2>
 <section id="classes">
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.PolymorphicManager" title="fairdm.core.managers.PolymorphicManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a></p></td>
-<td><p>Polymorphic manager that can count records per child type.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordLevelMixin" title="fairdm.core.managers.RecordLevelMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordLevelMixin" title="fairdm.core.managers.RecordLevelMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a></p></td>
 <td><p>The level and visibility queryset methods every record kind shares.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordVisibilityMixin</span></code></a></p></td>
 <td><p>QuerySet methods for records that follow their own dataset: samples and measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.RecordQuerySet" title="fairdm.core.managers.RecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RecordQuerySet</span></code></a></p></td>
+<td><p>The queryset every record kind builds on.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet" title="fairdm.core.managers.PolymorphicRecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet</span></code></a></p></td>
+<td><p>The queryset of a record kind with registered types: samples and measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet" title="fairdm.core.managers.DatasetRecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></p></td>
+<td><p>The queryset of the records that sit in a dataset: samples and measurements.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a></p></td>
 <td><p>The default manager of every record kind: what everyone may see.</p></td>
@@ -498,22 +510,6 @@ foreign key, such as <code class="docutils literal notranslate"><span class="pre
 itself.</p>
 <p>Returns:
 A <code class="docutils literal notranslate"><span class="pre">Q</span></code> object over a model with a <code class="docutils literal notranslate"><span class="pre">dataset</span></code> foreign key.</p>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.managers.PolymorphicManager">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicManager</span></span><a class="headerlink" aria-label="Link to this definition: PolymorphicManager" href="#fairdm.core.managers.PolymorphicManager" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">polymorphic.managers.PolymorphicManager</span></code></p>
-<p>Polymorphic manager that can count records per child type.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.managers.PolymorphicManager.get_type_counts">
-<span class="sig-name descname"><span class="pre">get_type_counts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_type_counts" href="#fairdm.core.managers.PolymorphicManager.get_type_counts" title="Link to this definition">¶</a></dt>
-<dd><p>Count the records of each polymorphic child type.</p>
-<p>Returns:
-A dictionary mapping each child model class to the number of
-records of that type.</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
@@ -637,6 +633,59 @@ The records anyone may see.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordQuerySet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: RecordQuerySet" href="#fairdm.core.managers.RecordQuerySet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.core.managers.RecordLevelMixin" title="fairdm.core.managers.RecordLevelMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordLevelMixin</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.QuerySet</span></code></p>
+<p>The queryset every record kind builds on.</p>
+<p>It carries the level and visibility methods and the prefetch of the typed rows every
+kind has. A kind’s own queryset adds what only it needs.</p>
+<p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.RecordQuerySet.with_metadata">
+<span class="sig-name descname"><span class="pre">with_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" aria-label="Link to this definition: with_metadata" href="#fairdm.core.managers.RecordQuerySet.with_metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Prefetch the descriptions, dates and identifiers.</p>
+<p>Returns:
+The queryset with the prefetches applied.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.managers.PolymorphicRecordQuerySet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PolymorphicRecordQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: PolymorphicRecordQuerySet" href="#fairdm.core.managers.PolymorphicRecordQuerySet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.core.managers.RecordQuerySet" title="fairdm.core.managers.RecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordQuerySet</span></code></a>, <a class="reference internal" href="fairdm.db.models.html#fairdm.db.models.PrefetchPolymorphicQuerySet" title="fairdm.db.models.PrefetchPolymorphicQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.db.models.PrefetchPolymorphicQuerySet</span></code></a></p>
+<p>The queryset of a record kind with registered types: samples and measurements.</p>
+<p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.PolymorphicRecordQuerySet.get_content_type_counts">
+<span class="sig-name descname"><span class="pre">get_content_type_counts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_content_type_counts" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_content_type_counts" title="Link to this definition">¶</a></dt>
+<dd><p>Count the records of each type, in one query.</p>
+<p>Returns:
+A dictionary mapping each type’s content type to the number of records of
+that type, the most numerous first. Call <code class="docutils literal notranslate"><span class="pre">model_class()</span></code> on the key for
+the model, which is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the type’s model no longer exists.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts">
+<span class="sig-name descname"><span class="pre">get_type_counts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_type_counts" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts" title="Link to this definition">¶</a></dt>
+<dd><p>Count the records of each polymorphic child type.</p>
+<p>Returns:
+A dictionary mapping each child model class to the number of records of that
+type, the most numerous first.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fairdm.core.managers.DatasetRecordQuerySet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetRecordQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetRecordQuerySet" href="#fairdm.core.managers.DatasetRecordQuerySet" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordVisibilityMixin</span></code></a>, <a class="reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet" title="fairdm.core.managers.PolymorphicRecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.PolymorphicRecordQuerySet</span></code></a></p>
+<p>The queryset of the records that sit in a dataset: samples and measurements.</p>
+<p class="rubric">Initialization</p>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.managers.ReleasedRecordsManager">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReleasedRecordsManager</span></span><a class="headerlink" aria-label="Link to this definition: ReleasedRecordsManager" href="#fairdm.core.managers.ReleasedRecordsManager" title="Link to this definition">¶</a></dt>
 <dd><p>The default manager of every record kind: what everyone may see.</p>
@@ -683,10 +732,6 @@ to a private record, or cascading a deletion to one, is unaffected.</p>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.released_to_everyone"><code class="docutils literal notranslate"><span class="pre">released_to_everyone()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicManager.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicManager.get_type_counts()</span></code></a></li>
-</ul>
-</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.every_record_permissions</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordLevelMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordLevelMixin.released()</span></code></a></li>
@@ -702,6 +747,16 @@ to a private record, or cascading a deletion to one, is unaffected.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordVisibilityMixin.released"><code class="docutils literal notranslate"><span class="pre">RecordVisibilityMixin.released()</span></code></a></li>
 </ul>
 </li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordQuerySet"><code class="docutils literal notranslate"><span class="pre">RecordQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.RecordQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">RecordQuerySet.with_metadata()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_content_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet.get_content_type_counts()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet.get_type_counts()</span></code></a></li>
+</ul>
+</li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager.get_queryset()</span></code></a></li>
 </ul>

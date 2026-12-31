@@ -544,8 +544,6 @@ window.runMermaid = runMermaid;</script>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">classonlymethod</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.utils.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_inheritance_chain</span>
-
 
 <div class="viewcode-block" id="PolymorphicMixin">
 <a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.utils.models.html#fairdm.utils.models.PolymorphicMixin">[docs]</a>
@@ -561,7 +559,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        Returns:</span>
 <span class="sd">            The inheritance chain, most specific class first.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">get_inheritance_chain</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">type_of</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">base</span>
+            <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"_meta"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">type_of</span><span class="p">)</span>
+        <span class="p">]</span></div>
 </div>
 
 </pre></div>

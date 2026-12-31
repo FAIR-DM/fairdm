@@ -27,10 +27,10 @@
 
 ### API
 
-`````{py:class} MeasurementQuerySet(*args: typing.Any, **kwargs: typing.Any)
+`````{py:class} MeasurementQuerySet(model=None, query=None, using=None, hints=None)
 :canonical: fairdm.core.measurement.managers.MeasurementQuerySet
 
-Bases: {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`polymorphic.managers.PolymorphicQuerySet`
+Bases: {py:obj}`fairdm.core.managers.DatasetRecordQuerySet`
 
 ```{autodoc2-docstring} fairdm.core.measurement.managers.MeasurementQuerySet
 ```
@@ -81,20 +81,12 @@ Bases: {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`polymorphi
 
 ````
 
-````{py:method} with_metadata()
-:canonical: fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata
-
-```{autodoc2-docstring} fairdm.core.measurement.managers.MeasurementQuerySet.with_metadata
-```
-
-````
-
 `````
 
 ````{py:class} MeasurementManager
 :canonical: fairdm.core.measurement.managers.MeasurementManager
 
-Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`PolymorphicManager.from_queryset`\({py:obj}`MeasurementQuerySet`\)
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`PrefetchPolymorphicManager.from_queryset`\({py:obj}`MeasurementQuerySet`\)
 
 ```{autodoc2-docstring} fairdm.core.measurement.managers.MeasurementManager
 ```

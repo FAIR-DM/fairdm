@@ -27,10 +27,6 @@
   - ```{autodoc2-docstring} fairdm.utils.utils.get_subclasses
     :summary:
     ```
-* - {py:obj}`get_inheritance_chain <fairdm.utils.utils.get_inheritance_chain>`
-  - ```{autodoc2-docstring} fairdm.utils.utils.get_inheritance_chain
-    :summary:
-    ```
 * - {py:obj}`get_model_class <fairdm.utils.utils.get_model_class>`
   - ```{autodoc2-docstring} fairdm.utils.utils.get_model_class
     :summary:
@@ -103,13 +99,6 @@
 :canonical: fairdm.utils.utils.get_subclasses
 
 ```{autodoc2-docstring} fairdm.utils.utils.get_subclasses
-```
-````
-
-````{py:function} get_inheritance_chain(model, base_model)
-:canonical: fairdm.utils.utils.get_inheritance_chain
-
-```{autodoc2-docstring} fairdm.utils.utils.get_inheritance_chain
 ```
 ````
 
