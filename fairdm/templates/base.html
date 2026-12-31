@@ -24,13 +24,12 @@
 
 {% block head %}
   {{ block.super }}
-  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
-          integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
-          crossorigin="anonymous"></script>
+  <script src="{% static 'libs/htmx/htmx.min.js' %}"></script>
   <script type="text/javascript"
           src="{% url 'javascript-catalog' %}"></script>
   <script src="{% static 'js/export-menu.js' %}" defer></script>
   <script src="{% static 'js/import.js' %}" defer></script>
+  <script src="{% static 'js/page-actions.js' %}" defer></script>
   {{ plugin_media.css }}
   <script src="{% static 'django_tomselect/js/django-tomselect.min.js' %}"
           defer></script>

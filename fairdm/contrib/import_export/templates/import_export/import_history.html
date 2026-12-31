@@ -11,7 +11,7 @@
     {% else %}
       <div class="ie-empty-block">
         <p class="ie-empty">{% translate "Nothing has been imported into this dataset yet." %}</p>
-        <button type="button" class="btn btn-sm btn-primary" aria-haspopup="dialog" onclick="document.getElementById('{{ import_chooser.id }}').showModal()">{% translate "Import a file" %}</button>
+        <button type="button" class="btn btn-sm btn-primary" aria-haspopup="dialog" data-dialog-open="{{ import_chooser.id }}">{% translate "Import a file" %}</button>
       </div>
     {% endif %}
   </section>

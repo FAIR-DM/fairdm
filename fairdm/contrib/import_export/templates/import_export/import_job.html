@@ -93,7 +93,7 @@
                 {% for e in undo_blocked.entries %}<span data-ie-in-the-way>{% if e.url %}<a href="{{ e.url }}">{{ e.label }}</a>{% else %}{{ e.label }}{% endif %} {{ e.reason }}</span>{% if not forloop.last %}, {% endif %}{% endfor %}{% if undo_blocked.more %} <span data-ie-more>{% blocktranslate count n=undo_blocked.more %}and {{ n }} more{% plural %}and {{ n }} more{% endblocktranslate %}</span>{% endif %}.
               </span>
             {% else %}
-              <button type="button" class="btn btn-ghost" aria-haspopup="dialog" onclick="document.getElementById('ie-undo').showModal()"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {% translate "Undo this import" %}</button>
+              <button type="button" class="btn btn-ghost" aria-haspopup="dialog" data-dialog-open="ie-undo"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {% translate "Undo this import" %}</button>
             {% endif %}
           </div>
         </c-import.panel>
@@ -108,7 +108,7 @@
             </ul>
             <p class="ie-note">{% translate "The import stays listed under Past imports, marked as undone." %}</p>
             <div class="modal-action">
-              <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">{% translate "Keep it" %}</button>
+              <button type="button" class="btn btn-ghost" data-dialog-close>{% translate "Keep it" %}</button>
               <button type="submit" name="action" value="undo" class="btn btn-error">{% translate "Undo the import" %}</button>
             </div>
           </form>
