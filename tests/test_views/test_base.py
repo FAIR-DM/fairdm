@@ -134,3 +134,33 @@ class TestFairDMTableViewPagination:
         table = response.context_data["table"]
         assert table.paginator is not None
         assert table.paginator.per_page == 100
+
+
+@pytest.mark.django_db
+class TestListPagesLoadDjangoTomselectOnce:
+    """``base.html`` loads django-tomselect's script; a filter must not add it again."""
+
+    SCRIPT = "django_tomselect/js/django-tomselect"
+
+    def test_a_list_page_with_an_autocomplete_filter_loads_it_once(self, client):
+        from django.urls import reverse
+
+        response = client.get(reverse("people-list"))
+
+        assert response.content.decode().count(self.SCRIPT) == 1
+
+    def test_a_table_page_with_an_autocomplete_filter_loads_it_once(self, client):
+        from django.urls import reverse
+
+        from demo.factories import RockSampleFactory, XRFMeasurementFactory
+        from fairdm.factories import DatasetFactory
+
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        sample = RockSampleFactory(dataset=dataset)
+        XRFMeasurementFactory(dataset=dataset, sample=sample)
+        address = reverse("dataset:measurements", kwargs={"uuid": dataset.uuid})
+
+        response = client.get(address)
+
+        assert response.status_code == 200
+        assert response.content.decode().count(self.SCRIPT) == 1

@@ -125,6 +125,10 @@ Return `static(...)` from `get_meta_image()`. Setting `image = static(...)` in t
 :caption: loans/all_loans.py
 ```
 
+### The filter form's scripts
+
+`base.html` loads django-tomselect's script on every page, and an autocomplete filter's widget adds the same script to the filter form's media, which the list and table pages write into the page. Both views pass their filterset through `leave_out_page_scripts(filterset)`, which gives the filterset's form the `PageScriptsAlreadyLoaded` mixin: the form's `media` then holds its stylesheets and every script except those in `PAGE_SCRIPTS`, so the script loads once. A view that overrides `get_filterset()` keeps this as long as it calls `super()`.
+
 ## {py:class}`~fairdm.views.base.FairDMDetailView`
 
 - **Signature**: `FairDMDetailView(MetadataMixin, MVPDetailView)`

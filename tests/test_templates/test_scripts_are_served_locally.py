@@ -11,9 +11,6 @@ INLINE_HANDLER = re.compile(r"\son(?:click|change|submit|load|input|keydown|keyu
 
 OTHER_HOST = re.compile(r"""<(?:script|link)\b[^>]*\s(?:src|href)=["']https?://""")
 
-#: Loads jsTree from a CDN and has no page that extends it.
-NOT_YET_LOCAL = {"templates/research_vocabs/base.html"}
-
 LIBRARY_FILES = [
     "libs/htmx/htmx.min.js",
     "libs/echarts/echarts.min.js",
@@ -47,4 +44,4 @@ class TestScriptsAreServedLocally:
             if OTHER_HOST.search(path.read_text())
         ]
 
-        assert set(offenders) == NOT_YET_LOCAL
+        assert offenders == []
