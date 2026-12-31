@@ -251,7 +251,7 @@ declared a non-mirror path because their subject is a script or a page, not a Py
   back when it ends. Sign in with the `sign_in` fixture in
   `tests/test_browser/conftest.py`.
 - **A browser test never reaches the network.** The browser answers the CDN addresses a page asks
-  for from files in `tests/fixtures/vendor/`: htmx and the Bootstrap Icons stylesheet and font.
+  for from files in `tests/fixtures/vendor/`: the Bootstrap Icons stylesheet and font.
   Add a pattern to `STAND_INS` in `tests/conftest.py` for a new address, with the exact release
   the template names, so its integrity hash still matches. Any other request to a host that is
   not this machine is refused, and the test fails at its end with the addresses it asked for.

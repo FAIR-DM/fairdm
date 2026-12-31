@@ -605,9 +605,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 </table>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">beat</span></code> and any other command run no start steps. A portal adds a step by following <a class="reference internal" href="../how-to/add-a-start-step-to-a-container.html"><span class="std std-doc">Add a start step to a container</span></a>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--publish<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>--env-file<span class="w"> </span>/etc/sediment-portal/portal.env<span class="w"> </span>sediment-portal
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--publish<span class="w"> </span><span class="m">127</span>.0.0.1:8000:8000<span class="w"> </span>--env-file<span class="w"> </span>/etc/sediment-portal/portal.env<span class="w"> </span>sediment-portal
 </pre></div>
 </div>
+<p>The port is published on <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> so that only a proxy on the same machine reaches it. The portal trusts the <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> header, which anyone who reaches the port directly could set.</p>
 </section>
 <section id="portal-image-build-arguments">
 <h2>Portal image build arguments<a class="headerlink" aria-label="Link to this heading: Portal image build arguments" href="#portal-image-build-arguments" title="Link to this heading">¶</a></h2>
