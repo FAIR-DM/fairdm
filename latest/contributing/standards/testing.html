@@ -717,11 +717,10 @@ a skip as a pass.</p></li>
 server’s own threads see what the test wrote, and the licences and vocabularies are written
 back when it ends. Sign in with the <code class="docutils literal notranslate"><span class="pre">sign_in</span></code> fixture in
 <code class="docutils literal notranslate"><span class="pre">tests/test_browser/conftest.py</span></code>.</p></li>
-<li><p><strong>A browser test never reaches the network.</strong> The browser answers the CDN addresses a page asks
-for from files in <code class="docutils literal notranslate"><span class="pre">tests/fixtures/vendor/</span></code>: the Bootstrap Icons stylesheet and font.
-Add a pattern to <code class="docutils literal notranslate"><span class="pre">STAND_INS</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/conftest.py</span></code> for a new address, with the exact release
-the template names, so its integrity hash still matches. Any other request to a host that is
-not this machine is refused, and the test fails at its end with the addresses it asked for.</p></li>
+<li><p><strong>A browser test never reaches the network.</strong> Every request to a host that is not this machine
+is refused, and the test fails at its end with the addresses it asked for. Pages load
+third-party files, such as the Bootstrap Icons stylesheet and font, from the portal’s own
+static files under <code class="docutils literal notranslate"><span class="pre">fairdm/static/libs/</span></code>, so a page that asks a CDN for one fails its tests.</p></li>
 <li><p><strong>Wait for state, never for a number of milliseconds.</strong> <code class="docutils literal notranslate"><span class="pre">wait_until_still(page)</span></code> waits until no
 htmx request is in flight and nothing is moving. <code class="docutils literal notranslate"><span class="pre">expect(...)</span></code> from <code class="docutils literal notranslate"><span class="pre">playwright.sync_api</span></code> waits
 for an element. <code class="docutils literal notranslate"><span class="pre">wait_until(condition)</span></code> waits for something the server does.</p></li>
