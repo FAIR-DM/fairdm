@@ -47,7 +47,8 @@ MVP_CONFIG = {
         "avatar_resolver": "fairdm.contributors.utils.helpers.avatar_url",
         "icon_resolver": "fairdm.utils.brand.icon_url",
     },
-    # Bootstrap Icons, shipped with FairDM under `static/libs/`, so no page loads it from a CDN.
+    # Bootstrap Icons, shipped with FairDM under `static/libs/`, so no page loads it
+# from a CDN.
     "icon_stylesheet": "libs/bootstrap-icons/bootstrap-icons.min.css",
     # The pair `css/fairdm-theme.css` defines.
     "theme": {

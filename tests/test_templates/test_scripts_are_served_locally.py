@@ -1,4 +1,4 @@
-"""Pages load their scripts, stylesheets and fonts from FairDM itself, with no inline handler."""
+"""Pages load scripts, stylesheets and fonts from FairDM itself, no inline handler."""
 
 import re
 from pathlib import Path
@@ -86,4 +86,7 @@ class TestScriptsAreServedLocally:
         sheets = STYLESHEET_LINK.findall(html)
 
         assert any("bootstrap-icons" in link for link in sheets)
-        assert [link for link in sheets if re.search(r'href=["\'](?:https?:)?//', link)] == []
+        offsite = [
+            link for link in sheets if re.search(r'href=["\'](?:https?:)?//', link)
+        ]
+        assert offsite == []
