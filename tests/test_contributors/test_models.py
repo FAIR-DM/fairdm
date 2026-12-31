@@ -2414,3 +2414,23 @@ class TestRORIdentifierIsStoredBare:
         )
 
         assert identifier.value == "0000-0001-5109-3700"
+
+
+@pytest.mark.django_db
+class TestRORAddressIsRefusedWhenItsIdIsHeld:
+    def test_a_second_form_of_a_held_id_is_a_field_error_not_a_crash(
+        self, organization
+    ):
+        from fairdm.core.vocabularies import ROR
+        from fairdm.factories import OrganizationFactory
+
+        ContributorIdentifier.objects.create(
+            related=organization, type_id=ROR, value="02nr0ka47"
+        )
+        other = OrganizationFactory()
+        duplicate = ContributorIdentifier(
+            related=other, type_id=ROR, value="https://ror.org/02nr0ka47"
+        )
+
+        with pytest.raises(ValidationError):
+            duplicate.full_clean()

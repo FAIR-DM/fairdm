@@ -1,17 +1,29 @@
+import re
+
 from django.db import migrations, models
 
 from fairdm.core.vocabularies import ROR
 
 
+ADDRESS = re.compile(r"^(?:https?://)?(?:www\.)?ror\.org/", re.IGNORECASE)
+
+
 def store_ror_ids_bare(apps, schema_editor):
-    """Rewrite a stored ROR address as the bare ID, unless that ID is already held."""
+    """Rewrite a stored ROR address as the bare ID.
+
+    An address whose bare ID the same contributor already holds is deleted as a
+    repeat. One whose bare ID another contributor holds is left, as two contributors
+    claiming one ID is for a person to settle.
+    """
     Identifier = apps.get_model("contributors", "ContributorIdentifier")
-    prefix = "https://ror.org/"
-    for row in Identifier.objects.filter(type_id=ROR, value__startswith=prefix):
-        bare = row.value.removeprefix(prefix).strip()
-        if not Identifier.objects.filter(type_id=ROR, value=bare).exists():
+    for row in Identifier.objects.filter(type_id=ROR, value__iregex=ADDRESS.pattern):
+        bare = ADDRESS.sub("", row.value.strip())
+        held = Identifier.objects.filter(type_id=ROR, value=bare).first()
+        if held is None:
             row.value = bare
             row.save(update_fields=["value"])
+        elif held.related_id == row.related_id:
+            row.delete()
 
 
 class Migration(migrations.Migration):

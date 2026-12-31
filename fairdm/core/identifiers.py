@@ -17,7 +17,7 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from literature.validators import validate_doi
 
-from .vocabularies import DOI, IGSN, ISNI, ORCID
+from .vocabularies import DOI, IGSN, ISNI, ORCID, ROR
 
 #: The address a DOI, or an IGSN in its DOI form, resolves at.
 RESOLVER = "https://doi.org/"
@@ -70,7 +70,7 @@ IGSN_MESSAGE = _(
 
 
 def normalise_identifier(type_id, value):
-    """Remove the prefix a DOI or an IGSN is commonly pasted with.
+    """Remove the prefix a DOI, an IGSN or a ROR ID is commonly pasted with.
 
     Args:
         type_id: The address of the identifier's type.
@@ -79,6 +79,10 @@ def normalise_identifier(type_id, value):
     Returns:
         The bare identifier, or the value unchanged for any other type.
     """
+    if type_id == ROR:
+        return re.sub(
+            r"^(?:https?://)?(?:www\.)?ror\.org/", "", value.strip(), flags=re.I
+        )
     if type_id not in (DOI, IGSN):
         return value
     value = value.strip()

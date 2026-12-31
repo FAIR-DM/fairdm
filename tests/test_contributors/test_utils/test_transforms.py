@@ -336,3 +336,46 @@ class TestAnIdentifierStaysWithItsHolder:
 
         orcid_identifier.refresh_from_db()
         assert orcid_identifier.related_id == person.pk
+
+    def test_datacite_import_finds_a_holder_stored_with_a_bare_ror_id(
+        self, organization
+    ):
+        from fairdm.core.vocabularies import ROR
+
+        ContributorIdentifier.objects.create(
+            related=organization, type_id=ROR, value="02nr0ka47"
+        )
+        data = {
+            "name": "Renamed",
+            "nameType": "Organizational",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": "https://ror.org/02nr0ka47",
+                    "nameIdentifierScheme": "ROR",
+                }
+            ],
+        }
+
+        imported = DataCiteTransform().import_data(data)
+
+        assert imported.pk == organization.pk
+
+    def test_a_record_of_the_other_kind_leaves_the_holder_alone(
+        self, person, orcid_identifier
+    ):
+        data = {
+            "name": "An Institute",
+            "nameType": "Organizational",
+            "nameIdentifiers": [
+                {
+                    "nameIdentifier": orcid_identifier.value,
+                    "nameIdentifierScheme": "ORCID",
+                }
+            ],
+        }
+
+        imported = DataCiteTransform().import_data(data)
+
+        assert imported.pk != person.pk
+        orcid_identifier.refresh_from_db()
+        assert orcid_identifier.related_id == person.pk

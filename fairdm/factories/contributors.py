@@ -11,6 +11,8 @@ one class per model, defaults that satisfy ``full_clean()`` with no further
 arguments, and every factory re-exported from ``fairdm.factories``.
 """
 
+import functools
+
 import factory
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
@@ -139,7 +141,18 @@ class ContributorIdentifierFactory(ConceptFieldFactory):
         model = ContributorIdentifier
 
     type = ORCID
-    value = factory.Sequence(lambda n: f"0000-0001-{n:04d}-{n:04d}")
+    # An ORCID iD with the check digit ISO 7064 MOD 11-2 gives its first fifteen digits.
+    value = factory.Sequence(
+        lambda n: (
+            lambda digits, check: (
+                f"{digits[:4]}-{digits[4:8]}-{digits[8:12]}-{digits[12:]}"
+                f"{'X' if check == 10 else check}"
+            )
+        )(
+            digits := f"00000001{n:07d}",
+            (12 - functools.reduce(lambda t, d: (t + int(d)) * 2, digits, 0) % 11) % 11,
+        )
+    )
 
 
 class AffiliationFactory(DjangoModelFactory):

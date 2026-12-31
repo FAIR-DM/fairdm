@@ -14,6 +14,7 @@ from fairdm.contributors.models import (
     Organization,
     Person,
 )
+from fairdm.core.identifiers import normalise_identifier
 from fairdm.core.vocabularies import (
     IDENTIFIER_TYPES,
     ORCID,
@@ -196,13 +197,18 @@ class DataCiteTransform(BaseTransform[Contributor]):
                 concept = types.get(id_data.get("nameIdentifierScheme"))
                 held = (
                     ContributorIdentifier.objects.filter(
-                        type=concept, value=id_data.get("nameIdentifier")
+                        type=concept,
+                        value=normalise_identifier(
+                            concept.uri, id_data.get("nameIdentifier") or ""
+                        ),
                     ).first()
                     if concept
                     else None
                 )
                 if held is not None:
-                    instance = held.related.get_real_instance()
+                    holder = held.related.get_real_instance()
+                    if isinstance(holder, Organization) == is_organization:
+                        instance = holder
                     break
 
         if instance is None:
@@ -223,7 +229,9 @@ class DataCiteTransform(BaseTransform[Contributor]):
                 if concept := types.get(id_data.get("nameIdentifierScheme")):
                     ContributorIdentifier.objects.get_or_create(
                         type=concept,
-                        value=id_data.get("nameIdentifier"),
+                        value=normalise_identifier(
+                            concept.uri, id_data.get("nameIdentifier") or ""
+                        ),
                         defaults={"related": instance},
                     )
 
@@ -334,10 +342,14 @@ class SchemaOrgTransform(BaseTransform[Contributor]):
                 else None
             )
             if registry:
-                instance = Contributor.objects.filter(
+                holder = Contributor.objects.filter(
                     identifiers__type_id=registry[0],
                     identifiers__value=id_url.split(registry[1])[-1],
                 ).first()
+                if holder is not None:
+                    holder = holder.get_real_instance()
+                    if isinstance(holder, Organization) == is_organization:
+                        instance = holder
 
         if instance is None:
             instance = Organization() if is_organization else Person()
@@ -437,10 +449,14 @@ class CSLJSONTransform(BaseTransform[Contributor]):
             orcid_value = (
                 orcid.split("orcid.org/")[-1] if "orcid.org/" in orcid else orcid
             )
-            instance = Contributor.objects.filter(
+            holder = Contributor.objects.filter(
                 identifiers__type_id=ORCID,
                 identifiers__value=orcid_value,
             ).first()
+            if holder is not None:
+                holder = holder.get_real_instance()
+                if isinstance(holder, Person) == is_person:
+                    instance = holder
 
         if instance is None:
             instance = Person() if is_person else Organization()

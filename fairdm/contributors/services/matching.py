@@ -47,8 +47,10 @@ def find_duplicate_candidates(person: Person) -> list[dict]:
         return []
 
     candidates: list[dict] = []
-    for candidate in PersonModel.objects.exclude(pk=person.pk).exclude(
-        withheld__isnull=False
+    for candidate in (
+        PersonModel.objects.exclude(pk=person.pk)
+        .exclude(withheld__isnull=False)
+        .only("pk", "name", "alternative_names", "first_name", "last_name")
     ):
         verdicts = {
             how

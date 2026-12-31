@@ -27,7 +27,7 @@ from ordered_model.models import OrderedModel
 from shortuuid.django_fields import ShortUUIDField
 
 from fairdm.core.abstract import AbstractIdentifier
-from fairdm.core.identifiers import validate_identifier
+from fairdm.core.identifiers import normalise_identifier, validate_identifier
 from fairdm.core.overview import format_partial_date
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.core.vocabularies import CONTRIBUTOR_ROLES, IDENTIFIER_TYPES, ORCID, ROR
@@ -2345,8 +2345,7 @@ class ContributorIdentifier(LifecycleModelMixin, AbstractIdentifier):
     @hook(BEFORE_SAVE)
     def store_ror_without_its_address(self):
         """Keep a ROR ID as the bare identifier, whether it was given as one or as an address."""
-        if self.type_id == ROR:
-            self.value = self.value.strip().removeprefix("https://ror.org/")
+        self.value = normalise_identifier(self.type_id, self.value)
 
     @hook(AFTER_CREATE)
     @hook(AFTER_UPDATE, when_any=["value", "type"], has_changed=True)
