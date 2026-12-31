@@ -58,7 +58,7 @@ A person who took part in the work but doesn't want to be named can have their n
 
 You withhold a name as a Community Manager, on **Requests to review**, by choosing **Withhold their name** on the person's answer to an invitation. The name, biography, links, identifiers and affiliations move off the profile into a record of their own, the photo file is deleted, and a later sync with ORCID can't bring them back. You can withhold the name only of a profile nobody can sign in to.
 
-As a superuser you see every withheld profile under **Community**, then **Withheld profiles**, with who decided and when. That screen never shows the details that were withheld, and no screen gives them back. When the person asks to be forgotten, select their profile there and choose **Erase the kept details and email of the selected profiles**. The kept details and the email address are deleted for good, the name can never be restored, and the credits stay. You also can't merge a withheld profile with another person, so its details stay where they are.
+As a superuser you see every withheld profile under **Community**, then **Withheld profiles**, with who decided and when. That screen never shows the details that were withheld, and no screen gives them back. When the person asks to be forgotten, a superuser selects their profile there and chooses **Erase the kept details and email of the selected profiles**. After a confirmation page, the kept details and every email address held for them are deleted for good, the name can never be restored, and the credits stay. You also can't merge a withheld profile with another person, so its details stay where they are.
 
 ## When someone asks
 

@@ -1069,6 +1069,8 @@ class InvitationAnsweredView(TemplateView):
         invitation = get_object_or_404(Invitation, token=kwargs["token"])
         if not invitations.is_open(invitation):
             return render(request, InvitationView.closed_template)
+        if not invitation.answer:
+            return redirect("onboarding:invitation", token=invitation.token)
         return self.render_to_response(
             self.get_context_data(invitation=invitation, **kwargs)
         )

@@ -1,14 +1,38 @@
 """The one place a person's name and personal details are withheld and restored."""
 
+from allauth.account.models import EmailAddress
 from django.db import transaction
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from partial_dates import PartialDate
 
-from ..models import Affiliation, ContributorIdentifier, Person, WithheldProfile
+from fairdm.contrib.onboarding.models import Invitation
+
+from ..models import (
+    Affiliation,
+    ContributorIdentifier,
+    Organization,
+    Person,
+    WithheldProfile,
+)
 
 WITHHELD_NAME = gettext_lazy("Name withheld")
 """The name a withheld profile shows to every reader."""
+
+
+def delete_photo(name):
+    """Delete a photo file and the thumbnails made from it, once the change is saved.
+
+    Args:
+        name: The photo's name in the image field's storage.
+    """
+
+    def delete():
+        photo = Person(image=name).image
+        photo.delete_thumbnails()
+        photo.storage.delete(name)
+
+    transaction.on_commit(delete)
 
 
 class WithholdingRefused(Exception):
@@ -64,7 +88,9 @@ class Withholding:
                     )
                 )
             photo = locked.image.name if locked.image else ""
-            photo_removable = bool(photo) and locked.image.storage.exists(photo)
+            photo_removable = bool(photo) and Person._meta.get_field(
+                "image"
+            ).storage.exists(photo)
             identifiers = ContributorIdentifier.objects.filter(related=locked)
             affiliations = Affiliation.objects.filter(person=locked)
             kept = WithheldProfile.objects.create(
@@ -110,7 +136,7 @@ class Withholding:
             locked.synced_data = {}
             locked.save()
             if photo_removable:
-                locked.image.storage.delete(photo)
+                delete_photo(photo)
         self.person.refresh_from_db()
         return kept
 
@@ -173,7 +199,14 @@ class Withholding:
             has_primary = Affiliation.objects.filter(
                 person=locked, is_primary=True
             ).exists()
+            existing = set(
+                Organization.objects.filter(
+                    pk__in=[a["organization"] for a in details.get("affiliations", [])]
+                ).values_list("pk", flat=True)
+            )
             for affiliation in details.get("affiliations", []):
+                if affiliation["organization"] not in existing:
+                    continue
                 Affiliation.objects.get_or_create(
                     person=locked,
                     organization_id=affiliation["organization"],
@@ -192,10 +225,12 @@ class Withholding:
         return self.person
 
     def erase(self) -> None:
-        """Remove the kept details and the email address for good.
+        """Remove the kept details and every email address held for good.
 
-        For a person who asks to be forgotten. The profile keeps the placeholder name
-        and its credits, and the name can no longer be restored.
+        For a person who asks to be forgotten. The email on the profile, on its
+        invitations and among the addresses it signs in with is removed. The profile
+        keeps the placeholder name and its credits, and the name can no longer be
+        restored.
 
         Raises:
             WithholdingRefused: The name is not withheld.
@@ -206,10 +241,12 @@ class Withholding:
             if kept is None:
                 raise WithholdingRefused(_("This profile's name is not withheld."))
             photo = kept.details.get("image")
-            if photo and locked.image.storage.exists(photo):
-                locked.image.storage.delete(photo)
+            if photo and Person._meta.get_field("image").storage.exists(photo):
+                delete_photo(photo)
             kept.details = {}
             kept.save(update_fields=["details"])
+            Invitation.objects.filter(profile=locked).update(email="")
+            EmailAddress.objects.filter(user=locked).delete()
             locked.email = None
             locked.save(update_fields=["email"])
         self.person.refresh_from_db()

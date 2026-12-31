@@ -162,7 +162,15 @@ def stored_photo(subject, settings, tmp_path):
     from django.core.files.storage import default_storage
 
     settings.MEDIA_ROOT = tmp_path
-    name = default_storage.save("contributors/zelda.webp", ContentFile(b"image"))
+    from io import BytesIO
+
+    from PIL import Image
+
+    picture = BytesIO()
+    Image.new("RGB", (80, 80), "red").save(picture, format="PNG")
+    name = default_storage.save(
+        "contributors/zelda.png", ContentFile(picture.getvalue())
+    )
     subject.image.name = name
     subject.save()
     return default_storage, name
@@ -188,15 +196,34 @@ def affiliated(subject):
 
 @pytest.mark.django_db
 class TestWithholdingPersonalDetails:
-    def test_the_photo_file_is_deleted_from_storage(
-        self, subject, decider, stored_photo
+    def test_the_photo_file_is_deleted_from_storage_once_the_change_is_saved(
+        self, subject, decider, stored_photo, django_capture_on_commit_callbacks
     ):
         storage, name = stored_photo
         assert storage.exists(name)
 
-        Withholding(subject).withhold(by=decider)
+        with django_capture_on_commit_callbacks(execute=False) as callbacks:
+            Withholding(subject).withhold(by=decider)
+        assert storage.exists(name)
+        for callback in callbacks:
+            callback()
 
         assert not storage.exists(name)
+
+    def test_the_thumbnails_of_the_photo_are_deleted_too(
+        self, subject, decider, stored_photo, django_capture_on_commit_callbacks
+    ):
+        from easy_thumbnails.files import get_thumbnailer
+
+        storage, name = stored_photo
+        subject.refresh_from_db()
+        thumb = get_thumbnailer(subject.image).get_thumbnail({"size": (20, 20)}).name
+        assert storage.exists(thumb)
+
+        with django_capture_on_commit_callbacks(execute=True):
+            Withholding(subject).withhold(by=decider)
+
+        assert not storage.exists(thumb)
 
     def test_the_affiliations_are_hidden_from_every_reader(
         self, subject, decider, affiliated
@@ -222,6 +249,22 @@ class TestWithholdingPersonalDetails:
 
 
 @pytest.mark.django_db
+class TestRestoreAfterAnOrganizationIsDeleted:
+    def test_an_affiliation_to_a_deleted_organization_is_left_out(
+        self, subject, decider, affiliated
+    ):
+        home, other = affiliated
+        Withholding(subject).withhold(by=decider)
+        home.delete()
+
+        Withholding(subject).restore()
+
+        assert list(subject.affiliations.values_list("organization", flat=True)) == [
+            other.pk
+        ]
+
+
+@pytest.mark.django_db
 class TestErase:
     def test_the_kept_details_and_the_email_are_removed_for_good(
         self, subject, decider, affiliated, stored_photo
@@ -236,6 +279,26 @@ class TestErase:
         assert subject.name == PLACEHOLDER
         assert subject.email is None
         assert WithheldProfile.objects.get(person=subject).details == {}
+
+    def test_the_address_is_removed_from_invitations_and_sign_in_addresses(
+        self, subject, decider
+    ):
+        from allauth.account.models import EmailAddress
+
+        from fairdm.contrib.onboarding.models import Invitation
+
+        subject.email = "zelda@quillfeather.example.org"
+        subject.save()
+        Invitation.objects.create(
+            profile=subject, email=subject.email, invited_by=decider
+        )
+        EmailAddress.objects.create(user=subject, email=subject.email)
+        Withholding(subject).withhold(by=decider)
+
+        Withholding(subject).erase()
+
+        assert not Invitation.objects.filter(profile=subject).exclude(email="").exists()
+        assert not EmailAddress.objects.filter(user=subject).exists()
 
     def test_an_erased_name_cannot_be_restored(self, subject, decider):
         Withholding(subject).withhold(by=decider)
@@ -252,14 +315,15 @@ class TestErase:
             Withholding(subject).erase()
 
     def test_a_withheld_photo_that_still_exists_is_deleted(
-        self, subject, decider, stored_photo
+        self, subject, decider, stored_photo, django_capture_on_commit_callbacks
     ):
         storage, name = stored_photo
         WithheldProfile.objects.create(
             person=subject, withheld_by=decider, details={"image": name}
         )
 
-        Withholding(subject).erase()
+        with django_capture_on_commit_callbacks(execute=True):
+            Withholding(subject).erase()
 
         assert not storage.exists(name)
 
@@ -548,25 +612,41 @@ class TestWithheldProfileAdmin:
 
 @pytest.mark.django_db
 class TestEraseAction:
-    def erase(self, client, kept):
+    def erase(self, client, kept, **extra):
         return client.post(
             reverse("admin:contributors_withheldprofile_changelist"),
-            {
-                "action": "erase_details",
-                "_selected_action": [kept.pk],
-            },
+            {"action": "erase_details", "_selected_action": [kept.pk], **extra},
         )
 
-    def test_a_superuser_erases_the_kept_details(self, admin_client, subject, decider):
+    def withheld(self, subject, decider):
         Withholding(subject).withhold(by=decider)
-        kept = WithheldProfile.objects.get(person=subject)
+        return WithheldProfile.objects.get(person=subject)
 
-        self.erase(admin_client, kept)
+    def test_nothing_is_erased_until_it_is_confirmed(
+        self, admin_client, subject, decider
+    ):
+        kept = self.withheld(subject, decider)
+
+        response = self.erase(admin_client, kept)
+
+        assert response.status_code == 200
+        kept.refresh_from_db()
+        assert kept.details
+
+    def test_a_superuser_who_confirms_erases_the_kept_details_and_it_is_logged(
+        self, admin_client, subject, decider
+    ):
+        from django.contrib.admin.models import LogEntry
+
+        kept = self.withheld(subject, decider)
+
+        self.erase(admin_client, kept, confirm_erase="yes")
 
         kept.refresh_from_db()
         assert kept.details == {}
+        assert LogEntry.objects.filter(object_id=str(kept.pk)).exists()
 
-    def test_somebody_else_who_can_open_the_screen_cannot_erase(
+    def test_somebody_who_is_not_a_superuser_cannot_erase(
         self, client, subject, decider
     ):
         from django.contrib.auth.models import Permission
@@ -576,10 +656,9 @@ class TestEraseAction:
             Permission.objects.get(codename="view_withheldprofile")
         )
         client.force_login(staff)
-        Withholding(subject).withhold(by=decider)
-        kept = WithheldProfile.objects.get(person=subject)
+        kept = self.withheld(subject, decider)
 
-        self.erase(client, kept)
+        self.erase(client, kept, confirm_erase="yes")
 
         kept.refresh_from_db()
         assert kept.details

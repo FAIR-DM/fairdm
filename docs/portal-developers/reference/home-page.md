@@ -143,10 +143,10 @@ Each method below builds one or more context entries of the landing page. A subc
 
 - **Signature**: `get_people()`
 - **What it does**: Feeds `people`.
-- **Returns**: At most `people_limit` people, credited on the most records anyone may see first. A credit on a private or unpublished record adds nothing. Deactivated accounts and profiles whose name is withheld are left out.
+- **Returns**: A list of at most `people_limit` people, credited on the most records anyone may see first. A credit on a private or unpublished record adds nothing. Deactivated accounts and profiles whose name is withheld are left out.
 
 #### {py:meth}`~fairdm.views.generic.FairDMHomeView.get_organizations`
 
 - **Signature**: `get_organizations()`
 - **What it does**: Feeds `organizations`.
-- **Returns**: At most `organization_limit` organizations, credited on the most records anyone may see first.
+- **Returns**: A list of at most `organization_limit` organizations, credited on the most records anyone may see first.

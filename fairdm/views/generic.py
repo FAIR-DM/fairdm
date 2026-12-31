@@ -1,12 +1,11 @@
 """Generic portal views."""
 
-from collections import Counter
-
 from django.apps import apps
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count
+from django.db.models import CharField, Count, Exists, OuterRef, Q
 from django.db.models.base import Model as Model
+from django.db.models.functions import Cast
 from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext as _
@@ -215,35 +214,29 @@ class FairDMHomeView(MVPHomeView):
         limit = self.record_type_limit
         return {"shown": types[:limit], "more": max(len(types) - limit, 0)}
 
-    def get_public_credit_counts(self):
-        """Count each contributor's credits on the records everyone may see.
+    def public_credits(self):
+        """Select the credits on the records everyone may see.
 
-        A credit on a private record, or on one that is not yet published, adds nothing,
+        A credit on a private record, or on one that is not yet published, is left out,
         so the page never reveals that private work exists.
 
         Returns:
-            A ``Counter`` of credits by the primary key of the contributor.
+            A ``Contribution`` queryset.
         """
-        counts = Counter()
+        visible = Q()
         for base in (Project, Dataset, Sample, Measurement):
             content_types = [
                 ContentType.objects.get_for_model(model)
                 for model in apps.get_models()
                 if issubclass(model, base)
             ]
-            released = [
-                str(pk)
-                for pk in base.all_objects.released().values_list("pk", flat=True)
-            ]
-            credited = (
-                Contribution.objects.filter(
-                    content_type__in=content_types, object_id__in=released
-                )
-                .values("contributor")
-                .annotate(credits=Count("pk"))
+            released = (
+                base.all_objects.released()
+                .annotate(pk_text=Cast("pk", CharField()))
+                .filter(pk_text=OuterRef("object_id"))
             )
-            counts.update({row["contributor"]: row["credits"] for row in credited})
-        return counts
+            visible |= Q(content_type__in=content_types) & Exists(released)
+        return Contribution.objects.filter(visible)
 
     def most_credited(self, contributors, limit):
         """Return the contributors credited on the most public records first.
@@ -255,13 +248,19 @@ class FairDMHomeView(MVPHomeView):
         Returns:
             A list of at most ``limit`` contributors, those with no public credit last.
         """
-        counts = self.get_public_credit_counts()
-        ranked = {
-            contributor.pk: contributor
-            for contributor in contributors.filter(pk__in=list(counts))
-        }
-        first = sorted(ranked.values(), key=lambda c: (-counts[c.pk], c.pk))[:limit]
-        rest = contributors.exclude(pk__in=list(ranked)).order_by("pk")
+        ranked = list(
+            self.public_credits()
+            .filter(contributor__in=contributors.values("pk"))
+            .values("contributor")
+            .annotate(credits=Count("pk"))
+            .order_by("-credits", "contributor")[:limit]
+        )
+        first = list(
+            contributors.in_bulk([row["contributor"] for row in ranked]).values()
+        )
+        order = {row["contributor"]: n for n, row in enumerate(ranked)}
+        first.sort(key=lambda contributor: order[contributor.pk])
+        rest = contributors.exclude(pk__in=[c.pk for c in first]).order_by("pk")
         return first + list(rest[: limit - len(first)])
 
     def get_people(self):

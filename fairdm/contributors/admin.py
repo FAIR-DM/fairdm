@@ -5,11 +5,13 @@ from smtplib import SMTPException
 from allauth.account.models import EmailAddress
 from django import forms
 from django.contrib import admin, messages
+from django.contrib.admin import helpers
 from django.contrib.admin.helpers import ActionForm
 from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
+from django.template.response import TemplateResponse
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 from hijack.contrib.admin import HijackUserAdminMixin
@@ -668,7 +670,6 @@ class UserAdmin(BaseUserAdmin, HijackUserAdminMixin, ImportExportModelAdmin):
             raise PermissionDenied
 
         from django.shortcuts import get_object_or_404
-        from django.template.response import TemplateResponse
         from django.urls import reverse
 
         from fairdm.contributors.exceptions import ClaimingError
@@ -984,23 +985,36 @@ class WithheldProfileAdmin(admin.ModelAdmin):
     actions = ["erase_details"]
 
     def has_erase_permission(self, request):
-        """Allow somebody who looks after accounts, or a superuser, to erase details."""
-        return request.user.is_superuser or PortalRoles.cares_for_accounts(request.user)
+        """Allow only a superuser to erase kept details, which cannot be undone."""
+        return request.user.is_superuser
 
     @admin.action(
         description=_("Erase the kept details and email of the selected profiles"),
         permissions=["erase"],
     )
     def erase_details(self, request, queryset):
-        """Erase what was kept of each selected profile, so its name can never return."""
+        """Ask for confirmation, then erase what was kept of each selected profile."""
+        if "confirm_erase" not in request.POST:
+            return TemplateResponse(
+                request,
+                "contributors/admin/erase_withheld.html",
+                {
+                    **self.admin_site.each_context(request),
+                    "title": _("Erase the kept details?"),
+                    "opts": self.model._meta,
+                    "profiles": queryset.select_related("person"),
+                    "action_checkbox_name": helpers.ACTION_CHECKBOX_NAME,
+                },
+            )
         count = 0
         for kept in queryset.select_related("person"):
             Withholding(kept.person).erase()
+            self.log_change(request, kept, _("Erased the kept details and email."))
             count += 1
         self.message_user(
             request,
             ngettext(
-                "The kept details of %(count)d profile were erased.",
+                "The kept details of %(count)d profile was erased.",
                 "The kept details of %(count)d profiles were erased.",
                 count,
             )
