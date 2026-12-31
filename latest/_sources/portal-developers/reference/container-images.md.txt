@@ -12,7 +12,7 @@ Both images are built from `docker/Dockerfile` in the FairDM repository. Neither
 | --- | --- | --- |
 | Dockerfile target | `runtime` | `development` |
 | Registry name | `ghcr.io/fair-dm/fairdm:<image version>` | `ghcr.io/fair-dm/fairdm:<image version>-dev` |
-| Built from | `python:3.15-slim` | The runtime image |
+| Built from | `python:3.13-slim` | The runtime image |
 | Added system packages | `gnupg`, `libgdal36`, `libpq5`, `postgresql-client-17`, `tini` | `build-essential`, `libpq-dev`, `git` |
 | `DJANGO_ENV` | `production` | `development` |
 | Used for | Running a portal | Installing a portal's dependencies, and running a portal on your own machine |

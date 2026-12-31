@@ -13,12 +13,12 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.management.commands.generate_fake_data
 fairdm.management.commands.fairdm_start_checks
+fairdm.management.commands.cleanup_permissions
+fairdm.management.commands.generate_fake_data
+fairdm.management.commands.show_config
 fairdm.management.commands.create_dev_accounts
-fairdm.management.commands.migrate_locked
 fairdm.management.commands.upgrade_vocabularies
 fairdm.management.commands.seed_licenses
-fairdm.management.commands.cleanup_permissions
-fairdm.management.commands.show_config
+fairdm.management.commands.migrate_locked
 ```

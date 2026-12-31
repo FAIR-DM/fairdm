@@ -13,8 +13,8 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contributors.views.person
 fairdm.contributors.views.organization
-fairdm.contributors.views.orcid
+fairdm.contributors.views.person
 fairdm.contributors.views.team
+fairdm.contributors.views.orcid
 ```

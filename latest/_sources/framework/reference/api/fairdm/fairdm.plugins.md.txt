@@ -22,13 +22,13 @@ fairdm.plugins.templatetags
 :titlesonly:
 :maxdepth: 1
 
-fairdm.plugins.access
-fairdm.plugins.checks
-fairdm.plugins.base
-fairdm.plugins.registration
-fairdm.plugins.menus
-fairdm.plugins.apps
-fairdm.plugins.report
 fairdm.plugins.utils
+fairdm.plugins.report
+fairdm.plugins.access
 fairdm.plugins.mixins
+fairdm.plugins.menus
+fairdm.plugins.checks
+fairdm.plugins.apps
+fairdm.plugins.registration
+fairdm.plugins.base
 ```

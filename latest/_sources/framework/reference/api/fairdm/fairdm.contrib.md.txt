@@ -13,11 +13,11 @@
 :titlesonly:
 :maxdepth: 3
 
-fairdm.contrib.identity
-fairdm.contrib.admin
-fairdm.contrib.onboarding
-fairdm.contrib.formats
-fairdm.contrib.collections
 fairdm.contrib.import_export
+fairdm.contrib.formats
+fairdm.contrib.identity
+fairdm.contrib.onboarding
 fairdm.contrib.activity
+fairdm.contrib.admin
+fairdm.contrib.collections
 ```
