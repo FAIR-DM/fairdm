@@ -3,8 +3,6 @@
 from collections import OrderedDict
 
 from django.conf import settings
-from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count
 from django.utils.translation import gettext, ngettext
 from django.utils.translation import gettext_lazy as _
 from partial_dates import Precision
@@ -480,15 +478,8 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
         """
         result = []
         for kind, queryset in (("sample", samples), ("measurement", measurements)):
-            rows = (
-                queryset.values("polymorphic_ctype")
-                .annotate(n=Count("pk"))
-                .order_by("-n")
-            )
-            for row in rows:
-                model = ContentType.objects.get_for_id(
-                    row["polymorphic_ctype"]
-                ).model_class()
+            for content_type in queryset.get_content_type_counts():
+                model = content_type.model_class()
                 if model is None or not registry.is_registered(model):
                     continue
                 config = registry.get_for_model(model)

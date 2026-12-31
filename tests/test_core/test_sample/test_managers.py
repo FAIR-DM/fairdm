@@ -19,3 +19,37 @@ class TestVisibleTo:
         )
 
         assert set(Sample.all_objects.visible_to(None)) == {released}
+
+
+@pytest.mark.django_db
+class TestGetTypeCounts:
+    def test_counts_each_type_in_one_query_the_most_numerous_first(
+        self, django_assert_num_queries
+    ):
+        from demo.factories import CustomSampleFactory
+
+        dataset = DatasetFactory(visibility=Visibility.PUBLIC, published=True)
+        RockSampleFactory.create_batch(2, dataset=dataset)
+        CustomSampleFactory(dataset=dataset)
+
+        with django_assert_num_queries(1):
+            counts = Sample.all_objects.get_content_type_counts()
+
+        assert {
+            content_type.model_class().__name__: count
+            for content_type, count in counts.items()
+        } == {"RockSample": 2, "CustomSample": 1}
+        assert list(counts.values()) == [2, 1]
+
+    def test_the_model_keyed_counts_name_the_model_classes(self):
+        from demo.factories import CustomSampleFactory
+        from demo.models import CustomSample, RockSample
+
+        dataset = DatasetFactory()
+        RockSampleFactory.create_batch(2, dataset=dataset)
+        CustomSampleFactory(dataset=dataset)
+
+        assert Sample.all_objects.get_type_counts() == {RockSample: 2, CustomSample: 1}
+
+    def test_an_empty_queryset_has_no_counts(self):
+        assert Sample.all_objects.none().get_content_type_counts() == {}

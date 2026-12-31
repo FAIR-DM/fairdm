@@ -35,7 +35,15 @@ from .vocabularies import ABSTRACT, ISNI, collection_members
 
 
 class BaseModel(models.Model):
-    """Abstract base for the core records, adding an image, name, keywords, tags and options."""
+    """Abstract base for the core records: image, name, keywords, tags and options.
+
+    Attributes:
+        PARENT_RECORDS: The records above this kind that a credit also holds it on, as
+            ``(model label, lookup)`` pairs: the model's label and the lookup from this
+            kind to the parent's primary key. None for a kind with nothing above it.
+    """
+
+    PARENT_RECORDS: tuple[tuple[str, str], ...] = ()
 
     image = ThumbnailerImageField(
         verbose_name=_("image"),
@@ -352,8 +360,13 @@ class BasePolymorphicModel(  # type: ignore[misc]
     Attributes:
         dataset: The dataset the record belongs to.
         local_id: The creators' own identifier for the record within its dataset.
+        PARENT_RECORDS: The dataset, and the project above it.
     """
 
+    PARENT_RECORDS = (
+        ("dataset.Dataset", "dataset_id"),
+        ("project.Project", "dataset__project_id"),
+    )
     dataset = models.ForeignKey(
         "dataset.Dataset",
         verbose_name=_("dataset"),

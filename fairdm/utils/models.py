@@ -2,8 +2,6 @@
 
 from django.utils.decorators import classonlymethod
 
-from fairdm.utils.utils import get_inheritance_chain
-
 
 class PolymorphicMixin:
     """A mixin for polymorphic base models that know their own ``type_of`` root."""
@@ -15,4 +13,8 @@ class PolymorphicMixin:
         Returns:
             The inheritance chain, most specific class first.
         """
-        return get_inheritance_chain(cls, cls.type_of)
+        return [
+            base
+            for base in cls.__mro__
+            if hasattr(base, "_meta") and issubclass(base, cls.type_of)
+        ]

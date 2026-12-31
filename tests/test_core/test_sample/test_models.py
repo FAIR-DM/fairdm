@@ -745,3 +745,8 @@ class TestMoveKeepsManager:
             sample.clean()
 
         assert refused.value.error_dict["dataset"][0].code == "no_manager"
+
+
+class TestGetInheritanceChain:
+    def test_it_runs_from_the_type_up_to_the_sample_base(self):
+        assert RockSample.get_inheritance_chain() == [RockSample, Sample]

@@ -734,17 +734,12 @@ class RecordOverviewPlugin(FormatRedirectMixin, OverviewPlugin):
         """
         from fairdm.registry import registry
 
-        rows = (
-            queryset.values("polymorphic_ctype").annotate(n=Count("pk")).order_by("-n")
-        )
         result = []
-        for row in rows:
-            model = ContentType.objects.get_for_id(
-                row["polymorphic_ctype"]
-            ).model_class()
+        for content_type, count in queryset.get_content_type_counts().items():
+            model = content_type.model_class()
             if model is None or not registry.is_registered(model):
                 continue
-            result.append((sentence_case(model._meta.verbose_name_plural), row["n"]))
+            result.append((sentence_case(model._meta.verbose_name_plural), count))
         return result
 
     @staticmethod

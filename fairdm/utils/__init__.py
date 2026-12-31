@@ -65,10 +65,6 @@ def __getattr__(name: str):
         from .utils import get_core_object_or_none
 
         return get_core_object_or_none
-    elif name == "get_inheritance_chain":
-        from .utils import get_inheritance_chain
-
-        return get_inheritance_chain
     elif name == "get_model_class":
         from .utils import get_model_class
 

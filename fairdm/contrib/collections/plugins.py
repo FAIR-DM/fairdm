@@ -10,8 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import django_tables2 as tables
-from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, Model, QuerySet
+from django.db.models import Model, QuerySet
 from django.http import Http404, HttpRequest
 from django.urls import path
 from django.utils.html import format_html
@@ -135,20 +134,14 @@ def type_counts(queryset: QuerySet) -> list[RecordType]:
         One entry per registered type the queryset holds, then one for the records of
         types no longer registered, when there are any.
     """
-    rows = (
-        queryset.order_by()
-        .values("polymorphic_ctype")
-        .annotate(count=Count("pk"))
-        .order_by()
-    )
     entries = []
     gone: dict[int, int] = {}
-    for row in rows:
-        model = ContentType.objects.get_for_id(row["polymorphic_ctype"]).model_class()
+    for content_type, count in queryset.get_content_type_counts().items():
+        model = content_type.model_class()
         if model is None or not registry.is_registered(model):
-            gone[row["polymorphic_ctype"]] = row["count"]
+            gone[content_type.pk] = count
             continue
-        entries.append(RecordType(model, registry.get_for_model(model), row["count"]))
+        entries.append(RecordType(model, registry.get_for_model(model), count))
     entries.sort(key=lambda entry: (-entry.count, entry.name))
     if gone:
         entries.append(

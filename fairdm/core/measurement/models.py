@@ -14,6 +14,7 @@ from shortuuid.django_fields import ShortUUIDField
 from fairdm.core.portal_ids import portal_id_prefix
 from fairdm.db import models
 from fairdm.db.indexes import trigram_index
+from fairdm.db.models import PrefetchPolymorphicManager
 from fairdm.location.db import geography_index, location_constraints
 
 from ..abstract import (
@@ -24,7 +25,6 @@ from ..abstract import (
     LocatedModel,
 )
 from ..dataset.models import prevent_published_record_deletion
-from ..managers import PolymorphicManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -85,7 +85,7 @@ class Measurement(  # type: ignore[misc]
 
     # `objects` is declared first, so Django takes it as `_default_manager`.
     objects = MeasurementManager()  # type: ignore[misc]
-    all_objects = PolymorphicManager.from_queryset(MeasurementQuerySet)()
+    all_objects = PrefetchPolymorphicManager.from_queryset(MeasurementQuerySet)()
 
     uuid = ShortUUIDField(
         editable=False,

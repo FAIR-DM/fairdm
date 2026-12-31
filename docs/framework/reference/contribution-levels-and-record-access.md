@@ -227,6 +227,23 @@ A registered type's own default permissions, such as `view_sedimentsample` of th
 - **What it does**: On samples and measurements, marks each record with `dataset_open` and, on a model with a `sample` foreign key, `sample_open`: whether the user may open the record's dataset and its sample. Every listing that names a record's dataset or sample reads these marks.
 - **Returns**: A queryset.
 
+## Queryset bases
+
+Projects, datasets, samples and measurements build their querysets on one base, so the methods above work the same on each kind.
+
+### {py:class}`~fairdm.core.managers.RecordQuerySet`
+
+- **What it does**: The queryset every kind builds on. It carries `with_level`, `accessible_to`, `released` and `visible_to`, and `with_metadata()`, which prefetches the descriptions, dates and identifiers each kind has.
+- **Accepts**: A kind names the records above it, which a level held there also covers, in its `PARENT_RECORDS` class attribute: pairs of a model label and the lookup from the kind to that record's primary key. A dataset names its project, and a sample or measurement names its dataset and the project above it. A kind with nothing above it leaves it empty.
+
+### {py:class}`~fairdm.core.managers.PolymorphicRecordQuerySet`
+
+- **What it does**: The queryset of a kind with registered types, samples and measurements. It adds `get_type_counts()`, which maps each model class to the number of records of that type, and `get_content_type_counts()`, which maps each type's content type to its count, the most numerous first. Both take one query. The content type's `model_class()` is `None` when the type's model no longer exists.
+
+### {py:class}`~fairdm.core.managers.DatasetRecordQuerySet`
+
+- **What it does**: The queryset of the records that sit in a dataset, samples and measurements. It joins the polymorphic queryset to `visible_to`, `published` and `with_open_parents`.
+
 ## Default managers
 
 Each of the four kinds has a default manager that leaves out the records `released()` leaves out, and `all_objects` holds every record.
