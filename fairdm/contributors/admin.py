@@ -30,6 +30,7 @@ from .models import (
     WithheldProfile,
 )
 from .resources import PersonResource
+from .services.withholding import Withholding
 from .signals import AccountCare
 
 
@@ -861,9 +862,11 @@ class OrganizationAdmin(admin.ModelAdmin):
             )
             return
 
-        new_owner_pk = request.POST.get("new_owner")
+        new_owner_uuid = request.POST.get("new_owner")
         new_owner = (
-            Person.objects.filter(pk=new_owner_pk).first() if new_owner_pk else None
+            Person.objects.filter(uuid=new_owner_uuid).first()
+            if new_owner_uuid
+            else None
         )
         if new_owner is None:
             self.message_user(
@@ -970,13 +973,39 @@ class ClaimingAuditLogAdmin(admin.ModelAdmin):
 class WithheldProfileAdmin(admin.ModelAdmin):
     """Read-only list of the profiles whose name is withheld, who decided and when.
 
-    The details name the person, so they are never shown.
+    The details name the person, so they are never shown. A person who looks after accounts
+    can erase the kept details of the selected profiles for good.
     """
 
     list_display = ["person", "withheld_by", "added"]
     fields = ["person", "withheld_by", "added"]
     readonly_fields = fields  # type: ignore[assignment]
     ordering = ["-added"]
+    actions = ["erase_details"]
+
+    def has_erase_permission(self, request):
+        """Allow somebody who looks after accounts, or a superuser, to erase details."""
+        return request.user.is_superuser or PortalRoles.cares_for_accounts(request.user)
+
+    @admin.action(
+        description=_("Erase the kept details and email of the selected profiles"),
+        permissions=["erase"],
+    )
+    def erase_details(self, request, queryset):
+        """Erase what was kept of each selected profile, so its name can never return."""
+        count = 0
+        for kept in queryset.select_related("person"):
+            Withholding(kept.person).erase()
+            count += 1
+        self.message_user(
+            request,
+            ngettext(
+                "The kept details of %(count)d profile were erased.",
+                "The kept details of %(count)d profiles were erased.",
+                count,
+            )
+            % {"count": count},
+        )
 
     def has_add_permission(self, request):
         """Never allow adding a record."""

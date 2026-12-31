@@ -126,7 +126,7 @@ class TestOwnershipTransferAction:
             {
                 "action": "transfer_ownership_action",
                 "_selected_action": [organization.pk],
-                "new_owner": new_owner.pk,
+                "new_owner": new_owner.uuid,
             },
         )
 
@@ -957,9 +957,9 @@ class TestMergePagePreselection:
 
         target = PersonFactory()
 
-        response = admin_client.get(self._merge_url(unclaimed_person, target.pk))
+        response = admin_client.get(self._merge_url(unclaimed_person, target.uuid))
 
-        assert response.context["form"]["merge_into"].value() == target.pk
+        assert response.context["form"]["merge_into"].value() == target.uuid
 
     def test_the_merge_page_carries_the_scripts_of_the_target_field(
         self, admin_client, unclaimed_person
@@ -979,7 +979,7 @@ class TestMergePagePreselection:
 
         target = PersonFactory(name="Margaret Hamilton")
 
-        response = admin_client.get(self._merge_url(unclaimed_person, target.pk))
+        response = admin_client.get(self._merge_url(unclaimed_person, target.uuid))
 
         assert target.name in response.content.decode()
 
@@ -990,8 +990,8 @@ class TestMergePagePreselection:
             "not-a-number",
             "99999999",
             "",
-            unclaimed_person.pk,
-            admin_user.pk,
+            unclaimed_person.uuid,
+            admin_user.uuid,
         ):
             response = admin_client.get(self._merge_url(unclaimed_person, merge_into))
 
@@ -1197,7 +1197,7 @@ class TestPeopleCareRolesMergeAwayAnOrdinaryAccountOnly:
 
         response = client.post(
             reverse("admin:contributors_person_merge", args=[account.pk]),
-            {"merge_into": holder.pk},
+            {"merge_into": holder.uuid},
         )
 
         assert Person.objects.filter(pk=account.pk).exists()
@@ -1230,7 +1230,7 @@ class TestPeopleCareRolesMergeAwayAnOrdinaryAccountOnly:
 
         response = client.post(
             reverse("admin:contributors_person_merge", args=[profile.pk]),
-            {"merge_into": keep.pk},
+            {"merge_into": keep.uuid},
         )
 
         assert response.status_code == 302
@@ -1242,7 +1242,7 @@ class TestPeopleCareRolesMergeAwayAnOrdinaryAccountOnly:
 
         response = admin_client.post(
             reverse("admin:contributors_person_merge", args=[account.pk]),
-            {"merge_into": keep.pk},
+            {"merge_into": keep.uuid},
         )
 
         assert response.status_code == 302
@@ -1413,7 +1413,7 @@ class TestCommunityManagerAccountCareOnOrdinaryAccounts:
 
         response = client.post(
             reverse("admin:contributors_person_merge", args=[account.pk]),
-            {"merge_into": keep.pk},
+            {"merge_into": keep.uuid},
         )
 
         assert response.status_code == 302

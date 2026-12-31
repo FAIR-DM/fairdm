@@ -347,6 +347,31 @@ class TestPersonAndOrganizationFields:
                 field_class(scope="edit")
 
 
+class OnePersonForm(forms.Form):
+    person = PersonChoiceField()
+
+
+@pytest.mark.django_db
+class TestPersonFieldNamesChoicesByUuid:
+    def test_a_person_is_chosen_by_uuid_and_never_by_database_key(
+        self, researcher, in_request, make_person
+    ):
+        person = make_person("Dana Smith")
+        in_request(researcher)
+
+        by_uuid = OnePersonForm({"person": person.uuid})
+        by_key = OnePersonForm({"person": person.pk})
+
+        assert by_uuid.is_valid()
+        assert by_uuid.cleaned_data["person"] == person
+        assert by_key.has_error("person", code="invalid_choice")
+
+    def test_the_widget_names_each_option_by_uuid(self, researcher, in_request):
+        in_request(researcher)
+
+        assert OnePersonForm().fields["person"].widget.value_field == "uuid"
+
+
 class ProjectSettingsForm(forms.Form):
     project = ProjectChoiceField()
 

@@ -18,6 +18,21 @@ class TestPersonListViewDrawsNoCreateAction:
 
 
 @pytest.mark.django_db
+class TestPersonListViewLeavesOutDeactivatedAccounts:
+    def test_a_deactivated_account_is_not_listed(self, client):
+        from fairdm.factories import PersonFactory
+
+        shown = PersonFactory()
+        gone = PersonFactory(is_active=False)
+
+        response = client.get(reverse("people-list"))
+
+        listed = [person.pk for person in response.context["object_list"]]
+        assert shown.pk in listed
+        assert gone.pk not in listed
+
+
+@pytest.mark.django_db
 class TestPersonListViewQueryCount:
     @staticmethod
     def add_person_with_everything_a_card_shows():

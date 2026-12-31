@@ -1227,6 +1227,17 @@ class TestPeopleList:
         assert person.uuid in entries
         assert organization.uuid not in entries
 
+    def test_a_deactivated_account_is_not_listed_but_can_still_be_read(
+        self, listed, api_client
+    ):
+        person = PersonFactory(is_active=False)
+
+        assert person.uuid not in listed()
+        response = api_client.get(
+            reverse("api:person-detail", kwargs={"uuid": person.uuid})
+        )
+        assert response.status_code == 200
+
     def test_an_entry_carries_the_keys_of_the_list_shape_and_no_others(self, listed):
         person = PersonFactory()
 

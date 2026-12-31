@@ -203,9 +203,20 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 **Acceptance scenarios**
 
 1. **Given** an answer of "This isn't me" or "Don't list me" not yet reviewed, **When** the page opens, **Then** it shows the profile, the answer, who sent the invitation, when it was answered, the reason and the note. An invitation answered by setting up an account is not listed.
-2. **Given** "Don't list me", **When** the community manager withholds the name, **Then** no page, list, search, citation, citation download, API response or metadata export of the portal names the person or shows their other names, biography, links, image or personal identifiers, every credit stays, the details are kept so the decision can be undone, and the answer is recorded as reviewed with who reviewed it.
+2. **Given** "Don't list me", **When** the community manager withholds the name, **Then** no page, list, search, citation, citation download, API response or metadata export of the portal names the person or shows their other names, biography, links, image, affiliations or personal identifiers, every credit stays, the photo file is deleted, the details are kept so the decision can be undone, and the answer is recorded as reviewed with who reviewed it.
 3. **Given** "Don't list me", **When** the community manager keeps the profile as it is, or **Given** "This isn't me", **When** they mark it dealt with, **Then** the answer is recorded as reviewed with who reviewed it and nothing else changes.
 4. **Given** a profile somebody can now sign in to, **When** the community manager tries to withhold its name, **Then** it is refused, and the answer can only be kept or dealt with.
+
+### US-15 — A community manager erases what was kept of a withheld name
+
+Issue: https://github.com/FAIR-DM/fairdm/issues/937
+
+On the withheld profiles in the administration, a person who looks after accounts erases what was kept of a profile whose owner asks to be forgotten.
+
+**Acceptance scenarios**
+
+1. **Given** a withheld profile, **When** the community manager erases its kept details, **Then** the kept name, other names, biography, links, personal identifiers and affiliations, any photo file the details still name, and the profile's email address are deleted, the profile keeps the placeholder name and its credits, and the name can never be restored.
+2. **Given** a person who cannot look after accounts, **When** they open the withheld profiles, **Then** they are offered no action to erase.
 
 ## Behaviour
 
@@ -236,7 +247,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 | `Invitation` | a secret token, the profile, the address, who sent it, when, the answer (`joined`, `not-me`, `objected`), the reason (`wrong-credit`, `no-name`, `other`), a note, and whether and by whom it was reviewed |
 | `ProfileClaim` | the claimant, the profile and its name and credits as they were, the evidence (`orcid`, `email`, `name`), the comment, the status (`pending`, `approved`, `declined`), who decided, when and their note |
 | `OrganizationRequest` | the person, the organisation, the evidence (`email-domain`, `word`), who it goes to (`managers`, `community`, `domain`), position, note, status, who decided and when. One may wait per person and organisation |
-| `WithheldProfile` | the withheld person's name, given and family names, other names, biography, links, image, registry data and identifiers, and who withheld them |
+| `WithheldProfile` | the withheld person's name, given and family names, other names, biography, links, image, registry data, identifiers and affiliations, and who withheld them |
 
 ### The steps
 
@@ -244,7 +255,7 @@ On the same page, the community manager acts on each "This isn't me" and "Don't 
 
 ### Withholding a name
 
-`Withholding(person).withhold(by)` moves the details into `WithheldProfile`, deletes the identifiers, clears the rest, and names the profile "Name withheld", so every reader of a person finds the placeholder. Contributions are untouched. `restore()` copies them back and refuses when another profile now holds one of the identifiers. A withheld profile cannot be joined, merged or taken over by sign-up, duplicate suggestions leave it out, and the registry sync does not write its name back. A claim keeps the name it was made against.
+`Withholding(person).withhold(by)` moves the details into `WithheldProfile`, deletes the identifiers and affiliations and the photo file, clears the rest, and names the profile "Name withheld", so every reader of a person finds the placeholder. Contributions and the email address are untouched. `restore()` copies the details back, but not the photo, and refuses when another profile now holds one of the identifiers. `erase()` empties the kept details and clears the email address for good, and the name can then never be restored. There is no retention period: the details stay until somebody erases them. A withheld profile cannot be joined, merged or taken over by sign-up, duplicate suggestions leave it out, and the registry sync does not write its name back. A claim keeps the name it was made against.
 
 ## Decisions
 

@@ -245,11 +245,13 @@ class SchemaOrgTransform(BaseTransform[Contributor]):
     See: https://schema.org/Person and https://schema.org/Organization
     """
 
-    def export(self, contributor: Contributor) -> dict:
+    def export(self, contributor: Contributor, include_email: bool = False) -> dict:
         """Export Contributor to Schema.org JSON-LD format.
 
         Args:
             contributor: Person or Organization instance
+            include_email: Whether to write a person's email address. Off unless the
+                caller asks, so a public page never publishes it by leaving a step out.
 
         Returns:
             dict: Schema.org formatted data
@@ -268,7 +270,7 @@ class SchemaOrgTransform(BaseTransform[Contributor]):
             if orcid := contributor.get_default_identifier():
                 data["@id"] = f"https://orcid.org/{orcid.value}"
 
-            if contributor.email:
+            if include_email and contributor.email:
                 data["email"] = contributor.email
 
             if affiliation := contributor.primary_affiliation():
@@ -981,16 +983,19 @@ def contributor_to_datacite(contributor: Contributor) -> dict:
     return DataCiteTransform().export(contributor)
 
 
-def contributor_to_schema_org(contributor: Contributor) -> dict:
+def contributor_to_schema_org(
+    contributor: Contributor, include_email: bool = False
+) -> dict:
     """Export contributor as Schema.org JSON-LD.
 
     Args:
         contributor: The person or organization.
+        include_email: Whether to write a person's email address.
 
     Returns:
-        The contributor in Schema.org JSON-LD.
+        The contributor in Schema.org JSON-LD, without an email address unless asked.
     """
-    return SchemaOrgTransform().export(contributor)
+    return SchemaOrgTransform().export(contributor, include_email=include_email)
 
 
 def contributor_to_csljson(contributor: Contributor) -> dict:

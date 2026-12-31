@@ -47,7 +47,7 @@ class ProjectFilter(BaseListFilter):
 
     contributor = RecordMultipleFilter(
         PersonMultipleChoiceField,
-        field_name="contributors__contributor",
+        field_name="contributors__contributor__uuid",
         label=_("Contributor"),
         distinct=True,
     )

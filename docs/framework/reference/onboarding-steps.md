@@ -322,7 +322,7 @@ A POST saves the rows with `Identifying.save_other_identifiers` for the signed-i
 ### `InvitationAnsweredView`
 
 - **Signature**: `InvitationAnsweredView` at `invitation/<uuid:token>/thanks/`. It needs no sign-in and sends `Referrer-Policy: same-origin`.
-- **What it does**: Thanks the person once they have answered.
+- **What it does**: Thanks the person once they have answered, while the invitation is open, and names the address masked. Once a community manager has dealt with the answer, or the profile has been claimed, the address shows the page that says the invitation is closed.
 - **Raises**: A 404 for an unknown token. A closed invitation renders `onboarding/join/invitation_closed.html`.
 
 ```{literalinclude} ../example/reference/onboarding_steps.py

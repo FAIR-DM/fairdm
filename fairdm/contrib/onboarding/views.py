@@ -1050,7 +1050,11 @@ class InvitationView(View):
 
 
 class InvitationAnsweredView(TemplateView):
-    """The thank-you page after a person says it is not them or asks to be unlisted."""
+    """The thank-you page after a person says it is not them or asks to be unlisted.
+
+    It is served while the invitation is open, and names the address masked, so a
+    forwarded link gives away neither the page nor the whole address.
+    """
 
     template_name = "onboarding/join/invitation_answered.html"
 
@@ -1060,10 +1064,18 @@ class InvitationAnsweredView(TemplateView):
         response["Referrer-Policy"] = "same-origin"
         return response
 
-    def get_context_data(self, **kwargs):
-        """Add the invitation and the address its reply goes to."""
-        context = super().get_context_data(**kwargs)
+    def get(self, request, *args, **kwargs):
+        """Show the thank-you, or say the invitation is closed."""
         invitation = get_object_or_404(Invitation, token=kwargs["token"])
+        if not invitations.is_open(invitation):
+            return render(request, InvitationView.closed_template)
+        return self.render_to_response(
+            self.get_context_data(invitation=invitation, **kwargs)
+        )
+
+    def get_context_data(self, invitation, **kwargs):
+        """Add the invitation and the masked address its reply goes to."""
+        context = super().get_context_data(**kwargs)
         context["invitation"] = invitation
-        context["email"] = invitation.email
+        context["email"] = invitations.masked(invitation.email)
         return context

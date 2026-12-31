@@ -1514,7 +1514,10 @@ def test_transform_exports():
     assert DataCiteTransform().export(survey)["nameType"] == "Organizational"
     assert schema["@type"] == "Person"
     assert schema["@id"] == "https://orcid.org/0000-0002-1825-0097"
-    assert "email" in schema or ada.email in (None, "")
+    assert "email" not in schema
+    assert SchemaOrgTransform().export(ada, include_email=True).get("email") == (
+        ada.email or None
+    )
     assert csl["given"] == "Ada"
     assert csl["ORCID"] == "https://orcid.org/0000-0002-1825-0097"
     assert csl["affiliation"] == [{"name": "Geological Survey"}]

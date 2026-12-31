@@ -347,7 +347,10 @@ class TestFairDMHomeViewPeople:
     def test_the_most_credited_person_comes_first(self):
         quiet = PersonFactory()
         busy = PersonFactory()
-        ContributionFactory.create_batch(2, contributor=busy)
+        for _ in range(2):
+            ContributionFactory(
+                contributor=busy, content_object=public_dataset(published=True)
+            )
 
         assert list(view.get_people())[:2] == [busy, quiet]
 
@@ -357,11 +360,46 @@ class TestFairDMHomeViewPeople:
         assert list(view.get_people()) == []
 
 
+class TestFairDMHomeViewPeopleLeftOut:
+    def test_credits_on_private_records_do_not_rank_a_person(self):
+        quiet = PersonFactory()
+        hidden = PersonFactory()
+        for _ in range(3):
+            ContributionFactory(
+                contributor=hidden,
+                content_object=DatasetFactory(visibility=Visibility.PRIVATE),
+            )
+        ContributionFactory(
+            contributor=quiet, content_object=public_dataset(published=True)
+        )
+
+        assert list(view.get_people())[:2] == [quiet, hidden]
+
+    def test_a_withheld_profile_is_left_out(self):
+        from fairdm.contributors.services.withholding import Withholding
+
+        shown = PersonFactory()
+        withheld = PersonFactory(is_claimed=False)
+        Withholding(withheld).withhold(by=None)
+
+        assert list(view.get_people()) == [shown]
+
+    def test_a_deactivated_account_is_left_out_and_not_counted(self):
+        shown = PersonFactory()
+        PersonFactory(is_active=False)
+
+        assert list(view.get_people()) == [shown]
+        counted = {str(f["title"]): f["value"] for f in view.get_counts()}
+        assert counted["People"] == 1
+
+
 class TestFairDMHomeViewOrganizations:
     def test_the_most_credited_organization_comes_first(self):
         OrganizationFactory()
         busy = OrganizationFactory()
-        ContributionFactory(contributor=busy)
+        ContributionFactory(
+            contributor=busy, content_object=public_dataset(published=True)
+        )
 
         assert view.get_organizations()[0] == busy
 

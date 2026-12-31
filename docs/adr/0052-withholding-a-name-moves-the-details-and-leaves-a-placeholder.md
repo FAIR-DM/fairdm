@@ -6,9 +6,11 @@
 
 When a person asks not to be named, a `WithheldProfile` record takes their name, first and last
 names, other names, biography, links, image reference, synced registry data and personal
-identifiers. The profile row keeps the placeholder name "Name withheld", and its credits, email,
-account state and affiliations stay. Restoring copies the details back and refuses when another
-profile now holds one of the identifiers.
+identifiers and affiliations, and the photo file is deleted. The profile row keeps the placeholder
+name "Name withheld", and its credits, email and account state stay. Restoring copies the details
+back, though not the photo, and refuses when another profile now holds one of the identifiers.
+Erasing empties the kept details and clears the email for good, for a person who asks to be
+forgotten. No retention period expires them.
 
 A withheld profile is refused by joining and merging, because deleting it would delete the kept
 details and joining would copy the placeholder into another person's other names. Duplicate

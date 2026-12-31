@@ -12,13 +12,13 @@ from ..models import Person
 
 
 class PersonListView(FairDMListView):
-    """List people, excluding superusers."""
+    """List people, excluding superusers and deactivated accounts."""
 
     model = Person
     page_title = _("People")
     page_icon = "people"
     filterset_class = PersonFilter
-    queryset = Person.objects.real()
+    queryset = Person.objects.real().active()
     list_item_template = "contributors/contributor_card.html"
     grid = {"md": 2, "xl": 3}
     show_create_action = False

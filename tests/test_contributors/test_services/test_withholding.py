@@ -155,6 +155,115 @@ class TestWithhold:
         assert kept.details["name"] == f"{FIRST_NAME} {LAST_NAME}"
 
 
+@pytest.fixture
+def stored_photo(subject, settings, tmp_path):
+    """Give the profile a photo that exists on disk, and return its storage and name."""
+    from django.core.files.base import ContentFile
+    from django.core.files.storage import default_storage
+
+    settings.MEDIA_ROOT = tmp_path
+    name = default_storage.save("contributors/zelda.webp", ContentFile(b"image"))
+    subject.image.name = name
+    subject.save()
+    return default_storage, name
+
+
+@pytest.fixture
+def affiliated(subject):
+    """Put the profile in two organizations, one of them primary."""
+    from fairdm.factories import AffiliationFactory, OrganizationFactory
+
+    home = OrganizationFactory(name="Quillhaven Institute")
+    other = OrganizationFactory(name="Basalt Society")
+    AffiliationFactory(
+        person=subject,
+        organization=home,
+        is_primary=True,
+        start_date="2020-05",
+        department="Rift lab",
+    )
+    AffiliationFactory(person=subject, organization=other, is_primary=False)
+    return home, other
+
+
+@pytest.mark.django_db
+class TestWithholdingPersonalDetails:
+    def test_the_photo_file_is_deleted_from_storage(
+        self, subject, decider, stored_photo
+    ):
+        storage, name = stored_photo
+        assert storage.exists(name)
+
+        Withholding(subject).withhold(by=decider)
+
+        assert not storage.exists(name)
+
+    def test_the_affiliations_are_hidden_from_every_reader(
+        self, subject, decider, affiliated
+    ):
+        Withholding(subject).withhold(by=decider)
+
+        assert not subject.affiliations.exists()
+        assert subject.primary_affiliation() is None
+
+    def test_restoring_brings_the_affiliations_back_as_they_were(
+        self, subject, decider, affiliated
+    ):
+        home, other = affiliated
+        Withholding(subject).withhold(by=decider)
+
+        Withholding(subject).restore()
+
+        primary = subject.affiliations.get(is_primary=True)
+        assert primary.organization == home
+        assert str(primary.start_date) == "2020-05"
+        assert primary.department == "Rift lab"
+        assert subject.affiliations.filter(organization=other).exists()
+
+
+@pytest.mark.django_db
+class TestErase:
+    def test_the_kept_details_and_the_email_are_removed_for_good(
+        self, subject, decider, affiliated, stored_photo
+    ):
+        subject.email = "zelda@quillfeather.example.org"
+        subject.save()
+        Withholding(subject).withhold(by=decider)
+
+        Withholding(subject).erase()
+
+        subject.refresh_from_db()
+        assert subject.name == PLACEHOLDER
+        assert subject.email is None
+        assert WithheldProfile.objects.get(person=subject).details == {}
+
+    def test_an_erased_name_cannot_be_restored(self, subject, decider):
+        Withholding(subject).withhold(by=decider)
+        Withholding(subject).erase()
+
+        with pytest.raises(WithholdingRefused):
+            Withholding(subject).restore()
+
+        subject.refresh_from_db()
+        assert subject.name == PLACEHOLDER
+
+    def test_a_profile_that_is_not_withheld_is_refused(self, subject):
+        with pytest.raises(WithholdingRefused):
+            Withholding(subject).erase()
+
+    def test_a_withheld_photo_that_still_exists_is_deleted(
+        self, subject, decider, stored_photo
+    ):
+        storage, name = stored_photo
+        WithheldProfile.objects.create(
+            person=subject, withheld_by=decider, details={"image": name}
+        )
+
+        Withholding(subject).erase()
+
+        assert not storage.exists(name)
+
+
 @pytest.mark.django_db
 class TestRestore:
     def test_the_details_come_back_and_the_record_is_gone(self, subject, decider):
@@ -435,3 +544,42 @@ class TestWithheldProfileAdmin:
             assert response.status_code == 200
             for value in SECRETS:
                 assert value not in response.content.decode()
+
+
+@pytest.mark.django_db
+class TestEraseAction:
+    def erase(self, client, kept):
+        return client.post(
+            reverse("admin:contributors_withheldprofile_changelist"),
+            {
+                "action": "erase_details",
+                "_selected_action": [kept.pk],
+            },
+        )
+
+    def test_a_superuser_erases_the_kept_details(self, admin_client, subject, decider):
+        Withholding(subject).withhold(by=decider)
+        kept = WithheldProfile.objects.get(person=subject)
+
+        self.erase(admin_client, kept)
+
+        kept.refresh_from_db()
+        assert kept.details == {}
+
+    def test_somebody_else_who_can_open_the_screen_cannot_erase(
+        self, client, subject, decider
+    ):
+        from django.contrib.auth.models import Permission
+
+        staff = PersonFactory(is_staff=True, is_active=True)
+        staff.user_permissions.add(
+            Permission.objects.get(codename="view_withheldprofile")
+        )
+        client.force_login(staff)
+        Withholding(subject).withhold(by=decider)
+        kept = WithheldProfile.objects.get(person=subject)
+
+        self.erase(client, kept)
+
+        kept.refresh_from_db()
+        assert kept.details

@@ -499,7 +499,7 @@ The invitation functions live in `fairdm.contrib.onboarding.invitations`. The pa
 :end-before: def is_open_for_signup(
 ```
 
-The page lists only records anyone can see, counts the others, shows `masked` of the address and sends `Referrer-Policy: same-origin`. It closes, showing nothing, when `is_open` is false. The thank-you page, `invitation-answered`, shows the full address. The administration page of people offers `invite` as the action **Send an invitation to the selected people**. It has three answers:
+The page lists only records anyone can see, counts the others, shows `masked` of the address and sends `Referrer-Policy: same-origin`. It closes, showing nothing, when `is_open` is false. The thank-you page, `invitation-answered`, shows `masked` of the address too, and closes in the same way when `is_open` is false. The administration page of people offers `invite` as the action **Send an invitation to the selected people**. It has three answers:
 
 | Answer | What it does |
 |---|---|

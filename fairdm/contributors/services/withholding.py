@@ -3,8 +3,9 @@
 from django.db import transaction
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
+from partial_dates import PartialDate
 
-from ..models import ContributorIdentifier, Person, WithheldProfile
+from ..models import Affiliation, ContributorIdentifier, Person, WithheldProfile
 
 WITHHELD_NAME = gettext_lazy("Name withheld")
 """The name a withheld profile shows to every reader."""
@@ -24,7 +25,8 @@ class Withholding:
     Withholding moves the details into a ``WithheldProfile`` and leaves the profile
     with the placeholder name, so every reader of the person, whether a page, a list,
     a search, a citation, the API or a metadata export, gives the placeholder. The
-    credits, the email and the affiliations stay.
+    photo file is deleted and the affiliations are kept apart with the other details.
+    The credits and the email stay. Erasing removes the kept details for good.
 
     Args:
         person: The person whose name is withheld or restored.
@@ -37,8 +39,8 @@ class Withholding:
         """Move the person's name and personal details out of the profile.
 
         Everything happens in one transaction. The person is locked, so a decision made
-        twice at once is made once. The image file stays on disk and only the reference
-        goes.
+        twice at once is made once. The photo file is deleted from storage, so
+        nothing public serves it, and restoring brings back everything but the photo.
 
         Args:
             by: The person who decides.
@@ -61,7 +63,10 @@ class Withholding:
                         "withheld."
                     )
                 )
+            photo = locked.image.name if locked.image else ""
+            photo_removable = bool(photo) and locked.image.storage.exists(photo)
             identifiers = ContributorIdentifier.objects.filter(related=locked)
+            affiliations = Affiliation.objects.filter(person=locked)
             kept = WithheldProfile.objects.create(
                 person=locked,
                 withheld_by=by,
@@ -72,15 +77,29 @@ class Withholding:
                     "alternative_names": locked.alternative_names,
                     "profile": locked.profile,
                     "links": locked.links,
-                    "image": locked.image.name if locked.image else "",
+                    "image": "" if photo_removable else photo,
                     "synced_data": locked.synced_data,
                     "identifiers": [
                         {"type": identifier.type_id, "value": identifier.value}
                         for identifier in identifiers
                     ],
+                    "affiliations": [
+                        {
+                            "organization": affiliation.organization_id,
+                            "type": affiliation.type,
+                            "is_primary": affiliation.is_primary,
+                            "start_date": affiliation.start_date
+                            and affiliation.start_date.isoformat(),
+                            "end_date": affiliation.end_date
+                            and affiliation.end_date.isoformat(),
+                            "department": affiliation.department,
+                        }
+                        for affiliation in affiliations
+                    ],
                 },
             )
             identifiers.delete()
+            affiliations.delete()
             locked.name = str(WITHHELD_NAME)
             locked.first_name = ""
             locked.last_name = ""
@@ -90,6 +109,8 @@ class Withholding:
             locked.image = None
             locked.synced_data = {}
             locked.save()
+            if photo_removable:
+                locked.image.storage.delete(photo)
         self.person.refresh_from_db()
         return kept
 
@@ -112,6 +133,13 @@ class Withholding:
             if kept is None:
                 raise WithholdingRefused(_("This profile's name is not withheld."))
             details = kept.details
+            if not details:
+                raise WithholdingRefused(
+                    _(
+                        "The details of this profile were erased, so its name "
+                        "cannot be restored."
+                    )
+                )
             identifiers = details.get("identifiers", [])
             held_by_another = ContributorIdentifier.objects.filter(
                 value__in=[identifier["value"] for identifier in identifiers]
@@ -142,6 +170,46 @@ class Withholding:
                     type_id=identifier["type"],
                     value=identifier["value"],
                 )
+            has_primary = Affiliation.objects.filter(
+                person=locked, is_primary=True
+            ).exists()
+            for affiliation in details.get("affiliations", []):
+                Affiliation.objects.get_or_create(
+                    person=locked,
+                    organization_id=affiliation["organization"],
+                    defaults={
+                        "type": affiliation["type"],
+                        "is_primary": affiliation["is_primary"] and not has_primary,
+                        "start_date": affiliation["start_date"]
+                        and PartialDate.fromisoformat(affiliation["start_date"]),
+                        "end_date": affiliation["end_date"]
+                        and PartialDate.fromisoformat(affiliation["end_date"]),
+                        "department": affiliation["department"],
+                    },
+                )
             kept.delete()
         self.person.refresh_from_db()
         return self.person
+
+    def erase(self) -> None:
+        """Remove the kept details and the email address for good.
+
+        For a person who asks to be forgotten. The profile keeps the placeholder name
+        and its credits, and the name can no longer be restored.
+
+        Raises:
+            WithholdingRefused: The name is not withheld.
+        """
+        with transaction.atomic():
+            locked = Person.objects.select_for_update().get(pk=self.person.pk)
+            kept = WithheldProfile.objects.filter(person=locked).first()
+            if kept is None:
+                raise WithholdingRefused(_("This profile's name is not withheld."))
+            photo = kept.details.get("image")
+            if photo and locked.image.storage.exists(photo):
+                locked.image.storage.delete(photo)
+            kept.details = {}
+            kept.save(update_fields=["details"])
+            locked.email = None
+            locked.save(update_fields=["email"])
+        self.person.refresh_from_db()

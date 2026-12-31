@@ -504,15 +504,18 @@ class Contributor(  # type: ignore[django-manager-missing]
 
         return contributor_to_datacite(self)
 
-    def to_schema_org(self):
+    def to_schema_org(self, include_email=False):
         """Export the contributor as a Schema.org ``Person`` or ``Organization``.
 
+        Args:
+            include_email: Whether to write a person's email address.
+
         Returns:
-            The JSON-LD metadata.
+            The JSON-LD metadata, without an email address unless asked.
         """
         from .utils.transforms import contributor_to_schema_org
 
-        return contributor_to_schema_org(self)
+        return contributor_to_schema_org(self, include_email=include_email)
 
     def to_public_schema_org(self):
         """Export the contributor as Schema.org metadata that is safe to publish on a page.
@@ -520,9 +523,7 @@ class Contributor(  # type: ignore[django-manager-missing]
         Returns:
             The JSON-LD metadata without the email address, which a public page never shows.
         """
-        data = self.to_schema_org()
-        data.pop("email", None)
-        return data
+        return self.to_schema_org()
 
     def get_links_display(self):
         """List the contributor's links, each with the site it points at.
@@ -2375,7 +2376,8 @@ class WithheldProfile(models.Model):
     Attributes:
         person: The person whose details are withheld.
         details: The name, first and last names, other names, biography, links, image
-            name, synced registry data and personal identifiers the profile held.
+            name, synced registry data, personal identifiers and affiliations the
+            profile held. Empty once the details were erased.
         added: When the details were withheld.
         withheld_by: The person who decided, empty when they have been deleted.
     """
