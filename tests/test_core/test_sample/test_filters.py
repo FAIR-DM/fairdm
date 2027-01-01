@@ -29,7 +29,8 @@ pytestmark = pytest.mark.django_db
 #: (``docs/users/guides/finding-records.md``) states it. Change both together.
 FIRST_PAGE_SECONDS = 2.0
 
-#: How many samples the portal holds when the time is measured, as the user guide states.
+#: How many samples the portal holds when the time is measured, as the user guide
+#: states it.
 SAMPLE_COUNT = 25_000
 
 #: How many times each search is asked. The fastest answer counts, so a moment when
