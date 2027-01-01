@@ -620,7 +620,7 @@ def test_the_field_table_matches_the_fields_the_module_defines():
         "Sample": (("public", "view", "edit"), "view"),
         "Measurement": (("public", "view", "edit"), "view"),
         "Person": (("public",), "public"),
-        "Organization": (("public",), "public"),
+        "Organization": (("public", "edit"), "public"),
     }
     for kind, (scopes, default) in expected.items():
         single = getattr(fields, f"{kind}ChoiceField")
