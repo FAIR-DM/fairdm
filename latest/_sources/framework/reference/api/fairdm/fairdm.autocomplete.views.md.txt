@@ -1151,7 +1151,7 @@ Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
 `````{py:class} OrganizationAutocompleteView(**kwargs)
 :canonical: fairdm.autocomplete.views.OrganizationAutocompleteView
 
-Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
+Bases: {py:obj}`fairdm.autocomplete.views.ScopedAutocompleteMixin`, {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
 
 ```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView
 ```
@@ -1168,6 +1168,16 @@ Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
    None
 
 ```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.model
+```
+
+````
+
+````{py:attribute} scope
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.scope
+:value: >
+   'public'
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.scope
 ```
 
 ````
@@ -1218,6 +1228,14 @@ Bases: {py:obj}`fairdm.autocomplete.views.ContributorAutocompleteView`
    '_(...)'
 
 ```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.far_heading
+```
+
+````
+
+````{py:method} offered(user, *, depends_on=None)
+:canonical: fairdm.autocomplete.views.OrganizationAutocompleteView.offered
+
+```{autodoc2-docstring} fairdm.autocomplete.views.OrganizationAutocompleteView.offered
 ```
 
 ````
