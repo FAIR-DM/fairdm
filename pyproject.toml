@@ -86,7 +86,7 @@ dependencies = [
     "django-cors-headers (>=4.7.0,<5.0.0)",
     "uncertainties (>=3.2.3,<4.0.0)",
     "django-flex-menus (>=0.4.7,<0.5)",
-    "django-mvp (>=0.52.0,<0.53.0)",
+    "django-mvp (>=0.52.0,<0.55.0)",
     "django-mvp-charts (>=0.3.7,<0.4.0)",
     "django-mvp-tables (>=0.4.0,<0.5.0)",
     # The landing page is built from its page blocks (fairdm/templates/fairdm/landing.html).
@@ -94,7 +94,7 @@ dependencies = [
     "pyecharts (>=2.1.0,<3.0.0)",
     "django-mvp-accounts[api] (>=0.6.3,<0.7.0)",
     "django-mvp-compliance (>=0.6.5,<0.7.0)",
-    "django-mvp-community[activity] (>=0.2.2,<0.3.0)",
+    "django-mvp-community[activity] (>=0.2.2,<0.4.0)",
     "django-activity-stream (>=2.0,<3.0)",
     "django-mvp-forms (>=0.12.0,<0.13)",
     "django-object-preferences (>=0.3.1,<0.4.0)",
