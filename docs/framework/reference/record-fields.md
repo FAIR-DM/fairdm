@@ -15,7 +15,7 @@ Each kind of record has a single field and a multiple field, both made by {py:fu
 | `SampleChoiceField` | `SampleMultipleChoiceField` | A sample | `public`, `view`, `edit` | `view` |
 | `MeasurementChoiceField` | `MeasurementMultipleChoiceField` | A measurement | `public`, `view`, `edit` | `view` |
 | `PersonChoiceField` | `PersonMultipleChoiceField` | A person | `public` | `public` |
-| `OrganizationChoiceField` | `OrganizationMultipleChoiceField` | An organization | `public` | `public` |
+| `OrganizationChoiceField` | `OrganizationMultipleChoiceField` | An organization | `public`, `edit` | `public` |
 
 ```{literalinclude} ../example/reference/record_fields.py
 :language: python
@@ -33,7 +33,7 @@ A record field takes the arguments of Django's `ModelChoiceField` or `ModelMulti
 - **Type**: string
 - **Default**: The field's `default_scope`.
 - **What it does**: Sets what the person must be able to do with a record for the field to offer it.
-- **Accepts**: `"public"`, `"view"` or `"edit"`. A person or organization field accepts `"public"` only.
+- **Accepts**: `"public"`, `"view"` or `"edit"`. A person field accepts `"public"` only, and an organization field `"public"` or `"edit"`.
 
 ```{literalinclude} ../example/reference/record_fields.py
 :language: python
@@ -203,13 +203,13 @@ A record is public when a project's or dataset's own visibility is public, or a 
 
 A field accepts a value only when it would have offered that record to the same person, and refuses any other with the error code `invalid_choice`.
 
-- A record that already holds a link to a record the person cannot see keeps it. The field shows the stored link as "Private record", without a name, accepts it when the form is saved unchanged and never offers that record in a search.
+- A record that already holds a link to a record the field does not offer the person keeps it. The field accepts it when the form is saved unchanged and never offers it in a search. It shows the stored link by name when the record is public, and otherwise as "Private record", without a name.
 - The person is the user on the form's `request` attribute, then the field's `given_request`, then the request django-tomselect's middleware holds for the current thread.
 - A form built outside any request accepts what is in the field's `queryset` and nothing by default.
 
 ## People and organizations
 
-A person and an organization are public information, so these fields offer them at the `public` scope only and take neither `owner`, `depends_on` nor `prefer`.
+A person and an organization are public information, so these fields offer them at the `public` scope and take neither `owner`, `depends_on` nor `prefer`. An organization field also takes the `edit` scope, for a form that places one organization under another: it offers the organizations the person keeps the record of, as an owner or an administrator with a current affiliation, and every organization to a community manager. A person who is not signed in is offered none.
 
 | Kind | Found by | Listed first when typed exactly | First group | Second group |
 |---|---|---|---|---|
@@ -372,6 +372,7 @@ The addresses are under the `autocomplete` namespace and the `autocomplete/` pat
 | `autocomplete:<kind>-<scope>` | `records/<kind>/<scope>/` | A project, dataset, sample or measurement at `public`, `view`, `edit` or `profile` scope. |
 | `autocomplete:person-public` | `records/person/` | People. |
 | `autocomplete:organization-public` | `records/organization/` | Organizations. |
+| `autocomplete:organization-edit` | `records/organization/edit/` | The organizations the person may edit. |
 | `autocomplete:publication` | `publication/` | Publications. |
 | `autocomplete:tag-public`, `autocomplete:tag-view` | `tags/<scope>/` | Tags. |
 | `autocomplete:ror` | `ror/` | ROR entries. |

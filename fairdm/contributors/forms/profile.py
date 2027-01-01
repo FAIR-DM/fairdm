@@ -10,12 +10,12 @@ from django.utils.translation import gettext_lazy as _
 from mvp_forms.widgets import ImageInput
 
 from fairdm.autocomplete.fields import OrganizationChoiceField
+from fairdm.autocomplete.views import OrganizationAutocompleteView
 from fairdm.core import image_utils
 from fairdm.forms import ModelForm
 from fairdm.location.forms import LocationField
-from fairdm.portal_roles import PortalRoles
 
-from ..models import Affiliation, Organization, Person
+from ..models import Organization, Person
 from ..profiles import language_names
 from ..validators import ISO_639_1_CODES
 
@@ -359,6 +359,7 @@ class OrganizationProfileForm(ProfileForm):
         help_text=_("Other names the organization is known by, one per line."),
     )
     parent = OrganizationChoiceField(
+        scope="edit",
         required=False,
         label=_("Part of"),
         help_text=_("The organization this one belongs to, if any."),
@@ -447,13 +448,11 @@ class OrganizationProfileForm(ProfileForm):
             Every organization for no person and for a community manager. Otherwise the
             organizations the person keeps the record of, and the parent already stored.
         """
-        if user is None or PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER):
+        if user is None:
             return Organization.objects.all()
-        kept = Affiliation.objects.current().filter(
-            person_id=user.pk, type__gte=Affiliation.MembershipType.ADMIN
-        )
+        editable = OrganizationAutocompleteView.for_scope("edit")().offered(user)
         return Organization.objects.filter(
-            Q(pk__in=kept.values("organization_id")) | Q(pk=self.instance.parent_id)
+            Q(pk__in=editable.values("pk")) | Q(pk=self.instance.parent_id)
         )
 
     def clean_location(self):

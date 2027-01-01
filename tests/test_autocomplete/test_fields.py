@@ -336,15 +336,17 @@ class TestDependentFields:
 
 
 class TestPersonAndOrganizationFields:
-    def test_a_person_or_organization_field_is_offered_at_one_scope_only(self):
-        from fairdm.autocomplete.fields import (
-            OrganizationChoiceField,
-            PersonMultipleChoiceField,
-        )
+    def test_a_person_field_is_offered_at_the_public_scope_only(self):
+        from fairdm.autocomplete.fields import PersonMultipleChoiceField
 
-        for field_class in (OrganizationChoiceField, PersonMultipleChoiceField):
-            with pytest.raises(ValueError, match="scope must be one of public"):
-                field_class(scope="edit")
+        with pytest.raises(ValueError, match="scope must be one of public,"):
+            PersonMultipleChoiceField(scope="edit")
+
+    def test_an_organization_field_is_offered_at_the_public_or_the_edit_scope(self):
+        from fairdm.autocomplete.fields import OrganizationChoiceField
+
+        with pytest.raises(ValueError, match="scope must be one of public, edit,"):
+            OrganizationChoiceField(scope="view")
 
 
 class OnePersonForm(forms.Form):

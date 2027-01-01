@@ -28,16 +28,25 @@ for _kind, _view in RECORD_VIEWS.items():
             )
         )
 
-#: The views behind the person and organization fields. Nothing about them varies by scope.
+#: The views behind the person and organization fields, at their public scope.
 CONTRIBUTOR_VIEWS = {
     "person": PersonAutocompleteView,
     "organization": OrganizationAutocompleteView,
 }
 
 urlpatterns += [
-    path(f"records/{kind}/", view.as_view(), name=f"{kind}-public")
+    path(f"records/{kind}/", view.for_scope("public").as_view(), name=f"{kind}-public")
     for kind, view in CONTRIBUTOR_VIEWS.items()
 ]
+
+# The organizations a person may edit, for a field that places one organization under another.
+urlpatterns.append(
+    path(
+        "records/organization/edit/",
+        OrganizationAutocompleteView.for_scope("edit").as_view(),
+        name="organization-edit",
+    )
+)
 
 urlpatterns.append(
     path("publication/", PublicationAutocompleteView.as_view(), name="publication")

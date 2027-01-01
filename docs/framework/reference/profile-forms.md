@@ -221,7 +221,7 @@ A form on `Organization`. `website` and `links` are two fields over the one stor
 | `name` | Model field | Yes | Name | The name the organization is publicly known by. |
 | `alternative_names` | `LinesField` | No | Alternative names | Other names the organization is known by, one per line. |
 | `type` | Model field | No | Type | The kind of institution this organization is, drawn from ROR's set of organization types. |
-| `parent` | `OrganizationChoiceField` | No | Part of | The organization this one belongs to, if any. |
+| `parent` | `OrganizationChoiceField` at the `edit` scope | No | Part of | The organization this one belongs to, if any. |
 | `city` | Model field | No | City | The city where the organization is based. |
 | `country` | Model field | No | Country | The country where the organization is based. |
 | `location` | `LocationField` with `full=False` | No | Coordinates | Where the organization is based. Organizations added from ROR get the coordinates ROR publishes. |
@@ -234,7 +234,7 @@ The sections are an unheaded group of `image`, `name`, `alternative_names` and `
 ### `OrganizationProfileForm.__init__`
 
 - **Signature**: `__init__()`
-- **What it does**: Offers every organization as a parent, shows the first stored link in `website` and the rest in `links`, and sets the number of links allowed to `MAX_LINKS` or the number already stored.
+- **What it does**: Offers as a parent the organizations the person editing keeps the record of and the parent already stored, or every organization to a community manager and to a form given no `user`. Shows the first stored link in `website` and the rest in `links`, and sets the number of links allowed to `MAX_LINKS` or the number already stored.
 
 ### `OrganizationProfileForm.clean_location`
 

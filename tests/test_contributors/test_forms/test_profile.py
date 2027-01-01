@@ -800,13 +800,56 @@ class TestOrganizationProfileParentField:
     def test_the_chosen_parent_is_saved(
         self, organization, organization_profile_data, in_request
     ):
+        from fairdm.contributors.models import Affiliation
+        from fairdm.factories import AffiliationFactory
+
         parent = OrganizationFactory()
-        in_request(PersonFactory())
+        editor = PersonFactory(is_active=True)
+        AffiliationFactory(
+            person=editor, organization=parent, type=Affiliation.MembershipType.ADMIN
+        )
+        in_request(editor)
         organization_profile_data["parent"] = parent.pk
-        form = OrganizationProfileForm(organization_profile_data, instance=organization)
+        form = OrganizationProfileForm(
+            organization_profile_data, instance=organization, user=editor
+        )
 
         assert form.is_valid(), form.errors
         form.save()
 
         organization.refresh_from_db()
         assert organization.parent == parent
+
+    def test_a_parent_the_person_does_not_keep_is_refused_inside_a_request(
+        self, organization, organization_profile_data, in_request
+    ):
+        editor = PersonFactory(is_active=True)
+        in_request(editor)
+        organization_profile_data["parent"] = OrganizationFactory().pk
+
+        form = OrganizationProfileForm(
+            organization_profile_data, instance=organization, user=editor
+        )
+
+        assert form.has_error("parent", code="invalid_choice")
+
+    def test_the_parent_is_searched_among_the_organizations_the_person_may_edit(
+        self, organization
+    ):
+        from django.urls import reverse
+
+        form = OrganizationProfileForm(instance=organization)
+
+        assert reverse("autocomplete:organization-edit") in str(form["parent"])
+
+    def test_a_stored_parent_the_person_does_not_keep_is_shown_by_name(
+        self, in_request
+    ):
+        parent = OrganizationFactory(name="Stored Parent Institute")
+        child = OrganizationFactory(parent=parent)
+        editor = PersonFactory(is_active=True)
+        in_request(editor)
+
+        html = str(OrganizationProfileForm(instance=child, user=editor)["parent"])
+
+        assert "Stored Parent Institute" in html

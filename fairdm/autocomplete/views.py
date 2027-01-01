@@ -881,15 +881,47 @@ class PersonAutocompleteView(ContributorAutocompleteView):
         }
 
 
-class OrganizationAutocompleteView(ContributorAutocompleteView):
-    """Offer organizations, found by name, alternative name or ROR, the researcher's own first."""
+class OrganizationAutocompleteView(
+    ScopedAutocompleteMixin, ContributorAutocompleteView
+):
+    """Offer organizations, found by name, alternative name or ROR, the researcher's own first.
+
+    Attributes:
+        scope: ``"public"`` offers every organization to everyone. ``"edit"`` offers the
+            organizations the person keeps the record of, as an owner or an administrator
+            with a current affiliation, and every organization to a community manager.
+            Fixed by the address and never read from the request.
+    """
 
     model = Organization
+    scope = "public"
     identifier_type = ROR
     search_lookups = SearchFields.icontains(SearchFields.organization)
     value_fields = ["uuid"]
     near_heading = _("Your organizations")
     far_heading = _("Other organizations")
+
+    def offered(self, user, *, depends_on=None):
+        """Return the organizations this scope offers a person, before any search or page.
+
+        Args:
+            user: The person searching, or an anonymous user.
+            depends_on: Not used, since this view allows no filter.
+
+        Returns:
+            A queryset of the offered organizations.
+        """
+        organizations = self.base_queryset()
+        if self.scope != "edit":
+            return organizations
+        if not getattr(user, "is_authenticated", False):
+            return organizations.none()
+        if PortalRoles.is_held_by(user, PortalRoles.COMMUNITY_MANAGER):
+            return organizations
+        kept = Affiliation.objects.current().filter(
+            person_id=user.pk, type__gte=Affiliation.MembershipType.ADMIN
+        )
+        return organizations.filter(pk__in=kept.values("organization_id"))
 
     def nearby(self, user):
         """Return the organizations the person belongs to: verified and not ended."""
