@@ -39,7 +39,7 @@ urlpatterns += [
     for kind, view in CONTRIBUTOR_VIEWS.items()
 ]
 
-# The organizations a person may edit, for a field that places one organization under another.
+# The organizations a person may edit, for placing one organization under another.
 urlpatterns.append(
     path(
         "records/organization/edit/",

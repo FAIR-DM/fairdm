@@ -884,13 +884,13 @@ class PersonAutocompleteView(ContributorAutocompleteView):
 class OrganizationAutocompleteView(
     ScopedAutocompleteMixin, ContributorAutocompleteView
 ):
-    """Offer organizations, found by name, alternative name or ROR, the researcher's own first.
+    """Offer organizations, found by name, alternative name or ROR, your own first.
 
     Attributes:
-        scope: ``"public"`` offers every organization to everyone. ``"edit"`` offers the
-            organizations the person keeps the record of, as an owner or an administrator
-            with a current affiliation, and every organization to a community manager.
-            Fixed by the address and never read from the request.
+        scope: ``"public"`` offers every organization to everyone. ``"edit"`` offers
+            the organizations the person keeps the record of, as an owner or an
+            administrator with a current affiliation, and every organization to a
+            community manager. Fixed by the address and never read from the request.
     """
 
     model = Organization
@@ -902,7 +902,7 @@ class OrganizationAutocompleteView(
     far_heading = _("Other organizations")
 
     def offered(self, user, *, depends_on=None):
-        """Return the organizations this scope offers a person, before any search or page.
+        """Return the organizations this scope offers a person, before any search.
 
         Args:
             user: The person searching, or an anonymous user.
