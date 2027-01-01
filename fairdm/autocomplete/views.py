@@ -884,7 +884,7 @@ class PersonAutocompleteView(ContributorAutocompleteView):
 class OrganizationAutocompleteView(
     ScopedAutocompleteMixin, ContributorAutocompleteView
 ):
-    """Offer organizations, found by name, alternative name or ROR, your own first.
+    """Offer organizations by name, alternative name or ROR, the researcher's own first.
 
     Attributes:
         scope: ``"public"`` offers every organization to everyone. ``"edit"`` offers
