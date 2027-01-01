@@ -765,6 +765,47 @@ class TestOrganizationAutocompleteView:
         assert [r["id"] for r in answer["results"]] == [wanted.pk]
         assert "optgroup" not in answer["results"][0]
 
+    def test_the_edit_address_offers_only_the_organizations_the_person_keeps(
+        self, researcher_client, researcher, make_organization
+    ):
+        administered = make_organization("Alpha Institute")
+        owned = make_organization("Bravo Institute")
+        member_of = make_organization("Charlie Institute")
+        make_organization("Delta Institute")
+        for organization, type_ in (
+            (administered, Affiliation.MembershipType.ADMIN),
+            (owned, Affiliation.MembershipType.OWNER),
+            (member_of, Affiliation.MembershipType.MEMBER),
+        ):
+            AffiliationFactory(person=researcher, organization=organization, type=type_)
+
+        answer = search(researcher_client, "organization", "edit")
+
+        assert [r["id"] for r in answer["results"]] == [administered.pk, owned.pk]
+
+    def test_the_edit_address_offers_a_community_manager_every_organization(
+        self, client, make_organization
+    ):
+        from django.contrib.auth.models import Group
+
+        from fairdm.portal_roles import PortalRoles
+
+        PortalRoles.reconcile()
+        manager = UserFactory()
+        manager.groups.add(Group.objects.get(name=PortalRoles.COMMUNITY_MANAGER.name))
+        client.force_login(manager)
+        first = make_organization("Alpha Institute")
+        second = make_organization("Bravo Institute")
+
+        answer = search(client, "organization", "edit")
+
+        assert [r["id"] for r in answer["results"]] == [first.pk, second.pk]
+
+    def test_the_edit_address_offers_a_visitor_nothing(self, client, make_organization):
+        make_organization("Alpha Institute")
+
+        assert search(client, "organization", "edit")["results"] == []
+
 
 @pytest.mark.django_db
 class TestPersonAutocompleteView:

@@ -106,7 +106,8 @@ class RecordFieldMixin:
     Attributes:
         view_class: The record view that decides what is offered.
         kind: The kind of record, as it appears in the view's address.
-        scopes: The scopes the kind offers. A person or an organization is offered at one.
+        scopes: The scopes the kind offers. A person is offered at ``public`` only,
+            and an organization at ``public`` or ``edit``.
         default_scope: The scope used when none is given.
         multiple: Whether the field chooses several records.
         label: The field's label when none is given.
@@ -337,8 +338,9 @@ class RecordFieldMixin:
     def selected_options(self, value):
         """Describe the chosen records for the widget.
 
-        A record the person may not see is labelled as private and never named. A value that is
-        neither offered nor stored is not shown at all.
+        A record the person may not see, one the field does not offer them and that is
+        not public, is labelled as private and never named. A value that is neither
+        offered nor stored is not shown at all.
 
         Args:
             value: The chosen value, or the list of them: a primary key, or the field's
@@ -356,17 +358,16 @@ class RecordFieldMixin:
             chosen = list(self.allowed().filter(**{f"{key}__in": values}))
         except (TypeError, ValueError, ValidationError):
             return []
-        offered = set(
-            self.offered()
-            .filter(pk__in=[o.pk for o in chosen])
-            .values_list("pk", flat=True)
-        )
+        pks = [record.pk for record in chosen]
+        public = self.view_class.for_scope("public")().offered(self.user)
+        seen = {
+            *self.offered().filter(pk__in=pks).values_list("pk", flat=True),
+            *public.filter(pk__in=pks).values_list("pk", flat=True),
+        }
         return [
             {
                 "value": str(getattr(record, key)),
-                "label": record.name
-                if record.pk in offered
-                else str(_("Private record")),
+                "label": record.name if record.pk in seen else str(_("Private record")),
             }
             for record in chosen
         ]
@@ -502,7 +503,7 @@ OrganizationChoiceField, OrganizationMultipleChoiceField = record_fields(
     one_label=_("Choose an organization"),
     any_label=_("Any organization"),
     count_text=_("organizations"),
-    scopes=("public",),
+    scopes=("public", "edit"),
 )
 
 

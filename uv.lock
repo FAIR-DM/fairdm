@@ -1538,15 +1538,15 @@ wheels = [
 
 [[package]]
 name = "django-mvp-community"
-version = "0.2.3"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-mvp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0b/0f/2b01e1af81e845c1805d98ac93756b2fdadb48afe4ea10e223cceb8d15ad/django_mvp_community-0.2.3.tar.gz", hash = "sha256:89aa96778ee392a8825482f5f3df55edf244d4cc2cce33d541e76625606dd624", size = 42105, upload-time = "2026-12-28T08:10:58.011Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d7/11/ed87fb4065bdaae9351187464d1d6d4f87ff8b3da00a77e3f91f831a1bd5/django_mvp_community-0.3.0.tar.gz", hash = "sha256:70ac2856efbcac59b29fe16dac75744e7470b3189acdfa7624c9baee61234346", size = 42200, upload-time = "2026-12-31T23:34:59.712Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/46/db/426bd6d91483bcfed7cef0d4cfcdb144aa5a5f8325b49e2e4ec70ea34166/django_mvp_community-0.2.3-py3-none-any.whl", hash = "sha256:14652956aee28b3927213f0b95252a8ed0d5699501ea94acfe6806cdaf7dad81", size = 63740, upload-time = "2026-12-28T08:10:56.913Z" },
+    { url = "https://files.pythonhosted.org/packages/95/01/ec5e72da59ce25b622c13fd48ba06a57d8358376b08b1e0a6b83e5d1bf4f/django_mvp_community-0.3.0-py3-none-any.whl", hash = "sha256:3d07532e502303a95d78f2db7a9b9de7a055dcedf76a28880dcb96b93c807d4f", size = 63933, upload-time = "2026-12-31T23:34:58.52Z" },
 ]
 
 [package.optional-dependencies]
@@ -2238,10 +2238,10 @@ requires-dist = [
     { name = "django-literature", extras = ["ui"], specifier = ">=0.6.0,<0.7.0" },
     { name = "django-meta", specifier = ">=2.1.0,<3.0.0" },
     { name = "django-model-utils", specifier = ">=4.3.1,<6.0.0" },
-    { name = "django-mvp", specifier = ">=0.52.0,<0.53.0" },
+    { name = "django-mvp", specifier = ">=0.52.0,<0.55.0" },
     { name = "django-mvp-accounts", extras = ["api"], specifier = ">=0.6.3,<0.7.0" },
     { name = "django-mvp-charts", specifier = ">=0.3.7,<0.4.0" },
-    { name = "django-mvp-community", extras = ["activity"], specifier = ">=0.2.2,<0.3.0" },
+    { name = "django-mvp-community", extras = ["activity"], specifier = ">=0.2.2,<0.4.0" },
     { name = "django-mvp-compliance", specifier = ">=0.6.5,<0.7.0" },
     { name = "django-mvp-forms", specifier = ">=0.12.0,<0.13" },
     { name = "django-mvp-tables", specifier = ">=0.4.0,<0.5.0" },

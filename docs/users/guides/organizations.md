@@ -53,7 +53,7 @@ You can change the organization's name, logo, kind, place, description and links
    - **Name** is the name the organization is known by, and it shows wherever the organization is credited.
    - **Alternative names** takes other names it's known by, one on each line.
    - **Type** is the kind of organization, such as **Education**, **Funder** or **Facility**.
-   - **Part of** is the larger organization it belongs to. Clear the box to make it part of nothing.
+   - **Part of** is the larger organization it belongs to. The search lists the organizations you're an owner or manager of, and a community manager can choose any. Clear the box to make it part of nothing.
    - **City**, **Country** and **Coordinates** say where it is.
    - **Description** is a few lines about what the organization does.
    - **Website** takes its own address, and **Other links** takes other pages about it, one on each line. Every address starts with `https://`, and you can keep three in all.

@@ -517,8 +517,12 @@ class TestOrganizationUpdate:
         self, signed_in, kept_organization, organization_profile_data, image_upload, who
     ):
         organization = kept_organization.organization
+        editor = getattr(kept_organization, who)
         parent = OrganizationFactory(name="Parent Institute")
-        browser = signed_in(getattr(kept_organization, who))
+        AffiliationFactory(
+            person=editor, organization=parent, type=Affiliation.MembershipType.ADMIN
+        )
+        browser = signed_in(editor)
 
         browser.post(
             _update_url(organization),
@@ -585,6 +589,12 @@ class TestOrganizationUpdate:
         organization = kept_organization.organization
         child = OrganizationFactory(parent=organization)
         grandchild = OrganizationFactory(parent=child)
+        for beneath_it in (child, grandchild):
+            AffiliationFactory(
+                person=kept_organization.owner,
+                organization=beneath_it,
+                type=Affiliation.MembershipType.ADMIN,
+            )
         chosen = {"itself": organization, "child": child, "grandchild": grandchild}[
             beneath
         ]

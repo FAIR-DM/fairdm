@@ -92,6 +92,7 @@ The owner or an administrator sees what the organisation's record still lacks, a
 5. **Given** a cleared name, an invalid web address, or a file that is not an image or is larger than the portal accepts, **When** it is saved, **Then** nothing is saved, the field says what is wrong, and the rest of what was typed stays.
 6. **Given** an ordinary member, a person with no affiliation, a Data Curator, a superuser, or an administrator whose affiliation has ended or whose account is inactive, **When** they request the editing page, **Then** no edit action is offered and the request is refused, on opening and on saving.
 7. **Given** the editing page, **When** it is shown, **Then** it offers no way to change the ROR ID, the members or the owner.
+8. **Given** an owner or administrator, **When** they search the parent field, **Then** it lists only the organisations they own or administer, and the parent already stored stays chosen under its name. **Given** another organisation posted as parent, **When** it is saved, **Then** nothing is saved and the field says why. A community manager may choose any organisation.
 
 ### US-7 — A community manager edits any organisation — **delivered**
 
