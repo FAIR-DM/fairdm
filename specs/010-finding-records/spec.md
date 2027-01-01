@@ -202,7 +202,7 @@ A person sorts any list, the people and organisations lists included, by the col
 
 ### Not built yet (R17)
 
-- Search on the lists and from the header finds a word typed in part or with a letter wrong, and puts the closest matches first (US-8). Fields of the record's own table are matched with trigram operators and carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`); an identifier (local ID, UUID) matches only as a substring, as a letter wrong in one names another record. Fields on another table, such as identifier values and a dataset's descriptions, match as substrings, rank below a close match in the record's own fields, and read the rows. A stated response time for a first page, and a check against it, are tracked in https://github.com/FAIR-DM/fairdm/issues/1021.
+- Search on the lists and from the header finds a word typed in part or with a letter wrong, and puts the closest matches first (US-8). Fields of the record's own table are matched with trigram operators and carry trigram indexes (`docs/adr/0016-the-framework-indexes-the-fields-it-searches-by-default.md`); an identifier (local ID, UUID) matches only as a substring, as a letter wrong in one names another record. Fields on another table, such as identifier values and a dataset's descriptions, match as substrings, rank below a close match in the record's own fields, and read the rows. The first page of a search comes back within 2 seconds on a portal of 25,000 samples, stated in the user guide and held by a test that fails when a search is slower.
 
 ## Decisions
 
