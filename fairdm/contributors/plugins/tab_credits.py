@@ -57,6 +57,7 @@ class EditCredit(ContributorsBase):
             "levels": level_choices(self.base_object, floor=held),
             "current_level": credit.level,
             "level_source_kind": RecordAccess(source).kind if source else "",
+            "level_pending": self.level_pending(person),
         }
 
     def post(self, request, *args, **kwargs):

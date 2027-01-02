@@ -114,11 +114,26 @@ class ContributorsBase(ContributionPage):
                 "person": credit.contributor,
                 "roles": list(credit.roles.all()),
                 "cited": credit.in_citation,
+                "level_pending": self.level_pending(credit.contributor),
                 "edit_url": self.record_url("contribution-list-edit", pk=credit.pk),
                 "remove_url": self.record_url("contribution-list-remove", pk=credit.pk),
             }
             for credit in people_credits
         ]
+
+    def level_pending(self, person):
+        """Say whether a person's level is kept but does not apply yet, for a manager.
+
+        Args:
+            person: The credited contributor.
+
+        Returns:
+            True when the viewer may see levels and the person has no active account to
+            hold one with. Always False for anyone who may not manage the record.
+        """
+        if not self.can_see_levels or person.is_organization:
+            return False
+        return not (person.is_active and person.holds_an_account())
 
     def organizations(self, people):
         """Return every organization on the record in the order the tab shows them.

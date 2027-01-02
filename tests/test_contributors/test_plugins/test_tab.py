@@ -127,6 +127,83 @@ class TestContributorsTab:
 
 
 @pytest.mark.django_db
+class TestLevelNotYetInEffect:
+    """A level for someone with no active account is kept and flagged to managers."""
+
+    def unclaimed_on(self, record, **fields):
+        person = PersonFactory(is_active=fields.pop("is_active", True), **fields)
+        credit = ContributionFactory(
+            content_object=record, contributor=person, level=ContributionLevel.EDIT
+        )
+        return person, credit
+
+    def flagged(self, page):
+        return page.select("[data-contrib-not-in-effect]")
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            {"is_claimed": False, "email": None},
+            {"is_claimed": True, "is_active": False},
+        ],
+        ids=["unclaimed", "inactive"],
+    )
+    def test_a_manager_is_told_on_the_row_and_in_the_sheet(
+        self, record, manager, fields
+    ):
+        credit = self.unclaimed_on(record, **fields)[1]
+        browser = browser_as(manager)
+
+        row = soup_of(browser.get(tab(record))).select_one(
+            f"#contrib-person-{credit.pk}"
+        )
+        sheet = soup_of(
+            browser.get(reverse(record, "contribution-list-edit", pk=credit.pk))
+        )
+
+        assert self.flagged(row)
+        assert self.flagged(sheet)
+        credit.refresh_from_db()
+        assert credit.level == ContributionLevel.EDIT
+
+    def test_nothing_is_said_about_someone_whose_account_is_active(
+        self, record, manager
+    ):
+        person = person_on(record, ContributionLevel.EDIT)
+        credit = record.contributors.get(contributor=person)
+        browser = browser_as(manager)
+
+        page = soup_of(browser.get(tab(record)))
+        sheet = soup_of(
+            browser.get(reverse(record, "contribution-list-edit", pk=credit.pk))
+        )
+
+        assert not self.flagged(page)
+        assert not self.flagged(sheet)
+
+    def test_the_note_goes_once_the_account_is_active(self, record, manager):
+        person, _ = self.unclaimed_on(record, is_claimed=True, is_active=False)
+        person.is_active = True
+        person.set_password("x")
+        person.save()
+
+        page = soup_of(browser_as(manager).get(tab(record)))
+
+        assert not self.flagged(page)
+
+    @pytest.mark.parametrize("viewer", ["reader", "visitor"])
+    def test_someone_who_cannot_manage_sees_nothing_about_it(
+        self, request, record, viewer
+    ):
+        self.unclaimed_on(record, is_claimed=False, email=None)
+        user = None if viewer == "visitor" else request.getfixturevalue(viewer)
+
+        page = soup_of(browser_as(user).get(tab(record)))
+
+        assert not self.flagged(page)
+
+
+@pytest.mark.django_db
 class TestContributorsTabQueries:
     @staticmethod
     def queries_with(record, manager, others):

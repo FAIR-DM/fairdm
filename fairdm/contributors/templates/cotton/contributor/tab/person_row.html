@@ -8,6 +8,9 @@
                 data-contrib-row>
   <c-slot name="art"><c-contributor.avatar :contributor="person" size="md" /></c-slot>
   <c-contributor.item :contributor="credit" size="md" secondary="{% if not credit.affiliation %}—{% endif %}" class="list-col-grow" />
+  {% if row.level_pending %}
+    <span class="badge badge-sm badge-soft badge-neutral flex-none" data-contrib-not-in-effect title="{% translate "Their access level is kept, and applies once they have an active account." %}">{% translate "Access not in effect yet" %}</span>
+  {% endif %}
   {% if can_change %}
     <c-slot name="actions">
       <c-mvp.list.row.action text="{% translate "Edit" %}" icon="edit" main

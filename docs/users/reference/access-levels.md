@@ -55,7 +55,7 @@ For example, the student holds **Can edit** on the Lake Aurelia project. On each
 - **Roles give no access.** A [contributor role](contributor-roles.md) such as Data Collector records what someone did and never changes their level.
 - **A record always keeps a manager.** You can't remove or lower the last person who can manage a record. You see **… is the only person who can manage this …. Give someone else “Can manage” first.**
 - **A move keeps a manager too.** You can't move a dataset to a project, or a sample to a dataset, where nobody could manage it. You see **Nobody who can sign in would be able to manage this … there. Choose another, or give someone the “Can manage” level on it first.**
-- **A level waits for an account.** You can give a level to someone whose profile has no active account yet. It takes effect once they have one.
+- **A level waits for an account.** You can give a level to someone whose profile has no active account yet. It takes effect once they have one. Until then, managers see **Access not in effect yet** beside the person on the **Contributors** tab and a note in their **Edit** sheet. Nobody else sees it, and the note goes once the account is active.
 
 ## Portal roles
 
