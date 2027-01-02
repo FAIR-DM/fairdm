@@ -302,7 +302,7 @@ Location: /api/v1/datasets/dJhE4LCQzdJ4MebXabqAE28/?format=datacite
 | `page_size` | Every list | The number of records in a page. |
 | `ordering` | Every list | A field name, with `-` in front for descending order. |
 | `modified_after`, `modified_before` | Every list | An ISO 8601 date or date-time. |
-| `q` | Every list | Words to search for. See [Searching a list](#searching-a-list). |
+| `q` | Every list | Words to search for, matched as [searching a list](#searching-a-list) sets out. |
 | `dataset` | Sample and measurement lists | A dataset's short identifier. |
 | `sample` | Measurement lists | A sample's short identifier. |
 | `format` | A record's address | The key of a metadata format. |

@@ -241,7 +241,7 @@ Setting `published` makes the dataset public when it is saved. A published datas
 
 - **Signature**: `makes_published_private()`
 - **What it does**: Tells whether the unsaved change in hand makes a published dataset private. {py:meth}`~fairdm.core.dataset.models.Dataset.clean` uses it for the details page and the administration interface. The API refuses the same change in `DatasetSerializer.validate_visibility`.
-- **Returns**: `True` when the dataset is published and its visibility has just been set to anything but public.
+- **Returns**: `True` when the dataset is published and the change being saved sets its visibility to anything but public.
 
 ### `published_stays_public_message()`
 

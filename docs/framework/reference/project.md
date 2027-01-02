@@ -148,6 +148,8 @@ The project answers what stage it is in and where it lies with these.
 
 ## Queryset methods
 
+A project has two managers, and each queryset method below chains with the standard queryset operations.
+
 ### {py:class}`Project.objects <fairdm.core.project.managers.ProjectManager>`
 
 - **What it does**: Is the default manager, built on {py:class}`~fairdm.core.managers.ReleasedRecordsManager`, which leaves out what `released()` leaves out.
