@@ -175,7 +175,9 @@ Delivered before this spec was written; described from the code in https://githu
 3. **Given** a parent that only ROR holds, **When** saved, **Then** the parent is added with its ROR ID and the new organisation is part of it. **Given** ROR does not answer, **Then** the form returns with an error.
 4. **Given** no name, no kind, an invalid website, or a name the portal already holds in any case, **When** submitted, **Then** nothing is saved and the error is beside the field. A website typed without a scheme is stored with `https://`.
 
-### US-13 — A user who manages an organisation chooses whether its place follows ROR
+### US-13 — A user who manages an organisation chooses whether its place follows ROR — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1090
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/879
 
