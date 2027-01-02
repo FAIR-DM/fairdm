@@ -1,9 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: 3.2.2 → 3.2.3
-- PATCH: The documentation articles and quality gates name the documentation's current
-  sections: portal-developers/, administrators/, users/ and framework/, for the four readers
-  CONTEXT.md and the documentation standard define. No principle changes.
+- Version change: 3.2.3 → 3.2.4
+- PATCH: The text matches the repository as it is. Agent guidance is AGENTS.md and contributor
+  guidance is CONTRIBUTING.md. A change is recorded as a changelog.d/ entry. djlint, which no
+  hook or CI job runs, is no longer named as required, and neither are the Speckit templates the
+  repository doesn't keep. The documentation rules are stated once, in Article XVI, and the
+  privacy rule once, in Article V. No principle changes.
 -->
 
 # FairDM Constitution
@@ -51,7 +53,8 @@ features.
 
 ### Article VI — Documentation
 
-Public API changes ship their docs in the same pull request: README and CHANGELOG updated.
+Public API changes ship their docs in the same pull request: the README updated and a
+`changelog.d/` entry added.
 Docstrings, component annotations and code comments follow
 [`docs/contributing/standards/code-documentation.md`](docs/contributing/standards/code-documentation.md).
 The pages under `docs/` follow
@@ -59,14 +62,8 @@ The pages under `docs/` follow
 The built docs must build clean. As a package, the README follows
 the organisation README standard.
 
-Documentation is part of the framework's surface area and carries the same rigour as code:
-
-- Every public setting, template block, Cotton component, and public API MUST have at least one
-  minimal working usage example.
-- Examples MUST be kept working and reflect current recommended usage.
-- Documentation MUST describe behaviour in testable terms: inputs, outputs, constraints.
-- Breaking changes MUST include a migration guide with concrete, step-by-step instructions.
-- Documentation MUST be versioned alongside releases.
+Documentation is part of the framework's surface area and carries the same rigour as code, as
+Article XVI sets out.
 
 ### Article VII — Dependency discipline
 
@@ -180,7 +177,7 @@ FairDM provides a coherent, modern stack so that a new portal is deployable, mai
 - The default UI MUST be a responsive, accessible interface built on the shared django-mvp application shell (Tailwind CSS with daisyUI components) with small progressive enhancements (HTMX, Alpine.js) rather than a heavy, bespoke SPA.
 - Any new core feature MUST ship with sensible defaults (configuration, UI, permissions) so that a fresh project can enable it with minimal effort.
 
-In the near term (while FairDM is primarily used by its original author), stability of core behavior through tests and documentation is the top priority; feature velocity and advanced capabilities SHOULD be delivered primarily through addons.
+Stability of core behavior through tests and documentation is the top priority; feature velocity and advanced capabilities SHOULD be delivered primarily through addons.
 
 ### Article XV — Sustainability and community obligations
 
@@ -196,8 +193,7 @@ Testing, including the URL smoke tests every URL-registering app carries, follow
 
 - Documentation for portal users, portal administrators, portal developers and framework contributors MUST be updated alongside new features or breaking changes so that research teams with modest technical skills can remain productive.
 - Accessibility, internationalisation readiness, and usability SHOULD be considered non-optional; regressions in these areas MUST be treated as bugs.
-- Community contributions MUST respect this constitution and the published User Guidelines; maintainers MUST clearly communicate rationale for accepting or rejecting proposals with reference to these principles.
-- Privacy and protection of sensitive research data MUST be treated as first-class concerns: portals MUST be able to restrict access appropriately and MUST NOT require public exposure of data to use core features.
+- Community contributions MUST respect this constitution and the contributing guide (`CONTRIBUTING.md`); maintainers MUST clearly communicate rationale for accepting or rejecting proposals with reference to these principles.
 
 ### Article XVI — Documentation as framework surface
 
@@ -250,7 +246,7 @@ This section defines the non-negotiable architectural boundaries and technology 
   - Project scaffolding MUST favor patterns that are 12-factor compatible and reproducible via containerization.
 - **Testing & Tooling**:
   - pytest and pytest-django are the canonical testing stack. Test structure, fixtures and coverage follow Article I.
-  - Static analysis and formatting tooling (e.g., Ruff, mypy, djlint) as defined in pyproject.toml MUST be used for core development.
+  - The static analysis and formatting tools `.pre-commit-config.yaml` runs (Ruff, mypy, deptry and import-linter) MUST pass for core development.
 - **Core MUST include**:
   - The canonical data model backbone (Project, Dataset, Sample, Measurement, Contributor, Organization and closely related entities).
   - Facilities to collect, validate, and store the metadata required for FAIR-compliant portals.
@@ -298,7 +294,6 @@ This section governs how new capabilities are proposed, designed, and implemente
   - Documentation for portal developers, administrators and framework contributors MUST be updated when behavior, configuration, or workflows change in user-visible ways, as defined in Article VI.
   - Public APIs, settings, template blocks, and Cotton components MUST include usage examples.
   - Breaking changes MUST include migration guides.
-  - Speckit templates (plan-template, spec-template, tasks-template, checklist-template, command templates when present) MUST remain consistent with this constitution; any divergence MUST be corrected as part of the change.
 
 ## Quality bar
 
@@ -306,7 +301,8 @@ Read at plan and review; applies to every change.
 
 - Test coverage: **project >= 90%, patch >= 85%** (`codecov.yml` is the reference), with a small
   tolerance. These are floors, not a 100% ratchet.
-- Every public API change updates README and CHANGELOG in the same pull request.
+- Every public API change updates the README and adds a `changelog.d/` entry in the same pull
+  request.
 - Lint, type-check and `deptry` pass.
 
 As a **package**, additionally: the package builds and its metadata is valid, the README renders
@@ -341,10 +337,10 @@ The constitution defines how FairDM is evolved and how compliance is enforced.
 - **Compliance & Review**:
   - Code review for core changes MUST consider alignment with the Core Principles, Architecture & Stack Constraints, and Workflow rules defined here.
   - When violations are accepted (e.g., for pragmatic reasons), they MUST be documented in the relevant plan.md “Complexity Tracking” section and, where long-lived, reflected in a future constitutional amendment.
-  - Runtime guidance for contributors and AI agents (e.g., .github/instructions/copilot.instructions.md and related files) MUST be kept consistent with this constitution.
+  - Runtime guidance for contributors and coding agents (`CONTRIBUTING.md`, `AGENTS.md` and `docs/agents/`) MUST be kept consistent with this constitution.
 - **Transparency & Community Input**:
   - Proposed constitutional changes SHOULD be discussed openly (e.g., via issues or discussions) before being merged.
   - Maintainers SHOULD provide clear, written rationale when accepting or rejecting significant changes with explicit reference to this document.
   - As additional maintainers and institutional stakeholders join the project, a more formal governance structure (e.g., a small core team or steering group with an RFC process) SHOULD be established and documented as an amendment to this section.
 
-**Version**: 3.2.3 | **Ratified**: 2025-12-30 | **Last Amended**: 2026-12-11
+**Version**: 3.2.4 | **Ratified**: 2025-12-30 | **Last Amended**: 2027-01-02
