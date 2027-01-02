@@ -24,4 +24,4 @@ class TestPageConfig:
         context = fairdm(RequestFactory().get("/"))
 
         assert context["page_config"]["brand"]["text"] == "Heat Flow Portal"
-        assert settings.PAGE_CONFIG == before
+        assert before == settings.PAGE_CONFIG

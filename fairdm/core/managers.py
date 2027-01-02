@@ -267,9 +267,9 @@ class DatasetRecordQuerySet(RecordVisibilityMixin, PolymorphicRecordQuerySet):
     def bulk_create(self, objs, *args, **kwargs):
         """Insert the rows, refusing a bare base row that no page can show.
 
-        ``bulk_create`` skips ``save()`` and its ``pre_save`` guard. A row is bare when its
-        type is unset or names the base model. A base row typed as a registered type, whose
-        child row is inserted beside it, is accepted.
+        ``bulk_create`` skips ``save()`` and its ``pre_save`` guard. A row is bare when
+        its type is unset or names the base model. A base row typed as a registered
+        type, whose child row is inserted beside it, is accepted.
 
         Args:
             objs: The instances to insert.
@@ -284,13 +284,11 @@ class DatasetRecordQuerySet(RecordVisibilityMixin, PolymorphicRecordQuerySet):
         """
         from django.contrib.contenttypes.models import ContentType
 
-        from fairdm.core.abstract import base_record_error
-
         objs = list(objs)
         base = self.model.type_of
         base_type = ContentType.objects.get_for_model(base, for_concrete_model=False)
         if any(obj.polymorphic_ctype_id in (None, base_type.pk) for obj in objs):
-            raise base_record_error(base)
+            raise base.base_row_error()
         return super().bulk_create(objs, *args, **kwargs)
 
 

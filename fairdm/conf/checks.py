@@ -237,10 +237,10 @@ def check_debug_false(app_configs, **kwargs):
 
 @register(DeployTags.deploy, DeployTags.production_critical, deploy=True)
 def check_site_name_set(app_configs, **kwargs):
-    """Report fairdm.E007 when SITE_NAME is the placeholder an unset DJANGO_SITE_NAME gives.
+    """Report fairdm.E007 when SITE_NAME is the placeholder FairDM gives by default.
 
-    The name is the sender of every email and heads pages wherever no name has been saved
-    on the portal identity.
+    The name is the sender of every email and heads pages wherever no name has been
+    saved on the portal identity.
     """
     if getattr(settings, "SITE_NAME", "") != PLACEHOLDER_SITE_NAME:
         return []

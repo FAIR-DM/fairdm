@@ -9,11 +9,11 @@ from ..managers import RecordQuerySet, ReleasedRecordsManager
 
 
 class DatasetQuerySet(RecordQuerySet):
-    """QuerySet for datasets, with helpers that load related records in a bounded number of queries.
+    """QuerySet for datasets, whose helpers load related records in few queries.
 
-    None of the methods widens an already-narrowed query. ``Dataset.objects`` excludes private
-    datasets before a caller holds a queryset, so ``Dataset.all_objects`` is the route to every
-    dataset.
+    None of the methods widens an already-narrowed query. ``Dataset.objects`` excludes
+    private datasets before a caller holds a queryset, so ``Dataset.all_objects`` is the
+    route to every dataset.
     """
 
     every_record_permissions = ("dataset.view_dataset",)
@@ -60,17 +60,18 @@ class DatasetQuerySet(RecordQuerySet):
         return self.prefetch_related("contributors")
 
     def with_list_data(self) -> "DatasetQuerySet":
-        """Load everything a dataset card draws, and annotate its sample and measurement counts.
+        """Load what a dataset card draws, and count its samples and measurements.
 
-        The counts are not filtered: a sample or measurement is as visible as its dataset, and
-        this queryset is already narrowed to the datasets the visitor may see.
+        The counts are not filtered: a sample or measurement is as visible as its
+        dataset, and this queryset is already narrowed to the datasets the visitor may
+        see.
 
         Returns:
             The queryset with the related records and counts loaded.
         """
         # `distinct=True` is load-bearing: two counts in one query become two joins that
-        # multiply each other's rows.
-        # The contributor prefetch reaches the person, because a card names every contributor.
+        # multiply each other's rows. The contributor prefetch reaches the person,
+        # because a card names every contributor.
         return (
             self.select_related("project", "license")
             .prefetch_related("keywords", "descriptions", "contributors__contributor")

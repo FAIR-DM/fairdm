@@ -110,27 +110,6 @@ EXPORT_FORMATS: tuple[ExportFormat, ...] = (
 NUMERIC_KINDS = frozenset({"integer", "number", "quantity", "latitude", "longitude"})
 
 
-def number_or_text(value):
-    """Read a cell of a number column as a number, so a workbook stores it as one.
-
-    Args:
-        value: The cell as rendered, such as ``"12.5"``.
-
-    Returns:
-        An ``int`` or a ``Decimal`` with the digits written, or the value unchanged
-        when it is not a plain number.
-    """
-    if not isinstance(value, str) or not value.strip():
-        return value
-    try:
-        number = Decimal(value.strip())
-    except InvalidOperation:
-        return value
-    if not number.is_finite():
-        return value
-    return number if any(mark in value for mark in ".eE") else int(number)
-
-
 def format_for(key: str) -> ExportFormat | None:
     """Find a format by its key.
 
@@ -284,6 +263,27 @@ class TableExport:
             cell.data_type = "s"
         return cell
 
+    @staticmethod
+    def number_or_text(value):
+        """Read a cell of a number column as a number, so a workbook stores it as one.
+
+        Args:
+            value: The cell as rendered, such as ``"12.5"``.
+
+        Returns:
+            An ``int`` or a ``Decimal`` with the digits written, or the value unchanged
+            when it is not a plain number.
+        """
+        if not isinstance(value, str) or not value.strip():
+            return value
+        try:
+            number = Decimal(value.strip())
+        except InvalidOperation:
+            return value
+        if not number.is_finite():
+            return value
+        return number if any(mark in value for mark in ".eE") else int(number)
+
     def write_data(self, sheet, rows):
         """Write the headings, their notes and the rows.
 
@@ -318,7 +318,7 @@ class TableExport:
         for count, row in enumerate(rows, start=1):
             for index, value in enumerate(row, start=1):
                 if numeric[index - 1]:
-                    value = number_or_text(value)
+                    value = self.number_or_text(value)
                 self.write_text(sheet, count + 1, index, value)
         sheet.freeze_panes = "A2"
         return count

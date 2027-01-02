@@ -129,8 +129,8 @@ def discard_stale_jobs():
     """Discard the imports left untouched for 30 days and delete their files.
 
     The 30 days count from the job's last activity: its check, or its upload when it has
-    not been checked. A job being imported is left alone. The rows of a discarded job are kept without
-    their changed cells, so the import is still listed with its counts.
+    not been checked. A job being imported is left alone. The rows of a discarded job
+    are kept without their changed cells, so the import is still listed with its counts.
 
     Returns:
         How many jobs were discarded.

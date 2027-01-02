@@ -23,7 +23,6 @@ from ..abstract import (
     CheckedIdentifierSave,
     LocatedModel,
     VocabularyGuardedSave,
-    base_record_error,
 )
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
@@ -136,7 +135,7 @@ class Measurement(  # type: ignore[misc]
         RecordAccess(self).refuse_move_without_manager("dataset")
 
         if self.__class__ == Measurement:
-            raise base_record_error(Measurement)
+            raise Measurement.base_row_error()
 
     @classproperty
     def type_of(self):

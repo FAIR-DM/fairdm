@@ -1551,7 +1551,7 @@ class TestNewPortalCheckOutput:
 
 
 class TestSiteNameSet:
-    """A production portal refuses the placeholder name an unset DJANGO_SITE_NAME gives."""
+    """A production portal refuses the placeholder portal name."""
 
     def test_the_placeholder_name_is_refused(self, settings):
         from fairdm.conf.checks import check_site_name_set

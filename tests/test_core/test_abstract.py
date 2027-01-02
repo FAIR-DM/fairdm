@@ -437,7 +437,7 @@ class TestGetApiUrl:
 
 @pytest.mark.django_db
 class TestVocabularyGuardedSave:
-    """A typed row of any record refuses a type outside its collection on a direct save."""
+    """Any record's typed row refuses a type outside its collection on save."""
 
     @pytest.mark.parametrize(
         ("kind", "attribute", "vocabulary"),

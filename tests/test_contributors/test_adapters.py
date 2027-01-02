@@ -465,6 +465,20 @@ class TestSigningUpAsACreditedProfile:
         assert form.is_valid()
         assert form.account_already_exists is True
 
+    def test_the_orcid_sign_up_form_refuses_an_address_other_than_the_invited_one(
+        self, db
+    ):
+        request = RequestFactory().post("/")
+        request.session = {"account_verified_email": "someone.else@example.com"}
+        with request_context(request):
+            form = SocialSignupForm(
+                data={"email": self.address, "first_name": "Some", "last_name": "One"},
+                sociallogin=_make_sociallogin(ORCID_UID),
+            )
+
+            assert not form.is_valid()
+        assert "someone.else@example.com" in str(form.errors["email"])
+
     def test_a_deactivated_profile_is_not_taken_over(self, client, db):
         banned = PersonFactory(email=self.address, is_claimed=False, is_active=False)
         banned_password = banned.password

@@ -373,7 +373,7 @@ Two forms collect what an import needs from the person.
 :caption: reference/records_import.py
 ```
 
-`CHUNK` is 1,000, `FRESH_CHUNK` 500, `PROGRESS_EVERY` 10 and `PROGRESS_SECONDS` 3,600, and `UNTRACKED` is `("modified",)`. The count is written to the cache every tenth row, so a cleared cache loses the count and nothing else.
+`CHUNK` is 1,000, `FRESH_CHUNK` 500, `PROGRESS_EVERY` 10 and `PROGRESS_SECONDS` 3,600. A changed row's values before the import include `modified`, so an undo puts the time back too. The count is written to the cache every tenth row, so a cleared cache loses the count and nothing else.
 
 ## ImportUndo
 

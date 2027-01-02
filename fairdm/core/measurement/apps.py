@@ -13,7 +13,7 @@ class FairDMMeasurementConfig(AppConfig):
     verbose_name_plural = _("Measurements")
 
     def ready(self):
-        """Connect the guards on saving a bare ``Measurement`` and deleting a published one."""
+        """Connect the guards on saving a bare row and deleting a published one."""
         from django.db.models.signals import pre_delete, pre_save
 
         from ..dataset.receivers import (

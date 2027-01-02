@@ -57,27 +57,37 @@ class SignupForm(account_forms.SignupForm):
         self.helper.form_action = "account_signup"
         self.helper.form_id = "signup-form"
 
-    def clean_email(self):
-        """Refuse an address other than the one an invitation went to.
+    @staticmethod
+    def refuse_uninvited_address(email):
+        """Refuse a sign-up address other than the one an invitation went to.
 
-        Accepting an invitation keeps its address in the session, which opens sign-up
-        even where only invited people may sign up. Signing up with another address
-        would use that opening for an address nobody invited.
+        Accepting an invitation keeps its address in the session, which opens sign-up,
+        by password or through ORCID, even where only invited people may sign up.
+        Signing up with another address would use that opening for an address nobody
+        invited.
 
-        Returns:
-            The address.
+        Args:
+            email: The address entered, or None.
 
         Raises:
-            ValidationError: The session holds an invitation's address and the form
-                carries another.
+            ValidationError: The session holds an invitation's address and ``email`` is
+                another.
         """
-        entered = (self.cleaned_data.get("email") or "").strip().lower()
-        invited = context.request.session.get("account_verified_email")
-        if invited and entered != invited.lower():
+        request = context.request
+        invited = request.session.get("account_verified_email") if request else None
+        if invited and (email or "").strip().lower() != invited.lower():
             raise forms.ValidationError(
                 _("Sign up with %(email)s, the address your invitation was sent to.")
                 % {"email": invited}
             )
+
+    def clean_email(self):
+        """Refuse an address other than the one an invitation went to.
+
+        Returns:
+            The address.
+        """
+        self.refuse_uninvited_address(self.cleaned_data.get("email"))
         return super().clean_email()
 
     def validate_unique_email(self, value):
@@ -122,3 +132,12 @@ class SocialSignupForm(social_forms.SignupForm):
         self.helper.form_method = "post"
         self.helper.form_action = "socialaccount_signup"
         self.helper.form_id = "social-signup-form"
+
+    def clean_email(self):
+        """Refuse an address other than the one an invitation went to.
+
+        Returns:
+            The address.
+        """
+        SignupForm.refuse_uninvited_address(self.cleaned_data.get("email"))
+        return super().clean_email()

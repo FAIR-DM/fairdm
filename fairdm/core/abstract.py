@@ -368,6 +368,17 @@ class BasePolymorphicModel(  # type: ignore[misc]
         ("dataset.Dataset", "dataset_id"),
         ("project.Project", "dataset__project_id"),
     )
+
+    @classmethod
+    def base_row_error(cls):
+        """Return the error for saving a bare ``Sample`` or ``Measurement`` row.
+
+        Returns:
+            A ``ValidationError`` naming the model.
+        """
+        name = cls.__name__
+        return ValidationError(BASE_RECORD_ERROR % {"name": name, "kind": name.lower()})
+
     dataset = models.ForeignKey(
         "dataset.Dataset",
         verbose_name=_("dataset"),
@@ -418,19 +429,6 @@ BASE_RECORD_ERROR = _(
     "Cannot create base %(name)s instances directly. Please use a specific %(kind)s "
     "type subclass."
 )
-
-
-def base_record_error(model):
-    """Return the error for saving a bare ``Sample`` or ``Measurement`` row.
-
-    Args:
-        model: The base model, ``Sample`` or ``Measurement``.
-
-    Returns:
-        A ``ValidationError`` naming the model.
-    """
-    name = model.__name__
-    return ValidationError(BASE_RECORD_ERROR % {"name": name, "kind": name.lower()})
 
 
 class GenericModelQuerySet(QuerySet):
@@ -532,8 +530,9 @@ class VocabularyGuardedSave:
     """Refuse a ``type`` outside the record's own collection, even on a direct save.
 
     A concept field checks its collection only in ``full_clean()``, which a manager's
-    ``create()``, an import and a bare ``save()`` never call. Every typed row of a project,
-    dataset, sample and measurement carries this mixin, before its abstract base.
+    ``create()``, an import and a bare ``save()`` never call. Every typed row of a
+    project, dataset, sample and measurement carries this mixin, before its abstract
+    base.
     """
 
     def save(self, *args, **kwargs):
@@ -555,7 +554,7 @@ class VocabularyGuardedSave:
 
 
 class CheckedIdentifierSave:
-    """Normalise a record's identifier and refuse one already in use, however it is saved.
+    """Normalise a record's identifier and refuse one in use, however it is saved.
 
     An import, the API and a script save without calling ``clean()``. The identifiers of
     projects, datasets, samples and measurements carry this mixin, before their abstract

@@ -9,7 +9,8 @@ from environ import Env
 #: checked as production.
 NON_PRODUCTION_ENVIRONMENTS = frozenset({"development"})
 
-#: The portal name an unset ``DJANGO_SITE_NAME`` gives. Production refuses it (fairdm.E007).
+#: The portal name an unset ``DJANGO_SITE_NAME`` gives. Production refuses it
+#: (fairdm.E007).
 PLACEHOLDER_SITE_NAME = "FairDM Demo"
 
 env = Env(

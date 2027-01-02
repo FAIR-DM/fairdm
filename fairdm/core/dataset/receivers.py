@@ -3,7 +3,6 @@
 The dataset, sample and measurement apps connect them in their ``ready()``.
 """
 
-from ..abstract import base_record_error
 from .models import Dataset, PublishedDatasetProtect
 
 
@@ -47,10 +46,11 @@ def prevent_published_record_deletion(sender, instance, **kwargs):
 def refuse_base_record(sender, instance, **kwargs):
     """Refuse to save a bare ``Sample`` or ``Measurement`` row, by any route.
 
-    Connected to ``pre_save`` with the base model as sender. A registered type sends its own
-    class on save, so this never fires for one. ``pre_save`` also covers fixture loading, and
-    ``bulk_create`` on the record querysets refuses base rows itself. ``clean()`` on both
-    models raises the same error, so forms and the admin show it as a validation error.
+    Connected to ``pre_save`` with the base model as sender. A registered type sends its
+    own class on save, so this never fires for one. ``pre_save`` also covers fixture
+    loading, and ``bulk_create`` on the record querysets refuses base rows itself.
+    ``clean()`` on both models raises the same error, so forms and the admin show it as
+    a validation error.
 
     Args:
         sender: The base model class being saved.
@@ -60,4 +60,4 @@ def refuse_base_record(sender, instance, **kwargs):
     Raises:
         ValidationError: Always, since a bare base row cannot be saved.
     """
-    raise base_record_error(sender)
+    raise sender.base_row_error()

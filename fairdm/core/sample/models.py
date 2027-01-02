@@ -21,7 +21,6 @@ from ..abstract import (
     CheckedIdentifierSave,
     LocatedModel,
     VocabularyGuardedSave,
-    base_record_error,
 )
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
@@ -126,7 +125,7 @@ class Sample(  # type: ignore[misc]
         # Forms and the admin call full_clean() before save(), so a bare Sample becomes a
         # validation error there rather than the server error the pre_save guard raises.
         if self.__class__ == Sample:
-            raise base_record_error(Sample)
+            raise Sample.base_row_error()
 
     def get_absolute_url(self):
         """Return the URL of the sample's overview page."""

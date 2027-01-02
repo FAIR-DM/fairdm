@@ -395,6 +395,7 @@ package_module_name_map = { django-environ = "environ", django-filter = "django_
 # them. Everything below is genuinely used and none of it is dead weight.
 DEP002 = [
     "daisy-cotton-ext",
+    "django-mvp-layout",
     "dj-cache-panel",
     "dj-celery-panel",
     "dj-control-room",
@@ -446,6 +447,8 @@ non-mirror-paths = [
     "tests/test_browser/",
     "tests/test_locale/",
     "tests/test_field_labels.py",
+    # The documentation's own tests, whose subject is the pages rather than a module.
+    "tests/test_docs/",
 ]
 
 [tool.forge.docs]

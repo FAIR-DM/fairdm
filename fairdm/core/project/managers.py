@@ -9,7 +9,7 @@ from ..managers import RecordQuerySet, ReleasedRecordsManager
 
 
 class ProjectQuerySet(RecordQuerySet):
-    """QuerySet for projects, with helpers that load related records in a bounded number of queries."""
+    """QuerySet for projects, whose helpers load related records in few queries."""
 
     every_record_permissions = ("project.view_project",)
 
@@ -25,7 +25,8 @@ class ProjectQuerySet(RecordQuerySet):
         """Prefetch the contributions and the contributors behind them.
 
         Callers go on to name the person or organisation behind each credit, and
-        ``Contributor`` is polymorphic, so resolving them lazily costs two queries per credit.
+        ``Contributor`` is polymorphic, so resolving them lazily costs two queries per
+        credit.
 
         Returns:
             The queryset with the prefetch applied.
@@ -48,8 +49,9 @@ class ProjectQuerySet(RecordQuerySet):
     def with_list_data(self) -> "ProjectQuerySet":
         """Load everything a project card draws, and annotate ``dataset_count``.
 
-        The count covers public datasets only. An annotation aggregates over a join and never
-        consults a manager, so the exclusion of private datasets is written into the aggregate.
+        The count covers public datasets only. An annotation aggregates over a join and
+        never consults a manager, so the exclusion of private datasets is written into
+        the aggregate.
 
         Returns:
             The queryset with the related records and count loaded.
