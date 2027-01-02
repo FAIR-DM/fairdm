@@ -328,7 +328,7 @@ Serves G10. Out of scope: harvesting protocols for portal-to-portal exchange, wh
 
 ### R26 — A research group can deploy the shipped stack
 
-*delivered in [#520](https://github.com/FAIR-DM/fairdm/issues/520), [#601](https://github.com/FAIR-DM/fairdm/issues/601), [#661](https://github.com/FAIR-DM/fairdm/issues/661), [#973](https://github.com/FAIR-DM/fairdm/issues/973) · advances G16*
+*delivered in [#520](https://github.com/FAIR-DM/fairdm/issues/520), [#601](https://github.com/FAIR-DM/fairdm/issues/601), [#661](https://github.com/FAIR-DM/fairdm/issues/661) · advances G16*
 
 The deployment story did not run. The container stack built from a directory that was not in the repository, pointed at an environment file that was not there, and the production configuration described in the documentation did not exist. A group with no operations staff had nothing to follow. Portals now start from the portal template, which ships a production stack.
 
