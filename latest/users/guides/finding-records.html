@@ -234,7 +234,10 @@ commentsRunWhenDOMLoaded(addUtterances);
           <details class="daisy-toc-mobile collapse collapse-arrow mt-4 rounded-box border border-base-300 bg-base-200/60 xl:hidden">
             <summary class="collapse-title min-h-0 py-3 text-sm font-semibold">On this page</summary>
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#search-a-list">Search a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-a-list">Search a list</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#how-fast-a-search-answers">How fast a search answers</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#filter-a-list">Filter a list</a></li>
 <li><a class="daisy-toc-link reference internal" href="#sort-a-list">Sort a list</a></li>
 <li><a class="daisy-toc-link reference internal" href="#samples-and-measurements">Samples and measurements</a></li>
@@ -269,6 +272,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>A portal ID or a local ID only matches when you type it exactly. A near miss would point to a different record, so you get no guesses.</p>
 </div>
 <p>The count above the list says how many records match, or <strong>No results</strong> when nothing does.</p>
+<section id="how-fast-a-search-answers">
+<h3>How fast a search answers<a class="headerlink" aria-label="Link to this heading: How fast a search answers" href="#how-fast-a-search-answers" title="Link to this heading">¶</a></h3>
+<p>The first page of a search comes back within 2 seconds. That was measured on a portal holding 25,000 samples, the largest kind of list, searching by a name cut short, a name with a letter wrong, a local ID and a word no name holds. Smaller portals answer faster. A test in the suite repeats the measurement and fails when a search takes longer.</p>
+<p>The framework indexes the fields it searches for every kind of record. A field that a portal’s own sample or measurement type adds to its search is not indexed, so searching it on a very large table is slower. Portal developers can index such a field: see the <a class="reference internal" href="../../portal-developers/index.html"><span class="std std-doc">portal developer guides</span></a>.</p>
+</section>
 </section>
 <section id="filter-a-list">
 <h2>Filter a list<a class="headerlink" aria-label="Link to this heading: Filter a list" href="#filter-a-list" title="Link to this heading">¶</a></h2>
@@ -340,7 +348,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <nav class="daisy-page-toc mb-6" aria-labelledby="daisy-page-toc-label" data-toc-level="2">
   <p id="daisy-page-toc-label" class="daisy-section-label mb-2 flex items-center gap-2 leading-4"><svg class="size-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /> </svg>On this page</p>
   <ul class="daisy-toc-list">
-<li><a class="daisy-toc-link reference internal" href="#search-a-list">Search a list</a></li>
+<li><a class="daisy-toc-link reference internal" href="#search-a-list">Search a list</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#how-fast-a-search-answers">How fast a search answers</a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#filter-a-list">Filter a list</a></li>
 <li><a class="daisy-toc-link reference internal" href="#sort-a-list">Sort a list</a></li>
 <li><a class="daisy-toc-link reference internal" href="#samples-and-measurements">Samples and measurements</a></li>
