@@ -65,7 +65,7 @@ def leave_out_page_scripts(filterset):
 
 
 class FairDMTemplateView(MetadataMixin, MVPTemplateView):
-    """Template-only page with AdminLTE layout and SEO metadata support.
+    """Template-only page in the django-mvp layout, with SEO metadata support.
 
     Extends :class:`mvp.views.MVPTemplateView` with
     :class:`meta.views.MetadataMixin` to inject Open Graph / Twitter Card
@@ -79,7 +79,7 @@ class FairDMTemplateView(MetadataMixin, MVPTemplateView):
             Card, and Schema.org metadata derived from view-level attributes
             such as ``title``, ``description``, ``image``, and ``keywords``.
             See :class:`meta.views.MetadataMixin` for the full attribute list.
-        page (dict): AdminLTE page configuration — ``title``, ``subtitle``,
+        page (dict): The page's configuration — ``title``, ``subtitle``,
             ``icon``, ``class``, ``breadcrumbs``. Injected by ``PageMixin``
             via ``MVPTemplateView``.
 
@@ -136,7 +136,7 @@ class FairDMListView(MetadataMixin, MVPListView):
         grid_config (dict): Grid breakpoint configuration from ``grid``.
         list_item_template (str): Resolved item partial template path.
         empty_state (dict): ``{"heading": str, "message": str}``.
-        page (dict): AdminLTE page metadata from ``PageMixin``.
+        page (dict): The page's title, icon and breadcrumbs, from ``PageMixin``.
         filter: Active ``FilterSet`` instance (when ``filterset_class`` set).
         object_list: The paginated queryset.
 
@@ -203,7 +203,7 @@ class FairDMListView(MetadataMixin, MVPListView):
 
 
 class FairDMDetailView(MetadataMixin, MVPDetailView):
-    """Object detail page with AdminLTE layout and SEO metadata support.
+    """Object detail page in the django-mvp layout, with SEO metadata support.
 
     Extends :class:`mvp.views.detail.MVPDetailView` with
     :class:`meta.views.MetadataMixin`. Use this as the base class for any
@@ -215,8 +215,9 @@ class FairDMDetailView(MetadataMixin, MVPDetailView):
             Set view-level attributes such as ``title``, ``description``, and
             ``image`` to populate Open Graph and Twitter Card tags.
         object: The model instance being displayed.
-        page (dict): AdminLTE page metadata. The default page title is
-            derived from ``str(self.object)`` via ``MVPDetailView``.
+        page (dict): The page's title, icon and breadcrumbs, from ``PageMixin``.
+            The default page title is derived from ``str(self.object)`` via
+            ``MVPDetailView``.
 
     Example::
 
@@ -230,7 +231,7 @@ class FairDMDetailView(MetadataMixin, MVPDetailView):
 
 
 class FairDMCreateView(MetadataMixin, MVPCreateView):
-    """Object creation form with AdminLTE layout and SEO metadata support.
+    """Object creation form in the django-mvp layout, with SEO metadata support.
 
     Thin composition of :class:`mvp.views.edit.MVPCreateView` with
     :class:`meta.views.MetadataMixin`. Adds no attributes of its own;
@@ -241,8 +242,8 @@ class FairDMCreateView(MetadataMixin, MVPCreateView):
     Context:
         meta: SEO metadata object (see :class:`meta.views.MetadataMixin`).
         form: The model form instance.
-        page (dict): AdminLTE page metadata. Default page title is
-            ``"Create <Verbose Name>"`` via ``MVPCreateView``.
+        page (dict): The page's title, icon and breadcrumbs, from ``PageMixin``.
+            Default page title is ``"Create <Verbose Name>"`` via ``MVPCreateView``.
 
     Example::
 
@@ -252,7 +253,7 @@ class FairDMCreateView(MetadataMixin, MVPCreateView):
 
         class DatasetCreateView(FairDMCreateView):
             model = Dataset
-            fields = ["name", "description", "visibility"]
+            fields = ["name", "project", "visibility"]
             success_url = "list"  # CRUD shorthand resolved by MVPCreateView
     """
 
@@ -260,7 +261,7 @@ class FairDMCreateView(MetadataMixin, MVPCreateView):
 
 
 class FairDMUpdateView(MetadataMixin, MVPUpdateView):
-    """Object update form with AdminLTE layout and SEO metadata support.
+    """Object update form in the django-mvp layout, with SEO metadata support.
 
     Extends :class:`mvp.views.edit.MVPUpdateView` with
     :class:`meta.views.MetadataMixin`. Use this as the base class for any
@@ -273,8 +274,8 @@ class FairDMUpdateView(MetadataMixin, MVPUpdateView):
         object: The model instance being updated.
         delete_url (str): URL for the delete action, injected when the delete
             view is registered (see ``MVPUpdateView``).
-        page (dict): AdminLTE page metadata. Default page title is
-            ``"Update <Verbose Name>"`` via ``MVPUpdateView``.
+        page (dict): The page's title, icon and breadcrumbs, from ``PageMixin``.
+            Default page title is ``"Update <Verbose Name>"`` via ``MVPUpdateView``.
 
     Example::
 
@@ -284,13 +285,13 @@ class FairDMUpdateView(MetadataMixin, MVPUpdateView):
 
         class DatasetUpdateView(FairDMUpdateView):
             model = Dataset
-            fields = ["name", "description", "visibility"]
+            fields = ["name", "project", "visibility"]
             success_url = "detail"  # CRUD shorthand resolved by MVPUpdateView
     """
 
 
 class FairDMDeleteView(MetadataMixin, MVPDeleteView):
-    """Object deletion confirmation page with AdminLTE layout and SEO metadata support.
+    """Object deletion confirmation page in the django-mvp layout, with SEO metadata.
 
     Extends :class:`mvp.views.edit.MVPDeleteView` with
     :class:`meta.views.MetadataMixin`. Use this as the base class for any
@@ -304,7 +305,7 @@ class FairDMDeleteView(MetadataMixin, MVPDeleteView):
     Context:
         meta: SEO metadata object (see :class:`meta.views.MetadataMixin`).
         object: The model instance to be deleted.
-        page (dict): AdminLTE page metadata.
+        page (dict): The page's title, icon and breadcrumbs, from ``PageMixin``.
 
     Example::
 
@@ -319,7 +320,7 @@ class FairDMDeleteView(MetadataMixin, MVPDeleteView):
 
 
 class FairDMTableView(MetadataMixin, MVPTableView):
-    """Filtered table list page with AdminLTE layout and SEO metadata support.
+    """Filtered table list page in the django-mvp layout, with SEO metadata support.
 
     Extends :class:`mvp_tables.views.MVPTableView` with
     :class:`meta.views.MetadataMixin`. Use this when objects should be
@@ -358,7 +359,7 @@ class FairDMTableView(MetadataMixin, MVPTableView):
         meta: SEO metadata object (see :class:`meta.views.MetadataMixin`).
         table: The rendered ``django_tables2.Table`` instance.
         filter: Active ``FilterSet`` instance (when ``filterset_class`` set).
-        page (dict): AdminLTE page metadata.
+        page (dict): The page's title, icon and breadcrumbs, from ``PageMixin``.
 
     Example::
 

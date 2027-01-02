@@ -26,7 +26,8 @@ def fairdm(request):
 
     page_config = dict(settings.PAGE_CONFIG)
 
-    brand = page_config.get("brand", {})
+    # A copy of the brand too: the setting's own dict is shared by every request.
+    brand = dict(page_config.get("brand", {}))
     if identity.logo_light:
         brand["image_light"] = identity.logo_light.url
     if identity.logo_dark:
