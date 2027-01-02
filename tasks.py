@@ -4,14 +4,10 @@ from invoke import task
 @task
 def check(c):
     """
-    Run all quality checks (same as CI) - use this before pushing!
+    Run all quality checks (same as CI), mypy included - use this before pushing!
     """
     print("🚀 Running pre-commit checks (linting & formatting)")
     c.run("uv run pre-commit run --all-files --show-diff-on-failure")
-
-    # Mypy is currently disabled in CI - uncomment when re-enabled
-    # print("🚀 Static type checking: Running mypy")
-    # c.run("uv run mypy")
 
 
 @task

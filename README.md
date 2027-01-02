@@ -342,20 +342,11 @@ This project is licensed under the **MIT License** — see the [LICENSE](https:/
 
 ## 🤝 Contributing
 
-We welcome contributions! See our [Contributing Guide](https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md) for:
-
-- **Development workflow**: Install git hooks to prevent CI failures
-- **Code style and conventions**: Ruff formatting (88 character lines)
-- **Testing requirements**: pytest, with a coverage target of 90% overall and 85% of the lines a pull request changes
-- **Pull request process**: Pre-push validation ensures CI passes
-
-**Before your first push**, install git hooks to run CI checks locally:
-
-```bash
-uv run invoke install-hooks
-```
-
-This prevents CI failures by running the same linting and formatting checks locally.
+Changes from anyone are welcome. Most of what a portal needs belongs in the portal itself, or in an
+addon or schema package of its own, rather than in FairDM.
+[CONTRIBUTING.md](https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md) sets out which
+changes belong here, which pull requests are accepted and what each one carries. Coding agents
+start from [AGENTS.md](https://github.com/FAIR-DM/fairdm/blob/main/AGENTS.md).
 
 ---
 

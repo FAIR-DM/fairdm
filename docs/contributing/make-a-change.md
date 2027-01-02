@@ -1,10 +1,10 @@
 # Make a change and open a pull request
 
-A change to FairDM reaches the main branch through a pull request whose checks pass. Every change starts from an issue, carries its tests and documentation, and records itself in the changelog.
+A change to FairDM reaches the main branch through a pull request whose checks pass. It carries its tests and its documentation, and records itself in the changelog. Which changes are accepted, and what a pull request has to carry, is set out in [CONTRIBUTING.md](https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md).
 
 ## Before you start
 
-You have a [development checkout](set-up-a-development-checkout.md), and the change has an issue on [GitHub](https://github.com/FAIR-DM/fairdm/issues). Open one first if it does not, so the change can be discussed before it is built.
+You have a [development checkout](set-up-a-development-checkout.md). A bug fix, a documentation correction or a fix to a clear UI bug can go straight to a pull request. Any other change needs an issue on [GitHub](https://github.com/FAIR-DM/fairdm/issues) that a maintainer has labelled `ready` before you start.
 
 ## Steps
 
@@ -21,7 +21,7 @@ You have a [development checkout](set-up-a-development-checkout.md), and the cha
 
 4. Update the documentation the change affects, as [Documenting features](documentation/document-a-change.md) sets out.
 
-5. Add a line to the `Unreleased` section of `CHANGELOG.md`, under `Added`, `Changed`, `Fixed` or `Removed`.
+5. Record the change in the changelog, as the next section sets out.
 
 6. Run the checks the pull request is held to:
 
@@ -29,7 +29,7 @@ You have a [development checkout](set-up-a-development-checkout.md), and the cha
    docker compose run --rm --no-deps django sh -c "uv sync --locked && pre-commit run --all-files && pytest"
    ```
 
-   `pre-commit` runs the linters, the formatters and the type checker as continuous integration does, and `pytest` runs the suite.
+   `pre-commit` runs the linters, the formatters and the type checker as continuous integration does, and `pytest` runs the suite. If the change touches `docs/` or a docstring, build the documentation as well, as [Validation rules](documentation/validation-rules.md) shows.
 
 7. Commit with a message that says what changed and why, and push the branch to your fork.
 
@@ -37,7 +37,7 @@ You have a [development checkout](set-up-a-development-checkout.md), and the cha
    git push origin fix-measurement-filter
    ```
 
-8. Open a pull request against `main` on [FAIR-DM/fairdm](https://github.com/FAIR-DM/fairdm). Its description names the issue it closes, such as `Closes #123`.
+8. Open a pull request against `main` on [FAIR-DM/fairdm](https://github.com/FAIR-DM/fairdm), with **Allow edits by maintainers** left on. Its description names the issue it closes, such as `Closes #123`, and says what changed, who it affects and how you checked it.
 
 ## Record a change in the changelog
 
