@@ -5,25 +5,62 @@ What gets a test, how tests are written and structured, and the coverage floors 
 
 ## Requirements
 
-The suite runs against PostgreSQL with PostGIS, configured from the same `POSTGRES_*` variables as
-a development portal (`stack.development.env`), and needs the GDAL, GEOS and PROJ libraries that
-GeoDjango loads. The development image has them, and the `Test suite` workflow runs the suite in
-that image, built from the branch, against a PostGIS service container.
+The suite needs four things on the machine that runs it:
 
-To run the suite the same way on your machine, start the databases and run `pytest` in the
-development image. Docker is all it needs:
+- **PostgreSQL with PostGIS.** The tests run against the database `POSTGRES_DB` names, and
+  Django creates its test databases on the same server. The database user needs the right to
+  create databases and to create the `postgis` and `pg_trgm` extensions; the `postgres` user of
+  the compose file has it. FairDM always uses GeoDjango's PostGIS backend.
+- **The GDAL, GEOS and PROJ libraries** that GeoDjango loads when Django starts.
+- **`pg_dump` and `pg_restore` of the same major version as the server.** The backup tests in
+  `tests/test_backups/` write a real database backup with `pg_dump` and restore it with
+  `pg_restore`. `pg_dump` refuses to dump a server newer than itself, so a client one version
+  behind fails those tests. The compose file starts PostgreSQL 17 (`postgis/postgis:17-3.5`), so
+  you need the version 17 tools: `postgresql-client-17` on Debian and Ubuntu, `brew install
+  postgresql@17` on macOS. Check them with `pg_dump --version` and `pg_restore --version`.
+  With a server of your own, install the tools that match its major version instead.
+- **`gpg`**, which the tests that encrypt and decrypt a backup call.
+
+The development image has all four, and the `Test suite` workflow runs the suite in that image,
+built from the branch, against a PostGIS service container. Docker is all that running the suite
+the same way needs:
 
 ```bash
 docker compose up -d postgres redis
 docker compose run --rm --no-deps django sh -c "uv sync --locked && pytest"
 ```
 
-To run it on your own machine instead, install GDAL, GEOS and PROJ (see
-[Run FairDM outside Docker](../run-fairdm-outside-docker.md)), start the databases with
-`docker compose up postgres redis`, and install the development dependencies with:
+To run it on your own machine instead, install the four things above (the libraries are covered
+in [Run FairDM outside Docker](../run-fairdm-outside-docker.md)), start the databases with
+`docker compose up -d postgres redis`, and install the development dependencies with:
 
 ```bash
 uv sync
+```
+
+### Environment variables
+
+The tests read the database from the same variables as a development portal. `pytest` sets
+`DJANGO_ENV=development`, so `stack.development.env` supplies the values the compose file
+publishes on `localhost`, and a variable already set in your shell takes precedence over the
+file.
+
+| Variable | What it does | Default |
+| --- | --- | --- |
+| `DATABASE_URL` | The whole connection as a URL. When set, it replaces the `POSTGRES_*` variables. | Not set |
+| `POSTGRES_HOST` | The database server's host. | `localhost` in `stack.development.env` |
+| `POSTGRES_PORT` | Its port. | `5432` |
+| `POSTGRES_USER` | The database user. | `postgres` |
+| `POSTGRES_PASSWORD` | The user's password. | `postgres` in `stack.development.env` |
+| `POSTGRES_DB` | The database name. The tests create their own test databases beside it. | `fairdm` in `stack.development.env` |
+| `GDAL_LIBRARY_PATH`, `GEOS_LIBRARY_PATH` | The full path to each library, for when Django cannot find it. | Not set: the system library path is searched |
+| `CI` | When `true`, a missing browser fails the browser tests instead of skipping them. | Not set |
+
+To point the suite at a PostGIS server of your own:
+
+```bash
+export POSTGRES_HOST=db.example.org POSTGRES_USER=fairdm POSTGRES_PASSWORD=secret POSTGRES_DB=fairdm
+uv run pytest
 ```
 
 ## Running
@@ -91,6 +128,12 @@ afterwards, so the database user needs the right to create databases.
 uv run pytest --cov --cov-report=term-missing
 uv run pytest --cov --cov-report=html            # report in htmlcov/
 ```
+
+Coverage is measured on the `fairdm` package, with branches, and not on templates, migrations or
+the tests themselves. `codecov.yml` sets the floors a pull request must meet: **90% for the
+whole package and 85% for the lines the pull request changes**, each with 1% of tolerance.
+The `Test suite` workflow runs `pytest --cov=fairdm --cov-report=xml` and uploads the report
+from its Python 3.13 run to Codecov.
 
 ## Checking the images
 
