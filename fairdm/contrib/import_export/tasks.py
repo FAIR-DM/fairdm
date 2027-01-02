@@ -10,6 +10,7 @@ from celery import shared_task
 from celery.exceptions import SoftTimeLimitExceeded
 from django.contrib.auth import get_user_model
 from django.db import transaction
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -125,16 +126,19 @@ def undo_job(job_pk, user_pk):
 
 @shared_task
 def discard_stale_jobs():
-    """Discard the imports left unfinished for 30 days and delete their files.
+    """Discard the imports left untouched for 30 days and delete their files.
 
-    A job being imported is left alone. The rows of a discarded job are kept without
+    The 30 days count from the job's last activity: its check, or its upload when it has
+    not been checked. A job being imported is left alone. The rows of a discarded job are kept without
     their changed cells, so the import is still listed with its counts.
 
     Returns:
         How many jobs were discarded.
     """
     cutoff = timezone.now() - timedelta(days=STALE_DAYS)
-    stale = ImportJob.objects.filter(created__lt=cutoff, status__in=STALE_STATUSES)
+    stale = ImportJob.objects.annotate(
+        last_activity=Coalesce("checked_at", "created")
+    ).filter(last_activity__lt=cutoff, status__in=STALE_STATUSES)
     discarded = 0
     for job in stale.iterator():
         moved = ImportJob.objects.filter(pk=job.pk, status=job.status).update(

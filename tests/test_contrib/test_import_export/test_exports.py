@@ -291,6 +291,18 @@ class TestWorkbook:
         data = self.book(schema, [row]).worksheets[0]
         assert data.cell(row=2, column=schema.headings.index("name") + 1).value == "ab"
 
+    def test_a_number_column_is_written_as_numbers_and_text_stays_text(self, schema):
+        number = next(c for c in schema.columns if c.kind in ("number", "integer"))
+        row = [""] * len(schema.columns)
+        row[schema.headings.index(number.name)] = "12.5"
+        row[schema.headings.index("name")] = "12.5"
+        data = self.book(schema, [row]).worksheets[0]
+
+        cell = data.cell(row=2, column=schema.headings.index(number.name) + 1)
+        text = data.cell(row=2, column=schema.headings.index("name") + 1)
+        assert (cell.data_type, cell.value) == ("n", 12.5)
+        assert (text.data_type, text.value) == ("s", "12.5")
+
     def test_a_heading_note_carries_the_label_kind_and_unit(self, measured):
         data = self.book(measured).worksheets[0]
         column = next(c for c in measured.columns if c.unit and c.role == "field")

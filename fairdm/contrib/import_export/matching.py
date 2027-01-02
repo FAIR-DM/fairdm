@@ -12,9 +12,10 @@ class HeadingMatcher:
     """Finds the column each heading of a file means.
 
     A heading matches a column by its name, its label, its label without a unit in
-    brackets or one of its aliases, ignoring case, spaces and punctuation. Where two
-    columns claim the same words the first column of the schema keeps them, so
-    ``Sample ID`` is the Local ID, never a measurement's sample.
+    brackets or one of its aliases, ignoring case, spaces and punctuation. A heading
+    that is a column's field name always means that column. Where two columns claim the
+    same label or alias the first column of the schema keeps it, so ``Sample ID`` is the
+    Local ID, never a measurement's sample.
 
     Args:
         schema: The ``TableSchema`` of the record type the file is imported as.
@@ -27,11 +28,11 @@ class HeadingMatcher:
     def __init__(self, schema):
         """Index the importable columns by every heading they answer to."""
         self.schema = schema
-        self.keys = {}
+        # Field names go in first, so no other column's label or alias can claim one.
+        self.keys = {self.normalise(c.name): c for c in schema.importable}
         for column in schema.importable:
             label = str(column.label)
-            words = [column.name, label, UNIT_IN_LABEL.sub("", label), *column.aliases]
-            for word in words:
+            for word in [label, UNIT_IN_LABEL.sub("", label), *column.aliases]:
                 self.keys.setdefault(self.normalise(word), column)
 
     @classmethod

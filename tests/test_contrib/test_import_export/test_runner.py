@@ -240,7 +240,8 @@ class TestPerform:
         assert rows[1].digest == ImportUndo(job).digest(fresh)
         assert rows[2].record_pk == old.pk
         assert rows[2].digest == ImportUndo(job).digest(old)
-        assert rows[2].before == {"rock_type": "granite"}
+        assert set(rows[2].before) == {"rock_type", "modified"}
+        assert rows[2].before["rock_type"] == "granite"
         assert rows[1].before == {}
 
     def test_the_before_values_use_the_stored_encoding(self, make_job, open_dataset):

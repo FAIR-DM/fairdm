@@ -242,13 +242,14 @@ EASY_ICONS = {
     },
 }
 
-from import_export.formats.base_formats import CSV, DEFAULT_FORMATS, ODS, TSV, XLS, XLSX
+from import_export.formats.base_formats import CSV, DEFAULT_FORMATS, ODS, TSV, XLSX
 
 from fairdm.contrib.import_export.formats import LaTex
 
 IMPORT_EXPORT_FORMATS = [LaTex, *DEFAULT_FORMATS]
 
-IMPORT_FORMATS = [CSV, TSV, XLS, XLSX, ODS]
+# The formats FairDM's reader opens. Legacy Excel (.xls) is not one of them.
+IMPORT_FORMATS = [CSV, TSV, XLSX, ODS]
 
 # Read by the ``safe_markdown`` filter and fairdm.utils.markdown.markdownify.
 FAIRDM_MARKDOWN_EXTENSIONS = [

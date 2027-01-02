@@ -424,6 +424,18 @@ class TestMalformedSheets:
 
         assert code_of(raw) == "too_many_rows"
 
+    @pytest.mark.parametrize("kind", ["csv", "xlsx", "ods"])
+    def test_empty_rows_past_the_cap_at_the_end_are_read_past(
+        self, monkeypatch, file_of, kind
+    ):
+        monkeypatch.setattr(FileReader, "MAX_ROWS", 3)
+        raw = file_of(kind, [["A"], ["x"]] + [[""]] * 40)
+
+        fmt = FileReader.file_format(NAMES[kind])
+        headings, rows = FileReader.parse(raw, fmt)[:2]
+
+        assert (headings, rows) == (["A"], [["x"]])
+
     def test_a_file_of_blank_rows_ending_at_the_cap_is_not_cut(self, monkeypatch):
         monkeypatch.setattr(FileReader, "MAX_ROWS", 3)
         raw = b"A\nx\n" + b"\n" * 4

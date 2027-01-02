@@ -57,14 +57,12 @@ class ImportRun:
         FRESH_CHUNK: How many written records are read back at once.
         PROGRESS_EVERY: After how many rows the progress is written to the cache.
         PROGRESS_SECONDS: How long a progress figure stays in the cache.
-        UNTRACKED: The fields an undo never puts back, as the save sets them.
     """
 
     CHUNK = 1000
     FRESH_CHUNK = 500
     PROGRESS_EVERY = 10
     PROGRESS_SECONDS = 3600
-    UNTRACKED = ("modified",)
 
     def __init__(self, job):
         """Keep the job.
@@ -453,10 +451,11 @@ class ImportRun:
             The text of each replaced value, by attribute name, written with
             ``field.value_to_string`` so a restore reads it with ``field.to_python``.
             An empty value is ``None``, which a restore puts back as it is.
+            ``modified`` is among them, so an undo puts back the time as well.
         """
         before = {}
         for field in record._meta.concrete_fields:
-            if field.primary_key or field.name in self.UNTRACKED:
+            if field.primary_key:
                 continue
             old = field.value_to_string(original)
             if old != field.value_to_string(record):
