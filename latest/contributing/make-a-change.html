@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="contributing/make-a-change.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="A change to FairDM reaches the main branch through a pull request whose checks pass. Every change starts from an issue, carries its tests and documentation, and records itself in the changelog. Bef..." />
-<meta name="description" content="A change to FairDM reaches the main branch through a pull request whose checks pass. Every change starts from an issue, carries its tests and documentation, and records itself in the changelog. Bef..." />
+<meta property="og:description" content="A change to FairDM reaches the main branch through a pull request whose checks pass. It carries its tests and its documentation, and records itself in the changelog. Which changes are accepted, and..." />
+<meta name="description" content="A change to FairDM reaches the main branch through a pull request whose checks pass. It carries its tests and its documentation, and records itself in the changelog. Which changes are accepted, and..." />
 
     <title>Make a change and open a pull request &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -420,10 +420,10 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="make-a-change-and-open-a-pull-request">
 <h1>Make a change and open a pull request<a class="headerlink" aria-label="Link to this heading: Make a change and open a pull request" href="#make-a-change-and-open-a-pull-request" title="Link to this heading">¶</a></h1>
-<p>A change to FairDM reaches the main branch through a pull request whose checks pass. Every change starts from an issue, carries its tests and documentation, and records itself in the changelog.</p>
+<p>A change to FairDM reaches the main branch through a pull request whose checks pass. It carries its tests and its documentation, and records itself in the changelog. Which changes are accepted, and what a pull request has to carry, is set out in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" aria-label="Link to this heading: Before you start" href="#before-you-start" title="Link to this heading">¶</a></h2>
-<p>You have a <a class="reference internal" href="set-up-a-development-checkout.html"><span class="std std-doc">development checkout</span></a>, and the change has an issue on <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues">GitHub</a>. Open one first if it does not, so the change can be discussed before it is built.</p>
+<p>You have a <a class="reference internal" href="set-up-a-development-checkout.html"><span class="std std-doc">development checkout</span></a>. A bug fix, a documentation correction or a fix to a clear UI bug can go straight to a pull request. Any other change needs an issue on <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues">GitHub</a> that a maintainer has labelled <code class="docutils literal notranslate"><span class="pre">ready</span></code> before you start.</p>
 </section>
 <section id="steps">
 <h2>Steps<a class="headerlink" aria-label="Link to this heading: Steps" href="#steps" title="Link to this heading">¶</a></h2>
@@ -437,19 +437,19 @@ git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </sp
 <li><p>Write the test first. A defect gets a test that fails before the fix, and a new behaviour gets a test that describes it. The <a class="reference internal" href="standards/testing.html"><span class="std std-doc">testing standard</span></a> sets what gets a test and where it goes, and <a class="reference internal" href="testing/index.html"><span class="std std-doc">Running the tests</span></a> shows how to run part of the suite.</p></li>
 <li><p>Make the change until the test passes.</p></li>
 <li><p>Update the documentation the change affects, as <a class="reference internal" href="documentation/document-a-change.html"><span class="std std-doc">Documenting features</span></a> sets out.</p></li>
-<li><p>Add a line to the <code class="docutils literal notranslate"><span class="pre">Unreleased</span></code> section of <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>, under <code class="docutils literal notranslate"><span class="pre">Added</span></code>, <code class="docutils literal notranslate"><span class="pre">Changed</span></code>, <code class="docutils literal notranslate"><span class="pre">Fixed</span></code> or <code class="docutils literal notranslate"><span class="pre">Removed</span></code>.</p></li>
+<li><p>Record the change in the changelog, as the next section sets out.</p></li>
 <li><p>Run the checks the pull request is held to:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>django<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"uv sync --locked &amp;&amp; pre-commit run --all-files &amp;&amp; pytest"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">pre-commit</span></code> runs the linters, the formatters and the type checker as continuous integration does, and <code class="docutils literal notranslate"><span class="pre">pytest</span></code> runs the suite.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pre-commit</span></code> runs the linters, the formatters and the type checker as continuous integration does, and <code class="docutils literal notranslate"><span class="pre">pytest</span></code> runs the suite. If the change touches <code class="docutils literal notranslate"><span class="pre">docs/</span></code> or a docstring, build the documentation as well, as <a class="reference internal" href="documentation/validation-rules.html"><span class="std std-doc">Validation rules</span></a> shows.</p>
 </li>
 <li><p>Commit with a message that says what changed and why, and push the branch to your fork.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>fix-measurement-filter
 </pre></div>
 </div>
 </li>
-<li><p>Open a pull request against <code class="docutils literal notranslate"><span class="pre">main</span></code> on <a class="reference external" href="https://github.com/FAIR-DM/fairdm">FAIR-DM/fairdm</a>. Its description names the issue it closes, such as <code class="docutils literal notranslate"><span class="pre">Closes</span> <span class="pre">#123</span></code>.</p></li>
+<li><p>Open a pull request against <code class="docutils literal notranslate"><span class="pre">main</span></code> on <a class="reference external" href="https://github.com/FAIR-DM/fairdm">FAIR-DM/fairdm</a>, with <strong>Allow edits by maintainers</strong> left on. Its description names the issue it closes, such as <code class="docutils literal notranslate"><span class="pre">Closes</span> <span class="pre">#123</span></code>, and says what changed, who it affects and how you checked it.</p></li>
 </ol>
 </section>
 <section id="record-a-change-in-the-changelog">

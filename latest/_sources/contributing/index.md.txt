@@ -1,8 +1,8 @@
 # Contributing to FairDM
 
-FairDM is built in the open, and changes from anyone are welcome. A change starts from an issue and reaches the framework through a reviewed pull request whose checks pass.
+FairDM is built in the open, and changes from anyone are welcome. A change reaches the framework through a reviewed pull request whose checks pass.
 
-These pages are for experienced Django developers working on FairDM's own code. To build a portal with FairDM, start with the [portal developers'](../portal-developers/index.md) section. Changes are held to the [constitution](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md) and to the standards below.
+These pages are for experienced Django developers working on FairDM's own code. They cover how to make a change. Which changes belong in FairDM rather than in a portal or an addon, which pull requests are accepted and what each one carries are set out in [CONTRIBUTING.md](https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md). To build a portal with FairDM, start with the [portal developers'](../portal-developers/index.md) section. Changes are held to the [constitution](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md) and to the standards below.
 
 ## Getting started
 
